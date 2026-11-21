@@ -1,0 +1,7 @@
+# never upload audio or rendered output
+*.mp3
+*.wav
+*.m4a
+*.mp4
+episodes/*/build/frames/
+episodes/*/audio/
