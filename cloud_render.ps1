@@ -4,7 +4,7 @@
 param([Parameter(Mandatory = $true)][string]$Episode, [int]$Chunks = 10)
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
-function gh { & "C:Program FilesGitHub CLIgh.exe" @args }
+function gh { & "C:\Program Files\GitHub CLI\gh.exe" @args }
 $slug = ((Split-Path $Episode -Leaf) -replace '[^A-Za-z0-9]+', '-').Trim('-').ToLower()
 $dst = Join-Path $repo "episodes\$slug"
 New-Item -ItemType Directory -Force (Join-Path $dst 'build') | Out-Null
