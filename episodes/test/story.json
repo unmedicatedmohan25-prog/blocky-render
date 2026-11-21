@@ -1,0 +1,3275 @@
+{
+ "title": "Umar Ki Dukaan 2",
+ "logline": "Lala ji makes me choose: Monu's jar or mine. Part 2.",
+ "fps": 30,
+ "region": "india",
+ "tail": 0.05,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.3
+ },
+ "cast": {
+  "lala": {
+   "preset": "pradhan",
+   "hat": "none",
+   "hair": "short",
+   "hairColor": "#120c08",
+   "mooch": "#120c08",
+   "extras": [],
+   "skin": "#c8905e",
+   "shirt": "#f4c430",
+   "shirtDesign": "nehru",
+   "accent": "#8a1020",
+   "pants": "#f7f7f2",
+   "bottom": "dhoti",
+   "kurtaTail": true
+  },
+  "me": {
+   "preset": "desi_kid",
+   "shirt": "#e8352e",
+   "shirtDesign": "plain",
+   "pants": "#2b4fb8"
+  },
+  "me_small": {
+   "preset": "desi_kid",
+   "shirt": "#e8352e",
+   "shirtDesign": "number:6",
+   "pants": "#2b4fb8"
+  },
+  "monu_old": {
+   "preset": "desi_kid",
+   "shirt": "#7cc451",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "pants": "#7cc451",
+   "skin": "#b98a5e",
+   "hairColor": "#eeeeee",
+   "mooch": "#eeeeee",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "nani": {
+   "preset": "dadi",
+   "shirt": "#f2a7c3",
+   "odhni": "#e98ab0",
+   "odhniAccent": "#ffffff",
+   "pants": "#f2a7c3"
+  }
+ },
+ "shots": [
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "extras": {
+    "walkers": 2
+   },
+   "cast": {
+    "lala": {
+     "at": [
+      0,
+      0,
+      -1.6
+     ],
+     "face": "front",
+     "expr": "evil"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       12,
+       30
+      ],
+      "look": [
+       0,
+       4,
+       -3
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       6.5,
+       15
+      ],
+      "look": [
+       0,
+       4.4,
+       -3
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "lines": [
+    "इस मोहल्ले में",
+    "*लाला जी* की दुकान पर"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "jar",
+     "at": [
+      -1.3,
+      2.7,
+      -1
+     ],
+     "name": "शर्मा",
+     "years": 35,
+     "light": 4
+    },
+    {
+     "type": "jar",
+     "at": [
+      1.3,
+      2.7,
+      -1
+     ],
+     "name": "पप्पू",
+     "years": 20,
+     "light": 4
+    }
+   ],
+   "cast": {
+    "lala": {
+     "at": [
+      0,
+      0,
+      -3
+     ],
+     "face": "front",
+     "expr": "evil",
+     "hold": {
+      "type": "glowbit"
+     },
+     "do": [
+      {
+       "do": "eat",
+       "at": 0.2,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.9,
+       5.0
+      ],
+      "look": [
+       0,
+       3.9,
+       -3
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       4.2
+      ],
+      "look": [
+       0,
+       3.9,
+       -3
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "हर चीज़ की कीमत है",
+    "तुम्हारी *उम्र के साल*"
+   ]
+  },
+  {
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -15
+     ],
+     "face": "front",
+     "expr": "nervous",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       4.8,
+       -8.5
+      ],
+      "look": [
+       0.6,
+       3.8,
+       -15
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -1.2,
+       4.6,
+       -9.6
+      ],
+      "look": [
+       0.6,
+       3.8,
+       -15
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "glint": [
+      0.3,
+      3.3,
+      -14.4
+     ],
+     "at": "मोनू"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "और आज रात",
+    "मेरे हाथ में *दो डिब्बे* थे",
+    "*मोनू का* और *मेरा*"
+   ]
+  },
+  {
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -15
+     ],
+     "face": "front",
+     "expr": "scared",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ],
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0,
+        0,
+        -9
+       ],
+       "at": 0.1,
+       "dur": 1.3,
+       "face": "front"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       4.4,
+       -4
+      ],
+      "look": [
+       0,
+       3.6,
+       -13
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.8,
+       4.4,
+       -4
+      ],
+      "look": [
+       0,
+       3.6,
+       -9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "भागा"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "मैं *दोनों* लेकर *भागा*"
+   ]
+  },
+  {
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -30
+     ],
+     "face": "front",
+     "expr": "scared",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ],
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0,
+        0,
+        -24
+       ],
+       "at": 0,
+       "dur": 9,
+       "face": "front"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       -17
+      ],
+      "look": [
+       0,
+       3.6,
+       -30
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       -19.5
+      ],
+      "look": [
+       0,
+       3.6,
+       -26
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": "10 सेकंड",
+     "style": "banner",
+     "at": "10",
+     "dur": 1.2,
+     "size": 118,
+     "bg": "#ffd21f",
+     "color": "#111"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "*10 सेकंड* भागा"
+   ]
+  },
+  {
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -13
+     ],
+     "face": "front",
+     "expr": "shock",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0,
+        0,
+        -11
+       ],
+       "at": 0,
+       "dur": 9,
+       "face": "front"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4,
+       -24
+      ],
+      "look": [
+       0,
+       3.6,
+       -6
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       -26
+      ],
+      "look": [
+       0,
+       3.8,
+       -6
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": "10 कदम",
+     "style": "banner",
+     "at": "कदम",
+     "dur": 1.1,
+     "size": 118,
+     "bg": "#ffd21f",
+     "color": "#111"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "पर दरवाज़ा अब भी",
+    "*10 कदम* दूर था"
+   ]
+  },
+  {
+   "cast": {
+    "lala": {
+     "at": [
+      0.6,
+      0,
+      -9.5
+     ],
+     "face": [
+      -0.9,
+      -12.6
+     ],
+     "expr": "evil",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ],
+     "do": [
+      {
+       "do": "point",
+       "at": "चुनो",
+       "dur": 9,
+       "dir": "forward"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -0.9,
+      0,
+      -12.6
+     ],
+     "face": [
+      0.6,
+      -9.5
+     ],
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       4.8,
+       -17
+      ],
+      "look": [
+       0.3,
+       3.9,
+       -9.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.8,
+       4.7,
+       -16.2
+      ],
+      "look": [
+       0.3,
+       3.9,
+       -9.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "छीन"
+    },
+    {
+     "punch": 0.12,
+     "at": "चुनो"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "लाला जी ने",
+    "डिब्बे *छीन* लिए",
+    "बोले *चुनो*"
+   ]
+  },
+  {
+   "props": [
+    {
+     "type": "jar",
+     "at": [
+      -1.0,
+      0,
+      -12
+     ],
+     "name": "मोनू",
+     "years": 60,
+     "light": 3,
+     "anim": [
+      {
+       "do": "glow",
+       "at": "गरम",
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "type": "jar",
+     "at": [
+      1.0,
+      0,
+      -12
+     ],
+     "name": "बबलू",
+     "years": 70,
+     "sig": "नानी",
+     "light": 1.5,
+     "anim": [
+      {
+       "do": "flicker",
+       "at": "ठंडा",
+       "dur": 9
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.8,
+       -7.4
+      ],
+      "look": [
+       0,
+       0.9,
+       -12
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       3.6,
+       -8.0
+      ],
+      "look": [
+       0,
+       0.9,
+       -12
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sparkle": [
+      -1,
+      1.4,
+      -12
+     ],
+     "at": "गरम"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "मोनू का डिब्बा *गरम* था",
+    "मेरा *ठंडा* पड़ रहा था"
+   ]
+  },
+  {
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -12.6
+     ],
+     "face": [
+      0,
+      -7
+     ],
+     "expr": "angry"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.5,
+       4.7,
+       -4.8
+      ],
+      "look": [
+       0,
+       4.1,
+       -12.6
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       -0.5,
+       4.7,
+       -5.6
+      ],
+      "look": [
+       0,
+       4.1,
+       -12.6
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.1,
+     "at": "चुन"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "तो मैंने *चुन लिया*"
+   ]
+  },
+  {
+   "cast": {
+    "lala": {
+     "at": [
+      1.05,
+      0,
+      -12
+     ],
+     "face": [
+      -5,
+      -12
+     ],
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "लात+0.08"
+      },
+      {
+       "do": "pose",
+       "at": "लात+0.08",
+       "dur": 9,
+       "pose": {
+        "up": [
+         0.75,
+         0,
+         0
+        ],
+        "neck": [
+         -0.35,
+         0,
+         0
+        ],
+        "aL": [
+         -0.5,
+         0,
+         0.2
+        ],
+        "aR": [
+         -0.5,
+         0,
+         -0.2
+        ]
+       }
+      },
+      {
+       "do": "slide",
+       "to": [
+        2.0,
+        0,
+        -12
+       ],
+       "at": "लात+0.08",
+       "dur": 0.35,
+       "face": [
+        -5,
+        -12
+       ]
+      },
+      {
+       "do": "tremble",
+       "at": "लात+0.4",
+       "dur": 9
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.15,
+      0,
+      -12
+     ],
+     "face": [
+      5,
+      -12
+     ],
+     "expr": "angry",
+     "do": [
+      {
+       "do": "pose",
+       "at": "लात-0.35",
+       "dur": 0.3,
+       "pose": {
+        "lR": 0.7,
+        "up": [
+         0.15,
+         0,
+         0
+        ],
+        "aL": [
+         -0.4,
+         0,
+         0.3
+        ],
+        "aR": [
+         0.5,
+         0,
+         -0.3
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": "लात-0.05",
+       "dur": 0.55,
+       "pose": {
+        "lR": -1.75,
+        "up": [
+         -0.35,
+         0,
+         0
+        ],
+        "aL": [
+         -0.9,
+         0,
+         0.9
+        ],
+        "aR": [
+         -0.9,
+         0,
+         -0.9
+        ],
+        "neck": [
+         0.2,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       3.4,
+       -2.6
+      ],
+      "look": [
+       0.2,
+       2.7,
+       -12
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       0.2,
+       3.4,
+       -3.2
+      ],
+      "look": [
+       0.2,
+       2.7,
+       -12
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": "400",
+     "style": "banner",
+     "at": "400",
+     "dur": 1.0,
+     "size": 118,
+     "bg": "#ffd21f",
+     "color": "#111"
+    },
+    {
+     "sfx": "thud",
+     "at": "लात+0.05"
+    },
+    {
+     "shake": 0.16,
+     "at": "लात+0.05"
+    },
+    {
+     "burst": [
+      0.3,
+      2.2,
+      -12
+     ],
+     "at": "लात+0.05"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "*400 साल* के आदमी को",
+    "वहीं *लात मारी*"
+   ]
+  },
+  {
+   "cast": {
+    "lala": {
+     "at": [
+      0,
+      0,
+      -10.2
+     ],
+     "face": "front",
+     "expr": "cry",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 9,
+       "pose": {
+        "up": [
+         0.55,
+         0,
+         0
+        ],
+        "aL": [
+         -0.2,
+         0,
+         0.1
+        ],
+        "aR": [
+         -0.2,
+         0,
+         -0.1
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.1000000000000005,
+       -2.3999999999999995
+      ],
+      "look": [
+       0,
+       3.4999999999999996,
+       -10.2
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.1000000000000005,
+       -3.1999999999999993
+      ],
+      "look": [
+       0,
+       3.4999999999999996,
+       -10.2
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "lala",
+     "at": "दुखता"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "जहाँ सबसे ज़्यादा",
+    "*दुखता* है"
+   ]
+  },
+  {
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -13.4
+     ],
+     "face": "front",
+     "expr": "happy",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ],
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0,
+        0,
+        6
+       ],
+       "at": "बाहर-0.2",
+       "dur": 1.6,
+       "face": "front"
+      }
+     ]
+    },
+    "lala": {
+     "at": [
+      0,
+      0,
+      -16
+     ],
+     "face": "front",
+     "expr": "dizzy",
+     "base": "sit",
+     "seat": 0.6
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       5,
+       -2
+      ],
+      "look": [
+       0,
+       3.4,
+       -12
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.2,
+       5,
+       -2
+      ],
+      "look": [
+       0,
+       3.4,
+       -6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "बाहर"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "*दोनों डिब्बे* उठाए",
+    "और *बाहर*"
+   ]
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "sus"
+    },
+    "me": {
+     "at": [
+      2.4,
+      0,
+      1.0
+     ],
+     "face": [
+      -1.2,
+      4.2
+     ],
+     "expr": "shock",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ],
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        2.3,
+        0,
+        4.4
+       ],
+       "at": 0,
+       "dur": 0.5,
+       "face": [
+        -1.2,
+        4.2
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       4.8,
+       15
+      ],
+      "look": [
+       0,
+       3.2,
+       3
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       4.6,
+       13
+      ],
+      "look": [
+       0,
+       3.2,
+       3
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sparkle": [
+      -1.2,
+      0.4,
+      4.4
+     ],
+     "at": "चप्पल"
+    }
+   ],
+   "lines": [
+    "गली में *नानी* खड़ी थीं",
+    "*शॉल* और *चप्पल* में"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "angry"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.2,
+       4.4,
+       10
+      ],
+      "look": [
+       -1.2,
+       3.8,
+       4.2
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       -3.8,
+       4.4,
+       9.2
+      ],
+      "look": [
+       -1.2,
+       3.8,
+       4.2
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "exclaim",
+     "on": "nani",
+     "at": "नहीं"
+    }
+   ],
+   "lines": [
+    "वो नानी जो कभी",
+    "इस दुकान के *सामने से भी*",
+    "*नहीं* गुज़रतीं"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    },
+    {
+     "type": "wheelchair",
+     "at": [
+      9,
+      0,
+      3.6
+     ],
+     "yaw": -90,
+     "color": "#1f6fbf",
+     "move": {
+      "to": [
+       5.6,
+       0,
+       3.8
+      ],
+      "at": 0.2,
+      "dur": 2.4,
+      "ease": "out"
+     }
+    }
+   ],
+   "cast": {
+    "monu_old": {
+     "at": [
+      9,
+      0,
+      3.6
+     ],
+     "face": "left",
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        5.6,
+        0,
+        3.8
+       ],
+       "at": 0.2,
+       "dur": 2.4,
+       "face": "left"
+      }
+     ]
+    },
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "sus"
+    },
+    "me": {
+     "at": [
+      2.3,
+      0,
+      4.4
+     ],
+     "face": "right",
+     "expr": "shock",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       5,
+       16
+      ],
+      "look": [
+       2.5,
+       3,
+       3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.5,
+       4.8,
+       14
+      ],
+      "look": [
+       1.8,
+       3,
+       3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh_long",
+     "at": 0.3
+    },
+    {
+     "punch": 0.1,
+     "at": "डायनासोर"
+    }
+   ],
+   "lines": [
+    "पीछे *बैटरी वाली*",
+    "*व्हीलचेयर* पर मोनू आया",
+    "अब भी *डायनासोर* पजामे में"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "sus"
+    },
+    "me": {
+     "at": [
+      2.3,
+      0,
+      4.4
+     ],
+     "face": "front",
+     "expr": "scared",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       15
+      ],
+      "look": [
+       0,
+       3.2,
+       3
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       14
+      ],
+      "look": [
+       0,
+       3.2,
+       3
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": " ",
+     "at": "बुझ",
+     "dur": 0.6,
+     "bg": "#000"
+    },
+    {
+     "sfx": "thud",
+     "at": "बुझ"
+    }
+   ],
+   "lines": [
+    "फिर *बत्तियाँ बुझ* गईं"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "sus"
+    },
+    "lala": {
+     "at": [
+      0.3,
+      0,
+      2.4
+     ],
+     "face": [
+      -1.2,
+      8
+     ],
+     "expr": "evil"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.6,
+       4.7,
+       14.5
+      ],
+      "look": [
+       -0.4,
+       4.1,
+       3.0
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       -2.4,
+       4.6,
+       13.4
+      ],
+      "look": [
+       -0.4,
+       4.2,
+       3.0
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "ठीक"
+    }
+   ],
+   "lines": [
+    "और *लाला जी*",
+    "नानी के *ठीक पीछे*",
+    "खड़े थे"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "sad",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 9
+      },
+      {
+       "do": "point",
+       "at": "पिताजी",
+       "dur": 9,
+       "dir": "back"
+      }
+     ]
+    },
+    "lala": {
+     "at": [
+      0.3,
+      0,
+      2.4
+     ],
+     "face": [
+      -1.2,
+      6
+     ],
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.2,
+       4.6000000000000005,
+       12.0
+      ],
+      "look": [
+       -1.2,
+       3.9999999999999996,
+       4.2
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       -1.2,
+       4.6000000000000005,
+       11.2
+      ],
+      "look": [
+       -1.2,
+       3.9999999999999996,
+       4.2
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "रुको!",
+     "on": "nani",
+     "at": "रुको",
+     "dur": 0.9
+    }
+   ],
+   "lines": [
+    "नानी बोलीं *रुको*",
+    "ये मेरे *पिताजी* हैं"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      1.5,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "shock",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       4.7,
+       12.0
+      ],
+      "look": [
+       1.5,
+       4.1,
+       4.2
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       1.5,
+       4.7,
+       11.2
+      ],
+      "look": [
+       1.5,
+       4.1,
+       4.2
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.12,
+     "at": "परनाना"
+    },
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": "लात"
+    }
+   ],
+   "lines": [
+    "यानी मैंने अभी",
+    "अपने *परनाना* को",
+    "*लात मारी* थी"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "mood": "sunset",
+   "props": [
+    {
+     "type": "alarm",
+     "at": [
+      -2.6,
+      2.75,
+      -1.1
+     ]
+    },
+    {
+     "type": "alarm",
+     "at": [
+      -1.2,
+      2.75,
+      -1.1
+     ]
+    },
+    {
+     "type": "alarm",
+     "at": [
+      1.2,
+      2.75,
+      -1.1
+     ]
+    },
+    {
+     "type": "alarm",
+     "at": [
+      2.6,
+      2.75,
+      -1.1
+     ]
+    }
+   ],
+   "cast": {
+    "lala": {
+     "at": [
+      0,
+      0,
+      -3
+     ],
+     "face": "front",
+     "expr": "happy",
+     "do": [
+      {
+       "do": "think",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       6
+      ],
+      "look": [
+       0,
+       3.6,
+       -2.4
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       5
+      ],
+      "look": [
+       0,
+       3.6,
+       -2.4
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": "400 साल पहले",
+     "style": "banner",
+     "at": "400",
+     "dur": 1.4,
+     "size": 96,
+     "bg": "#ffd21f",
+     "color": "#111"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": false
+   },
+   "lines": [
+    "*400 साल* पहले",
+    "वो *घड़ी* बनाते थे"
+   ]
+  },
+  {
+   "cast": {
+    "lala": {
+     "at": [
+      0,
+      0,
+      -3
+     ],
+     "face": "front",
+     "expr": "evil",
+     "hold": {
+      "type": "glowbit"
+     },
+     "do": [
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "alarm",
+     "at": [
+      -2.6,
+      2.75,
+      -1.1
+     ]
+    },
+    {
+     "type": "alarm",
+     "at": [
+      -1.2,
+      2.75,
+      -1.1
+     ]
+    },
+    {
+     "type": "alarm",
+     "at": [
+      1.2,
+      2.75,
+      -1.1
+     ]
+    },
+    {
+     "type": "alarm",
+     "at": [
+      2.6,
+      2.75,
+      -1.1
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.9,
+       5.0
+      ],
+      "look": [
+       0,
+       3.9,
+       -3
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       4.2
+      ],
+      "look": [
+       0,
+       3.9,
+       -3
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "sparkle": [
+      0,
+      4.2,
+      -2.6
+     ],
+     "at": "वक़्त"
+    }
+   ],
+   "set": "dukaan",
+   "setOpts": {
+    "dark": true
+   },
+   "mood": "night",
+   "lines": [
+    "फिर उन्होंने",
+    "*वक़्त खाना* सीख लिया"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "setOpts": {},
+   "mood": "night",
+   "cast": {
+    "nani": {
+     "at": [
+      -1.4,
+      0,
+      1.0
+     ],
+     "face": "front",
+     "expr": "scared",
+     "hold": {
+      "type": "ball",
+      "color": "#ffe7b8"
+     }
+    },
+    "lala": {
+     "at": [
+      1.8,
+      0,
+      -0.4
+     ],
+     "face": [
+      -1.4,
+      1.0
+     ],
+     "expr": "evil",
+     "hold": {
+      "type": "jar",
+      "name": "बबलू",
+      "years": 80,
+      "scale": 0.55,
+      "light": 4
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.2,
+       15
+      ],
+      "look": [
+       0.2,
+       3.3,
+       0.2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.0,
+       13.6
+      ],
+      "look": [
+       0.2,
+       3.3,
+       0.2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": "80 साल",
+     "style": "banner",
+     "at": "80",
+     "dur": 1.2,
+     "size": 118,
+     "bg": "#ffd21f",
+     "color": "#111"
+    }
+   ],
+   "lines": [
+    "मेरे *पैदा होते ही*",
+    "वो मेरे पूरे",
+    "*80 साल* लेने आए थे"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "setOpts": {},
+   "mood": "night",
+   "cast": {
+    "nani": {
+     "at": [
+      -1.4,
+      0,
+      1.0
+     ],
+     "face": [
+      1.8,
+      -0.4
+     ],
+     "expr": "sad",
+     "hold": {
+      "type": "paper",
+      "text": "70",
+      "color": "#c0182a"
+     },
+     "do": [
+      {
+       "do": "point",
+       "at": "दस्तख़त",
+       "dur": 1.0,
+       "dir": "forward"
+      }
+     ]
+    },
+    "lala": {
+     "at": [
+      1.8,
+      0,
+      -0.4
+     ],
+     "face": [
+      -1.4,
+      1.0
+     ],
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.2,
+       15
+      ],
+      "look": [
+       0.2,
+       3.3,
+       0.2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.0,
+       13.6
+      ],
+      "look": [
+       0.2,
+       3.3,
+       0.2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": "70",
+     "style": "banner",
+     "at": "70",
+     "dur": 1.0,
+     "size": 118,
+     "bg": "#ffd21f",
+     "color": "#111"
+    }
+   ],
+   "lines": [
+    "नानी ने *70* पर",
+    "*दस्तख़त* किए"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "setOpts": {},
+   "mood": "night",
+   "cast": {
+    "me_small": {
+     "at": [
+      0,
+      0,
+      1.5
+     ],
+     "face": "front",
+     "expr": "happy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.5,
+       9.3
+      ],
+      "look": [
+       0,
+       3.8999999999999995,
+       1.5
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.5,
+       8.5
+      ],
+      "look": [
+       0,
+       3.8999999999999995,
+       1.5
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": "10",
+     "style": "banner",
+     "at": "10",
+     "dur": 1.0,
+     "size": 118,
+     "bg": "#ffd21f",
+     "color": "#111"
+    },
+    {
+     "sparkle": [
+      0,
+      5.0,
+      1.5
+     ],
+     "at": "सफ़ेद"
+    },
+    {
+     "glint": [
+      0.2,
+      5.1,
+      1.5
+     ],
+     "at": "बाल"
+    }
+   ],
+   "lines": [
+    "ताकि मुझे",
+    "*10* तो मिलें",
+    "वही मेरा",
+    "*सफ़ेद बाल* है"
+   ]
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "lala": {
+     "at": [
+      -3.0,
+      0,
+      3.6
+     ],
+     "face": "front",
+     "expr": "evil",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "scared"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.6,
+       4.9,
+       11.5
+      ],
+      "look": [
+       -2.4,
+       4.0,
+       3.6
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       -2.6,
+       4.8,
+       10.5
+      ],
+      "look": [
+       -2.4,
+       4.0,
+       3.6
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "लाला जी बोले",
+    "*एक डिब्बा* बाहर गया"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "lala": {
+     "at": [
+      -3.0,
+      0,
+      3.6
+     ],
+     "face": "front",
+     "expr": "evil",
+     "do": [
+      {
+       "do": "point",
+       "at": "अंदर",
+       "dur": 9,
+       "dir": "back"
+      }
+     ]
+    },
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "scared"
+    },
+    "me": {
+     "at": [
+      1.6,
+      0,
+      4.4
+     ],
+     "face": [
+      -1.2,
+      4.2
+     ],
+     "expr": "scared",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       5.2,
+       14
+      ],
+      "look": [
+       0,
+       3.4,
+       3
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.0,
+       12.6
+      ],
+      "look": [
+       0,
+       3.4,
+       3
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "तो किसी को",
+    "*अंदर* आना पड़ेगा"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "lala": {
+     "at": [
+      -3.0,
+      0,
+      3.6
+     ],
+     "face": "front",
+     "expr": "evil",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        0,
+        0,
+        -4.6
+       ],
+       "at": "अंधेरे-0.4",
+       "dur": 0.9,
+       "face": "front"
+      },
+      {
+       "do": "hide",
+       "at": "अंधेरे+0.6"
+      }
+     ]
+    },
+    "nani": {
+     "at": [
+      -1.2,
+      0,
+      4.2
+     ],
+     "face": "front",
+     "expr": "shock",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        0,
+        0,
+        -3.6
+       ],
+       "at": "अंधेरे-0.35",
+       "dur": 0.9,
+       "face": "front"
+      },
+      {
+       "do": "hide",
+       "at": "अंधेरे+0.6"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      1.6,
+      0,
+      4.4
+     ],
+     "face": [
+      -1.2,
+      4.2
+     ],
+     "expr": "shock",
+     "hold": [
+      {
+       "type": "jar",
+       "name": "मोनू",
+       "years": 60,
+       "scale": 0.55,
+       "light": 6
+      },
+      {
+       "type": "jar",
+       "name": "बबलू",
+       "years": 70,
+       "scale": 0.55,
+       "sig": "नानी",
+       "light": 4,
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5,
+       15
+      ],
+      "look": [
+       0,
+       3.2,
+       1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.8,
+       14
+      ],
+      "look": [
+       0,
+       3.2,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh_long",
+     "at": "अंधेरे-0.4"
+    },
+    {
+     "shake": 0.12,
+     "at": "अंधेरे"
+    }
+   ],
+   "lines": [
+    "और उन्होंने *नानी* को",
+    "*अंधेरे* में खींच लिया"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    },
+    {
+     "type": "chappal",
+     "at": [
+      -1.2,
+      0,
+      1.6
+     ],
+     "yaw": 25,
+     "color": "#7a4426"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.9,
+       3.0,
+       5.2
+      ],
+      "look": [
+       -1.2,
+       0.05,
+       1.6
+      ],
+      "fov": 36
+     },
+     "to": {
+      "pos": [
+       -1.0,
+       2.6,
+       4.6
+      ],
+      "look": [
+       -1.2,
+       0.05,
+       1.6
+      ],
+      "fov": 36
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "pop_small",
+     "at": 0.2,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "मेरे हाथ में बस"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    },
+    {
+     "type": "chappal",
+     "at": [
+      0,
+      3.45,
+      5.15
+     ],
+     "yaw": 0,
+     "color": "#7a4426",
+     "scale": 1.25
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "face": "front",
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 9,
+       "pose": {
+        "aR": [
+         -1.2,
+         0.3,
+         0
+        ],
+        "aL": [
+         -1.2,
+         -0.3,
+         0
+        ],
+        "neck": [
+         0.3,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.6,
+       10.6
+      ],
+      "look": [
+       0,
+       3.35,
+       4.6
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.5,
+       9.8
+      ],
+      "look": [
+       0,
+       3.35,
+       4.6
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "glint": [
+      0.3,
+      2.6,
+      5.0
+     ],
+     "at": "चप्पल"
+    }
+   ],
+   "lines": [
+    "नानी की *चप्पल* रह गई"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "set": "bedroom",
+   "setOpts": {},
+   "mood": "vivid",
+   "cast": {
+    "monu_old": {
+     "spot": "bed",
+     "base": "sit",
+     "seat": 1.62,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.8,
+       4.6,
+       6.5
+      ],
+      "look": [
+       -2.5,
+       3.3,
+       -3
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -2.0,
+       4.4,
+       5.2
+      ],
+      "look": [
+       -2.5,
+       3.3,
+       -3
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": "2 हफ़्ते",
+     "style": "banner",
+     "at": "2",
+     "dur": 1.2,
+     "size": 110,
+     "bg": "#e0242b",
+     "color": "#fff"
+    }
+   ],
+   "lines": [
+    "मोनू के पास",
+    "*2 हफ़्ते* बचे हैं"
+   ]
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "face": "front",
+     "expr": "nervous",
+     "hold": {
+      "type": "jar",
+      "name": "मोनू",
+      "years": 60,
+      "scale": 0.55,
+      "light": 6
+     },
+     "do": [
+      {
+       "do": "think",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       4.7,
+       11.8
+      ],
+      "look": [
+       0,
+       4.1,
+       4
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.7,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       4
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "lines": [
+    "उसे उसके साल *लौटाऊँ*"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "face": "front",
+     "expr": "sad",
+     "hold": {
+      "type": "jar",
+      "name": "बबलू",
+      "years": 70,
+      "scale": 0.55,
+      "sig": "नानी",
+      "light": 4
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.5,
+       4.7,
+       11.8
+      ],
+      "look": [
+       0,
+       4.1,
+       4
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       -0.5,
+       4.7,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       4
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "me",
+     "at": "नानी"
+    }
+   ],
+   "lines": [
+    "या दोनों डिब्बे",
+    "*नानी के लिए*",
+    "बचाकर रखूँ"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  },
+  {
+   "props": [
+    {
+     "type": "shopfront",
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "text": "लाला जी की दुकान",
+     "lamp": 6
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "face": "front",
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": "कमेंट",
+       "dur": 1.2,
+       "dir": "forward"
+      },
+      {
+       "do": "wave",
+       "at": "सब्सक्राइब",
+       "dur": 1.0
+      }
+     ]
+    },
+    "lala": {
+     "at": [
+      0,
+      0,
+      -1.6
+     ],
+     "face": "front",
+     "expr": "evil"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4,
+       15.5
+      ],
+      "look": [
+       0,
+       3.1,
+       4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       4.3,
+       14.2
+      ],
+      "look": [
+       0,
+       3.1,
+       4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.12,
+     "at": "गिन"
+    }
+   ],
+   "lines": [
+    "*कमेंट* में बताओ",
+    "लाइक और *सब्सक्राइब* कर दो",
+    "इससे पहले कि",
+    "*लाला जी* तुम्हारे साल",
+    "*गिन लें*"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "bunting": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   },
+   "mood": "night"
+  }
+ ]
+}
