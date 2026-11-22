@@ -131,11 +131,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -215,9 +215,9 @@
    },
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "हर चीज़ की कीमत है",
     "तुम्हारी *उम्र के साल*"
@@ -295,9 +295,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "और आज रात",
     "मेरे हाथ में *दो डिब्बे* थे",
@@ -385,9 +385,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "मैं *दोनों* लेकर *भागा*"
    ]
@@ -478,9 +478,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "*10 सेकंड* भागा"
    ]
@@ -553,9 +553,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "पर दरवाज़ा अब भी",
     "*10 कदम* दूर था"
@@ -656,9 +656,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "लाला जी ने",
     "डिब्बे *छीन* लिए",
@@ -747,9 +747,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "मोनू का डिब्बा *गरम* था",
     "मेरा *ठंडा* पड़ रहा था"
@@ -808,9 +808,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "तो मैंने *चुन लिया*"
    ]
@@ -1006,9 +1006,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "*400 साल* के आदमी को",
     "वहीं *लात मारी*"
@@ -1094,9 +1094,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "जहाँ सबसे ज़्यादा",
     "*दुखता* है"
@@ -1194,9 +1194,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "*दोनों डिब्बे* उठाए",
     "और *बाहर*"
@@ -1320,11 +1320,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -1396,11 +1396,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -1546,11 +1546,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -1652,11 +1652,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -1739,11 +1739,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -1840,11 +1840,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -1938,11 +1938,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "mood": "sunset",
@@ -2146,9 +2146,9 @@
    ],
    "set": "dukaan",
    "setOpts": {
-    "dark": true
+    "dark": false
    },
-   "mood": "night",
+   "mood": "glownight",
    "lines": [
     "फिर उन्होंने",
     "*वक़्त खाना* सीख लिया"
@@ -2156,8 +2156,11 @@
   },
   {
    "set": "bedroom",
-   "setOpts": {},
-   "mood": "night",
+   "setOpts": {
+    "wall": "#4a5f9a",
+    "trim": "#c8cde0"
+   },
+   "mood": "glownight",
    "cast": {
     "nani": {
      "at": [
@@ -2241,8 +2244,11 @@
   },
   {
    "set": "bedroom",
-   "setOpts": {},
-   "mood": "night",
+   "setOpts": {
+    "wall": "#4a5f9a",
+    "trim": "#c8cde0"
+   },
+   "mood": "glownight",
    "cast": {
     "nani": {
      "at": [
@@ -2330,8 +2336,11 @@
   },
   {
    "set": "bedroom",
-   "setOpts": {},
-   "mood": "night",
+   "setOpts": {
+    "wall": "#4a5f9a",
+    "trim": "#c8cde0"
+   },
+   "mood": "glownight",
    "cast": {
     "me_small": {
      "at": [
@@ -2485,11 +2494,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -2600,11 +2609,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -2751,11 +2760,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -2824,11 +2833,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -2936,11 +2945,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "set": "bedroom",
@@ -3082,11 +3091,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -3166,11 +3175,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   },
   {
    "props": [
@@ -3265,11 +3274,11 @@
    "setOpts": {
     "charpai": 0,
     "bunting": false,
-    "ground": "#7cc451",
-    "lane": "#c7c9cf",
-    "drain": "#8e9199"
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#454a60"
    },
-   "mood": "night"
+   "mood": "glownight"
   }
  ]
 }
