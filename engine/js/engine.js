@@ -450,6 +450,8 @@ const MOODS = {
   morning: { top: '#2a6fe0', hor: '#ffd9a8', bot: '#f0c090', fog: ['#ffe0b8', 80, 320], hemi: ['#ffe8cc', '#6a5a48', .5], sun: ['#ffe2b0', 5.6, [18, 22, 14]], stars: 0, clouds: 1, bloom: [.3, .9], exp: 1.02 },
   sunrise: { top: '#3a4aa0', hor: '#ffb27a', bot: '#ff9a70', fog: ['#ffc8a0', 70, 300], hemi: ['#ffd8c0', '#5a4858', 1.2], sun: ['#ffd090', 3.6, [6, 7, -24]], stars: 0, clouds: 1, bloom: [.55, .8], exp: 1.08 },
   townnight: { top: '#081236', hor: '#34519e', bot: '#16245a', fog: ['#22346e', 70, 300], hemi: ['#7d93e0', '#1c1c34', 1.35], sun: ['#a8b8ff', .9, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.5, .82], exp: 1.08 },
+  // glownight: readable night - warm-neutral fill + a front key that follows the camera so faces never go black
+  glownight: { top: '#0a1540', hor: '#3a5aa8', bot: '#1a2a60', fog: ['#22346e', 60, 280], hemi: ['#c8d4ff', '#2a2840', 1.0], sun: ['#ffe8c8', .9, [6, 22, 26]], stars: 1, clouds: 0, bloom: [.3, .9], exp: 1.0 },
   night: { top: '#010208', hor: '#0a1636', bot: '#050b1e', fog: ['#060c22', 30, 200], hemi: ['#2a3f8a', '#0a0d18', .9], sun: ['#7f9cff', .55, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.55, .72], exp: 1.05 },
 };
 function setMood(mood, set) {
@@ -459,11 +461,12 @@ function setMood(mood, set) {
   scene.fog.color.set(m.fog[0]); scene.fog.near = m.fog[1]; scene.fog.far = m.fog[2];
   hemi.color.set(m.hemi[0]); hemi.groundColor.set(m.hemi[1]); hemi.intensity = m.hemi[2] * (set.interior ? .8 : 1);
   sun.color.set(m.sun[0]); sun.intensity = m.sun[1] * (set.interior ? .55 : 1); curSunDir = V(...m.sun[2]).normalize();
-  stars.visible = !!m.stars && !set.noSky; moon.visible = (mood === 'night' || mood === 'mcnight' || mood === 'firenight' || mood === 'townnight') && !set.noSky; clouds.visible = !!m.clouds && !set.noSky; clouds.userData.mat.emissive.set(mood === 'sunset' ? '#ffb090' : '#dfe9ff');
+  stars.visible = !!m.stars && !set.noSky; moon.visible = (mood === 'night' || mood === 'glownight' || mood === 'mcnight' || mood === 'firenight' || mood === 'townnight') && !set.noSky; clouds.visible = !!m.clouds && !set.noSky; clouds.userData.mat.emissive.set(mood === 'sunset' ? '#ffb090' : '#dfe9ff');
   sky.visible = !set.noSky; scene.fog.far = set.noSky ? 2000 : m.fog[2]; scene.background = set.noSky ? null : null;
   bloom.strength = m.bloom[0]; bloom.threshold = m.bloom[1]; renderer.toneMappingExposure = m.exp;
   camLight.intensity = mood === 'night' || mood === 'firenight' ? (set.interior ? 5 : 7) : 0;
-  const nl = set.nightLight; if ((mood === 'night' || mood === 'firenight') && nl) { nightFill.position.set(...nl.pos); nightFill.color.set(nl.color); nightFill.intensity = nl.intensity; } else nightFill.intensity = 0;
+  if (mood === 'glownight') { camLight.color.set('#fff0dc'); camLight.intensity = set.interior ? 5 : 7; } else camLight.color.set('#9fb4ff');
+  const nl = set.nightLight; if ((mood === 'night' || mood === 'firenight' || mood === 'glownight') && nl) { nightFill.position.set(...nl.pos); nightFill.color.set(nl.color); nightFill.intensity = nl.intensity; } else nightFill.intensity = 0;
   if (/^mc(night|cave)$/.test(mood)) camLight.intensity = set.interior ? 10 : 8;
   set.setMood?.(mood === 'firenight' ? 'night' : mood);
 }
