@@ -1,0 +1,2370 @@
+{
+ "title": "Machine Ki Parchi",
+ "logline": "A machine jails kids for crimes they haven't done yet. Minecraft Town style, loops back to the start.",
+ "fps": 30,
+ "tail": 0.05,
+ "style": {
+  "look": "voxel",
+  "caption": {
+   "mode": "pixel",
+   "px": 7,
+   "y": 0.68,
+   "x": 0.47,
+   "maxW": 0.74
+  },
+  "saturate": 1.18,
+  "contrast": 1.08,
+  "vignette": 0.38
+ },
+ "cast": {
+  "hero": {
+   "preset": "boy",
+   "shirt": "#f2efe4",
+   "shirtStyle": "kurta",
+   "accent": "#d9a62a",
+   "pants": "#f2f2f2",
+   "shoes": "#6b3a1e",
+   "hairColor": "#2a1a0e"
+  },
+  "heroP": {
+   "preset": "prisoner",
+   "skin": "#e0a878",
+   "hairColor": "#2a1a0e"
+  },
+  "heroT": {
+   "preset": "prisoner",
+   "skin": "#e0a878",
+   "hairColor": "#2a1a0e",
+   "mooch": "#2a1a0e"
+  },
+  "heroA": {
+   "preset": "prisoner",
+   "skin": "#e0a878",
+   "hairColor": "#2a1a0e",
+   "beard": "#2a1a0e"
+  },
+  "heroO": {
+   "preset": "prisoner",
+   "skin": "#d9a072",
+   "hairColor": "#8a8a8a",
+   "beard": "#9a9a9a"
+  },
+  "tinku": {
+   "preset": "prisoner",
+   "skin": "#8a5a36",
+   "hair": "spiky",
+   "hairColor": "#1b120c"
+  },
+  "tinkuA": {
+   "preset": "prisoner",
+   "skin": "#8a5a36",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "beard": "#1b120c",
+   "backpack": "#6b4a2a"
+  },
+  "k1": {
+   "preset": "boy",
+   "shirt": "#5a8ac8",
+   "shirtStyle": "kurta",
+   "accent": "#f2f2f2",
+   "pants": "#f2f2f2",
+   "shoes": "#6b3a1e",
+   "skin": "#c98d5e"
+  },
+  "k2": {
+   "preset": "girl",
+   "shirt": "#e85a9a",
+   "shirtStyle": "kurta",
+   "accent": "#ffd21f",
+   "pants": "#e85a9a",
+   "shoes": "#6b3a1e",
+   "skin": "#b97a4a",
+   "bindi": "#c40018"
+  },
+  "k3": {
+   "preset": "boy",
+   "shirt": "#2fae5a",
+   "shirtStyle": "kurta",
+   "accent": "#f2f2f2",
+   "pants": "#f2f2f2",
+   "shoes": "#6b3a1e",
+   "skin": "#8a5a36",
+   "hair": "spiky"
+  },
+  "k4": {
+   "preset": "girl",
+   "shirt": "#f2a51a",
+   "shirtStyle": "kurta",
+   "accent": "#d8261e",
+   "pants": "#f2a51a",
+   "shoes": "#6b3a1e",
+   "skin": "#d9a072"
+  },
+  "k5": {
+   "preset": "boy",
+   "shirt": "#8e44d6",
+   "shirtStyle": "kurta",
+   "accent": "#f2f2f2",
+   "pants": "#f2f2f2",
+   "shoes": "#6b3a1e",
+   "skin": "#c98d5e"
+  },
+  "guard1": {
+   "preset": "guard"
+  },
+  "guard2": {
+   "preset": "guard",
+   "skin": "#8a5a36",
+   "mooch": false
+  },
+  "sentry": {
+   "preset": "guard",
+   "skin": "#c98d5e",
+   "mooch": "#3a2a1a"
+  },
+  "p1": {
+   "preset": "prisoner",
+   "skin": "#b97a4a"
+  },
+  "p2": {
+   "preset": "prisoner",
+   "skin": "#8a5a36",
+   "hair": "bald"
+  },
+  "p3": {
+   "preset": "prisoner",
+   "skin": "#d9a072",
+   "mooch": "#1b120c"
+  },
+  "p4": {
+   "preset": "prisoner",
+   "skin": "#c98d5e",
+   "hair": "spiky"
+  },
+  "p5": {
+   "preset": "prisoner",
+   "skin": "#a86b42",
+   "beard": "#1b120c"
+  },
+  "p6": {
+   "preset": "prisoner",
+   "skin": "#e0a878"
+  },
+  "p7": {
+   "preset": "prisoner",
+   "skin": "#8a5a36",
+   "mooch": "#1b120c"
+  },
+  "p8": {
+   "preset": "prisoner",
+   "skin": "#b97a4a",
+   "hair": "bald",
+   "beard": "#3a3a3a"
+  }
+ },
+ "shots": [
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "k1": {
+     "spot": "pad",
+     "face": [
+      1.5,
+      -24
+     ],
+     "expr": "nervous"
+    },
+    "hero": {
+     "spot": "q1",
+     "face": [
+      1.5,
+      -24
+     ],
+     "expr": "sus"
+    },
+    "k2": {
+     "spot": "q2",
+     "face": [
+      1.5,
+      -24
+     ]
+    },
+    "k3": {
+     "spot": "q3",
+     "face": [
+      1.5,
+      -24
+     ]
+    },
+    "k4": {
+     "spot": "q4",
+     "face": [
+      1.5,
+      -24
+     ]
+    },
+    "k5": {
+     "spot": "q5",
+     "face": [
+      1.5,
+      -24
+     ]
+    },
+    "guard1": {
+     "spot": "g1",
+     "face": [
+      1.5,
+      0
+     ],
+     "expr": "angry"
+    },
+    "guard2": {
+     "spot": "g2",
+     "face": [
+      1.5,
+      0
+     ],
+     "expr": "angry"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       9,
+       13,
+       24
+      ],
+      "look": [
+       1.5,
+       9.5,
+       -16
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       8,
+       12.6,
+       21
+      ],
+      "look": [
+       1.5,
+       9.5,
+       -16
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "lines": [
+    "Is duniya mein",
+    "tumhe us *jurm* ki"
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "k1": {
+     "spot": "pad",
+     "face": "front",
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "on": "k1",
+    "shot": "medium",
+    "angle": "eye",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "saza milti hai,"
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "hero": {
+     "spot": "q1",
+     "face": "front",
+     "expr": "sus",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "abhi"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "hero",
+    "shot": "medium",
+    "angle": "eye",
+    "from": "front-right",
+    "move": "push",
+    "amount": 0.18
+   },
+   "fx": [
+    {
+     "punch": 0.12,
+     "at": "abhi"
+    }
+   ],
+   "lines": [
+    "jo tumne",
+    "*abhi kiya hi nahi.*"
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "k1": {
+     "spot": "pad",
+     "face": [
+      1.5,
+      -24
+     ],
+     "expr": "nervous"
+    },
+    "hero": {
+     "spot": "q1",
+     "face": [
+      1.5,
+      -24
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       9,
+       6,
+       -1.5
+      ],
+      "look": [
+       1.5,
+       4.6,
+       -11.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       8.4,
+       5.9,
+       -2.6
+      ],
+      "look": [
+       1.5,
+       4.6,
+       -11.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "mc_lvl:12",
+     "on": "k1",
+     "at": 0,
+     "dur": 1.6,
+     "size": 80
+    }
+   ],
+   "lines": [
+    "Baarah saal ka",
+    "hote hi,"
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "k1": {
+     "spot": "pad",
+     "face": [
+      1.5,
+      -24
+     ],
+     "expr": "scared",
+     "do": [
+      {
+       "do": "point",
+       "at": "haath",
+       "dur": 1.5
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       8,
+       6.4,
+       -4.5
+      ],
+      "look": [
+       1.5,
+       3.9,
+       -12.5
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       7.4,
+       6.2,
+       -5.4
+      ],
+      "look": [
+       1.5,
+       3.9,
+       -12.5
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.08,
+     "at": "haath"
+    }
+   ],
+   "lines": [
+    "har bachcha",
+    "*machine* par",
+    "haath rakhta hai."
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6,
+       4.5,
+       8
+      ],
+      "look": [
+       1.5,
+       9,
+       -18
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       5.2,
+       4.8,
+       5
+      ],
+      "look": [
+       1.5,
+       9,
+       -18
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": 0
+    }
+   ],
+   "lines": [
+    "Machine chhaapti hai",
+    "ki tum"
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "k1": {
+     "spot": "pad",
+     "face": "front",
+     "expr": "shock",
+     "hold": {
+      "type": "mc_paper",
+      "text": "BANK LOOTEGA|9 SAAL BAAD",
+      "w": 2.0,
+      "h": 1.2
+     }
+    }
+   },
+   "camera": {
+    "on": "k1",
+    "shot": "cowboy",
+    "angle": "eye",
+    "from": "front",
+    "move": "push",
+    "amount": 0.18,
+    "look": [
+     0,
+     -0.4,
+     0
+    ]
+   },
+   "lines": [
+    "*sabse bura kaam*",
+    "kya karoge,"
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "k1": {
+     "at": [
+      1.5,
+      0,
+      -6
+     ],
+     "face": "front",
+     "expr": "cry",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.5,
+        0,
+        6
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "guard1": {
+     "at": [
+      -1.2,
+      0,
+      -6.5
+     ],
+     "face": "front",
+     "expr": "angry",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.2,
+        0,
+        5.5
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "guard2": {
+     "at": [
+      4.2,
+      0,
+      -6.5
+     ],
+     "face": "front",
+     "expr": "angry",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        4.2,
+        0,
+        5.5
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "k1",
+    "shot": "full",
+    "angle": "eye",
+    "from": "front",
+    "move": "pull",
+    "amount": 0.18
+   },
+   "lines": [
+    "aur tumhe",
+    "*pehle hi* jail",
+    "ho jaati hai."
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {},
+   "props": [
+    {
+     "type": "mc_sign",
+     "text": "GALTIYAN|0",
+     "at": [
+      7,
+      0,
+      -12
+     ],
+     "yaw": -20,
+     "scale": 1.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       12,
+       7,
+       4
+      ],
+      "look": [
+       7,
+       5.5,
+       -12
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       11.2,
+       6.8,
+       1.5
+      ],
+      "look": [
+       7,
+       5.5,
+       -12
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.1,
+     "at": "kabhi"
+    }
+   ],
+   "lines": [
+    "Aur machine",
+    "aaj tak",
+    "*kabhi galat*",
+    "nahi hui."
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "hero": {
+     "spot": "pad",
+     "face": "front",
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.5,
+       5,
+       -1
+      ],
+      "look": [
+       1.5,
+       4.2,
+       -10
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.2,
+       5,
+       -2.2
+      ],
+      "look": [
+       1.5,
+       4.2,
+       -10
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Meri parchi par",
+    "likha tha,"
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "hero": {
+     "spot": "q1",
+     "face": "front",
+     "expr": "shock",
+     "hold": {
+      "type": "mc_paper",
+      "text": "20 SAAL BAAD|SABKO JAIL SE|BHAGAYEGA",
+      "w": 2.0,
+      "h": 1.3
+     }
+    }
+   },
+   "camera": {
+    "on": "hero",
+    "shot": "cowboy",
+    "angle": "eye",
+    "from": "front",
+    "move": "push",
+    "amount": 0.18,
+    "look": [
+     0,
+     -0.4,
+     0
+    ]
+   },
+   "fx": [
+    {
+     "punch": 0.14,
+     "at": "bhagayega"
+    }
+   ],
+   "lines": [
+    "*bees saal baad,*",
+    "sabko jail se",
+    "*bhagayega.*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "hero": {
+     "spot": "c1",
+     "face": "back",
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        -9
+       ],
+       "at": 0,
+       "dur": 2.5
+      }
+     ]
+    },
+    "guard1": {
+     "at": [
+      -3,
+      0,
+      1
+     ],
+     "face": "back",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -3,
+        0,
+        -7
+       ],
+       "at": 0,
+       "dur": 2.5
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3,
+       6,
+       9
+      ],
+      "look": [
+       0,
+       4,
+       -14
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       2.5,
+       5.8,
+       7
+      ],
+      "look": [
+       0,
+       4,
+       -14
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "Mujhe",
+    "*bhool-bhulaiya*",
+    "mein daal diya."
+   ]
+  },
+  {
+   "set": "mc_maze",
+   "mood": "mcday",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       60,
+       30
+      ],
+      "look": [
+       0,
+       0,
+       -6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       95,
+       45
+      ],
+      "look": [
+       0,
+       0,
+       -6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "lines": [
+    "Duniya ki",
+    "sabse badi jail,"
+   ],
+   "cast": {}
+  },
+  {
+   "set": "mc_maze",
+   "mood": "mcday",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       120,
+       52
+      ],
+      "look": [
+       0,
+       0,
+       -6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       135,
+       58
+      ],
+      "look": [
+       0,
+       0,
+       -6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.1,
+     "at": 0
+    }
+   ],
+   "lines": [
+    "*das hazaar*",
+    "kothriyan."
+   ],
+   "cast": {}
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "heroP": {
+     "at": [
+      -1.5,
+      0,
+      -5
+     ],
+     "face": "tinku",
+     "expr": "sad"
+    },
+    "tinku": {
+     "at": [
+      3,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "grin",
+     "do": [
+      {
+       "do": "wave",
+       "at": "Tinku",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": [
+     "heroP",
+     "tinku"
+    ],
+    "shot": "full",
+    "angle": "eye",
+    "from": "front",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "Mere saath tha",
+    "*Tinku.*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "tinku": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "proud",
+     "hold": {
+      "type": "mc_paper",
+      "text": "SCOOTER|CHURAYEGA",
+      "w": 2.0,
+      "h": 1.2
+     }
+    }
+   },
+   "camera": {
+    "on": "tinku",
+    "shot": "cowboy",
+    "angle": "eye",
+    "from": "front",
+    "move": "push",
+    "amount": 0.18,
+    "look": [
+     0,
+     -0.4,
+     0
+    ]
+   },
+   "lines": [
+    "Parchi,",
+    "*scooter churayega.*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "tinku": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "blank",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "chalaya",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "tinku",
+    "shot": "cowboy",
+    "angle": "eye",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "Usne kabhi",
+    "scooter chalaya",
+    "*tak nahi.*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "heroP": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "flex",
+       "at": "sabse",
+       "dur": 1.6,
+       "expr": "proud"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "heroP",
+    "shot": "cowboy",
+    "angle": "low",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.18
+   },
+   "fx": [
+    {
+     "icon": "mc_heart",
+     "on": "heroP",
+     "at": "sabse",
+     "dur": 1.2,
+     "size": 80
+    }
+   ],
+   "lines": [
+    "To maine",
+    "thaan liya,",
+    "main *sabse achha*",
+    "*kaidi* banunga."
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "heroP": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "right",
+     "expr": "happy",
+     "hold": {
+      "type": "mc_mop"
+     },
+     "do": [
+      {
+       "do": "slam",
+       "at": 0,
+       "dur": 1.2,
+       "times": 3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.2,
+       5.4,
+       5
+      ],
+      "look": [
+       1.5,
+       3.9,
+       -5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       3.8,
+       5.3,
+       3.6
+      ],
+      "look": [
+       1.5,
+       3.9,
+       -5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Maine *pochha* lagaya,"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "heroT": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "smile",
+     "hold": {
+      "type": "mc_clothes"
+     }
+    }
+   },
+   "camera": {
+    "on": "heroT",
+    "shot": "cowboy",
+    "angle": "eye",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "*kapde* dhoye,"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "heroA": {
+     "at": [
+      5,
+      0,
+      -8
+     ],
+     "face": "back",
+     "expr": "think",
+     "do": [
+      {
+       "do": "point",
+       "dir": "up",
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "mc_cam",
+     "at": [
+      1.2,
+      8.2,
+      -9
+     ],
+     "yaw": 180
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4,
+       4.5,
+       0
+      ],
+      "look": [
+       0,
+       7,
+       -9
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       3.5,
+       4.3,
+       -1
+      ],
+      "look": [
+       0,
+       7,
+       -9
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "*camere* theek kiye,"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "heroO": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "sus"
+    }
+   },
+   "camera": {
+    "on": "heroO",
+    "shot": "medium",
+    "angle": "eye",
+    "from": "front-right",
+    "move": "push",
+    "amount": 0.18
+   },
+   "fx": [
+    {
+     "icon": "mc_key",
+     "on": "heroO",
+     "at": 0,
+     "dur": 1.6,
+     "size": 90
+    }
+   ],
+   "lines": [
+    "*chaabiyon* ki",
+    "dhool jhaadi."
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "tinkuA": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "happy",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "taarikh",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "tinkuA",
+    "shot": "full",
+    "angle": "eye",
+    "from": "front-right",
+    "move": "push",
+    "amount": 0.18
+   },
+   "fx": [
+    {
+     "icon": "mc_clock",
+     "on": "tinkuA",
+     "at": 0,
+     "dur": 1.4,
+     "size": 80
+    }
+   ],
+   "lines": [
+    "Phir Tinku ki",
+    "*taarikh* aayi."
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "tinkuA": {
+     "at": [
+      1.5,
+      0,
+      -5.4
+     ],
+     "face": "front",
+     "expr": "smile",
+     "base": "sit",
+     "seat": 1.44
+    }
+   },
+   "props": [
+    {
+     "type": "mc_block",
+     "block": "wool:#f07a1a",
+     "s": 0.48,
+     "at": [
+      1.5,
+      0,
+      -6.1
+     ]
+    }
+   ],
+   "camera": {
+    "on": "tinkuA",
+    "shot": "full",
+    "angle": "eye",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "Woh saamaan",
+    "baandhkar",
+    "baitha raha."
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "tinkuA": {
+     "at": [
+      1.5,
+      0,
+      -5.4
+     ],
+     "face": "front",
+     "expr": "sad",
+     "base": "sit",
+     "seat": 1.44,
+     "do": [
+      {
+       "expr": "cry",
+       "at": "badha"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "mc_block",
+     "block": "wool:#f07a1a",
+     "s": 0.48,
+     "at": [
+      1.5,
+      0,
+      -6.1
+     ]
+    }
+   ],
+   "camera": {
+    "on": "tinkuA",
+    "shot": "cowboy",
+    "angle": "eye",
+    "from": "front",
+    "move": "push",
+    "amount": 0.18
+   },
+   "fx": [
+    {
+     "stamp": "SAZA BADHAYI GAYI",
+     "at": "badha"
+    }
+   ],
+   "lines": [
+    "Par saza",
+    "*badha di gayi.*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcindoor",
+   "cast": {
+    "heroA": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "sad",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "koi"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "heroA",
+    "shot": "medium",
+    "angle": "eye",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "Tab samajh aaya,",
+    "yahan se",
+    "*koi bahar nahi*",
+    "jaata."
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3,
+       6,
+       8
+      ],
+      "look": [
+       1.5,
+       9,
+       -18
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.6,
+       6.3,
+       5
+      ],
+      "look": [
+       1.5,
+       9,
+       -18
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.12,
+     "at": "galat"
+    }
+   ],
+   "lines": [
+    "Varna machine",
+    "*galat* ho jaati."
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcnight",
+   "cast": {
+    "heroO": {
+     "at": [
+      1.5,
+      0,
+      -5
+     ],
+     "face": "front",
+     "expr": "evil"
+    }
+   },
+   "camera": {
+    "on": "heroO",
+    "shot": "medium",
+    "angle": "eye",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "Beesve saal ki raat,",
+    "mujhe *sab yaad* tha."
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcnight",
+   "in": "flash",
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       8
+      ],
+      "look": [
+       0,
+       4,
+       -30
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       5,
+       2
+      ],
+      "look": [
+       0,
+       4,
+       -30
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "Har galiyaara,"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcnight",
+   "in": "flash",
+   "cast": {
+    "guard2": {
+     "at": [
+      1.5,
+      0,
+      -9
+     ],
+     "face": "front",
+     "expr": "blank",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.5,
+        0,
+        -3
+       ],
+       "at": 0,
+       "dur": 2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "guard2",
+    "shot": "full",
+    "angle": "eye",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "har santri ki duty,"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcnight",
+   "in": "flash",
+   "cast": {},
+   "props": [
+    {
+     "type": "mc_cam",
+     "broken": true,
+     "at": [
+      1.2,
+      8.2,
+      -9
+     ],
+     "yaw": 180
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3,
+       6,
+       -3
+      ],
+      "look": [
+       1.2,
+       8,
+       -9
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.6,
+       6.2,
+       -4.5
+      ],
+      "look": [
+       1.2,
+       8,
+       -9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "har *toota camera,*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcnight",
+   "in": "flash",
+   "cast": {
+    "heroO": {
+     "spot": "c4",
+     "face": "front",
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "on": "heroO",
+    "shot": "medium",
+    "angle": "eye",
+    "from": "front",
+    "move": "push",
+    "amount": 0.18
+   },
+   "fx": [
+    {
+     "icon": "mc_key",
+     "on": "heroO",
+     "at": 0,
+     "dur": 1.2,
+     "size": 100
+    }
+   ],
+   "lines": [
+    "har *chaabi.*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcnight",
+   "cast": {
+    "sentry": {
+     "spot": "guard",
+     "face": "front",
+     "expr": "sleepy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.4,
+       4.6,
+       -6.8
+      ],
+      "look": [
+       -1.4,
+       3.0,
+       -13.2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -2.3,
+       4.4,
+       -7.8
+      ],
+      "look": [
+       -1.4,
+       3.0,
+       -13.2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "Raat *teen bajkar*",
+    "*baarah minute.*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcnight",
+   "cast": {
+    "sentry": {
+     "spot": "guard",
+     "face": "front",
+     "expr": "sleepy",
+     "do": [
+      {
+       "expr": "asleep",
+       "at": "sota"
+      },
+      {
+       "do": "nod",
+       "at": "sota",
+       "dur": 1.5
+      }
+     ]
+    },
+    "heroO": {
+     "spot": "c4",
+     "face": "front",
+     "expr": "sus"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.8,
+       8.4,
+       -4.8
+      ],
+      "look": [
+       -0.4,
+       3.9,
+       -19
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.6,
+       8.2,
+       -6.3
+      ],
+      "look": [
+       -0.4,
+       3.9,
+       -19
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "on": "sentry",
+     "at": "sota",
+     "dur": 2
+    }
+   ],
+   "lines": [
+    "Santri hamesha",
+    "isi waqt",
+    "*sota hai.*"
+   ]
+  },
+  {
+   "set": "mc_cells",
+   "mood": "mcnight",
+   "cast": {
+    "heroO": {
+     "at": [
+      -4.3,
+      0,
+      -4.5
+     ],
+     "face": "left",
+     "expr": "evil",
+     "do": [
+      {
+       "do": "point",
+       "dir": "side",
+       "at": 0,
+       "dur": 1.3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4,
+       5.6,
+       1.5
+      ],
+      "look": [
+       -6.5,
+       4.3,
+       -5.5
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       3.4,
+       5.5,
+       0.6
+      ],
+      "look": [
+       -6.5,
+       4.3,
+       -5.5
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": "Click"
+    },
+    {
+     "shake": 0.1,
+     "at": "click,+0"
+    },
+    {
+     "shake": 0.12,
+     "at": "click."
+    }
+   ],
+   "lines": [
+    "*Click,*",
+    "*click,*",
+    "*click.*"
+   ]
+  },
+  {
+   "set": "mc_maze",
+   "mood": "mcnight",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       62,
+       34
+      ],
+      "look": [
+       0,
+       0,
+       -4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       54,
+       30
+      ],
+      "look": [
+       0,
+       0,
+       -4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "lines": [
+    "Das hazaar",
+    "kothriyan."
+   ],
+   "cast": {}
+  },
+  {
+   "set": "mc_gate",
+   "mood": "mcnight",
+   "cast": {
+    "heroO": {
+     "at": [
+      0,
+      0,
+      -2
+     ],
+     "face": "front",
+     "expr": "grin",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        6
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "p1": {
+     "at": [
+      -3,
+      0,
+      -6
+     ],
+     "face": "front",
+     "expr": "grin",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -3,
+        0,
+        1
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "p2": {
+     "at": [
+      3,
+      0,
+      -7
+     ],
+     "face": "front",
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        3,
+        0,
+        0
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "p3": {
+     "at": [
+      -1,
+      0,
+      -11
+     ],
+     "face": "front",
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1,
+        0,
+        -4
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "p4": {
+     "at": [
+      2,
+      0,
+      -14
+     ],
+     "face": "front",
+     "expr": "grin",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        2,
+        0,
+        -7
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "p5": {
+     "at": [
+      -3,
+      0,
+      -17
+     ],
+     "face": "front",
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -3,
+        0,
+        -10
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "p6": {
+     "at": [
+      0,
+      0,
+      -20
+     ],
+     "face": "front",
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        -13
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "p7": {
+     "at": [
+      3,
+      0,
+      -23
+     ],
+     "face": "front",
+     "expr": "grin",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        3,
+        0,
+        -16
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "p8": {
+     "at": [
+      -2,
+      0,
+      -26
+     ],
+     "face": "front",
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -2,
+        0,
+        -19
+       ],
+       "at": 0,
+       "dur": 3.5
+      }
+     ]
+    },
+    "k1": {
+     "at": [
+      6,
+      0,
+      9
+     ],
+     "face": [
+      -1,
+      1
+     ],
+     "expr": "shock"
+    },
+    "k2": {
+     "at": [
+      8.5,
+      0,
+      10
+     ],
+     "face": [
+      -1,
+      1
+     ],
+     "expr": "shock"
+    },
+    "k3": {
+     "at": [
+      11,
+      0,
+      11
+     ],
+     "face": [
+      -1,
+      1
+     ],
+     "expr": "surprised"
+    },
+    "hero": {
+     "at": [
+      13.5,
+      0,
+      12
+     ],
+     "face": [
+      -1,
+      1
+     ],
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       13,
+       9,
+       32
+      ],
+      "look": [
+       1,
+       2.6,
+       -6
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       12.4,
+       8.7,
+       30
+      ],
+      "look": [
+       1,
+       2.6,
+       -6
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "lines": [
+    "Aur *das hazaar log*",
+    "mere peeche",
+    "bahar nikle."
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {},
+   "props": [
+    {
+     "type": "mc_sign",
+     "text": "GALTIYAN|0",
+     "at": [
+      7,
+      0,
+      -12
+     ],
+     "yaw": -20,
+     "scale": 1.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       11.2,
+       6.8,
+       1.5
+      ],
+      "look": [
+       7,
+       5.5,
+       -12
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       10.5,
+       6.6,
+       -1
+      ],
+      "look": [
+       7,
+       5.5,
+       -12
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Machine",
+    "*phir sahi* nikli."
+   ]
+  },
+  {
+   "set": "mc_gate",
+   "mood": "mcnight",
+   "cast": {
+    "heroO": {
+     "spot": "out2",
+     "face": [
+      0,
+      -20
+     ],
+     "expr": "sad"
+    }
+   },
+   "camera": {
+    "on": "heroO",
+    "shot": "full",
+    "angle": "eye",
+    "from": "front-right",
+    "move": "push",
+    "amount": 0.18
+   },
+   "lines": [
+    "Mujhe *apraadhi*",
+    "machine ne nahi,"
+   ]
+  },
+  {
+   "set": "mc_hall",
+   "mood": "mcindoor",
+   "cast": {
+    "k1": {
+     "spot": "pad",
+     "face": [
+      1.5,
+      -24
+     ],
+     "expr": "nervous"
+    },
+    "hero": {
+     "spot": "q1",
+     "face": [
+      1.5,
+      -24
+     ],
+     "expr": "sus"
+    },
+    "k2": {
+     "spot": "q2",
+     "face": [
+      1.5,
+      -24
+     ]
+    },
+    "k3": {
+     "spot": "q3",
+     "face": [
+      1.5,
+      -24
+     ]
+    },
+    "k4": {
+     "spot": "q4",
+     "face": [
+      1.5,
+      -24
+     ]
+    },
+    "k5": {
+     "spot": "q5",
+     "face": [
+      1.5,
+      -24
+     ]
+    },
+    "guard1": {
+     "spot": "g1",
+     "face": [
+      1.5,
+      0
+     ],
+     "expr": "angry"
+    },
+    "guard2": {
+     "spot": "g2",
+     "face": [
+      1.5,
+      0
+     ],
+     "expr": "angry"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       9,
+       13,
+       24
+      ],
+      "look": [
+       1.5,
+       9.5,
+       -16
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       8,
+       12.6,
+       21
+      ],
+      "look": [
+       1.5,
+       9.5,
+       -16
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "lines": [
+    "*jail ne* banaya tha."
+   ]
+  }
+ ]
+}
