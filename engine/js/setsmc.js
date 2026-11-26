@@ -130,7 +130,7 @@ Object.assign(SETS, {
   },
 
   mc_cells(opts = {}) {
-    const g = new THREE.Group(); const bl = new Blocks(); const ts = [];
+    const g = new THREE.Group(); const bl = new Blocks(); const ts = []; const xl = [];
     groundPlane(g, 'stone_bricks', 0, 0, 0, W(-10), W(16), W(30));
     const Z0 = 3, Z1 = -24;
     for (let z = Z1; z <= Z0; z++) {
@@ -148,10 +148,12 @@ Object.assign(SETS, {
     const cb = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.2, .8), new THREE.MeshStandardMaterial({ color: '#1a1a1a', roughness: .6 })); cb.position.y = .6; clk.add(cb);
     const face = pixPlane(2.1, .9, [opts.clock || '3:12'], { bg: '#080808', color: '#ff3a2a', glow: 1.6 }); face.position.set(0, .6, .41); clk.add(face);
     const lamp = torch(g, W(-2.6), W(1.2), W(-6.9), { range: 26 }); ts.push(lamp); const lamp2 = torch(g, W(2.6), W(1.2), W(-6.9), { range: 26 }); ts.push(lamp2);
+    for (const x of [-15, 15]) for (const z of [-4.5, -16.5]) { const L = new THREE.PointLight('#fff0dc', 40, 20, 1.3); L.position.set(x, 7.5, z); g.add(L); xl.push(L); }
+    for (const z of [-2, -9]) { const C = new THREE.PointLight('#fff4e6', 26, 22, 1.3); C.position.set(1.5, 8, z); g.add(C); xl.push(C); }
     const spots = { guard: { pos: [0, 0, W(-6.2)], seat: 1.45 }, desk: { pos: [0, 0, W(-3.6)] } };
     for (let i = 1; i <= 8; i++) spots['c' + i] = { pos: [0, 0, W(2 - i * 3)] };
     for (let i = 1; i <= 4; i++) { spots['cellL' + i] = { pos: [W(-5), 0, W(2.5 - i * 4 + 4)] }; spots['cellR' + i] = { pos: [W(5), 0, W(2.5 - i * 4 + 4)] }; }
-    return { group: g, interior: true, noSky: true, spots, nightLight: { pos: [0, 8, 4], color: '#ffb35a', intensity: 24 }, update(t) { if (lamp.light) lamp.light.intensity *= 1; }, setMood(m) { lightsMood(ts, m, 30, 14); } };
+    return { group: g, interior: true, noSky: true, spots, nightLight: { pos: [0, 8, 4], color: '#ffb35a', intensity: 24 }, update(t) { if (lamp.light) lamp.light.intensity *= 1; }, setMood(m) { lightsMood(ts, m, 30, 14); const n = NIGHT(m); xl.forEach((L, i) => L.intensity = n ? (i < 4 ? 9 : 0) : (i < 4 ? 40 : 26)); } };
   },
 
   mc_gate(opts = {}) {
@@ -185,6 +187,12 @@ Object.assign(PROPS, {
   mc_block(o = {}) { const g = new THREE.Group(); const s = o.s || 1; const m = new THREE.Mesh(new THREE.BoxGeometry(B * s, B * s, B * s), blockMat(o.block || 'stone')); m.position.y = B * s / 2; g.add(m); return { obj: g }; },
   mc_torch(o = {}) { const g = new THREE.Group(); const t = torch(g, 0, 0, 0, { range: o.range || 18 }); t.light.intensity = o.glow ?? 20; return { obj: g, hold: { pos: [0, -.2, .3], rot: [-1.4, 0, 0] } }; },
   // floating item (diamond, gold, apple...) as a pixel sprite plane that spins
+  // mop to hold (prison montage)
+  mc_mop(o = {}) { const g = new THREE.Group(); const st = new THREE.Mesh(new THREE.BoxGeometry(.18, 3.2, .18), new THREE.MeshStandardMaterial({ map: btex('log_side') })); st.position.y = -1.2; g.add(st); const hd = new THREE.Mesh(new THREE.BoxGeometry(.9, .35, .5), new THREE.MeshStandardMaterial({ map: btex('wool:#d8d8c8') })); hd.position.y = -2.8; g.add(hd); return { obj: g, hold: { pos: [0, 0, .2], rot: [-.4, 0, 0] } }; },
+  // wall security camera: iron box with a red lamp eye; o.broken tilts it and kills the lamp
+  mc_cam(o = {}) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(1.2, .8, 1.6), blockMat('iron_block')); b.position.y = 0; g.add(b); const e = new THREE.Mesh(new THREE.BoxGeometry(.4, .4, .1), new THREE.MeshStandardMaterial({ color: '#ff3a2a', emissive: '#ff2010', emissiveIntensity: o.broken ? 0 : 2.5 })); e.position.set(0, 0, .82); g.add(e); const arm = new THREE.Mesh(new THREE.BoxGeometry(.25, .25, 1.2), blockMat('iron_block')); arm.position.set(0, 0, -1.3); g.add(arm); if (o.broken) g.rotation.z = .5; return { obj: g }; },
+  // folded clothes stack to hold
+  mc_clothes(o = {}) { const g = new THREE.Group(); ['#f07a1a', '#f2f2f2', '#2f6fd8'].forEach((c, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.1, .22, .8), new THREE.MeshStandardMaterial({ map: btex('wool:' + c) })); m.position.y = i * .23; g.add(m); }); return { obj: g, hold: { pos: [.6, -.3, .6], rot: [.9, 0, 0] } }; },
   mc_sign(o = {}) { const g = new THREE.Group(); const post = new THREE.Mesh(new THREE.BoxGeometry(.3, 2.4, .3), new THREE.MeshStandardMaterial({ map: btex('log_side') })); post.position.y = 1.2; g.add(post); const board = pixPlane(2.6, 1.5, String(o.text || 'SIGN').split('|'), { bg: '#a2804d', color: '#2a1a0a' }); board.position.set(0, 2.6, .18); g.add(board); const back = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.6, .3), new THREE.MeshStandardMaterial({ map: btex('planks') })); back.position.set(0, 2.6, 0); g.add(back); return { obj: g }; },
 });
 void shade;
