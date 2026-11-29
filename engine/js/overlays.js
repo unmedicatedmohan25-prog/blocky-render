@@ -159,7 +159,7 @@ export function drawTitle(ctx, W, H, t, t0, dur, o = {}) {
     let sz = o.size || 78; ctx.font = `900 ${sz}px ${FONT_BLACK}`; const mw = Math.max(...lines.map(l => ctx.measureText(l).width)); if (mw > W * .86) { sz *= W * .86 / mw; ctx.font = `900 ${sz}px ${FONT_BLACK}`; }
     ctx.fillStyle = o.color || '#ffffff'; lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * sz * 1.1)); ctx.restore();
   } else { // banner at top
-    ctx.save(); const k = E.back(clamp(age / .2)) * fout; ctx.translate(W * .45, o.y ?? H * .17); ctx.scale(k, k); // straight (no tilt); inside the Shorts safe zone
+    ctx.save(); const k = E.back(clamp(age / .2)) * fout; ctx.translate(W * .45, o.y ?? H * .195); // .195: a 2-line-free banner's top edge stays below the 14% top zone even at pop overshoot ctx.scale(k, k); // straight (no tilt); inside the Shorts safe zone
     let bsz = o.size || 58; ctx.font = `900 ${bsz}px ${FONT_BLACK}`; const mw0 = Math.max(...lines.map(l => ctx.measureText(l).width)); if (mw0 > W * .7) { bsz *= W * .7 / mw0; ctx.font = `900 ${bsz}px ${FONT_BLACK}`; } o = { ...o, size: bsz }; const tw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 60; const bh = lines.length * (o.size || 58) * 1.1 + 34;
     ctx.fillStyle = o.bg || '#ffdc1f'; ctx.strokeStyle = '#111'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-tw / 2, -bh / 2, tw, bh, 16); ctx.fill(); ctx.stroke();
     ctx.fillStyle = o.color || '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * (o.size || 58) * 1.1 + 3)); ctx.restore();
@@ -208,4 +208,12 @@ export function drawEndCard(ctx, W, H, t, t0, o = {}) {
   for (const fx of [-17, 0, 17]) { ctx.beginPath(); ctx.moveTo(fx + (fx ? 0 : 9), -6); ctx.lineTo(fx + (fx ? 0 : 9), 8); ctx.stroke(); }
   ctx.restore();
   if (clicked && a2 < clickT + .35) { const r = (a2 - clickT) / .35; ctx.save(); ctx.globalAlpha = 1 - r; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(W * .46 + 60, by + 10, 30 + r * 90, 0, 7); ctx.stroke(); ctx.restore(); }
+}
+// YouTube-style playback bar along the TOP edge: grey track, red fill, red scrub dot. style.progressTop = true | {h, y, dot, track, color}
+export function progressTop(ctx, W, H, u, o = {}) {
+  u = Math.max(0, Math.min(1, u)); const h = (o.h ?? .0085) * H, y = (o.y ?? 0) * H, x1 = W * u;
+  ctx.save(); ctx.fillStyle = o.track || 'rgba(170,170,170,.72)'; ctx.fillRect(0, y, W, h);
+  ctx.fillStyle = o.color || '#ff0033'; ctx.fillRect(0, y, x1, h);
+  if (o.dot !== false) { ctx.beginPath(); ctx.arc(Math.max(h, x1), y + h / 2, h * 1.05, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
 }

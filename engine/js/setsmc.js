@@ -153,7 +153,7 @@ Object.assign(SETS, {
     const spots = { guard: { pos: [0, 0, W(-6.2)], seat: 1.45 }, desk: { pos: [0, 0, W(-3.6)] } };
     for (let i = 1; i <= 8; i++) spots['c' + i] = { pos: [0, 0, W(2 - i * 3)] };
     for (let i = 1; i <= 4; i++) { spots['cellL' + i] = { pos: [W(-5), 0, W(2.5 - i * 4 + 4)] }; spots['cellR' + i] = { pos: [W(5), 0, W(2.5 - i * 4 + 4)] }; }
-    return { group: g, interior: true, noSky: true, spots, nightLight: { pos: [0, 8, 4], color: '#ffb35a', intensity: 24 }, update(t) { if (lamp.light) lamp.light.intensity *= 1; }, setMood(m) { lightsMood(ts, m, 30, 14); const n = NIGHT(m); xl.forEach((L, i) => L.intensity = n ? (i < 4 ? 9 : 0) : (i < 4 ? 40 : 26)); } };
+    return { group: g, interior: true, noSky: true, spots, nightLight: { pos: [0, 8, 4], color: '#ffb35a', intensity: 24 }, update(t) { if (lamp.light) lamp.light.intensity *= 1; }, setMood(m) { lightsMood(ts, m, 30, 14); const n = NIGHT(m); xl.forEach((L, i) => L.intensity = n ? (i < 4 ? 9 : 0) : (i < 4 ? 50 : 34)); } };
   },
 
   mc_gate(opts = {}) {

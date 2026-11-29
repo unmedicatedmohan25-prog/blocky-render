@@ -21,6 +21,7 @@ import './props4.js';
 import './sets2.js';
 import './sets3.js';
 import './props5.js';
+import './props6.js';
 import './sets5.js';
 import './setsmc.js';
 import * as VX from './voxel.js';
@@ -435,11 +436,11 @@ function finishCam(F, sh, t, spec) {
 let curSunDir = V(14, 26, 18).normalize(); let curMood = null, curSetForMood = null;
 const MOODS = {
   // ---- Minecraft Town moods (soft hazy shader look)
-  mcday: { top: '#5b8fe6', hor: '#bfd9f4', bot: '#a9c8ea', fog: ['#c6dcf1', 90, 420], hemi: ['#eaf1ff', '#6b7a5c', 1.45], sun: ['#fff3dc', 3.5, [16, 20, 10]], stars: 0, clouds: 1, bloom: [.24, .92], exp: 1.0 },
-  mcdusk: { top: '#2f356e', hor: '#f29a68', bot: '#c8785a', fog: ['#d89878', 40, 220], hemi: ['#ffd8c0', '#4a3848', 1.1], sun: ['#ffb070', 2.6, [-22, 9, 12]], stars: 0, clouds: 1, bloom: [.42, .84], exp: 1.0 },
-  mcnight: { top: '#050a1e', hor: '#1b2b5c', bot: '#0a1230', fog: ['#101a3c', 30, 210], hemi: ['#6a7ac0', '#141420', 1.35], sun: ['#b8c4ff', 1.1, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.6, .7], exp: 1.06 },
-  mccave: { top: '#000000', hor: '#000000', bot: '#000000', fog: ['#060608', 18, 110], hemi: ['#4a4a5c', '#101010', .6], sun: ['#ffffff', .3, [0, 26, 12]], stars: 0, clouds: 0, bloom: [.6, .7], exp: 1.1 },
-  mcindoor: { top: '#000000', hor: '#000000', bot: '#000000', fog: ['#16161c', 50, 300], hemi: ['#dfe3ff', '#4a4038', 1.35], sun: ['#fff0d8', 1.7, [8, 26, 14]], stars: 0, clouds: 0, bloom: [.3, .9], exp: 1.0 },
+  mcday: { top: '#5b8fe6', hor: '#bfd9f4', bot: '#a9c8ea', fog: ['#c6dcf1', 90, 420], hemi: ['#eaf1ff', '#7d8c6a', 1.8], sun: ['#fff3dc', 3.7, [16, 20, 10]], stars: 0, clouds: 1, bloom: [.24, .92], exp: 1.22 },
+  mcdusk: { top: '#2f356e', hor: '#f29a68', bot: '#c8785a', fog: ['#d89878', 40, 220], hemi: ['#ffd8c0', '#5a4858', 1.35], sun: ['#ffb070', 2.8, [-22, 9, 12]], stars: 0, clouds: 1, bloom: [.42, .84], exp: 1.18 },
+  mcnight: { top: '#050a1e', hor: '#1b2b5c', bot: '#0a1230', fog: ['#101a3c', 30, 210], hemi: ['#7a8ad0', '#22223a', 1.65], sun: ['#b8c4ff', 1.2, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.6, .7], exp: 1.24 },
+  mccave: { top: '#000000', hor: '#000000', bot: '#000000', fog: ['#060608', 18, 110], hemi: ['#5a5a70', '#181818', .8], sun: ['#ffffff', .3, [0, 26, 12]], stars: 0, clouds: 0, bloom: [.6, .7], exp: 1.25 },
+  mcindoor: { top: '#000000', hor: '#000000', bot: '#000000', fog: ['#16161c', 50, 300], hemi: ['#e6eaff', '#5e5246', 1.7], sun: ['#fff0d8', 1.9, [8, 26, 14]], stars: 0, clouds: 0, bloom: [.3, .9], exp: 1.2 },
   day: { top: '#1548d6', hor: '#8cc3ff', bot: '#6aa8f0', fog: ['#a6cdff', 70, 320], hemi: ['#d4e8ff', '#77705e', 1.7], sun: ['#fff2d8', 3.3, [14, 26, 18]], stars: 0, clouds: 1, bloom: [.28, .95], exp: 1.0 },
   vivid: { top: '#0b4fe8', hor: '#7cc8ff', bot: '#5aa0f0', fog: ['#9fd2ff', 80, 340], hemi: ['#e4f2ff', '#5f7486', 1.8], sun: ['#ffffff', 3.2, [14, 26, 18]], stars: 0, clouds: 1, bloom: [.22, .97], exp: 1.02 },
   // vividsun: vivid colours, sun from front-right-high so every character's shadow lands visibly behind-left of them, less sky fill so shadows read
@@ -510,7 +511,7 @@ function stageFrame(t) {
 // ============================================================== compositor
 const out = document.createElement('canvas'); out.width = W; out.height = H; const ctx = out.getContext('2d');
 const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tctx = tmp.getContext('2d');
-const grade = `saturate(${style.saturate ?? 1.18}) contrast(${style.contrast ?? 1.06}) brightness(${style.brightness ?? 1})`;
+const grade = `saturate(${style.saturate ?? ((style.look || story.look) === 'voxel' ? 1.4 : 1.18)}) contrast(${style.contrast ?? 1.06}) brightness(${style.brightness ?? 1})`;
 const toScreen = (v) => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, z: p.z }; };
 const handsOf = (A) => A.c.armL.localToWorld(V(0, -1.9, 0)).add(A.c.armR.localToWorld(V(0, -1.9, 0))).multiplyScalar(.5);
 const headOf = (A) => A.c.neck.localToWorld(V(0, 1.25, 0));
@@ -560,6 +561,7 @@ for (const f of sh.fx) if (f.endcard) OV.drawEndCard(ctx, W2, H2, t, f._t, typeo
   const tout = typeof sh.out === 'string' ? { type: sh.out } : (sh.out || {}); if (tout.type === 'fade') OV.flash(ctx, W2, H2, clamp((t - (sh.end - (tout.dur || .3))) / (tout.dur || .3)), '#000');
   for (const f of sh.fx) { if (f.flash && t >= f._t) OV.flash(ctx, W2, H2, 1 - clamp((t - f._t) / .15), f.color || '#ffffff'); if (f.fade && t >= f._t) OV.flash(ctx, W2, H2, f.fade === 'out' ? clamp((t - f._t) / (f.dur || .4)) : 1 - clamp((t - f._t) / (f.dur || .4)), '#000'); }
   if (style.progress) OV.progressBar(ctx, W2, H2, t / DURATION, style.highlight);
+  if (style.progressTop) OV.progressTop(ctx, W2, H2, t / DURATION, typeof style.progressTop === 'object' ? style.progressTop : {});
   ctx.restore();
   return out.toDataURL('image/jpeg', Number(Q.get('q') || .93));
 }
