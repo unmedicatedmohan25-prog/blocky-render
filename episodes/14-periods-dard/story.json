@@ -1,0 +1,2908 @@
+{
+ "title": "पीरियड्स का दर्द",
+ "logline": "In this mohalla, when a girl gets her period, every man feels the same pain — so nobody hides it.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.5,
+ "seed": 14,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "didi": {
+   "preset": "girl",
+   "skin": "#c98d5e",
+   "shirt": "#ff4fa0",
+   "shirtDesign": "kurta",
+   "pants": "#ffd21f",
+   "hair": "pony",
+   "hairColor": "#1b120c",
+   "bindi": "#c40018",
+   "shoes": "#e8352e"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#2b7bd8",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c"
+  },
+  "sardar": {
+   "preset": "sardar",
+   "hatColor": "#f25c19"
+  },
+  "lungi": {
+   "preset": "lungi_uncle",
+   "pants": "#1f8a5a"
+  },
+  "rajasthani": {
+   "preset": "rajasthani",
+   "hatColor": "#e8352e",
+   "hatAccent": "#ffd21f"
+  },
+  "pradhan": {
+   "preset": "pradhan"
+  },
+  "dadaji": {
+   "preset": "grandpa",
+   "skin": "#c58c5c",
+   "shirt": "#f4f1e8",
+   "shirtDesign": "kurta",
+   "pants": "#f4f1e8",
+   "bottom": "dhoti",
+   "hairColor": "#e6e6e6"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "odhni": "#7a3fc9"
+  },
+  "aunty2": {
+   "preset": "aunty",
+   "odhni": "#ff2e8a"
+  },
+  "pujari_out": {
+   "preset": "pradhan",
+   "shirt": "#ff9f1c",
+   "shirtDesign": "kurta",
+   "pants": "#ff9f1c",
+   "hair": "bald",
+   "beard": "#d9d9d9"
+  },
+  "pujari": {
+   "preset": "pradhan",
+   "shirt": "#ffb31f",
+   "shirtDesign": "kurta",
+   "pants": "#fff3d6",
+   "hair": "bald",
+   "mooch": "#d9d9d9",
+   "extras": []
+  },
+  "lala": {
+   "preset": "lungi_uncle",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "pants": "#8e2a8a",
+   "extras": [
+    "glasses"
+   ],
+   "hair": "bald"
+  },
+  "sharma": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "plain",
+   "pants": "#5b4a3a",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "mooch": "#3b2716",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "pahalwan1": {
+   "preset": "lungi_uncle",
+   "skin": "#b97a4a",
+   "shirt": "#b97a4a",
+   "shirtDesign": "plain",
+   "sleeves": "none",
+   "pants": "#c40018",
+   "hair": "bald",
+   "mooch": "#1b120c"
+  },
+  "pahalwan2": {
+   "preset": "lungi_uncle",
+   "skin": "#a8693c",
+   "shirt": "#a8693c",
+   "shirtDesign": "plain",
+   "sleeves": "none",
+   "pants": "#ff9f1c",
+   "hair": "bald",
+   "mooch": "#1b120c"
+  },
+  "m1": {
+   "preset": "rajasthani",
+   "hatColor": "#1f6fbf"
+  },
+  "m2": {
+   "preset": "sardar",
+   "hatColor": "#1f8a5a"
+  },
+  "bhaiya": {
+   "preset": "lungi_uncle",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tank",
+   "sleeves": "none",
+   "pants": "#1f6fbf",
+   "hair": "short"
+  }
+ },
+ "shots": [
+  {
+   "cast": {
+    "didi": {
+     "at": [
+      0,
+      0,
+      2
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       9,
+       30
+      ],
+      "look": [
+       0,
+       3,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       14
+      ],
+      "look": [
+       0,
+       3.2,
+       2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "इस मोहल्ले में",
+    "जब किसी *लड़की* को",
+    "*पीरियड्स* आते हैं"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "papa": {
+     "at": [
+      -3.6,
+      0,
+      1.7200000000000002
+     ],
+     "face": 14.4,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "sardar": {
+     "at": [
+      -1.2,
+      0,
+      1.24
+     ],
+     "face": 4.8,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "lungi": {
+     "at": [
+      1.2,
+      0,
+      1.24
+     ],
+     "face": -4.8,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "rajasthani": {
+     "at": [
+      3.6,
+      0,
+      1.7200000000000002
+     ],
+     "face": -14.4,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.5,
+       23
+      ],
+      "look": [
+       0,
+       2.8,
+       1
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       6,
+       21
+      ],
+      "look": [
+       0,
+       2.8,
+       1
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": "दर्द",
+     "sfx": false
+    },
+    {
+     "sfx": "thud",
+     "at": "दर्द"
+    }
+   ],
+   "lines": [
+    "तो मोहल्ले के *हर आदमी* को भी",
+    "उतना ही *दर्द* होता है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "papa": {
+     "at": [
+      -3.6,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "sardar": {
+     "at": [
+      -1.2,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "lungi": {
+     "at": [
+      1.2,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "rajasthani": {
+     "at": [
+      3.6,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "dadaji": {
+     "at": [
+      -2.5,
+      0,
+      5.5
+     ],
+     "face": 10,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "pradhan": {
+     "at": [
+      2.6,
+      0,
+      5.2
+     ],
+     "face": -10,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       24,
+       30
+      ],
+      "look": [
+       0,
+       1,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       26,
+       33
+      ],
+      "look": [
+       0,
+       1,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हमेशा से",
+      "style": "banner",
+      "bg": "#ffd21f",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "start+0.05",
+     "dur": 1.0,
+     "sfx": "pop"
+    }
+   ],
+   "lines": [
+    "*हमेशा से।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "living_room",
+   "setOpts": {
+    "sofa": "#7a6a5a"
+   },
+   "props": [
+    {
+     "type": "stove",
+     "at": [
+      2.6,
+      0,
+      -3.8
+     ]
+    },
+    {
+     "type": "sign",
+     "at": [
+      -0.4,
+      0,
+      -2.2
+     ],
+     "text": "रसोई\nमना है"
+    }
+   ],
+   "cast": {
+    "didi": {
+     "at": [
+      -3.4,
+      0,
+      3.0
+     ],
+     "face": 140,
+     "expr": "sad"
+    },
+    "aunty": {
+     "at": [
+      2.0,
+      0,
+      -1.4
+     ],
+     "face": -30,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "रसोई",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.8,
+       5.2,
+       12.5
+      ],
+      "look": [
+       0.2,
+       3,
+       -1.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.8,
+       5.0,
+       11.5
+      ],
+      "look": [
+       0.2,
+       3,
+       -1.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "बाहर की दुनिया में",
+    "पीरियड्स में लड़की",
+    "*रसोई* में नहीं जाती।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghat",
+   "setOpts": {},
+   "cast": {
+    "didi": {
+     "at": [
+      -8.0,
+      0,
+      22.0
+     ],
+     "face": -100,
+     "expr": "sad"
+    },
+    "pujari_out": {
+     "at": [
+      -14,
+      0,
+      18.8
+     ],
+     "face": 80,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "headshake",
+       "at": 0,
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.5,
+       5.6,
+       20.4
+      ],
+      "look": [
+       -12,
+       3.4,
+       20.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       2.5,
+       5.4,
+       20.4
+      ],
+      "look": [
+       -12,
+       3.4,
+       20.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*मंदिर* नहीं जाती।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "dukaan",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "blackbag",
+     "at": [
+      0.9,
+      2.75,
+      -1.0
+     ],
+     "yaw": -20
+    }
+   ],
+   "cast": {
+    "lala": {
+     "spot": "lala",
+     "expr": "sus"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.4,
+       5.0,
+       9.5
+      ],
+      "look": [
+       0,
+       3.4,
+       -2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       3.0,
+       4.8,
+       8.5
+      ],
+      "look": [
+       0,
+       3.4,
+       -2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "*पैड* अख़बार में लपेटकर",
+    "*काली पन्नी* में मिलता है।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "dukaan",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "blackbag",
+     "at": [
+      0.9,
+      2.75,
+      -1.0
+     ],
+     "yaw": -20
+    }
+   ],
+   "cast": {
+    "lala": {
+     "spot": "lala",
+     "expr": "sus",
+     "do": [
+      {
+       "do": "sneak",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.838,
+       4.0,
+       5.647
+      ],
+      "look": [
+       0.0,
+       4.3,
+       -3
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       1.697,
+       4.0,
+       4.982
+      ],
+      "look": [
+       0.0,
+       4.3,
+       -3
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "lala",
+     "at": "चोरी",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "जैसे कोई *चोरी का सामान* हो।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "sardar": {
+     "at": [
+      -3,
+      0,
+      2.5
+     ],
+     "face": 15,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "aunty2": {
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0.1,
+       "dur": 9
+      }
+     ]
+    },
+    "lungi": {
+     "at": [
+      3,
+      0,
+      2.5
+     ],
+     "face": -15,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0.2,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.8,
+       20
+      ],
+      "look": [
+       0,
+       3.2,
+       2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       5.5,
+       18
+      ],
+      "look": [
+       0,
+       3.2,
+       2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "pop",
+     "at": "हँसते"
+    }
+   ],
+   "lines": [
+    "हमारे मोहल्ले में",
+    "ये सुनकर लोग *हँसते* हैं।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "scale": 1.2,
+    "wall": "#ffd6e7"
+   },
+   "mood": "morning",
+   "cast": {
+    "didi": {
+     "spot": "bed",
+     "base": "sit",
+     "seat": 2.0,
+     "size": 0.85,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       4.6,
+       5.5
+      ],
+      "look": [
+       -3.6,
+       2.6,
+       -2.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -0.5,
+       4.4,
+       4.6
+      ],
+      "look": [
+       -3.6,
+       2.6,
+       -2.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "day_chime",
+     "at": "सुबह",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "क्योंकि जिस *सुबह*",
+    "दीदी के पीरियड्स शुरू होते हैं..."
+   ]
+  },
+  {
+   "set": "living_room",
+   "setOpts": {
+    "sofa": "#7a6a5a"
+   },
+   "cast": {
+    "papa": {
+     "at": [
+      -3.4,
+      0,
+      -0.5
+     ],
+     "face": 90,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "fall",
+       "at": "पेट",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.6,
+       4.8,
+       10
+      ],
+      "look": [
+       -4,
+       2.4,
+       -0.5
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       3.3,
+       4.6,
+       9.2
+      ],
+      "look": [
+       -4,
+       2.2,
+       -0.5
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.12,
+     "at": "गिर",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "पापा *सोफ़े* पर",
+    "पेट पकड़कर *गिर पड़ते* हैं।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "props": [
+    {
+     "type": "scooter",
+     "at": [
+      -12,
+      0,
+      -2.6
+     ],
+     "move": {
+      "to": [
+       -2.5,
+       -0.7,
+       -4.6
+      ],
+      "at": 0.1,
+      "dur": 1.0,
+      "ease": "out"
+     }
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      -0.6,
+      0,
+      -3.0
+     ],
+     "face": "left",
+     "expr": "dizzy",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "fall",
+       "at": "नाली",
+       "dur": 0.7
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6,
+       5.6,
+       14
+      ],
+      "look": [
+       -3,
+       1.6,
+       -3.5
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       5.5,
+       5.2,
+       12.5
+      ],
+      "look": [
+       -2.5,
+       1.4,
+       -3.8
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "tire_skid",
+     "at": "start+0.1",
+     "gain": 0.6
+    },
+    {
+     "sfx": "splash",
+     "at": "नाली"
+    },
+    {
+     "shake": 0.14,
+     "at": "नाली",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*शर्मा जी* स्कूटर समेत",
+    "*नाली* में।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "farm",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "akhada",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 6
+    }
+   ],
+   "cast": {
+    "pahalwan1": {
+     "at": [
+      -1.6,
+      0.3,
+      0
+     ],
+     "base": "lie",
+     "bed": 0,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "pahalwan2": {
+     "at": [
+      1.9,
+      0.3,
+      1.2
+     ],
+     "base": "lie",
+     "bed": 0,
+     "face": 140,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "spin",
+       "at": "लोटते",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       13,
+       15
+      ],
+      "look": [
+       0,
+       0.8,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       12,
+       13
+      ],
+      "look": [
+       0,
+       0.8,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "लोटते"
+    }
+   ],
+   "lines": [
+    "अखाड़े के *पहलवान*",
+    "ज़मीन पर *लोटते* हैं।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      0,
+      0,
+      -1.5
+     ]
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      -6,
+      0,
+      2.5
+     ],
+     "face": "right",
+     "expr": "strain",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "hotbottle",
+        "scale": 1.4
+       }
+      },
+      {
+       "do": "walk",
+       "to": [
+        -2.2,
+        0,
+        1.8
+       ],
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    "m1": {
+     "at": [
+      2.4,
+      0,
+      -0.2
+     ],
+     "face": -60,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "hotbottle",
+        "scale": 1.4
+       }
+      }
+     ]
+    },
+    "m2": {
+     "at": [
+      0,
+      0,
+      -3.8
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "hotbottle",
+        "scale": 1.4
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       6,
+       19
+      ],
+      "look": [
+       -1.2,
+       3,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.6,
+       17
+      ],
+      "look": [
+       -1.2,
+       3,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पंचायत मीटिंग",
+      "style": "banner",
+      "bg": "#1f8a5a",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "start+0.1",
+     "dur": 1.6,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*प्रधान जी*",
+    "*गरम पानी* की बोतल लेकर",
+    "मीटिंग में आते हैं।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "living_room",
+   "setOpts": {
+    "sofa": "#7a6a5a"
+   },
+   "props": [
+    {
+     "type": "stove",
+     "at": [
+      2.6,
+      0,
+      -3.8
+     ]
+    }
+   ],
+   "cast": {
+    "dadaji": {
+     "at": [
+      0.6,
+      0,
+      -1.6
+     ],
+     "face": 20,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "hotbottle",
+        "scale": 1.4
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.916,
+       3.65,
+       8.491
+      ],
+      "look": [
+       0.6,
+       3.8,
+       -1.6
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       -1.722,
+       3.65,
+       7.715
+      ],
+      "look": [
+       0.6,
+       3.8,
+       -1.6
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "lines": [
+    "रसोई में *दादाजी*",
+    "ख़ुद *कराहते* हुए बोलते हैं"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "living_room",
+   "setOpts": {
+    "sofa": "#7a6a5a"
+   },
+   "props": [
+    {
+     "type": "stove",
+     "at": [
+      2.6,
+      0,
+      -3.8
+     ]
+    }
+   ],
+   "cast": {
+    "dadaji": {
+     "at": [
+      0.6,
+      0,
+      -1.6
+     ],
+     "face": -20,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "hotbottle",
+        "scale": 1.4
+       }
+      },
+      {
+       "do": "wave",
+       "at": 0,
+       "dur": 1.0
+      }
+     ]
+    },
+    "didi": {
+     "at": [
+      -4.2,
+      0,
+      4.0
+     ],
+     "face": 150,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -2.6,
+        0,
+        1.6
+       ],
+       "at": 0.1,
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       5,
+       13.5
+      ],
+      "look": [
+       -0.8,
+       3,
+       -0.5
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       4.8,
+       12.5
+      ],
+      "look": [
+       -0.8,
+       3,
+       -0.5
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "आ जा बेटा!",
+     "on": "dadaji",
+     "at": "start+0.05",
+     "dur": 1.0,
+     "size": 34
+    },
+    {
+     "say": "अदरक वाली चाय ☕",
+     "on": "dadaji",
+     "at": "अदरक",
+     "dur": 1.4,
+     "size": 34
+    }
+   ],
+   "lines": [
+    "आ जा बेटा।",
+    "बस *अदरक वाली चाय* बना दे।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghat",
+   "setOpts": {},
+   "cast": {
+    "pujari": {
+     "at": [
+      -14,
+      0,
+      18.8
+     ],
+     "face": 45,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6.5,
+       4.6,
+       25.5
+      ],
+      "look": [
+       -14,
+       3.8,
+       18.8
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -7.2,
+       4.5,
+       24.8
+      ],
+      "look": [
+       -14,
+       3.8,
+       18.8
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "start+0.1",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "मंदिर में *पुजारी जी*",
+    "पेट पकड़कर कहते हैं"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghat",
+   "setOpts": {},
+   "cast": {
+    "pujari": {
+     "at": [
+      -14,
+      0,
+      18.8
+     ],
+     "face": 80,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 99,
+       "pose": {
+        "aL": [
+         -0.75,
+         0,
+         -0.45
+        ],
+        "aR": [
+         -0.75,
+         0,
+         0.45
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ],
+        "up": [
+         0.28,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "wave",
+       "at": "बेटी",
+       "dur": 0.8
+      }
+     ]
+    },
+    "didi": {
+     "at": [
+      -7.6,
+      0,
+      22.0
+     ],
+     "face": -110,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -10.6,
+        0,
+        20.6
+       ],
+       "at": "बेटी",
+       "dur": 0.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.5,
+       5.6,
+       20.4
+      ],
+      "look": [
+       -12,
+       3.4,
+       20.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       2.5,
+       5.4,
+       20.4
+      ],
+      "look": [
+       -12,
+       3.4,
+       20.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "आ जाओ बेटी!",
+     "on": "pujari",
+     "at": "बेटी",
+     "dur": 0.9,
+     "size": 34
+    },
+    {
+     "sparkle": "didi",
+     "at": "बेटी"
+    }
+   ],
+   "lines": [
+    "भगवान ने ही ये *दर्द* दिया है",
+    "तो भगवान से *क्या छुपाना*।",
+    "आ जाओ *बेटी*।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "didi": {
+     "at": [
+      0,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "surprised"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       3.7,
+       9.82
+      ],
+      "look": [
+       0.0,
+       3.9,
+       1.5
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0.0,
+       3.7,
+       9.18
+      ],
+      "look": [
+       0.0,
+       3.9,
+       1.5
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "didi",
+     "at": "start+0.1",
+     "dur": 0.6
+    }
+   ],
+   "lines": [
+    "और *पैड*?"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "props": [
+    {
+     "type": "tapri",
+     "at": [
+      3.6,
+      0,
+      -3.8
+     ],
+     "yaw": 0
+    },
+    {
+     "type": "padrack",
+     "at": [
+      -1.6,
+      0,
+      -1.4
+     ],
+     "yaw": 15
+    }
+   ],
+   "cast": {
+    "bhaiya": {
+     "at": [
+      1.2,
+      0,
+      -0.6
+     ],
+     "face": -10,
+     "expr": "smile"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       5.8,
+       17
+      ],
+      "look": [
+       0.6,
+       3,
+       -1.5
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.4,
+       15
+      ],
+      "look": [
+       0.4,
+       3,
+       -1.5
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "नुक्कड़ की *सुट्टे वाली* दुकान पर",
+    "*खुले में* रखे रहते हैं।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "props": [
+    {
+     "type": "tapri",
+     "at": [
+      3.6,
+      0,
+      -3.8
+     ],
+     "yaw": 0
+    },
+    {
+     "type": "padrack",
+     "at": [
+      -1.6,
+      0,
+      -1.4
+     ],
+     "yaw": 15
+    }
+   ],
+   "cast": {
+    "bhaiya": {
+     "at": [
+      1.2,
+      0,
+      -0.6
+     ],
+     "face": -10,
+     "expr": "proud"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.8,
+       3.8,
+       6.5
+      ],
+      "look": [
+       -1.7,
+       3.0,
+       -1.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       -2.7,
+       3.6,
+       5.6
+      ],
+      "look": [
+       -1.7,
+       3.0,
+       -1.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "❌ अख़बार",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#c40018",
+      "size": 56
+     },
+     "at": "अख़बार",
+     "dur": 0.6,
+     "sfx": "pop"
+    },
+    {
+     "title": {
+      "text": "❌ काली पन्नी",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "काली",
+     "dur": 0.8,
+     "sfx": "pop"
+    }
+   ],
+   "lines": [
+    "ना *अख़बार*।",
+    "ना *काली पन्नी*।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "props": [
+    {
+     "type": "tapri",
+     "at": [
+      3.6,
+      0,
+      -3.8
+     ],
+     "yaw": 0
+    },
+    {
+     "type": "padrack",
+     "at": [
+      -1.6,
+      0,
+      -1.4
+     ],
+     "yaw": 15
+    }
+   ],
+   "cast": {
+    "bhaiya": {
+     "at": [
+      1.2,
+      0,
+      -0.6
+     ],
+     "face": 10,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "pad"
+       }
+      },
+      {
+       "do": "show",
+       "at": "पैड",
+       "dur": 2
+      }
+     ]
+    },
+    "didi": {
+     "at": [
+      -3.2,
+      0,
+      0.8
+     ],
+     "face": 60,
+     "expr": "laugh"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.854,
+       3.75,
+       9.064
+      ],
+      "look": [
+       1.2,
+       3.9,
+       -0.6
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       -0.696,
+       3.75,
+       8.321
+      ],
+      "look": [
+       1.2,
+       3.9,
+       -0.6
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "पैड ले लो पैड!",
+     "on": "bhaiya",
+     "at": "पैड",
+     "dur": 1.4,
+     "size": 40
+    }
+   ],
+   "lines": [
+    "दुकान वाला भैया",
+    "ख़ुद *आवाज़* लगाता है",
+    "*पैड ले लो पैड!*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "didi": {
+     "at": [
+      -1.5,
+      0,
+      2.0
+     ],
+     "face": 40,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "aunty2": {
+     "at": [
+      1.6,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0.5,
+       "dur": 9
+      }
+     ]
+    },
+    "sardar": {
+     "at": [
+      4.2,
+      0,
+      3.4
+     ],
+     "face": -60,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "hotbottle",
+        "scale": 1.4
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       5.6,
+       19
+      ],
+      "look": [
+       1,
+       3.2,
+       2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.8,
+       5.4,
+       17
+      ],
+      "look": [
+       1,
+       3.2,
+       2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "इस मोहल्ले में",
+    "पीरियड्स पर कोई",
+    "*फुसफुसाता* नहीं।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pahalwan1": {
+     "at": [
+      -6,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "link",
+       "at": 0.1,
+       "dur": 99
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      -3.6,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "link",
+       "at": 0.1,
+       "dur": 99
+      }
+     ]
+    },
+    "didi": {
+     "at": [
+      -1.2,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "link",
+       "at": 0.1,
+       "dur": 99
+      }
+     ]
+    },
+    "dadaji": {
+     "at": [
+      1.2,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "link",
+       "at": 0.1,
+       "dur": 99
+      }
+     ]
+    },
+    "sharma": {
+     "at": [
+      3.6,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "link",
+       "at": 0.1,
+       "dur": 99
+      }
+     ]
+    },
+    "pradhan": {
+     "at": [
+      6,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "link",
+       "at": 0.1,
+       "dur": 99
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7,
+       28
+      ],
+      "look": [
+       0,
+       3.2,
+       1.5
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       6.5,
+       25
+      ],
+      "look": [
+       0,
+       3.4,
+       1.5
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "didi",
+     "at": "शर्म",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "जिस दर्द को सब *मिलकर* सहते हैं",
+    "उस पर *शर्म* कैसी?"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "living_room",
+   "setOpts": {
+    "sofa": "#7a6a5a"
+   },
+   "props": [
+    {
+     "type": "calendar",
+     "at": [
+      2.4,
+      3.4,
+      -4.85
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -0.6,
+      0,
+      -2.4
+     ],
+     "face": 20,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "pencil"
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.116,
+       3.65,
+       7.33
+      ],
+      "look": [
+       -0.6,
+       3.8,
+       -2.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.984,
+       3.65,
+       6.581
+      ],
+      "look": [
+       -0.6,
+       3.8,
+       -2.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "और *पापा*?"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "living_room",
+   "setOpts": {
+    "sofa": "#7a6a5a"
+   },
+   "props": [
+    {
+     "type": "calendar",
+     "at": [
+      2.4,
+      3.4,
+      -4.85
+     ],
+     "day": 12,
+     "anim": [
+      {
+       "do": "mark",
+       "at": "निशान",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -0.4,
+      0,
+      -3.3
+     ],
+     "face": 125,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 99,
+       "hold": {
+        "type": "pencil"
+       }
+      },
+      {
+       "do": "pose",
+       "at": "निशान",
+       "dur": 1.0,
+       "pose": {
+        "aR": [
+         -2.0,
+         0,
+         -0.2
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.6,
+       4.4,
+       4.8
+      ],
+      "look": [
+       1.0,
+       3.4,
+       -4.2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       4.2,
+       4.3,
+       4.0
+      ],
+      "look": [
+       1.1,
+       3.4,
+       -4.2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "pop",
+     "at": "निशान+0.4"
+    },
+    {
+     "icon": "heart",
+     "on": "papa",
+     "at": "निशान+0.5",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "हर महीने",
+    "दीदी से *पहले*",
+    "*कैलेंडर* पर निशान लगा देते हैं।"
+   ],
+   "mood": "vivid"
+  }
+ ]
+}
