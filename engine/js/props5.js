@@ -86,11 +86,12 @@ Object.assign(PROPS, {
     const g = new THREE.Group(); const wood = M('#7a4a26', { roughness: .9 }), wood2 = M('#5a341a', { roughness: .9 }), tin = M('#8f9aa6', { metalness: .5, roughness: .45 });
     box(4.6, 2.1, 2.2, wood, 0, 1.05, 0, g); // counter
     box(4.8, .14, 2.4, wood2, 0, 2.17, 0, g);
-    for (const sx of [-2.2, 2.2]) for (const sz of [-1.0, 1.0]) box(.14, 4.4, .14, wood2, sx, 2.2, sz, g);
-    const roof = box(5.6, .1, 3.4, tin, 0, 4.45, .25, g); roof.rotation.x = .12;
-    for (let i = -5; i <= 5; i++) box(.05, .12, 3.4, M('#7a8592', { metalness: .5 }), i * .5, 4.5, .25, g).rotation.x = .12;
+    const RU = o.roofUp || 0;
+    for (const sx of [-2.2, 2.2]) for (const sz of [-1.0, 1.0]) box(.14, 4.4 + RU, .14, wood2, sx, 2.2 + RU / 2, sz, g);
+    const roof = box(5.6, .1, 3.4, tin, 0, 4.45 + RU, .25, g); roof.rotation.x = .12;
+    for (let i = -5; i <= 5; i++) box(.05, .12, 3.4, M('#7a8592', { metalness: .5 }), i * .5, 4.5 + RU, .25, g).rotation.x = .12;
     const sign = textPlane(3.4, .8, (c, w, h) => { c.fillStyle = o.signBg || '#e8352e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#ffd21f'; c.lineWidth = 8; c.strokeRect(5, 5, w - 10, h - 10); fitText(c, [o.text || 'चाय'], w, h, { font: "'BS Black', 'BS Deva'", color: '#ffffff', maxSize: 120 }); }, { emissiveI: .4 });
-    sign.position.set(0, 3.85, 1.12); g.add(sign);
+    sign.position.set(0, o.signY ?? 3.85, 1.12); g.add(sign);
     // stove + kettle
     cyl(.45, .5, .35, M('#2a2a2a'), -1.2, 2.4, .2, g, 14);
     const fire = cyl(.35, .35, .06, glow('#ff7a1a', 1.8), -1.2, 2.6, .2, g, 14); fire.castShadow = false;

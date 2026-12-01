@@ -23,10 +23,10 @@ Object.assign(PROPS, {
     for (let i = 0; i < 4; i++) box(.7, .05, .34, M('#c42a24'), 0, -.35 + i * .2, 0, g);
     cyl(.16, .2, .3, rm, 0, .75, 0, g, 12); cyl(.2, .2, .14, M('#2a2a2a'), 0, .93, 0, g, 12);
     if (o.steam !== false) for (let i = 0; i < 3; i++) { const s = sph(.1, M('#ffffff', { transparent: true, opacity: .55 }), (i - 1) * .15, 1.15 + i * .18, 0, g, 8); s.castShadow = false; }
-    return { obj: g, hold: { pos: [0, 0, .4], rot: [0, 0, 0] } };
+    return { obj: g, hold: { pos: [0, -.35, .75], rot: [-1.3, 0, 0] } };
   },
   // sanitary pad pack (holdable)
-  pad(o = {}) { const g = padPack(o.color, o.label || 'पैड'); g.children.forEach(c => c.position.y += .6); return { obj: g, hold: { pos: [0, -.55, .35], rot: [0, 0, 0] } }; },
+  pad(o = {}) { const g = padPack(o.color, o.label || 'पैड'); g.children.forEach(c => c.position.y += .6); return { obj: g, hold: { pos: [0, -.2, .6], rot: [-1.3, 0, 0] } }; },
   // black polythene bag with newspaper peeking out (holdable)
   blackbag(o = {}) {
     const g = new THREE.Group(); const bm = M('#141414', { roughness: .25, metalness: .1 });
@@ -89,3 +89,13 @@ Object.assign(PROPS, {
     return { obj: g };
   },
 });
+
+// row of cigarette packets + a lighter on a small stand (sits on a tapri counter, y = 2.24)
+PROPS.cigs = (o = {}) => {
+  const g = new THREE.Group(); const cols = ['#e8352e', '#f4f4f4', '#1f6fbf', '#f4f4f4', '#ffd21f'];
+  box(2.0, .12, .7, M('#5a341a'), 0, .06, 0, g);
+  for (let i = 0; i < 5; i++) { const p = new THREE.Group(); p.position.set(-.8 + i * .4, .42, 0); g.add(p);
+    box(.3, .6, .18, M(cols[i], { roughness: .5 }), 0, 0, 0, p); box(.3, .16, .19, M(i % 2 ? '#e8352e' : '#ffffff'), 0, .2, 0, p); }
+  const l = new THREE.Group(); l.position.set(1.15, .3, 0); g.add(l); box(.16, .4, .1, M('#1fa84a', { roughness: .3 }), 0, 0, 0, l); box(.16, .08, .1, M('#bfc5cc', { metalness: .7 }), 0, .24, 0, l);
+  return { obj: g };
+};

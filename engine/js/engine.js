@@ -219,7 +219,7 @@ function makePlans() {
           const to = d.to ? resolveTarget(d.to, sh, cur) : cur.clone().add(V(0, 0, 3)); const dist = to.distanceTo(cur);
           const sp = n === 'run' ? 9 : n === 'sneak' ? 2.2 : n === 'slide' ? 8 : 4.6; const dur = D(d, sh, t0, Math.max(.25, dist / sp));
           const dir = yawToward(cur, to);
-          A.moves.push({ t0, t1: t0 + dur, quiet: !!d.quiet, from: cur.clone(), to, kind: n === 'move' ? 'walk' : n, yaw: dist > .05 ? dir : curYaw, endYaw: d.face != null ? faceYaw(d.face, to, sh, dir) : (dist > .05 ? dir : curYaw) });
+          A.moves.push({ t0, t1: t0 + dur, quiet: !!d.quiet, still: !!d.still, from: cur.clone(), to, kind: n === 'move' ? 'walk' : n, yaw: d.keepYaw ? curYaw : (dist > .05 ? dir : curYaw), endYaw: d.keepYaw ? curYaw : (d.face != null ? faceYaw(d.face, to, sh, dir) : (dist > .05 ? dir : curYaw)) });
           cur = to; curYaw = A.moves[A.moves.length - 1].endYaw; continue;
         }
         if (n === 'turn') { const y = faceYaw(d.to ?? d.face ?? 'front', cur, sh, curYaw); A.turns.push({ t0, t1: t0 + (d.dur ?? .3), from: curYaw, to: y }); curYaw = y; continue; }
@@ -294,7 +294,7 @@ function evalActor(A, t, sh) {
   let bs = A.bases[0]; for (const b of A.bases) if (t >= b.t) bs = b;
   const P = REST();
   blend(P, (BASES[bs.b] || BASES.idle)(t, A.ph, bs.o || {}), 1);
-  if (moving) blend(P, (BASES[moving.kind === 'run' ? 'run' : 'walk'])(t, A.ph), clamp(Math.min((t - moving.t0) / .12, (moving.t1 - t) / .12)) || 1);
+  if (moving && !moving.still) blend(P, (BASES[moving.kind === 'run' ? 'run' : 'walk'])(t, A.ph), clamp(Math.min((t - moving.t0) / .12, (moving.t1 - t) / .12)) || 1);
   if (moving?.kind === 'sneak') blend(P, ACTIONS.sneak(t - moving.t0, 0, {}), 1);
   let faceOverride = null, talk = false;
   for (const a of A.acts) {
