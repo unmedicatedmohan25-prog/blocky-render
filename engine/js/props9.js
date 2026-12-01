@@ -33,6 +33,75 @@ function endPoint(spec, arm, sh, out) {
   return out;
 }
 
+// ---- body collision: keep thread points out of every visible character's (posed) body-part boxes.
+// Each mesh of a character is tested in its own local space against its geometry bounding box (+ margin),
+// so arms/legs in any pose count. The arm a thread is tied to is skipped for that thread.
+const _lp = new THREE.Vector3(), _q = new THREE.Vector3();
+function actorParts(A) {
+  if (A._colParts) return A._colParts;
+  const parts = [];
+  A.c.root.traverse(m => {
+    if (!m.isMesh || !m.geometry) return;
+    let arm = null; for (let p = m; p && p !== A.c.root; p = p.parent) { if (p === A.c.armL) arm = 'L'; if (p === A.c.armR) arm = 'R'; }
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+    parts.push({ m, arm, bb: m.geometry.boundingBox, inv: new THREE.Matrix4() });
+  });
+  return (A._colParts = parts);
+}
+function visibleChain(m, root) { for (let p = m; p; p = p.parent) { if (!p.visible) return false; if (p === root) return true; } return true; }
+function inside(parts, p, margin) {
+  for (const P of parts) {
+    if (P.skip) continue;
+    _lp.copy(p).applyMatrix4(P.inv); const b = P.bb, mg = margin / P.s;
+    if (_lp.x > b.min.x - mg && _lp.x < b.max.x + mg && _lp.y > b.min.y - mg && _lp.y < b.max.y + mg && _lp.z > b.min.z - mg && _lp.z < b.max.z + mg) return true;
+  }
+  return false;
+}
+// pts: array of Vector3 (modified in place). ends: [{name, arm}] tied ends. mode 'chord' pushes sideways off the a->b chord, 'radial' pushes away from the body centre.
+function collide(pts, sh, ends, R, mode, pa, pb) {
+  if (!sh?.actors || pts.length < 2) return;
+  const margin = R + .06;
+  const bodies = [];
+  for (const [name, A] of Object.entries(sh.actors)) {
+    if (!A.c.root.visible || !A.now) continue;
+    A.c.root.updateMatrixWorld(true);
+    const parts = actorParts(A); const skipArm = ends.filter(e => e.name === name).map(e => e.arm || 'R');
+    for (const P of parts) { P.skip = !visibleChain(P.m, A.c.root) || (P.arm && skipArm.includes(P.arm)); if (!P.skip) { P.inv.copy(P.m.matrixWorld).invert(); P.s = P.m.matrixWorld.getMaxScaleOnAxis() || 1; } }
+    bodies.push({ A, parts, c: A.now.pos });
+  }
+  if (!bodies.length) return;
+  const dir = new THREE.Vector3();
+  const push = () => {
+    let moved = false;
+    for (const B of bodies) {
+      // sideways direction for this body (consistent along the whole thread, so it wraps around instead of zig-zagging)
+      let side = null;
+      if (mode === 'chord') {
+        const d = _q.copy(pb).sub(pa).setY(0); if (d.lengthSq() < 1e-4) d.set(1, 0, 0); d.normalize();
+        const nrm = new THREE.Vector3(-d.z, 0, d.x);
+        const rel = new THREE.Vector3().copy(pa).sub(B.c).setY(0); const along = rel.dot(d);
+        const closest = rel.addScaledVector(d, -along);   // chord's closest offset from body centre
+        side = nrm.multiplyScalar(closest.dot(nrm) >= 0 ? 1 : -1);
+      }
+      for (let i = 1; i < (mode === 'chord' ? pts.length - 1 : pts.length); i++) {
+        const p = pts[i];
+        if (Math.hypot(p.x - B.c.x, p.z - B.c.z) > 6) continue;
+        if (!inside(B.parts, p, margin)) continue;
+        if (side) dir.copy(side); else { dir.set(p.x - B.c.x, 0, p.z - B.c.z); if (dir.lengthSq() < 1e-4) dir.set(0, 0, 1); dir.normalize(); }
+        for (let k = 0; k < 45 && inside(B.parts, p, margin); k++) p.addScaledVector(dir, .08);
+        moved = true;
+      }
+    }
+    return moved;
+  };
+  if (!push()) return;
+  for (let it = 0; it < 3; it++) {   // smooth the detour, then make sure it is still outside
+    for (let i = 1; i < pts.length - 1; i++) pts[i].lerp(_q.copy(pts[i - 1]).add(pts[i + 1]).multiplyScalar(.5), .5);
+    push();
+  }
+  for (const p of pts) if (p.y < R) p.y = R;
+}
+
 Object.assign(PROPS, {
   thread(o = {}) {
     const g = new THREE.Group();
@@ -69,6 +138,8 @@ Object.assign(PROPS, {
         pts.push(A.clone().add(d.clone().multiplyScalar(len * .45 * Math.sin(u * 1.4))).add(new THREE.Vector3(s, -len * u * u * .9 - .02, s * .5))); }
       return pts;
     };
+    const ENDS = [o.a, o.b].map((n, i) => typeof n === 'string' ? { name: n, arm: i ? o.bArm : o.aArm } : null).filter(Boolean);
+    const stubPts = (A0, len, dir, t, sw, sh) => { const p = dangle(A0, len, dir, t, sw); if (o.collide !== false) collide(p, sh, ENDS, R, 'radial'); return p; };
     return { obj: g, update(t, an = [], sh) {
       g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.updateMatrixWorld(true);
       endPoint(o.a ?? [0, 2, 0], o.aArm, sh, pa);
@@ -90,7 +161,7 @@ Object.assign(PROPS, {
       g.visible = !hidden; if (hidden) return;
       beadA.position.copy(pa); beadA.visible = o.bead !== false;
       if (o.b == null) {   // stub only
-        setTube(tubes[0], dangle(pa, o.len ?? .7, o.dir || [0, 1], t)); tubes[1].visible = tubes[2].visible = false; beadB.visible = false; knot.visible = false; return;
+        setTube(tubes[0], stubPts(pa, o.len ?? .7, o.dir || [0, 1], t, 1, sh)); tubes[1].visible = tubes[2].visible = false; beadB.visible = false; knot.visible = false; return;
       }
       endPoint(o.b, o.bArm, sh, pb);
       beadB.position.copy(pb); beadB.visible = o.bead !== false && typeof o.b === 'string';
@@ -106,9 +177,10 @@ Object.assign(PROPS, {
           const w = wig * Math.sin(t * 2.4 + ph + (s + u) * 5) * 4 * u * (1 - u); P.x += w * .6; P.z += w * .4; P.y += w * .5;
           S.push(P); }
       }
+      if (o.collide !== false) collide(S, sh, ENDS, R, 'chord', pa, pb);
       if (cut) {
         // stub on a; far piece: the loose end falls to the ground and is pulled back toward b
-        setTube(tubes[0], dangle(pa, cut.stub * (1 - .0 * cut.u), o.dir || [0, 1], t, 1.6));
+        setTube(tubes[0], stubPts(pa, cut.stub, o.dir || [0, 1], t, 1.6, sh));
         const f0 = cut.f + (1 - cut.f) * io(cut.u) * (o.retract === false ? 0 : 1);
         const far = slice(S, Math.min(.999, f0), 1);
         if (far) { const L = far.length; for (let i = 0; i < L; i++) { const w = 1 - i / (L - 1); far[i].y = far[i].y - (far[i].y - .05) * Math.min(1, cut.u * 2.5) * w * w; } }
