@@ -292,6 +292,7 @@ export const SETS = {
     const cab = new THREE.Group(); cab.position.set(0, 0, -6.2); g.add(cab); box(8, 2.6, 1.4, M('#ffffff'), 0, 1.3, 0, cab); box(8.2, .2, 1.6, M('#bfc5cc'), 0, 2.7, 0, cab); for (let i = 0; i < 4; i++) box(1.6, .1, .05, M('#888'), -3 + i * 2, 2, .72, cab);
     poster(g, -7.95, 4.4, 0, Math.PI / 2, 2.4, 3, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#5ec2b7'; c.fillRect(0, 0, w, 50); c.fillStyle = '#fff'; c.beginPath(); const x = w / 2, y = h * .55; c.moveTo(x - 50, y - 60); c.quadraticCurveTo(x, y - 90, x + 50, y - 60); c.lineTo(x + 40, y + 60); c.lineTo(x + 15, y + 60); c.lineTo(x, y + 10); c.lineTo(x - 15, y + 60); c.lineTo(x - 40, y + 60); c.closePath(); c.fill(); c.strokeStyle = '#5ec2b7'; c.lineWidth = 8; c.stroke(); });
     plant(g, 7, 5.5, 1.1);
+    if (opts.ward) { ch.visible = false; arm.visible = false; cab.visible = false; }   // ep16 hospital ward: no dentist chair, lamp or cabinet
     const lights = interiorLights(g, [[0, 6.2, 0]]);
     return { group: g, interior: true, spots: { chair: { pos: [-.6, 0, -1.5], yaw: 90, seat: 1.55, recline: .45 }, doctor: { pos: [-.6, 0, -4.0], yaw: 0 }, center: { pos: [2, 0, 2] }, door: { pos: [6, 0, 4.5] } }, setMood(m) { sw(m); for (const L of lights) L.intensity = m === 'night' ? 0 : 40; lamp.emissiveIntensity = m === 'night' ? .4 : 1.8; }, nightLight: { pos: [5, 4, -3], color: '#6b8cff', intensity: 20 } };
   },
@@ -309,14 +310,15 @@ export const SETS = {
     const r = rng(41);
     for (const sx of [-1, 1]) for (let i = 0; i < 4; i++) { box(5.6, .14, 1.0, dark, sx * 5, 1.4 + i * 1.6, -5.3, g);
       for (let j = 0; j < 6; j++) { const h = .6 + r() * .7; box(.6, h, .6, M(cols[Math.floor(r() * cols.length)]), sx * 5 - 2.4 + j * .95, 1.47 + i * 1.6 + h / 2, -5.3, g); } }
-    poster(g, 0, 7.9, -5.73, 0, 3.8, 1.5, (c, w, h) => { c.fillStyle = '#ffd21f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c0182a'; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14); fitText(c, ['लाला जी'], w, h, { font: "'BS Deva', 'BS Black'", color: '#c0182a', maxSize: 130 }); });
+    poster(g, 0, 7.9, -5.73, 0, 3.8, 1.5, (c, w, h) => { c.fillStyle = '#ffd21f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c0182a'; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14); fitText(c, [opts.sign || 'लाला जी'], w, h, { font: "'BS Deva', 'BS Black'", color: '#c0182a', maxSize: 130 }); });
     const ctr = new THREE.Group(); ctr.position.set(0, 0, -1); g.add(ctr);
     box(8.4, 2.5, 1.5, M('#7a4a2c', { roughness: .8 }), 0, 1.25, 0, ctr); box(8.8, .2, 1.8, M('#4a2a18'), 0, 2.6, 0, ctr);
     for (let i = 0; i < 3; i++) box(2.4, .1, .05, M('#c8962a'), -2.8 + i * 2.8, 1.6, .76, ctr);
     // corridor of jars behind the doorway
     const halls = [];
-    for (let k = 0; k < 4; k++) for (const sx of [-1, 1]) { const w = PROPS.jarwall({ len: 11, rows: 5, seed: 11 + k * 7 + (sx + 1) }); w.obj.position.set(sx * 3.4, 0, -12.5 - k * 11.2); w.obj.rotation.y = -sx * Math.PI / 2; g.add(w.obj); halls.push(w); }
-    const back = PROPS.jarwall({ len: 7, rows: 5, seed: 99 }); back.obj.position.set(0, 0, -53); g.add(back.obj);
+    if (opts.darzi) { const cm = M(opts.curtain || '#c2185b', { roughness: 1 }); for (let i = 0; i < 5; i++) box(.8, 6.3, .18, M(['#c2185b', '#ffd21f', '#1f8a5a', '#ff7a00', '#1f6fbf'][i]), -1.6 + i * .8, 3.15, -6.1, g); void cm; }
+    if (!opts.darzi) for (let k = 0; k < 4; k++) for (const sx of [-1, 1]) { const w = PROPS.jarwall({ len: 11, rows: 5, seed: 11 + k * 7 + (sx + 1) }); w.obj.position.set(sx * 3.4, 0, -12.5 - k * 11.2); w.obj.rotation.y = -sx * Math.PI / 2; g.add(w.obj); halls.push(w); }
+    if (!opts.darzi) { const back = PROPS.jarwall({ len: 7, rows: 5, seed: 99 }); back.obj.position.set(0, 0, -53); g.add(back.obj); }
     const lamps = interiorLights(g, [[0, 7.5, 2.5], [-5, 7.5, -2.5], [5, 7.5, -2.5]]);
     const bulbM = emissive('#fff4c8', 2); for (const [x, z] of [[0, 2.5], [-5, -2.5], [5, -2.5]]) { cyl(.02, .02, 1.6, M('#222'), x, 8.7, z, g, 4); sph(.28, bulbM, x, 7.8, z, g, 12); }
     const jarLights = [-14, -26, -38, -50].map(z => { const L = new THREE.PointLight('#ffbe3a', 7, 16, 1.6); L.position.set(0, 6, z); g.add(L); return L; });

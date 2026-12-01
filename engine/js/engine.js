@@ -24,6 +24,7 @@ import './props5.js';
 import './props6.js';
 import './props7.js';
 import './props8.js';
+import './props9.js';
 import './sets5.js';
 import './setsmc.js';
 import * as VX from './voxel.js';
@@ -498,7 +499,7 @@ function stageFrame(t) {
   for (const c of NPCS) c.root.visible = false;
   if (sh.walkers) evalWalkers(sh.walkers, t, sh.set, sh.crowd ? sh.crowd.members.length : 0);
   if (sh.crowd) evalCrowd(sh.crowd, t);
-  for (const p of sh.props) { let pos = p.pos.clone(); if (p.mv) { const k = (p.spec.move.ease === 'out' ? E.out : E.inout)(inv(p.mv.t0, p.mv.t0 + p.mv.dur, t)); pos.lerp(p.mv.to, k); } p.pr.obj.position.copy(pos); p.pr.obj.rotation.y = deg(p.yaw); p.pr.obj.visible = true; p.pr.update?.(t, p.an); }
+  for (const p of sh.props) { let pos = p.pos.clone(); if (p.mv) { const k = (p.spec.move.ease === 'out' ? E.out : E.inout)(inv(p.mv.t0, p.mv.t0 + p.mv.dur, t)); pos.lerp(p.mv.to, k); } p.pr.obj.position.copy(pos); p.pr.obj.rotation.y = deg(p.yaw); p.pr.obj.visible = true; p.pr.update?.(t, p.an, sh); }
   sh.set.update?.(t);
   if (PAINTS.length) applyPaints(sh, t);
   for (const A of Object.values(sh.actors)) for (const H of A.helds || []) H.pr.update?.(t);
