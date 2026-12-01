@@ -542,6 +542,10 @@ function frame(i) {
     if (f.burst) { const B = sh.actors[f.burst]; if (B) OV.drawBurst(ctx, t, f._t, scr(handsOf(B))); }
     if (f.sparkle) { const B = sh.actors[f.sparkle]; const p = B ? headOf(B).add(V(0, f.sparkle && sh.fx.some(x => x.bulb === f.sparkle) ? 1.4 : .2, 0)) : toV(f.sparkle); OV.drawSparkles(ctx, t, f._t, scr(p)); }
     if (f.glint) { const B = sh.actors[f.glint]; const p = B ? B.c.neck.localToWorld(V(.5, .9, .7)) : toV(f.glint); OV.drawGlint(ctx, t, f._t, scr(p)); }
+    if (f.pain) { const B = sh.actors[f.pain]; if (B && B.c.root?.visible !== false) { const n = B.c.neck; const side = f.side ?? 1;
+        const pB = n.localToWorld(V(0, f.bellyY ?? -1.7, f.bellyZ ?? .8)), pH = n.localToWorld(V(side * .7, 1.35, .55)), p1 = n.localToWorld(V(0, 0, 0)), p2 = n.localToWorld(V(0, 1, 0));
+        const s1 = scr(p1), s2 = scr(p2); const ppu = Math.hypot(s2.x - s1.x, s2.y - s1.y);
+        OV.drawPain(ctx, t, f._t, f.dur ?? 99, scr(pB), scr(pH), ppu, f); } }
     if (f.icon && A) OV.drawFloatIcon(ctx, t, f._t, f.dur ?? 1.2, scr(headOf(A)), f.icon, f.size || 90);
     if (f.icon && !A && f.pos) OV.drawFloatIcon(ctx, t, f._t, f.dur ?? 1.2, { x: f.pos[0] * W2, y: f.pos[1] * H2 }, f.icon, f.size || 110);
     if (f.say != null && A) OV.drawBubble(ctx, W2, H2, t, f._t, f.dur ?? 1.4, scr(headOf(A)), f.say, f);

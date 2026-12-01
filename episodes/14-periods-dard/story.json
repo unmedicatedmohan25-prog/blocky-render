@@ -242,7 +242,19 @@
     "ground": "#7cc451",
     "lane": "#c7c9cf",
     "drain": "#8e9199"
-   }
+   },
+   "fx": [
+    {
+     "pain": "didi",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "sfx": "ouchf2",
+     "at": "पीरियड्स",
+     "gain": 0.55
+    }
+   ]
   },
   {
    "cast": {
@@ -438,6 +450,36 @@
     {
      "sfx": "thud",
      "at": "दर्द"
+    },
+    {
+     "pain": "papa",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "sardar",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "lungi",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "rajasthani",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "sfx": "groanm1",
+     "at": "दर्द",
+     "gain": 0.5
+    },
+    {
+     "sfx": "groanm3",
+     "at": "दर्द+0.35",
+     "gain": 0.4
     }
    ],
    "lines": [
@@ -727,6 +769,41 @@
      "at": "start+0.05",
      "dur": 1.0,
      "sfx": "pop"
+    },
+    {
+     "pain": "papa",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "sardar",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "lungi",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "rajasthani",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "dadaji",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "pradhan",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "sfx": "groanm2",
+     "at": "start+0.05",
+     "gain": 0.4
     }
    ],
    "lines": [
@@ -828,7 +905,8 @@
     "पीरियड्स में लड़की",
     "*रसोई* में नहीं जाती।"
    ],
-   "mood": "vivid"
+   "mood": "vivid",
+   "fx": []
   },
   {
    "set": "ghat",
@@ -893,7 +971,8 @@
    "lines": [
     "*मंदिर* नहीं जाती।"
    ],
-   "mood": "vivid"
+   "mood": "vivid",
+   "fx": []
   },
   {
    "set": "dukaan",
@@ -949,7 +1028,8 @@
     "*पैड* अख़बार में लपेटकर",
     "*काली पन्नी* में मिलता है।"
    ],
-   "mood": "vivid"
+   "mood": "vivid",
+   "fx": []
   },
   {
    "set": "dukaan",
@@ -1202,6 +1282,16 @@
      "sfx": "day_chime",
      "at": "सुबह",
      "gain": 0.6
+    },
+    {
+     "pain": "didi",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "sfx": "ouchf4",
+     "at": "पीरियड्स",
+     "gain": 0.55
     }
    ],
    "lines": [
@@ -1312,6 +1402,16 @@
      "shake": 0.12,
      "at": "गिर",
      "sfx": false
+    },
+    {
+     "pain": "papa",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "sfx": "groanm3",
+     "at": "गिर",
+     "gain": 0.55
     }
    ],
    "lines": [
@@ -1418,6 +1518,11 @@
      "shake": 0.14,
      "at": "नाली",
      "sfx": false
+    },
+    {
+     "sfx": "groanm1",
+     "at": "नाली",
+     "gain": 0.5
     }
    ],
    "lines": [
@@ -1566,6 +1671,21 @@
     {
      "sfx": "thud",
      "at": "लोटते"
+    },
+    {
+     "pain": "pahalwan1",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "pain": "pahalwan2",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "sfx": "groanm2",
+     "at": "लोटते",
+     "gain": 0.5
     }
    ],
    "lines": [
@@ -1832,7 +1952,19 @@
     "रसोई में *दादाजी*",
     "ख़ुद *कराहते* हुए बोलते हैं"
    ],
-   "mood": "vivid"
+   "mood": "vivid",
+   "fx": [
+    {
+     "pain": "dadaji",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "sfx": "groanm1",
+     "at": "कराहते",
+     "gain": 0.55
+    }
+   ]
   },
   {
    "set": "living_room",
@@ -2031,6 +2163,16 @@
      "sfx": "ding",
      "at": "start+0.1",
      "gain": 0.4
+    },
+    {
+     "pain": "pujari",
+     "at": "start",
+     "dur": 99
+    },
+    {
+     "sfx": "groanm3",
+     "at": "पेट",
+     "gain": 0.45
     }
    ],
    "lines": [
@@ -2149,6 +2291,11 @@
     {
      "sparkle": "didi",
      "at": "बेटी"
+    },
+    {
+     "pain": "pujari",
+     "at": "start",
+     "dur": 99
     }
    ],
    "lines": [
@@ -2306,7 +2453,8 @@
     "ground": "#7cc451",
     "lane": "#c7c9cf",
     "drain": "#8e9199"
-   }
+   },
+   "fx": []
   },
   {
    "props": [
@@ -2654,15 +2802,16 @@
     "ground": "#7cc451",
     "lane": "#c7c9cf",
     "drain": "#8e9199"
-   }
+   },
+   "fx": []
   },
   {
    "cast": {
     "pahalwan1": {
      "at": [
-      -7.0,
+      -6.6,
       0,
-      1.5
+      -0.6
      ],
      "face": 0,
      "expr": "smile",
@@ -2676,9 +2825,9 @@
     },
     "papa": {
      "at": [
-      -4.2,
+      -3.4,
       0,
-      1.5
+      1.2
      ],
      "face": 0,
      "expr": "smile",
@@ -2692,9 +2841,9 @@
     },
     "didi": {
      "at": [
-      -1.4,
       0,
-      1.5
+      0,
+      3.0
      ],
      "face": 0,
      "expr": "happy",
@@ -2708,9 +2857,9 @@
     },
     "dadaji": {
      "at": [
-      1.4,
+      3.4,
       0,
-      1.5
+      1.2
      ],
      "face": 0,
      "expr": "smile",
@@ -2724,9 +2873,9 @@
     },
     "sharma": {
      "at": [
-      4.2,
+      6.6,
       0,
-      1.5
+      -0.6
      ],
      "face": 0,
      "expr": "smile",
@@ -2740,9 +2889,9 @@
     },
     "pradhan": {
      "at": [
-      7.0,
       0,
-      1.5
+      0,
+      -1.6
      ],
      "face": 0,
      "expr": "smile",
@@ -2760,26 +2909,26 @@
      "from": {
       "pos": [
        0,
-       7.5,
-       32
+       8.5,
+       34
       ],
       "look": [
        0,
        3.2,
-       1.5
+       1.0
       ],
       "fov": 46
      },
      "to": {
       "pos": [
        0,
-       7,
-       29
+       8,
+       31
       ],
       "look": [
        0,
        3.4,
-       1.5
+       1.0
       ],
       "fov": 46
      }
@@ -2879,7 +3028,8 @@
    "lines": [
     "और *पापा*?"
    ],
-   "mood": "vivid"
+   "mood": "vivid",
+   "fx": []
   },
   {
    "set": "living_room",

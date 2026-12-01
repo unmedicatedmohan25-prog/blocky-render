@@ -217,3 +217,20 @@ export function progressTop(ctx, W, H, u, o = {}) {
   if (o.dot !== false) { ctx.beginPath(); ctx.arc(Math.max(h, x1), y + h / 2, h * 1.05, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
 }
+
+// pain marks (periods-dard): pulsing anger vein on the belly + a sweat drop at the side of the forehead that drips and repeats.
+// pB / pH = screen points of belly / forehead side, ppu = screen pixels per world unit at the actor (keeps the marks body-sized).
+export function drawPain(ctx, t, t0, dur, pB, pH, ppu, o = {}) {
+  const age = t - t0; if (age < 0 || age > dur) return;
+  const a = Math.min(clamp(age / .15), clamp((dur - age) / .15));
+  ctx.save(); ctx.globalAlpha = a;
+  if (o.belly !== false) {   // 💢: beat at ~3.5 Hz
+    const k = 1 + .14 * Math.sin(age * 22), s = ppu * (o.bellySize || .95) / 90 * k;
+    ctx.save(); ctx.translate(pB.x, pB.y); ctx.scale(s, s); ctx.rotate(.2 * Math.sin(age * 5)); drawIcon(ctx, 'anger', 0, 0, 90, t); ctx.restore();
+  }
+  if (o.sweat !== false) {   // 💧: slides down the temple over 1 s, then reappears
+    const c = (age % 1.0) / 1.0, s = ppu * (o.sweatSize || .55) / 90;
+    ctx.save(); ctx.globalAlpha = a * (c < .8 ? 1 : 1 - (c - .8) / .2); ctx.translate(pH.x, pH.y + c * ppu * .45); ctx.scale(s, s * (1 + c * .15)); drawIcon(ctx, 'sweat', 0, 0, 90, t); ctx.restore();
+  }
+  ctx.restore();
+}
