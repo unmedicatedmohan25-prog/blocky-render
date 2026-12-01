@@ -22,7 +22,7 @@ const GEO = {
   torso: new RoundedBoxGeometry(2, 2, 1, 3, .12),
   shirtDecal: new THREE.PlaneGeometry(1.92, 1.92),
   limb: new RoundedBoxGeometry(1, 2, 1, 3, .13),
-  sleeveShort: new RoundedBoxGeometry(1.04, .8, 1.04, 2, .12),
+  sleeveShort: new RoundedBoxGeometry(1.06, .86, 1.06, 2, .12),   // top must sit above the arm's top (+.15) or the two faces z-fight (shoulder flicker)
   shoe: new RoundedBoxGeometry(1.04, .38, 1.18, 2, .13),
   hand: new RoundedBoxGeometry(1.02, .5, 1.02, 2, .14),
 };
@@ -175,7 +175,7 @@ export function makeCharacter(specIn = {}, name = 'npc') {
   const mkArm = (sx) => {
     const p = new THREE.Group(); p.position.set(sx * 1.5, 1.85, 0); p.rotation.order = 'YXZ'; upper.add(p);
     const a = mesh(GEO.limb, o.sleeves === 'long' ? shirtM : skinM); a.position.y = -.85; p.add(a);
-    if (o.sleeves === 'short') { const s = mesh(GEO.sleeveShort, shirtM); s.position.y = -.25; p.add(s); }
+    if (o.sleeves === 'short') { const s = mesh(GEO.sleeveShort, shirtM); s.position.y = -.2; p.add(s); }
     if (o.sleeves === 'long') { const h = mesh(GEO.hand, skinM); h.position.y = -1.62; p.add(h); }
     const hand = new THREE.Group(); hand.position.set(0, -1.9, 0); p.add(hand); p.userData.hand = hand;
     return p;
