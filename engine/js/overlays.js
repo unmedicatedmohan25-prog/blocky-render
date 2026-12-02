@@ -152,7 +152,7 @@ export function drawBubble(ctx, W, H, t, t0, dur, p, text, o = {}) {
 // title card / banner
 export function drawTitle(ctx, W, H, t, t0, dur, o = {}) {
   const age = t - t0; if (age < 0 || age > dur) return; const lines = String(o.text || '').split('\n');
-  const fin = clamp(age / .12), fout = 1 - clamp((age - dur + .12) / .12);
+  const fin = o.hard ? 1 : clamp(age / .12), fout = o.hard ? 1 : 1 - clamp((age - dur + .12) / .12);   // hard: cut in/out, no fade (ep 17 black card)
   if ((o.style || 'card') === 'card') {
     ctx.save(); ctx.globalAlpha = Math.min(fin, fout); ctx.fillStyle = o.bg || '#000'; ctx.fillRect(0, 0, W, H);
     const sc = lerp(1.15, 1, E.out(fin)); ctx.translate(W / 2, H / 2); ctx.scale(sc, sc); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
