@@ -25,6 +25,7 @@ import './props6.js';
 import './props7.js';
 import './props8.js';
 import './props9.js';
+import './props10.js';
 import './sets5.js';
 import './setsmc.js';
 import * as VX from './voxel.js';
@@ -289,6 +290,14 @@ function planCrowd(cs, sh) {
 }
 
 // ============================================================== per-frame actor evaluation
+// time freeze (ep 17): shot.freeze = {at, until?, except: [cast names / prop ids / '_crowd' / '_set']}.
+// Everything not excepted is evaluated at the freeze instant (mid-stride, mid-air) until `until`.
+function fzT(sh, t, id) {
+  const F = sh.freeze; if (!F) return t;
+  if (F._t0 == null) { F._t0 = T(F.at ?? 0, sh); F._t1 = F.until != null ? T(F.until, sh) : 1e9; }
+  if (id != null && (F.except || []).includes(id)) return t;
+  if (t < F._t0) return t; if (t < F._t1) return F._t0 + (F.shift || 0); return t - (F._t1 - F._t0);
+}
 function evalActor(A, t, sh) {
   const c = A.c; let pos = A.pos.clone(), yaw = A.yaw, moving = null;
   for (const m of A.moves) { if (t < m.t0) break; const k = clamp((t - m.t0) / (m.t1 - m.t0)); pos = m.from.clone().lerp(m.to, m.kind === 'slide' ? E.out(k) : k); if (t < m.t1) { moving = m; yaw = m.yaw; } else yaw = m.endYaw; }
@@ -456,6 +465,8 @@ const MOODS = {
   townnight: { top: '#081236', hor: '#34519e', bot: '#16245a', fog: ['#22346e', 70, 300], hemi: ['#7d93e0', '#1c1c34', 1.35], sun: ['#a8b8ff', .9, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.5, .82], exp: 1.08 },
   // glownight: readable night - warm-neutral fill + a front key that follows the camera so faces never go black
   glownight: { top: '#0a1540', hor: '#3a5aa8', bot: '#1a2a60', fog: ['#22346e', 60, 280], hemi: ['#c8d4ff', '#2a2840', 1.0], sun: ['#ffe8c8', .9, [6, 22, 26]], stars: 1, clouds: 0, bloom: [.3, .9], exp: 1.0 },
+  // doomnight (ep 17): stormy green night, still cartoon-bright: green-teal sky, front key follows camera so faces read
+  doomnight: { top: '#06231a', hor: '#2f7a5a', bot: '#123a2c', fog: ['#1f5a44', 50, 240], hemi: ['#d4ffe8', '#1c3a2c', 1.25], sun: ['#e8fff0', 1.1, [6, 22, 26]], stars: 0, clouds: 0, bloom: [.42, .82], exp: 1.06 },
   night: { top: '#010208', hor: '#0a1636', bot: '#050b1e', fog: ['#060c22', 30, 200], hemi: ['#2a3f8a', '#0a0d18', .9], sun: ['#7f9cff', .55, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.55, .72], exp: 1.05 },
 };
 function setMood(mood, set) {
@@ -469,8 +480,8 @@ function setMood(mood, set) {
   sky.visible = !set.noSky; scene.fog.far = set.noSky ? 2000 : m.fog[2]; scene.background = set.noSky ? null : null;
   bloom.strength = m.bloom[0]; bloom.threshold = m.bloom[1]; renderer.toneMappingExposure = m.exp;
   camLight.intensity = mood === 'night' || mood === 'firenight' ? (set.interior ? 5 : 7) : 0;
-  if (mood === 'glownight') { camLight.color.set('#fff0dc'); camLight.intensity = set.interior ? 5 : 7; } else camLight.color.set('#9fb4ff');
-  const nl = set.nightLight; if ((mood === 'night' || mood === 'firenight' || mood === 'glownight') && nl) { nightFill.position.set(...nl.pos); nightFill.color.set(nl.color); nightFill.intensity = nl.intensity; } else nightFill.intensity = 0;
+  if (mood === 'glownight' || mood === 'doomnight') { camLight.color.set(mood === 'doomnight' ? '#f0fff4' : '#fff0dc'); camLight.intensity = set.interior ? 5 : 7; } else camLight.color.set('#9fb4ff');
+  const nl = set.nightLight; if ((mood === 'night' || mood === 'firenight' || mood === 'glownight' || mood === 'doomnight') && nl) { nightFill.position.set(...nl.pos); nightFill.color.set(nl.color); nightFill.intensity = nl.intensity; } else nightFill.intensity = 0;
   if (/^mc(night|cave)$/.test(mood)) camLight.intensity = set.interior ? 10 : 8;
   set.setMood?.(mood === 'firenight' ? 'night' : mood);
 }
@@ -494,13 +505,13 @@ function stageFrame(t) {
     for (const b of bulbs.values()) b.obj.visible = false; for (const p of HELD) p.obj.visible = false;
     sh.set.group.visible = true; lastShot = sh;
   }
-  for (const A of Object.values(sh.actors)) { evalActor(A, t, sh); A.nowT = t; }
+  for (const [nm, A] of Object.entries(sh.actors)) { evalActor(A, fzT(sh, t, nm), sh); A.nowT = t; }
   // NPCs: hide all then show the ones in use (walkers + crowd)
   for (const c of NPCS) c.root.visible = false;
-  if (sh.walkers) evalWalkers(sh.walkers, t, sh.set, sh.crowd ? sh.crowd.members.length : 0);
-  if (sh.crowd) evalCrowd(sh.crowd, t);
-  for (const p of sh.props) { let pos = p.pos.clone(); if (p.mv) { const k = (p.spec.move.ease === 'out' ? E.out : E.inout)(inv(p.mv.t0, p.mv.t0 + p.mv.dur, t)); pos.lerp(p.mv.to, k); } p.pr.obj.position.copy(pos); p.pr.obj.rotation.y = deg(p.yaw); p.pr.obj.visible = true; p.pr.update?.(t, p.an, sh); }
-  sh.set.update?.(t);
+  if (sh.walkers) evalWalkers(sh.walkers, fzT(sh, t, '_crowd'), sh.set, sh.crowd ? sh.crowd.members.length : 0);
+  if (sh.crowd) evalCrowd(sh.crowd, fzT(sh, t, '_crowd'));
+  for (const p of sh.props) { const tp = fzT(sh, t, p.spec.id); let pos = p.pos.clone(); if (p.mv) { const k = (p.spec.move.ease === 'out' ? E.out : E.inout)(inv(p.mv.t0, p.mv.t0 + p.mv.dur, tp)); pos.lerp(p.mv.to, k); } p.pr.obj.position.copy(pos); p.pr.obj.rotation.y = deg(p.yaw); p.pr.obj.visible = true; p.pr.update?.(tp, p.an, sh); }
+  sh.set.update?.(fzT(sh, t, '_set'));
   if (PAINTS.length) applyPaints(sh, t);
   for (const A of Object.values(sh.actors)) for (const H of A.helds || []) H.pr.update?.(t);
   // 3D bulbs
