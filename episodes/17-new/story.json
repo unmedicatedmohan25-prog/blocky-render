@@ -1,0 +1,3162 @@
+{
+ "title": "एक सेकंड केशव",
+ "logline": "In this mohalla everyone has a villain power. Keshav could stop time for one second... then for good. In the frozen world, Doom walks.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.6,
+ "seed": 17,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "keshav": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#17181d",
+   "shirtDesign": "namehoodie:KESHAV",
+   "accent": "#d6ff3a",
+   "sleeves": "long",
+   "pants": "#17181d",
+   "hair": "spiky",
+   "hairColor": "#141010",
+   "shoes": "#f4f4f4"
+  },
+  "pinki": {
+   "preset": "girl",
+   "skin": "#d9a070",
+   "shirt": "#ff3fa4",
+   "shirtDesign": "kurta",
+   "pants": "#ffffff",
+   "hair": "pony",
+   "hairColor": "#1b120c",
+   "bindi": "#c40018"
+  },
+  "bunty": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#ffd21f",
+   "shirtDesign": "number:7",
+   "accent": "#111111",
+   "pants": "#1f3f8f",
+   "hair": "short",
+   "hairColor": "#1b120c"
+  },
+  "golu": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#8a3fd6",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "doodhwala": {
+   "preset": "lungi_uncle"
+  },
+  "chaiwala": {
+   "preset": "dad",
+   "skin": "#a86a3c",
+   "shirt": "#ff7a00",
+   "shirtDesign": "kurta",
+   "pants": "#f4f1e8",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "odhni": "#7a3fc9"
+  },
+  "sardar": {
+   "preset": "sardar",
+   "hatColor": "#f25c19"
+  },
+  "kid": {
+   "preset": "desi_kid",
+   "shirt": "#1fbfa6"
+  }
+ },
+ "shots": [
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      -5.2,
+      0,
+      1.8
+     ],
+     "face": 25,
+     "expr": "evil"
+    },
+    "bunty": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -0.4,
+         0,
+         0.9
+        ],
+        "aL": [
+         -0.4,
+         0,
+         -0.9
+        ]
+       },
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "golu": {
+     "at": [
+      5.2,
+      0,
+      1.8
+     ],
+     "face": -25,
+     "expr": "evil"
+    }
+   },
+   "extras": {
+    "walkers": 4
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.6,
+       28
+      ],
+      "look": [
+       0,
+       4.2,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       25.0
+      ],
+      "look": [
+       0,
+       4.2,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "विलन वाली पावर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "एक विलन",
+     "dur": 1.3,
+     "sfx": "popup"
+    },
+    {
+     "sparkle": "bunty",
+     "at": "एक विलन+0.1"
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "हर किसी के पास",
+    "एक *विलन वाली पावर* होती है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      -3.4,
+      0,
+      2.6
+     ],
+     "face": 70,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.3,
+         0.2,
+         0
+        ]
+       },
+       "at": "देखते",
+       "dur": 9
+      }
+     ]
+    },
+    "doodhwala": {
+     "at": [
+      2.6,
+      0,
+      -2.4
+     ],
+     "face": -15,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "expr",
+       "at": "देखते+0.6",
+       "face": "shock"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      2.4,
+      0,
+      1.4
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "milkglass",
+     "at": [
+      2.4,
+      2.72,
+      1.6
+     ],
+     "scale": 1.9,
+     "anim": [
+      {
+       "do": "curdle",
+       "at": "देखते+0.35",
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.2,
+       5.8,
+       22.5
+      ],
+      "look": [
+       -0.6,
+       3.8,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.8,
+       5.6,
+       21.0
+      ],
+      "look": [
+       -0.4,
+       3.8,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "pinki",
+     "at": "देखते",
+     "dur": 0.8
+    },
+    {
+     "sfx": "pop_small",
+     "at": "देखते+0.4"
+    },
+    {
+     "sfx": "splash",
+     "at": "देखते+0.6",
+     "gain": 0.5
+    },
+    {
+     "icon": "exclaim",
+     "on": "doodhwala",
+     "at": "देखते+0.7",
+     "dur": 0.7
+    }
+   ],
+   "lines": [
+    "*पिंकी*",
+    "देखते ही *दूध फाड़* देती है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "street",
+   "setOpts": {},
+   "cast": {
+    "bunty": {
+     "at": [
+      -7.5,
+      0.3,
+      6.2
+     ],
+     "face": 90,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -0.5,
+        0.3,
+        6.2
+       ],
+       "at": 0,
+       "dur": 2.0
+      },
+      {
+       "do": "turn",
+       "face": 20,
+       "at": 2.0,
+       "dur": 0.3
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "signal",
+     "id": "sig",
+     "at": [
+      3.6,
+      0.3,
+      5.0
+     ],
+     "yaw": -20,
+     "state": "green",
+     "anim": [
+      {
+       "do": "red",
+       "at": "वहाँ हर+0.55"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.0,
+       5.6,
+       20
+      ],
+      "look": [
+       -3.0,
+       4.6,
+       5.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.6,
+       19
+      ],
+      "look": [
+       1.2,
+       4.8,
+       5.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "वहाँ हर+0.55",
+     "gain": 0.5
+    },
+    {
+     "icon": "stop",
+     "on": "bunty",
+     "at": "वहाँ हर+0.7",
+     "dur": 0.9
+    }
+   ],
+   "lines": [
+    "*बंटी* जिस चौराहे से गुज़रे",
+    "वहाँ हर सिग्नल *लाल।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "golu": {
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "face": 0,
+     "expr": "evil",
+     "hold": "phone"
+    },
+    "aunty": {
+     "at": [
+      -5.0,
+      0,
+      0
+     ],
+     "face": 20,
+     "expr": "smile",
+     "hold": "phone",
+     "do": [
+      {
+       "expr": "furious",
+       "at": "एक डंडे+0.4"
+      }
+     ]
+    },
+    "sardar": {
+     "at": [
+      5.0,
+      0,
+      0
+     ],
+     "face": -20,
+     "expr": "smile",
+     "hold": "phone",
+     "do": [
+      {
+       "expr": "angry",
+       "at": "एक डंडे+0.5"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "wifisign",
+     "id": "wifi",
+     "at": [
+      0,
+      8.6,
+      0
+     ],
+     "scale": 1.2,
+     "anim": [
+      {
+       "do": "drop",
+       "at": "एक डंडे",
+       "dur": 0.8,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       20
+      ],
+      "look": [
+       0,
+       5.2,
+       0.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.8,
+       18.5
+      ],
+      "look": [
+       0,
+       5.4,
+       0.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "glitch",
+     "at": "एक डंडे+0.2",
+     "gain": 0.45
+    },
+    {
+     "icon": "anger",
+     "on": "aunty",
+     "at": "एक डंडे+0.5",
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    "*गोलू* पूरे मोहल्ले का वाईफाई",
+    "*एक डंडे* पर ला देता है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "keshav": {
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "wave",
+       "at": "मेरा नाम",
+       "dur": 1.0
+      },
+      {
+       "expr": "sad",
+       "at": "सबसे"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       12.5
+      ],
+      "look": [
+       0,
+       4.0,
+       1.8
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       10.5
+      ],
+      "look": [
+       0,
+       4.1,
+       1.8
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सबसे बेकार",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सबसे",
+     "dur": 1.1,
+     "sfx": "popup"
+    },
+    {
+     "icon": "sweat",
+     "on": "keshav",
+     "at": "सबसे+0.3",
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    "मेरा नाम *केशव* है।",
+    "और मेरी पावर",
+    "सबसे *बेकार* थी।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "keshav": {
+     "at": [
+      0,
+      0,
+      3.4
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "मैं समय+0.4",
+       "dur": 1.8
+      },
+      {
+       "expr": "happy",
+       "at": "मैं समय+0.6"
+      },
+      {
+       "expr": "sad",
+       "at": "सिर्फ़+1.0"
+      }
+     ]
+    },
+    "kid": {
+     "at": [
+      -5.6,
+      0,
+      -1.2
+     ],
+     "face": 30,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "jump",
+       "at": "मैं समय+0.25",
+       "dur": 0.7
+      }
+     ]
+    },
+    "sardar": {
+     "at": [
+      7.5,
+      0,
+      -1.0
+     ],
+     "face": -90,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        3.0,
+        0,
+        -2.0
+       ],
+       "at": 0,
+       "dur": 2.4
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      -4.8,
+      0,
+      4.4
+     ],
+     "face": 60,
+     "expr": "talk",
+     "do": [
+      {
+       "do": "wave",
+       "at": "मैं समय",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "freeze": {
+    "at": "मैं समय+0.55",
+    "until": "सिर्फ़+0.85",
+    "except": [
+     "keshav",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "ripple",
+     "id": "ripple",
+     "at": [
+      0,
+      0,
+      3.4
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": "मैं समय+0.55",
+       "dur": 0.9,
+       "r": 26
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.2,
+       22
+      ],
+      "look": [
+       0,
+       4.0,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       20.5
+      ],
+      "look": [
+       0,
+       4.0,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "timestop",
+     "at": "मैं समय+0.5",
+     "gain": 0.7
+    },
+    {
+     "sfx": "timestart",
+     "at": "सिर्फ़+0.15",
+     "gain": 0.55
+    },
+    {
+     "title": {
+      "text": "1 सेकंड",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सिर्फ़+0.4",
+     "dur": 1.0,
+     "sfx": "popup"
+    }
+   ],
+   "lines": [
+    "मैं *समय को रोक* सकता था",
+    "सिर्फ़ *एक सेकंड* के लिए।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "keshav": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "sad"
+    },
+    "aunty": {
+     "at": [
+      -5.0,
+      0,
+      3.0
+     ],
+     "face": 55,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "point",
+       "at": "एक सेकंड",
+       "dur": 1.4
+      }
+     ]
+    },
+    "sardar": {
+     "at": [
+      5.0,
+      0,
+      3.0
+     ],
+     "face": -55,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "point",
+       "at": "एक सेकंड+0.1",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       21
+      ],
+      "look": [
+       0,
+       4.0,
+       1.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.8,
+       19.5
+      ],
+      "look": [
+       0,
+       4.0,
+       1.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "एक सेकंड केशव",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "एक सेकंड",
+     "dur": 1.3,
+     "sfx": "popup"
+    },
+    {
+     "icon": "laugh",
+     "on": "aunty",
+     "at": "एक सेकंड",
+     "dur": 0.8
+    },
+    {
+     "icon": "sweat",
+     "on": "keshav",
+     "at": "एक सेकंड+0.3",
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    "पूरा मोहल्ला मुझे बुलाता था",
+    "*एक सेकंड केशव।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "mood": "glownight",
+   "cast": {
+    "keshav": {
+     "at": [
+      -1.2,
+      0,
+      2.0
+     ],
+     "face": 25,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "मैंने छत",
+       "dur": 3
+      },
+      {
+       "expr": "happy",
+       "at": "दस सेकंड"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "clockface",
+     "id": "clock",
+     "at": [
+      2.6,
+      7.6,
+      -0.6
+     ],
+     "yaw": -15,
+     "r": 1.3,
+     "speed": 1.0,
+     "anim": [
+      {
+       "do": "stop",
+       "at": "दस सेकंड"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       5.6,
+       17.5
+      ],
+      "look": [
+       0.6,
+       5.2,
+       1.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.6,
+       5.6,
+       16.0
+      ],
+      "look": [
+       0.8,
+       5.3,
+       1.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "10 सेकंड",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दस सेकंड",
+     "dur": 1.0,
+     "sfx": "popup"
+    },
+    {
+     "sfx": "tick",
+     "at": "तो हर"
+    },
+    {
+     "sfx": "tick",
+     "at": "मैंने छत"
+    },
+    {
+     "sfx": "tick",
+     "at": "मैंने छत+0.5"
+    }
+   ],
+   "lines": [
+    "तो हर रात",
+    "मैंने छत पर अभ्यास किया",
+    "*दस सेकंड।*"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "mood": "glownight",
+   "cast": {
+    "keshav": {
+     "at": [
+      -1.2,
+      0,
+      2.0
+     ],
+     "face": 25,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.5,
+         0,
+         0
+        ],
+        "aL": [
+         -1.5,
+         0,
+         0
+        ]
+       },
+       "at": 0,
+       "dur": 9
+      },
+      {
+       "expr": "evil",
+       "at": "फिर एक घंटा"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "clockface",
+     "id": "clock",
+     "at": [
+      2.6,
+      7.6,
+      -0.6
+     ],
+     "yaw": -15,
+     "r": 1.3,
+     "speed": 12.0,
+     "anim": [
+      {
+       "do": "stop",
+       "at": "फिर एक घंटा+0.5"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       5.6,
+       17.0
+      ],
+      "look": [
+       0.2,
+       5.4,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.6,
+       15.8
+      ],
+      "look": [
+       0.2,
+       5.6,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "1 मिनट",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "फिर एक मिनट",
+     "dur": 0.75,
+     "sfx": "popup"
+    },
+    {
+     "title": {
+      "text": "1 घंटा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "फिर एक घंटा",
+     "dur": 0.9,
+     "sfx": "popup"
+    }
+   ],
+   "lines": [
+    "फिर *एक मिनट*",
+    "फिर *एक घंटा*"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "extras": {
+    "walkers": 9
+   },
+   "cast": {
+    "keshav": {
+     "at": [
+      0,
+      0,
+      12.5
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "मैंने समय+0.2",
+       "dur": 1.2
+      },
+      {
+       "expr": "evil",
+       "at": "मैंने समय+0.6"
+      }
+     ]
+    },
+    "s1": {
+     "at": [
+      -7.0,
+      0,
+      9.0
+     ],
+     "face": 60,
+     "do": [
+      {
+       "do": "jump",
+       "at": "मैंने समय",
+       "dur": 0.7
+      }
+     ]
+    },
+    "s2": {
+     "at": [
+      7.5,
+      0,
+      10.5
+     ],
+     "face": -90,
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -2.0,
+        0,
+        7.5
+       ],
+       "at": 0,
+       "dur": 4.0
+      }
+     ]
+    }
+   },
+   "freeze": {
+    "at": "मैंने समय+0.45",
+    "except": [
+     "keshav",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "ripple",
+     "id": "ripple",
+     "at": [
+      0,
+      0,
+      12.5
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": "मैंने समय+0.45",
+       "dur": 1.3,
+       "r": 48
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       21.5
+      ],
+      "look": [
+       0,
+       4.2,
+       12.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       15.0,
+       33
+      ],
+      "look": [
+       0,
+       3.0,
+       4.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "timestop",
+     "at": "मैंने समय+0.4",
+     "gain": 0.8
+    },
+    {
+     "shake": 0.12,
+     "at": "मैंने समय+0.45"
+    }
+   ],
+   "lines": [
+    "और फिर एक दिन",
+    "मैंने समय *रोका*",
+    "और *दोबारा चलाया ही नहीं।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "extras": {
+    "walkers": 6
+   },
+   "cast": {
+    "pinki": {
+     "at": [
+      -1.0,
+      0,
+      8.6
+     ],
+     "face": 90,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0.8,
+        0,
+        8.6
+       ],
+       "at": 0,
+       "dur": 4
+      }
+     ]
+    },
+    "bunty": {
+     "at": [
+      -3.8,
+      0,
+      12.4
+     ],
+     "face": 90,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -1.2,
+        0,
+        12.4
+       ],
+       "at": 0,
+       "dur": 4
+      }
+     ]
+    },
+    "golu": {
+     "at": [
+      -6.4,
+      0,
+      8.4
+     ],
+     "face": 90,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -3.6,
+        0,
+        8.4
+       ],
+       "at": 0,
+       "dur": 4
+      }
+     ]
+    },
+    "keshav": {
+     "at": [
+      6.4,
+      0,
+      12.0
+     ],
+     "face": -110,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        4.8,
+        0,
+        9.4
+       ],
+       "at": "उन्हें",
+       "dur": 0.9
+      },
+      {
+       "do": "wave",
+       "at": "उन्हें+0.9",
+       "dur": 1.2
+      },
+      {
+       "expr": "laugh",
+       "at": "मौका"
+      }
+     ]
+    }
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.45,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       6.6,
+       31
+      ],
+      "look": [
+       0.4,
+       3.8,
+       10.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       6.2,
+       29
+      ],
+      "look": [
+       1.0,
+       3.8,
+       9.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "laugh",
+     "on": "keshav",
+     "at": "मौका",
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    "बाकी विलन",
+    "मुझे *रोकने* आए।",
+    "उन्हें *पलक झपकने* का भी",
+    "मौका नहीं मिला।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "cast": {
+    "keshav": {
+     "at": [
+      2.8,
+      0,
+      13.8
+     ],
+     "face": -35,
+     "expr": "surprised",
+     "do": [
+      {
+       "expr": "happy",
+       "at": 0.5
+      }
+     ]
+    }
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.31,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "bird",
+     "id": "bird",
+     "at": [
+      -1.2,
+      7.0,
+      10.5
+     ],
+     "yaw": 70,
+     "scale": 1.0
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       5.2,
+       25.0
+      ],
+      "look": [
+       0.6,
+       5.4,
+       11.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.0,
+       5.4,
+       24.0
+      ],
+      "look": [
+       0.4,
+       5.6,
+       11.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "start+0.2",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "*उड़ती चिड़िया* हवा में।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "chaiwala": {
+     "at": [
+      -3.6,
+      0,
+      0.0
+     ],
+     "face": 60,
+     "expr": "happy"
+    },
+    "keshav": {
+     "at": [
+      4.4,
+      0,
+      2.6
+     ],
+     "face": -60,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "कप के",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.3,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      0,
+      0,
+      1.4
+     ],
+     "color": "#e8352e"
+    },
+    {
+     "type": "chaipour",
+     "id": "chai",
+     "at": [
+      0.0,
+      2.72,
+      1.6
+     ],
+     "scale": 1.35
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       5.4,
+       17.0
+      ],
+      "look": [
+       1.0,
+       3.8,
+       1.2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       1.2,
+       5.2,
+       16.0
+      ],
+      "look": [
+       1.0,
+       3.8,
+       1.2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "*चाय की धार*",
+    "कप के ऊपर।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "extras": {
+    "walkers": 8
+   },
+   "cast": {
+    "s1": {
+     "at": [
+      -9.0,
+      0,
+      6.8
+     ],
+     "face": 40,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0,
+       "dur": 0.7
+      }
+     ]
+    },
+    "s3": {
+     "at": [
+      8.6,
+      0,
+      8.0
+     ],
+     "face": -40,
+     "expr": "talk",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0,
+       "dur": 2
+      }
+     ]
+    },
+    "s4": {
+     "at": [
+      -1.0,
+      0,
+      6.0
+     ],
+     "face": 180,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -3,
+        0,
+        3
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "s5": {
+     "at": [
+      9.8,
+      0,
+      13.0
+     ],
+     "face": -100,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0,
+        0,
+        12
+       ],
+       "at": 0,
+       "dur": 4
+      }
+     ]
+    },
+    "keshav": {
+     "at": [
+      -5.4,
+      0,
+      12.0
+     ],
+     "face": 60,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        3.2,
+        0,
+        15.6
+       ],
+       "at": 0,
+       "dur": 2.2
+      },
+      {
+       "do": "turn",
+       "face": 0,
+       "at": 2.2,
+       "dur": 0.3
+      },
+      {
+       "do": "cheer",
+       "at": "सिवाय",
+       "dur": 1.0
+      },
+      {
+       "expr": "laugh",
+       "at": "सिवाय"
+      }
+     ]
+    }
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.3,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -5.0,
+       5.8,
+       26
+      ],
+      "look": [
+       -3.6,
+       4.0,
+       11.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.0,
+       5.6,
+       27
+      ],
+      "look": [
+       2.4,
+       4.0,
+       13.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "पूरी दुनिया में",
+    "कुछ नहीं हिल रहा था",
+    "*सिवाय मेरे।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "extras": {
+    "walkers": 8
+   },
+   "cast": {
+    "keshav": {
+     "at": [
+      0.5,
+      0,
+      15.0
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "कदमों"
+      },
+      {
+       "do": "turn",
+       "face": 170,
+       "at": "कदमों+0.35",
+       "dur": 0.5
+      }
+     ]
+    }
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.3,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       5.0,
+       27.0
+      ],
+      "look": [
+       0.5,
+       4.2,
+       14.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.8,
+       24.5
+      ],
+      "look": [
+       0.5,
+       4.3,
+       14.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "mood": "doomnight",
+     "at": "कदमों"
+    },
+    {
+     "sfx": "doomhit",
+     "at": "कदमों",
+     "gain": 0.45
+    },
+    {
+     "icon": "exclaim",
+     "on": "keshav",
+     "at": "कदमों+0.05",
+     "dur": 0.7
+    },
+    {
+     "sfx": "doomstep",
+     "at": "कदमों+0.00",
+     "gain": 0.8
+    },
+    {
+     "sfx": "doomstep",
+     "at": "कदमों+0.45",
+     "gain": 0.8
+    },
+    {
+     "sfx": "doomstep",
+     "at": "कदमों+0.90",
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "फिर उस रुकी हुई दुनिया में",
+    "मुझे किसी के",
+    "*कदमों* की आवाज़ आई।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "mood": "doomnight",
+   "extras": {
+    "walkers": 8
+   },
+   "captions": false,
+   "freeze": {
+    "at": 0,
+    "shift": 0.3,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       26
+      ],
+      "look": [
+       0,
+       4,
+       12
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       5,
+       26
+      ],
+      "look": [
+       0,
+       4,
+       12
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "डूम के लिए",
+      "style": "card",
+      "bg": "#000000",
+      "color": "#ffffff",
+      "size": 92
+     },
+     "at": "start",
+     "dur": 0.95,
+     "sfx": "cardhit",
+     "gain": 0.9
+    },
+    {
+     "title": {
+      "text": "डूम के लिए\nसमय नहीं रुकता",
+      "style": "card",
+      "bg": "#000000",
+      "color": "#ffffff",
+      "size": 92
+     },
+     "at": "समय नहीं",
+     "dur": 1.6,
+     "sfx": "cardhit",
+     "gain": 0.9
+    }
+   ],
+   "lines": [
+    "*डूम* के लिए",
+    "समय नहीं रुकता"
+   ]
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "mood": "doomnight",
+   "extras": {
+    "walkers": 8
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.3,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "cast": {
+    "keshav": {
+     "at": [
+      3.4,
+      0,
+      17.0
+     ],
+     "face": 195,
+     "expr": "scared"
+    }
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "doom",
+     "id": "doom",
+     "at": [
+      -1.0,
+      0,
+      10.5
+     ],
+     "yaw": 15,
+     "anim": [
+      {
+       "do": "appear",
+       "at": "start",
+       "dur": 0.9
+      },
+      {
+       "do": "glow",
+       "at": "लेने",
+       "dur": 1.0,
+       "amt": 3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.6,
+       2.8,
+       26
+      ],
+      "look": [
+       0.6,
+       5.4,
+       11.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -2.4,
+       2.6,
+       24.5
+      ],
+      "look": [
+       0.6,
+       5.6,
+       11.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "doomhit",
+     "at": "start",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.1,
+     "at": "start+0.1"
+    }
+   ],
+   "lines": [
+    "*केशव*",
+    "डूम तुम्हें *लेने* आया है।"
+   ]
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "mood": "doomnight",
+   "extras": {
+    "walkers": 8
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.35,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "cast": {
+    "s6": {
+     "at": [
+      -9.0,
+      0,
+      15.0
+     ],
+     "face": 30,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -7,
+        0,
+        19
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "s7": {
+     "at": [
+      3.6,
+      0,
+      19.0
+     ],
+     "face": -60,
+     "expr": "talk",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0,
+       "dur": 2
+      }
+     ]
+    },
+    "s8": {
+     "at": [
+      -1.2,
+      0,
+      7.6
+     ],
+     "face": 90,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        4,
+        0,
+        7.6
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "doom",
+     "id": "doom",
+     "at": [
+      -7.6,
+      0,
+      10.4
+     ],
+     "yaw": 55,
+     "anim": [
+      {
+       "do": "walk",
+       "at": "start",
+       "dur": 3.2
+      }
+     ],
+     "move": {
+      "to": [
+       -3.0,
+       0,
+       15.0
+      ],
+      "at": 0,
+      "dur": 3.2,
+      "ease": "inout"
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.0,
+       3.4,
+       30
+      ],
+      "look": [
+       -5.0,
+       5.2,
+       12.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.0,
+       3.2,
+       28.5
+      ],
+      "look": [
+       -2.8,
+       5.4,
+       14.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "doomstep",
+     "at": "start+0.00",
+     "gain": 0.7
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+0.55",
+     "gain": 0.7
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+1.10",
+     "gain": 0.7
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+1.65",
+     "gain": 0.7
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+2.20",
+     "gain": 0.7
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+2.75",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "भगवान",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "भगवान",
+     "dur": 1.0,
+     "sfx": "popup"
+    }
+   ],
+   "lines": [
+    "एक छोटा सा मोहल्ला रोककर",
+    "तुम खुद को",
+    "*भगवान* समझने लगे।"
+   ]
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "mood": "doomnight",
+   "extras": {
+    "walkers": 8
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.35,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "clockface",
+     "id": "clock",
+     "at": [
+      0,
+      10.5,
+      -1.0
+     ],
+     "r": 3.0,
+     "speed": 1,
+     "anim": [
+      {
+       "do": "stop",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "type": "doom",
+     "id": "doom",
+     "at": [
+      -5.0,
+      0,
+      12.0
+     ],
+     "yaw": 90,
+     "anim": [
+      {
+       "do": "walk",
+       "at": "start",
+       "dur": 3.0
+      }
+     ],
+     "move": {
+      "to": [
+       3.5,
+       0,
+       12.0
+      ],
+      "at": 0,
+      "dur": 3.0,
+      "ease": "inout"
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       30
+      ],
+      "look": [
+       0,
+       9.6,
+       2.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       4.4,
+       28
+      ],
+      "look": [
+       0,
+       8.0,
+       6.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "doomstep",
+     "at": "start+0.00",
+     "gain": 0.65
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+0.60",
+     "gain": 0.65
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+1.20",
+     "gain": 0.65
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+1.80",
+     "gain": 0.65
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+2.40",
+     "gain": 0.65
+    },
+    {
+     "sfx": "tick",
+     "at": "start+0.1"
+    }
+   ],
+   "lines": [
+    "डूम *सदियों* से",
+    "रुके हुए समय में चलता आया है।"
+   ]
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "mood": "doomnight",
+   "extras": {
+    "walkers": 8
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.35,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "cast": {
+    "keshav": {
+     "at": [
+      2.2,
+      0,
+      18.0
+     ],
+     "face": -150,
+     "expr": "scared",
+     "do": [
+      {
+       "expr": "sad",
+       "at": "एक सेकंड"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "doom",
+     "id": "doom",
+     "at": [
+      -2.0,
+      0,
+      11.0
+     ],
+     "yaw": 30,
+     "anim": [
+      {
+       "do": "point",
+       "at": "तुम आज",
+       "dur": 0.6
+      },
+      {
+       "do": "glow",
+       "at": "एक सेकंड",
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -12.0,
+       12.0,
+       7.0
+      ],
+      "look": [
+       1.8,
+       3.4,
+       17.5
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -11.6,
+       11.6,
+       7.8
+      ],
+      "look": [
+       2.0,
+       3.4,
+       17.5
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "एक सेकंड केशव",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "एक सेकंड",
+     "dur": 1.3,
+     "sfx": "popup"
+    },
+    {
+     "icon": "sweat",
+     "on": "keshav",
+     "at": "एक सेकंड+0.3",
+     "dur": 0.8
+    }
+   ],
+   "lines": [
+    "डूम के लिए",
+    "तुम आज भी",
+    "*एक सेकंड केशव* हो।"
+   ]
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "mood": "doomnight",
+   "extras": {
+    "walkers": 8
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.4,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "cast": {
+    "pinki": {
+     "at": [
+      -6.0,
+      0,
+      15.0
+     ],
+     "face": 0,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -6,
+        0,
+        19
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "bunty": {
+     "at": [
+      0,
+      0,
+      15.6
+     ],
+     "face": 0,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0,
+        0,
+        19.6
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "golu": {
+     "at": [
+      6.0,
+      0,
+      15.0
+     ],
+     "face": 0,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        6,
+        0,
+        19
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "doom",
+     "id": "doom",
+     "at": [
+      -9.5,
+      0,
+      9.6
+     ],
+     "yaw": 90,
+     "anim": [
+      {
+       "do": "walk",
+       "at": "start",
+       "dur": 2.4
+      },
+      {
+       "do": "glow",
+       "at": "एक पावर",
+       "dur": 0.8
+      }
+     ],
+     "move": {
+      "to": [
+       6.5,
+       0,
+       9.6
+      ],
+      "at": 0,
+      "dur": 2.4
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7.0,
+       35
+      ],
+      "look": [
+       0,
+       5.0,
+       11.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.8,
+       33.5
+      ],
+      "look": [
+       0,
+       5.0,
+       11.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sparkle": "pinki",
+     "at": "start+0.3"
+    },
+    {
+     "sparkle": "bunty",
+     "at": "start+0.9"
+    },
+    {
+     "sparkle": "golu",
+     "at": "start+1.5"
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+0.00",
+     "gain": 0.55
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+0.55",
+     "gain": 0.55
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+1.10",
+     "gain": 0.55
+    },
+    {
+     "sfx": "doomstep",
+     "at": "start+1.65",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले के हर विलन के पास",
+    "एक *पावर* है।"
+   ]
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "mood": "doomnight",
+   "extras": {
+    "walkers": 8
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.35,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "cast": {
+    "keshav": {
+     "at": [
+      2.0,
+      0,
+      17.4
+     ],
+     "face": -150,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.2,
+         0,
+         0.3
+        ],
+        "aL": [
+         -1.2,
+         0,
+         -0.3
+        ]
+       },
+       "at": "उसे",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "doom",
+     "id": "doom",
+     "at": [
+      -1.6,
+      0,
+      10.8
+     ],
+     "yaw": 28,
+     "anim": [
+      {
+       "do": "reach",
+       "at": "उसे",
+       "dur": 0.7,
+       "arm": "R"
+      },
+      {
+       "do": "glow",
+       "at": "उसे",
+       "dur": 1.2,
+       "amt": 4,
+       "stay": true
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       12.5,
+       6.0,
+       25
+      ],
+      "look": [
+       0.4,
+       4.6,
+       14.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       11.8,
+       5.8,
+       24
+      ],
+      "look": [
+       0.4,
+       4.6,
+       14.2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "doomhit",
+     "at": "उसे",
+     "gain": 0.45
+    },
+    {
+     "icon": "exclaim",
+     "on": "keshav",
+     "at": "उसे+0.1",
+     "dur": 0.7
+    }
+   ],
+   "lines": [
+    "और जो सबसे *ताकतवर* होता है",
+    "उसे *डूम* ले जाता है।"
+   ]
+  },
+  {
+   "set": "plaza",
+   "setOpts": {},
+   "mood": "doomnight",
+   "extras": {
+    "walkers": 8
+   },
+   "freeze": {
+    "at": 0,
+    "shift": 0.35,
+    "except": [
+     "keshav",
+     "doom",
+     "ripple"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "id": "rain",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "w": 70,
+     "d": 60,
+     "h": 26,
+     "n": 1800,
+     "opacity": 0.85
+    },
+    {
+     "type": "doom",
+     "id": "doom",
+     "at": [
+      0,
+      0,
+      12.0
+     ],
+     "yaw": 0,
+     "anim": [
+      {
+       "do": "raise",
+       "at": "उठो",
+       "dur": 0.6
+      },
+      {
+       "do": "glow",
+       "at": "उठो",
+       "dur": 1.0,
+       "amt": 4,
+       "stay": true
+      }
+     ]
+    },
+    {
+     "type": "ripple",
+     "id": "ripple",
+     "at": [
+      0,
+      0,
+      12.0
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": "उठो+0.2",
+       "dur": 1.2,
+       "r": 40
+      }
+     ],
+     "color": "#7dffb0"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       2.6,
+       24.5
+      ],
+      "look": [
+       0,
+       6.2,
+       12.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       2.4,
+       22.0
+      ],
+      "look": [
+       0,
+       6.6,
+       12.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "doomhit",
+     "at": "उठो",
+     "gain": 0.75
+    },
+    {
+     "shake": 0.16,
+     "at": "उठो+0.05"
+    },
+    {
+     "title": {
+      "text": "जंग",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "जंग",
+     "dur": 1.2,
+     "sfx": "popup"
+    }
+   ],
+   "lines": [
+    "*उठो।*",
+    "डूम को एक",
+    "*जंग जीतनी* है।"
+   ]
+  }
+ ]
+}
