@@ -35,6 +35,9 @@ export const EXPRESSIONS = {
   dizzy: { eyes: 'spiral', brows: 'none', mouth: 'wavy' },
   cringe: { eyes: 'squeeze', brows: 'sad', mouth: 'teeth' },
   talk: { eyes: 'dot', brows: 'none', mouth: 'open' },
+  kiss: { eyes: 'shut', brows: 'up', mouth: 'kiss', extras: ['blush'] },
+  tearsmile: { eyes: 'closed', brows: 'sad', mouth: 'smile', extras: ['tears'] },
+  hiccup: { eyes: 'closed', brows: 'up', mouth: 'bigO', extras: ['blush'] },
 };
 export const EXPRESSION_NAMES = Object.keys(EXPRESSIONS);
 
@@ -90,6 +93,7 @@ function mouth(g, type) {
     case 'wavy': g.beginPath(); g.moveTo(x - 46, y + 4); for (let i = 1; i <= 8; i++) g.lineTo(x - 46 + i * 11.5, y + (i % 2 ? -8 : 6)); g.stroke(); break;
     case 'teeth': g.fillStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.roundRect(x - 54, y - 18, 108, 38, 10); g.fill(); g.stroke(); g.beginPath(); for (let xx = x - 32; xx < x + 50; xx += 22) { g.moveTo(xx, y - 18); g.lineTo(xx, y + 20); } g.moveTo(x - 54, y + 1); g.lineTo(x + 54, y + 1); g.stroke(); break;
     case 'smirk': g.beginPath(); g.moveTo(x - 46, y + 2); g.quadraticCurveTo(x + 10, y + 22, x + 48, y - 18); g.stroke(); break;
+    case 'kiss': g.fillStyle = '#d8405a'; g.beginPath(); g.ellipse(x + 6, y + 2, 14, 12, 0, 0, 7); g.fill(); g.strokeStyle = '#151515'; g.lineWidth = 6; g.beginPath(); g.ellipse(x + 6, y + 2, 14, 12, 0, 0, 7); g.stroke(); break;
     case 'tongue': g.beginPath(); g.moveTo(x - 40, y); g.lineTo(x + 40, y); g.stroke(); g.fillStyle = '#e8566a'; g.beginPath(); g.ellipse(x + 8, y + 16, 16, 18, 0, 0, Math.PI); g.fill(); break;
     default: g.beginPath(); g.arc(x, y - 52, 62, .23 * Math.PI, .77 * Math.PI); g.stroke();
   }

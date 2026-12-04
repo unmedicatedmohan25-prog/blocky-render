@@ -67,6 +67,7 @@ Object.assign(SETS, {
       group: g, interior: false, spots, walkZone: { x: [-20, 20], z: [1, 10] },
       update(t) { tp?.update?.(t); wm.color.offsetHSL(0, 0, 0); },
       setMood(m) {
+        if (m === 'ghatsunset') m = 'sunset';
         const n = /night/.test(m || ''); const s = m === 'sunset' || m === 'sunrise' || m === 'goldenrise';
         for (const L of lights) L.intensity = n ? 26 : 0; for (const [mt, on] of glowMats) mt.emissiveIntensity = n ? on : .15;
         wm.color.set(n ? '#0f2048' : s ? (m === 'sunset' ? '#b8603a' : '#9a7a9a') : '#3f8fb8'); glitM.opacity = s ? .55 : 0; glitM.color.set(m === 'sunset' ? '#ffcf7a' : '#fff0c8');
