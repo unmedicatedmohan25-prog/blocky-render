@@ -1,0 +1,4243 @@
+{
+ "title": "पापा की फ़ोटो",
+ "logline": "In this mohalla, kiss a photo and whoever is in it steps out until sunset; then the photo turns white forever. I kissed the only photo of Papa.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 18,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "desi_kid",
+   "skin": "#b97a4a",
+   "shirt": "#2a4fb0",
+   "shirtDesign": "hoodie",
+   "accent": "#ffffff",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#f4f4f4",
+   "size": 0.9
+  },
+  "me3": {
+   "preset": "desi_kid",
+   "skin": "#b97a4a",
+   "shirt": "#ffd21f",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "pants": "#2a4fb0",
+   "hair": "short",
+   "hairColor": "#1b120c"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#3a6fa8",
+   "shirtDesign": "stripe",
+   "accent": "#9fd0ff",
+   "pants": "#3a3d44",
+   "sleeves": "long",
+   "hat": "cowboy",
+   "hatColor": "#4a5a32",
+   "mooch": "#1b120c",
+   "beard": "#2a1a10"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#f49ab4",
+   "shirtDesign": "kurta",
+   "accent": "#ffffff",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#f4f1e8",
+   "odhni": "#ffffff",
+   "odhniAccent": "#f49ab4",
+   "odhniHead": false,
+   "hair": "bun",
+   "hairColor": "#2a1a10",
+   "bindi": "#c40018"
+  },
+  "dadi": {
+   "preset": "dadi"
+  },
+  "dadu": {
+   "preset": "dad",
+   "skin": "#c99266",
+   "shirt": "#ffffff",
+   "shirtDesign": "nehru",
+   "accent": "#c8a04a",
+   "pants": "#f4f1e8",
+   "sleeves": "long",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c"
+  },
+  "sardar": {
+   "preset": "sardar",
+   "hatColor": "#f25c19"
+  },
+  "lungi": {
+   "preset": "lungi_uncle",
+   "sleeves": "short",
+   "shirtDesign": "plain"
+  },
+  "rajw": {
+   "preset": "rajasthani_woman",
+   "sleeves": "long"
+  },
+  "kulfiwala": {
+   "preset": "lungi_uncle",
+   "shirt": "#ffffff",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "pants": "#1f8a5a"
+  }
+ },
+ "shots": [
+  {
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.25,
+         0,
+         0.25
+        ]
+       },
+       "at": 0,
+       "dur": 9
+      },
+      {
+       "expr": "kiss",
+       "at": "किसी फ़ोटो+0.2"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "kiss",
+       "at": "किसी फ़ोटो+0.2",
+       "dur": 0.9
+      }
+     ],
+     "follow": "dadi",
+     "turn": 180
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       5.0,
+       13.0
+      ],
+      "look": [
+       0,
+       4.3,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.9,
+       11.8
+      ],
+      "look": [
+       0,
+       4.4,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "kiss",
+     "at": "किसी फ़ोटो+0.55",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "किसी फ़ोटो को *चूम* लो"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "dadi": {
+     "at": [
+      -2.6,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "love",
+       "at": "बिल्कुल"
+      }
+     ]
+    },
+    "dadu": {
+     "at": [
+      2.4,
+      0,
+      1.6
+     ],
+     "face": -30,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "appear",
+       "at": "वो बाहर"
+      },
+      {
+       "do": "wave",
+       "at": "बिल्कुल",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "poof",
+     "id": "poof",
+     "at": [
+      2.4,
+      0,
+      1.6
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": "वो बाहर",
+       "dur": 1.3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       17.5
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       15.5
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "वो बाहर",
+     "color": "#fff6d8"
+    },
+    {
+     "title": {
+      "text": "बिल्कुल वैसा ही",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बिल्कुल",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "तो उसमें जो है",
+    "वो *बाहर आ* जाता है।",
+    "बिल्कुल वैसा ही",
+    "जैसा *उस दिन* था।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "mood": "sunset",
+   "cast": {
+    "dadi": {
+     "at": [
+      -2.6,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "sad"
+    },
+    "dadu": {
+     "at": [
+      2.4,
+      0,
+      1.6
+     ],
+     "face": -30,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "vanish",
+       "at": "बस सूरज+0.55"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "poof",
+     "id": "poof",
+     "at": [
+      2.4,
+      0,
+      1.6
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": "बस सूरज+0.45",
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       15.5
+      ],
+      "look": [
+       0,
+       4.4,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       16.5
+      ],
+      "look": [
+       0,
+       4.6,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सूरज ढलने तक",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बस सूरज",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बस *सूरज ढलने* तक।"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "mood": "sunset",
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.25,
+         0,
+         0.25
+        ]
+       },
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "white",
+       "at": "हमेशा",
+       "dur": 1.0
+      }
+     ],
+     "follow": "dadi",
+     "turn": 0
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.6,
+       10.5
+      ],
+      "look": [
+       -0.4,
+       4.0,
+       2.0
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.6,
+       9.8
+      ],
+      "look": [
+       -0.4,
+       4.0,
+       2.0
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "हमेशा",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "और फ़ोटो",
+    "हमेशा के लिए",
+    "*सफ़ेद* हो जाती है।"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "sardar": {
+     "at": [
+      -4.6,
+      0,
+      1.4
+     ],
+     "face": 0,
+     "expr": "smile",
+     "hold": {
+      "type": "photo",
+      "pose": false
+     },
+     "do": [
+      {
+       "do": "headshake",
+       "at": "फ़ोटो को",
+       "dur": 1.0
+      }
+     ]
+    },
+    "lungi": {
+     "at": [
+      0,
+      0,
+      2.2
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "फ़ोटो को",
+       "dur": 1.0
+      }
+     ]
+    },
+    "rajw": {
+     "at": [
+      4.6,
+      0,
+      1.4
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "फ़ोटो को",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.8,
+       19.5
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       18.0
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "किस मना है",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "फ़ोटो को",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इसलिए यहाँ कोई",
+    "फ़ोटो को *किस* नहीं करता।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "sardar": {
+     "at": [
+      -4.6,
+      0,
+      1.4
+     ],
+     "face": 25,
+     "expr": "kiss",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -2.5,
+         0,
+         0.55
+        ]
+       },
+       "at": "सब+0.00",
+       "dur": 0.45
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.7,
+         0,
+         -0.1
+        ]
+       },
+       "at": "सब+0.45",
+       "dur": 0.7
+      }
+     ]
+    },
+    "lungi": {
+     "at": [
+      0,
+      0,
+      2.2
+     ],
+     "face": 0,
+     "expr": "kiss",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -2.5,
+         0,
+         0.55
+        ]
+       },
+       "at": "सब+0.25",
+       "dur": 0.45
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.7,
+         0,
+         -0.1
+        ]
+       },
+       "at": "सब+0.70",
+       "dur": 0.7
+      }
+     ]
+    },
+    "rajw": {
+     "at": [
+      4.6,
+      0,
+      1.4
+     ],
+     "face": -25,
+     "expr": "kiss",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -2.5,
+         0,
+         0.55
+        ]
+       },
+       "at": "सब+0.15",
+       "dur": 0.45
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.7,
+         0,
+         -0.1
+        ]
+       },
+       "at": "सब+0.60",
+       "dur": 0.7
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "hearts",
+     "id": "hearts",
+     "at": [
+      0,
+      5.4,
+      3.2
+     ],
+     "to": [
+      0,
+      7.5,
+      -4.0
+     ],
+     "n": 5,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "सब+0.6",
+       "dur": 1.3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       18.5
+      ],
+      "look": [
+       0,
+       4.6,
+       1.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       17.0
+      ],
+      "look": [
+       0,
+       4.8,
+       1.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "kiss",
+     "at": "सब+0.35",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "सब *फ़्लाइंग किस*",
+    "देते हैं।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "me": {
+     "face": 0,
+     "expr": "sad",
+     "spot": "chairL"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.0,
+       5.6,
+       12.5
+      ],
+      "look": [
+       2.4,
+       3.6,
+       1.2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       3.0,
+       5.4,
+       11.2
+      ],
+      "look": [
+       2.4,
+       3.6,
+       1.2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "3 साल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "जब मैं",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मेरे पापा तब चले गए",
+    "जब मैं *तीन साल* का था।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "sardar": {
+     "at": [
+      -2.4,
+      0,
+      -0.6
+     ],
+     "face": 15,
+     "expr": "grin"
+    },
+    "rajw": {
+     "at": [
+      2.4,
+      0,
+      -0.6
+     ],
+     "face": -15,
+     "expr": "happy"
+    },
+    "papa": {
+     "at": [
+      0.6,
+      0,
+      9.0
+     ],
+     "face": 180,
+     "expr": "happy",
+     "hold": "oldcam"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.0,
+       5.2,
+       15.0
+      ],
+      "look": [
+       0.2,
+       4.0,
+       4.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       6.4,
+       5.2,
+       14.2
+      ],
+      "look": [
+       0.2,
+       4.0,
+       4.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "खींचते",
+     "color": "#ffffff"
+    },
+    {
+     "sfx": "shutter",
+     "at": "खींचते",
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "वो सबकी फ़ोटो",
+    "खींचते थे।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "hold": "oldcam",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "start+0.1",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       11.0
+      ],
+      "look": [
+       0,
+       4.2,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       10.0
+      ],
+      "look": [
+       0,
+       4.3,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "अपनी कभी नहीं",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अपनी",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*अपनी कभी नहीं।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "point",
+       "dir": "up",
+       "at": "बस देखो",
+       "dur": 0.9
+      },
+      {
+       "do": "headshake",
+       "at": "रिकॉर्ड",
+       "dur": 0.8
+      }
+     ]
+    },
+    "me3": {
+     "at": [
+      3.9,
+      0,
+      2.8
+     ],
+     "face": -60,
+     "expr": "happy",
+     "size": 0.62
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       4.6,
+       13.5
+      ],
+      "look": [
+       1.6,
+       3.8,
+       2.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.6,
+       4.6,
+       12.5
+      ],
+      "look": [
+       1.6,
+       3.9,
+       2.2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बस देखो",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बस देखो",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "कहते थे",
+    "*बस देखो।*",
+    "रिकॉर्ड मत करो।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      -5.45,
+      4.35,
+      -5.42
+     ],
+     "anim": [],
+     "tape": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -5.6,
+       4.6,
+       2.5
+      ],
+      "look": [
+       -5.6,
+       4.4,
+       -5.5
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       -5.5,
+       4.45,
+       0.2
+      ],
+      "look": [
+       -5.5,
+       4.35,
+       -5.5
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "start+0.3",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "उनकी बस *एक फ़ोटो* है।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "happy",
+     "hold": {
+      "type": "fish",
+      "scale": 1.5
+     },
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -2.7,
+         0,
+         0.35
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.8,
+       14.5
+      ],
+      "look": [
+       0,
+       4.2,
+       2.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       3.9,
+       12.5
+      ],
+      "look": [
+       0,
+       4.3,
+       2.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "papa",
+     "at": "पूरे",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "splash",
+     "at": "start+0.1",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "नदी किनारे।",
+    "पूरे *भीगे* हुए।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "happy",
+     "hold": {
+      "type": "fish",
+      "scale": 1.5
+     },
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.45,
+         0,
+         0.1
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.6,
+       9.4
+      ],
+      "look": [
+       -0.6,
+       4.0,
+       3.0
+      ],
+      "fov": 38
+     },
+     "to": {
+      "pos": [
+       0.1,
+       4.6,
+       8.6
+      ],
+      "look": [
+       -0.6,
+       4.0,
+       3.0
+      ],
+      "fov": 38
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मूँगफली जितनी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मूँगफली",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "हाथ में",
+    "*मूँगफली* जितनी मछली।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "hold": {
+      "type": "fish",
+      "scale": 1.5
+     },
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -2.7,
+         0,
+         0.35
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       9.2
+      ],
+      "look": [
+       0,
+       4.7,
+       3.0
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       8.2
+      ],
+      "look": [
+       0,
+       4.7,
+       3.0
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "lines": [
+    "और इतना हँस रहे हैं",
+    "कि *आँखें बंद।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "me": {
+     "at": [
+      -3.4,
+      0,
+      -2.0
+     ],
+     "face": 215,
+     "expr": "sad"
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      -5.45,
+      4.35,
+      -5.42
+     ],
+     "anim": [],
+     "tape": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       5.0,
+       5.2
+      ],
+      "look": [
+       -4.8,
+       4.3,
+       -4.2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -1.9,
+       5.0,
+       4.6
+      ],
+      "look": [
+       -4.8,
+       4.3,
+       -4.2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "मेरे पास पापा के नाम पर",
+    "*बस वही* है।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "वो हिचकी",
+       "dur": 1.6
+      }
+     ],
+     "spot": "chairR"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.0,
+       5.8
+      ],
+      "look": [
+       6.2,
+       4.1,
+       1.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.6,
+       5.0,
+       5.4
+      ],
+      "look": [
+       6.2,
+       4.1,
+       1.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हिचकी लेती बत्तख",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "वो हिचकी",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी कहती हैं",
+    "वो *हिचकी लेती बत्तख*",
+    "की तरह हँसते थे।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "sad",
+       "at": "आवाज़"
+      }
+     ],
+     "spot": "chairR"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.0,
+       5.8
+      ],
+      "look": [
+       6.2,
+       4.1,
+       1.4
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0.6,
+       5.0,
+       5.4
+      ],
+      "look": [
+       6.2,
+       4.1,
+       1.4
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "mummy",
+     "at": "आवाज़+0.3",
+     "dur": 0.9,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "चेहरा याद है...",
+    "*आवाज़ भूल* गईं।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "kiss",
+       "at": "मम्मी ने+0.4"
+      },
+      {
+       "expr": "sad",
+       "at": "और धीरे"
+      }
+     ],
+     "spot": "chairR"
+    },
+    "me": {
+     "expr": "happy",
+     "spot": "chairL"
+    }
+   },
+   "props": [
+    {
+     "type": "bdaycake",
+     "id": "cake",
+     "at": [
+      4.4,
+      2.79,
+      1.5
+     ],
+     "anim": [
+      {
+       "do": "blow",
+       "at": "मम्मी ने+0.7"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.2,
+       6.0,
+       15.5
+      ],
+      "look": [
+       3.2,
+       3.8,
+       1.4
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       3.2,
+       5.8,
+       14.5
+      ],
+      "look": [
+       3.2,
+       3.8,
+       1.4
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "मम्मी ने+0.6",
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "हैप्पी बर्थडे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अपने",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अपने *बर्थडे* पर",
+    "मम्मी ने मोमबत्ती बुझाई",
+    "और धीरे से बोलीं"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "expr": "tearsmile",
+     "spot": "chairR"
+    }
+   },
+   "props": [
+    {
+     "type": "bdaycake",
+     "id": "cake",
+     "at": [
+      4.4,
+      2.79,
+      1.5
+     ],
+     "lit": false
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.0,
+       5.8
+      ],
+      "look": [
+       6.2,
+       4.1,
+       1.4
+      ],
+      "fov": 36
+     },
+     "to": {
+      "pos": [
+       0.6,
+       5.0,
+       5.4
+      ],
+      "look": [
+       6.2,
+       4.1,
+       1.4
+      ],
+      "fov": 36
+     }
+    }
+   },
+   "lines": [
+    "बस एक बार",
+    "उनकी *हँसी* सुननी है।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "me": {
+     "at": [
+      -5.2,
+      0,
+      -2.4
+     ],
+     "face": 180,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -2.3,
+         0,
+         -0.1
+        ]
+       },
+       "at": "मैंने फ़्रिज",
+       "dur": 0.6
+      },
+      {
+       "do": "turn",
+       "face": 20,
+       "at": "फ़ोटो उतारी",
+       "dur": 0.4
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.25,
+         0,
+         0.25
+        ]
+       },
+       "at": "फ़ोटो उतारी+0.3",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      -5.45,
+      4.35,
+      -5.42
+     ],
+     "anim": [
+      {
+       "do": "grab",
+       "at": "मैंने फ़्रिज+0.5",
+       "dur": 0.5
+      }
+     ],
+     "follow": "me",
+     "turn": 180
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.2,
+       5.2,
+       6.8
+      ],
+      "look": [
+       -5.0,
+       4.0,
+       -3.2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -1.6,
+       5.1,
+       6.0
+      ],
+      "look": [
+       -5.0,
+       4.0,
+       -3.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "paper",
+     "at": "मैंने फ़्रिज+0.5",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "मैंने फ़्रिज से",
+    "*फ़ोटो उतारी।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "me": {
+     "at": [
+      -5.0,
+      0,
+      -0.6
+     ],
+     "face": 30,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.25,
+         0,
+         0.25
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -0.6,
+      0,
+      1.0
+     ],
+     "face": -110,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "मम्मी ने",
+       "dur": 3.4
+      },
+      {
+       "do": "headshake",
+       "at": "नहीं बेटा",
+       "dur": 0.9
+      },
+      {
+       "expr": "cry",
+       "at": "तेरे पास"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [],
+     "follow": "me",
+     "turn": 0
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.6,
+       5.4,
+       13.5
+      ],
+      "look": [
+       -2.6,
+       4.2,
+       0.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.6,
+       5.2,
+       12.4
+      ],
+      "look": [
+       -2.6,
+       4.2,
+       0.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नहीं बेटा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "नहीं बेटा",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी ने *हाथ पकड़* लिया।",
+    "*नहीं बेटा।*",
+    "तेरे पास *बस यही* है।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "me": {
+     "at": [
+      -5.0,
+      0,
+      -0.6
+     ],
+     "face": 30,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.25,
+         0,
+         0.25
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "expr": "kiss",
+       "at": "मैंने+0.3"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "kiss",
+       "at": "मैंने+0.35",
+       "dur": 0.9
+      }
+     ],
+     "follow": "me",
+     "turn": 180
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -9.3,
+       4.8,
+       5.4
+      ],
+      "look": [
+       -4.4,
+       4.4,
+       -0.2
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       -9.1,
+       4.8,
+       4.8
+      ],
+      "look": [
+       -4.4,
+       4.4,
+       -0.2
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "kiss",
+     "at": "मैंने+0.75",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मैंने फिर भी *चूम ली।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "me": {
+     "at": [
+      -5.0,
+      0,
+      -0.6
+     ],
+     "face": 30,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.25,
+         0,
+         0.25
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "expr": "shock",
+       "at": "start+0.6"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "white",
+       "at": "start+0.1",
+       "dur": 0.9
+      }
+     ],
+     "follow": "me",
+     "turn": 0
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.2,
+       4.8,
+       6.8
+      ],
+      "look": [
+       -4.8,
+       4.0,
+       -0.2
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       -3.3,
+       4.8,
+       6.0
+      ],
+      "look": [
+       -4.8,
+       4.0,
+       -0.2
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "start+0.1",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "फ़ोटो *सफ़ेद* हो गई।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "papa": {
+     "at": [
+      -0.4,
+      0,
+      -2.6
+     ],
+     "face": "me",
+     "expr": "surprised",
+     "hold": {
+      "type": "fish",
+      "scale": 1.5
+     },
+     "do": [
+      {
+       "do": "appear",
+       "at": "start+0.15"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -5.0,
+      0,
+      -0.6
+     ],
+     "face": "papa",
+     "expr": "shock",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.25,
+         0,
+         0.25
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [],
+     "follow": "me",
+     "blank": true
+    },
+    {
+     "type": "poof",
+     "id": "poof",
+     "at": [
+      -0.4,
+      0,
+      -2.6
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": "start+0.1",
+       "dur": 1.3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       5.0,
+       9.4
+      ],
+      "look": [
+       -1.8,
+       4.0,
+       -2.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.8,
+       5.0,
+       8.6
+      ],
+      "look": [
+       -1.8,
+       4.0,
+       -2.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "start+0.1",
+     "color": "#fff6d8"
+    }
+   ],
+   "lines": [
+    "और रसोई में",
+    "*पापा* खड़े थे।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "papa": {
+     "at": [
+      -0.4,
+      0,
+      -2.6
+     ],
+     "face": 0,
+     "expr": "surprised",
+     "hold": {
+      "type": "fish",
+      "scale": 1.5
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.9,
+       7.4
+      ],
+      "look": [
+       -0.4,
+       3.7,
+       -2.6
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.9,
+       6.6
+      ],
+      "look": [
+       -0.4,
+       3.8,
+       -2.6
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "papa",
+     "at": "भीगे",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "drip",
+     "at": "भीगे",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "भीगे हुए।",
+    "हाथ में वही",
+    "*छोटी सी मछली।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "papa": {
+     "at": [
+      -0.4,
+      0,
+      -2.6
+     ],
+     "face": "me",
+     "expr": "surprised",
+     "hold": {
+      "type": "fish",
+      "scale": 1.5
+     },
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "neck": [
+         0.35,
+         0,
+         0
+        ]
+       },
+       "at": "उन्होंने",
+       "dur": 1.2
+      },
+      {
+       "expr": "sad",
+       "at": "फिर मुझे+0.2"
+      },
+      {
+       "expr": "smile",
+       "at": "और समझ"
+      },
+      {
+       "do": "nod",
+       "at": "और समझ",
+       "dur": 0.8
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -5.0,
+      0,
+      -0.6
+     ],
+     "face": "papa",
+     "expr": "shock",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.25,
+         0,
+         0.25
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [],
+     "follow": "me",
+     "blank": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.2,
+       5.0,
+       9.0
+      ],
+      "look": [
+       -2.6,
+       4.2,
+       -1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -2.2,
+       5.0,
+       8.2
+      ],
+      "look": [
+       -2.6,
+       4.2,
+       -1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "उन्होंने *सफ़ेद फ़ोटो* देखी।",
+    "फिर मुझे।",
+    "और *समझ* गए।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "papa": {
+     "at": [
+      -0.4,
+      0,
+      -2.6
+     ],
+     "face": "me",
+     "expr": "happy",
+     "hold": {
+      "type": "fish",
+      "scale": 1.5
+     },
+     "do": [
+      {
+       "expr": "tearsmile",
+       "at": "तू तो"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -5.0,
+      0,
+      -0.6
+     ],
+     "face": "papa",
+     "expr": "surprised"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.8,
+       5.2,
+       6.4
+      ],
+      "look": [
+       -1.6,
+       4.4,
+       -1.8
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       1.5,
+       5.2,
+       5.8
+      ],
+      "look": [
+       -1.6,
+       4.4,
+       -1.8
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "इतना बड़ा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "तू तो",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अरे...",
+    "तू तो *इतना बड़ा* हो गया।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "at": [
+      3.6,
+      0,
+      -0.2
+     ],
+     "face": -60,
+     "expr": "cry",
+     "do": [
+      {
+       "expr": "tearsmile",
+       "at": "सुनिए"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       5.0,
+       5.0
+      ],
+      "look": [
+       3.6,
+       4.5,
+       -0.2
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       1.0,
+       5.0,
+       4.4
+      ],
+      "look": [
+       3.6,
+       4.5,
+       -0.2
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सुनिए जी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सुनिए",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी बोलीं",
+    "*सुनिए जी।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "papa": {
+     "at": [
+      -0.4,
+      0,
+      -2.6
+     ],
+     "face": 20,
+     "expr": "laugh",
+     "hold": {
+      "type": "fish",
+      "scale": 1.5
+     },
+     "do": [
+      {
+       "do": "laugh",
+       "at": "और पापा",
+       "dur": 3
+      },
+      {
+       "do": "jump",
+       "sfx": false,
+       "at": "हिचकी",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "sfx": false,
+       "at": "हिचकी+0.5",
+       "dur": 0.35
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      3.6,
+      0,
+      -0.2
+     ],
+     "face": -60,
+     "expr": "tearsmile"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       5.2,
+       11.0
+      ],
+      "look": [
+       1.4,
+       4.2,
+       -1.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.6,
+       5.0,
+       10.0
+      ],
+      "look": [
+       1.4,
+       4.2,
+       -1.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हिच!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हिचकी",
+     "dur": 0.5,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "हिच!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हिचकी+0.5",
+     "dur": 0.5,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और पापा *हँस* पड़े।",
+    "*हिचकी लेती बत्तख।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "phonecam",
+     "id": "ph",
+     "at": [
+      0,
+      4.6,
+      4.2
+     ],
+     "yaw": 0,
+     "scale": 1.0
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       4.8,
+       10.2
+      ],
+      "look": [
+       0,
+       4.5,
+       0
+      ],
+      "fov": 34
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.7,
+       9.4
+      ],
+      "look": [
+       0,
+       4.5,
+       0
+      ],
+      "fov": 34
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "ख़ाली रसोई",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "फ़ोन में",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी ने *वीडियो* बनाना चाहा।",
+    "फ़ोन में *ख़ाली रसोई।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "papa": {
+     "at": [
+      -0.4,
+      0,
+      -2.6
+     ],
+     "face": 50,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "बस देखो",
+       "dur": 0.8
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      3.6,
+      0,
+      -0.2
+     ],
+     "face": -60,
+     "expr": "sad",
+     "hold": "phonecam",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.4,
+         0,
+         0.2
+        ]
+       },
+       "at": 0,
+       "dur": "बस देखो"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       5.6,
+       12.0
+      ],
+      "look": [
+       1.6,
+       4.2,
+       -1.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.4,
+       5.4,
+       11.2
+      ],
+      "look": [
+       1.6,
+       4.2,
+       -1.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बस देखो",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बस देखो",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पापा बोले",
+    "*बस देखो।*",
+    "रिकॉर्ड मत करो।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "papa": {
+     "face": 180,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "type",
+       "at": 0,
+       "dur": 9
+      }
+     ],
+     "spot": "counter"
+    },
+    "mummy": {
+     "expr": "love",
+     "spot": "chairR"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       5.8,
+       11.5
+      ],
+      "look": [
+       4.8,
+       4.0,
+       -1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.8,
+       5.6,
+       10.5
+      ],
+      "look": [
+       4.8,
+       4.0,
+       -1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "तो मम्मी पूरा दिन उन्हें",
+    "ऐसे देखती रहीं"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "expr": "love",
+     "do": [
+      {
+       "do": "nod",
+       "at": 0,
+       "dur": 9
+      }
+     ],
+     "spot": "chairR"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.0,
+       5.8
+      ],
+      "look": [
+       6.2,
+       4.1,
+       1.4
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0.6,
+       5.0,
+       5.4
+      ],
+      "look": [
+       6.2,
+       4.1,
+       1.4
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "रट रही हैं",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "जैसे",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "जैसे *रट* रही हों।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "papa": {
+     "at": [
+      -1.6,
+      0,
+      2.6
+     ],
+     "face": 30,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "अस्सी"
+      },
+      {
+       "expr": "cry",
+       "at": "इमोशनल"
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -0.4,
+         0,
+         0.3
+        ],
+        "aL": [
+         -0.4,
+         0,
+         -0.3
+        ]
+       },
+       "at": "इमोशनल",
+       "dur": 9
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -6.0,
+      0,
+      3.6
+     ],
+     "face": 30,
+     "expr": "laugh"
+    },
+    "kulfiwala": {
+     "at": [
+      5.0,
+      0,
+      -0.6
+     ],
+     "face": -40,
+     "expr": "smirk"
+    }
+   },
+   "props": [
+    {
+     "type": "kulficart",
+     "at": [
+      2.4,
+      0,
+      -2.0
+     ],
+     "yaw": -15,
+     "price": "₹80"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.4,
+       5.8,
+       20.5
+      ],
+      "look": [
+       -0.6,
+       4.6,
+       0.8
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -1.4,
+       5.6,
+       19.2
+      ],
+      "look": [
+       -0.6,
+       4.6,
+       0.8
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "₹80 ?!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अस्सी",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "इमोशनल डैमेज",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "इमोशनल",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "sweat",
+     "on": "papa",
+     "at": "इमोशनल+0.2",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*अस्सी रुपये* की कुल्फ़ी देखकर",
+    "पापा को",
+    "*इमोशनल डैमेज* हो गया।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "papa": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 40,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "उन्होंने",
+       "dur": 2.4
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -40,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "अपनी",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       17.5
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       16.0
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "और पूरी दोपहर",
+    "उन्होंने मुझे",
+    "अपनी *हँसी* सिखाई।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "point",
+       "dir": "up",
+       "at": "start",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       12.5
+      ],
+      "look": [
+       0,
+       4.4,
+       2.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       4.9,
+       11.5
+      ],
+      "look": [
+       0,
+       4.4,
+       2.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हिच!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बीच में+0.5",
+     "dur": 0.7,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बीच में *हिचकी* ज़रूरी है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "mood": "ghatsunset",
+   "cast": {
+    "me": {
+     "at": [
+      -4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "smile"
+    },
+    "papa": {
+     "at": [
+      0,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -0.1,
+         0,
+         0.32
+        ],
+        "aL": [
+         -0.1,
+         0,
+         -0.32
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "sunball",
+     "id": "sun",
+     "at": [
+      -6,
+      3,
+      -150
+     ],
+     "r": 9
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       16.0
+      ],
+      "look": [
+       -1,
+       0.6,
+       -24.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       14.8
+      ],
+      "look": [
+       -1,
+       0.4,
+       -24.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "शाम को हम",
+    "*घाट* पर बैठे।"
+   ]
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "mood": "ghatsunset",
+   "cast": {
+    "me": {
+     "at": [
+      -4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "happy"
+    },
+    "papa": {
+     "at": [
+      0,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -0.1,
+         0,
+         0.32
+        ],
+        "aL": [
+         -0.1,
+         0,
+         -0.32
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "happy"
+    }
+   },
+   "props": [
+    {
+     "type": "sunball",
+     "id": "sun",
+     "at": [
+      -6,
+      3,
+      -150
+     ],
+     "r": 9
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.4,
+       -19.0
+      ],
+      "look": [
+       0,
+       2.0,
+       -1.05
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.4,
+       -18.0
+      ],
+      "look": [
+       0,
+       2.0,
+       -1.05
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "एक हाथ मेरे पास।",
+    "एक मम्मी के पास।"
+   ]
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "mood": "ghatsunset",
+   "cast": {
+    "mummy": {
+     "at": [
+      4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "tearsmile"
+    },
+    "papa": {
+     "at": [
+      0,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -0.1,
+         0,
+         0.32
+        ],
+        "aL": [
+         -0.1,
+         0,
+         -0.32
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.4,
+       4.0,
+       -10.0
+      ],
+      "look": [
+       3.4,
+       3.4,
+       -1.05
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       3.4,
+       4.0,
+       -9.0
+      ],
+      "look": [
+       3.4,
+       3.4,
+       -1.05
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बस एक बार और",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बस एक",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी बोलीं",
+    "*बस एक बार और।*"
+   ]
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "mood": "ghatsunset",
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -0.1,
+         0,
+         0.32
+        ],
+        "aL": [
+         -0.1,
+         0,
+         -0.32
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.6,
+       -8.8
+      ],
+      "look": [
+       0,
+       3.1,
+       -1.05
+      ],
+      "fov": 38
+     },
+     "to": {
+      "pos": [
+       0,
+       3.6,
+       -7.800000000000001
+      ],
+      "look": [
+       0,
+       3.1,
+       -1.05
+      ],
+      "fov": 38
+     }
+    }
+   },
+   "lines": [
+    "*पापा हँसे।*"
+   ]
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "mood": "ghatsunset",
+   "cast": {
+    "me": {
+     "at": [
+      -4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "smile"
+    },
+    "papa": {
+     "at": [
+      0,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -0.1,
+         0,
+         0.32
+        ],
+        "aL": [
+         -0.1,
+         0,
+         -0.32
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "sunball",
+     "id": "sun",
+     "at": [
+      -6,
+      3,
+      -150
+     ],
+     "r": 9,
+     "anim": [
+      {
+       "do": "sink",
+       "at": "start+0.3",
+       "dur": 1.8,
+       "dy": 22
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       15.0
+      ],
+      "look": [
+       -1,
+       0.6,
+       -24.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       14.2
+      ],
+      "look": [
+       -1,
+       0.2,
+       -24.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "सूरज पानी में *डूबा...*"
+   ]
+  },
+  {
+   "set": "ghat",
+   "setOpts": {
+    "tapri": false
+   },
+   "mood": "ghatsunset",
+   "cast": {
+    "me": {
+     "at": [
+      -4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "cry",
+       "at": "ख़ाली"
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aL": [
+         -0.1,
+         0,
+         -0.6
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      4.2,
+      -1.4,
+      -1.05
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.35,
+     "expr": "cry"
+    }
+   },
+   "props": [
+    {
+     "type": "poof",
+     "id": "poof",
+     "at": [
+      0,
+      -1.4,
+      -1.05
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": "start",
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.4,
+       -19.0
+      ],
+      "look": [
+       0,
+       2.0,
+       -1.05
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.4,
+       -18.0
+      ],
+      "look": [
+       0,
+       2.0,
+       -1.05
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "और मेरा हाथ",
+    "*ख़ाली* था।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "me": {
+     "at": [
+      -2.6,
+      0,
+      -1.6
+     ],
+     "face": 200,
+     "expr": "sad"
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      -5.45,
+      4.35,
+      -5.42
+     ],
+     "anim": [],
+     "tape": true,
+     "blank": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.2,
+       5.0,
+       6.0
+      ],
+      "look": [
+       -5.2,
+       4.2,
+       -4.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -4.0,
+       5.0,
+       5.2
+      ],
+      "look": [
+       -5.2,
+       4.2,
+       -4.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सफ़ेद फ़ोटो",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "एक सफ़ेद",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अब फ़्रिज पर",
+    "एक *सफ़ेद फ़ोटो* लगी है।",
+    "मेरे पास पापा की",
+    "एक भी फ़ोटो नहीं बची।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "mummy": {
+     "at": [
+      -1.0,
+      0,
+      -0.6
+     ],
+     "face": -145,
+     "expr": "kiss",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -2.5,
+         0,
+         0.55
+        ]
+       },
+       "at": "पर हर+0.40",
+       "dur": 0.45
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.7,
+         0,
+         -0.1
+        ]
+       },
+       "at": "पर हर+0.85",
+       "dur": 0.7
+      },
+      {
+       "expr": "tearsmile",
+       "at": "उस सफ़ेद+0.6"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -4.6,
+      0,
+      3.4
+     ],
+     "face": 15,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "और मैं"
+      },
+      {
+       "do": "laugh",
+       "at": "पापा वाली",
+       "dur": 2.2
+      },
+      {
+       "do": "jump",
+       "sfx": false,
+       "at": "पापा वाली+0.9",
+       "dur": 0.35
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "photo",
+     "id": "photo",
+     "at": [
+      -5.45,
+      4.35,
+      -5.42
+     ],
+     "anim": [],
+     "tape": true,
+     "blank": true
+    },
+    {
+     "type": "hearts",
+     "id": "hearts",
+     "at": [
+      -1.6,
+      5.2,
+      -1.2
+     ],
+     "to": [
+      -5.4,
+      4.4,
+      -5.2
+     ],
+     "n": 4,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "पर हर+0.85",
+       "dur": 1.2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.0,
+       5.2,
+       13.5
+      ],
+      "look": [
+       -3.0,
+       4.2,
+       -0.2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       -1.2,
+       5.2,
+       12.5
+      ],
+      "look": [
+       -3.0,
+       4.2,
+       -0.2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "kiss",
+     "at": "पर हर+0.6",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "हिच!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पापा वाली+0.9",
+     "dur": 0.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पर हर सुबह मम्मी",
+    "उस सफ़ेद फ़ोटो को",
+    "*फ़्लाइंग किस* देती हैं...",
+    "और मैं",
+    "*पापा वाली हँसी* हँसता हूँ।"
+   ]
+  }
+ ]
+}
