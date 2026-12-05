@@ -1,0 +1,1837 @@
+{
+ "title": "पीछे मत देखना",
+ "logline": "Everyone has a 9-ft grinning lambu behind them; turn around and you vanish. Papa walks me backwards to the quarry, I slip out of my jacket and it falls in. Then footsteps again.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 33,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "monu": {
+   "preset": "boy",
+   "skin": "#e2b48a",
+   "shirt": "#1a1a1e",
+   "shirtDesign": "suit",
+   "accent": "#e8352e",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#1a1a1e",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#111111"
+  },
+  "monu2": {
+   "preset": "boy",
+   "skin": "#e2b48a",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#e8352e",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#1a1a1e",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#111111"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c98d5e",
+   "shirt": "#3f6fa8",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a3a44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c",
+   "shoes": "#3a2410"
+  },
+  "mummy": {
+   "preset": "mom",
+   "skin": "#d9a06a",
+   "shirt": "#c2185b",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "skirt",
+   "pants": "#c2185b",
+   "hair": "bun",
+   "hairColor": "#1b120c"
+  },
+  "aunty": {
+   "preset": "mom",
+   "skin": "#c98d5e",
+   "shirt": "#1f8a5a",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "skirt",
+   "pants": "#ffb02e",
+   "hair": "bun",
+   "hairColor": "#2a1a0e"
+  },
+  "uncle": {
+   "preset": "dad",
+   "skin": "#b77a4e",
+   "shirt": "#f2c14e",
+   "shirtDesign": "stripes",
+   "accent": "#8a5a2e",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#5a4a3a",
+   "hair": "bald",
+   "mooch": "#2a1a0e",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "s1": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#e8352e",
+   "shirtDesign": "number:7",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "shorts",
+   "pants": "#2b3a6b",
+   "hair": "spiky",
+   "hairColor": "#1b120c"
+  },
+  "cop": {
+   "preset": "cop",
+   "skin": "#c98d5e",
+   "mooch": "#1b120c"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "ghatsunset",
+   "cast": {
+    "s1": {
+     "at": [
+      -3.2,
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -3.2,
+        0,
+        3.0
+       ],
+       "at": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      0,
+      0,
+      -2.0
+     ],
+     "face": 0,
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        2.2
+       ],
+       "at": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    "uncle": {
+     "at": [
+      3.2,
+      0,
+      -1.4
+     ],
+     "face": 0,
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        3.2,
+        0,
+        2.6
+       ],
+       "at": 0,
+       "dur": 2.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       15.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       13.5
+      ],
+      "look": [
+       0,
+       3.4,
+       1.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पीछे मुड़ के मत देखो",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पीछे",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "कोई *पीछे मुड़ के*",
+    "नहीं देखता।"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "ghatsunset",
+   "cast": {
+    "s1": {
+     "at": [
+      -3.6,
+      0,
+      3.0
+     ],
+     "face": 0
+    },
+    "aunty": {
+     "at": [
+      0,
+      0,
+      2.2
+     ],
+     "face": 0
+    },
+    "uncle": {
+     "at": [
+      3.6,
+      0,
+      2.6
+     ],
+     "face": 0
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "s1",
+     "dist": 1.5,
+     "anim": []
+    },
+    {
+     "type": "lambu",
+     "behind": "aunty",
+     "dist": 1.5,
+     "anim": []
+    },
+    {
+     "type": "lambu",
+     "behind": "uncle",
+     "dist": 1.5,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       13.0
+      ],
+      "look": [
+       0,
+       3.8,
+       1.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       19.0
+      ],
+      "look": [
+       0,
+       5.4,
+       1.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "लंबू",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffd21f",
+      "size": 56
+     },
+     "at": "लंबू",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh_long",
+     "at": "लंबू",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "क्योंकि हर किसी के पीछे",
+    "एक *लंबू* खड़ा रहता है।"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "ghatsunset",
+   "cast": {
+    "aunty": {
+     "at": [
+      0,
+      0,
+      2.2
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "aunty",
+     "dist": 1.5,
+     "anim": [
+      {
+       "do": "grin",
+       "at": "मुस्कान",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       19.0
+      ],
+      "look": [
+       0,
+       5.6,
+       0.7
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       10.0,
+       7.6
+      ],
+      "look": [
+       0,
+       9.0,
+       0.7
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "9 फीट",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffd21f",
+      "size": 56
+     },
+     "at": "नौ",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "हाथ ज़मीन तक",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हाथ",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "riser",
+     "at": "मुस्कान",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*नौ फीट* लंबा।",
+    "*झाड़ू* जितना पतला।",
+    "हाथ *ज़मीन तक।*",
+    "और चेहरे पे",
+    "एक *लंबी सी मुस्कान।*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "ghatsunset",
+   "cast": {
+    "uncle": {
+     "at": [
+      -3.0,
+      0,
+      -3.0
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.0,
+        0,
+        3.6
+       ],
+       "at": 0,
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "uncle",
+     "dist": 1.8,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       17.0
+      ],
+      "look": [
+       -1.0,
+       4.6,
+       0.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       16.0
+      ],
+      "look": [
+       0.6,
+       4.6,
+       2.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "lines": [
+    "वो कुछ *बोलता नहीं।*",
+    "बस *पीछे पीछे* चलता है।"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "ghatsunset",
+   "cast": {
+    "s1": {
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "face": 0,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "turn",
+       "to": 180,
+       "at": "मुड़",
+       "dur": 0.5
+      },
+      {
+       "expr": "shock",
+       "at": "मुड़"
+      },
+      {
+       "do": "vanish",
+       "at": "गायब"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "s1",
+     "dist": 1.6,
+     "anim": [
+      {
+       "do": "peek",
+       "at": "कदम",
+       "dur": 0.4
+      },
+      {
+       "do": "reach",
+       "at": "कदम",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.0,
+       4.6,
+       14.0
+      ],
+      "look": [
+       0,
+       4.0,
+       1.4
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       2.0,
+       4.8,
+       12.5
+      ],
+      "look": [
+       0,
+       4.4,
+       1.4
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "एक कदम",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffd21f",
+      "size": 56
+     },
+     "at": "कदम",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": "गायब",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "गायब",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "गायब",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पर जिस दिन",
+    "तुमने *मुड़ के देखा...*",
+    "*एक कदम।*",
+    "और तुम *गायब।*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "ghatsunset",
+   "cast": {
+    "aunty": {
+     "face": 180,
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0.4,
+        0,
+        1.6
+       ],
+       "at": 0,
+       "dur": 2.2,
+       "keepYaw": true
+      }
+     ],
+     "spot": "door5"
+    },
+    "cop": {
+     "at": [
+      4.2,
+      0,
+      4.2
+     ],
+     "face": -50,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "point",
+       "at": "जेल",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "aunty",
+     "dist": 1.4,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -10.0,
+       5.0,
+       12.0
+      ],
+      "look": [
+       1.0,
+       4.0,
+       -1.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       -9.0,
+       5.0,
+       12.5
+      ],
+      "look": [
+       1.6,
+       4.0,
+       0.8
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "उल्टे निकलो",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "उल्टे",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "सीधा जेल 🚔",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "जेल",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इसलिए यहाँ लोग",
+    "दरवाज़े से *उल्टे* निकलते हैं।",
+    "और किसी को *पीछे से आवाज़* दी,",
+    "तो *सीधा जेल।*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "ghatsunset",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "monu",
+     "dist": 1.5,
+     "anim": [
+      {
+       "do": "appear",
+       "at": 0.15,
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       15.0
+      ],
+      "look": [
+       0,
+       5.6,
+       1.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       14.0
+      ],
+      "look": [
+       0,
+       5.8,
+       1.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "pop",
+     "at": 0.15,
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "मेरा लंबू",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffd21f",
+      "size": 56
+     },
+     "at": "मेरा",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*मेरा लंबू*",
+    "पिछले हफ्ते आया।"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "rasoi",
+   "mood": "vivid",
+   "cast": {
+    "monu": {
+     "spot": "chairL",
+     "expr": "nervous"
+    },
+    "mummy": {
+     "spot": "chairR",
+     "expr": "shock",
+     "do": [
+      {
+       "do": "look",
+       "at": "मेरे",
+       "yaw": -0.5,
+       "dur": 2,
+       "hold": true
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      3.4,
+      0,
+      -2.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "प्लेट"
+      },
+      {
+       "do": "look",
+       "at": "मेरे",
+       "yaw": -0.5,
+       "down": -0.3,
+       "dur": 2,
+       "hold": true
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "monu",
+     "dist": 1.4,
+     "anim": [],
+     "scale": 0.8
+    },
+    {
+     "type": "plate",
+     "at": [
+      4.1,
+      0,
+      -1.3
+     ],
+     "h": 3.4,
+     "anim": [
+      {
+       "do": "drop",
+       "at": "प्लेट"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       6.2,
+       15.0
+      ],
+      "look": [
+       1.4,
+       4.4,
+       -0.5
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       1.4,
+       6.4,
+       14.0
+      ],
+      "look": [
+       1.4,
+       4.6,
+       -0.5
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "impact",
+     "at": "गिर",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.12,
+     "at": "गिर",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "डिनर पे",
+    "पापा के हाथ से *प्लेट गिर गई।*",
+    "सब *मेरे पीछे*",
+    "घूर रहे थे।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "rasoi",
+   "mood": "vivid",
+   "cast": {
+    "papa": {
+     "at": [
+      3.4,
+      0,
+      -2.0
+     ],
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "talk",
+       "at": "बेटा",
+       "dur": 1.5
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.4,
+       5.2,
+       6.8
+      ],
+      "look": [
+       3.4,
+       4.2,
+       -2.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       3.4,
+       5.2,
+       6.0
+      ],
+      "look": [
+       3.4,
+       4.2,
+       -2.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पीछे मत देखना",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "पीछे",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पापा बोले...",
+    "बेटा,",
+    "*पीछे मत देखना।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gali",
+   "mood": "ghatsunset",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": "ठंडा",
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "monu",
+     "dist": 1.4,
+     "anim": [
+      {
+       "do": "peek",
+       "at": 0,
+       "dur": 0.8
+      },
+      {
+       "do": "reach",
+       "at": "ठंडा",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       13.0
+      ],
+      "look": [
+       0,
+       5.6,
+       1.6
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       12.0
+      ],
+      "look": [
+       0,
+       5.6,
+       1.8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "ठंडा",
+     "gain": 0.3
+    },
+    {
+     "title": {
+      "text": "उंगलियाँ",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffd21f",
+      "size": 56
+     },
+     "at": "उसकी",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर गर्दन पे",
+    "कुछ *ठंडा सा* लगा।",
+    "*उसकी उंगलियाँ।*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "khadaan",
+   "mood": "glownight",
+   "cast": {
+    "papa": {
+     "at": [
+      -1.2,
+      0,
+      9.0
+     ],
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.2,
+        0,
+        1.6
+       ],
+       "at": 0,
+       "dur": 2.8,
+       "keepYaw": true
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      0.8,
+      0,
+      9.4
+     ],
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0.8,
+        0,
+        2.0
+       ],
+       "at": 0,
+       "dur": 2.8,
+       "keepYaw": true
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "monu",
+     "dist": 1.5,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       16.0,
+       6.0,
+       12.0
+      ],
+      "look": [
+       0,
+       4.0,
+       4.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       15.0,
+       6.0,
+       9.0
+      ],
+      "look": [
+       0,
+       3.6,
+       1.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "खदान",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "खदान",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अगली रात पापा मुझे",
+    "*उल्टा* चलाते हुए",
+    "*खदान के किनारे* ले गए।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "khadaan",
+   "mood": "glownight",
+   "cast": {
+    "papa": {
+     "at": [
+      -1.4,
+      0,
+      2.0
+     ],
+     "face": 25,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.6
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      0.8,
+      0,
+      1.6
+     ],
+     "face": -20,
+     "expr": "scared"
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "behind": "monu",
+     "dist": 1.5,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       4.8,
+       10.5
+      ],
+      "look": [
+       -0.4,
+       3.4,
+       1.4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       4.8,
+       9.6
+      ],
+      "look": [
+       -0.4,
+       3.4,
+       1.4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "जैकेट की चेन खोल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "जैकेट",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "आगे कूद",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "आगे",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बोले,",
+    "*जैकेट की चेन* खोल।",
+    "और जब मैं बोलूँ,",
+    "*आगे कूद* जाना।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "khadaan",
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "hide",
+       "at": "छोड़ी"
+      }
+     ]
+    },
+    "monu2": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "hide",
+       "at": 0
+      },
+      {
+       "do": "show",
+       "at": "छोड़ी"
+      },
+      {
+       "do": "jump",
+       "at": "कूद"
+      },
+      {
+       "do": "run",
+       "to": [
+        0,
+        0,
+        5.6
+       ],
+       "at": "कूद",
+       "dur": 0.7
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "at": [
+      0,
+      0,
+      -0.9
+     ],
+     "anim": [
+      {
+       "do": "peek",
+       "at": 0,
+       "dur": 0.5
+      },
+      {
+       "do": "reach",
+       "at": "कंधे",
+       "dur": 0.6
+      },
+      {
+       "do": "jacket",
+       "at": "छोड़ी"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.0,
+       5.0,
+       13.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0.4
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       4.0,
+       5.2,
+       14.0
+      ],
+      "look": [
+       0,
+       3.6,
+       1.4
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "छोड़ी",
+     "gain": 0.4
+    },
+    {
+     "sfx": "boing",
+     "at": "कूद",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "लंबू ने मेरे *कंधे* पकड़े।",
+    "मैंने *जैकेट छोड़ी।*",
+    "और *आगे कूद* गया।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "khadaan",
+   "mood": "glownight",
+   "cast": {
+    "monu2": {
+     "at": [
+      0,
+      0,
+      5.6
+     ],
+     "face": 180,
+     "expr": "shock"
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "at": [
+      0,
+      0,
+      -0.9
+     ],
+     "jacket": true,
+     "anim": [
+      {
+       "do": "reach",
+       "at": 0,
+       "dur": 0.01
+      },
+      {
+       "do": "fall",
+       "at": "नीचे"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10.0,
+       6.0,
+       6.0
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       7.0,
+       4.0,
+       2.0
+      ],
+      "look": [
+       0,
+       -10.0,
+       -6.0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh_long",
+     "at": "नीचे",
+     "gain": 0.5
+    },
+    {
+     "sfx": "thud",
+     "at": "गिर",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "गिर गया",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffd21f",
+      "size": 56
+     },
+     "at": "गिर",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "लंबू मेरी *जैकेट* के साथ",
+    "नीचे *अंधेरे* में",
+    "*गिर गया।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "khadaan",
+   "mood": "glownight",
+   "cast": {
+    "papa": {
+     "at": [
+      -0.7,
+      0,
+      5.2
+     ],
+     "face": 90,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "hug",
+       "at": "गले",
+       "dur": 3,
+       "hold": true
+      }
+     ]
+    },
+    "monu2": {
+     "at": [
+      0.7,
+      0,
+      5.2
+     ],
+     "face": -90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "hug",
+       "at": "गले",
+       "dur": 3,
+       "hold": true
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       13.0
+      ],
+      "look": [
+       0,
+       3.0,
+       5.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       12.0
+      ],
+      "look": [
+       0,
+       3.0,
+       5.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बच गए",
+      "style": "banner",
+      "bg": "#1f8a5a",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "बच",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "heart",
+     "on": "papa",
+     "at": "गले",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पापा ने मुझे",
+    "*गले लगा* लिया।",
+    "*हम बच गए।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "khadaan",
+   "mood": "glownight",
+   "cast": {
+    "papa": {
+     "at": [
+      1.3,
+      0,
+      3.6
+     ],
+     "face": -10,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "scared",
+       "at": "कदमों"
+      },
+      {
+       "do": "talk",
+       "at": "बेटा",
+       "dur": 1.6
+      }
+     ]
+    },
+    "monu2": {
+     "at": [
+      -0.7,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "कदमों"
+      },
+      {
+       "do": "tremble",
+       "at": "बेटा",
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "lambu",
+     "at": [
+      -0.7,
+      0,
+      1.4
+     ],
+     "anim": [
+      {
+       "do": "rise",
+       "at": "कदमों",
+       "dur": 1.6
+      },
+      {
+       "do": "peek",
+       "at": "बेटा",
+       "dur": 0.6
+      },
+      {
+       "do": "grin",
+       "at": "पीछे",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4,
+       14.0
+      ],
+      "look": [
+       0,
+       3.6,
+       2.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       12.5
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "riser",
+     "at": "कदमों",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "पीछे मत देखना",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "पीछे",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर पीछे से",
+    "*कदमों की आवाज़* आई...",
+    "और पापा बोले,",
+    "बेटा...",
+    "*पीछे मत देखना।*"
+   ],
+   "setOpts": {}
+  }
+ ]
+}
