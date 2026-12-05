@@ -7,18 +7,24 @@ $repo = $PSScriptRoot
 function gh { & "C:\Program Files\GitHub CLI\gh.exe" @args }
 $slug = ((Split-Path $Episode -Leaf) -replace '[^A-Za-z0-9]+', '-').Trim('-').ToLower()
 $dst = Join-Path $repo "episodes\$slug"
-New-Item -ItemType Directory -Force (Join-Path $dst 'build') | Out-Null
-Copy-Item (Join-Path $Episode 'story.json') $dst -Force
-Copy-Item (Join-Path $Episode 'build\timing.json') (Join-Path $dst 'build') -Force
-
-Set-Location $repo
-git add "episodes/$slug"
-git diff --cached --quiet; if ($LASTEXITCODE -ne 0) { git commit -m "episode $slug" | Out-Null }
-git push -q
-Start-Sleep 3
-gh workflow run render-frames -f episode=$slug -f chunks=$Chunks
-Start-Sleep 8
-$id = (gh run list --workflow render-frames --limit 1 --json databaseId --jq '.[0].databaseId')
+# Parallel-safe launch: one session at a time syncs engine, commits, pushes, dispatches and reads the run id.
+$mtx = New-Object System.Threading.Mutex($false, 'Global\blockyRenderLaunch')
+[void]$mtx.WaitOne()
+try {
+  New-Item -ItemType Directory -Force (Join-Path $dst 'build') | Out-Null
+  Copy-Item (Join-Path $Episode 'story.json') $dst -Force
+  Copy-Item (Join-Path $Episode 'build\timing.json') (Join-Path $dst 'build') -Force
+  Copy-Item "$env:USERPROFILE\.claude\skills\blocky-shorts\engine\js\*.js" (Join-Path $repo 'engine\js') -Force
+  Set-Location $repo
+  git add "episodes/$slug" engine/js
+  git diff --cached --quiet; if ($LASTEXITCODE -ne 0) { git commit -m "episode $slug (+engine sync)`n`nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" | Out-Null }
+  git pull -q --rebase
+  git push -q
+  Start-Sleep 3
+  gh workflow run render-frames -f episode=$slug -f chunks=$Chunks
+  Start-Sleep 10
+  $id = (gh run list --workflow render-frames --limit 1 --json databaseId --jq '.[0].databaseId')
+} finally { $mtx.ReleaseMutex() }
 Write-Host "run $id started for $slug ($Chunks chunks)"
 gh run watch $id --exit-status --interval 30
 $ok = $LASTEXITCODE -eq 0
