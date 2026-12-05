@@ -13,6 +13,7 @@ export const EXPRESSIONS = {
   smirk: { eyes: 'half', brows: 'one', mouth: 'smirk' },
   surprised: { eyes: 'dot', brows: 'up', mouth: 'o' },
   shock: { eyes: 'wide', brows: 'up', mouth: 'bigO' },
+  pale: { eyes: 'wide', brows: 'up', mouth: 'bigO', extras: ['sweat'], tint: '#f6f6f2' },
   scared: { eyes: 'wide', brows: 'sad', mouth: 'wavy', extras: ['sweat'] },
   sad: { eyes: 'dot', brows: 'sad', mouth: 'frown' },
   cry: { eyes: 'cry', brows: 'sad', mouth: 'sadOpen', extras: ['tears'] },
