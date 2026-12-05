@@ -1,0 +1,2082 @@
+{
+ "title": "बादल वाला प्रिंस",
+ "logline": "A staircase to a sky kingdom comes down to the roof at 3 AM. The prince turns out to have 311 wives before her.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 23,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "riya": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#ffd21f",
+   "shirtDesign": "heart",
+   "accent": "#ff3b8b",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "shoes": "#f4f4f4"
+  },
+  "prince": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f4f0ff",
+   "shirtDesign": "suit",
+   "accent": "#e8b830",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a2a7a",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "hat": "crown",
+   "hatColor": "#f2c230",
+   "shoes": "#e8b830"
+  },
+  "dadi": {
+   "preset": "dadi"
+  }
+ },
+ "shots": [
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      3.2,
+      0,
+      -0.2
+     ],
+     "face": 160,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "look",
+       "at": "सीढ़ी",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "skystairs",
+     "at": [
+      0,
+      0,
+      -3.5
+     ],
+     "steps": 110,
+     "anim": [
+      {
+       "do": "descend",
+       "at": "सीढ़ी",
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.0752,
+       2.7131000000000003,
+       10.8955
+      ],
+      "look": [
+       0,
+       5.5,
+       -4.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       2.883,
+       2.7521000000000004,
+       9.9345
+      ],
+      "look": [
+       0,
+       6.5,
+       -4.0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "रात 3 बजे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "तीन",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "sparkle",
+     "at": "सीढ़ी",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "रात *तीन बजे*",
+    "छत पे एक *सीढ़ी* उतरती है।"
+   ],
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {}
+  },
+  {
+   "props": [
+    {
+     "type": "skystairs",
+     "at": [
+      0,
+      0,
+      -3.5
+     ],
+     "steps": 110,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.0225000000000004,
+       1.8149999999999995,
+       7.950000000000001
+      ],
+      "look": [
+       0,
+       6.0,
+       -6.0
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       3.0225000000000004,
+       -2.085000000000001,
+       12.175000000000004
+      ],
+      "look": [
+       0,
+       30.0,
+       -32.0
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बादलों के ऊपर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बादलों",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "riser",
+     "at": "start",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "सीधे *बादलों के ऊपर* तक।"
+   ],
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {}
+  },
+  {
+   "mood": "vivid",
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "कभी",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.620000000000001,
+       14.620000000000001
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.465,
+       13.07
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कभी मत चढ़ना!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कभी",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "anger",
+     "on": "dadi",
+     "at": "कभी",
+     "dur": 0.9,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "दादी कहती थीं",
+    "उस सीढ़ी पे",
+    "*कभी मत चढ़ना।*"
+   ],
+   "set": "chhat",
+   "setOpts": {}
+  },
+  {
+   "cast": {
+    "prince": {
+     "at": [
+      0,
+      5.31,
+      -9.08
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        -2.6
+       ],
+       "at": "start+0.2",
+       "dur": 1.9,
+       "face": 0
+      }
+     ]
+    },
+    "riya": {
+     "at": [
+      3.4,
+      0,
+      2.4
+     ],
+     "face": 200,
+     "expr": "shock"
+    }
+   },
+   "props": [
+    {
+     "type": "skystairs",
+     "at": [
+      0,
+      0,
+      -3.5
+     ],
+     "steps": 110,
+     "anim": []
+    },
+    {
+     "type": "aura",
+     "follow": "prince",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.1,
+       3.16,
+       20.8
+      ],
+      "look": [
+       0,
+       4.4,
+       -4.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       3.1,
+       3.49,
+       18.7
+      ],
+      "look": [
+       0,
+       3.8,
+       -3.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "राजकुमार",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "राजकुमार",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "sparkle",
+     "at": "राजकुमार",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "पर एक रात",
+    "उसी सीढ़ी से",
+    "एक *राजकुमार* उतरा।"
+   ],
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {}
+  },
+  {
+   "cast": {
+    "prince": {
+     "at": [
+      0,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "pose",
+       "at": "start+0.1",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "skystairs",
+     "at": [
+      0,
+      0,
+      -3.5
+     ],
+     "steps": 110,
+     "anim": []
+    },
+    {
+     "type": "aura",
+     "follow": "prince",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.4,
+       13.28
+      ],
+      "look": [
+       0,
+       4.4,
+       -1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.489999999999999,
+       11.11
+      ],
+      "look": [
+       0,
+       4.8,
+       -1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "चमकते कपड़े",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "चमकते",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "सुनहरा ताज",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सुनहरा",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "sparkle",
+     "at": "ताज",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*चमकते* कपड़े।",
+    "*सुनहरा ताज।*"
+   ],
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {}
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "love",
+     "do": [
+      {
+       "do": "hum",
+       "at": "start+0.1",
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "aura",
+     "follow": "riya",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ff5fb4",
+     "n": 26
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.3100000000000005,
+       14.0
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.154999999999999,
+       12.45
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "महक गई",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "महक",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "महक",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "और परफ्यूम ऐसा कि",
+    "पूरी छत *महक* गई।"
+   ],
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {}
+  },
+  {
+   "cast": {
+    "prince": {
+     "at": [
+      -2.2,
+      0,
+      -0.6
+     ],
+     "face": 60,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "start+0.1",
+       "dur": 1.6
+      }
+     ]
+    },
+    "riya": {
+     "at": [
+      2.4,
+      0,
+      0.8
+     ],
+     "face": -60,
+     "expr": "love",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.8,
+        0,
+        0.6
+       ],
+       "at": "बिना",
+       "dur": 0.5,
+       "face": -70
+      },
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "पकड़",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "skystairs",
+     "at": [
+      0,
+      0,
+      -3.5
+     ],
+     "steps": 110,
+     "anim": []
+    },
+    {
+     "type": "aura",
+     "follow": "prince",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3015,
+       4.4030000000000005,
+       26.398
+      ],
+      "look": [
+       0.1,
+       4.0,
+       -0.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.3015,
+       4.4030000000000005,
+       24.383
+      ],
+      "look": [
+       0.1,
+       4.0,
+       -0.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "पकड़",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "बिना सोचे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बिना",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "उसने हाथ बढ़ाया...",
+    "और मैंने",
+    "*बिना सोचे* पकड़ लिया।"
+   ],
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {}
+  },
+  {
+   "set": "badal",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      -2.0,
+      0,
+      3.0
+     ],
+     "face": 160,
+     "expr": "shock"
+    },
+    "prince": {
+     "at": [
+      2.4,
+      0,
+      3.2
+     ],
+     "face": 200,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "aura",
+     "follow": "prince",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       1.42,
+       27.85
+      ],
+      "look": [
+       0,
+       7.0,
+       -14.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       0.0,
+       0.5600000000000005,
+       25.525
+      ],
+      "look": [
+       0,
+       8.0,
+       -14.0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पूरी दुनिया",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पूरी",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "sparkle",
+     "at": "start",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "बादलों के ऊपर",
+    "एक *पूरी दुनिया* थी।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "badal",
+   "mood": "glownight",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.40000000000000036,
+       3.8,
+       24.5
+      ],
+      "look": [
+       -12.0,
+       10.0,
+       -22.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       4.65,
+       3.37,
+       22.5
+      ],
+      "look": [
+       0,
+       1.2,
+       -24.0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "उड़ते महल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "उड़ते",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "तारों की सड़क",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "तारों",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*उड़ते महल।*",
+    "*तारों* वाली सड़कें।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "badal",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "happy",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      },
+      {
+       "do": "cheer",
+       "at": "फुल",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "wifisign",
+     "at": [
+      1.8,
+      6.4,
+      1.0
+     ],
+     "scale": 1.0
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.290000000000001,
+       14.620000000000001
+      ],
+      "look": [
+       0,
+       4.6,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.135,
+       13.07
+      ],
+      "look": [
+       0,
+       4.6,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "वाईफाई फुल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "वाईफाई",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "फुल",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "और *वाईफाई फुल।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "badal",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      -2.4,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "dance",
+       "at": "start",
+       "dur": 2.2
+      }
+     ]
+    },
+    "prince": {
+     "at": [
+      2.4,
+      0,
+      1.6
+     ],
+     "face": -30,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "dance",
+       "at": "start",
+       "dur": 2.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "aura",
+     "follow": "prince",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       26.788999999999998
+      ],
+      "look": [
+       0,
+       4.0,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.0075,
+       24.774
+      ],
+      "look": [
+       0,
+       4.0,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नो बुढ़ापा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बूढ़ा",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "नो ब्रेकअप",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ब्रेकअप",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "वहाँ कोई *बूढ़ा* नहीं होता।",
+    "कोई *ब्रेकअप* नहीं होता।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "badal",
+   "mood": "glownight",
+   "cast": {
+    "prince": {
+     "at": [
+      0,
+      0,
+      1.4
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "talk",
+       "at": "start+0.1",
+       "dur": 1.8
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "aura",
+     "follow": "prince",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.6,
+       12.559999999999999
+      ],
+      "look": [
+       0,
+       4.6,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.39,
+       11.01
+      ],
+      "look": [
+       0,
+       4.7,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "यहीं रुक जाओ",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "यहीं",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "heart",
+     "on": "prince",
+     "at": "हमेशा",
+     "dur": 0.9,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "राजकुमार बोला",
+    "*यहीं रुक जाओ।*",
+    "हमेशा के लिए।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "badal",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "wink",
+       "at": "घर"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.4,
+       13.07
+      ],
+      "look": [
+       0,
+       4.4,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.1899999999999995,
+       11.209999999999999
+      ],
+      "look": [
+       0,
+       4.5,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "dots",
+     "on": "riya",
+     "at": "start+0.2",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "घर नहीं गई",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "घर",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "घर+0.3",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "और सच बताऊँ?",
+    "उस रात मैं",
+    "*घर वापस नहीं गई।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "wifehall",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "face": 180,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        -1.0
+       ],
+       "at": "start+0.2",
+       "dur": 2.4,
+       "face": 180
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.53,
+       23.45
+      ],
+      "look": [
+       0,
+       4.6,
+       -6.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.11,
+       21.45
+      ],
+      "look": [
+       0,
+       4.8,
+       -8.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सुबह",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "start+0.05",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "लंबा हॉल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लंबा",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "सुबह महल में",
+    "घूमते घूमते मुझे",
+    "एक *लंबा हॉल* मिला।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "wifehall",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "look",
+       "at": "start+0.2",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.379999999999999,
+       16.53
+      ],
+      "look": [
+       0,
+       5.0,
+       -3.0
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.379999999999999,
+       14.670000000000002
+      ],
+      "look": [
+       0,
+       5.0,
+       -3.0
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सैकड़ों फोटो",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सैकड़ों",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "दीवारों पे",
+    "*सैकड़ों लड़कियों* की फोटो।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "wifehall",
+   "mood": "vivid",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.07500000000000018,
+       4.4,
+       9.72
+      ],
+      "look": [
+       6.9,
+       4.4,
+       6.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -0.07500000000000018,
+       4.4,
+       4.319999999999999
+      ],
+      "look": [
+       6.9,
+       4.4,
+       0.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "वाइफ नं. 1",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "एक",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "वाइफ नं. 2",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दो",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "हर फोटो के नीचे",
+    "लिखा था...",
+    "*वाइफ नंबर एक।*",
+    "*वाइफ नंबर दो।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "wifehall",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      -7.0
+     ],
+     "face": 180,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.290000000000001,
+       13.900000000000002
+      ],
+      "look": [
+       0,
+       5.6,
+       -14.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.445,
+       7.699999999999999
+      ],
+      "look": [
+       0,
+       5.6,
+       -14.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "riser",
+     "at": "start",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "और आखिरी फोटो",
+    "*मेरी* थी।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "wifehall",
+   "mood": "vivid",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.33,
+       -1.5999999999999996
+      ],
+      "look": [
+       0,
+       4.4,
+       -14.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.275,
+       -4.699999999999999
+      ],
+      "look": [
+       0,
+       4.5,
+       -14.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "वाइफ नं. 312",
+      "style": "banner",
+      "bg": "#c4142a",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "तीन",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "impact",
+     "at": "तीन",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.1,
+     "at": "तीन",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "वाइफ नंबर",
+    "*तीन सौ बारह!*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      -2.0
+     ],
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -1.0,
+        0,
+        4.0
+       ],
+       "at": "start+0.1",
+       "dur": 1.6,
+       "face": 0
+      }
+     ]
+    },
+    "prince": {
+     "at": [
+      0,
+      8.05,
+      -12.18
+     ],
+     "face": 0,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "रुको",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "skystairs",
+     "at": [
+      0,
+      0,
+      -3.5
+     ],
+     "steps": 110,
+     "anim": []
+    },
+    {
+     "type": "aura",
+     "follow": "prince",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.4800000000000004,
+       2.5199999999999996,
+       22.35
+      ],
+      "look": [
+       0,
+       5.0,
+       -4.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       2.4800000000000004,
+       2.19,
+       20.8
+      ],
+      "look": [
+       0,
+       5.6,
+       -4.0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "भागो!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "भागी",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "रुको प्रिंसेस!",
+      "style": "banner",
+      "bg": "#111",
+      "color": "#ffd21f",
+      "size": 56
+     },
+     "at": "रुको",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": "start",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*मैं भागी।*",
+    "सीढ़ी से नीचे।",
+    "राजकुमार पीछे से",
+    "चिल्लाता रहा",
+    "*रुको प्रिंसेस।*"
+   ],
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {}
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      1.6,
+      0,
+      -0.8
+     ],
+     "face": -40,
+     "expr": "furious",
+     "hold": "scissors",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "skystairs",
+     "at": [
+      0,
+      0,
+      -3.5
+     ],
+     "steps": 110,
+     "anim": [
+      {
+       "do": "cut",
+       "at": "काट",
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.65,
+       3.27,
+       18.975
+      ],
+      "look": [
+       0,
+       4.2,
+       -3.5
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       4.65,
+       2.2800000000000002,
+       17.425
+      ],
+      "look": [
+       0,
+       6.0,
+       -3.5
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कट!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "काट",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "swish",
+     "at": "काट",
+     "gain": 0.5
+    },
+    {
+     "sfx": "impact",
+     "at": "काट+0.15",
+     "gain": 0.45
+    },
+    {
+     "shake": 0.08,
+     "at": "काट",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "छत पे पहुँचते ही",
+    "मैंने सीढ़ी *काट* दी।"
+   ],
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {}
+  },
+  {
+   "mood": "vivid",
+   "setOpts": {
+    "locks": true
+   },
+   "cast": {
+    "dadi": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 20,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "flex",
+       "at": "ताला",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "padlock",
+     "at": [
+      2.0,
+      0,
+      1.6
+     ],
+     "scale": 2.2,
+     "yaw": -20
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       6.699999999999999,
+       20.7
+      ],
+      "look": [
+       0,
+       3.6,
+       -1.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0.0,
+       6.390000000000001,
+       19.150000000000002
+      ],
+      "look": [
+       0,
+       3.6,
+       -1.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हर छत पे ताला",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ताला",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "stamp",
+     "at": "ताला",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "अगले दिन दादी ने",
+    "मोहल्ले की हर छत पे",
+    "*ताला* लगवा दिया।"
+   ],
+   "set": "chhat"
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "night": true
+   },
+   "cast": {
+    "riya": {
+     "at": [
+      -1.4,
+      0,
+      -1.2
+     ],
+     "face": 20,
+     "expr": "blank"
+    }
+   },
+   "props": [
+    {
+     "type": "phonechat",
+     "at": [
+      1.5,
+      4.9,
+      2.2
+     ],
+     "yaw": -12,
+     "scale": 1.45,
+     "text": "उठी हो प्रिंसेस?",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "मैसेज"
+      },
+      {
+       "do": "buzz",
+       "at": "मैसेज",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.709999999999999,
+       13.57
+      ],
+      "look": [
+       0.2,
+       4.4,
+       -1.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.555,
+       12.33
+      ],
+      "look": [
+       0.2,
+       4.4,
+       -1.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "3:00 AM",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "तीन",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "मैसेज",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "पर आज भी",
+    "रात तीन बजे",
+    "एक मैसेज आता है...",
+    "*उठी हो प्रिंसेस?*"
+   ],
+   "mood": "glownight"
+  }
+ ]
+}
