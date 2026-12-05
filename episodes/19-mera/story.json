@@ -1,0 +1,4231 @@
+{
+ "title": "मेरा",
+ "logline": "In this mohalla your first word becomes your superpower. Monu's word was 'मेरा' — and the only thing he ever took was his baby sister's broken heart.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 19,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "monu": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#c9ccd2",
+   "shirtDesign": "hoodie",
+   "accent": "#f2f2f2",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#8fb4d8",
+   "hair": "short",
+   "hairColor": "#5a3a22",
+   "shoes": "#8a7a68"
+  },
+  "monu2": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#7ec8f0",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "pants": "#f4f1e8",
+   "hair": "short",
+   "hairColor": "#5a3a22",
+   "shoes": "#f4f4f4"
+  },
+  "harsh": {
+   "preset": "desi_kid",
+   "skin": "#c98d5e",
+   "shirt": "#8e2ad0",
+   "shirtDesign": "hoodie",
+   "accent": "#ff6ad5",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hairColor": "#6b3a1e",
+   "hat": "crown",
+   "hatColor": "#f2c230",
+   "shoes": "#111111"
+  },
+  "harshb": {
+   "preset": "desi_kid",
+   "skin": "#c98d5e",
+   "shirt": "#8e2ad0",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "hair": "short",
+   "hairColor": "#6b3a1e",
+   "hat": "crown",
+   "hatColor": "#f2c230"
+  },
+  "pinki": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#ff5fa2",
+   "shirtDesign": "heart",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "buns",
+   "hairColor": "#1b120c"
+  },
+  "pinkib": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#ff5fa2",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "hair": "buns",
+   "hairColor": "#1b120c"
+  },
+  "golu": {
+   "preset": "desi_kid",
+   "skin": "#b97a4a",
+   "shirt": "#e8352e",
+   "shirtDesign": "number",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c"
+  },
+  "kid2": {
+   "preset": "desi_kid",
+   "skin": "#d9a06a",
+   "shirt": "#1fbf6a",
+   "shirtDesign": "stripe",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "pants": "#2b4fb8",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "hat": "cap",
+   "hatColor": "#e8352e"
+  },
+  "baby": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#ffd21f",
+   "shirtDesign": "plain",
+   "hair": "short",
+   "hairColor": "#1b120c"
+  },
+  "behen": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#ffd21f",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#3a5fa8",
+   "hair": "buns",
+   "hairColor": "#6b3a1e",
+   "shoes": "#f4f4f4",
+   "size": 0.82
+  },
+  "babyb": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#ffffff",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "pants": "#ffffff",
+   "hair": "short",
+   "hairColor": "#6b3a1e"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#2fd3b4",
+   "shirtDesign": "kurta",
+   "accent": "#ffffff",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "odhni": "#ffffff",
+   "odhniAccent": "#2fd3b4",
+   "odhniHead": false,
+   "hair": "bun",
+   "hairColor": "#2a1a10",
+   "bindi": "#c40018"
+  },
+  "doctor": {
+   "preset": "doctor"
+  },
+  "ptsir": {
+   "preset": "sardar",
+   "shirt": "#ffffff",
+   "shirtDesign": "plain",
+   "pants": "#2b4fb8",
+   "hatColor": "#2b7bf0"
+  },
+  "lungi": {
+   "preset": "lungi_uncle",
+   "sleeves": "short",
+   "shirtDesign": "plain"
+  },
+  "rajw": {
+   "preset": "rajasthani_woman",
+   "sleeves": "long"
+  },
+  "sardar": {
+   "preset": "sardar",
+   "hatColor": "#f25c19"
+  }
+ },
+ "shots": [
+  {
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.4,
+      0,
+      3.4
+     ],
+     "face": 40,
+     "expr": "happy"
+    },
+    "baby": {
+     "at": [
+      1.6,
+      3.0749999999999997,
+      1.0
+     ],
+     "face": 0,
+     "expr": "happy",
+     "size": 0.45
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      1.6,
+      0,
+      1.0
+     ],
+     "yaw": 90,
+     "scale": 1.5
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       6.14,
+       19.73
+      ],
+      "look": [
+       -0.6,
+       3.8,
+       1.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       5.8500000000000005,
+       17.779999999999998
+      ],
+      "look": [
+       -0.6,
+       3.9,
+       1.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "माँ!",
+     "on": "baby",
+     "at": "बच्चा जो+0.2",
+     "dur": 1.0
+    },
+    {
+     "sparkle": "baby",
+     "at": "वही"
+    },
+    {
+     "title": {
+      "text": "पहला शब्द = सुपरपावर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "वही",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "बच्चा जो *पहला शब्द* बोलता है",
+    "वही उसकी *सुपरपावर*",
+    "बन जाता है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pinkib": {
+     "at": [
+      0,
+      3.0749999999999997,
+      0.4
+     ],
+     "face": 0,
+     "expr": "happy",
+     "size": 0.45
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.5
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.8,
+       11.5
+      ],
+      "look": [
+       0,
+       4.5,
+       0.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       5.7,
+       10.5
+      ],
+      "look": [
+       0,
+       4.6,
+       0.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "ऊपर!",
+     "on": "pinkib",
+     "at": "ऊपर",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "पिंकी ने पहला शब्द बोला",
+    "*ऊपर...*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      0,
+      3.0,
+      2.2
+     ],
+     "face": 0,
+     "expr": "happy",
+     "base": "float",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aL": [
+         -0.3,
+         0,
+         1.1
+        ],
+        "aR": [
+         -0.3,
+         0,
+         -1.1
+        ],
+        "lL": -0.4,
+        "lR": 0.2
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "lungi": {
+     "at": [
+      -3.8,
+      0,
+      0.6
+     ],
+     "face": 25,
+     "expr": "shock"
+    },
+    "rajw": {
+     "at": [
+      3.8,
+      0,
+      0.6
+     ],
+     "face": -25,
+     "expr": "surprised"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.0600000000000005,
+       22.86
+      ],
+      "look": [
+       0,
+       4.8,
+       1.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.68,
+       20.91
+      ],
+      "look": [
+       0,
+       5.2,
+       1.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "start+0.1",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "और अब वो",
+    "*हवा में तैरती* है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "golu": {
+     "at": [
+      1.4,
+      0,
+      1.6
+     ],
+     "face": -20,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aL": [
+         -0.2,
+         0,
+         0.5
+        ],
+        "aR": [
+         -0.2,
+         0,
+         -0.5
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "kid2": {
+     "at": [
+      -7.5,
+      0,
+      2.6
+     ],
+     "face": 90,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -2.1,
+        0,
+        2.2
+       ],
+       "at": "अब उसे",
+       "dur": 0.55
+      },
+      {
+       "do": "fall",
+       "at": "छू भी",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "shield",
+     "id": "sh",
+     "follow": "golu",
+     "r": 2.8,
+     "anim": [
+      {
+       "do": "ping",
+       "at": "छू भी",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       5.62,
+       20.26
+      ],
+      "look": [
+       -0.4,
+       3.8,
+       1.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       5.489999999999999,
+       18.96
+      ],
+      "look": [
+       -0.4,
+       3.8,
+       1.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "नहीं!",
+     "on": "golu",
+     "at": "गोलू+0.5",
+     "dur": 1.0
+    },
+    {
+     "sfx": "boing",
+     "at": "छू भी",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "गोलू ने बोला *नहीं...*",
+    "अब उसे कोई",
+    "*छू भी नहीं* सकता।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "harshb": {
+     "at": [
+      0,
+      3.0749999999999997,
+      0.4
+     ],
+     "face": 0,
+     "expr": "grin",
+     "size": 0.45
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.5,
+     "rail": "#ffd21f"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.8,
+       11.5
+      ],
+      "look": [
+       0,
+       4.5,
+       0.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       5.7,
+       10.5
+      ],
+      "look": [
+       0,
+       4.6,
+       0.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "तेज़!",
+     "on": "harshb",
+     "at": "तेज़",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "हर्ष का पहला शब्द था",
+    "*तेज़।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "harsh": {
+     "at": [
+      0,
+      0,
+      -22
+     ],
+     "face": 0,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0.6,
+        0,
+        3.0
+       ],
+       "at": "start+0.1",
+       "dur": 0.9
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -0.3,
+         0,
+         -1.6
+        ]
+       },
+       "at": "सबसे",
+       "dur": 9
+      }
+     ]
+    },
+    "kid2": {
+     "at": [
+      -4.4,
+      0,
+      -4.0
+     ],
+     "face": 60,
+     "expr": "shock"
+    },
+    "pinki": {
+     "at": [
+      4.4,
+      0,
+      -6.0
+     ],
+     "face": -60,
+     "expr": "shock"
+    }
+   },
+   "props": [
+    {
+     "type": "speedlines",
+     "id": "sl",
+     "follow": "harsh",
+     "anim": [
+      {
+       "do": "hide",
+       "at": "सबसे"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.62,
+       22.0
+      ],
+      "look": [
+       0,
+       3.8,
+       -4.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.12,
+       5.5600000000000005,
+       18.900000000000002
+      ],
+      "look": [
+       0.4,
+       4.0,
+       2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "start+0.2",
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "सबसे तेज़",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सबसे",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पूरे स्कूल में",
+    "*सबसे तेज़।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "harsh": {
+     "at": [
+      0,
+      0,
+      3.2
+     ],
+     "face": 0,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "flex",
+       "at": "start",
+       "dur": 1.6
+      }
+     ]
+    },
+    "kid2": {
+     "at": [
+      -3.6,
+      0,
+      0
+     ],
+     "face": 30,
+     "expr": "sus"
+    },
+    "pinki": {
+     "at": [
+      3.6,
+      0,
+      0
+     ],
+     "face": -30,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "भूलने",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.82,
+       24.87
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.5600000000000005,
+       22.92
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "और ये बात वो किसी को",
+    "*भूलने नहीं* देता था।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      -3.8,
+      0,
+      -2.0
+     ],
+     "face": 30,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.0,
+       10.5
+      ],
+      "look": [
+       -3.4,
+       4.0,
+       -2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.3,
+       5.0,
+       9.6
+      ],
+      "look": [
+       -3.4,
+       4.0,
+       -2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मोनू",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मोनू",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और फिर था",
+    "*मोनू।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghar",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.0,
+      0,
+      1.0
+     ],
+     "face": 35,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.0
+      }
+     ]
+    },
+    "monu2": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -30,
+     "expr": "blank",
+     "size": 0.55
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.1,
+       5.22,
+       18.490000000000002
+      ],
+      "look": [
+       0.1,
+       3.4,
+       1.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.1,
+       4.959999999999999,
+       17.19
+      ],
+      "look": [
+       0.1,
+       3.4,
+       1.2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "...",
+     "on": "monu2",
+     "at": "तीन साल",
+     "dur": 1.4
+    },
+    {
+     "title": {
+      "text": "3 साल चुप",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "तीन साल",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मोनू ने लगभग",
+    "*तीन साल* तक",
+    "एक शब्द नहीं बोला।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "मेरा",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.8,
+       12.0
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.8,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मेरा।",
+     "on": "monu",
+     "at": "मेरा",
+     "dur": 1.2
+    },
+    {
+     "shake": 0.1,
+     "at": "मेरा",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "और जब बोला तो बोला...",
+    "*मेरा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "monu": {
+     "at": [
+      -2.4,
+      0,
+      2.6
+     ],
+     "face": 60,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "उँगली",
+       "dur": 1.6
+      }
+     ]
+    },
+    "kid2": {
+     "at": [
+      2.6,
+      0,
+      1.0
+     ],
+     "face": -60,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "वो उसकी"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "ball",
+     "id": "ball",
+     "at": [
+      1.7,
+      2.3,
+      1.8
+     ],
+     "move": {
+      "to": [
+       -1.3,
+       2.4,
+       3.2
+      ],
+      "at": "वो उसकी",
+      "dur": 0.6
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.68,
+       22.150000000000002
+      ],
+      "look": [
+       0,
+       3.6,
+       2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.55,
+       20.85
+      ],
+      "look": [
+       0,
+       3.6,
+       2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मेरा।",
+     "on": "monu",
+     "at": "उँगली+0.6",
+     "dur": 1.0
+    },
+    {
+     "sfx": "whoosh",
+     "at": "वो उसकी",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "वो जिस चीज़ पर",
+    "उँगली रखकर *मेरा* बोल दे",
+    "वो *उसकी* हो जाती है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "lungi": {
+     "at": [
+      -3.8,
+      0,
+      0.6
+     ],
+     "face": 20,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "rajw": {
+     "at": [
+      0,
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "scared",
+       "at": "उससे",
+       "dur": 9
+      }
+     ]
+    },
+    "sardar": {
+     "at": [
+      3.8,
+      0,
+      0.6
+     ],
+     "face": -20,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.69,
+       6.039999999999999,
+       22.365
+      ],
+      "look": [
+       0,
+       4.2,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.69,
+       5.81,
+       21.215
+      ],
+      "look": [
+       0,
+       4.2,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "rajw",
+     "at": "उससे",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पूरा मोहल्ला",
+    "उससे *डरता* था।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "kid2": {
+     "at": [
+      -2.3,
+      0,
+      1.0
+     ],
+     "face": 40,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "लालची",
+       "dur": 1.2
+      }
+     ]
+    },
+    "pinki": {
+     "at": [
+      2.3,
+      0,
+      1.0
+     ],
+     "face": -40,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "लालची",
+       "dur": 1.2
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      0.2,
+      0,
+      -9.0
+     ],
+     "face": 0,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.62,
+       20.75
+      ],
+      "look": [
+       0,
+       3.8,
+       -2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.489999999999999,
+       19.45
+      ],
+      "look": [
+       0,
+       3.8,
+       -2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "लालची मोनू",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लालची",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "सब उसे",
+    "*लालची मोनू* बुलाते थे।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "harsh": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "start",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.9,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.9,
+       10.2
+      ],
+      "look": [
+       0,
+       4.2,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "और सबसे ज़्यादा",
+    "*हर्ष।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "classroom",
+   "setOpts": {
+    "board": "छुट्टी"
+   },
+   "cast": {
+    "monu": {
+     "expr": "blank",
+     "spot": "desk1"
+    }
+   },
+   "props": [
+    {
+     "type": "cup",
+     "at": [
+      -4.2,
+      2.72,
+      1.6
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.0,
+       5.2,
+       10.0
+      ],
+      "look": [
+       -4.2,
+       3.4,
+       0.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -3.2,
+       5.1,
+       9.0
+      ],
+      "look": [
+       -4.2,
+       3.4,
+       0.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कुछ नहीं लिया",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कभी कुछ",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पर मोनू ने",
+    "*कभी कुछ नहीं* लिया।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       0.9,
+       6.4
+      ],
+      "look": [
+       0,
+       0.35,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.2,
+       0.85,
+       5.8
+      ],
+      "look": [
+       0,
+       0.35,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "pos": [
+      0.5,
+      0.45
+     ],
+     "at": "start+0.1",
+     "dur": 0.8,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*फटे जूते।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "sleepy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.9,
+       10.0
+      ],
+      "look": [
+       0,
+       4.2,
+       2.0
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       4.9,
+       9.3
+      ],
+      "look": [
+       0,
+       4.25,
+       2.0
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "lines": [
+    "*थका* हुआ चेहरा।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "cringe",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.9,
+         0.5,
+         0
+        ],
+        "up": [
+         0.25,
+         0,
+         0
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ]
+       },
+       "at": "खाँसी",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.8,
+       11.5
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.8,
+       10.6
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "खों खों",
+     "on": "monu",
+     "at": "खाँसी",
+     "dur": 1.1
+    }
+   ],
+   "lines": [
+    "और एक *खाँसी*",
+    "जो कभी नहीं जाती।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      0.2,
+      0,
+      3.0
+     ],
+     "face": 180,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0.2,
+        0,
+        -14.0
+       ],
+       "at": "start+0.2",
+       "dur": 3.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       15.0
+      ],
+      "look": [
+       0,
+       3.6,
+       -6.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       15.5
+      ],
+      "look": [
+       0,
+       3.4,
+       -10.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कुछ नहीं था",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कुछ नहीं",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "जो दुनिया की",
+    "*कोई भी चीज़* ले सकता था...",
+    "उसके पास",
+    "*कुछ नहीं* था।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "face": 60,
+     "expr": "blank",
+     "spot": "lockerL"
+    },
+    "harsh": {
+     "at": [
+      4.0,
+      0,
+      6.0
+     ],
+     "face": -120,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.9,
+        0,
+        -0.4
+       ],
+       "at": "start+0.1",
+       "dur": 1.0,
+       "face": "monu"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.30000000000000027,
+       5.880000000000001,
+       19.21
+      ],
+      "look": [
+       -3.6,
+       3.8,
+       -1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.03999999999999959,
+       5.880000000000001,
+       18.04
+      ],
+      "look": [
+       -3.6,
+       3.8,
+       -1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "एक दिन हर्ष ने",
+    "*पूछ ही* लिया।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "face": 60,
+     "expr": "blank",
+     "spot": "lockerL"
+    },
+    "harsh": {
+     "at": [
+      -1.9,
+      0,
+      -0.4
+     ],
+     "face": "monu",
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.2
+      },
+      {
+       "do": "point",
+       "dir": "down",
+       "at": "तो नए",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.0,
+       5.62,
+       17.26
+      ],
+      "look": [
+       -4.0,
+       3.8,
+       -1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -4.0,
+       5.62,
+       16.22
+      ],
+      "look": [
+       -4.0,
+       3.8,
+       -1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नए जूते?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "तो नए",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "सब कुछ ले सकता है",
+    "तो *नए जूते*",
+    "क्यों नहीं ले लेता?"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "face": 60,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "talk",
+       "at": "start+0.1",
+       "dur": 2.0
+      }
+     ],
+     "spot": "lockerL"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.6,
+       4.9,
+       6.4
+      ],
+      "look": [
+       -6.0,
+       4.1,
+       -2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       -2.9,
+       4.9,
+       5.8
+      ],
+      "look": [
+       -6.0,
+       4.1,
+       -2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "मोनू बोला",
+    "जो मुझे चाहिए था",
+    "वो मैं *ले चुका* हूँ।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "face": 60,
+     "expr": "cringe",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.6,
+        0,
+        -14.0
+       ],
+       "at": "start+0.1",
+       "dur": 2.6
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.9,
+         0.5,
+         0
+        ],
+        "up": [
+         0.25,
+         0,
+         0
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ]
+       },
+       "at": "खाँसता",
+       "dur": 1.0
+      }
+     ],
+     "spot": "lockerL"
+    },
+    "harsh": {
+     "at": [
+      -1.9,
+      0,
+      -0.4
+     ],
+     "face": "monu",
+     "expr": "surprised"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.060000000000001,
+       5.880000000000001,
+       17.45
+      ],
+      "look": [
+       -2.4,
+       3.8,
+       -4.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.620000000000001,
+       5.880000000000001,
+       17.14
+      ],
+      "look": [
+       -1.8,
+       3.8,
+       -6.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "खों",
+     "on": "monu",
+     "at": "खाँसता",
+     "dur": 0.9
+    }
+   ],
+   "lines": [
+    "और *खाँसता* हुआ",
+    "चला गया।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "cringe",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.9,
+         0.5,
+         0
+        ],
+        "up": [
+         0.25,
+         0,
+         0
+        ],
+        "neck": [
+         0.25,
+         0,
+         0
+        ]
+       },
+       "at": "start",
+       "dur": 1.6
+      },
+      {
+       "do": "tremble",
+       "at": "start+0.2",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.8,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.8,
+       10.2
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "खों! खों!",
+     "on": "monu",
+     "at": "start+0.1",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "*खाँसी* बढ़ती गई।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true,
+    "banner": "चलो टाइगर्स!"
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      1.2
+     ],
+     "face": 0,
+     "expr": "sleepy",
+     "do": [
+      {
+       "expr": "dizzy",
+       "at": "मोनू ज़मीन"
+      },
+      {
+       "do": "faint",
+       "at": "गिरा",
+       "dur": 9
+      }
+     ]
+    },
+    "kid2": {
+     "at": [
+      -3.8,
+      0,
+      -2.2
+     ],
+     "face": 30,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "उठा"
+      }
+     ]
+    },
+    "pinki": {
+     "at": [
+      3.8,
+      0,
+      -2.2
+     ],
+     "face": -30,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "उठा"
+      }
+     ]
+    },
+    "ptsir": {
+     "at": [
+      0.4,
+      0,
+      -5.6
+     ],
+     "face": 0,
+     "expr": "angry"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       7.1000000000000005,
+       22.93
+      ],
+      "look": [
+       0,
+       3.2,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       6.96,
+       21.240000000000002
+      ],
+      "look": [
+       0,
+       2.8,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whistle",
+     "at": "start+0.2",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.12,
+     "at": "गिरा+0.5",
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "उठा नहीं",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "उठा",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और एक दिन",
+    "पीटी पीरियड में",
+    "मोनू ज़मीन पर *गिरा...*",
+    "और *उठा नहीं।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true,
+    "banner": "चलो टाइगर्स!"
+   },
+   "cast": {
+    "harsh": {
+     "at": [
+      7.6,
+      0,
+      6.0
+     ],
+     "face": -120,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        2.8,
+        0,
+        2.4
+       ],
+       "at": "start+0.3",
+       "dur": 0.8,
+       "face": -90
+      },
+      {
+       "do": "kneel",
+       "at": "भागा",
+       "dur": 9
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "asleep",
+     "base": "lie",
+     "bed": -0.2
+    }
+   },
+   "props": [
+    {
+     "type": "speedlines",
+     "id": "sl",
+     "follow": "harsh",
+     "anim": [
+      {
+       "do": "hide",
+       "at": "भागा"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.6399999999999997,
+       7.859999999999999,
+       19.67
+      ],
+      "look": [
+       1.6,
+       2.4,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.6399999999999997,
+       7.34,
+       17.720000000000002
+      ],
+      "look": [
+       1.6,
+       2.4,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पहली बार",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "और ज़िंदगी",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": "start+0.3",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "और ज़िंदगी में *पहली बार*",
+    "हर्ष किसी और के लिए",
+    "*भागा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {},
+   "cast": {
+    "behen": {
+     "expr": "sad",
+     "spot": "bench"
+    },
+    "harsh": {
+     "at": [
+      1.0,
+      0,
+      -18.0
+     ],
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0.4,
+        0,
+        -4.0
+       ],
+       "at": "start+0.2",
+       "dur": 1.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.8600000000000008,
+       6.0,
+       16.5
+      ],
+      "look": [
+       -2.6,
+       3.4,
+       -3.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.6,
+       5.869999999999999,
+       15.2
+      ],
+      "look": [
+       -2.6,
+       3.4,
+       -3.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "अस्पताल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अस्पताल",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*अस्पताल* के बाहर",
+    "एक छोटी लड़की",
+    "बैठी थी।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {},
+   "cast": {
+    "behen": {
+     "expr": "sad",
+     "spot": "bench"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       4.0,
+       -0.8
+      ],
+      "look": [
+       -5.6,
+       3.3,
+       -1.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       1.4,
+       4.0,
+       -0.85
+      ],
+      "look": [
+       -5.6,
+       3.3,
+       -1.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मोनू की बहन",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मोनू की",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मोनू की *बहन।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {},
+   "cast": {
+    "behen": {
+     "expr": "sad",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 3
+      }
+     ],
+     "spot": "bench"
+    },
+    "harsh": {
+     "expr": "sad",
+     "spot": "bench2"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.0600000000000005,
+       4.73,
+       0.3
+      ],
+      "look": [
+       -5.6,
+       3.3,
+       0.3
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       4.41,
+       4.73,
+       0.3
+      ],
+      "look": [
+       -5.6,
+       3.3,
+       0.3
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "बोली भैया को",
+    "*कभी कुछ नहीं* हुआ था।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "babyb": {
+     "at": [
+      0,
+      2.4599999999999995,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "sad",
+     "base": "lie",
+     "bed": 0,
+     "size": 0.45
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "yaw": 0,
+     "blanket": false,
+     "scale": 1.2
+    },
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "babyb",
+     "broken": true,
+     "anim": [],
+     "size": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       9.0,
+       5.0
+      ],
+      "look": [
+       0,
+       2.8,
+       -1.2
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       8.6,
+       4.4
+      ],
+      "look": [
+       0,
+       2.8,
+       -1.2
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बीमार",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बीमार",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*बीमार* तो मैं",
+    "पैदा हुई थी।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "babyb": {
+     "at": [
+      0,
+      2.4599999999999995,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "sad",
+     "base": "lie",
+     "bed": 0,
+     "size": 0.45
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "yaw": 0,
+     "blanket": false,
+     "scale": 1.2
+    },
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "babyb",
+     "broken": true,
+     "anim": [
+      {
+       "do": "pulse",
+       "at": "start+0.2",
+       "dur": 1.0
+      }
+     ],
+     "size": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.6,
+       2.4
+      ],
+      "look": [
+       0,
+       2.8,
+       -1.2
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       2.0
+      ],
+      "look": [
+       0,
+       2.8,
+       -1.2
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "heartbeat",
+     "at": "start+0.2",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "दिल ख़राब",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मेरा",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मेरा *दिल ख़राब* था।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "doctor": {
+     "at": [
+      3.6,
+      0,
+      2.4
+     ],
+     "face": -100,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "मैं ज़्यादा",
+       "dur": 1.0
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -1.4,
+      0,
+      3.0
+     ],
+     "face": 80,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "cry",
+       "at": "नहीं बचूँगी"
+      },
+      {
+       "do": "cry",
+       "at": "नहीं बचूँगी",
+       "dur": 2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "yaw": 0,
+     "blanket": false,
+     "scale": 1.2
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.1,
+       6.14,
+       20.320000000000004
+      ],
+      "look": [
+       1.1,
+       3.8,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.1,
+       5.880000000000001,
+       19.020000000000003
+      ],
+      "look": [
+       1.1,
+       3.8,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "डॉक्टर ने कहा था",
+    "मैं ज़्यादा दिन",
+    "*नहीं बचूँगी।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.6,
+      0,
+      3.2
+     ],
+     "face": 30,
+     "expr": "cry"
+    },
+    "monu2": {
+     "at": [
+      1.6,
+      0,
+      3.6
+     ],
+     "face": -20,
+     "expr": "blank",
+     "size": 0.55
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "yaw": 0,
+     "blanket": false,
+     "scale": 1.2
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       5.02,
+       18.13
+      ],
+      "look": [
+       -0.4,
+       3.2,
+       2.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       4.760000000000001,
+       16.83
+      ],
+      "look": [
+       -0.4,
+       3.2,
+       2.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "2 साल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दो साल",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "भैया तब",
+    "*दो साल* के थे।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "monu2": {
+     "at": [
+      1.6,
+      0,
+      3.6
+     ],
+     "face": -10,
+     "expr": "blank",
+     "size": 0.55
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       3.2,
+       9.4
+      ],
+      "look": [
+       1.6,
+       2.4,
+       3.6
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       1.6,
+       3.2,
+       8.8
+      ],
+      "look": [
+       1.6,
+       2.4,
+       3.6
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "...",
+     "on": "monu2",
+     "at": "start+0.1",
+     "dur": 1.2
+    }
+   ],
+   "lines": [
+    "*एक शब्द* नहीं",
+    "बोलते थे।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "monu2": {
+     "at": [
+      5.6,
+      0,
+      3.6
+     ],
+     "face": -90,
+     "expr": "blank",
+     "size": 0.55,
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        2.7,
+        0,
+        -0.8
+       ],
+       "at": "start+0.1",
+       "dur": 0.9,
+       "face": -90
+      }
+     ]
+    },
+    "babyb": {
+     "at": [
+      0,
+      2.4599999999999995,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "sad",
+     "base": "lie",
+     "bed": 0,
+     "size": 0.45
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "yaw": 0,
+     "blanket": false,
+     "scale": 1.2
+    },
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "babyb",
+     "broken": true,
+     "anim": [],
+     "size": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6.799999999999999,
+       7.02,
+       13.89
+      ],
+      "look": [
+       1.6,
+       2.6,
+       -0.8
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       6.280000000000001,
+       6.76,
+       12.72
+      ],
+      "look": [
+       1.6,
+       2.6,
+       -0.8
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "वो मेरे *बिस्तर* तक आए।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "monu2": {
+     "at": [
+      2.7,
+      0,
+      -0.8
+     ],
+     "face": -90,
+     "expr": "blank",
+     "size": 0.55,
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "उँगली",
+       "dur": 9
+      },
+      {
+       "expr": "cringe",
+       "at": "मेरा+0.6"
+      }
+     ]
+    },
+    "babyb": {
+     "at": [
+      0,
+      2.4599999999999995,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "sad",
+     "base": "lie",
+     "bed": 0,
+     "size": 0.45
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "yaw": 0,
+     "blanket": false,
+     "scale": 1.2
+    },
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "babyb",
+     "broken": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "मेरा+0.15",
+       "to": "monu2",
+       "dur": 0.9
+      }
+     ],
+     "size": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.5600000000000005,
+       6.180000000000001,
+       11.22
+      ],
+      "look": [
+       1.4,
+       2.8,
+       -1.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       5.300000000000001,
+       6.05,
+       10.440000000000001
+      ],
+      "look": [
+       1.4,
+       2.8,
+       -1.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मेरा।",
+     "on": "monu2",
+     "at": "मेरा",
+     "dur": 1.0
+    },
+    {
+     "sfx": "whoosh",
+     "at": "मेरा+0.15",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "मेरे *दिल* पर",
+    "उँगली रखी",
+    "और बोले...",
+    "*मेरा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "mood": "morning",
+   "cast": {
+    "babyb": {
+     "at": [
+      0,
+      2.4599999999999995,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "happy",
+     "base": "lie",
+     "bed": 0,
+     "size": 0.45
+    }
+   },
+   "props": [
+    {
+     "type": "crib",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "yaw": 0,
+     "blanket": false,
+     "scale": 1.2
+    },
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "babyb",
+     "broken": false,
+     "anim": [
+      {
+       "do": "pulse",
+       "at": "ठीक",
+       "dur": 1.0
+      }
+     ],
+     "size": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.6,
+       2.4
+      ],
+      "look": [
+       0,
+       2.8,
+       -1.2
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       2.0
+      ],
+      "look": [
+       0,
+       2.8,
+       -1.2
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "ठीक",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "ठीक",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ठीक",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अगली सुबह",
+    "मेरा दिल *ठीक* था।"
+   ]
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "mood": "morning",
+   "cast": {
+    "monu2": {
+     "at": [
+      1.6,
+      0,
+      3.6
+     ],
+     "face": -10,
+     "expr": "sleepy",
+     "size": 0.55
+    }
+   },
+   "props": [
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "monu2",
+     "broken": true,
+     "anim": [
+      {
+       "do": "pulse",
+       "at": "start+0.1",
+       "dur": 0.8
+      }
+     ],
+     "size": 0.7
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       3.0,
+       9.4
+      ],
+      "look": [
+       1.6,
+       2.2,
+       3.6
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       1.6,
+       3.0,
+       8.8
+      ],
+      "look": [
+       1.6,
+       2.2,
+       3.6
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "heartbeat",
+     "at": "start",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "और *उनका नहीं।*"
+   ]
+  },
+  {
+   "set": "hospital",
+   "setOpts": {},
+   "cast": {
+    "behen": {
+     "expr": "sad",
+     "spot": "bench"
+    },
+    "harsh": {
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.4
+      }
+     ],
+     "spot": "bench2"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.540000000000001,
+       4.700000000000001,
+       3.74
+      ],
+      "look": [
+       -5.6,
+       3.4,
+       1.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       4.02,
+       4.700000000000001,
+       3.48
+      ],
+      "look": [
+       -5.6,
+       3.4,
+       1.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "वापस?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "वो वापस",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "हर्ष ने पूछा",
+    "वो *वापस* नहीं दे सकता?"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {},
+   "cast": {
+    "behen": {
+     "expr": "sad",
+     "do": [
+      {
+       "do": "nod",
+       "at": 0,
+       "dur": 0.8
+      }
+     ],
+     "spot": "bench"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       4.0,
+       -0.8
+      ],
+      "look": [
+       -5.6,
+       3.3,
+       -1.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       1.4,
+       4.0,
+       -0.85
+      ],
+      "look": [
+       -5.6,
+       3.3,
+       -1.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "*दे सकते हैं।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghar",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.2,
+      0,
+      1.0
+     ],
+     "face": 40,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      2.2,
+      0,
+      1.0
+     ],
+     "face": -40,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "monu",
+     "broken": true,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.3,
+       19.85
+      ],
+      "look": [
+       0,
+       4.0,
+       1.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.04,
+       18.55
+      ],
+      "look": [
+       0,
+       4.0,
+       1.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*मम्मी* रोज़ कहती हैं।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghar",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      2.0,
+      0,
+      1.2
+     ],
+     "face": -50,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.2,
+         0.75,
+         0
+        ]
+       },
+       "at": "मैं तुझसे",
+       "dur": 9
+      }
+     ]
+    },
+    "behen": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 50,
+     "expr": "sad"
+    }
+   },
+   "props": [
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "monu",
+     "broken": true,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.1,
+       19.08
+      ],
+      "look": [
+       0,
+       3.8,
+       1.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.1,
+       17.779999999999998
+      ],
+      "look": [
+       0,
+       3.8,
+       1.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मैं बड़ा हूँ",
+     "on": "monu",
+     "at": "मैं तुझसे",
+     "dur": 1.3
+    }
+   ],
+   "lines": [
+    "पर भैया हर बार बोलते हैं",
+    "मैं तुझसे *बड़ा* हूँ।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghar",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      2.0,
+      0,
+      1.2
+     ],
+     "face": -30,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "flex",
+       "at": "start",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "monu",
+     "broken": true,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       4.8,
+       10.5
+      ],
+      "look": [
+       2.0,
+       4.0,
+       1.2
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       1.3,
+       4.8,
+       9.8
+      ],
+      "look": [
+       2.0,
+       4.0,
+       1.2
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "मैं *उठा लूँगा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      -0.4
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "मना",
+       "dur": 1.0
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -3.8,
+      0,
+      1.6
+     ],
+     "face": 70,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "cry",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      0,
+      0,
+      -1.0
+     ]
+    },
+    {
+     "type": "ivpole",
+     "at": [
+      -2.6,
+      0,
+      -3.6
+     ]
+    },
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "monu",
+     "broken": true,
+     "anim": [],
+     "size": 0.9
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.32,
+       7.16,
+       5.68
+      ],
+      "look": [
+       -1.0,
+       3.0,
+       -1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       6.800000000000001,
+       6.9,
+       5.16
+      ],
+      "look": [
+       -1.0,
+       3.0,
+       -1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "siren",
+     "at": "start",
+     "gain": 0.25
+    },
+    {
+     "title": {
+      "text": "मना कर दिया",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मना",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "आज *एम्बुलेंस* में भी",
+    "उन्होंने *मना* कर दिया।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {},
+   "cast": {
+    "harsh": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "tearsmile",
+       "at": "समझ"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.9,
+       10.5
+      ],
+      "look": [
+       0,
+       4.25,
+       2.0
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       4.9,
+       9.7
+      ],
+      "look": [
+       0,
+       4.3,
+       2.0
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "lines": [
+    "उस दिन हर्ष",
+    "*समझ* गया।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.2,
+         0.75,
+         0
+        ]
+       },
+       "at": "start+0.1",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "chestheart",
+     "id": "heart",
+     "follow": "monu",
+     "broken": true,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.8,
+       12.0
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.8,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मेरा।",
+     "on": "monu",
+     "at": "start+0.2",
+     "dur": 1.4
+    }
+   ],
+   "lines": [
+    "*मेरा*",
+    "कभी लालची शब्द",
+    "था ही नहीं।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "hospital",
+   "setOpts": {
+    "ward": true
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      -0.4
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "smile"
+    },
+    "behen": {
+     "at": [
+      3.6,
+      0,
+      0.6
+     ],
+     "face": -90,
+     "expr": "tearsmile",
+     "do": [
+      {
+       "do": "pose",
+       "pose": {
+        "aR": [
+         -1.0,
+         0,
+         0
+        ]
+       },
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      0,
+      0,
+      -1.0
+     ]
+    },
+    {
+     "type": "ivpole",
+     "at": [
+      -2.6,
+      0,
+      -3.6
+     ]
+    },
+    {
+     "type": "chestheart",
+     "id": "h1",
+     "follow": "monu",
+     "broken": true,
+     "anim": [],
+     "size": 0.9
+    },
+    {
+     "type": "chestheart",
+     "id": "h2",
+     "follow": "behen",
+     "broken": false,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.6,
+       7.68,
+       12.120000000000001
+      ],
+      "look": [
+       1.0,
+       3.0,
+       -1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       3.34,
+       7.16,
+       10.559999999999999
+      ],
+      "look": [
+       1.0,
+       3.0,
+       -1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हमेशा के लिए",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हमेशा",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "वो एक दो साल के *भाई* का",
+    "अपनी छोटी *बहन* का दर्द",
+    "*हमेशा के लिए*",
+    "अपना लेना था।"
+   ],
+   "mood": "vivid"
+  }
+ ]
+}
