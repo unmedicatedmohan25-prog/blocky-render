@@ -1,0 +1,1804 @@
+{
+ "title": "थर्मामीटर",
+ "logline": "Bunty fakes sick on test day — until mummy brings the giant thermometer. Not for the mouth.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 28,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "bunty": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#e8352e",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff"
+  },
+  "buntyb": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#2b4fb8",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#111111",
+   "backpack": "#e8352e"
+  },
+  "monu": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#2b4fb8",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#111111",
+   "backpack": "#1fbf6a"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#d9a06a",
+   "shirt": "#9b59d0",
+   "shirtDesign": "kurta",
+   "accent": "#ffd21f",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#ffd21f",
+   "hair": "bun",
+   "hairColor": "#1b120c",
+   "bindi": "#c40018",
+   "shoes": "#5a3a1e"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#d9a06a",
+   "shirt": "#4a7fbf",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c",
+   "shoes": "#5a3a1e"
+  },
+  "k1": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "shorts",
+   "pants": "#2b3a6b",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff",
+   "backpack": "#2b7bf0"
+  },
+  "k2": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#ffd21f",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "shorts",
+   "pants": "#2b3a6b",
+   "hair": "bob",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff",
+   "backpack": "#ff5fa2"
+  },
+  "k3": {
+   "preset": "boy",
+   "skin": "#e2b48a",
+   "shirt": "#1fbf6a",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "shorts",
+   "pants": "#2b3a6b",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff",
+   "backpack": "#9b59d0"
+  },
+  "sick": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "shorts",
+   "pants": "#2b3a6b",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff",
+   "backpack": "#e8352e",
+   "extras": [
+    "blush"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "cast": {
+    "k1": {
+     "at": [
+      -9,
+      0,
+      2.0
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        6,
+        0,
+        2.0
+       ],
+       "at": 0,
+       "dur": 3.0
+      }
+     ]
+    },
+    "k2": {
+     "at": [
+      -13,
+      0,
+      0.5
+     ],
+     "face": 90,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        2,
+        0,
+        0.5
+       ],
+       "at": 0,
+       "dur": 3.0
+      }
+     ]
+    },
+    "k3": {
+     "at": [
+      -5,
+      0,
+      3.6
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        10,
+        0,
+        3.6
+       ],
+       "at": 0,
+       "dur": 3.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       22.0
+      ],
+      "look": [
+       -1.0,
+       3.2,
+       1.5
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       1.0,
+       5.6,
+       21.0
+      ],
+      "look": [
+       1.0,
+       3.2,
+       1.5
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "स्कूल कभी नहीं छोड़ते",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "स्कूल",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में बच्चे",
+    "कभी *स्कूल नहीं छोड़ते।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "sick": {
+     "at": [
+      -8,
+      0,
+      2.0
+     ],
+     "face": 90,
+     "expr": "strain",
+     "hold": {
+      "type": "thermometer",
+      "scale": 0.4
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "run",
+       "to": [
+        7,
+        0,
+        2.0
+       ],
+       "at": "पाँच",
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.0,
+       4.8,
+       12.0
+      ],
+      "look": [
+       -6.0,
+       4.0,
+       2.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       3.0,
+       4.8,
+       12.0
+      ],
+      "look": [
+       5.0,
+       4.0,
+       2.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "102° बुखार",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "बुखार",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "फिर भी स्कूल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "स्कूल",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बुखार हो, पेट दर्द हो...",
+    "पाँच मिनट बाद",
+    "सब *स्कूल की तरफ* भाग रहे होते हैं।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "bunty": {
+     "at": [
+      -2.0,
+      0,
+      2.0
+     ],
+     "face": 20,
+     "expr": "smirk"
+    },
+    "monu": {
+     "at": [
+      2.2,
+      0,
+      2.4
+     ],
+     "face": -20,
+     "expr": "sus"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       11.5
+      ],
+      "look": [
+       0,
+       3.8,
+       2.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       10.5
+      ],
+      "look": [
+       -0.6,
+       3.8,
+       2.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बंटी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बंटी",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "ये मुझे तब समझ आया",
+    "जब कल *बंटी* ने",
+    "वही गलती की।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "bunty": {
+     "at": [
+      -2.0,
+      0,
+      2.0
+     ],
+     "face": 20,
+     "expr": "shock"
+    },
+    "monu": {
+     "at": [
+      2.2,
+      0,
+      2.4
+     ],
+     "face": -20,
+     "expr": "smile",
+     "hold": "paper",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       11.0
+      ],
+      "look": [
+       0,
+       3.8,
+       2.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       4.6,
+       9.5
+      ],
+      "look": [
+       -1.2,
+       3.9,
+       2.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मैथ्स टेस्ट",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "मैथ्स",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "sweat",
+     "on": "bunty",
+     "at": "कुछ",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "आज *मैथ्स का टेस्ट* था।",
+    "और बंटी ने",
+    "*कुछ नहीं* पढ़ा था।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "bunty": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "evil",
+     "do": [
+      {
+       "expr": "smirk",
+       "at": "बीमार"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.7,
+       8.6
+      ],
+      "look": [
+       0,
+       4.6,
+       2.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       7.8
+      ],
+      "look": [
+       0,
+       4.7,
+       2.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "प्लान",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "प्लान",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "bulb",
+     "on": "bunty",
+     "at": "प्लान",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "बोला भाई *प्लान* है।",
+    "आज मैं *बीमार* पड़ूँगा।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "bunty": {
+     "expr": "strain",
+     "do": [
+      {
+       "do": "tremble",
+       "at": "एक्टिंग",
+       "dur": 3
+      }
+     ],
+     "spot": "sofa"
+    },
+    "mummy": {
+     "at": [
+      -2.6,
+      0,
+      -3.6
+     ],
+     "face": -60,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       5.0,
+       2.4
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       1.2,
+       4.9,
+       2.0
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सर दर्द",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सर",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "पेट दर्द",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पेट",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "सब दर्द",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "सब",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर उसने मम्मी के सामने",
+    "*एक्टिंग* शुरू की।",
+    "*सर दर्द,* *पेट दर्द,*",
+    "सब दर्द।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "bunty": {
+     "expr": "sad",
+     "spot": "sofa"
+    },
+    "mummy": {
+     "at": [
+      -2.6,
+      0,
+      -3.6
+     ],
+     "face": -60,
+     "expr": "smile"
+    },
+    "papa": {
+     "at": [
+      1.5,
+      0,
+      -5.0
+     ],
+     "face": -90,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0.6,
+        0,
+        -4.4
+       ],
+       "at": "पापा",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "blanket",
+     "at": [
+      -4.6,
+      1.55,
+      -0.5
+     ],
+     "w": 1.8,
+     "d": 2.6,
+     "move": {
+      "to": [
+       -4.6,
+       1.55,
+       -0.5
+      ],
+      "at": "कंबल",
+      "dur": 0.5
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       5.0,
+       2.4
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       1.2,
+       4.9,
+       2.0
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "कंबल",
+     "gain": 0.3
+    },
+    {
+     "title": {
+      "text": "टीवी के सामने",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "टीवी",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी ने *कंबल* ओढ़ाया।",
+    "पापा सोफा",
+    "*टीवी के सामने* ले आए।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "bunty": {
+     "expr": "happy",
+     "do": [
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 9
+      }
+     ],
+     "spot": "sofa"
+    },
+    "mummy": {
+     "at": [
+      -2.6,
+      0,
+      -3.6
+     ],
+     "face": -60,
+     "expr": "smile",
+     "hold": "cup",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "blanket",
+     "at": [
+      -4.6,
+      1.55,
+      -0.5
+     ],
+     "w": 1.8,
+     "d": 2.6
+    },
+    {
+     "type": "samosa",
+     "at": [
+      -4.0,
+      2.0,
+      0.6
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       5.0,
+       2.4
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       1.2,
+       4.9,
+       2.0
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "फाइव स्टार सर्विस",
+      "style": "banner",
+      "bg": "#ffd21f",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "फाइव",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "star",
+     "on": "bunty",
+     "at": "फाइव",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "बिस्तर पे *नाश्ता।*",
+    "*फाइव स्टार* सर्विस।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "bunty": {
+     "expr": "evil",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ],
+     "spot": "sofa"
+    }
+   },
+   "props": [
+    {
+     "type": "blanket",
+     "at": [
+      -4.6,
+      1.55,
+      -0.5
+     ],
+     "w": 1.8,
+     "d": 2.6
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.2,
+       5.0,
+       -0.5
+      ],
+      "look": [
+       -5.2,
+       4.2,
+       -0.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.8,
+       4.9,
+       -0.5
+      ],
+      "look": [
+       -5.2,
+       4.3,
+       -0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "स्कूल एन्जॉय करो लूज़र्स 😎",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "स्कूल",
+     "dur": 1.8,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बंटी ने ग्रुप में मैसेज किया।",
+    "स्कूल एन्जॉय करो *लूज़र्स।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "bunty": {
+     "expr": "shock",
+     "spot": "sofa"
+    },
+    "papa": {
+     "at": [
+      -1.6,
+      0,
+      -3.8
+     ],
+     "face": 90,
+     "expr": "smirk",
+     "hold": "pc",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "walk",
+       "to": [
+        5.5,
+        0,
+        -4.6
+       ],
+       "at": "उठा",
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "blanket",
+     "at": [
+      -4.6,
+      1.55,
+      -0.5
+     ],
+     "w": 1.8,
+     "d": 2.6
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.5,
+       5.0,
+       2.4
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       1.7,
+       4.9,
+       2.0
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "cross",
+     "on": "bunty",
+     "at": "अंदर",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "बीमार बच्चे गेम नहीं खेलते",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बीमार",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर उसने अपना *फोन* माँगा।",
+    "पापा ने फोन, टीवी, पीसी",
+    "सब उठा के *अंदर* रख दिया।",
+    "*बीमार बच्चे* गेम नहीं खेलते।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": 0,
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       6.6
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       5.8
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बुखार नापेंगे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बुखार",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर मम्मी *मुस्कुराई।*",
+    "बेटा,",
+    "*बुखार नापना* पड़ेगा।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": 0,
+     "expr": "evil",
+     "hold": {
+      "type": "thermometer",
+      "scale": 1.7
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       2.2,
+       9.5
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       2.0,
+       8.0
+      ],
+      "look": [
+       0,
+       4.8,
+       0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "थर्मामीटर",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "इतना बड़ा",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "इतना",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.1,
+     "at": "इतना",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "और अंदर से",
+    "एक *थर्मामीटर* लाई।",
+    "*इतना बड़ा।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "bunty": {
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 9
+      }
+     ],
+     "spot": "sofa"
+    }
+   },
+   "props": [
+    {
+     "type": "blanket",
+     "at": [
+      -4.6,
+      1.55,
+      -0.5
+     ],
+     "w": 1.8,
+     "d": 2.6
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       4.9,
+       -0.5
+      ],
+      "look": [
+       -5.2,
+       4.3,
+       -0.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.0,
+       4.9,
+       -0.5
+      ],
+      "look": [
+       -5.2,
+       4.4,
+       -0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मुँह में?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मम्मी",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "sweat",
+     "on": "bunty",
+     "at": "काँपते",
+     "dur": 1.4,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "बंटी ने *काँपते* हुए पूछा...",
+    "*मम्मी, मुँह में?*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": 0,
+     "expr": "evil",
+     "hold": {
+      "type": "thermometer",
+      "scale": 1.7
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "headshake",
+       "at": "नहीं",
+       "dur": 0.9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       7.6
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       6.6
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मुँह के लिए नहीं 💀",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "मुँह",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी बोली...",
+    "नहीं बेटा।",
+    "ये वाला",
+    "*मुँह के लिए नहीं* है।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "cast": {
+    "bunty": {
+     "expr": "happy",
+     "do": [
+      {
+       "do": "stand",
+       "at": "उछला"
+      },
+      {
+       "do": "jump",
+       "at": "उछला",
+       "dur": 0.7
+      },
+      {
+       "do": "cheer",
+       "at": "एनर्जी",
+       "dur": 2
+      }
+     ],
+     "spot": "sofa"
+    }
+   },
+   "props": [
+    {
+     "type": "blanket",
+     "at": [
+      -4.6,
+      1.55,
+      -0.5
+     ],
+     "w": 1.8,
+     "d": 2.6,
+     "move": {
+      "to": [
+       -3.0,
+       0.1,
+       1.5
+      ],
+      "at": "उछला",
+      "dur": 0.5
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       5.0,
+       2.4
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       1.2,
+       4.9,
+       2.0
+      ],
+      "look": [
+       -4.6,
+       3.6,
+       -0.3
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सर दर्द गायब",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सर",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "पेट दर्द गायब",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पेट",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "एनर्जी फुल!",
+      "style": "banner",
+      "bg": "#1fbf6a",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "एनर्जी",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बंटी सोफे से *उछला।*",
+    "*सर दर्द गायब।*",
+    "*पेट दर्द गायब।*",
+    "*एनर्जी फुल!*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "buntyb": {
+     "at": [
+      -9,
+      0,
+      2.4
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        3,
+        0,
+        2.4
+       ],
+       "at": "start",
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "bus",
+     "at": [
+      -6,
+      0,
+      -1.6
+     ],
+     "yaw": 0,
+     "move": {
+      "to": [
+       10,
+       0,
+       -1.6
+      ],
+      "at": "start",
+      "dur": 2.6
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6.0,
+       5.5,
+       18.0
+      ],
+      "look": [
+       -4.0,
+       3.2,
+       0.5
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       2.0,
+       5.5,
+       18.0
+      ],
+      "look": [
+       4.0,
+       3.2,
+       0.5
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "bus_horn",
+     "at": "बस",
+     "gain": 0.45
+    },
+    {
+     "title": {
+      "text": "स्कूल बस",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बस",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "दस सेकंड बाद",
+    "वो *स्कूल बस* के पीछे",
+    "भाग रहा था।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "buntyb": {
+     "at": [
+      -4,
+      0,
+      2.4
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        4,
+        0,
+        2.4
+       ],
+       "at": 0,
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.0,
+       4.6,
+       10.0
+      ],
+      "look": [
+       -4.0,
+       4.0,
+       2.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       3.0,
+       4.6,
+       10.0
+      ],
+      "look": [
+       4.0,
+       4.0,
+       2.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हर बार काम करता है",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हर",
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और *मुस्कुरा* भी रहा था।",
+    "*हर बार* काम करता है।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  }
+ ]
+}
