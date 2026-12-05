@@ -237,6 +237,7 @@ Object.assign(PROPS, {
     box(2.4, .1, .1, rail, 0, 2.75, -1.7, g); box(2.4, .9, .08, rail, 0, 2.35, -1.72, g);
     const pil = rb(1.6, .3, .8, .1, M('#ffffff')); pil.position.set(0, 2.2, -1.2); g.add(pil);
     if (o.blanket !== false) { const bl = rb(2.3, .22, 1.8, .08, M(o.blanket || '#ffb3c8')); bl.position.set(0, 2.15, .65); g.add(bl); }
+    g.scale.setScalar(o.scale ?? 1);   // ep 19: big crib (mattress top = 2.05 * scale)
     return { obj: g };
   },
 });
