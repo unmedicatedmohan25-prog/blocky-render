@@ -1,0 +1,2298 @@
+{
+ "title": "सात टाँगें",
+ "logline": "Everyone in the mohalla has 8 spider legs; Chhotu has 7. In the web dangal, king Makda Singh trips over his own 8 legs.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 25,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "chhotu": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#38c0ff",
+   "shirtDesign": "number:7",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2a2a32",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "shoes": "#2a2a32"
+  },
+  "chhotuk": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#38c0ff",
+   "shirtDesign": "number:7",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2a2a32",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "hat": "crown",
+   "hatColor": "#f2c230",
+   "shoes": "#2a2a32"
+  },
+  "makda": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#7a2ad0",
+   "shirtDesign": "suit",
+   "accent": "#f2c230",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a2a5a",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c",
+   "hat": "crown",
+   "hatColor": "#f2c230",
+   "shoes": "#3a2a5a"
+  },
+  "makdanc": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#7a2ad0",
+   "shirtDesign": "suit",
+   "accent": "#f2c230",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a2a5a",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c",
+   "shoes": "#3a2a5a"
+  },
+  "pinki": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#ff5fa2",
+   "shirtDesign": "heart",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#4a2a3a",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "shoes": "#4a2a3a"
+  },
+  "b1": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f2a01c",
+   "shirtDesign": "stripe",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2a2a32",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#2a2a32"
+  },
+  "b2": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#1fbf6a",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2a2a32",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "hat": "cap",
+   "hatColor": "#e8352e",
+   "shoes": "#2a2a32"
+  },
+  "b3": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#ff4f4f",
+   "shirtDesign": "plain",
+   "sleeves": "none",
+   "bottom": "pants",
+   "pants": "#2a2a32",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "extras": [
+    "shades"
+   ],
+   "shoes": "#2a2a32"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "skin": "#c58c5c"
+  },
+  "uncle": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#f4f1e8",
+   "shirtDesign": "kurta",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#2a2a32",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c",
+   "shoes": "#2a2a32"
+  }
+ },
+ "shots": [
+  {
+   "cast": {
+    "uncle": {
+     "at": [
+      -4.2,
+      0,
+      0.0
+     ],
+     "face": 30,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -3.4,
+        0,
+        2.6
+       ],
+       "at": "start",
+       "dur": 3.0
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      4.4,
+      0,
+      -2.0
+     ],
+     "face": -20,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "spiderbody",
+     "follow": "uncle",
+     "n": 8,
+     "stripe": "#f2a01c",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "aunty",
+     "n": 8,
+     "stripe": "#b14dff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       8.0,
+       31.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       7.4,
+       28.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "8 टाँगें",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "आठ",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": "मकड़ी",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में हर कोई",
+    "*आठ टाँगों* के साथ",
+    "पैदा होता है।",
+    "*मकड़ी वाली* टाँगें।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "chhotu": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "sad",
+       "at": "सात"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "spiderbody",
+     "follow": "chhotu",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.6,
+       6.4,
+       19.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       3.0,
+       6.0,
+       17.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "7 टाँगें",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "सात",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "impact",
+     "at": "सात",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "और मैं पैदा हुआ...",
+    "*सात टाँगों* के साथ।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "cast": {
+    "chhotu": {
+     "at": [
+      0,
+      0,
+      -3.0
+     ],
+     "face": 0,
+     "expr": "sad"
+    },
+    "b1": {
+     "at": [
+      -5.0,
+      0,
+      3.5
+     ],
+     "face": 40,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "लंगड़ा",
+       "dur": 1.3
+      }
+     ]
+    },
+    "b2": {
+     "at": [
+      5.0,
+      0,
+      3.5
+     ],
+     "face": -40,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "लंगड़ा",
+       "dur": 1.3
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "spiderbody",
+     "follow": "chhotu",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b1",
+     "n": 8,
+     "stripe": "#f2a01c",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b2",
+     "n": 8,
+     "stripe": "#3ccf5a",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7.4,
+       25.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       7.0,
+       23.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "लंगड़ा मकड़ा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लंगड़ा",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "स्कूल में सबने नाम रखा।",
+    "*लंगड़ा मकड़ा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghar",
+   "setOpts": {},
+   "cast": {
+    "b3": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        0,
+        7.0,
+        -0.6
+       ],
+       "at": "दीवार",
+       "dur": 2.4,
+       "keepYaw": true
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "spiderbody",
+     "follow": "b3",
+     "n": 8,
+     "stripe": "#ff4f4f",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.0,
+       6.0,
+       22.0
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       7.0,
+       9.5,
+       21.0
+      ],
+      "look": [
+       0,
+       8.6,
+       -0.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "b3",
+     "at": "बालकनी",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "सीधा बालकनी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बालकनी",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "आठ टाँगों वाले लड़के",
+    "*दीवार पे चढ़* के",
+    "सीधे लड़कियों की",
+    "*बालकनी* तक पहुँच जाते थे।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "ghar",
+   "setOpts": {},
+   "cast": {
+    "chhotu": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 20,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "fall",
+       "at": "फिसल",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "spiderbody",
+     "follow": "chhotu",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.4,
+       6.0,
+       19.0
+      ],
+      "look": [
+       0,
+       2.8,
+       0.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.4,
+       5.6,
+       17.0
+      ],
+      "look": [
+       0,
+       2.4,
+       0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "boing",
+     "at": "फिसल",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.12,
+     "at": "फिसल+0.3",
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "धड़ाम",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "फिसल+0.3",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मैं?",
+    "सीढ़ी पे भी",
+    "*फिसल* जाता था।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "b1": {
+     "at": [
+      -5.6,
+      1.1,
+      4.6
+     ],
+     "face": 20,
+     "expr": "happy"
+    },
+    "aunty": {
+     "at": [
+      0,
+      1.1,
+      2.4
+     ],
+     "face": 0,
+     "expr": "happy"
+    },
+    "b2": {
+     "at": [
+      5.6,
+      1.1,
+      4.6
+     ],
+     "face": -20,
+     "expr": "happy"
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b1",
+     "n": 8,
+     "stripe": "#f2a01c",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "aunty",
+     "n": 8,
+     "stripe": "#b14dff",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b2",
+     "n": 8,
+     "stripe": "#3ccf5a",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       10.0,
+       28.5
+      ],
+      "look": [
+       0,
+       3.0,
+       13.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       0,
+       9.4,
+       28.0
+      ],
+      "look": [
+       0,
+       3.2,
+       13.5
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "जाला दंगल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "जाला",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "applause",
+     "at": "जाला",
+     "gain": 0.3
+    },
+    {
+     "title": {
+      "text": "राजा?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "राजा",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "हर साल चौक पे",
+    "*जाला दंगल* होता है।",
+    "जो जीते वो",
+    "मोहल्ले का *राजा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "makda": {
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "face": 0,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "flex",
+       "at": "मकड़ा",
+       "dur": 1.4
+      },
+      {
+       "expr": "proud",
+       "at": "सोने"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "makda",
+     "n": 8,
+     "stripe": "#f2c230",
+     "color": "#3a2a5a",
+     "scale": 0.85,
+     "anim": [],
+     "rings": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       28.5
+      ],
+      "look": [
+       0,
+       4.2,
+       14
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       27.0
+      ],
+      "look": [
+       0,
+       4.4,
+       14
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मकड़ा सिंह",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मकड़ा",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "sparkle",
+     "at": "सोने",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "8 अंगूठियाँ",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अंगूठियाँ",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और दस साल से राजा था",
+    "*मकड़ा सिंह।*",
+    "*सोने का ताज।*",
+    "आठों टाँगों में",
+    "*अंगूठियाँ।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "chhotu": {
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "face": 0,
+     "expr": "proud",
+     "hold": "paper",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    },
+    "b1": {
+     "at": [
+      -5.6,
+      1.1,
+      4.6
+     ],
+     "face": 20,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "हँस",
+       "dur": 1.6
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      0,
+      1.1,
+      2.4
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "हँस",
+       "dur": 1.6
+      }
+     ]
+    },
+    "b2": {
+     "at": [
+      5.6,
+      1.1,
+      4.6
+     ],
+     "face": -20,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "हँस",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "chhotu",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b1",
+     "n": 8,
+     "stripe": "#f2a01c",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "aunty",
+     "n": 8,
+     "stripe": "#b14dff",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b2",
+     "n": 8,
+     "stripe": "#3ccf5a",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       10.0,
+       28.5
+      ],
+      "look": [
+       0,
+       3.0,
+       13.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       0,
+       9.4,
+       28.0
+      ],
+      "look": [
+       0,
+       3.2,
+       13.5
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नाम: लंगड़ा मकड़ा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "नाम",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस साल मैंने भी",
+    "*नाम लिखवा* दिया।",
+    "पूरा मोहल्ला",
+    "*हँस पड़ा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "makda": {
+     "at": [
+      -9.0,
+      0,
+      14
+     ],
+     "face": 90,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -3.0,
+        0,
+        14
+       ],
+       "at": "दौड़ा",
+       "dur": 0.9,
+       "face": 90
+      }
+     ]
+    },
+    "chhotu": {
+     "at": [
+      5.0,
+      0,
+      14
+     ],
+     "face": -90,
+     "expr": "shock"
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "makda",
+     "n": 8,
+     "stripe": "#f2c230",
+     "color": "#3a2a5a",
+     "scale": 0.85,
+     "anim": [],
+     "rings": true
+    },
+    {
+     "type": "spiderbody",
+     "follow": "chhotu",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       20.0,
+       8.0,
+       25.5
+      ],
+      "look": [
+       0,
+       3.2,
+       14
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       19.0,
+       7.6,
+       25.0
+      ],
+      "look": [
+       -1.0,
+       3.2,
+       14
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "शुरू!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "शुरू",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": "दौड़ा",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "दंगल *शुरू* हुआ।",
+    "मकड़ा सिंह सीधा",
+    "*मेरी तरफ दौड़ा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "makda": {
+     "at": [
+      0,
+      0,
+      10.5
+     ],
+     "face": 0,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0,
+        0,
+        16.5
+       ],
+       "at": "start",
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "makda",
+     "n": 8,
+     "stripe": "#f2c230",
+     "color": "#3a2a5a",
+     "scale": 0.85,
+     "anim": [],
+     "rings": true
+    },
+    {
+     "type": "speedlines",
+     "follow": "makda"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       28.5
+      ],
+      "look": [
+       0,
+       3.8,
+       11.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       28.5
+      ],
+      "look": [
+       0,
+       3.8,
+       16.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बाएँ 4",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बाएँ",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "दाएँ 4",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दाएँ",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "riser",
+     "at": "पूरी",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "*बाएँ चार* टाँगें।",
+    "*दाएँ चार* टाँगें।",
+    "*पूरी ताकत* से।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "chhotu": {
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "face": 0,
+     "expr": "smirk"
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "chhotu",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       26.0
+      ],
+      "look": [
+       0,
+       4.8,
+       14
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       24.5
+      ],
+      "look": [
+       0,
+       4.9,
+       14
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sparkle": "chhotu",
+     "at": "एक"
+    }
+   ],
+   "lines": [
+    "पर मुझे",
+    "*एक बात* पता थी।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "makda": {
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "face": 0,
+     "expr": "dizzy",
+     "do": [
+      {
+       "do": "spin",
+       "at": "कंफ्यूज़न",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "makda",
+     "n": 8,
+     "stripe": "#f2c230",
+     "color": "#3a2a5a",
+     "scale": 0.85,
+     "anim": [
+      {
+       "do": "tangle",
+       "at": "कंफ्यूज़न",
+       "dur": 1.4
+      }
+     ],
+     "rings": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       28.5
+      ],
+      "look": [
+       0,
+       3.6,
+       14
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       27.5
+      ],
+      "look": [
+       0,
+       3.6,
+       14
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "8x कंफ्यूज़न",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कंफ्यूज़न",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "dizzy",
+     "on": "makda",
+     "at": "कंफ्यूज़न",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "आठ टाँगें मतलब",
+    "*आठ गुना कंफ्यूज़न।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "chhotu": {
+     "at": [
+      -1.0,
+      0,
+      15.0
+     ],
+     "face": 90,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -6.5,
+        0,
+        15.0
+       ],
+       "at": "कदम",
+       "dur": 0.7,
+       "face": 90
+      }
+     ]
+    },
+    "makda": {
+     "at": [
+      10.0,
+      0,
+      15.0
+     ],
+     "face": -90,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -1.0,
+        0,
+        15.0
+       ],
+       "at": "कदम",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "chhotu",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "makda",
+     "n": 8,
+     "stripe": "#f2c230",
+     "color": "#3a2a5a",
+     "scale": 0.85,
+     "anim": [],
+     "rings": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       9.0,
+       28.5
+      ],
+      "look": [
+       0,
+       3.0,
+       14.5
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       -1.0,
+       8.6,
+       28.5
+      ],
+      "look": [
+       -1.0,
+       3.0,
+       14.5
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "कदम",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "मैंने बस",
+    "*एक कदम साइड* लिया।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "makda": {
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "face": -60,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "fall",
+       "at": "उलझ",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "makda",
+     "n": 8,
+     "stripe": "#f2c230",
+     "color": "#3a2a5a",
+     "scale": 0.85,
+     "anim": [
+      {
+       "do": "tangle",
+       "at": "start",
+       "dur": 1.2
+      }
+     ],
+     "rings": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6.0,
+       7.4,
+       28.0
+      ],
+      "look": [
+       0,
+       2.6,
+       14
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       5.0,
+       6.8,
+       27.0
+      ],
+      "look": [
+       0,
+       2.2,
+       14
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "impact",
+     "at": "उलझ+0.4",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.15,
+     "at": "उलझ+0.4",
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "धड़ाम!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "उलझ+0.4",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मकड़ा सिंह",
+    "अपनी ही टाँगों में",
+    "*उलझ के गिर* गया!"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "makdanc": {
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "face": 0,
+     "expr": "dizzy"
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "makdanc",
+     "n": 8,
+     "stripe": "#f2c230",
+     "color": "#3a2a5a",
+     "scale": 0.85,
+     "anim": [
+      {
+       "do": "tangle",
+       "at": 0,
+       "dur": 0.1
+      }
+     ]
+    },
+    {
+     "type": "cocoon",
+     "follow": "makdanc",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "जाले",
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "type": "crownprop",
+     "at": [
+      2.6,
+      0,
+      20.0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.4,
+       6.4,
+       27.5
+      ],
+      "look": [
+       1.0,
+       3.2,
+       15.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       2.4,
+       6.0,
+       26.0
+      ],
+      "look": [
+       1.6,
+       3.0,
+       15.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "dizzy",
+     "on": "makdanc",
+     "at": "start+0.2",
+     "dur": 1.5,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "ताज ज़मीन पे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ताज",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अपने ही *जाले में* लिपटा हुआ।",
+    "*ताज ज़मीन पे।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "cast": {
+    "chhotuk": {
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "face": 0,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "राजा",
+       "dur": 1.4
+      }
+     ]
+    },
+    "b1": {
+     "at": [
+      -5.6,
+      1.1,
+      4.6
+     ],
+     "face": 20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "राजा",
+       "dur": 1.4
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      0,
+      1.1,
+      2.4
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "राजा",
+       "dur": 1.4
+      }
+     ]
+    },
+    "b2": {
+     "at": [
+      5.6,
+      1.1,
+      4.6
+     ],
+     "face": -20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "राजा",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "web",
+     "at": [
+      0,
+      0,
+      14
+     ],
+     "r": 7
+    },
+    {
+     "type": "spiderbody",
+     "follow": "chhotuk",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b1",
+     "n": 8,
+     "stripe": "#f2a01c",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "aunty",
+     "n": 8,
+     "stripe": "#b14dff",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b2",
+     "n": 8,
+     "stripe": "#3ccf5a",
+     "color": "#2a2a32",
+     "scale": 0.7,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       10.0,
+       28.5
+      ],
+      "look": [
+       0,
+       3.0,
+       13.0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       0,
+       7.0,
+       26.0
+      ],
+      "look": [
+       0,
+       4.0,
+       14.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नया राजा",
+      "style": "banner",
+      "bg": "#ffd21f",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "राजा",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "applause",
+     "at": "राजा",
+     "gain": 0.35
+    },
+    {
+     "sfx": "sparkle",
+     "at": "राजा",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "उस दिन *लंगड़ा मकड़ा*",
+    "मोहल्ले का *राजा* बना।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "b1": {
+     "at": [
+      -4.6,
+      0,
+      -5.0
+     ],
+     "face": 0,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -4.6,
+        0,
+        1.5
+       ],
+       "at": "start",
+       "dur": 2.6
+      }
+     ]
+    },
+    "b2": {
+     "at": [
+      4.6,
+      0,
+      -7.0
+     ],
+     "face": 0,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        4.6,
+        0,
+        -0.5
+       ],
+       "at": "start",
+       "dur": 2.6
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "spiderbody",
+     "follow": "b1",
+     "n": 7,
+     "stripe": "#f2a01c",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "b2",
+     "n": 7,
+     "stripe": "#3ccf5a",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       8.4,
+       32.0
+      ],
+      "look": [
+       0,
+       3.2,
+       -1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       8.0,
+       30.0
+      ],
+      "look": [
+       0,
+       3.2,
+       -0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नया ट्रेंड: 7 टाँगें",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लड़के",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और अब?",
+    "लड़के *एक टाँग बाँध* के घूमते हैं।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "chhotuk": {
+     "at": [
+      -4.4,
+      0,
+      1.0
+     ],
+     "face": 40,
+     "expr": "love"
+    },
+    "pinki": {
+     "at": [
+      4.4,
+      0,
+      1.0
+     ],
+     "face": -40,
+     "expr": "love"
+    }
+   },
+   "props": [
+    {
+     "type": "spiderbody",
+     "follow": "chhotuk",
+     "n": 7,
+     "stripe": "#38c0ff",
+     "color": "#2a2a32",
+     "scale": 0.85,
+     "anim": []
+    },
+    {
+     "type": "spiderbody",
+     "follow": "pinki",
+     "n": 8,
+     "stripe": "#ff5fa2",
+     "color": "#4a2a3a",
+     "scale": 0.85,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7.6,
+       30.0
+      ],
+      "look": [
+       0,
+       3.8,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       7.0,
+       27.0
+      ],
+      "look": [
+       0,
+       4.0,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "pinki",
+     "at": "पिंकी",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "icon": "heart",
+     "on": "chhotuk",
+     "at": "डेट",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "क्योंकि पिंकी सिर्फ",
+    "*सात टाँगों* वालों को",
+    "डेट करती है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  }
+ ]
+}
