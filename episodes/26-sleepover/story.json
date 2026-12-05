@@ -1,0 +1,2047 @@
+{
+ "title": "पिंकू",
+ "logline": "Monu sneaks into the girls-only sleepover dressed as 'Pinku' — and finds the gossip board where he's rated 2/10.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 26,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "monu": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#111114",
+   "shirtDesign": "suit",
+   "accent": "#ffffff",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#111114",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "bowtie": "#111114",
+   "shoes": "#111111"
+  },
+  "pinku": {
+   "preset": "aunty",
+   "skin": "#c98d5e",
+   "shirt": "#ff5fa2",
+   "shirtDesign": "kurta",
+   "accent": "#ffd21f",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#ffd21f",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "odhni": "#ffd21f",
+   "odhniAccent": "#ff5fa2",
+   "odhniHead": false,
+   "bindi": "#c40018",
+   "shoes": "#111111",
+   "extras": [
+    "blush"
+   ]
+  },
+  "pinkuo": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#ff5fa2",
+   "shirtDesign": "kurta",
+   "accent": "#ffd21f",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#ffd21f",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "bindi": "#c40018",
+   "shoes": "#111111",
+   "extras": [
+    "blush"
+   ]
+  },
+  "pinki": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#ff5fa2",
+   "shirtDesign": "heart",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#ffffff",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "shoes": "#ff5fa2"
+  },
+  "g1": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#9b59d0",
+   "shirtDesign": "star",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#ffd1e6",
+   "hair": "pony",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff"
+  },
+  "g2": {
+   "preset": "girl",
+   "skin": "#d9a06a",
+   "shirt": "#1fbfbf",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#ffffff",
+   "hair": "buns",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff"
+  },
+  "bunty": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#e8352e",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff"
+  },
+  "rohan": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#1fbf6a",
+   "shirtDesign": "stripe",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "extras": [
+    "glasses"
+   ],
+   "shoes": "#ffffff"
+  }
+ },
+ "shots": [
+  {
+   "set": "ghar",
+   "mood": "glownight",
+   "cast": {
+    "g1": {
+     "at": [
+      -2.0,
+      0,
+      9.0
+     ],
+     "face": 180,
+     "expr": "happy",
+     "hold": "pillow",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      },
+      {
+       "do": "walk",
+       "to": [
+        -0.6,
+        0,
+        -0.6
+       ],
+       "at": "start+0.2",
+       "dur": 2.4
+      }
+     ]
+    },
+    "g2": {
+     "at": [
+      2.6,
+      0,
+      11.5
+     ],
+     "face": 180,
+     "expr": "happy",
+     "hold": "pillow",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      },
+      {
+       "do": "walk",
+       "to": [
+        1.0,
+        0,
+        1.6
+       ],
+       "at": "start+0.4",
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "doorsign",
+     "at": [
+      3.6,
+      4.2,
+      -1.9
+     ],
+     "w": 3.4
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       7.0,
+       25.0
+      ],
+      "look": [
+       1.6,
+       4.2,
+       -1.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       2.0,
+       6.6,
+       22.5
+      ],
+      "look": [
+       1.8,
+       4.2,
+       -1.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "गर्ल्स ओनली स्लीपओवर",
+      "style": "banner",
+      "bg": "#ff5fa2",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "गर्ल्स",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में हर शनिवार",
+    "पिंकी के घर",
+    "*गर्ल्स ओनली स्लीपओवर*",
+    "होता है।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "ghar",
+   "mood": "glownight",
+   "cast": {},
+   "props": [
+    {
+     "type": "doorsign",
+     "at": [
+      3.6,
+      4.2,
+      -1.9
+     ],
+     "w": 3.4
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.6,
+       4.4,
+       9.0
+      ],
+      "look": [
+       3.6,
+       4.2,
+       -1.9
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       3.6,
+       4.3,
+       7.4
+      ],
+      "look": [
+       3.6,
+       4.2,
+       -1.9
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "NO BOYS",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "लड़कों",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "लड़कों",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "दरवाज़े पे बड़ा सा बोर्ड।",
+    "*लड़कों का आना मना* है।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "cast": {
+    "bunty": {
+     "at": [
+      -4.0,
+      0,
+      0.8
+     ],
+     "face": 20,
+     "expr": "sus"
+    },
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "face": 0,
+     "expr": "think",
+     "do": [
+      {
+       "do": "think",
+       "at": "बस",
+       "dur": 2.0
+      }
+     ]
+    },
+    "rohan": {
+     "at": [
+      4.0,
+      0,
+      0.8
+     ],
+     "face": -20,
+     "expr": "sus"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       18.0
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       16.6
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "bunty",
+     "at": "अंदर",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "icon": "question",
+     "on": "rohan",
+     "at": "अंदर+0.2",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "अंदर क्या होता है?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अंदर",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मोहल्ले के सारे लड़कों का",
+    "बस एक सवाल।",
+    "*अंदर होता क्या है?*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      -2.4,
+      0,
+      -1.3
+     ],
+     "face": 25,
+     "expr": "laugh",
+     "hold": "pillow",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      },
+      {
+       "do": "slam",
+       "at": "तकिया",
+       "dur": 0.8
+      }
+     ]
+    },
+    "g1": {
+     "at": [
+      2.4,
+      0,
+      -1.3
+     ],
+     "face": -25,
+     "expr": "laugh",
+     "hold": "pillow",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      },
+      {
+       "do": "slam",
+       "at": "तकिया+0.4",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       9.0
+      ],
+      "look": [
+       0,
+       3.8,
+       -1.3
+      ],
+      "fov": 66
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       8.2
+      ],
+      "look": [
+       0,
+       3.8,
+       -1.3
+      ],
+      "fov": 66
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "boing",
+     "at": "तकिया",
+     "gain": 0.4
+    },
+    {
+     "sfx": "boing",
+     "at": "तकिया+0.4",
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "बंटी की सोच",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "start+0.05",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बंटी बोला",
+    "*तकिया लड़ाई* होती है।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      -2.4,
+      0,
+      -1.3
+     ],
+     "face": 25,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "g1": {
+     "at": [
+      2.4,
+      0,
+      -1.3
+     ],
+     "face": -25,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       9.0
+      ],
+      "look": [
+       0,
+       3.8,
+       -1.3
+      ],
+      "fov": 66
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       8.2
+      ],
+      "look": [
+       0,
+       3.8,
+       -1.3
+      ],
+      "fov": 66
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "रोहन की सोच",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "start+0.05",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "music",
+     "on": "pinki",
+     "at": "डांस",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "रोहन बोला सब",
+    "*नाइटी में डांस* करती हैं।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "evil",
+     "do": [
+      {
+       "expr": "smirk",
+       "at": "पता"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.7,
+       10.0
+      ],
+      "look": [
+       0,
+       4.6,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       9.0
+      ],
+      "look": [
+       0,
+       4.7,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मिशन स्लीपओवर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पता",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मैंने सोचा...",
+    "आज तो *पता करके* रहूँगा।"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pinku": {
+     "at": [
+      0,
+      0,
+      -1.3
+     ],
+     "face": 0,
+     "expr": "proud",
+     "hold": "lipstick",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      },
+      {
+       "do": "spin",
+       "at": "दुपट्टा",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       8.6
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.3
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       7.6
+      ],
+      "look": [
+       0,
+       4.1,
+       -1.3
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "दीदी का सूट",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दीदी",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "लिपस्टिक",
+      "style": "banner",
+      "bg": "#ff3b8b",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "लिपस्टिक",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मैंने *दीदी का सूट* पहना।",
+    "*दुपट्टा* डाला।",
+    "और *लिपस्टिक* भी।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "cast": {
+    "pinku": {
+     "at": [
+      0,
+      0,
+      -1.3
+     ],
+     "face": 0,
+     "expr": "love",
+     "do": [
+      {
+       "do": "wave",
+       "at": "पिंकू",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       6.4
+      ],
+      "look": [
+       0,
+       4.6,
+       -1.3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.1,
+       5.6
+      ],
+      "look": [
+       0,
+       4.7,
+       -1.3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sparkle": "pinku",
+     "at": "पिंकू"
+    },
+    {
+     "title": {
+      "text": "पिंकू",
+      "style": "banner",
+      "bg": "#ff5fa2",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "पिंकू",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "नाम रखा...",
+    "*पिंकू।*"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "set": "ghar",
+   "mood": "glownight",
+   "cast": {
+    "pinku": {
+     "at": [
+      -1.4,
+      0,
+      3.8
+     ],
+     "face": 165,
+     "expr": "nervous"
+    },
+    "pinki": {
+     "at": [
+      0,
+      0,
+      -2.6
+     ],
+     "face": 0,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "appear",
+       "at": "पिंकी",
+       "dur": 0.4
+      },
+      {
+       "do": "look",
+       "at": "ऊपर",
+       "dur": 1.6,
+       "down": 0.5
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "doorsign",
+     "at": [
+      3.6,
+      4.2,
+      -1.9
+     ],
+     "w": 3.4
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.0,
+       5.4,
+       13.0
+      ],
+      "look": [
+       -0.6,
+       4.2,
+       0.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       6.4,
+       5.2,
+       11.6
+      ],
+      "look": [
+       -0.6,
+       4.2,
+       0.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "start+0.1",
+     "gain": 0.45
+    },
+    {
+     "icon": "question",
+     "on": "pinki",
+     "at": "ऊपर",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "घंटी बजाई।",
+    "पिंकी ने दरवाज़ा खोला।",
+    "*ऊपर से नीचे* तक देखा।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "ghar",
+   "mood": "glownight",
+   "cast": {
+    "pinki": {
+     "at": [
+      0,
+      0,
+      -0.4
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "wave",
+       "at": "अंदर",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "doorsign",
+     "at": [
+      3.6,
+      4.2,
+      -1.9
+     ],
+     "w": 3.4
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       8.0
+      ],
+      "look": [
+       0,
+       4.6,
+       -0.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       7.0
+      ],
+      "look": [
+       0,
+       4.6,
+       -0.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "अंदर आओ पिंकू",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अंदर",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और बोली...",
+    "*अंदर आओ पिंकू।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      0.4,
+      0,
+      -1.3
+     ],
+     "face": -10,
+     "expr": "blank"
+    },
+    "g1": {
+     "at": [
+      4.6,
+      0,
+      -1.6
+     ],
+     "face": -30,
+     "expr": "blank"
+    },
+    "pinku": {
+     "at": [
+      -3.8,
+      0,
+      1.6
+     ],
+     "face": 140,
+     "expr": "surprised"
+    }
+   },
+   "props": [
+    {
+     "type": "gossipboard",
+     "at": [
+      -1.6,
+      5.0,
+      -6.85
+     ],
+     "w": 6.0,
+     "cards": [
+      {
+       "name": "बंटी",
+       "label": "रेड फ्लैग",
+       "shirt": "#e8352e",
+       "bg": "#ffd1d1"
+      },
+      {
+       "name": "रोहन",
+       "label": "मम्मा बॉय",
+       "shirt": "#1fbf6a",
+       "hair": "#3b2716",
+       "bg": "#d1ffe0"
+      },
+      {
+       "name": "मोनू",
+       "label": "पिंकू??",
+       "shirt": "#111114",
+       "bg": "#d1e8ff"
+      }
+     ],
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       6.0,
+       10.0
+      ],
+      "look": [
+       0.4,
+       4.2,
+       -2.4
+      ],
+      "fov": 72
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.8,
+       9.4
+      ],
+      "look": [
+       0.4,
+       4.2,
+       -2.4
+      ],
+      "fov": 72
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कुछ नहीं",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "डांस",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अंदर कोई *तकिया लड़ाई* नहीं थी।",
+    "कोई *डांस* नहीं।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "cast": {
+    "pinku": {
+     "at": [
+      -3.0,
+      0,
+      1.4
+     ],
+     "face": 160,
+     "expr": "shock"
+    }
+   },
+   "props": [
+    {
+     "type": "gossipboard",
+     "at": [
+      -1.6,
+      5.0,
+      -6.85
+     ],
+     "w": 6.0,
+     "cards": [
+      {
+       "name": "बंटी",
+       "label": "रेड फ्लैग",
+       "shirt": "#e8352e",
+       "bg": "#ffd1d1"
+      },
+      {
+       "name": "रोहन",
+       "label": "मम्मा बॉय",
+       "shirt": "#1fbf6a",
+       "hair": "#3b2716",
+       "bg": "#d1ffe0"
+      },
+      {
+       "name": "मोनू",
+       "label": "पिंकू??",
+       "shirt": "#111114",
+       "bg": "#d1e8ff"
+      }
+     ],
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       5.8,
+       9.6
+      ],
+      "look": [
+       -1.4,
+       4.6,
+       -6.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       5.6,
+       8.4
+      ],
+      "look": [
+       -1.4,
+       4.8,
+       -6.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मोहल्ले की गॉसिप",
+      "style": "banner",
+      "bg": "#ff5fa2",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "मोहल्ले",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "impact",
+     "at": "मोहल्ले",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "बस एक बड़ा सा बोर्ड।",
+    "जिस पे लिखा था",
+    "*मोहल्ले की गॉसिप।*"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "props": [
+    {
+     "type": "gossipboard",
+     "at": [
+      -1.6,
+      5.0,
+      -6.85
+     ],
+     "w": 6.0,
+     "cards": [
+      {
+       "name": "बंटी",
+       "label": "रेड फ्लैग",
+       "shirt": "#e8352e",
+       "bg": "#ffd1d1"
+      },
+      {
+       "name": "रोहन",
+       "label": "मम्मा बॉय",
+       "shirt": "#1fbf6a",
+       "hair": "#3b2716",
+       "bg": "#d1ffe0"
+      },
+      {
+       "name": "मोनू",
+       "label": "पिंकू??",
+       "shirt": "#111114",
+       "bg": "#d1e8ff"
+      }
+     ],
+     "anim": []
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       5.0,
+       5.0
+      ],
+      "look": [
+       -1.6,
+       5.0,
+       -6.8
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       -1.6,
+       5.0,
+       3.6
+      ],
+      "look": [
+       -1.6,
+       5.0,
+       -6.8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "हर",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "और उस बोर्ड पे",
+    "*हर लड़के की फोटो* थी।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "props": [
+    {
+     "type": "gossipboard",
+     "at": [
+      -1.6,
+      5.0,
+      -6.85
+     ],
+     "w": 6.0,
+     "cards": [
+      {
+       "name": "बंटी",
+       "label": "रेड फ्लैग",
+       "shirt": "#e8352e",
+       "bg": "#ffd1d1"
+      },
+      {
+       "name": "रोहन",
+       "label": "मम्मा बॉय",
+       "shirt": "#1fbf6a",
+       "hair": "#3b2716",
+       "bg": "#d1ffe0"
+      },
+      {
+       "name": "मोनू",
+       "label": "पिंकू??",
+       "shirt": "#111114",
+       "bg": "#d1e8ff"
+      }
+     ],
+     "anim": [
+      {
+       "do": "pop",
+       "at": "रेड",
+       "i": 0,
+       "dur": 1.0
+      },
+      {
+       "do": "pop",
+       "at": "मम्मा",
+       "i": 1,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       5.0,
+       4.0
+      ],
+      "look": [
+       -1.6,
+       5.0,
+       -6.8
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       -1.6,
+       5.0,
+       4.0
+      ],
+      "look": [
+       -1.6,
+       5.0,
+       -6.8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "रेड फ्लैग",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "रेड",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "मम्मा बॉय",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मम्मा",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बंटी की फोटो के नीचे",
+    "लिखा था *रेड फ्लैग।*",
+    "रोहन के नीचे",
+    "*मम्मा बॉय।*"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      -2.4,
+      0,
+      -1.3
+     ],
+     "face": 25,
+     "expr": "evil",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      },
+      {
+       "do": "laugh",
+       "at": "नंबर",
+       "dur": 1.2
+      }
+     ]
+    },
+    "g1": {
+     "at": [
+      2.4,
+      0,
+      -1.3
+     ],
+     "face": -25,
+     "expr": "smirk",
+     "hold": "paper",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "gossipboard",
+     "at": [
+      -1.6,
+      5.0,
+      -6.85
+     ],
+     "w": 6.0,
+     "cards": [
+      {
+       "name": "बंटी",
+       "label": "रेड फ्लैग",
+       "shirt": "#e8352e",
+       "bg": "#ffd1d1"
+      },
+      {
+       "name": "रोहन",
+       "label": "मम्मा बॉय",
+       "shirt": "#1fbf6a",
+       "hair": "#3b2716",
+       "bg": "#d1ffe0"
+      },
+      {
+       "name": "मोनू",
+       "label": "पिंकू??",
+       "shirt": "#111114",
+       "bg": "#d1e8ff"
+      }
+     ],
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       9.4
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.8
+      ],
+      "fov": 66
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       8.6
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.8
+      ],
+      "fov": 66
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मार्कशीट",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मार्कशीट",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पूरी रात उन्होंने",
+    "एक एक लड़के को *नंबर* दिए।",
+    "*मार्कशीट* की तरह।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "props": [
+    {
+     "type": "gossipboard",
+     "at": [
+      -1.6,
+      5.0,
+      -6.85
+     ],
+     "w": 6.0,
+     "cards": [
+      {
+       "name": "बंटी",
+       "label": "रेड फ्लैग",
+       "shirt": "#e8352e",
+       "bg": "#ffd1d1"
+      },
+      {
+       "name": "रोहन",
+       "label": "मम्मा बॉय",
+       "shirt": "#1fbf6a",
+       "hair": "#3b2716",
+       "bg": "#d1ffe0"
+      },
+      {
+       "name": "मोनू",
+       "label": "पिंकू??",
+       "shirt": "#111114",
+       "bg": "#d1e8ff"
+      }
+     ],
+     "anim": [
+      {
+       "do": "score",
+       "at": "दस",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       5.0,
+       4.0
+      ],
+      "look": [
+       -1.6,
+       5.0,
+       -6.8
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0.3,
+       5.7,
+       -1.6
+      ],
+      "look": [
+       0.3,
+       5.7,
+       -6.8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "stamp",
+     "at": "दस",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.1,
+     "at": "दस",
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "2/10",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "दस+0.2",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मेरी फोटो के नीचे",
+    "लिखा था...",
+    "*दस में से दो!*"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "cast": {
+    "pinku": {
+     "at": [
+      0,
+      0,
+      -1.3
+     ],
+     "face": 0,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "cry",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       8.4
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.3
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       4.9,
+       7.6
+      ],
+      "look": [
+       0,
+       4.1,
+       -1.3
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "लिपस्टिक फैल गई",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लिपस्टिक",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मैं वहीं बैठ के *रो पड़ा।*",
+    "*लिपस्टिक फैल* गई।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "cast": {
+    "pinkuo": {
+     "at": [
+      0,
+      0,
+      -1.3
+     ],
+     "face": 0,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "cry",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       8.0
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.3
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       8.0
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.3
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "दुपट्टा गिरा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दुपट्टा",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "boing",
+     "at": "दुपट्टा",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "*दुपट्टा गिर* गया।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  },
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      0.4,
+      0,
+      -1.3
+     ],
+     "face": -10,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "g1": {
+     "at": [
+      4.6,
+      0,
+      -1.6
+     ],
+     "face": -30,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "सुनाने",
+       "dur": 9
+      }
+     ]
+    },
+    "pinkuo": {
+     "at": [
+      -3.8,
+      0,
+      1.6
+     ],
+     "face": 60,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "cry",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "gossipboard",
+     "at": [
+      -1.6,
+      5.0,
+      -6.85
+     ],
+     "w": 6.0,
+     "cards": [
+      {
+       "name": "बंटी",
+       "label": "रेड फ्लैग",
+       "shirt": "#e8352e",
+       "bg": "#ffd1d1"
+      },
+      {
+       "name": "रोहन",
+       "label": "मम्मा बॉय",
+       "shirt": "#1fbf6a",
+       "hair": "#3b2716",
+       "bg": "#d1ffe0"
+      },
+      {
+       "name": "मोनू",
+       "label": "पिंकू??",
+       "shirt": "#111114",
+       "bg": "#d1e8ff"
+      }
+     ],
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       6.0,
+       10.0
+      ],
+      "look": [
+       0.4,
+       4.2,
+       -2.4
+      ],
+      "fov": 72
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.8,
+       9.4
+      ],
+      "look": [
+       0.4,
+       4.2,
+       -2.4
+      ],
+      "fov": 72
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सुनाने के लिए",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सुनाने",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पिंकी बोली",
+    "हमें पता था पिंकू।",
+    "तुम्हें *सुनाने के लिए* ही तो",
+    "अंदर बुलाया था।"
+   ],
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "wall": "#f7b8d4"
+   }
+  }
+ ]
+}
