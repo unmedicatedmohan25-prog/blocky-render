@@ -143,6 +143,15 @@ Object.assign(PROPS, {
     } };
   },
 
+  // almirah: tall library bookshelf (w, h default 3.4 x 6), books on shelves, faces +z
+  almirah(o = {}) {
+    const g = new THREE.Group(); const W = o.w ?? 3.4, H = o.h ?? 6, wood = M(o.color || '#7a4a26', { roughness: .7 });
+    box(W, H, 1.4, wood, 0, H / 2, 0, g); const cols = ['#e8352e', '#2b7bf0', '#f4c542', '#1fbf6a', '#9b59d0', '#ff8a3d'];
+    for (let r = 0; r < 4; r++) { const y = .5 + r * (H - .8) / 4; box(W - .3, .12, .2, M('#5a3518'), 0, y, .65, g);
+      for (let i = 0; i < 7; i++) box((W - .6) / 7 - .05, .9 - (i % 3) * .12, .5, M(cols[(i + r * 2) % 6], { roughness: .8 }), -W / 2 + .45 + i * (W - .6) / 7, y + .5, .55, g); }
+    return { obj: g };
+  },
+
   phawda() { const g = new THREE.Group(); cyl(.08, .08, 2.4, M('#8a5a2e'), 0, 0, 0, g, 8); const b = box(.9, .7, .08, M('#9aa0aa', { metalness: .6, roughness: .35 }), 0, -1.45, .15, g); b.rotation.x = .5;
     g.rotation.x = Math.PI / 2; const w = new THREE.Group(); w.add(g); return { obj: w, hold: { pos: [0, 0, .3], rot: [-.6, 0, 0] } }; },
 
