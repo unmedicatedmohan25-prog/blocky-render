@@ -1,0 +1,2928 @@
+{
+ "title": "शादी की लाइन",
+ "logline": "One marriage queue in front of a red door. Riya is second; first is picky Pappu bhaiya, 34. Behind the door: the baby line.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 24,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "riya": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#ffd21f",
+   "shirtDesign": "heart",
+   "accent": "#ff3b8b",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "shoes": "#f4f4f4"
+  },
+  "pappu": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "kurta",
+   "accent": "#c8781e",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#f4f4f4",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c",
+   "extras": [
+    "glasses"
+   ],
+   "shoes": "#6b3a1e"
+  },
+  "bf": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "beard": "#1b120c",
+   "shoes": "#ffffff"
+  },
+  "pinki": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#ff5fa2",
+   "shirtDesign": "star",
+   "accent": "#ffffff",
+   "sleeves": "none",
+   "bottom": "skirt",
+   "pants": "#ff5fa2",
+   "hair": "long",
+   "hairColor": "#5a3a1e",
+   "extras": [
+    "shades"
+   ],
+   "shoes": "#ff5fa2"
+  },
+  "m1": {
+   "preset": "lungi_uncle"
+  },
+  "m2": {
+   "preset": "dadi"
+  },
+  "c1a": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#1fbf6a",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff"
+  },
+  "c1b": {
+   "preset": "girl",
+   "skin": "#d9a06a",
+   "shirt": "#9b59d0",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "skirt",
+   "pants": "#2b4fb8",
+   "hair": "pony",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff"
+  },
+  "g1": {
+   "preset": "girl",
+   "skin": "#d9a06a",
+   "shirt": "#e8352e",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#1d1d22",
+   "hair": "pony",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff"
+  },
+  "g2": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#7a7a80",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a3d44",
+   "hair": "bun",
+   "hairColor": "#1b120c",
+   "extras": [
+    "glasses"
+   ],
+   "shoes": "#111111"
+  },
+  "g3": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#1fbfbf",
+   "shirtDesign": "plain",
+   "sleeves": "none",
+   "bottom": "skirt",
+   "pants": "#111111",
+   "hair": "long",
+   "hairColor": "#c8a04a",
+   "extras": [
+    "shades"
+   ],
+   "shoes": "#ffffff"
+  },
+  "aunty": {
+   "preset": "girl",
+   "skin": "#c99266",
+   "shirt": "#9b2a8a",
+   "shirtDesign": "bandhani",
+   "accent": "#ffd21f",
+   "sleeves": "short",
+   "bottom": "ghagra",
+   "pants": "#9b2a8a",
+   "hair": "bun",
+   "hairColor": "#1b120c",
+   "bindi": "#c40018",
+   "extras": [
+    "glasses"
+   ],
+   "shoes": "#6b3a1e"
+  },
+  "gymboy": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#111114",
+   "shirtDesign": "tank",
+   "sleeves": "none",
+   "bottom": "pants",
+   "pants": "#2b2f3a",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#ffffff"
+  }
+ },
+ "shots": [
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -6.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank"
+    },
+    "riya": {
+     "at": [
+      -2.0,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "smile"
+    },
+    "bf": {
+     "at": [
+      2.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "sleepy"
+    },
+    "m1": {
+     "at": [
+      6.4,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "sleepy"
+    },
+    "m2": {
+     "at": [
+      10.6,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank"
+    },
+    "c1a": {
+     "at": [
+      14.8,
+      0,
+      -0.6000000000000001
+     ],
+     "face": 0,
+     "expr": "love",
+     "do": [
+      {
+       "do": "hug",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "c1b": {
+     "at": [
+      14.8,
+      0,
+      3.4
+     ],
+     "face": 180,
+     "expr": "love",
+     "do": [
+      {
+       "do": "hug",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      -10.5,
+      0,
+      1.4
+     ],
+     "yaw": 90,
+     "anim": []
+    },
+    {
+     "type": "cobweb",
+     "follow": "bf",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       13.5,
+       7.32,
+       24.029999999999998
+      ],
+      "look": [
+       -2.0,
+       3.6,
+       1.4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       6.4,
+       6.170000000000001,
+       20.93
+      ],
+      "look": [
+       -6.0,
+       4.0,
+       1.4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "शादी की लाइन",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "एक",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "लाल",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में शादी के लिए",
+    "*एक लाइन* लगती है।",
+    "एक *लाल दरवाज़े* के सामने।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -6.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "अंदर",
+       "dur": 1.0
+      }
+     ]
+    },
+    "riya": {
+     "at": [
+      -2.0,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "start+0.2",
+       "dur": 1.2
+      },
+      {
+       "expr": "angry",
+       "at": "अंदर"
+      }
+     ]
+    },
+    "bf": {
+     "at": [
+      2.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "sleepy"
+    },
+    "m1": {
+     "at": [
+      6.4,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "sleepy"
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      -10.5,
+      0,
+      1.4
+     ],
+     "yaw": 90,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.75,
+       5.55,
+       21.93
+      ],
+      "look": [
+       -6.0,
+       4.0,
+       2.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.8200000000000012,
+       5.24,
+       19.604999999999997
+      ],
+      "look": [
+       -6.0,
+       4.0,
+       2.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पहले आगे वाला",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "शादी",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "stop",
+     "on": "pappu",
+     "at": "अंदर",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "जब तक आगे वाले की",
+    "*शादी नहीं* होती...",
+    "पीछे वाला",
+    "*अंदर नहीं* जा सकता।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "point",
+       "dir": "up",
+       "at": "दूसरे",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.510000000000001,
+       14.620000000000001
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.3549999999999995,
+       13.07
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नंबर 2",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दूसरे",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मैं लाइन में",
+    "*दूसरे नंबर* पे हूँ।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -6.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank"
+    },
+    "riya": {
+     "at": [
+      -2.0,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "smile"
+    },
+    "bf": {
+     "at": [
+      2.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "sleepy"
+    },
+    "m1": {
+     "at": [
+      6.4,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "sleepy"
+    },
+    "m2": {
+     "at": [
+      10.6,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank"
+    },
+    "c1a": {
+     "at": [
+      14.8,
+      0,
+      -0.6000000000000001
+     ],
+     "face": 0,
+     "expr": "love",
+     "do": [
+      {
+       "do": "hug",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "c1b": {
+     "at": [
+      14.8,
+      0,
+      3.4
+     ],
+     "face": 180,
+     "expr": "love",
+     "do": [
+      {
+       "do": "hug",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      -10.5,
+      0,
+      1.4
+     ],
+     "yaw": 90,
+     "anim": []
+    },
+    {
+     "type": "cobweb",
+     "follow": "bf",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.2,
+       5.55,
+       17.83
+      ],
+      "look": [
+       2.0,
+       4.0,
+       1.4
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       8.9,
+       5.55,
+       17.83
+      ],
+      "look": [
+       12.0,
+       4.0,
+       1.4
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पूरा मोहल्ला",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पूरा",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मेरे पीछे *पूरा मोहल्ला।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "c1a": {
+     "at": [
+      -2.0,
+      0,
+      1.6
+     ],
+     "face": 90,
+     "expr": "love",
+     "do": [
+      {
+       "do": "hug",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "c1b": {
+     "at": [
+      2.0,
+      0,
+      1.6
+     ],
+     "face": -90,
+     "expr": "love",
+     "do": [
+      {
+       "do": "hug",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       24.571000000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.0075,
+       22.556000000000004
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "c1a",
+     "at": "कपल्स",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "icon": "heart",
+     "on": "c1b",
+     "at": "रोमांस",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "लाइन में रोमांस",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "रोमांस",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पीछे वाले *कपल्स* तो",
+    "लाइन में ही *रोमांस*",
+    "शुरू कर चुके हैं।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "proud",
+       "at": "पप्पू"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      -5.5,
+      0,
+      -2.0
+     ],
+     "yaw": 30,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.32999999999999996,
+       4.4,
+       15.725
+      ],
+      "look": [
+       -0.6,
+       4.4,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.32999999999999996,
+       4.244999999999999,
+       14.020000000000001
+      ],
+      "look": [
+       -0.6,
+       4.4,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पप्पू भैया",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पप्पू",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "उम्र 34",
+      "style": "banner",
+      "bg": "#111",
+      "color": "#ffd21f",
+      "size": 56
+     },
+     "at": "उम्र",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "stamp",
+     "at": "उम्र",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "और पहले नंबर पे?",
+    "*पप्पू भैया।*",
+    "*उम्र चौंतीस।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "disgust",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "पसंद",
+       "dur": 1.2
+      }
+     ]
+    },
+    "riya": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -30,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "पसंद",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       25.578500000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.0075,
+       23.563500000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पसंद ही नहीं!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पसंद",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पप्पू भैया को",
+    "कोई लड़की *पसंद ही नहीं* आती।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 40,
+     "expr": "disgust",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "start+0.2",
+       "dur": 0.8
+      }
+     ]
+    },
+    "g1": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "start",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       25.578500000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.209,
+       25.578500000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "cross",
+     "on": "pappu",
+     "at": "start+0.3",
+     "dur": 0.8,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "ज़्यादा हँसी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ज़्यादा",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "एक लड़की *ज़्यादा हँसती* थी।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 40,
+     "expr": "disgust",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "start+0.2",
+       "dur": 0.8
+      }
+     ]
+    },
+    "g2": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "blank",
+     "do": []
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       25.578500000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.209,
+       25.578500000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "cross",
+     "on": "pappu",
+     "at": "start+0.2",
+     "dur": 0.7,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "कम हँसी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कम",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "एक *कम हँसती* थी।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 40,
+     "expr": "disgust",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "start+0.2",
+       "dur": 0.8
+      }
+     ]
+    },
+    "g3": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "cool",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       25.578500000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.209,
+       25.578500000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "cross",
+     "on": "pappu",
+     "at": "फॉलोअर",
+     "dur": 0.8,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "फॉलोअर ज़्यादा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "फॉलोअर",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "एक के इंस्टा पे",
+    "*फॉलोअर ज़्यादा* थे।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 25,
+     "expr": "tearsmile"
+    },
+    "bf": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -25,
+     "expr": "sleepy"
+    }
+   },
+   "props": [
+    {
+     "type": "cobweb",
+     "follow": "bf",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       24.571000000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.812,
+       4.8045,
+       21.548500000000004
+      ],
+      "look": [
+       0.8,
+       4.2,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "5 साल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पाँच",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "zzz",
+     "on": "bf",
+     "at": "पीछे",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "लिटरली",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लिटरली",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मेरा बॉयफ्रेंड",
+    "*पाँच साल* से",
+    "मेरे पीछे खड़ा है।",
+    "*लिटरली।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "flex",
+       "at": "लड़की",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.510000000000001,
+       14.620000000000001
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.3549999999999995,
+       13.07
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "मिशन पप्पू",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लड़की",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "riser",
+     "at": "start",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "तो मैंने खुद",
+    "पप्पू भैया के लिए",
+    "*लड़की ढूँढनी* शुरू की।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "sus",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.510000000000001,
+       12.45
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.510000000000001,
+       12.45
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "start+0.1",
+     "dur": 0.6,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*डेटिंग ऐप।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "aunty": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "happy",
+     "hold": "photo",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.510000000000001,
+       12.45
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.510000000000001,
+       12.45
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*रिश्ते वाली आंटी।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "ghat",
+   "setOpts": {},
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "pose",
+       "at": "start",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.4,
+       13.07
+      ],
+      "look": [
+       0,
+       4.4,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.4,
+       13.07
+      ],
+      "look": [
+       0,
+       4.4,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "start",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*मंदिर।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "riya": {
+     "at": [
+      -2.0,
+      0,
+      2.0
+     ],
+     "face": 30,
+     "expr": "sus"
+    },
+    "gymboy": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -30,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "flex",
+       "at": "start",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       22.556000000000004
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.209,
+       22.556000000000004
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*जिम।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "pinki": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "pose",
+       "at": "पिंकी",
+       "dur": 1.4
+      },
+      {
+       "expr": "disgust",
+       "at": "नखरे"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "aura",
+     "follow": "pinki",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ff5fb4"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.510000000000001,
+       14.620000000000001
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.3549999999999995,
+       13.07
+      ],
+      "look": [
+       0,
+       4.2,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पिंकी!",
+      "style": "banner",
+      "bg": "#ff5fb4",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "पिंकी",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "sparkle",
+     "at": "पिंकी",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "नखरे 100%",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "नखरे",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और फिर मिली...",
+    "*पिंकी!*",
+    "जो पप्पू भैया से भी",
+    "ज़्यादा *नखरे* वाली थी।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 40,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "start",
+       "dur": 1.0
+      }
+     ]
+    },
+    "pinki": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "start+0.1",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       24.571000000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.209,
+       24.571000000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "pappu",
+     "at": "लड़े",
+     "dur": 0.8,
+     "gain": 0.6
+    },
+    {
+     "icon": "anger",
+     "on": "pinki",
+     "at": "लड़े",
+     "dur": 0.8,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पहले दोनों *लड़े।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 40,
+     "expr": "angry",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    },
+    "pinki": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "angry",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       24.571000000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.209,
+       24.571000000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "ब्लॉक",
+      "style": "banner",
+      "bg": "#c4142a",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "ब्लॉक",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "stop",
+     "on": "pinki",
+     "at": "ब्लॉक",
+     "dur": 0.9,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "फिर एक दूसरे को *ब्लॉक* किया।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 40,
+     "expr": "love",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    },
+    "pinki": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "love",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 40
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.209,
+       24.571000000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.209,
+       24.571000000000005
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "अनब्लॉक",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अनब्लॉक",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "heart",
+     "on": "pappu",
+     "at": "अनब्लॉक",
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "icon": "heart",
+     "on": "pinki",
+     "at": "अनब्लॉक",
+     "dur": 0.9,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "फिर *अनब्लॉक* किया।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -4.0,
+      0,
+      -0.40000000000000013
+     ],
+     "face": -90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -11.5,
+        0,
+        -0.40000000000000013
+       ],
+       "at": "दरवाज़े",
+       "dur": 1.2,
+       "face": -90
+      },
+      {
+       "do": "hide",
+       "at": "दरवाज़े+1.2"
+      }
+     ]
+    },
+    "pinki": {
+     "at": [
+      -4.0,
+      0,
+      3.6
+     ],
+     "face": -90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -11.5,
+        0,
+        3.6
+       ],
+       "at": "दरवाज़े+0.1",
+       "dur": 1.2,
+       "face": -90
+      },
+      {
+       "do": "hide",
+       "at": "दरवाज़े+1.3"
+      }
+     ]
+    },
+    "riya": {
+     "at": [
+      3.0,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "दरवाज़े",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      -10.5,
+      0,
+      1.4
+     ],
+     "yaw": 90,
+     "anim": [
+      {
+       "do": "open",
+       "at": "पप्पू",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.85,
+       6.170000000000001,
+       22.479999999999997
+      ],
+      "look": [
+       -5.0,
+       4.0,
+       1.4
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       4.85,
+       5.86,
+       20.31
+      ],
+      "look": [
+       -6.0,
+       4.0,
+       1.4
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "शादी!",
+      "style": "banner",
+      "bg": "#ffd21f",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दरवाज़े",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "applause",
+     "at": "दरवाज़े",
+     "gain": 0.35
+    },
+    {
+     "sfx": "sparkle",
+     "at": "दरवाज़े",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "और एक हफ्ते में",
+    "पप्पू भैया",
+    "*दरवाज़े के अंदर!*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      3.2,
+      0,
+      -0.40000000000000013
+     ],
+     "face": -90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -6.4,
+        0,
+        -0.40000000000000013
+       ],
+       "at": "start",
+       "dur": 1.1,
+       "face": -90
+      }
+     ]
+    },
+    "bf": {
+     "at": [
+      7.2,
+      0,
+      3.6
+     ],
+     "face": -90,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -6.4,
+        0,
+        3.6
+       ],
+       "at": "हाथ",
+       "dur": 1.1,
+       "face": -90
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      -10.5,
+      0,
+      1.4
+     ],
+     "yaw": 90,
+     "anim": [
+      {
+       "do": "open",
+       "at": "दरवाज़ा",
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "type": "cobweb",
+     "follow": "bf",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6500000000000004,
+       6.170000000000001,
+       22.479999999999997
+      ],
+      "look": [
+       -3.0,
+       4.0,
+       1.4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0.75,
+       5.86,
+       19.38
+      ],
+      "look": [
+       -7.0,
+       4.0,
+       1.4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "भागी!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "भागी",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": "start",
+     "gain": 0.4
+    },
+    {
+     "sfx": "ding",
+     "at": "दरवाज़ा",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*मैं भागी।*",
+    "बॉयफ्रेंड का *हाथ पकड़ा।*",
+    "*दरवाज़ा खोला।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "mood": "vivid",
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank"
+    },
+    "pinki": {
+     "at": [
+      -2.2,
+      0,
+      -2.6
+     ],
+     "face": -90,
+     "expr": "cool"
+    },
+    "m1": {
+     "at": [
+      2.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "sleepy"
+    },
+    "c1a": {
+     "at": [
+      6.4,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "love"
+    },
+    "m2": {
+     "at": [
+      10.6,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank"
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "kind": "baby",
+     "at": [
+      -7.0,
+      0,
+      0.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "stroller",
+     "at": [
+      0.0,
+      0,
+      3.6
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "stroller",
+     "at": [
+      4.2,
+      0,
+      3.6
+     ],
+     "yaw": 90,
+     "color": "#6ec3ff"
+    },
+    {
+     "type": "crib",
+     "at": [
+      8.4,
+      0,
+      4.0
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.9449999999999998,
+       10.173499999999999,
+       23.8985
+      ],
+      "look": [
+       1.0,
+       3.4,
+       2.4
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       -1.9449999999999998,
+       9.584499999999998,
+       22.426
+      ],
+      "look": [
+       1.0,
+       3.4,
+       2.4
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "एक और लाइन!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "एक",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "impact",
+     "at": "एक",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "और अंदर",
+    "*एक और लाइन* थी।"
+   ],
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank"
+    },
+    "pinki": {
+     "at": [
+      -2.2,
+      0,
+      -2.6
+     ],
+     "face": -90,
+     "expr": "cool"
+    },
+    "m1": {
+     "at": [
+      2.2,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "sleepy"
+    },
+    "c1a": {
+     "at": [
+      6.4,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "love"
+    },
+    "m2": {
+     "at": [
+      10.6,
+      0,
+      1.4
+     ],
+     "face": -90,
+     "expr": "blank"
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "kind": "baby",
+     "at": [
+      -7.0,
+      0,
+      0.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "stroller",
+     "at": [
+      0.0,
+      0,
+      3.6
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "stroller",
+     "at": [
+      4.2,
+      0,
+      3.6
+     ],
+     "yaw": 90,
+     "color": "#6ec3ff"
+    },
+    {
+     "type": "crib",
+     "at": [
+      8.4,
+      0,
+      4.0
+     ],
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       15.5,
+       6.699999999999999,
+       19.6
+      ],
+      "look": [
+       0.0,
+       3.6,
+       1.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       15.5,
+       6.699999999999999,
+       19.6
+      ],
+      "look": [
+       0.0,
+       3.6,
+       1.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बच्चे वाली लाइन",
+      "style": "banner",
+      "bg": "#6ec3ff",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "start+0.05",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*बच्चे वाली लाइन।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "pappu": {
+     "at": [
+      -1.0,
+      0,
+      1.6
+     ],
+     "face": 15,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "smirk",
+       "at": "पप्पू"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "kind": "baby",
+     "at": [
+      -5.5,
+      0,
+      -2.0
+     ],
+     "yaw": 35
+    },
+    {
+     "type": "stroller",
+     "at": [
+      2.8,
+      0,
+      2.2
+     ],
+     "yaw": 70
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.9500000000000001,
+       4.510000000000001,
+       15.725
+      ],
+      "look": [
+       -0.6,
+       4.2,
+       1.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.9500000000000001,
+       4.3549999999999995,
+       14.020000000000001
+      ],
+      "look": [
+       -0.6,
+       4.2,
+       1.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "फिर से पप्पू",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पप्पू",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "boing",
+     "at": "पप्पू",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "और पहले नंबर पे",
+    "फिर से...",
+    "*पप्पू भैया।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  }
+ ]
+}
