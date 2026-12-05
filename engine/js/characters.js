@@ -37,6 +37,7 @@ function shirtMaterial(design, main, accent) {
     const A = accent || '#ffffff';
     switch (kind) {
       case 'stripe': g.fillStyle = A; g.fillRect(0, 96, w, 44); break;
+      case 'abs': g.strokeStyle = A; g.lineWidth = 9; g.beginPath(); g.moveTo(40, 70); g.quadraticCurveTo(w / 2 - 20, 110, w / 2, 76); g.quadraticCurveTo(w / 2 + 20, 110, w - 40, 70); g.stroke(); g.fillStyle = A; for (let r = 0; r < 3; r++) for (const s of [-1, 1]) { const x = w / 2 + s * 34 - 26, y = 128 + r * 40; g.globalAlpha = .55; g.beginPath(); g.roundRect(x, y, 52, 32, 10); g.fill(); } g.globalAlpha = 1; g.fillRect(w / 2 - 3, 122, 6, 128); break;
       case 'stripes': g.fillStyle = A; for (let y = 20; y < h; y += 56) g.fillRect(0, y, w, 24); break;
       case 'number': g.fillStyle = A; g.font = "900 150px 'BS Black'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(arg || '7', w / 2, h / 2 + 8); break;
       case 'letter': g.fillStyle = A; g.beginPath(); g.arc(w / 2, h / 2 - 10, 62, 0, 7); g.fill(); g.fillStyle = main; g.font = "900 84px 'BS Black'"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((arg || 'A').slice(0, 2), w / 2, h / 2 - 4); break;
