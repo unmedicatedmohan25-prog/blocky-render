@@ -28,7 +28,10 @@ function heartPath(g, x, y, s) { g.beginPath(); g.moveTo(x, y + .42 * s); g.bezi
 const HEART_TEX = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); heartPath(g, w / 2, h / 2 + 8, 230); g.fillStyle = '#ff2d55'; g.fill(); g.lineWidth = 12; g.strokeStyle = '#141414'; g.lineJoin = 'round'; g.stroke(); });
 
 // ---------- crayon drawings (canvas): a shaky double stroke so it reads as crayon
-function jit(n) { return (Math.random() - .5) * n; }
+let _seed = 1; const rnd = () => { _seed = (_seed * 16807) % 2147483647; return _seed / 2147483647; };
+function jit(n) { return (rnd() - .5) * n; }
+const hashPh = o => { const s = JSON.stringify([o.at, o.spot, o.kind, o.follow, o.type]); let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return (h % 6000) / 1000; };
+
 function crayon(g, fn, color, lw) { for (let k = 0; k < 2; k++) { g.save(); g.translate(jit(4), jit(4)); g.globalAlpha = k ? .65 : 1; g.strokeStyle = color; g.lineWidth = lw; g.lineCap = g.lineJoin = 'round'; g.beginPath(); fn(g); g.stroke(); g.restore(); } }
 function fillC(g, fn, color) { g.save(); g.fillStyle = color; g.globalAlpha = .88; g.beginPath(); fn(g); g.fill(); g.restore(); }
 const DRAW = {
@@ -71,7 +74,7 @@ const DRAW = {
 };
 function drawingCanvas(kind, sticker, paper) {
   return canvasTex(512, 512, (g, w, h) => {
-    g.clearRect(0, 0, w, h);
+    _seed = 12345 + kind.length * 97; g.clearRect(0, 0, w, h);
     const c1 = document.createElement('canvas'); c1.width = w; c1.height = h; const g1 = c1.getContext('2d');
     (DRAW[kind] || DRAW.flower)(g1, w, h);
     if (paper) { g.fillStyle = '#fffdf6'; g.fillRect(8, 8, w - 16, h - 16); g.strokeStyle = '#d9d2c0'; g.lineWidth = 6; g.strokeRect(8, 8, w - 16, h - 16); g.drawImage(c1, 0, 0); return; }
@@ -92,11 +95,10 @@ Object.assign(PROPS, {
     // head: ink ring + white face disc + 3 hairs + eyes (no mouth)
     const head = new THREE.Group(); head.position.set(0, 5.25, 0); body.add(head);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(.92, R, 10, 40), ink); head.add(ring);
-    const face = new THREE.Mesh(new THREE.CircleGeometry(.9, 40), M('#fffdf6', { roughness: 1 })); face.position.z = -.01; head.add(face);
-    const back = face.clone(); back.rotation.y = Math.PI; back.position.z = -.03; head.add(back);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(.9, 40), new THREE.MeshStandardMaterial({ color: '#fffdf6', roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 })); face.position.z = -.04; head.add(face);
     for (const [x, a] of [[-.32, .35], [0, 0], [.32, -.35]]) { const top = [x, .9, 0], tip = [x - Math.sin(a) * .65, .9 + Math.cos(a) * .65, 0]; seg(top, tip, .07, ink, head); }
     const look = { front: 0, left: -.3, right: .3 }[o.eyes || 'front'] ?? 0;
-    for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10), ink); e.scale.z = .4; e.position.set(s * .3 + look, .12, .05); head.add(e); }
+    for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 10), ink); e.scale.z = .5; e.position.set(s * .3 + look, .12, .08); head.add(e); }
     // arms (pivot at shoulders) and legs (pivot at hip)
     const limb = (x, y, len, ang) => { const p = new THREE.Group(); p.position.set(x, y, 0); body.add(p); seg([0, 0, 0], [0, -len, 0], R, ink, p); p.rotation.z = ang; return p; };
     const aL = limb(-.05, 3.9, 1.7, -1.05), aR = limb(.05, 3.9, 1.7, 1.05), lL = limb(0, 2.3, 2.3, -.35), lR = limb(0, 2.3, 2.3, .35);
@@ -104,7 +106,7 @@ Object.assign(PROPS, {
     // the heart "as big as the page"
     const heart = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshStandardMaterial({ map: HEART_TEX, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .7, emissive: '#ff2d55', emissiveIntensity: .15 }));
     heart.position.set(0, 3.2, .2); body.add(heart);
-    const S = o.scale ?? 1, HS = o.heartSize ?? 1.9, ph = o.phase ?? Math.random() * 6;
+    const S = o.scale ?? 1, HS = o.heartSize ?? 1.9, ph = o.phase ?? hashPh(o);
     return { obj: g, update(t, an = []) {
       let sc = 1, walk = 0, wave = 0, lean = 0, hs = o.heart ? HS : 0, beat = 0, draw = 0, hidden = false;
       for (const a of an) {
@@ -115,18 +117,18 @@ Object.assign(PROPS, {
         if (a.n === 'wave' && on) wave = Math.min(1, (t - a.t0) / .25, (a.t0 + a.dur - t) / .25);
         if (a.n === 'draw' && on) draw = Math.min(1, (t - a.t0) / .25, (a.t0 + a.dur - t) / .25);
         if (a.n === 'lean' && t >= a.t0) lean = (p.amt ?? .45) * Math.sin(Math.PI * u);
-        if (a.n === 'heart' && t >= a.t0) { hs = Math.max(hs, HS * elastic(u)); beat = Math.abs(Math.sin((t - a.t0) * 7)) * (o.beat === false ? 0 : 1); }
+        if (a.n === 'heart' && t >= a.t0) { hs = Math.max(hs, HS * elastic(u)); beat = Math.max(0, Math.sin((t - a.t0) * 3.2)) * (o.beat === false ? 0 : 1); }
       }
-      if (hs > 0 && !an.some(a => a.n === 'heart')) beat = Math.abs(Math.sin(t * 6 + ph)) * .5;
-      const sw = Math.sin(t * 9 + ph);
-      body.position.y = walk ? Math.abs(sw) * .25 : .06 * Math.sin(t * 2.2 + ph);
+      if (hs > 0 && !an.some(a => a.n === 'heart')) beat = Math.max(0, Math.sin(t * 3 + ph)) * .5;
+      const sw = Math.sin(t * 6 + ph);
+      body.position.y = walk ? Math.abs(sw) * .18 : .04 * Math.sin(t * 1.4 + ph);
       lL.rotation.z = -.35 + walk * .45 * sw; lR.rotation.z = .35 - walk * .45 * sw;
-      aL.rotation.z = -1.05 + .08 * Math.sin(t * 2 + ph) - walk * .3 * sw;
-      aR.rotation.z = 1.05 + .08 * Math.sin(t * 2 + ph + 1) + walk * .3 * sw;
-      if (wave) aR.rotation.z = 1.05 + wave * (1.7 + .35 * Math.sin(t * 14));
-      if (draw) { aR.rotation.z = 1.05 + draw * .9 + .18 * Math.sin(t * 13); aR.rotation.x = -draw * (.9 + .15 * Math.cos(t * 13)); } else aR.rotation.x = 0;
-      body.rotation.x = lean; head.rotation.z = .05 * Math.sin(t * 1.7 + ph);
-      heart.visible = hs > .02; heart.scale.setScalar(Math.max(.001, hs * (1 + .08 * beat)));
+      aL.rotation.z = -1.05 + .035 * Math.sin(t * 1.2 + ph) - walk * .3 * sw;
+      aR.rotation.z = 1.05 + .035 * Math.sin(t * 1.2 + ph + 1) + walk * .3 * sw;
+      if (wave) aR.rotation.z = 1.05 + wave * (1.7 + .22 * Math.sin(t * 6));
+      if (draw) { aR.rotation.z = 1.05 + draw * .9 + .1 * Math.sin(t * 4.5); aR.rotation.x = -draw * (.9 + .08 * Math.cos(t * 4.5)); } else aR.rotation.x = 0;
+      body.rotation.x = lean; head.rotation.z = .025 * Math.sin(t * 1.1 + ph);
+      heart.visible = hs > .02; heart.scale.setScalar(Math.max(.001, hs * (1 + .04 * beat)));
       heart.position.y = 3.2 + .1 * (hs - 1);
       g.scale.setScalar(Math.max(.001, S * sc)); g.visible = !hidden && sc > .01;
     } };
@@ -136,7 +138,7 @@ Object.assign(PROPS, {
     const g = new THREE.Group(), inner = new THREE.Group(); g.add(inner); const W = o.w ?? 5;
     const m = new THREE.MeshStandardMaterial({ map: drawingCanvas(o.kind, !o.paper, o.paper), transparent: true, alphaTest: .35, side: THREE.DoubleSide, roughness: .85 });
     const p = mesh(new THREE.PlaneGeometry(W, W), m, true, false); p.position.y = W / 2; inner.add(p);
-    const ph = o.phase ?? Math.random() * 6, S = o.scale ?? 1;
+    const ph = o.phase ?? hashPh(o), S = o.scale ?? 1;
     return { obj: g, update(t, an = []) {
       let sc = 1, spin = 0, hidden = false;
       for (const a of an) { const u = clamp01((t - a.t0) / (a.dur || .6));

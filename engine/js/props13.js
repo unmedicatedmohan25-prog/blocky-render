@@ -9,6 +9,8 @@ import { M, cyl, sph } from './util.js';
 const clamp01 = x => Math.min(1, Math.max(0, x));
 const elastic = u => u >= 1 ? 1 : 1 - Math.pow(2, -9 * u) * Math.cos(u * 11);
 const _v = new THREE.Vector3();
+const hashPh = o => { const s = JSON.stringify([o.at, o.spot, o.kind, o.follow, o.type]); let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return (h % 6000) / 1000; };
+
 
 Object.assign(PROPS, {
   redflag(o = {}) {
@@ -19,7 +21,7 @@ Object.assign(PROPS, {
     const base = geo.attributes.position.array.slice();
     const cloth = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: o.color || '#ff1a1a', emissive: '#ff0000', emissiveIntensity: .25, roughness: .7, side: THREE.DoubleSide }));
     cloth.position.set(.04, 1.5, 0); inner.add(cloth);
-    const S = o.scale ?? 1, lift = o.lift ?? 1.55, ph = o.phase ?? Math.random() * 6;
+    const S = o.scale ?? 1, lift = o.lift ?? 1.55, ph = o.phase ?? hashPh(o);
     return { obj: g, update(t, an = [], sh) {
       const P = geo.attributes.position;
       for (let i = 0; i < P.count; i++) { const x = base[i * 3]; P.array[i * 3 + 2] = Math.sin(x * 4.2 - t * 9 + ph) * .14 * x; P.array[i * 3 + 1] = base[i * 3 + 1] - .05 * x * x; }
