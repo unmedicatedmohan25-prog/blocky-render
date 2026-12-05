@@ -49,15 +49,15 @@ function door(g, x, z, ry, col, w = 2.6, h = 5.2, label) {
 Object.assign(SETS, {
   school(opts = {}) {
     if (opts.gym) return gym(opts);
-    const g = new THREE.Group(); const W = 16, H = 8, z0 = -34, z1 = 10;
+    const g = new THREE.Group(); const W = 16, H = 8, z0 = -34, z1 = 36;   // long front so pulled-back cameras stay inside
     plane(g, W, z1 - z0, M('#ffffff', { map: rep(tiles('#f3ead2', '#e4dcc2'), 8, 22), roughness: .6 }), 0, 0, (z0 + z1) / 2, 0, -Math.PI / 2);
     const up = M(opts.wall || '#f4dcb8', { roughness: .9 });
     for (const s of [-1, 1]) { plane(g, z1 - z0, H, up, s * W / 2, H / 2, (z0 + z1) / 2, -s * Math.PI / 2); box(.2, .25, z1 - z0, M('#e2c9a0'), s * (W / 2 - .1), 6.0, (z0 + z1) / 2, g); }
     plane(g, W, H, up, 0, H / 2, z0);
     const ce = plane(g, W, z1 - z0, M('#f2efe8'), 0, H, (z0 + z1) / 2, 0, Math.PI / 2);
-    panels(g, [0], [-28, -20, -12, -4, 4], H - .05);
-    lockerRow(g, -W / 2 + .5, -30, 8, Math.PI / 2, opts.locker || '#4fd3c4');
-    lockerRow(g, W / 2 - .5, -30, 8, -Math.PI / 2, opts.locker || '#4fd3c4');
+    panels(g, [0], [-28, -20, -12, -4, 4, 12, 20, 28], H - .05);
+    lockerRow(g, -W / 2 + .5, -30, 30, Math.PI / 2, opts.locker || '#4fd3c4');
+    lockerRow(g, W / 2 - .5, -30, 30, -Math.PI / 2, opts.locker || '#4fd3c4');
     door(g, 0, z0 + .15, 0, '#e2262e', 2.6, 5.2, opts.doorLabel);
     const L1 = new THREE.PointLight('#fff4e0', 30, 40, 1.3); L1.position.set(0, 7, 2); g.add(L1);
     const L2 = new THREE.PointLight('#fff4e0', 26, 40, 1.3); L2.position.set(0, 7, -16); g.add(L2);
@@ -69,7 +69,7 @@ Object.assign(SETS, {
   hospital(opts = {}) {
     const g = new THREE.Group(); const W = 14, H = 8;
     if (opts.ward) {
-      const D = 16, zb = -7;
+      const D = 30, zb = -7;
       plane(g, W + 4, D + 6, M('#ffffff', { map: rep(tiles('#eef3f2', '#dfe9e7'), 6, 7), roughness: .6 }), 0, 0, zb + (D + 6) / 2, 0, -Math.PI / 2);
       const wm = M(opts.wall || '#bfe6dc', { roughness: .9 }), lo = M('#e9f5f1', { roughness: .9 });
       const wall = (w, x, z, ry) => { plane(g, w, H - 2, wm, x, 2 + (H - 2) / 2, z, ry); plane(g, w, 2, lo, x, 1, z, ry); };
@@ -83,16 +83,16 @@ Object.assign(SETS, {
       const spots = { bed: { pos: [0, 0, -1.5], yaw: 0, bed: 2.35 }, bedside: { pos: [3.6, 0, .4], yaw: -90 }, bedsideL: { pos: [-3.6, 0, .4], yaw: 90 }, center: { pos: [0, 0, 4] }, door: { pos: [5, 0, 5] } };
       return { group: g, interior: true, spots, setMood() { } };
     }
-    const z0 = -30, z1 = 10;
+    const z0 = -30, z1 = 36;
     plane(g, W, z1 - z0, M('#ffffff', { map: rep(tiles('#f4f7f6', '#e3ecea'), 7, 20), roughness: .45 }), 0, 0, (z0 + z1) / 2, 0, -Math.PI / 2);
     const wm = M(opts.wall || '#a9dccf', { roughness: .9 }), lo = M('#e6f4f0', { roughness: .9 });
     for (const s of [-1, 1]) { plane(g, z1 - z0, H - 2.4, wm, s * W / 2, 2.4 + (H - 2.4) / 2, (z0 + z1) / 2, -s * Math.PI / 2); plane(g, z1 - z0, 2.4, lo, s * W / 2, 1.2, (z0 + z1) / 2, -s * Math.PI / 2);
       box(.25, .14, z1 - z0, M('#c9a06a'), s * (W / 2 - .2), 2.6, (z0 + z1) / 2, g);           // handrail
-      for (const z of [-24, -14, -4]) { const d = door(g, s * (W / 2 - .12), z, -s * Math.PI / 2, '#ffffff', 1.5, 5.0); d.scale.set(1, 1, 1); } }
+      for (const z of [-24, -14, -4, 14, 24]) { const d = door(g, s * (W / 2 - .12), z, -s * Math.PI / 2, '#ffffff', 1.5, 5.0); d.scale.set(1, 1, 1); } }
     plane(g, W, H, wm, 0, H / 2, z0);
     door(g, 0, z0 + .15, 0, '#e2262e', 2.0, 5.0);
     plane(g, W, z1 - z0, M('#f2efe8'), 0, H, (z0 + z1) / 2, 0, Math.PI / 2);
-    panels(g, [0], [-26, -18, -10, -2, 6], H - .05);
+    panels(g, [0], [-26, -18, -10, -2, 6, 14, 22, 30], H - .05);
     // waiting bench on the left wall
     if (opts.bench !== false) { const bm = M('#5a7fa8', { roughness: .5 }), mm = M('#9aa3ad', { metalness: .6, roughness: .35 });
       box(1.4, .2, 5.6, bm, -5.9, 1.2, .3, g); box(.2, 1.3, 5.6, bm, -6.6, 2.0, .3, g); for (const z of [-2.2, 2.8]) box(.12, 1.2, .12, mm, -5.9, .6, z, g); }
@@ -104,7 +104,7 @@ Object.assign(SETS, {
 });
 
 function gym(opts) {
-  const g = new THREE.Group(); const W = 22, D = 22, H = 10, zb = -10;
+  const g = new THREE.Group(); const W = 22, D = 40, H = 10, zb = -10;
   plane(g, W, D + 4, M('#ffffff', { map: rep(planks(), 4, 4), roughness: .5 }), 0, 0, zb + (D + 4) / 2, 0, -Math.PI / 2);
   // court lines
   for (const [w, d, x, z] of [[W - 2, .12, 0, -1], [.12, 14, -6, 1], [.12, 14, 6, 1]]) box(w, .02, d, M('#ffffff'), x, .015, z, g);
