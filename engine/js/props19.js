@@ -63,10 +63,10 @@ Object.assign(PROPS, {
 
   thermometer(o = {}) {
     const g = new THREE.Group(); const S = o.scale ?? 1; const inner = new THREE.Group(); inner.scale.setScalar(S); g.add(inner);
-    const glass = new THREE.MeshStandardMaterial({ color: '#e8f4ff', transparent: true, opacity: .55, roughness: .1 });
-    cyl(.16, .16, 1.8, glass, 0, 0, 0, inner, 14); sph(.24, M('#e1262c', { roughness: .3 }), 0, -.95, 0, inner, 12);
-    cyl(.07, .07, 1.1, M('#e1262c', { roughness: .3 }), 0, -.35, 0, inner, 8);
-    for (let i = 0; i < 9; i++) box(.12, .02, .02, M('#111'), .1, -.2 + i * .12, .14, inner);
+    const glass = M('#f4f8ff', { roughness: .15, emissive: '#ffffff', emissiveIntensity: .25 });
+    cyl(.18, .18, 1.8, glass, 0, 0, 0, inner, 14); sph(.28, M('#e1262c', { roughness: .3 }), 0, -.95, 0, inner, 12); sph(.18, glass, 0, .9, 0, inner, 10);
+    box(.09, 1.2, .06, M('#e1262c', { roughness: .3 }), 0, -.3, .16, inner);
+    for (let i = 0; i < 9; i++) box(.1, .025, .02, M('#e1262c'), .12, -.2 + i * .12, .17, inner);
     inner.rotation.x = Math.PI / 2;
     return { obj: g, hold: { pos: [0, 0, .25 + .9 * S], rot: [0, 0, 0] } };
   },
