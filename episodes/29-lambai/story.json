@@ -1,0 +1,1573 @@
+{
+ "title": "लंबाई",
+ "logline": "Pick-your-height hide and seek: Bunty goes 1 ft, Pinki 7 ft — and Golu hides in the bear mascot, in just his chaddi.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 29,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "monu": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#e8352e",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b3a6b",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#111111"
+  },
+  "bunty": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#e8352e",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b3a6b",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#111111"
+  },
+  "pinki": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#e8352e",
+   "sleeves": "short",
+   "bottom": "skirt",
+   "pants": "#2b3a6b",
+   "hair": "pony",
+   "hairColor": "#1b120c",
+   "shoes": "#111111"
+  },
+  "principal": {
+   "preset": "teacher",
+   "skin": "#c98d5e",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#1f2b5a",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#2c2c34",
+   "hair": "bald",
+   "mooch": "#e8e8e8",
+   "extras": [
+    "glasses"
+   ],
+   "shoes": "#111111"
+  },
+  "bhalu": {
+   "preset": "boy",
+   "skin": "#e2b48a",
+   "shirt": "#8a5a2e",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#8a5a2e",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#5a3518"
+  },
+  "goluc": {
+   "preset": "boy",
+   "skin": "#e2b48a",
+   "shirt": "#e2b48a",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "shorts",
+   "pants": "#ff5fa2",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#e2b48a",
+   "extras": [
+    "blush"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "set": "school",
+   "cast": {
+    "monu": {
+     "at": [
+      -2.4,
+      0,
+      0.2
+     ],
+     "face": 150,
+     "expr": "smile"
+    },
+    "pinki": {
+     "at": [
+      2.4,
+      0,
+      0.2
+     ],
+     "face": 210,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "heightboard",
+     "at": [
+      0,
+      4.6,
+      -3.0
+     ],
+     "w": 3.2
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       16.0
+      ],
+      "look": [
+       0,
+       4.6,
+       -1.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       14.5
+      ],
+      "look": [
+       0,
+       4.6,
+       -1.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "अपनी लंबाई चुनो",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लंबाई",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में हर सुबह",
+    "तुम अपनी *लंबाई*",
+    "खुद चुनते हो।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "school",
+   "cast": {},
+   "props": [
+    {
+     "type": "heightboard",
+     "at": [
+      0,
+      4.6,
+      -3.0
+     ],
+     "w": 3.2
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       5.0
+      ],
+      "look": [
+       0,
+       4.6,
+       -3.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       4.0
+      ],
+      "look": [
+       0,
+       4.6,
+       -3.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कल तक लॉक 🔒",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "कल",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "tick",
+     "at": "कल",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*एक फीट से सात फीट* तक।",
+    "पर जो चुना,",
+    "*कल तक लॉक।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "डेन"
+      }
+     ]
+    },
+    "bunty": {
+     "at": [
+      -4.2,
+      0,
+      1.0
+     ],
+     "face": 25,
+     "expr": "laugh"
+    },
+    "pinki": {
+     "at": [
+      4.2,
+      0,
+      1.0
+     ],
+     "face": -25,
+     "expr": "laugh"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       16.0
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 64
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       14.5
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 64
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "छुपन छुपाई टूर्नामेंट",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "छुपन",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "exclaim",
+     "on": "monu",
+     "at": "डेन",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "डेन: मैं",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "डेन",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "आज स्कूल में",
+    "*छुपन छुपाई* का टूर्नामेंट था।",
+    "और पहिया घूमा...",
+    "*डेन मैं।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "grow",
+       "to": 1.45,
+       "at": "सात",
+       "dur": 0.6
+      },
+      {
+       "do": "flex",
+       "at": "पूरा",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.0,
+       15.0
+      ],
+      "look": [
+       0,
+       4.4,
+       2.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       17.0
+      ],
+      "look": [
+       0,
+       5.0,
+       2.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "7 फीट",
+      "style": "banner",
+      "bg": "#2b7bf0",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "सात",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मैंने चुना *सात फीट।*",
+    "ऊपर से *पूरा स्कूल* दिखेगा।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "bunty": {
+     "at": [
+      -2.6,
+      0,
+      2.0
+     ],
+     "face": 30,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "shrink",
+       "to": 0.22,
+       "at": "एक",
+       "dur": 0.5
+      },
+      {
+       "do": "run",
+       "to": [
+        2.6,
+        0,
+        0.9
+       ],
+       "at": "पिंकी",
+       "dur": 0.8
+      },
+      {
+       "do": "vanish",
+       "at": "घुस"
+      }
+     ]
+    },
+    "pinki": {
+     "at": [
+      2.6,
+      0,
+      -1.0
+     ],
+     "face": -20,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "backpack",
+     "at": [
+      2.6,
+      0,
+      0.9
+     ],
+     "color": "#ff5fa2",
+     "scale": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.2,
+       12.0
+      ],
+      "look": [
+       0,
+       2.4,
+       1.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       3.8,
+       10.5
+      ],
+      "look": [
+       0.6,
+       2.0,
+       1.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "1 फीट",
+      "style": "banner",
+      "bg": "#2b7bf0",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "एक",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "pop",
+     "at": "घुस",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "बंटी ने चुना *एक फीट।*",
+    "और सीधा",
+    "*पिंकी के बैग* में घुस गया।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      2.6,
+      0,
+      0.0
+     ],
+     "face": -30,
+     "size": 1.45,
+     "expr": "smirk"
+    },
+    "bunty": {
+     "at": [
+      -7.0,
+      0.38,
+      2.4
+     ],
+     "size": 0.22,
+     "face": 90,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        0.8,
+        0.38,
+        2.4
+       ],
+       "at": "start+0.2",
+       "dur": 2.6
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "robovac",
+     "at": [
+      -7.0,
+      0,
+      2.4
+     ],
+     "move": {
+      "to": [
+       0.8,
+       0,
+       2.4
+      ],
+      "at": "start+0.2",
+      "dur": 2.6
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.0,
+       3.4,
+       12.0
+      ],
+      "look": [
+       -2.0,
+       2.0,
+       1.5
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.0,
+       12.0
+      ],
+      "look": [
+       1.2,
+       2.6,
+       1.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh_long",
+     "at": "रोबोट",
+     "gain": 0.3
+    },
+    {
+     "title": {
+      "text": "आउट",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "आउट",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पर स्कूल का *रोबोट पोछा*",
+    "उसे खींच के",
+    "सीधा *मेरे पैरों* में ले आया।",
+    "*आउट।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "pinki": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "size": 1.45,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": "ढूँढ",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.2,
+       12.0
+      ],
+      "look": [
+       0,
+       6.2,
+       2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       11.0
+      ],
+      "look": [
+       0,
+       6.2,
+       2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "ढूँढ के दिखाओ",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ढूँढ",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पिंकी ने भी *सात फीट* चुना था।",
+    "बोली,",
+    "अब *हाइट बराबर* है।",
+    "ढूँढ के दिखाओ।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "cast": {
+    "pinki": {
+     "at": [
+      0,
+      0,
+      -5.4
+     ],
+     "face": 0,
+     "size": 1.45,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "almirah",
+     "at": [
+      0,
+      0,
+      -3.6
+     ],
+     "w": 3.6,
+     "h": 6.6
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       10.0
+      ],
+      "look": [
+       0,
+       5.4,
+       -3.6
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       6.4,
+       7.0
+      ],
+      "look": [
+       0,
+       6.9,
+       -4.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "exclaim",
+     "on": "pinki",
+     "at": "सर",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "आउट",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "आउट",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पर लाइब्रेरी की",
+    "अलमारी के ऊपर से",
+    "उसका *सर दिख* रहा था।",
+    "*आउट।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "school",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "size": 1.45,
+     "expr": "sus"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.6,
+       10.0
+      ],
+      "look": [
+       0,
+       6.4,
+       2.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       6.6,
+       9.0
+      ],
+      "look": [
+       0,
+       6.5,
+       2.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "monu",
+     "at": "गोलू",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "गोलू?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "गोलू",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अब बचा *सिर्फ गोलू।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "school",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      -6.0
+     ],
+     "face": 180,
+     "size": 1.45,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        3.0
+       ],
+       "at": 0,
+       "dur": 3.6
+      },
+      {
+       "do": "look",
+       "at": "छत",
+       "yaw": 0.6,
+       "dur": 0.8
+      },
+      {
+       "do": "look",
+       "at": "टॉयलेट",
+       "yaw": -0.6,
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7.0,
+       12.0
+      ],
+      "look": [
+       0,
+       5.0,
+       -4.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       6.8,
+       11.0
+      ],
+      "look": [
+       0,
+       5.4,
+       1.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "लाइब्रेरी ❌",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लाइब्रेरी",
+     "dur": 0.7,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "छत ❌",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "छत",
+     "dur": 0.7,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "टॉयलेट ❌",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "टॉयलेट",
+     "dur": 0.8,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "cross",
+     "on": "monu",
+     "at": "कहीं",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*लाइब्रेरी,* *छत,* *टॉयलेट...*",
+    "सब देख लिया।",
+    "गोलू *कहीं नहीं।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "principal": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "sus",
+     "hold": "mic",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       9.0
+      ],
+      "look": [
+       0,
+       4.2,
+       1.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       8.0
+      ],
+      "look": [
+       0,
+       4.3,
+       1.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "3:00",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "तीन",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "tick",
+     "at": "तीन",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*तीन मिनट* बचे थे।",
+    "प्रिंसिपल सर",
+    "*माइक* उठा चुके थे।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      -2.4,
+      0,
+      1.6
+     ],
+     "face": 20,
+     "size": 1.45,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "look",
+       "at": "मेरे",
+       "yaw": -0.9,
+       "dur": 2.0,
+       "hold": true
+      }
+     ]
+    },
+    "bhalu": {
+     "at": [
+      2.4,
+      0,
+      2.2
+     ],
+     "face": -20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "bearhead",
+     "follow": "bhalu",
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       15.0
+      ],
+      "look": [
+       0,
+       4.6,
+       1.8
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       13.0
+      ],
+      "look": [
+       0.6,
+       4.4,
+       1.8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "भालू मैस्कॉट",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "भालू",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "pop_small",
+     "at": "डांस",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "तभी मैंने नोटिस किया...",
+    "स्कूल का *भालू मैस्कॉट...*",
+    "पूरे टाइम",
+    "*मेरे बगल में*",
+    "डांस कर रहा था।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      -2.4,
+      0,
+      1.6
+     ],
+     "face": 40,
+     "size": 1.45,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "point",
+       "at": "सर",
+       "dur": 0.8
+      }
+     ]
+    },
+    "bhalu": {
+     "at": [
+      2.4,
+      0,
+      2.2
+     ],
+     "face": -40,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "bearhead",
+     "follow": "bhalu",
+     "anim": [
+      {
+       "do": "off",
+       "at": "खींचा",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       12.5
+      ],
+      "look": [
+       0.8,
+       4.8,
+       2.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.8,
+       11.5
+      ],
+      "look": [
+       1.4,
+       4.8,
+       2.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "pop",
+     "at": "खींचा",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.1,
+     "at": "खींचा",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "मैंने भालू का *सर खींचा।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "bhalu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.7,
+       8.0
+      ],
+      "look": [
+       0,
+       4.5,
+       2.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       7.2
+      ],
+      "look": [
+       0,
+       4.6,
+       2.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "गोलू!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अंदर",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*अंदर गोलू था।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "goluc": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "cringe",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "चड्डी",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.6,
+       11.0
+      ],
+      "look": [
+       0,
+       3.2,
+       2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.6,
+       10.0
+      ],
+      "look": [
+       0,
+       3.2,
+       2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सिर्फ चड्डी में 🩲",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "चड्डी",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "boing",
+     "at": "चड्डी",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "और *सिर्फ चड्डी* में।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true
+   },
+   "cast": {
+    "goluc": {
+     "at": [
+      2.4,
+      0,
+      2.2
+     ],
+     "face": -25,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      -2.4,
+      0,
+      1.6
+     ],
+     "face": 25,
+     "size": 1.45,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "गर्मी",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       16.0
+      ],
+      "look": [
+       0,
+       4.6,
+       1.8
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       0,
+       5.8,
+       14.5
+      ],
+      "look": [
+       0,
+       4.6,
+       1.8
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बहुत गर्मी थी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "गर्मी",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बोला भाई",
+    "अंदर *बहुत गर्मी* थी।"
+   ],
+   "mood": "vivid"
+  }
+ ]
+}
