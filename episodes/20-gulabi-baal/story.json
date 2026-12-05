@@ -1,0 +1,2878 @@
+{
+ "title": "गुलाबी बाल",
+ "logline": "In this mohalla your hair colour at 18 decides your group. Riya's turned pink: the first red flag detector in 100 years.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 20,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "riya": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#ffffff",
+   "shirtDesign": "heart",
+   "accent": "#ff3b8b",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "shoes": "#f4f4f4"
+  },
+  "riyad": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#ffffff",
+   "shirtDesign": "heart",
+   "accent": "#ff3b8b",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "long",
+   "hairColor": "#1b120d",
+   "shoes": "#f4f4f4"
+  },
+  "riyap": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#ffffff",
+   "shirtDesign": "heart",
+   "accent": "#ff3b8b",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "hair": "long",
+   "hairColor": "#ff5fb4",
+   "shoes": "#f4f4f4"
+  },
+  "demo": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#1fbf6a",
+   "shirtDesign": "stripe",
+   "accent": "#ffffff",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#f4f4f4"
+  },
+  "kabir": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#1d1d22",
+   "shirtDesign": "hoodie",
+   "accent": "#f2f2f2",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a5fa8",
+   "hair": "spiky",
+   "hairColor": "#8a5a2a",
+   "shoes": "#ffffff"
+  },
+  "topper": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#ffffff",
+   "shirtDesign": "tie",
+   "accent": "#1f2b5a",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#2c2c34",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "extras": [
+    "glasses"
+   ],
+   "shoes": "#111111"
+  },
+  "topper2": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#9fd0ff",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2c2c34",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "extras": [
+    "glasses"
+   ],
+   "shoes": "#111111"
+  },
+  "rich": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f2c230",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#f4f1e8",
+   "hair": "spiky",
+   "hairColor": "#8a5a2a",
+   "extras": [
+    "shades"
+   ],
+   "shoes": "#ffffff"
+  },
+  "rich2": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#ff6ad5",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#1d1d22",
+   "hair": "short",
+   "hairColor": "#8a5a2a",
+   "extras": [
+    "shades"
+   ],
+   "shoes": "#ffffff"
+  },
+  "aunty1": {
+   "preset": "aunty",
+   "hairColor": "#c2401a"
+  },
+  "aunty2": {
+   "preset": "aunty",
+   "shirt": "#1f8a5a",
+   "pants": "#1f8a5a",
+   "odhni": "#ff9f1c",
+   "odhniAccent": "#1f8a5a",
+   "hairColor": "#c2401a"
+  },
+  "over1": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#7a7f8a",
+   "shirtDesign": "hoodie",
+   "accent": "#c9ccd2",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#2c2c34",
+   "hair": "afro",
+   "hairColor": "#eeeeee",
+   "shoes": "#111111"
+  },
+  "over2": {
+   "preset": "girl",
+   "skin": "#d9a06a",
+   "shirt": "#7a7f8a",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#2c2c34",
+   "hair": "bob",
+   "hairColor": "#eeeeee",
+   "shoes": "#111111"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#2fd3b4",
+   "shirtDesign": "kurta",
+   "accent": "#ffffff",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#2b4fb8",
+   "odhni": "#ffffff",
+   "odhniAccent": "#2fd3b4",
+   "odhniHead": false,
+   "hair": "bun",
+   "hairColor": "#c2401a",
+   "bindi": "#c40018"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "pradhan": {
+   "preset": "pradhan"
+  }
+ },
+ "shots": [
+  {
+   "cast": {
+    "demo": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "बालों"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "hairdye",
+     "follow": "demo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "#1b120c",
+     "to": "#8a5a2a",
+     "anim": [
+      {
+       "do": "dye",
+       "at": "बालों",
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.0,
+       13.5
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.8,
+       11.0
+      ],
+      "look": [
+       0,
+       4.2,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "18 = नया रंग",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "रात",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sparkle": "demo",
+     "at": "बालों"
+    },
+    {
+     "sfx": "sparkle",
+     "at": "बालों",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "अठारह के होते ही",
+    "रात *बारह बजे*",
+    "तुम्हारे *बालों का रंग*",
+    "बदल जाता है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "demo": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "think",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "तुम किस",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "hairdye",
+     "follow": "demo",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "#1b120c",
+     "to": "#8a5a2a",
+     "anim": [
+      {
+       "do": "dye",
+       "at": "start",
+       "dur": 0.01
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       16.5
+      ],
+      "look": [
+       0,
+       3.8,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       15.5
+      ],
+      "look": [
+       0,
+       3.8,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "demo",
+     "at": "तुम किस",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "और वही रंग बताता है",
+    "तुम किस *ग्रुप* में जाओगे।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "classroom",
+   "setOpts": {
+    "board": "पढ़ो"
+   },
+   "cast": {
+    "topper": {
+     "expr": "strain",
+     "hold": "book",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 30
+      }
+     ],
+     "spot": "desk1"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.0,
+       5.2,
+       10.0
+      ],
+      "look": [
+       -4.2,
+       3.4,
+       0.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -3.2,
+       5.1,
+       9.0
+      ],
+      "look": [
+       -4.2,
+       3.4,
+       0.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "काला = टॉपर्स",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "काले",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "काले बाल मतलब *टॉपर्स।*",
+    "ये लोग पूरी ज़िंदगी",
+    "*पढ़ते ही* रहते हैं।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "street",
+   "setOpts": {},
+   "cast": {
+    "rich": {
+     "at": [
+      1.8,
+      0,
+      2.6
+     ],
+     "face": -15,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "flex",
+       "at": "start+0.2",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "car",
+     "at": [
+      -3.4,
+      0,
+      -1.6
+     ],
+     "yaw": 90
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       5.0,
+       15.0
+      ],
+      "look": [
+       0,
+       3.6,
+       0.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.9,
+       14.0
+      ],
+      "look": [
+       0,
+       3.6,
+       0.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "भूरा = अमीर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "भूरे",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "dollar",
+     "on": "rich",
+     "at": "गोवा",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "भूरे बाल मतलब *अमीर लोग।*",
+    "इनका ब्रेकअप भी",
+    "*गोवा* में होता है।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "aunty1": {
+     "at": [
+      -2.3,
+      0,
+      1.4
+     ],
+     "face": 50,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "aunty2": {
+     "at": [
+      2.3,
+      0,
+      1.4
+     ],
+     "face": -50,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "पूरे",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.3,
+       19.79
+      ],
+      "look": [
+       0,
+       4.0,
+       1.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.04,
+       18.490000000000002
+      ],
+      "look": [
+       0,
+       4.0,
+       1.2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "लाल = आंटी गैंग",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "आंटी",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मेहंदी वाले लाल बाल मतलब",
+    "*आंटी गैंग।*",
+    "पूरे मोहल्ले की गॉसिप",
+    "इन्हीं के पास होती है।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "over1": {
+     "at": [
+      1.5,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "sleepy",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "clockface",
+     "at": [
+      0.9,
+      6.0,
+      -6.7
+     ],
+     "r": 0.8,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.9,
+       5.0,
+       9.0
+      ],
+      "look": [
+       1.5,
+       4.0,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.8,
+       4.9,
+       8.2
+      ],
+      "look": [
+       1.5,
+       4.1,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सफेद = ओवरथिंकर्स",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सफेद",
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "phone",
+     "on": "over1",
+     "at": "एक्स",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "और सफेद बाल मतलब",
+    "*ओवरथिंकर्स।*",
+    "रात तीन बजे भी",
+    "*एक्स की स्टोरी* देखते रहते हैं।"
+   ]
+  },
+  {
+   "set": "ghar",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.2,
+      0,
+      1.0
+     ],
+     "face": 35,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      2.2,
+      0,
+      1.0
+     ],
+     "face": -35,
+     "expr": "blank",
+     "hold": "book",
+     "do": [
+      {
+       "do": "hold",
+       "at": "और पापा",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.3,
+       19.85
+      ],
+      "look": [
+       0,
+       4.0,
+       1.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.04,
+       18.55
+      ],
+      "look": [
+       0,
+       4.0,
+       1.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "मेरी मम्मी *आंटी गैंग* में थीं",
+    "और पापा *टॉपर्स* में।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "love"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.8,
+       12.0
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.8,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "start+0.3",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पर मुझे बस *भूरा* चाहिए था।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "kabir": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": -10,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "flex",
+       "at": "start",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.8,
+       12.0
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.8,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कबीर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कबीर",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "क्योंकि *कबीर* भूरा था।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "cast": {
+    "kabir": {
+     "at": [
+      -6.0,
+      0,
+      3.0
+     ],
+     "face": 90,
+     "expr": "blank",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "do": "walk",
+       "to": [
+        7.0,
+        0,
+        3.0
+       ],
+       "at": "start+0.1",
+       "dur": 2.8
+      }
+     ]
+    },
+    "riya": {
+     "at": [
+      0.4,
+      0,
+      -1.6
+     ],
+     "face": 20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": "start+0.2",
+       "dur": 1.0
+      },
+      {
+       "expr": "sad",
+       "at": "सीन"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.62,
+       21.270000000000003
+      ],
+      "look": [
+       0.2,
+       3.8,
+       0.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.36,
+       19.970000000000002
+      ],
+      "look": [
+       0.2,
+       3.8,
+       0.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सिचुएशनशिप",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सिचुएशनशिप",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "कबीर मेरा *सिचुएशनशिप* था।",
+    "रात को *कॉल*",
+    "और दिन में *सीन।*"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "wall": "#7d93c4",
+    "blanket": "#3a4a6a",
+    "curtain": "#2b3550",
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      -0.6,
+      0,
+      9.0
+     ],
+     "face": 180,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -0.6,
+        0,
+        -1.2
+       ],
+       "at": "start",
+       "dur": 1.6,
+       "face": 60
+      }
+     ]
+    },
+    "kabir": {
+     "at": [
+      3.4,
+      0,
+      9.5
+     ],
+     "face": 180,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        3.4,
+        0,
+        -1.4
+       ],
+       "at": "start+0.2",
+       "dur": 1.6,
+       "face": -60
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "bdaycake",
+     "at": [
+      1.4,
+      0,
+      -2.6
+     ]
+    },
+    {
+     "type": "clockface",
+     "at": [
+      0.9,
+      6.0,
+      -6.7
+     ],
+     "r": 0.8,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       5.6,
+       9.8
+      ],
+      "look": [
+       1.4,
+       3.8,
+       -2.0
+      ],
+      "fov": 70
+     },
+     "to": {
+      "pos": [
+       1.4,
+       5.4,
+       9.2
+      ],
+      "look": [
+       1.4,
+       3.8,
+       -2.0
+      ],
+      "fov": 70
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बर्थडे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बर्थडे",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मेरे *बर्थडे* की रात",
+    "वो मुझे अपने *कमरे* में ले गया।"
+   ]
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "wall": "#7d93c4",
+    "blanket": "#3a4a6a",
+    "curtain": "#2b3550",
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      -0.6,
+      0,
+      -1.2
+     ],
+     "face": 60,
+     "expr": "love"
+    },
+    "kabir": {
+     "at": [
+      3.4,
+      0,
+      -1.4
+     ],
+     "face": -60,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "clockface",
+     "at": [
+      0.9,
+      6.0,
+      -6.7
+     ],
+     "r": 0.8,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.4,
+       5.2,
+       8.6
+      ],
+      "look": [
+       2.0,
+       4.2,
+       -1.3
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       -2.2,
+       5.2,
+       8.0
+      ],
+      "look": [
+       2.0,
+       4.2,
+       -1.3
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "lines": [
+    "बोला बारह बजे",
+    "तेरे बाल *सबसे पहले* मैं देखूँगा।"
+   ]
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "wall": "#7d93c4",
+    "blanket": "#3a4a6a",
+    "curtain": "#2b3550",
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      -0.6,
+      0,
+      -1.2
+     ],
+     "face": 60,
+     "expr": "nervous"
+    },
+    "kabir": {
+     "at": [
+      3.4,
+      0,
+      -1.4
+     ],
+     "face": -60,
+     "expr": "smirk"
+    }
+   },
+   "props": [
+    {
+     "type": "clockface",
+     "at": [
+      0.9,
+      6.0,
+      -6.7
+     ],
+     "r": 0.8,
+     "anim": [
+      {
+       "do": "stop",
+       "at": "बारह बज"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       5.2,
+       9.8
+      ],
+      "look": [
+       1.4,
+       4.2,
+       -1.3
+      ],
+      "fov": 70
+     },
+     "to": {
+      "pos": [
+       1.4,
+       5.4,
+       9.0
+      ],
+      "look": [
+       1.2,
+       4.9,
+       -3.5
+      ],
+      "fov": 70
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "बारह बज",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.08,
+     "at": "बारह बज",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "लाइट बंद थी।",
+    "हम *बहुत पास* थे...",
+    "और *बारह बज गए।*"
+   ]
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "wall": "#7d93c4",
+    "blanket": "#3a4a6a",
+    "curtain": "#2b3550",
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "riyad": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "गुलाबी"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "hairdye",
+     "follow": "riyad",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "#1b120d",
+     "to": "#ff5fb4",
+     "anim": [
+      {
+       "do": "dye",
+       "at": "गुलाबी",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.9,
+       8.4
+      ],
+      "look": [
+       0,
+       4.3,
+       2.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.9,
+       7.6
+      ],
+      "look": [
+       0,
+       4.4,
+       2.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sparkle": "riyad",
+     "at": "गुलाबी"
+    },
+    {
+     "sfx": "sparkle",
+     "at": "गुलाबी",
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "गुलाबी!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "गुलाबी+0.3",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "punch": 0.18,
+     "at": "गुलाबी"
+    }
+   ],
+   "lines": [
+    "मेरे बाल...",
+    "*गुलाबी* हो गए!"
+   ]
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "wall": "#7d93c4",
+    "blanket": "#3a4a6a",
+    "curtain": "#2b3550",
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "riyap": {
+     "at": [
+      -0.6,
+      0,
+      -1.2
+     ],
+     "face": 60,
+     "expr": "shock"
+    },
+    "kabir": {
+     "at": [
+      3.4,
+      0,
+      -1.4
+     ],
+     "face": -60,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        6.2,
+        0,
+        -2.4
+       ],
+       "at": "start+0.1",
+       "dur": 0.35,
+       "face": -60
+      },
+      {
+       "do": "tremble",
+       "at": "start+0.5",
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "clockface",
+     "at": [
+      0.9,
+      6.0,
+      -6.7
+     ],
+     "r": 0.8,
+     "anim": [
+      {
+       "do": "stop",
+       "at": "start"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.6,
+       5.4,
+       9.8
+      ],
+      "look": [
+       2.6,
+       4.0,
+       -1.6
+      ],
+      "fov": 70
+     },
+     "to": {
+      "pos": [
+       2.6,
+       5.3,
+       9.2
+      ],
+      "look": [
+       2.6,
+       4.0,
+       -1.6
+      ],
+      "fov": 70
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "boing",
+     "at": "start+0.1",
+     "gain": 0.5
+    },
+    {
+     "icon": "exclaim",
+     "on": "kabir",
+     "at": "start+0.2",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "कबीर ऐसे पीछे हटा",
+    "जैसे *करंट* लग गया हो।"
+   ]
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "wall": "#7d93c4",
+    "blanket": "#3a4a6a",
+    "curtain": "#2b3550",
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "kabir": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "disgust",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.0
+      },
+      {
+       "do": "headshake",
+       "at": "कोई",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       4.8,
+       9.0
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.8,
+       8.2
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "गुलाबी??",
+     "on": "kabir",
+     "at": "start+0.1",
+     "dur": 1.1
+    }
+   ],
+   "lines": [
+    "बोला गुलाबी तो",
+    "*कोई ग्रुप* होता ही नहीं।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "topper": {
+     "at": [
+      -8.4,
+      0,
+      13.0
+     ],
+     "face": 180,
+     "expr": "blank"
+    },
+    "topper2": {
+     "at": [
+      -8.4,
+      0,
+      17.5
+     ],
+     "face": 180,
+     "expr": "blank"
+    },
+    "rich": {
+     "at": [
+      -4.2,
+      0,
+      13.0
+     ],
+     "face": 180,
+     "expr": "cool"
+    },
+    "rich2": {
+     "at": [
+      -4.2,
+      0,
+      17.5
+     ],
+     "face": 180,
+     "expr": "blank"
+    },
+    "aunty1": {
+     "at": [
+      4.2,
+      0,
+      13.0
+     ],
+     "face": 180,
+     "expr": "smirk"
+    },
+    "aunty2": {
+     "at": [
+      4.2,
+      0,
+      17.5
+     ],
+     "face": 180,
+     "expr": "blank"
+    },
+    "over1": {
+     "at": [
+      8.4,
+      0,
+      13.0
+     ],
+     "face": 180,
+     "expr": "blank"
+    },
+    "over2": {
+     "at": [
+      8.4,
+      0,
+      17.5
+     ],
+     "face": 180,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       24,
+       44
+      ],
+      "look": [
+       0,
+       2,
+       12
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       21,
+       40
+      ],
+      "look": [
+       0,
+       2,
+       12
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "फैक्शन डे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "चौक",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अगली सुबह",
+    "पूरा मोहल्ला *चौक* पर था।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "topper": {
+     "at": [
+      -8.4,
+      0,
+      13.0
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "topper2": {
+     "at": [
+      -8.4,
+      0,
+      17.5
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "rich": {
+     "at": [
+      -4.2,
+      0,
+      13.0
+     ],
+     "face": 0,
+     "expr": "smirk"
+    },
+    "rich2": {
+     "at": [
+      -4.2,
+      0,
+      17.5
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "aunty1": {
+     "at": [
+      4.2,
+      0,
+      13.0
+     ],
+     "face": 0,
+     "expr": "sus"
+    },
+    "aunty2": {
+     "at": [
+      4.2,
+      0,
+      17.5
+     ],
+     "face": 0,
+     "expr": "sus"
+    },
+    "over1": {
+     "at": [
+      8.4,
+      0,
+      13.0
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "over2": {
+     "at": [
+      8.4,
+      0,
+      17.5
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "riyap": {
+     "at": [
+      0,
+      0,
+      15.2
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       9.0,
+       37.0
+      ],
+      "look": [
+       0,
+       3.0,
+       14.5
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       8.4,
+       34.5
+      ],
+      "look": [
+       0,
+       3.2,
+       14.5
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "अकेली",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अकेली",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "सब अपनी अपनी *लाइन* में थे",
+    "और मैं *अकेली* बीच में।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "aunty1": {
+     "at": [
+      -2.3,
+      0,
+      13.0
+     ],
+     "face": 50,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "aunty2": {
+     "at": [
+      2.3,
+      0,
+      13.0
+     ],
+     "face": -50,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "घर पे",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.3,
+       30.61
+      ],
+      "look": [
+       0,
+       4.0,
+       12.8
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.04,
+       29.31
+      ],
+      "look": [
+       0,
+       4.0,
+       12.8
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "घर पे नहीं थी!",
+     "on": "aunty1",
+     "at": "कल रात",
+     "dur": 1.4
+    }
+   ],
+   "lines": [
+    "आंटियाँ बोलने लगीं",
+    "कल रात ये *घर पे नहीं* थी ना?"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      1.1,
+      5.4
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "cry",
+       "at": "रो पड़े"
+      },
+      {
+       "do": "cry",
+       "at": "रो पड़े",
+       "dur": 9
+      }
+     ]
+    },
+    "riyap": {
+     "at": [
+      4.2,
+      0,
+      12.0
+     ],
+     "face": 200,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.6,
+       5.8,
+       18.0
+      ],
+      "look": [
+       0.4,
+       4.6,
+       5.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.4,
+       5.7,
+       16.5
+      ],
+      "look": [
+       0.4,
+       4.8,
+       5.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "प्रधान जी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "प्रधान",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "तभी *प्रधान जी* आए।",
+    "मेरे बाल देखे और *रो पड़े।*"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      1.1,
+      5.4
+     ],
+     "face": 0,
+     "expr": "tearsmile",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.8999999999999995,
+       15.4
+      ],
+      "look": [
+       0,
+       5.1,
+       5.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       5.8999999999999995,
+       14.4
+      ],
+      "look": [
+       0,
+       5.199999999999999,
+       5.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सौ साल बाद",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सौ साल",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बोले *सौ साल* बाद",
+    "गुलाबी आया है।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "riyap": {
+     "at": [
+      0,
+      0,
+      14.0
+     ],
+     "face": 0,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "flex",
+       "at": "रेड",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.8,
+       24.0
+      ],
+      "look": [
+       0,
+       4.0,
+       14.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.8,
+       23.0
+      ],
+      "look": [
+       0,
+       4.1,
+       14.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "रेड फ्लैग डिटेक्टर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 50
+     },
+     "at": "रेड",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "glint": "riyap",
+     "at": "रेड"
+    },
+    {
+     "sfx": "sparkle",
+     "at": "रेड",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "गुलाबी मतलब...",
+    "*रेड फ्लैग डिटेक्टर!*"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "kabir": {
+     "at": [
+      0,
+      0,
+      14.0
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "redflag",
+     "follow": "kabir",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "pop",
+       "at": "लाल झंडा",
+       "dur": 0.7
+      }
+     ],
+     "scale": 1.1
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       5.6,
+       25.0
+      ],
+      "look": [
+       0,
+       4.8,
+       14.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.8,
+       23.5
+      ],
+      "look": [
+       0,
+       5.4,
+       14.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "boing",
+     "at": "लाल झंडा",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "मैंने कबीर को देखा।",
+    "उसके सिर के ऊपर",
+    "*लाल झंडा* लहरा रहा था।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "morning",
+   "cast": {
+    "topper": {
+     "at": [
+      -8.4,
+      0,
+      13.0
+     ],
+     "face": 0,
+     "expr": "shock"
+    },
+    "topper2": {
+     "at": [
+      -8.4,
+      0,
+      17.5
+     ],
+     "face": 0,
+     "expr": "shock"
+    },
+    "rich": {
+     "at": [
+      -4.2,
+      0,
+      13.0
+     ],
+     "face": 0,
+     "expr": "shock"
+    },
+    "rich2": {
+     "at": [
+      -4.2,
+      0,
+      17.5
+     ],
+     "face": 0,
+     "expr": "shock"
+    },
+    "aunty1": {
+     "at": [
+      4.2,
+      0,
+      13.0
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "aunty2": {
+     "at": [
+      4.2,
+      0,
+      17.5
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "over1": {
+     "at": [
+      8.4,
+      0,
+      13.0
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "over2": {
+     "at": [
+      8.4,
+      0,
+      17.5
+     ],
+     "face": 0,
+     "expr": "blank"
+    },
+    "kabir": {
+     "at": [
+      0,
+      0,
+      15.2
+     ],
+     "face": 0,
+     "expr": "sad"
+    }
+   },
+   "props": [
+    {
+     "type": "redflag",
+     "follow": "kabir",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "scale": 1.1
+    },
+    {
+     "type": "redflag",
+     "follow": "topper",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "pop",
+       "at": "start+0.35",
+       "dur": 0.7
+      }
+     ],
+     "phase": 0.0
+    },
+    {
+     "type": "redflag",
+     "follow": "rich",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "pop",
+       "at": "start+0.70",
+       "dur": 0.7
+      }
+     ],
+     "phase": 1.3
+    },
+    {
+     "type": "redflag",
+     "follow": "rich2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "pop",
+       "at": "start+1.05",
+       "dur": 0.7
+      }
+     ],
+     "phase": 2.6
+    },
+    {
+     "type": "redflag",
+     "follow": "topper2",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "pop",
+       "at": "start+1.40",
+       "dur": 0.7
+      }
+     ],
+     "phase": 3.9000000000000004
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       10.0,
+       39.0
+      ],
+      "look": [
+       0,
+       4.0,
+       14.5
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       9.4,
+       36.0
+      ],
+      "look": [
+       0,
+       4.2,
+       14.5
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "boing",
+     "at": "start+0.35",
+     "gain": 0.4
+    },
+    {
+     "sfx": "boing",
+     "at": "start+0.70",
+     "gain": 0.4
+    },
+    {
+     "sfx": "boing",
+     "at": "start+1.05",
+     "gain": 0.4
+    },
+    {
+     "sfx": "boing",
+     "at": "start+1.40",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "फिर आधे मोहल्ले के लड़कों के",
+    "सिर पर *झंडे* निकल आए।"
+   ]
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "riyap": {
+     "at": [
+      1.5,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "blank",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "expr": "smirk",
+       "at": "उठी"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "clockface",
+     "at": [
+      0.9,
+      6.0,
+      -6.7
+     ],
+     "r": 0.8,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.9,
+       5.0,
+       9.0
+      ],
+      "look": [
+       1.5,
+       4.0,
+       1.5
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.8,
+       4.9,
+       8.0
+      ],
+      "look": [
+       1.5,
+       4.1,
+       1.5
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "start+0.3",
+     "gain": 0.5
+    },
+    {
+     "icon": "phone",
+     "on": "riyap",
+     "at": "start+0.3",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "उठी है क्या?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "उठी",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "उसी रात *कबीर का मैसेज* आया।",
+    "*उठी है क्या?*"
+   ]
+  },
+  {
+   "set": "kamra",
+   "setOpts": {
+    "night": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "riyap": {
+     "at": [
+      1.5,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "expr": "wink",
+       "at": "लिटरली"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.9,
+       4.9,
+       7.4
+      ],
+      "look": [
+       1.5,
+       4.3,
+       1.5
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       1.8,
+       4.9,
+       6.8
+      ],
+      "look": [
+       1.5,
+       4.35,
+       1.5
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सीन",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सीन",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "check",
+     "on": "riyap",
+     "at": "लिटरली",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "मैंने *सीन* करके छोड़ दिया।",
+    "*लिटरली।*"
+   ]
+  },
+  {
+   "cast": {
+    "riyap": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "point",
+       "dir": "forward",
+       "at": "कमेंट",
+       "dur": 1.2
+      },
+      {
+       "do": "wave",
+       "at": "सब्सक्राइब",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.0,
+       13.5
+      ],
+      "look": [
+       0,
+       4.0,
+       2.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.9,
+       12.0
+      ],
+      "look": [
+       0,
+       4.1,
+       2.0
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कमेंट करो",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कमेंट",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "सब्सक्राइब",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सब्सक्राइब",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "तुम्हारे बाल किस रंग के होते?",
+    "*कमेंट* करो",
+    "और ऐसी कहानियों के लिए",
+    "*सब्सक्राइब* करो।"
+   ],
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#7cc451",
+    "lane": "#c7c9cf",
+    "drain": "#8e9199"
+   }
+  }
+ ]
+}
