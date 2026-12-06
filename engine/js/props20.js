@@ -157,7 +157,7 @@ SETS.parkhill = function (opts = {}) {
   { const r = rng(3); for (const [x, z, s, p] of [[-14, 12, 1.4, 0], [14, 14, 1.5, 0], [-24, 22, 1.8, 1], [22, 26, 1.9, 1], [-6, 28, 1.6, 0], [8, 32, 1.7, 1], [-34, 10, 1.6, 0], [34, 12, 1.7, 0]]) ptree(g, x, 0, z, s + r() * .2, !!p); }
   for (const [x, z, s] of [[-16, -6, 1.3], [16, -10, 1.4], [-18, -18, 1.2], [18, -20, 1.3]]) ptree(g, x, BOTY * (TOPZ - z) / (TOPZ - BOTZ), z, s, false);
   bench(g, -5, 11.5, 0); bench(g, 6, 12, 0);
-  const lp = new THREE.Group(); lp.position.set(3, 0, 7.5); g.add(lp); cyl(.12, .16, 5.6, M('#2b2d31', { metalness: .5 }), 0, 2.8, 0, lp, 8); box(1.4, .12, .12, M('#2b2d31'), .6, 5.6, 0, lp); sph(.32, M('#fff6d8', { emissive: '#fff0b0', emissiveIntensity: .4 }), 1.2, 5.4, 0, lp, 10);
+  const lp = new THREE.Group(); lp.position.set(8.5, 0, 7.5); g.add(lp); cyl(.12, .16, 5.6, M('#2b2d31', { metalness: .5 }), 0, 2.8, 0, lp, 8); box(1.4, .12, .12, M('#2b2d31'), .6, 5.6, 0, lp); sph(.32, M('#fff6d8', { emissive: '#fff0b0', emissiveIntensity: .4 }), 1.2, 5.4, 0, lp, 10);
   const path = mesh(new THREE.PlaneGeometry(3.2, 60), M('#c9b48a', { roughness: 1 }), false, true); path.rotation.x = -Math.PI / 2; path.rotation.z = Math.PI / 2; path.position.set(0, .02, 9); g.add(path);
   const spots = { top: { pos: [0, 0, 9] }, center: { pos: [0, 0, 9] }, bench: { pos: [-5, 0, 10.6], seat: 1.35 }, hill: { pos: [0, -3, -9], yaw: 180 }, low: { pos: [0, -5, -19], yaw: 180 }, bottom: { pos: [0, -6, -26], yaw: 180 }, edge: { pos: [0, -6, -29], yaw: 180 } };
   return { group: g, spots, update(t) { ducks.forEach((d, i) => { d.rotation.y = .3 * Math.sin(t * .4 + i); }); } };

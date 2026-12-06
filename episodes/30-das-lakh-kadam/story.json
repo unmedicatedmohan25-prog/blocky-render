@@ -1,0 +1,2970 @@
+{
+ "title": "दस लाख कदम",
+ "logline": "10 lakh steps for life: Chintu wasted his and rides a thela — until his hands save baby Pinki's pram.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 30,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "chintu": {
+   "preset": "desi_kid",
+   "skin": "#f1c9a5",
+   "shirt": "#f2f2ee",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#1fa39a",
+   "hair": "spiky",
+   "hairColor": "#ff7a1a",
+   "shoes": "#f4f4f4"
+  },
+  "mummy": {
+   "preset": "mom",
+   "skin": "#f1c9a5",
+   "shirt": "#5fd3c4",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#f1e2c4",
+   "hair": "bob",
+   "hairColor": "#e8752a",
+   "shoes": "#e8457a"
+  },
+  "uncle": {
+   "preset": "dad",
+   "skin": "#e8b48a",
+   "shirt": "#8a5a3a",
+   "shirtDesign": "stripes",
+   "accent": "#e8dcc4",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#3e6fb0",
+   "hair": "bald",
+   "mooch": "#5a3518",
+   "shoes": "#2a2a2e"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "skin": "#e8b48a",
+   "shirt": "#3e6fd0",
+   "pants": "#3e6fd0",
+   "accent": "#f2c230",
+   "odhni": "#f2c230",
+   "odhniHead": false,
+   "hair": "bun",
+   "hairColor": "#3a2a1e"
+  },
+  "dadaji": {
+   "preset": "grandpa",
+   "skin": "#e8b48a",
+   "shirt": "#f4f1e8",
+   "shirtDesign": "kurta",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#f4f1e8",
+   "hair": "bald",
+   "mooch": "#e8e8e8",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c98d5e",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2c2c34",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c"
+  },
+  "golu": {
+   "preset": "desi_kid",
+   "skin": "#d9a06a",
+   "shirt": "#ffd21f",
+   "shirtDesign": "number:5",
+   "sleeves": "short",
+   "bottom": "shorts",
+   "pants": "#2b4fb8",
+   "hair": "short",
+   "hairColor": "#1b120c"
+  },
+  "postman": {
+   "preset": "dad",
+   "skin": "#c98d5e",
+   "shirt": "#c9a36a",
+   "shirtDesign": "police",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#8a6a3e",
+   "hat": "cap",
+   "hatColor": "#6b4e2a",
+   "mooch": "#1b120c",
+   "backpack": "#7a4a26"
+  },
+  "bunty": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#e8352e",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b3a6b",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#111111"
+  },
+  "pinki": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#e8352e",
+   "sleeves": "short",
+   "bottom": "skirt",
+   "pants": "#2b3a6b",
+   "hair": "pony",
+   "hairColor": "#f2c230",
+   "shoes": "#111111"
+  },
+  "duckguy": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#e8352e",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2c2c34",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": "#1b120c"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "cast": {
+    "uncle": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "uncle",
+     "value": 1000000,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       13.0
+      ],
+      "look": [
+       0,
+       3.6,
+       3.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.3,
+       9.6
+      ],
+      "look": [
+       0,
+       3.6,
+       3.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "10 लाख कदम",
+      "style": "banner",
+      "bg": "#10141f",
+      "color": "#5ff5d6",
+      "size": 56
+     },
+     "at": "सिर्फ",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में सबको",
+    "पूरी ज़िंदगी के लिए",
+    "सिर्फ *दस लाख कदम*",
+    "मिलते हैं।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "aunty": {
+     "at": [
+      -2.6,
+      0,
+      1.8
+     ],
+     "face": 40,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0.4,
+        0,
+        4.6
+       ],
+       "at": 0,
+       "dur": 3.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "aunty",
+     "value": 498733,
+     "anim": [
+      {
+       "do": "count",
+       "at": 0,
+       "from": 498733,
+       "to": 498726,
+       "dur": 3.4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       4.9,
+       15.5
+      ],
+      "look": [
+       -1.4,
+       3.8,
+       2.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.6,
+       4.8,
+       14.6
+      ],
+      "look": [
+       0.2,
+       3.9,
+       4.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "tick",
+     "at": "जो",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "सीने पे एक *चमकता मीटर,*",
+    "जो हर कदम गिनता है।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "dadaji": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 9,
+       "pose": {
+        "aL": [
+         0,
+         0,
+         0.05
+        ],
+        "aR": [
+         0,
+         0,
+         -0.05
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "dadaji",
+     "value": 0,
+     "anim": []
+    },
+    {
+     "type": "stonelegs",
+     "follow": "dadaji",
+     "anim": [
+      {
+       "do": "stone",
+       "at": "पत्थर",
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       13.0
+      ],
+      "look": [
+       0,
+       3.2,
+       3.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.3,
+       11.0
+      ],
+      "look": [
+       0,
+       3.0,
+       3.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "0 = पत्थर",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "ज़ीरो",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "thud",
+     "at": "पत्थर",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.08,
+     "at": "पत्थर",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*ज़ीरो* हुआ,",
+    "तो पैर *पत्थर।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "papa": {
+     "at": [
+      -6.0,
+      0,
+      1.4
+     ],
+     "face": 90,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.0,
+        0,
+        1.4
+       ],
+       "at": 0,
+       "dur": 4.0
+      }
+     ]
+    },
+    "golu": {
+     "at": [
+      -3.6,
+      1.05,
+      1.4
+     ],
+     "face": 90,
+     "base": "sit",
+     "seat": 1.05,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        3.4,
+        1.05,
+        1.4
+       ],
+       "at": 0,
+       "dur": 4.0,
+       "quiet": true
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "thela",
+     "at": [
+      -3.9,
+      0,
+      1.4
+     ],
+     "yaw": 90,
+     "move": {
+      "to": [
+       3.1,
+       0,
+       1.4
+      ],
+      "at": 0,
+      "dur": 4.0
+     },
+     "anim": [
+      {
+       "do": "roll",
+       "at": 0,
+       "dur": 4.0
+      }
+     ]
+    },
+    {
+     "type": "stepbadge",
+     "follow": "papa",
+     "value": 612480,
+     "anim": [
+      {
+       "do": "count",
+       "at": 0,
+       "from": 612480,
+       "to": 612472,
+       "dur": 4.0
+      }
+     ]
+    },
+    {
+     "type": "stepbadge",
+     "follow": "golu",
+     "value": 871205,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.0,
+       4.8,
+       13.0
+      ],
+      "look": [
+       -2.2,
+       3.0,
+       1.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       8.0,
+       4.6,
+       11.5
+      ],
+      "look": [
+       1.0,
+       3.0,
+       1.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sign": {
+      "text": "दौड़ना\nमना है",
+      "slash": false
+     },
+     "at": "इसलिए",
+     "until": "फालतू"
+    },
+    {
+     "title": {
+      "text": "ठेला = 0 कदम",
+      "style": "banner",
+      "bg": "#10141f",
+      "color": "#5ff5d6",
+      "size": 56
+     },
+     "at": "बच्चे",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इसलिए यहाँ कोई",
+    "एक कदम भी *फालतू* नहीं चलता।",
+    "बच्चे *ठेले* में घूमते हैं,"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "postman": {
+     "at": [
+      -4.5,
+      0,
+      2.6
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        3.0,
+        0,
+        2.6
+       ],
+       "at": 0,
+       "dur": 3.2,
+       "quiet": true
+      },
+      {
+       "do": "jump",
+       "at": 0.1,
+       "dur": 0.5
+      },
+      {
+       "do": "jump",
+       "at": 0.7,
+       "dur": 0.5
+      },
+      {
+       "do": "jump",
+       "at": 1.3,
+       "dur": 0.5
+      },
+      {
+       "do": "jump",
+       "at": 1.9,
+       "dur": 0.5
+      },
+      {
+       "do": "jump",
+       "at": 2.5,
+       "dur": 0.5
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pogo",
+     "follow": "postman"
+    },
+    {
+     "type": "stepbadge",
+     "follow": "postman",
+     "value": 254903,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0.35,
+       "to": 254902
+      },
+      {
+       "do": "set",
+       "at": 0.95,
+       "to": 254901
+      },
+      {
+       "do": "set",
+       "at": 1.55,
+       "to": 254900
+      },
+      {
+       "do": "set",
+       "at": 2.15,
+       "to": 254899
+      },
+      {
+       "do": "set",
+       "at": 2.75,
+       "to": 254898
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.0,
+       5.0,
+       17.0
+      ],
+      "look": [
+       -2.4,
+       3.6,
+       2.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       7.5,
+       4.8,
+       16.0
+      ],
+      "look": [
+       1.6,
+       3.6,
+       2.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पोगो पोस्टमैन",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पोगो",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "1 उछाल = 1 कदम",
+      "style": "banner",
+      "bg": "#10141f",
+      "color": "#5ff5d6",
+      "size": 56
+     },
+     "at": "क्योंकि",
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और पोस्टमैन",
+    "*पोगो स्टिक* पे,",
+    "क्योंकि *एक उछाल,*",
+    "*एक कदम।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      -6.5,
+      0,
+      10
+     ],
+     "face": 90,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        6.5,
+        0,
+        10
+       ],
+       "at": 0,
+       "dur": 3.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "dog",
+     "at": [
+      -4.4,
+      0,
+      10.8
+     ],
+     "yaw": 90,
+     "move": {
+      "to": [
+       8.6,
+       0,
+       10.8
+      ],
+      "at": 0,
+      "dur": 3.2
+     }
+    },
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 1340,
+     "anim": [
+      {
+       "do": "count",
+       "at": 0,
+       "from": 1340,
+       "to": 640,
+       "dur": 3.2
+      }
+     ],
+     "redAt": 300
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -5.8,
+       4.6,
+       22.0
+      ],
+      "look": [
+       -5.8,
+       3.4,
+       10.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       7.0,
+       4.6,
+       22.0
+      ],
+      "look": [
+       7.0,
+       3.4,
+       10.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "chintu",
+     "at": "पर",
+     "dur": 0.8,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "मज़े के लिए 🏃",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बस",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पर मैं?",
+    "मैं हर जगह *भागता* था।",
+    "कुत्ते के साथ *रेस,*",
+    "बस *मज़े* के लिए।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "kamra",
+   "cast": {
+    "chintu": {
+     "at": [
+      0.4,
+      0,
+      1.0
+     ],
+     "face": -10,
+     "expr": "happy",
+     "hat": "party",
+     "hatColor": "#ff5fa2"
+    },
+    "mummy": {
+     "at": [
+      -2.0,
+      0,
+      1.4
+     ],
+     "face": 50,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "look",
+       "at": "मीटर",
+       "yaw": -0.2,
+       "down": 0.5,
+       "dur": 2,
+       "hold": true
+      },
+      {
+       "expr": "shock",
+       "at": "मीटर"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "bdaycake",
+     "at": [
+      2.0,
+      0,
+      3.0
+     ]
+    },
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 300,
+     "anim": [],
+     "redAt": 300
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       5.2,
+       13.0
+      ],
+      "look": [
+       -0.4,
+       4.0,
+       1.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       5.0,
+       11.4
+      ],
+      "look": [
+       -0.4,
+       4.1,
+       1.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हैप्पी बर्थडे 🎂",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "फिर",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर मेरे *बर्थडे* पे",
+    "मम्मी ने मेरा *मीटर* देखा।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "kamra",
+   "cast": {
+    "chintu": {
+     "at": [
+      0.4,
+      0,
+      1.0
+     ],
+     "face": -10,
+     "expr": "nervous"
+    },
+    "mummy": {
+     "at": [
+      -2.0,
+      0,
+      1.4
+     ],
+     "face": 50,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 300,
+     "anim": [
+      {
+       "do": "blink",
+       "at": 0,
+       "dur": 1.1
+      }
+     ],
+     "redAt": 300
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.3,
+       3.4,
+       7.4
+      ],
+      "look": [
+       -0.3,
+       2.9,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       3.3,
+       6.6
+      ],
+      "look": [
+       -0.2,
+       2.9,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": 0,
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "सिर्फ 300!",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": 0,
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "सिर्फ *तीन सौ* बचे हैं!"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "school",
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      -9.0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        -2.6
+       ],
+       "at": 0,
+       "dur": 3.0
+      }
+     ]
+    },
+    "chintu": {
+     "at": [
+      0,
+      1.05,
+      -5.9
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.05,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        0,
+        1.05,
+        0.5
+       ],
+       "at": 0,
+       "dur": 3.0,
+       "quiet": true
+      }
+     ]
+    },
+    "bunty": {
+     "at": [
+      3.3,
+      0,
+      3.6
+     ],
+     "face": -125,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "point",
+       "at": "ठेला बॉय",
+       "dur": 1.2
+      },
+      {
+       "do": "laugh",
+       "at": "बच्चे",
+       "dur": 4
+      }
+     ]
+    },
+    "pinki": {
+     "at": [
+      -3.3,
+      0,
+      3.9
+     ],
+     "face": 125,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "बच्चे",
+       "dur": 4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "thela",
+     "at": [
+      0,
+      0,
+      -6.1
+     ],
+     "yaw": 0,
+     "move": {
+      "to": [
+       0,
+       0,
+       0.3
+      ],
+      "at": 0,
+      "dur": 3.0
+     },
+     "anim": [
+      {
+       "do": "roll",
+       "at": 0,
+       "dur": 3.0
+      }
+     ]
+    },
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 300,
+     "anim": [],
+     "redAt": 300
+    },
+    {
+     "type": "stepbadge",
+     "follow": "mummy",
+     "value": 344903,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       14.0
+      ],
+      "look": [
+       0,
+       3.2,
+       -1.5
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       12.5
+      ],
+      "look": [
+       0,
+       3.2,
+       0.5
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "ठेला बॉय 😂",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "ठेला बॉय",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "उस दिन से मम्मी मुझे",
+    "*ठेले* में स्कूल छोड़ती हैं।",
+    "बच्चे बोलते हैं,",
+    "*ठेला बॉय।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "cast": {
+    "chintu": {
+     "at": [
+      -2.6,
+      0,
+      1.6
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "pose",
+       "at": "हैंडस्टैंड",
+       "dur": 30,
+       "pose": {
+        "body": [
+         0,
+         0,
+         3.141592653589793
+        ],
+        "bodyY": 5.75,
+        "aL": [
+         3.141592653589793,
+         0,
+         0.12
+        ],
+        "aR": [
+         3.141592653589793,
+         0,
+         -0.12
+        ],
+        "lL": 0.15,
+        "lR": -0.15,
+        "neck": [
+         -0.35,
+         0,
+         0
+        ],
+        "up": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "walk",
+       "to": [
+        2.6,
+        0,
+        1.6
+       ],
+       "at": "रात",
+       "dur": 2.8
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 300,
+     "anim": [],
+     "redAt": 300
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.0,
+       4.0,
+       12.5
+      ],
+      "look": [
+       -2.0,
+       3.0,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       2.0,
+       4.0,
+       12.0
+      ],
+      "look": [
+       2.0,
+       3.0,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हैंडस्टैंड 🙃",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हैंडस्टैंड",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "हाथ = 0 कदम",
+      "style": "banner",
+      "bg": "#10141f",
+      "color": "#5ff5d6",
+      "size": 56
+     },
+     "at": "उल्टा",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अब मेरा इकलौता मज़ा?",
+    "*हैंडस्टैंड।*",
+    "रात को कमरे में",
+    "*उल्टा* होके",
+    "हाथों पे घूमता हूँ।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "mummy": {
+     "at": [
+      0.8,
+      0,
+      9.8
+     ],
+     "face": 170,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "look",
+       "at": "मुँह",
+       "yaw": 1.6,
+       "dur": 2,
+       "hold": true
+      }
+     ]
+    },
+    "chintu": {
+     "at": [
+      -2.1,
+      1.05,
+      9.0
+     ],
+     "face": 170,
+     "base": "sit",
+     "seat": 1.05,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "thela",
+     "at": [
+      -2.1,
+      0,
+      9.3
+     ],
+     "yaw": 170
+    },
+    {
+     "type": "pram",
+     "at": [
+      2.9,
+      0,
+      8.0
+     ],
+     "yaw": 180
+    },
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 300,
+     "anim": [],
+     "redAt": 300
+    },
+    {
+     "type": "stepbadge",
+     "follow": "mummy",
+     "value": 344903,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       5.0,
+       -4.2
+      ],
+      "look": [
+       0.4,
+       3.7,
+       8.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.8,
+       -2.8
+      ],
+      "look": [
+       0.4,
+       3.8,
+       8.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "एक सेकंड...",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मम्मी",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "एक दिन *पार्क* में",
+    "मम्मी ने *एक सेकंड*",
+    "मुँह फेरा,"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {},
+   "props": [
+    {
+     "type": "pram",
+     "at": [
+      2.9,
+      0,
+      8.0
+     ],
+     "yaw": 180,
+     "move": {
+      "to": [
+       2.9,
+       -4.2,
+       -15
+      ],
+      "at": "start+0.2",
+      "dur": 3.4
+     },
+     "anim": [
+      {
+       "do": "roll",
+       "at": "start+0.2",
+       "dur": 3.4
+      },
+      {
+       "do": "tip",
+       "at": "start+0.6",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.9,
+       7.0,
+       17.0
+      ],
+      "look": [
+       2.9,
+       2.0,
+       2.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       2.9,
+       4.0,
+       7.0
+      ],
+      "look": [
+       2.9,
+       -3.5,
+       -14.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh_long",
+     "at": "ढलान",
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "नदी →",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "सीधा",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और छोटी बहन *पिंकी* की प्रैम",
+    "*ढलान* से नीचे,",
+    "सीधा *नदी* की तरफ।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "mummy": {
+     "at": [
+      0.6,
+      0,
+      7.6
+     ],
+     "face": 180,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "scared",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "duckguy": {
+     "at": [
+      -2.0,
+      0,
+      10.2
+     ],
+     "face": 195,
+     "expr": "shock"
+    },
+    "aunty": {
+     "at": [
+      2.8,
+      0,
+      10.6
+     ],
+     "face": 165,
+     "expr": "nervous"
+    },
+    "uncle": {
+     "at": [
+      0.0,
+      0,
+      13.6
+     ],
+     "face": 180,
+     "expr": "sus"
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "mummy",
+     "value": 344903,
+     "anim": []
+    },
+    {
+     "type": "stepbadge",
+     "follow": "duckguy",
+     "value": 702114,
+     "anim": []
+    },
+    {
+     "type": "stepbadge",
+     "follow": "aunty",
+     "value": 498726,
+     "anim": []
+    },
+    {
+     "type": "stepbadge",
+     "follow": "uncle",
+     "value": 1000000,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       4.6,
+       -3.6
+      ],
+      "look": [
+       0.3,
+       3.8,
+       9.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.5,
+       -2.0
+      ],
+      "look": [
+       0.3,
+       3.9,
+       9.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कोई नहीं हिला",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पूरा",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "exclaim",
+     "on": "mummy",
+     "at": 0,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पूरा पार्क *जम* गया।",
+    "किसी को अपने कदम",
+    "नहीं *गँवाने* थे।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      -2.1,
+      1.05,
+      9.0
+     ],
+     "face": 180,
+     "base": "sit",
+     "seat": 1.05,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "slide",
+       "to": [
+        -0.8,
+        0,
+        6.4
+       ],
+       "at": "कूदा",
+       "dur": 0.35,
+       "quiet": true
+      },
+      {
+       "do": "stand",
+       "at": "कूदा"
+      },
+      {
+       "do": "jump",
+       "at": "कूदा",
+       "dur": 0.4
+      },
+      {
+       "do": "run",
+       "to": [
+        -0.2,
+        -2.0,
+        -4.0
+       ],
+       "at": "भागा",
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "thela",
+     "at": [
+      -2.1,
+      0,
+      9.3
+     ],
+     "yaw": 170
+    },
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 300,
+     "anim": [
+      {
+       "do": "blink",
+       "at": "मीटर",
+       "dur": 1.0
+      }
+     ],
+     "redAt": 300
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       1.2,
+       -6.0
+      ],
+      "look": [
+       -1.4,
+       3.4,
+       8.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.4,
+       0.4,
+       -8.0
+      ],
+      "look": [
+       -0.4,
+       1.6,
+       -3.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "boing",
+     "at": "कूदा",
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "मीटर लाल",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "मीटर",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मैं ठेले से *कूदा*",
+    "और *भागा।*",
+    "मीटर *लाल।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      -0.2,
+      -1.4,
+      -1.0
+     ],
+     "face": 180,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -0.2,
+        -3.2,
+        -10.0
+       ],
+       "at": 0,
+       "dur": 1.9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 300,
+     "anim": [
+      {
+       "do": "set",
+       "at": "तीन सौ",
+       "to": 300
+      },
+      {
+       "do": "set",
+       "at": "दो सौ",
+       "to": 200
+      },
+      {
+       "do": "set",
+       "at": "सौ",
+       "to": 100
+      },
+      {
+       "do": "set",
+       "at": "ज़ीरो",
+       "to": 0
+      }
+     ],
+     "redAt": 300,
+     "scale": 1.25
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       1.4,
+       -8.0
+      ],
+      "look": [
+       -0.2,
+       1.2,
+       -1.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.6,
+       -0.4,
+       -17.0
+      ],
+      "look": [
+       -0.2,
+       -0.8,
+       -10.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "tick",
+     "at": "तीन सौ",
+     "gain": 0.55
+    },
+    {
+     "sfx": "tick",
+     "at": "दो सौ",
+     "gain": 0.55
+    },
+    {
+     "sfx": "tick",
+     "at": "सौ",
+     "gain": 0.55
+    },
+    {
+     "title": {
+      "text": "0",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "ज़ीरो",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*तीन सौ,*",
+    "*दो सौ,*",
+    "*सौ,*",
+    "*ज़ीरो।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      -0.2,
+      -3.2,
+      -10.0
+     ],
+     "face": 180,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "pose",
+       "at": "गिरा",
+       "dur": 30,
+       "pose": {
+        "body": [
+         1.7707963267948965,
+         0,
+         0
+        ],
+        "bodyY": 0.55,
+        "aL": [
+         -2.4,
+         0,
+         0.5
+        ],
+        "aR": [
+         -2.4,
+         0,
+         -0.5
+        ],
+        "neck": [
+         -0.9,
+         0,
+         0
+        ],
+        "lL": 0,
+        "lR": 0
+       }
+      },
+      {
+       "expr": "dizzy",
+       "at": "गिरा"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 0,
+     "anim": [],
+     "redAt": 300
+    },
+    {
+     "type": "stonelegs",
+     "follow": "chintu",
+     "anim": [
+      {
+       "do": "stone",
+       "at": 0,
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.5,
+       0.4,
+       -12.0
+      ],
+      "look": [
+       -0.2,
+       -1.4,
+       -11.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       6.8,
+       0.0,
+       -12.4
+      ],
+      "look": [
+       -0.2,
+       -1.8,
+       -11.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "title": {
+      "text": "पैर पत्थर",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": 0,
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.12,
+     "at": "गिरा",
+     "sfx": false
+    },
+    {
+     "sfx": "thud",
+     "at": "गिरा",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पैर *पत्थर।*",
+    "मैं मुँह के बल *गिरा।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      -0.2,
+      -3.2,
+      -10.0
+     ],
+     "face": 180,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 30,
+       "pose": {
+        "body": [
+         1.7707963267948965,
+         0,
+         0
+        ],
+        "bodyY": 0.55,
+        "aL": [
+         -2.4,
+         0,
+         0.5
+        ],
+        "aR": [
+         -2.4,
+         0,
+         -0.5
+        ],
+        "neck": [
+         -0.9,
+         0,
+         0
+        ],
+        "lL": 0,
+        "lR": 0
+       }
+      },
+      {
+       "expr": "smirk",
+       "at": "हाथ नहीं"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 0,
+     "anim": [],
+     "redAt": 300
+    },
+    {
+     "type": "stonelegs",
+     "follow": "chintu",
+     "anim": [
+      {
+       "do": "stone",
+       "at": -5,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.4,
+       0.6,
+       -18.6
+      ],
+      "look": [
+       -0.2,
+       -3.0,
+       -13.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.8,
+       0.2,
+       -18.0
+      ],
+      "look": [
+       -0.2,
+       -3.2,
+       -13.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "bulb": "chintu",
+     "at": "याद"
+    },
+    {
+     "title": {
+      "text": "हाथ = 0 कदम",
+      "style": "banner",
+      "bg": "#10141f",
+      "color": "#5ff5d6",
+      "size": 56
+     },
+     "at": "हाथ नहीं",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और तभी *याद* आया।",
+    "मीटर सिर्फ *पैर* गिनता है।",
+    "*हाथ नहीं।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      -0.2,
+      -3.2,
+      -10.0
+     ],
+     "face": 180,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 0.3,
+       "pose": {
+        "body": [
+         1.7707963267948965,
+         0,
+         0
+        ],
+        "bodyY": 0.55,
+        "aL": [
+         -2.4,
+         0,
+         0.5
+        ],
+        "aR": [
+         -2.4,
+         0,
+         -0.5
+        ],
+        "neck": [
+         -0.9,
+         0,
+         0
+        ],
+        "lL": 0,
+        "lR": 0
+       }
+      },
+      {
+       "do": "pose",
+       "at": "उल्टा",
+       "dur": 30,
+       "pose": {
+        "body": [
+         0,
+         0,
+         3.141592653589793
+        ],
+        "bodyY": 5.75,
+        "aL": [
+         3.141592653589793,
+         0,
+         0.12
+        ],
+        "aR": [
+         3.141592653589793,
+         0,
+         -0.12
+        ],
+        "lL": 0.15,
+        "lR": -0.15,
+        "neck": [
+         -0.35,
+         0,
+         0
+        ],
+        "up": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "run",
+       "to": [
+        -0.2,
+        -5.6,
+        -22.0
+       ],
+       "at": "हाथों",
+       "dur": 3.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 0,
+     "anim": [],
+     "redAt": 300
+    },
+    {
+     "type": "stonelegs",
+     "follow": "chintu",
+     "anim": [
+      {
+       "do": "stone",
+       "at": -5,
+       "dur": 0.1
+      }
+     ]
+    },
+    {
+     "type": "pram",
+     "at": [
+      2.9,
+      -4.2,
+      -15
+     ],
+     "yaw": 190,
+     "move": {
+      "to": [
+       1.4,
+       -6.2,
+       -25
+      ],
+      "at": 0,
+      "dur": 3.2
+     },
+     "anim": [
+      {
+       "do": "roll",
+       "at": 0,
+       "dur": 3.2
+      },
+      {
+       "do": "tip",
+       "at": -1,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       11.0,
+       1.0,
+       -9.0
+      ],
+      "look": [
+       0.0,
+       -1.2,
+       -11.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       11.0,
+       -2.6,
+       -20.0
+      ],
+      "look": [
+       0.4,
+       -4.2,
+       -21.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "हाथों पे 🙌",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हाथों",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": "उल्टा",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "मैं *उल्टा* हुआ",
+    "और *हाथों* पे भागा।",
+    "सारी *प्रैक्टिस*",
+    "इसी दिन के लिए थी।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      -0.2,
+      -5.4,
+      -21.0
+     ],
+     "face": 180,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 30,
+       "pose": {
+        "body": [
+         0,
+         0,
+         3.141592653589793
+        ],
+        "bodyY": 5.75,
+        "aL": [
+         3.141592653589793,
+         0,
+         0.12
+        ],
+        "aR": [
+         3.141592653589793,
+         0,
+         -0.12
+        ],
+        "lL": 0.15,
+        "lR": -0.15,
+        "neck": [
+         -0.35,
+         0,
+         0
+        ],
+        "up": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "run",
+       "to": [
+        0.6,
+        -6,
+        -27.0
+       ],
+       "at": 0,
+       "dur": 0.9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 0,
+     "anim": [],
+     "redAt": 300
+    },
+    {
+     "type": "stonelegs",
+     "follow": "chintu",
+     "anim": [
+      {
+       "do": "stone",
+       "at": -5,
+       "dur": 0.1
+      }
+     ]
+    },
+    {
+     "type": "pram",
+     "at": [
+      1.4,
+      -6,
+      -25.5
+     ],
+     "yaw": 190,
+     "move": {
+      "to": [
+       1.8,
+       -6,
+       -28.6
+      ],
+      "at": 0,
+      "dur": 0.9,
+      "ease": "out"
+     },
+     "anim": [
+      {
+       "do": "roll",
+       "at": -3,
+       "dur": 3.9
+      },
+      {
+       "do": "tip",
+       "at": -5,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10.0,
+       -1.6,
+       -21.5
+      ],
+      "look": [
+       1.0,
+       -3.6,
+       -27.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       9.0,
+       -2.0,
+       -22.5
+      ],
+      "look": [
+       1.2,
+       -3.6,
+       -27.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "प्रैम",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "पकड़ ली!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "प्रैम",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.08,
+     "at": "प्रैम",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "नदी से *ठीक पहले,*",
+    "*प्रैम पकड़ ली।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      0.6,
+      -6,
+      -27.0
+     ],
+     "face": 180,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 30,
+       "pose": {
+        "body": [
+         0,
+         0,
+         3.141592653589793
+        ],
+        "bodyY": 5.75,
+        "aL": [
+         3.141592653589793,
+         0,
+         0.12
+        ],
+        "aR": [
+         3.141592653589793,
+         0,
+         -0.12
+        ],
+        "lL": 0.15,
+        "lR": -0.15,
+        "neck": [
+         -0.35,
+         0,
+         0
+        ],
+        "up": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 0,
+     "anim": [],
+     "redAt": 300
+    },
+    {
+     "type": "stonelegs",
+     "follow": "chintu",
+     "anim": [
+      {
+       "do": "stone",
+       "at": -5,
+       "dur": 0.1
+      }
+     ]
+    },
+    {
+     "type": "pram",
+     "at": [
+      1.8,
+      -6,
+      -28.6
+     ],
+     "yaw": 30,
+     "anim": [
+      {
+       "do": "tip",
+       "at": -5,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6.2,
+       -2.2,
+       -21.4
+      ],
+      "look": [
+       1.2,
+       -3.0,
+       -28.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       5.6,
+       -2.4,
+       -22.2
+      ],
+      "look": [
+       1.2,
+       -3.0,
+       -28.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "laugh",
+     "pos": [
+      0.66,
+      0.36
+     ],
+     "at": "हँसने",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "sfx": "sparkle",
+     "at": "हँसने",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "पिंकी मुझे *उल्टा* देख के",
+    "*हँसने* लगी..."
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  },
+  {
+   "set": "parkhill",
+   "cast": {
+    "chintu": {
+     "at": [
+      0.6,
+      -6,
+      -27.0
+     ],
+     "face": 180,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 30,
+       "pose": {
+        "body": [
+         0,
+         0,
+         3.141592653589793
+        ],
+        "bodyY": 5.75,
+        "aL": [
+         3.141592653589793,
+         0,
+         0.12
+        ],
+        "aR": [
+         3.141592653589793,
+         0,
+         -0.12
+        ],
+        "lL": 0.15,
+        "lR": -0.15,
+        "neck": [
+         -0.35,
+         0,
+         0
+        ],
+        "up": [
+         0,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -2.6,
+      -6,
+      -25.6
+     ],
+     "face": 170,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "cry",
+       "at": 0,
+       "dur": 1.2
+      },
+      {
+       "expr": "laugh",
+       "at": "रोते रोते"
+      },
+      {
+       "do": "laugh",
+       "at": "रोते रोते",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "stepbadge",
+     "follow": "chintu",
+     "value": 0,
+     "anim": [],
+     "redAt": 300
+    },
+    {
+     "type": "stepbadge",
+     "follow": "mummy",
+     "value": 344903,
+     "anim": []
+    },
+    {
+     "type": "stonelegs",
+     "follow": "chintu",
+     "anim": [
+      {
+       "do": "stone",
+       "at": -5,
+       "dur": 0.1
+      }
+     ]
+    },
+    {
+     "type": "pram",
+     "at": [
+      1.8,
+      -6,
+      -28.6
+     ],
+     "yaw": 30,
+     "anim": [
+      {
+       "do": "tip",
+       "at": -5,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       -1.2,
+       -14.0
+      ],
+      "look": [
+       -0.4,
+       -2.6,
+       -27.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.4,
+       -1.6,
+       -15.6
+      ],
+      "look": [
+       -0.4,
+       -2.6,
+       -27.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "रोते रोते हँसी 😭😂",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "रोते रोते",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मम्मी",
+    "*रोते रोते* हँस पड़ीं।"
+   ],
+   "mood": "vivid",
+   "setOpts": {}
+  }
+ ]
+}
