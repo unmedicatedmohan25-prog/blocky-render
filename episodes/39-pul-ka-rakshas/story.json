@@ -1,0 +1,2304 @@
+{
+ "title": "पुल का राक्षस",
+ "logline": "A mossy troll under the canal bridge takes everyone who gets his riddle wrong — until I ask him one back.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 39,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "monu": {
+   "preset": "desi_kid",
+   "shirt": "#f2b53a",
+   "pants": "#2b3a6b",
+   "bottom": "shorts",
+   "size": 0.72
+  },
+  "bhaiya": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#2f8f5a",
+   "shirtDesign": "hoodie",
+   "accent": "#1d5a3a",
+   "sleeves": "long",
+   "pants": "#2c2c34",
+   "size": 0.9
+  },
+  "maa": {
+   "preset": "aunty",
+   "odhniHead": false,
+   "shirt": "#d6336c",
+   "pants": "#d6336c"
+  },
+  "dakiya": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#c8a86a",
+   "pants": "#8a6f42",
+   "hat": "cap",
+   "hatColor": "#1f3f8a",
+   "mooch": "#1b120c"
+  },
+  "s1": {
+   "preset": "lungi_uncle"
+  }
+ },
+ "shots": [
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      0,
+      -18,
+      -8
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       28,
+       -1.2,
+       -8
+      ],
+      "look": [
+       0,
+       -2.6,
+       -8
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       21,
+       -1.6,
+       -8
+      ],
+      "look": [
+       0,
+       -3.0,
+       -8
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पुल के नीचे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पुल",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में,",
+    "नहर के *पुल के नीचे*",
+    "एक *राक्षस* रहता है।"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      9.5,
+      -6,
+      -8
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "rise",
+       "at": "पहेली",
+       "dur": 1.0,
+       "h": 13
+      },
+      {
+       "do": "lean",
+       "at": "पहेली+1"
+      },
+      {
+       "do": "angry",
+       "at": "गलत"
+      },
+      {
+       "do": "grab",
+       "at": "सीधा"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "s1": {
+     "at": [
+      0,
+      0.6,
+      -1.0
+     ],
+     "face": 180,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0.6,
+        -6.5
+       ],
+       "at": 0,
+       "dur": 2.0
+      },
+      {
+       "face": 90,
+       "at": "पहेली"
+      },
+      {
+       "expr": "scared",
+       "at": "पहेली+.8"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -13,
+       9.5,
+       17
+      ],
+      "look": [
+       5,
+       4.5,
+       -8
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       -11,
+       9,
+       15
+      ],
+      "look": [
+       5.5,
+       4.8,
+       -8
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "पहेली",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.08,
+     "at": "पहेली+.3",
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "गलत जवाब = पुल के नीचे",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सीधा",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "fade": "out",
+     "dur": 0.3,
+     "at": "नीचे+.5"
+    }
+   ],
+   "lines": [
+    "जो भी *पुल पार* करे,",
+    "वो उससे एक *पहेली* पूछता है।",
+    "*गलत जवाब,*",
+    "तो सीधा *पुल के नीचे।*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "missing29",
+     "at": [
+      6,
+      0,
+      4
+     ]
+    },
+    {
+     "type": "missing29",
+     "at": [
+      -2,
+      0,
+      4.6
+     ],
+     "yaw": 15
+    }
+   ],
+   "in": "fade",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6,
+       4.6,
+       13.0
+      ],
+      "look": [
+       6,
+       3.9,
+       4.2
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       6,
+       4.5,
+       11.0
+      ],
+      "look": [
+       6,
+       3.9,
+       4.2
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "2004 से गायब",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "गायब",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*डाकिया चाचा,*",
+    "दो हज़ार चार से *गायब* हैं।"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "rulestone",
+     "at": [
+      -6,
+      0,
+      2
+     ],
+     "yaw": 0
+    },
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    }
+   ],
+   "cast": {
+    "r1": {
+     "preset": "desi_kid",
+     "at": [
+      -11,
+      0,
+      5.5
+     ],
+     "face": 150,
+     "size": 0.72,
+     "expr": "scared"
+    },
+    "r2": {
+     "preset": "desi_kid",
+     "at": [
+      -1.2,
+      0,
+      5.5
+     ],
+     "face": 210,
+     "size": 0.72,
+     "expr": "shock",
+     "shirt": "#3a9ad9"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6,
+       5.0,
+       19
+      ],
+      "look": [
+       -6,
+       1.6,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -6,
+       4.4,
+       15.5
+      ],
+      "look": [
+       -6,
+       1.6,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नियम",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "नियम",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "वो हारा = सब आज़ाद",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हारा",
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पर एक *नियम* है।",
+    "*सही जवाब* दो,",
+    "तो तुम भी एक पहेली पूछ सकते हो।",
+    "वो *हारा,*",
+    "तो सबको *छोड़ना* पड़ेगा।"
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "cast": {
+    "maa": {
+     "expr": "sad",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ],
+     "spot": "bed"
+    },
+    "monu": {
+     "at": [
+      1.4,
+      0,
+      0.6
+     ],
+     "face": -60,
+     "expr": "scared"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       6.0,
+       7.6
+      ],
+      "look": [
+       -2.4,
+       2.0,
+       -2.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       5.4,
+       6.4
+      ],
+      "look": [
+       -2.6,
+       2.0,
+       -2.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "maa",
+     "at": "बीमार",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "एक रात",
+    "माँ बहुत *बीमार* हो गईं।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "glownight",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6,
+       7.5,
+       16
+      ],
+      "look": [
+       -20,
+       9,
+       -34
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       5,
+       7.0,
+       13
+      ],
+      "look": [
+       -22,
+       9,
+       -34
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नहर के उस पार",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "उस",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और *अस्पताल,*",
+    "नहर के *उस पार।*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "glownight",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      9.5,
+      -6,
+      -8
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "rise",
+       "at": "राक्षस",
+       "dur": 1.1,
+       "h": 13
+      },
+      {
+       "do": "lean",
+       "at": "काई"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bhaiya": {
+     "at": [
+      0,
+      0.6,
+      -0.8
+     ],
+     "face": 180,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0.6,
+        -7.0
+       ],
+       "at": 0,
+       "dur": 1.8
+      },
+      {
+       "face": 90,
+       "at": "राक्षस"
+      },
+      {
+       "expr": "shock",
+       "at": "राक्षस+.6"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -15,
+       9.5,
+       17
+      ],
+      "look": [
+       3,
+       4.5,
+       -8
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -9,
+       8.0,
+       8
+      ],
+      "look": [
+       6,
+       6.5,
+       -8
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "राक्षस",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.08,
+     "at": "राक्षस+.4",
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "आँखें हेडलाइट जैसी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "हेडलाइट",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "भैया *पुल पे* चढ़े।",
+    "*राक्षस* ऊपर आया।",
+    "*काई* से ढका,",
+    "आँखें *हेडलाइट* जैसी।"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "glownight",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      9.5,
+      -6,
+      -8
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "lean",
+       "at": 0,
+       "dur": 0.1
+      },
+      {
+       "do": "angry",
+       "at": "गलत"
+      },
+      {
+       "do": "grab",
+       "at": "खींच"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.0,
+       6.4,
+       -6.0
+      ],
+      "look": [
+       5.6,
+       7.0,
+       -8
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       -10,
+       8.0,
+       -1.0
+      ],
+      "look": [
+       4,
+       5.0,
+       -8
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "गलत",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "गलत",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "गलत",
+     "gain": 0.5
+    },
+    {
+     "sfx": "whoosh",
+     "at": "खींच",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.12,
+     "at": "खींच",
+     "sfx": false
+    },
+    {
+     "fade": "out",
+     "dur": 0.3,
+     "at": "ले+.2"
+    }
+   ],
+   "lines": [
+    "भैया का जवाब,",
+    "*गलत।*",
+    "और राक्षस उन्हें",
+    "*खींच के नीचे* ले गया।"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "morning",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      9.5,
+      -6,
+      -8
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "rise",
+       "at": "राक्षस",
+       "dur": 1.2,
+       "h": 13
+      },
+      {
+       "do": "lean",
+       "at": "झुक"
+      }
+     ]
+    }
+   ],
+   "in": "fade",
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      0,
+      0.6,
+      -0.6
+     ],
+     "face": 180,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0.6,
+        -6.6
+       ],
+       "at": 0,
+       "dur": 2.2
+      },
+      {
+       "face": 90,
+       "at": "राक्षस"
+      },
+      {
+       "expr": "shock",
+       "at": "राक्षस+.6"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -10,
+       3.0,
+       12
+      ],
+      "look": [
+       3,
+       6.0,
+       -8
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       -8.5,
+       2.6,
+       10
+      ],
+      "look": [
+       4,
+       7.2,
+       -8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "राक्षस",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.1,
+     "at": "राक्षस+.4",
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "बस से भी ऊँचा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ऊँचा",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*अगली सुबह,*",
+    "मैं खुद *पुल पे* गया।",
+    "राक्षस *बस से भी ऊँचा* था।",
+    "झुक के बोला,"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "morning",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      9.5,
+      -6,
+      -8
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "lean",
+       "at": 0,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      0,
+      0.6,
+      -6.6
+     ],
+     "face": 90,
+     "expr": "scared"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -5.5,
+       3.6,
+       -3.2
+      ],
+      "look": [
+       6.5,
+       4.6,
+       -8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -4.6,
+       3.4,
+       -3.8
+      ],
+      "look": [
+       6.5,
+       4.6,
+       -8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "जितने लोगे, उतने पीछे छोड़ोगे?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "जितने",
+     "dur": 2.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "जितने *लोगे,*",
+    "उतने *पीछे छोड़ोगे।*",
+    "बताओ, *क्या?*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "morning",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ],
+     "prints": true
+    },
+    {
+     "type": "troll",
+     "at": [
+      9.5,
+      -6,
+      -8
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "lean",
+       "at": 0,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      1.6,
+      0.6,
+      -6.6
+     ],
+     "face": 90,
+     "expr": "nervous",
+     "do": [
+      {
+       "face": 180,
+       "at": 0
+      },
+      {
+       "face": 90,
+       "at": "मैंने"
+      },
+      {
+       "expr": "grin",
+       "at": "कदम"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.5,
+       8.5,
+       2.5
+      ],
+      "look": [
+       0,
+       0.6,
+       -7.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.5,
+       6.0,
+       1.5
+      ],
+      "look": [
+       1.6,
+       2.6,
+       -6.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कदम!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कदम",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पुल पे भैया के",
+    "*मिट्टी वाले निशान* थे।",
+    "मैंने कहा,",
+    "*कदम।*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "morning",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      9.5,
+      -6,
+      -8
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "lean",
+       "at": 0,
+       "dur": 0.1
+      },
+      {
+       "do": "angry",
+       "at": "शाबाश"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      0,
+      0.6,
+      -6.6
+     ],
+     "face": 90,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "शाबाश",
+       "dur": 1.0
+      },
+      {
+       "expr": "smirk",
+       "at": "मेरी"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6,
+       3.4,
+       -1.0
+      ],
+      "look": [
+       2,
+       3.2,
+       -7.5
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -5.2,
+       3.3,
+       -2.2
+      ],
+      "look": [
+       2,
+       3.4,
+       -7.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "शाबाश!",
+     "on": "monu",
+     "at": "शाबाश",
+     "dur": 1.0
+    },
+    {
+     "title": {
+      "text": "मेरी बारी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मेरी",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "नीचे से भैया चिल्लाए,",
+    "*शाबाश!*",
+    "अब *मेरी बारी।*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "morning",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      9.5,
+      -6,
+      -8
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "lean",
+       "at": 0,
+       "dur": 0.1
+      },
+      {
+       "do": "calm",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      0,
+      0.6,
+      -6.6
+     ],
+     "face": 90,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": "भूरी",
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       17,
+       13,
+       1
+      ],
+      "look": [
+       0,
+       3.0,
+       -6.8
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       16,
+       12.5,
+       0
+      ],
+      "look": [
+       0,
+       3.0,
+       -6.8
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "भूरी है, लकड़ी जैसी है?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "भूरी",
+     "dur": 2.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*भूरी* है,",
+    "और *लकड़ी जैसी* है।",
+    "बताओ, *क्या?*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      14,
+      0,
+      4
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 0.05,
+       "drop": 5.5
+      },
+      {
+       "do": "scratch",
+       "at": "सिर"
+      },
+      {
+       "do": "count",
+       "at": "गिना"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      2,
+      0,
+      4.5
+     ],
+     "face": 90,
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       7.0,
+       31
+      ],
+      "look": [
+       9,
+       6.0,
+       4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       3,
+       7.0,
+       28
+      ],
+      "look": [
+       10,
+       6.0,
+       4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "dots",
+     "on": "monu",
+     "at": "सोचता",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "राक्षस *बैठ* गया।",
+    "*सोचता* रहा।",
+    "*सिर खुजाया,*",
+    "उंगलियों पे *गिना।*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      14,
+      0,
+      4
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 0.05,
+       "drop": 5.5
+      },
+      {
+       "do": "count",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "c0": {
+     "at": [
+      -4,
+      0,
+      5
+     ],
+     "face": 100,
+     "expr": "shock"
+    },
+    "c1": {
+     "at": [
+      -9,
+      0,
+      3
+     ],
+     "face": 95,
+     "expr": "shock"
+    },
+    "c2": {
+     "at": [
+      -8.5,
+      0,
+      8
+     ],
+     "face": 110,
+     "expr": "shock"
+    },
+    "c3": {
+     "at": [
+      -14,
+      0,
+      5.5
+     ],
+     "face": 95,
+     "expr": "shock"
+    },
+    "c4": {
+     "at": [
+      -3.5,
+      0,
+      10
+     ],
+     "face": 120,
+     "expr": "shock"
+    },
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      2,
+      0,
+      4.5
+     ],
+     "face": 90,
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4,
+       8.0,
+       32
+      ],
+      "look": [
+       2,
+       5.0,
+       4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       -3,
+       7.5,
+       30
+      ],
+      "look": [
+       2,
+       5.0,
+       4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पूरा मोहल्ला",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पूरा",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पूरा मोहल्ला",
+    "*देखने* आ गया।"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      14,
+      0,
+      4
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 0.05,
+       "drop": 5.5
+      },
+      {
+       "do": "lean",
+       "at": 0,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      2,
+      0,
+      4.5
+     ],
+     "face": 90,
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       6.0,
+       10.5
+      ],
+      "look": [
+       10.6,
+       7.4,
+       4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       2.5,
+       6.2,
+       9.6
+      ],
+      "look": [
+       10.6,
+       7.4,
+       4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "शहद?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "शहद",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "मिट्टी?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मिट्टी",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "भालू के पंजे?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "भालू",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*शहद...*",
+    "*मिट्टी* में मिला...",
+    "*भालू के पंजे* से?"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      2,
+      0,
+      4.5
+     ],
+     "face": 0,
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       3.4,
+       11.5
+      ],
+      "look": [
+       2,
+       3.0,
+       4.5
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2,
+       3.3,
+       10.0
+      ],
+      "look": [
+       2,
+       3.0,
+       4.5
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "लकड़ी!",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "लकड़ी",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "लकड़ी",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "मैंने कहा,",
+    "*लकड़ी।*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "sticks29",
+     "at": [
+      -16,
+      -5,
+      -8
+     ],
+     "n": 11,
+     "r": 7
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -16,
+       -1.0,
+       -2.8
+      ],
+      "look": [
+       -16,
+       -5,
+       -10
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       -15.6,
+       -1.6,
+       -3.4
+      ],
+      "look": [
+       -16,
+       -5,
+       -10
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "lines": [
+    "राक्षस ने नहर में",
+    "*तैरती लकड़ियाँ* देखीं,"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      14,
+      0,
+      4
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 0.05,
+       "drop": 5.5
+      },
+      {
+       "do": "facepalm",
+       "at": "सिर"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      2,
+      0,
+      4.5
+     ],
+     "face": 90,
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       7.0,
+       31
+      ],
+      "look": [
+       10,
+       6.0,
+       4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       3,
+       7.0,
+       28
+      ],
+      "look": [
+       11,
+       6.0,
+       4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "सिर",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "और *सिर पकड़* लिया।"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ],
+     "anim": [
+      {
+       "do": "lift",
+       "at": "कंबल",
+       "dur": 1.2,
+       "by": 28
+      }
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      -11,
+      -6,
+      -8
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "lift",
+       "at": "कंबल"
+      }
+     ]
+    },
+    {
+     "type": "banana",
+     "at": [
+      1.5,
+      -2.1,
+      -10.0
+     ],
+     "yaw": 90
+    }
+   ],
+   "cast": {
+    "bhaiya": {
+     "at": [
+      -0.2,
+      -4.9,
+      -5.6
+     ],
+     "face": 90,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "भैया",
+       "dur": 1.4
+      }
+     ]
+    },
+    "dakiya": {
+     "at": [
+      0.2,
+      -4.9,
+      -10.4
+     ],
+     "face": 90,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "केला",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       22,
+       1.0,
+       -8
+      ],
+      "look": [
+       0,
+       -0.5,
+       -8
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       18,
+       0.4,
+       -8
+      ],
+      "look": [
+       0,
+       -0.8,
+       -8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "कंबल",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.08,
+     "at": "कंबल+.6",
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "डाकिया चाचा 2004",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "केला",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर उसने पुल को",
+    "*कंबल की तरह* उठाया।",
+    "और नीचे से निकले *भैया,*",
+    "और *केला* पकड़े *डाकिया चाचा।*"
+   ]
+  },
+  {
+   "set": "nahar",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "pul",
+     "at": [
+      0,
+      0,
+      -8
+     ]
+    },
+    {
+     "type": "troll",
+     "at": [
+      14,
+      0,
+      4
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 0.05,
+       "drop": 5.5
+      },
+      {
+       "do": "scratch",
+       "at": "पहेलियाँ"
+      },
+      {
+       "do": "facepalm",
+       "at": "नहीं"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "k1": {
+     "preset": "desi_kid",
+     "at": [
+      3,
+      0,
+      7
+     ],
+     "face": 80,
+     "size": 0.72,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "नहीं",
+       "dur": 1.2
+      }
+     ]
+    },
+    "k2": {
+     "preset": "girl",
+     "at": [
+      -1.5,
+      0,
+      9.5
+     ],
+     "face": 70,
+     "size": 0.72,
+     "expr": "grin"
+    },
+    "monu": {
+     "preset": "desi_kid",
+     "size": 0.72,
+     "at": [
+      1.5,
+      0,
+      2.8
+     ],
+     "face": 90,
+     "expr": "grin"
+    },
+    "maa": {
+     "at": [
+      -6,
+      0,
+      4
+     ],
+     "face": 60,
+     "expr": "grin"
+    },
+    "bhaiya": {
+     "at": [
+      -3.8,
+      0,
+      0.2
+     ],
+     "face": 70,
+     "expr": "grin"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7.0,
+       27
+      ],
+      "look": [
+       6,
+       5.0,
+       4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       1,
+       6.8,
+       25
+      ],
+      "look": [
+       6,
+       5.0,
+       4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "आज तक नहीं जीता",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "नहीं",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "माँ अब *ठीक* हैं।",
+    "और राक्षस,",
+    "स्कूल में बच्चों से *पहेलियाँ* खेलता है।",
+    "आज तक",
+    "*नहीं जीता।*"
+   ]
+  }
+ ]
+}
