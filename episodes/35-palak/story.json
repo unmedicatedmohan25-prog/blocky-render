@@ -1,0 +1,1833 @@
+{
+ "title": "पलक",
+ "logline": "Nobody may blink: I sneeze, a shadow creature with a hundred eyes comes closer every blink — and kneels to me, its master.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 35,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "monu": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#f2b53a",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "pants",
+   "pants": "#2b3a6b",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#111111"
+  },
+  "pradhan": {
+   "preset": "pradhan"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "odhniHead": false
+  },
+  "uncle": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#3a7bd5",
+   "pants": "#2c2c34",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "cast": {
+    "s1": {
+     "blink": false,
+     "at": [
+      -6,
+      0,
+      0.5
+     ],
+     "face": 90,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.5,
+        0,
+        1.0
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "s2": {
+     "blink": false,
+     "at": [
+      5,
+      0,
+      2.5
+     ],
+     "face": -90,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.6,
+        0,
+        2.6
+       ],
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "s3": {
+     "blink": false,
+     "at": [
+      0,
+      0,
+      -2.6
+     ],
+     "face": 0,
+     "expr": "scared"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4,
+       15.5
+      ],
+      "look": [
+       0,
+       3.6,
+       1.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0,
+       4.2,
+       13.0
+      ],
+      "look": [
+       0,
+       3.8,
+       1.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पलक झपकाना मना 🚫",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "पलक",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "*पलक झपकाना*",
+    "*मना है।*"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "cast": {
+    "aunty": {
+     "blink": false,
+     "at": [
+      -2.0,
+      0,
+      2.0
+     ],
+     "face": 20,
+     "expr": "shock"
+    },
+    "uncle": {
+     "blink": false,
+     "at": [
+      2.1,
+      0,
+      1.6
+     ],
+     "face": -20,
+     "expr": "scared"
+    }
+   },
+   "props": [
+    {
+     "type": "eyeclamp",
+     "follow": "aunty",
+     "anim": []
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "uncle",
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       14.5
+      ],
+      "look": [
+       0,
+       5.9,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       6.4,
+       13.0
+      ],
+      "look": [
+       0,
+       6.0,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "uncle",
+     "at": "उंगलियों",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "लोहे की क्लिप",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लोहे",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "लोग *आँखें फाड़* के चलते हैं।",
+    "*उंगलियों से* पलकें पकड़ के।",
+    "कुछ तो *लोहे की क्लिप* लगाते हैं।"
+   ],
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    }
+   ],
+   "cast": {
+    "s4": {
+     "blink": false,
+     "at": [
+      -5.5,
+      0,
+      9.0
+     ],
+     "face": 160,
+     "expr": "shock"
+    },
+    "s5": {
+     "blink": false,
+     "at": [
+      5.2,
+      0,
+      9.4
+     ],
+     "face": 200,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.0,
+       24.0
+      ],
+      "look": [
+       0,
+       6.0,
+       0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       17.0
+      ],
+      "look": [
+       0,
+       9.6,
+       -1.5
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कभी बंद नहीं होतीं",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "कभी",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "चौक पे एक",
+    "*पत्थर की मूर्ति* है,",
+    "जिसकी आँखें",
+    "*कभी बंद नहीं* होतीं।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      11.0
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "expr": "yawn",
+       "at": "छींक"
+      },
+      {
+       "expr": "asleep",
+       "at": "पलक"
+      }
+     ]
+    },
+    "s4": {
+     "blink": false,
+     "at": [
+      -4.2,
+      0,
+      9.0
+     ],
+     "face": 40,
+     "expr": "shock"
+    },
+    "s5": {
+     "blink": false,
+     "at": [
+      4.2,
+      0,
+      9.4
+     ],
+     "face": -40,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       19.0
+      ],
+      "look": [
+       0,
+       4.4,
+       11.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       17.0
+      ],
+      "look": [
+       0,
+       4.6,
+       11.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sneeze",
+     "on": "monu",
+     "at": "छींक",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "pop",
+     "at": "छींक",
+     "gain": 0.5
+    },
+    {
+     "fade": "in",
+     "dur": 0.45,
+     "at": "पलक"
+    }
+   ],
+   "lines": [
+    "एक दिन चौक पे",
+    "मुझे *छींक* आई।",
+    "और मैंने",
+    "*पलक झपका* दी।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    }
+   ],
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      11.0
+     ],
+     "face": 0,
+     "expr": "nervous",
+     "blink": false
+    },
+    "s4": {
+     "blink": false,
+     "at": [
+      -4.6,
+      0,
+      8.4
+     ],
+     "face": 20,
+     "expr": "shock"
+    },
+    "s5": {
+     "blink": false,
+     "at": [
+      4.6,
+      0,
+      8.6
+     ],
+     "face": -20,
+     "expr": "shock"
+    },
+    "s1": {
+     "blink": false,
+     "at": [
+      -2.2,
+      0,
+      7.6
+     ],
+     "face": 10,
+     "expr": "shock"
+    },
+    "s2": {
+     "blink": false,
+     "at": [
+      2.2,
+      0,
+      7.8
+     ],
+     "face": -10,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       21.0
+      ],
+      "look": [
+       0,
+       4.2,
+       9.5
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       19.0
+      ],
+      "look": [
+       0,
+       4.4,
+       9.5
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "dots",
+     "on": "monu",
+     "at": "चुप",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "fade": "out",
+     "dur": 0.3,
+     "at": "चेहरा"
+    }
+   ],
+   "lines": [
+    "पूरा मोहल्ला *चुप।*",
+    "और उस एक पल के *अंधेरे* में",
+    "मुझे एक *चेहरा* दिखा।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "glownight",
+   "cast": {},
+   "props": [
+    {
+     "type": "eyemonster",
+     "at": [
+      0,
+      0,
+      10.0
+     ],
+     "scale": 1.05,
+     "yaw": 0,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "start",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "in": "fade",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.8,
+       18.5
+      ],
+      "look": [
+       0,
+       6.0,
+       10.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.2,
+       15.2
+      ],
+      "look": [
+       0,
+       4.0,
+       10.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "night_hit",
+     "at": "start",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "सौ चमकती आँखें",
+      "style": "banner",
+      "bg": "#2a1d5c",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "सौ",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*परछाईं* का बना राक्षस...",
+    "सीने पे",
+    "*सौ चमकती आँखें।*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "at": [
+      4.2,
+      0,
+      -3.0
+     ],
+     "face": 0,
+     "expr": "scared",
+     "blink": false
+    }
+   },
+   "props": [
+    {
+     "type": "eyemonster",
+     "at": [
+      -26,
+      0,
+      3
+     ],
+     "scale": 1.05,
+     "yaw": 90,
+     "anim": [
+      {
+       "do": "hide",
+       "at": "दस"
+      }
+     ]
+    },
+    {
+     "type": "eyemonster",
+     "at": [
+      -13,
+      0,
+      3
+     ],
+     "scale": 1.05,
+     "yaw": 90,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "दस",
+       "dur": 0.05
+      },
+      {
+       "do": "hide",
+       "at": "गली"
+      }
+     ]
+    },
+    {
+     "type": "eyemonster",
+     "at": [
+      -4,
+      0,
+      3.2
+     ],
+     "scale": 1.05,
+     "yaw": 80,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "गली",
+       "dur": 0.05
+      },
+      {
+       "do": "hide",
+       "at": "सीधा"
+      }
+     ]
+    },
+    {
+     "type": "eyemonster",
+     "at": [
+      2.2,
+      0,
+      1.0
+     ],
+     "scale": 1.05,
+     "yaw": 30,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "सीधा",
+       "dur": 0.05
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.6,
+       5.2,
+       4.4
+      ],
+      "look": [
+       -14,
+       4.0,
+       2.4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       7.2,
+       5.0,
+       4.0
+      ],
+      "look": [
+       -6,
+       4.4,
+       2.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "fade": "in",
+     "dur": 0.35,
+     "at": "और"
+    },
+    {
+     "fade": "in",
+     "dur": 0.35,
+     "at": "दस"
+    },
+    {
+     "fade": "in",
+     "dur": 0.35,
+     "at": "गली"
+    },
+    {
+     "fade": "in",
+     "dur": 0.35,
+     "at": "सीधा"
+    },
+    {
+     "sfx": "thud",
+     "at": "सीधा",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.1,
+     "at": "सीधा",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "हर बार पलक झपकाई,",
+    "वो *और पास।*",
+    "*दस कदम।*",
+    "*गली।*",
+    "*सीधा दरवाज़े पे।*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "face": 0,
+     "expr": "cry",
+     "blink": false,
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        0.6,
+        0,
+        0.6
+       ],
+       "at": 0,
+       "dur": 0.9
+      }
+     ],
+     "spot": "bedside"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.0,
+       4.4,
+       8.0
+      ],
+      "look": [
+       0.6,
+       4.2,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.8,
+       4.6,
+       6.6
+      ],
+      "look": [
+       0.6,
+       4.4,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "monu",
+     "at": "आँसू",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "मैं *कमरे में* भागा।",
+    "आँखें फाड़ के,",
+    "*आँसू* बहते हुए।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "cast": {
+    "pradhan": {
+     "blink": false,
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "angry"
+    },
+    "aunty": {
+     "blink": false,
+     "at": [
+      -3.0,
+      0,
+      2.0
+     ],
+     "face": 15,
+     "expr": "shock"
+    },
+    "uncle": {
+     "blink": false,
+     "at": [
+      3.0,
+      0,
+      2.0
+     ],
+     "face": -15,
+     "expr": "shock"
+    },
+    "s1": {
+     "blink": false,
+     "at": [
+      -5.4,
+      0,
+      0.4
+     ],
+     "face": 20,
+     "expr": "shock"
+    },
+    "s2": {
+     "blink": false,
+     "at": [
+      5.4,
+      0,
+      0.4
+     ],
+     "face": -20,
+     "expr": "shock"
+    }
+   },
+   "props": [
+    {
+     "type": "eyeclamp",
+     "follow": "aunty",
+     "anim": []
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "uncle",
+     "anim": []
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "s1",
+     "anim": []
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "s2",
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       17.0
+      ],
+      "look": [
+       0,
+       3.8,
+       1.6
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       15.0
+      ],
+      "look": [
+       0,
+       4.0,
+       1.6
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "प्रधान जी 😠",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "प्रधान",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*शाम को*",
+    "प्रधान जी",
+    "*पूरे मोहल्ले* के साथ आए।",
+    "हाथ में *लोहे की क्लिप।*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "cast": {
+    "pradhan": {
+     "blink": false,
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "अंदर",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       11.5
+      ],
+      "look": [
+       0,
+       4.8,
+       3.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       10.2
+      ],
+      "look": [
+       0,
+       4.8,
+       3.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "pradhan",
+     "at": "पूरी",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "पूरी गली खा जाएगा",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "खा",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बोले,",
+    "ये *अंदर* आया,",
+    "तो *पूरी गली*",
+    "*खा जाएगा।*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "glownight",
+   "cast": {
+    "s1": {
+     "blink": false,
+     "at": [
+      -7.5,
+      0,
+      9.0
+     ],
+     "face": 150,
+     "expr": "shock"
+    },
+    "s2": {
+     "blink": false,
+     "at": [
+      7.5,
+      0,
+      9.0
+     ],
+     "face": 210,
+     "expr": "shock"
+    },
+    "pradhan": {
+     "blink": false,
+     "at": [
+      -4.0,
+      0,
+      11.0
+     ],
+     "face": 160,
+     "expr": "angry"
+    },
+    "aunty": {
+     "blink": false,
+     "at": [
+      4.0,
+      0,
+      11.0
+     ],
+     "face": 200,
+     "expr": "shock"
+    },
+    "monu": {
+     "at": [
+      0,
+      1.1,
+      4.6
+     ],
+     "face": 0,
+     "expr": "scared",
+     "blink": false
+    }
+   },
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "monu",
+     "anim": []
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "s1",
+     "anim": []
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "s2",
+     "anim": []
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "aunty",
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       24.0
+      ],
+      "look": [
+       0,
+       6.4,
+       2.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       19.5
+      ],
+      "look": [
+       0,
+       5.8,
+       2.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "stamp",
+     "at": "क्लिप",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "मेरी पलकें *क्लिप से* खोल के",
+    "मुझे चौक की",
+    "*मूर्ति के सामने*",
+    "खड़ा कर दिया।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      1.1,
+      4.6
+     ],
+     "face": 0,
+     "expr": "strain",
+     "blink": false,
+     "do": [
+      {
+       "expr": "asleep",
+       "at": "बंद"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "monu",
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.2,
+       12.4
+      ],
+      "look": [
+       0,
+       5.9,
+       4.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       6.1,
+       11.2
+      ],
+      "look": [
+       0,
+       5.9,
+       4.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "fire",
+     "on": "monu",
+     "at": "जलने",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "fade": "out",
+     "dur": 0.35,
+     "at": "बंद"
+    }
+   ],
+   "lines": [
+    "आँखें *जलने* लगीं।",
+    "और मैंने",
+    "*कस के आँखें*",
+    "*बंद* कर लीं।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      1.1,
+      4.6
+     ],
+     "face": 0,
+     "expr": "shock",
+     "blink": false
+    }
+   },
+   "in": "fade",
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "monu",
+     "anim": []
+    },
+    {
+     "type": "eyemonster",
+     "at": [
+      0,
+      1.1,
+      9.6
+     ],
+     "scale": 1.05,
+     "yaw": 180,
+     "anim": [
+      {
+       "do": "kneel",
+       "at": "घुटनों",
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10.5,
+       6.0,
+       12.5
+      ],
+      "look": [
+       0,
+       5.0,
+       7.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       9.5,
+       5.4,
+       11.5
+      ],
+      "look": [
+       0,
+       4.6,
+       7.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "घुटनों+0.7",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.08,
+     "at": "घुटनों+0.7",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "आँख खोली,",
+    "तो राक्षस",
+    "*ठीक मेरे सामने।*",
+    "और वो",
+    "*घुटनों पे* बैठ गया।"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "glownight",
+   "cast": {},
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.0,
+       7.5
+      ],
+      "look": [
+       0,
+       2.9,
+       0.6
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       9.6,
+       12.0
+      ],
+      "look": [
+       0,
+       11.0,
+       -1.5
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बिल्कुल मेरे जैसा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बिल्कुल",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मूर्ति पे लिखा था,",
+    "*राजा जागेश्वर,*",
+    "जो कभी नहीं सोया।",
+    "और मूर्ति का चेहरा,",
+    "*बिल्कुल मेरे जैसा।*"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      1.1,
+      4.6
+     ],
+     "face": 0,
+     "expr": "blank",
+     "blink": false
+    }
+   },
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    },
+    {
+     "type": "eyeclamp",
+     "follow": "monu",
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       13.0
+      ],
+      "look": [
+       0,
+       6.0,
+       4.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       11.8
+      ],
+      "look": [
+       0,
+       5.9,
+       4.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मालिक... आप लौट आए",
+     "on": "monu",
+     "at": "मालिक",
+     "dur": 1.8
+    }
+   ],
+   "lines": [
+    "दिमाग में *आवाज़* आई...",
+    "*मालिक,*",
+    "*आप लौट आए।*"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "glownight",
+   "cast": {
+    "s1": {
+     "blink": false,
+     "at": [
+      -7.5,
+      0,
+      9.0
+     ],
+     "face": 150,
+     "expr": "shock"
+    },
+    "s2": {
+     "blink": false,
+     "at": [
+      7.5,
+      0,
+      9.0
+     ],
+     "face": 210,
+     "expr": "shock"
+    },
+    "pradhan": {
+     "blink": false,
+     "at": [
+      -4.0,
+      0,
+      11.0
+     ],
+     "face": 160,
+     "expr": "angry"
+    },
+    "aunty": {
+     "blink": false,
+     "at": [
+      4.0,
+      0,
+      11.0
+     ],
+     "face": 200,
+     "expr": "shock"
+    },
+    "monu": {
+     "at": [
+      0,
+      1.1,
+      4.6
+     ],
+     "face": 0,
+     "expr": "evil",
+     "blink": false
+    }
+   },
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    },
+    {
+     "type": "eyemonster",
+     "at": [
+      3.4,
+      1.1,
+      6.6
+     ],
+     "scale": 1.05,
+     "yaw": 200,
+     "anim": [
+      {
+       "do": "reach",
+       "at": "हाथ",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.6,
+       21.0
+      ],
+      "look": [
+       0,
+       5.4,
+       4.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0,
+       6.4,
+       19.5
+      ],
+      "look": [
+       0,
+       5.4,
+       4.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "fade": "in",
+     "dur": 0.5,
+     "at": "बत्तियाँ"
+    },
+    {
+     "sfx": "night_hit",
+     "at": "बत्तियाँ",
+     "gain": 0.5
+    },
+    {
+     "fade": "out",
+     "dur": 0.25,
+     "at": "पलक"
+    }
+   ],
+   "lines": [
+    "राक्षस ने *हाथ हिलाया,*",
+    "*बत्तियाँ बुझीं,*",
+    "और सबने *एक साथ*",
+    "*पलक झपकाई।*"
+   ]
+  },
+  {
+   "set": "chowk",
+   "setOpts": {},
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      1.1,
+      4.6
+     ],
+     "face": 0,
+     "expr": "evil",
+     "blink": false
+    }
+   },
+   "in": "fade",
+   "props": [
+    {
+     "type": "statue",
+     "at": [
+      0,
+      1.1,
+      -1.5
+     ]
+    },
+    {
+     "type": "eyemonster",
+     "at": [
+      3.6,
+      1.1,
+      2.4
+     ],
+     "scale": 1.05,
+     "yaw": -20,
+     "anim": []
+    },
+    {
+     "type": "clampsfloor",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "n": 18,
+     "r": 6
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.0,
+       22.0
+      ],
+      "look": [
+       0,
+       3.0,
+       8.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       18.0
+      ],
+      "look": [
+       0,
+       6.0,
+       4.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "चौक खाली",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "खाली",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "बत्ती वापस आई,",
+    "तो *चौक खाली* था।",
+    "बस ज़मीन पे पड़ी थीं,",
+    "*लोहे की क्लिपें।*"
+   ]
+  }
+ ]
+}

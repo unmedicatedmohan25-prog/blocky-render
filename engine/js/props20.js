@@ -99,7 +99,7 @@ Object.assign(PROPS, {
     return { obj: g, update(t, an = [], sh) {
       const A = actorOf(o, sh); if (!A) return; A.c.root.updateMatrixWorld(true);
       A.c.root.getWorldPosition(_v); A.c.root.getWorldQuaternion(_q); g.position.copy(_v); g.quaternion.copy(_q);
-      const hy = A.c.hips.position.y + A.c.body.position.y; inner.position.y = Math.max(0, hy - 2) + 1.2;
+      const hy = A.c.hips.position.y + A.c.body.position.y; inner.position.y = Math.max(0, hy - 2) + .12;
       A.c.root.getWorldScale(_s); g.scale.setScalar(_s.x);
     } };
   },
@@ -144,7 +144,7 @@ SETS.parkhill = function (opts = {}) {
   const g = new THREE.Group(); const grass = M('#ffffff', { map: grassTex, roughness: 1 });
   const TOPZ = 6, BOTZ = -24, BOTY = -6, BANKZ = -30;
   const top = mesh(new THREE.PlaneGeometry(220, 80), grass, false, true); top.rotation.x = -Math.PI / 2; top.position.set(0, 0, TOPZ + 40); g.add(top);
-  const L = Math.hypot(TOPZ - BOTZ, -BOTY); const sl = mesh(new THREE.PlaneGeometry(220, L), grass, false, true); sl.rotation.x = -Math.PI / 2 + Math.atan2(-BOTY, TOPZ - BOTZ); sl.position.set(0, BOTY / 2, (TOPZ + BOTZ) / 2); g.add(sl);
+  const L = Math.hypot(TOPZ - BOTZ, -BOTY); const sl = mesh(new THREE.PlaneGeometry(220, L), grass, false, true); sl.rotation.x = -Math.PI / 2 - Math.atan2(-BOTY, TOPZ - BOTZ); sl.position.set(0, BOTY / 2, (TOPZ + BOTZ) / 2); g.add(sl);
   const bt = mesh(new THREE.PlaneGeometry(220, BOTZ - BANKZ), grass, false, true); bt.rotation.x = -Math.PI / 2; bt.position.set(0, BOTY, (BOTZ + BANKZ) / 2); g.add(bt);
   box(220, .8, 2.2, M('#8a6a44', { roughness: 1 }), 0, BOTY - .4, BANKZ - .6, g);
   for (let i = 0; i < 22; i++) { const r = rng(40 + i); const s = sph(.5 + r() * .5, M('#8e8a80', { flatShading: true }), -60 + i * 5.6 + r() * 2, BOTY - .1, BANKZ - .4 - r() * .8, g, 6); s.scale.y = .55; }
