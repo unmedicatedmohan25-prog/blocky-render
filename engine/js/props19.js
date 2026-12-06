@@ -28,21 +28,65 @@ function follow(o, sh, g) {
 }
 
 Object.assign(PROPS, {
+  // ancient giant's door (v2 2026-12-07: no spiral, so it no longer reads as a manhole): thick mossy slab, carved
+  // sun-face + rune ring, cracks, two heavy iron ring handles. Sits low: pair it with digpit so it is sunk in the earth.
   stonedoor(o = {}) {
     const g = new THREE.Group(); const inner = new THREE.Group(); g.add(inner); const R = o.r ?? 2.6;
-    const stone = M('#8d8a80', { roughness: .95 }), dark = M('#5d5a52', { roughness: 1 });
-    cyl(R, R * 1.03, .5, stone, 0, .25, 0, inner, 32);
+    const stone = M('#9a9484', { roughness: .95 }), iron = M('#3a3530', { metalness: .5, roughness: .6 });
+    cyl(R, R * 1.04, .7, stone, 0, .35, 0, inner, 10);
     const top = textPlane(R * 2, R * 2, (c, w, h) => {
-      c.clearRect(0, 0, w, h); c.strokeStyle = '#4a463e'; c.lineWidth = w * .025; c.lineCap = 'round';
-      c.beginPath(); for (let i = 0; i < 260; i++) { const a = i * .09, r = w * .04 + i * w * .0016; const x = w / 2 + Math.cos(a) * r, y = h / 2 + Math.sin(a) * r; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
-      c.beginPath(); c.arc(w / 2, h / 2, w * .47, 0, 7); c.stroke();
-      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; c.fillStyle = '#4a463e'; c.fillRect(w / 2 + Math.cos(a) * w * .43 - 6, h / 2 + Math.sin(a) * h * .43 - 6, 12, 12); }
-    }, { px: 320, transparent: true });
-    top.material.transparent = true; top.rotation.x = -Math.PI / 2; top.position.y = .51; inner.add(top);
-    box(R * .5, .3, .4, dark, 0, .6, R * .55, inner);   // handle
+      const cx = w / 2, cy = h / 2; c.clearRect(0, 0, w, h);
+      c.fillStyle = '#9a9484'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; c.lineTo(cx + Math.cos(a) * w * .5, cy + Math.sin(a) * h * .5); } c.fill();
+      c.strokeStyle = '#5c564a'; c.lineCap = 'round'; c.lineWidth = w * .018;
+      c.beginPath(); c.arc(cx, cy, w * .44, 0, 7); c.stroke(); c.beginPath(); c.arc(cx, cy, w * .31, 0, 7); c.stroke();
+      c.fillStyle = '#5c564a'; c.font = `bold ${Math.round(w * .07)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      const runes = ['ᚠ', 'ᚢ', 'ᚦ', 'ᚨ', 'ᚱ', 'ᚲ', 'ᚷ', 'ᚹ', 'ᚺ', 'ᚾ', 'ᛁ', 'ᛃ'];
+      runes.forEach((r, i) => { const a = i / 12 * Math.PI * 2; c.save(); c.translate(cx + Math.cos(a) * w * .375, cy + Math.sin(a) * h * .375); c.rotate(a + Math.PI / 2); c.fillText(r, 0, 0); c.restore(); });
+      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; c.beginPath(); c.moveTo(cx + Math.cos(a) * w * .17, cy + Math.sin(a) * w * .17); c.lineTo(cx + Math.cos(a) * w * .28, cy + Math.sin(a) * w * .28); c.stroke(); }
+      c.beginPath(); c.arc(cx, cy, w * .15, 0, 7); c.fillStyle = '#857f70'; c.fill(); c.stroke();
+      c.fillStyle = '#5c564a'; const u = w * .02; c.fillRect(cx - 3 * u, cy - u, 6 * u, 5 * u);   // carved giant handprint
+      for (let i = 0; i < 4; i++) c.fillRect(cx - 3 * u + i * 1.6 * u, cy - 5.2 * u + (i % 3 ? 0 : .8 * u), 1.2 * u, 4.2 * u);
+      c.save(); c.translate(cx + 3 * u, cy + 1.2 * u); c.rotate(-.7); c.fillRect(0, -u * .6, 3.4 * u, 1.3 * u); c.restore();
+      c.strokeStyle = '#4a463c'; c.lineWidth = w * .008;
+      for (const [x0, y0, pts] of [[.12, .3, [[.2, .36], [.18, .44], [.26, .5]]], [.8, .7, [[.72, .66], [.74, .58]]], [.6, .1, [[.56, .18], [.62, .24]]]]) { c.beginPath(); c.moveTo(x0 * w, y0 * h); for (const [x, y] of pts) c.lineTo(x * w, y * h); c.stroke(); }
+      c.fillStyle = 'rgba(70,120,50,.75)'; for (const [x, y, r] of [[.2, .7, .07], [.26, .76, .05], [.78, .25, .06], [.7, .2, .04], [.5, .9, .05]]) { c.beginPath(); c.arc(x * w, y * h, r * w, 0, 7); c.fill(); }
+    }, { px: 512, transparent: true });
+    top.material.transparent = true; top.rotation.x = -Math.PI / 2; top.position.y = .71; inner.add(top);
+    for (const sx of [-1, 1]) {   // iron ring handles
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(R * .14, R * .035, 8, 18), iron); ring.rotation.x = -Math.PI / 2 + .35; ring.position.set(sx * R * .55, .76, R * .1); inner.add(ring);
+      box(R * .1, .12, R * .1, iron, sx * R * .55, .74, R * .25, inner);
+    }
     return { obj: g, update(t, an = []) {
       let k = 0; for (const a of an) if (a.n === 'open' && t >= a.t0) k = io(clamp01((t - a.t0) / (a.dur || 1)));
       inner.position.set(k * R * 2.1, k * .4, 0); inner.rotation.z = -k * 1.2;
+    } };
+  },
+
+  // digpit: a freshly dug earth pit around a stonedoor at the same `at` (r = door radius). Brown dug ring, lumpy soil rim,
+  //   a soil heap at o.heap side (default -1 = -x). o.covered: a soil layer hides the door (papa still digging).
+  //   anims: peek (a patch of carved grey stone shows through the soil where the spade hit, at o.peekAt [x,z] local),
+  //          clear (the soil layer sinks away over dur, leaving the door visible inside the pit)
+  digpit(o = {}) {
+    const g = new THREE.Group(); const R = o.r ?? 2.4;
+    const soil = M('#6b4a2e', { roughness: 1 }), soilD = M('#4e3420', { roughness: 1 }), soilL = M('#82603e', { roughness: 1 });
+    const bed = new THREE.Mesh(new THREE.CircleGeometry(R * 1.35, 28), soilD); bed.rotation.x = -Math.PI / 2; bed.position.y = .03; g.add(bed);
+    for (let i = 0; i < 22; i++) {   // lumpy rim
+      const a = i / 22 * Math.PI * 2, s = .55 + .25 * ((i * 7) % 5) / 4;
+      const hh = .8 + .4 * ((i * 3) % 4) / 3; const b = rb(s * 1.4, hh, s * 1.1, .2, i % 3 ? soil : soilL); b.position.set(Math.cos(a) * R * 1.24, hh / 2 - .05, Math.sin(a) * R * 1.24); b.rotation.y = -a; g.add(b);
+    }
+    const hx = (o.heap ?? -1) * R * 1.9;   // soil heap
+    for (const [x, y, z, s] of [[0, .45, 0, 1.6], [.6, .3, .7, 1.1], [-.5, .3, -.6, 1.2], [.2, .9, .1, .9]]) { const b = rb(s * 1.4, s * .7, s * 1.2, .25, (x > 0) ? soil : soilL); b.position.set(hx + x, y, z + R * .3); g.add(b); }
+    const cover = new THREE.Group(); g.add(cover);
+    const cv = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.08, R * 1.12, .5, 24), soil); cv.position.y = .55; cover.add(cv);
+    for (let i = 0; i < 5; i++) { const a = i * 2.4, r = R * (.25 + .6 * ((i * 5) % 7) / 7); const b = rb(.45, .2, .4, .08, soilD); b.position.set(Math.cos(a) * r, .82, Math.sin(a) * r); b.rotation.y = a; cover.add(b); }
+    const pk = o.peekAt ?? [-R * .45, R * .15];
+    const peek = textPlane(2.2, 1.6, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#9a9484'; c.beginPath(); c.ellipse(w / 2, h / 2, w * .48, h * .46, 0, 0, 7); c.fill(); c.strokeStyle = '#5c564a'; c.lineWidth = w * .05; c.beginPath(); c.arc(w * .1, h * .9, w * .55, -1.2, -.2); c.stroke(); c.font = `bold ${Math.round(h * .35)}px sans-serif`; c.fillStyle = '#5c564a'; c.fillText('ᚱ', w * .55, h * .62); }, { px: 160, transparent: true });
+    peek.material.transparent = true; peek.rotation.x = -Math.PI / 2; peek.position.set(pk[0], .81, pk[1]); cover.add(peek);
+    return { obj: g, update(t, an = []) {
+      let pv = 0, cl = o.covered === false ? 1 : 0;
+      for (const a of an) { if (t < a.t0) continue; const u = clamp01((t - a.t0) / (a.dur || .3)); if (a.n === 'peek') pv = io(u); if (a.n === 'clear') cl = io(u); }
+      peek.visible = pv > .01; peek.scale.setScalar(Math.max(.01, pv));
+      cover.position.y = -1.2 * cl; cover.visible = cl < .99;
     } };
   },
 
@@ -102,13 +146,28 @@ Object.assign(PROPS, {
     return { obj: g, hold: { pos: [0, -.6, .3], rot: [0, 0, 0] } };
   },
 
+  // robovac v2 (2026-12-07): real robot-vacuum look (bumper, lidar turret, spinning side brushes, blinking LED).
+  //   o.follow: cast name -> the vac rides under that actor (pos minus o.dy (default .38), same heading), so a tiny actor
+  //   sliding along "rides" it in perfect sync. anims: spin (turns on the spot)
   robovac(o = {}) {
     const g = new THREE.Group(); const inner = new THREE.Group(); g.add(inner);
-    cyl(1.0, 1.0, .35, M(o.color || '#2b2d33', { roughness: .4 }), 0, .2, 0, inner, 28);
-    cyl(1.02, 1.02, .12, M('#9aa0aa', { roughness: .4 }), 0, .1, 0, inner, 28);
-    cyl(.3, .3, .1, M('#ffffff', { roughness: .3 }), 0, .4, -.2, inner, 16);
-    const led = sph(.09, new THREE.MeshStandardMaterial({ color: '#33ff66', emissive: '#33ff66', emissiveIntensity: 1.5 }), 0, .42, .6, inner, 8);
-    return { obj: g, update(t, an = []) { led.visible = Math.sin(t * 8) > -.2; let spin = 0; for (const a of an) if (a.n === 'spin' && t >= a.t0) spin = (t - a.t0) * 6; inner.rotation.y = spin; } };
+    cyl(1.0, 1.0, .32, M(o.color || '#2b2d33', { roughness: .35 }), 0, .2, 0, inner, 32);
+    cyl(1.03, 1.03, .14, M('#c9ced6', { roughness: .4, metalness: .3 }), 0, .14, 0, inner, 32);   // bumper
+    const bf = new THREE.Mesh(new THREE.CylinderGeometry(1.06, 1.06, .16, 24, 1, true, -1.0, 2.0), M('#1b1d22', { roughness: .6 })); bf.position.y = .14; inner.add(bf);
+    cyl(.27, .27, .16, M('#e8ecf2', { roughness: .3 }), 0, .44, -.15, inner, 20);                 // lidar turret
+    cyl(.1, .1, .03, M('#111'), 0, .53, -.15, inner, 12);
+    cyl(.16, .16, .03, M('#9aa0aa', { metalness: .6, roughness: .3 }), 0, .37, .45, inner, 14); // button
+    const led = sph(.06, new THREE.MeshStandardMaterial({ color: '#33ff66', emissive: '#33ff66', emissiveIntensity: 2 }), 0, .39, .62, inner, 8);
+    const brushes = [];
+    for (const sx of [-1, 1]) { const b = new THREE.Group(); b.position.set(sx * .62, .05, .62); inner.add(b); brushes.push(b);
+      for (let k = 0; k < 3; k++) { const arm = new THREE.Group(); arm.rotation.y = k * 2.094; b.add(arm); box(.04, .02, .55, M('#2a2a2a'), 0, 0, .27, arm); } }
+    const _p = new THREE.Vector3(), _e = new THREE.Euler();
+    return { obj: g, update(t, an = [], sh) {
+      const A = o.follow && sh?.actors?.[o.follow];
+      if (A) { A.c.root.updateMatrixWorld(true); A.c.root.getWorldPosition(_p); g.position.set(_p.x, _p.y - (o.dy ?? .38), _p.z); _e.setFromQuaternion(A.c.root.getWorldQuaternion(_q), 'YXZ'); g.rotation.set(0, _e.y, 0); g.visible = A.c.root.visible; }
+      led.visible = Math.sin(t * 8) > -.2; let spin = 0; for (const a of an) if (a.n === 'spin' && t >= a.t0) spin = (t - a.t0) * 6;
+      inner.rotation.y = spin; inner.position.y = .012 * Math.sin(t * 40); brushes.forEach((b, i) => { b.rotation.y = (i ? -1 : 1) * t * 14; });
+    } };
   },
 
   bearhead(o = {}) {

@@ -99,9 +99,9 @@
    "cast": {
     "papa": {
      "at": [
-      -2.6,
+      -3.7,
       0,
-      6.6
+      7.4
      ],
      "face": 90,
      "expr": "strain",
@@ -122,52 +122,59 @@
     },
     "monu": {
      "at": [
-      2.8,
+      2.6,
       0,
-      4.0
+      2.6
      ],
-     "face": -60,
+     "face": -40,
      "expr": "smile"
     }
    },
    "props": [
     {
-     "type": "rock",
+     "type": "digpit",
      "at": [
-      -1.4,
       0,
-      9.0
+      0,
+      6.5
      ],
-     "scale": 0.5
+     "r": 2.4,
+     "heap": 1,
+     "peekAt": [
+      -1.5,
+      0.6
+     ],
+     "anim": [],
+     "covered": true
     }
    ],
    "camera": {
     "raw": {
      "from": {
       "pos": [
-       0.6,
+       6.0,
        6.5,
-       19.0
+       19.5
       ],
       "look": [
-       0,
-       3.2,
-       4.5
+       -0.8,
+       2.0,
+       6.5
       ],
-      "fov": 60
+      "fov": 56
      },
      "to": {
       "pos": [
-       0.4,
+       5.4,
        6.2,
-       17.0
+       17.8
       ],
       "look": [
-       0,
-       3.2,
-       4.5
+       -0.8,
+       2.0,
+       6.5
       ],
-      "fov": 60
+      "fov": 56
      }
     }
    },
@@ -184,9 +191,9 @@
    "cast": {
     "papa": {
      "at": [
-      -3.4,
+      -3.7,
       0,
-      6.6
+      7.4
      ],
      "face": 90,
      "expr": "surprised",
@@ -207,14 +214,26 @@
    },
    "props": [
     {
-     "type": "stonedoor",
+     "type": "digpit",
      "at": [
       0,
       0,
       6.5
      ],
      "r": 2.4,
-     "anim": []
+     "heap": 1,
+     "peekAt": [
+      -1.5,
+      0.6
+     ],
+     "anim": [
+      {
+       "do": "peek",
+       "at": "टकराया",
+       "dur": 0.25
+      }
+     ],
+     "covered": true
     }
    ],
    "camera": {
@@ -278,15 +297,37 @@
    "cast": {
     "papa": {
      "at": [
-      -3.8,
+      -4.5,
       0,
-      7.2
+      8.0
      ],
      "face": 70,
      "expr": "shock"
     }
    },
    "props": [
+    {
+     "type": "digpit",
+     "at": [
+      0,
+      0,
+      6.5
+     ],
+     "r": 2.4,
+     "heap": 1,
+     "peekAt": [
+      -1.5,
+      0.6
+     ],
+     "anim": [
+      {
+       "do": "clear",
+       "at": "start+0.15",
+       "dur": 1.1
+      }
+     ],
+     "covered": true
+    },
     {
      "type": "stonedoor",
      "at": [
@@ -356,9 +397,9 @@
    "cast": {
     "papa": {
      "at": [
-      -3.8,
+      -4.5,
       0,
-      7.2
+      8.0
      ],
      "face": 70,
      "expr": "scared",
@@ -372,6 +413,22 @@
     }
    },
    "props": [
+    {
+     "type": "digpit",
+     "at": [
+      0,
+      0,
+      6.5
+     ],
+     "r": 2.4,
+     "heap": 1,
+     "peekAt": [
+      -1.5,
+      0.6
+     ],
+     "anim": [],
+     "covered": false
+    },
     {
      "type": "stonedoor",
      "at": [
@@ -937,21 +994,87 @@
      "expr": "love",
      "do": [
       {
-       "do": "hug",
+       "do": "pose",
+       "pose": {
+        "aL": [
+         -1.0,
+         -0.55,
+         0
+        ],
+        "aR": [
+         -1.0,
+         0.55,
+         0
+        ]
+       },
+       "at": 0,
+       "dur": 9,
+       "fade": 0.01
+      },
+      {
+       "do": "pose",
+       "pose": {
+        "aL": [
+         -1.2,
+         -0.78,
+         0
+        ],
+        "aR": [
+         -1.2,
+         0.78,
+         0
+        ],
+        "up": [
+         0.08,
+         0,
+         0
+        ]
+       },
        "at": "गले",
        "dur": 9,
-       "hold": true
+       "hold": true,
+       "fade": 0.5
       }
      ]
     },
     "papa": {
      "at": [
       0,
-      16.5,
-      10.6
+      14.0,
+      10.2
      ],
-     "face": 180,
-     "expr": "shock"
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "scared",
+       "at": 0,
+       "dur": 9
+      },
+      {
+       "do": "move",
+       "to": [
+        0,
+        20.8,
+        7.2
+       ],
+       "at": "गले",
+       "dur": 0.5,
+       "still": true,
+       "keepYaw": true
+      },
+      {
+       "do": "expr",
+       "expr": "shock",
+       "at": "गले"
+      },
+      {
+       "do": "tremble",
+       "at": "गले",
+       "dur": 9,
+       "fade": 0.3
+      }
+     ]
     }
    },
    "props": [],
