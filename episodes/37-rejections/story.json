@@ -1,0 +1,2204 @@
+{
+ "title": "63 बार",
+ "logline": "The prettiest girl in school proposed 63 times; I said no, sure it was a dare. It never was. 'That's one. 62 to go.'",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 37,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#1d1d1f",
+   "shirtDesign": "stripes",
+   "accent": "#2fb34a",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#1b1b1f",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#111111"
+  },
+  "riya": {
+   "preset": "girl",
+   "skin": "#e0ac80",
+   "shirt": "#1b1b1f",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "bottom": "skirt",
+   "pants": "#e6e6ee",
+   "hair": "long",
+   "hairColor": "#111111",
+   "shoes": "#111111"
+  },
+  "f1": {
+   "preset": "girl",
+   "skin": "#d9a06e",
+   "shirt": "#ff7fb0",
+   "shirtDesign": "plain",
+   "hair": "pony",
+   "hairColor": "#3a2414",
+   "bottom": "skirt",
+   "pants": "#3a4a8a"
+  },
+  "f2": {
+   "preset": "girl",
+   "skin": "#c98d5e",
+   "shirt": "#7fc8ff",
+   "shirtDesign": "plain",
+   "hair": "bob",
+   "hairColor": "#1b120c",
+   "pants": "#2b3a6b"
+  },
+  "k1": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#f2b53a",
+   "shirtDesign": "plain",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "pants": "#2b3a6b"
+  },
+  "k2": {
+   "preset": "boy",
+   "skin": "#d9a06e",
+   "shirt": "#e8352e",
+   "shirtDesign": "plain",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "pants": "#1f1f24"
+  },
+  "k3": {
+   "preset": "girl",
+   "skin": "#c98d5e",
+   "shirt": "#5ac18e",
+   "shirtDesign": "plain",
+   "hair": "bun",
+   "hairColor": "#1b120c",
+   "pants": "#2b3a6b"
+  }
+ },
+ "shots": [
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      -2.3,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "love",
+     "do": [
+      {
+       "do": "bow",
+       "at": 0.3,
+       "dur": 1.0,
+       "hold": true
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.3,
+      0,
+      1.0
+     ],
+     "face": -110,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       15.5
+      ],
+      "look": [
+       0,
+       3.6,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       13.5
+      ],
+      "look": [
+       0,
+       3.6,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "सबसे",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "स्कूल की",
+    "*सबसे सुंदर* लड़की ने"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tallywall",
+     "at": [
+      0,
+      0,
+      -14
+     ],
+     "w": 7.4,
+     "h": 10.2,
+     "cols": 3,
+     "anim": [
+      {
+       "do": "count",
+       "at": "start",
+       "from": 0,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       5.0
+      ],
+      "look": [
+       0,
+       5.4,
+       -14
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       4.0
+      ],
+      "look": [
+       0,
+       5.4,
+       -14
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "63 बार",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "तिरसठ",
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मुझे *तिरसठ बार*",
+    "*प्रपोज़* किया।"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      -2.3,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "sad"
+    },
+    "me": {
+     "at": [
+      2.3,
+      0,
+      1.0
+     ],
+     "face": -110,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "मना",
+       "dur": 1.0
+      },
+      {
+       "expr": "sus",
+       "at": "क्योंकि"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       4.8,
+       14.0
+      ],
+      "look": [
+       0.6,
+       3.8,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.5,
+       4.6,
+       12.0
+      ],
+      "look": [
+       0.8,
+       3.8,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "ना",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "मना",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "पक्का डेयर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "डेयर",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मैंने हर बार",
+    "*मना* कर दिया।",
+    "क्योंकि पक्का",
+    "ये कोई *डेयर* था।"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "morning",
+   "cast": {
+    "me": {
+     "at": [
+      -5.970000000000001,
+      0,
+      0
+     ],
+     "face": 90,
+     "expr": "nervous"
+    },
+    "riya": {
+     "at": [
+      3,
+      0,
+      -7
+     ],
+     "face": -60,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.7700000000000014,
+        0,
+        0.6
+       ],
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "do": "wave",
+       "at": "लॉकर",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       5.0,
+       14.0
+      ],
+      "look": [
+       -3.0,
+       3.8,
+       -1.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.8,
+       4.8,
+       12.5
+      ],
+      "look": [
+       -3.2,
+       3.8,
+       -0.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "lines": [
+    "रोज़ सुबह",
+    "वो मेरे *लॉकर* पे आती।"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "morning",
+   "cast": {
+    "f1": {
+     "at": [
+      -5.970000000000001,
+      0,
+      -10
+     ],
+     "face": 60,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "f2": {
+     "at": [
+      -5.770000000000001,
+      0,
+      -14.6
+     ],
+     "face": 50,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.0,
+       4.8,
+       2.0
+      ],
+      "look": [
+       -4.6,
+       3.8,
+       -12.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       2.6,
+       4.8,
+       0.5
+      ],
+      "look": [
+       -4.8,
+       3.8,
+       -12.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "laugh",
+     "on": "f1",
+     "at": "हँसतीं",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "और उसकी *सहेलियाँ*",
+    "लॉकर के पीछे से *हँसतीं।*"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "sad"
+    },
+    "k1": {
+     "at": [
+      -4.5,
+      0,
+      -9
+     ],
+     "face": 0,
+     "expr": "talk",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -4.5,
+        0,
+        6
+       ],
+       "at": 0,
+       "dur": 3.4
+      }
+     ]
+    },
+    "k2": {
+     "at": [
+      4.6,
+      0,
+      7
+     ],
+     "face": 180,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        4.6,
+        0,
+        -8
+       ],
+       "at": 0,
+       "dur": 3.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       14.0
+      ],
+      "look": [
+       0,
+       3.8,
+       0.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.4,
+       12.0
+      ],
+      "look": [
+       0,
+       3.8,
+       0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "मैं वो *लड़का* हूँ",
+    "जिससे *कोई बात नहीं* करता।"
+   ]
+  },
+  {
+   "set": "library",
+   "mood": "vivid",
+   "setOpts": {
+    "near": false
+   },
+   "cast": {
+    "me": {
+     "expr": "sad",
+     "do": [
+      {
+       "do": "eat",
+       "at": "लंच",
+       "dur": 2.4
+      }
+     ],
+     "spot": "seatA"
+    }
+   },
+   "props": [
+    {
+     "type": "lunchbox",
+     "at": [
+      -3.4,
+      2.15,
+      -1.6
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       6.4,
+       11.0
+      ],
+      "look": [
+       -1.6,
+       3.6,
+       -2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       6.0,
+       9.4
+      ],
+      "look": [
+       -1.8,
+       3.6,
+       -2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "अकेले",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अकेले",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*लंच* भी",
+    "*लाइब्रेरी* में",
+    "*अकेले* खाता हूँ।"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "cast": {
+    "me": {
+     "at": [
+      2.6,
+      0,
+      1.5
+     ],
+     "face": -35,
+     "expr": "love"
+    },
+    "riya": {
+     "at": [
+      -3.6,
+      0,
+      -9
+     ],
+     "face": 30,
+     "expr": "smile"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       5.0,
+       14.0
+      ],
+      "look": [
+       -0.2,
+       4.0,
+       -2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.8,
+       12.5
+      ],
+      "look": [
+       -0.2,
+       4.0,
+       -2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "me",
+     "at": "पसंद",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*पहले दिन* से",
+    "वो मुझे *पसंद* थी।"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "sad"
+    },
+    "f1": {
+     "at": [
+      -4.6,
+      0,
+      -8
+     ],
+     "face": 20,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "f2": {
+     "at": [
+      0.2,
+      0,
+      -9
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       14.0
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.5
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       12.5
+      ],
+      "look": [
+       0,
+       4.0,
+       -1.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": "मज़ाक",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "इसीलिए मैं किसी को",
+    "अपना *मज़ाक*",
+    "नहीं उड़ाने दे सकता था।"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "flex",
+       "at": "ज़ोर",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       13.5
+      ],
+      "look": [
+       0,
+       3.8,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       12.0
+      ],
+      "look": [
+       0,
+       3.8,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "पर हर *ना* के बाद",
+    "वो और *ज़ोर* लगाती।"
+   ]
+  },
+  {
+   "set": "library",
+   "mood": "vivid",
+   "setOpts": {
+    "near": false
+   },
+   "cast": {
+    "me": {
+     "expr": "shock",
+     "do": [
+      {
+       "do": "eat",
+       "at": "लंच",
+       "dur": 1.2
+      }
+     ],
+     "spot": "seatA"
+    },
+    "riya": {
+     "expr": "happy",
+     "do": [
+      {
+       "do": "eat",
+       "at": "start",
+       "dur": 2.0
+      }
+     ],
+     "spot": "seatB"
+    }
+   },
+   "props": [
+    {
+     "type": "lunchbox",
+     "at": [
+      -3.4,
+      2.15,
+      -1.6
+     ]
+    },
+    {
+     "type": "lunchbox",
+     "at": [
+      3.4,
+      2.15,
+      -1.6
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       12.0
+      ],
+      "look": [
+       0,
+       3.6,
+       -2.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       10.5
+      ],
+      "look": [
+       0,
+       3.6,
+       -2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "लंच",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*लाइब्रेरी* में",
+    "मेरे साथ *लंच* किया।"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "gym": true,
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      -5.0,
+      0,
+      -0.5
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "point",
+       "at": "सबसे",
+       "dur": 1.6
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      3.6,
+      0,
+      -0.5
+     ],
+     "face": -90,
+     "expr": "shock"
+    },
+    "k1": {
+     "at": [
+      3.6,
+      0,
+      -4.8
+     ],
+     "face": -90,
+     "expr": "blank"
+    },
+    "k2": {
+     "at": [
+      3.6,
+      0,
+      3.8
+     ],
+     "face": -90,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       15.0
+      ],
+      "look": [
+       0,
+       3.8,
+       -0.5
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       13.5
+      ],
+      "look": [
+       0,
+       3.8,
+       -0.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "exclaim",
+     "on": "me",
+     "at": "सबसे",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*जिम* में मुझे",
+    "*सबसे पहले* चुना,",
+    "जब कोई *कभी नहीं* चुनता।"
+   ]
+  },
+  {
+   "set": "gymback",
+   "mood": "day",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "smile"
+    }
+   },
+   "props": [
+    {
+     "type": "rain",
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "w": 30,
+     "d": 24,
+     "h": 22
+    },
+    {
+     "type": "umbrella",
+     "follow": "riya",
+     "color": "#e8436f"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       14.0
+      ],
+      "look": [
+       0,
+       4.4,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       12.0
+      ],
+      "look": [
+       0,
+       4.6,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "*बारिश* में",
+    "*छाता* लेके",
+    "मेरा *इंतज़ार* किया।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gymback",
+   "mood": "day",
+   "cast": {
+    "riya": {
+     "at": [
+      -2.3,
+      0,
+      1.5
+     ],
+     "face": 60,
+     "expr": "sad"
+    },
+    "me": {
+     "at": [
+      2.3,
+      0,
+      1.2
+     ],
+     "face": -70,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "ना",
+       "dur": 0.9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "rain",
+     "at": [
+      0,
+      0,
+      4
+     ],
+     "w": 30,
+     "d": 24,
+     "h": 22
+    },
+    {
+     "type": "umbrella",
+     "follow": "riya",
+     "color": "#e8436f"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       14.0
+      ],
+      "look": [
+       0,
+       4.0,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       12.5
+      ],
+      "look": [
+       0,
+       4.0,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "हर बार",
+    "मैंने *ना* बोला।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "cast": {
+    "f1": {
+     "at": [
+      -2.4,
+      0,
+      0
+     ],
+     "face": 20,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "f2": {
+     "at": [
+      2.4,
+      0,
+      -0.4
+     ],
+     "face": -20,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       14.0
+      ],
+      "look": [
+       0,
+       3.8,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       12.5
+      ],
+      "look": [
+       0,
+       3.8,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "हर बार उसकी",
+    "*सहेलियाँ हँसीं।*"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tallywall",
+     "at": [
+      0,
+      0,
+      -14
+     ],
+     "w": 7.4,
+     "h": 10.2,
+     "cols": 3,
+     "anim": [
+      {
+       "do": "count",
+       "at": "तिरसठवीं+0.5",
+       "from": 62,
+       "dur": 0.2
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       4.0
+      ],
+      "look": [
+       0,
+       5.4,
+       -14
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       3.0
+      ],
+      "look": [
+       0,
+       5.4,
+       -14
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "63",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "तिरसठवीं+0.5",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*तिरसठवीं ना* के",
+    "अगले दिन,"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {
+    "locker": "#ff7a2f",
+    "scale": 1.35
+   },
+   "mood": "morning",
+   "cast": {
+    "me": {
+     "at": [
+      -5.970000000000001,
+      0,
+      0
+     ],
+     "face": 90,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "look",
+       "at": "नहीं",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       5.0,
+       11.5
+      ],
+      "look": [
+       -5.2,
+       3.8,
+       -1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.8,
+       10.5
+      ],
+      "look": [
+       -5.2,
+       3.8,
+       -1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "me",
+     "at": "नहीं",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "वो *लॉकर* पे",
+    "*नहीं आई।*"
+   ]
+  },
+  {
+   "set": "library",
+   "mood": "vivid",
+   "setOpts": {
+    "near": false
+   },
+   "cast": {
+    "me": {
+     "expr": "sad",
+     "spot": "seatA"
+    },
+    "f1": {
+     "at": [
+      8.5,
+      0,
+      3.6
+     ],
+     "face": -90,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -6.0,
+        0,
+        0.8
+       ],
+       "at": 0,
+       "dur": 2.6,
+       "face": 50
+      }
+     ]
+    },
+    "f2": {
+     "at": [
+      10.5,
+      0,
+      7.8
+     ],
+     "face": -90,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        5.6,
+        0,
+        0.8
+       ],
+       "at": 0.4,
+       "dur": 1.8,
+       "face": -50
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.2,
+       14.0
+      ],
+      "look": [
+       0,
+       3.6,
+       -0.8
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       12.5
+      ],
+      "look": [
+       0,
+       3.6,
+       -0.8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "lines": [
+    "*लंच* में",
+    "उसकी सहेलियाँ",
+    "मुझे *ढूँढते* हुए आईं।",
+    "कोई *नहीं हँस* रहा था।"
+   ]
+  },
+  {
+   "set": "library",
+   "mood": "vivid",
+   "setOpts": {
+    "near": false
+   },
+   "cast": {
+    "f1": {
+     "at": [
+      -6.0,
+      0,
+      0.8
+     ],
+     "face": 50,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "me": {
+     "expr": "shock",
+     "spot": "seatA"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.0,
+       5.0,
+       9.0
+      ],
+      "look": [
+       -4.0,
+       4.0,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.2,
+       5.0,
+       8.0
+      ],
+      "look": [
+       -4.0,
+       4.0,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कभी डेयर नहीं था",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "डेयर",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "वो सुबह से",
+    "*रो* रही है।",
+    "वो कभी *डेयर*",
+    "था ही *नहीं।*"
+   ]
+  },
+  {
+   "set": "library",
+   "mood": "vivid",
+   "setOpts": {
+    "near": false
+   },
+   "cast": {
+    "f2": {
+     "at": [
+      5.6,
+      0,
+      0.8
+     ],
+     "face": -50,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "me": {
+     "expr": "shock",
+     "spot": "seatA"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       5.0,
+       9.4
+      ],
+      "look": [
+       4.0,
+       4.0,
+       -0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.8,
+       5.0,
+       8.4
+      ],
+      "look": [
+       4.0,
+       4.0,
+       -0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "वो हँसी,",
+    "हम उसे *हिम्मत*",
+    "दे रहे थे।"
+   ]
+  },
+  {
+   "set": "library",
+   "mood": "vivid",
+   "setOpts": {
+    "near": false
+   },
+   "cast": {
+    "me": {
+     "at": [
+      -5.4,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        8.4,
+        0,
+        4.0
+       ],
+       "at": "भागा",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       15.0
+      ],
+      "look": [
+       0,
+       3.6,
+       0.5
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       14.0
+      ],
+      "look": [
+       1.0,
+       3.6,
+       0.5
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "lines": [
+    "मैं *लाइब्रेरी* से",
+    "*भागा।*"
+   ]
+  },
+  {
+   "set": "gymback",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "expr": "cry",
+     "spot": "stairs"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       16.0
+      ],
+      "look": [
+       0,
+       3.6,
+       -4.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       12.5
+      ],
+      "look": [
+       0,
+       3.6,
+       -4.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "जिम के पीछे",
+    "*सीढ़ियों* पे",
+    "वो *अकेली* बैठी थी।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gymback",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "expr": "cry",
+     "spot": "stairs"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       1.5
+      ],
+      "look": [
+       0,
+       4.4,
+       -4.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       0.8
+      ],
+      "look": [
+       0,
+       4.4,
+       -4.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "riya",
+     "at": "लाल",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*आँखें लाल।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gymback",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "expr": "sad",
+     "spot": "stairs"
+    },
+    "me": {
+     "at": [
+      3.4,
+      0,
+      0.2
+     ],
+     "face": -150,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6.0,
+       5.0,
+       10.0
+      ],
+      "look": [
+       1.4,
+       3.6,
+       -2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -5.4,
+       4.8,
+       9.0
+      ],
+      "look": [
+       1.4,
+       3.6,
+       -2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मेरे साथ डेट पे चलोगी?",
+     "on": "me",
+     "at": "मेरे",
+     "dur": 1.5
+    }
+   ],
+   "lines": [
+    "मैंने पूछा,",
+    "मेरे साथ",
+    "*डेट* पे चलोगी?"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gymback",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "expr": "cry",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "start",
+       "dur": 0.9
+      },
+      {
+       "expr": "blank",
+       "at": "बोली"
+      }
+     ],
+     "spot": "stairs"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       2.5
+      ],
+      "look": [
+       0,
+       4.0,
+       -4.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       1.6
+      ],
+      "look": [
+       0,
+       4.0,
+       -4.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "नहीं।",
+     "on": "riya",
+     "at": "नहीं",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "उसने *आँसू* पोंछे।",
+    "बोली,",
+    "*नहीं।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gymback",
+   "mood": "vivid",
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      5.5
+     ],
+     "face": 180,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       -0.6
+      ],
+      "look": [
+       0,
+       4.4,
+       5.5
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       0.2
+      ],
+      "look": [
+       0,
+       4.4,
+       5.5
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.2,
+     "at": "रुक"
+    },
+    {
+     "sfx": "thud",
+     "at": "रुक",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "मेरा *दिल*",
+    "*रुक* गया।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gymback",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "expr": "tearsmile",
+     "spot": "stairs"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4,
+       1.6
+      ],
+      "look": [
+       0,
+       4.0,
+       -4.4
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       0,
+       4.4,
+       1.2
+      ],
+      "look": [
+       0,
+       4.0,
+       -4.4
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "फिर वो",
+    "*मुस्कुराई।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gymback",
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "wink",
+       "at": "बासठ"
+      }
+     ],
+     "spot": "stairs"
+    },
+    "me": {
+     "at": [
+      3.4,
+      0,
+      0.2
+     ],
+     "face": -150,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.0,
+       5.0,
+       11.5
+      ],
+      "look": [
+       1.4,
+       3.8,
+       -2.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -3.6,
+       4.8,
+       10.5
+      ],
+      "look": [
+       1.4,
+       3.8,
+       -2.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "62 बाकी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बासठ",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "ये हुई *एक।*",
+    "*बासठ* बाकी।"
+   ],
+   "setOpts": {}
+  }
+ ]
+}
