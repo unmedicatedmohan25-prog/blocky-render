@@ -1,0 +1,1605 @@
+{
+ "title": "पूर्णिमा",
+ "logline": "Full-moon night: the moon comes down, mummy's bandages and claw marks — and tonight mummy speaks from behind me.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.8,
+ "seed": 32,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "monu": {
+   "preset": "boy",
+   "skin": "#d9a06a",
+   "shirt": "#f2c21f",
+   "shirtDesign": "stripes",
+   "accent": "#1a1a1a",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#1a1a1a",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shoes": "#f4f4f4"
+  },
+  "golu": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#2bb673",
+   "shirtDesign": "stripes",
+   "accent": "#f4f4f4",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#1f5f3a",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shoes": "#f4f4f4"
+  },
+  "mummy": {
+   "preset": "mom",
+   "skin": "#d9a06a",
+   "shirt": "#b9a6e0",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#b9a6e0",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "bindi": "#c2185b",
+   "shoes": "#b9a6e0"
+  },
+  "mummyd": {
+   "preset": "mom",
+   "skin": "#d9a06a",
+   "shirt": "#c0392b",
+   "shirtDesign": "plaid",
+   "accent": "#4a0e0e",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#2c3e66",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "bindi": "#c2185b",
+   "shoes": "#2a2a2a"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c98d5e",
+   "shirt": "#2b5fae",
+   "shirtDesign": "plaid",
+   "accent": "#0e1e44",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#3a3a44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c",
+   "shoes": "#2a2a2a"
+  }
+ },
+ "shots": [
+  {
+   "set": "chandgali",
+   "setOpts": {
+    "boards": true
+   },
+   "mood": "glownight",
+   "cast": {},
+   "props": [
+    {
+     "type": "moonface",
+     "at": [
+      0,
+      0,
+      -70
+     ],
+     "r": 16,
+     "anim": [
+      {
+       "do": "glow",
+       "at": "चाँद नीचे",
+       "dur": 1.0
+      }
+     ],
+     "move": {
+      "to": [
+       0,
+       34,
+       -70
+      ],
+      "at": "start+0.1",
+      "dur": 2.4
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.0,
+       30
+      ],
+      "look": [
+       0,
+       12,
+       -40
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       3.4,
+       27
+      ],
+      "look": [
+       0,
+       13,
+       -40
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "महीने में एक रात",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "एक रात",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "riser",
+     "at": "start",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "महीने में *एक रात...*",
+    "*चाँद नीचे* आ जाता है।"
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "cast": {
+    "monu": {
+     "at": [
+      1.6,
+      0,
+      4.0
+     ],
+     "face": 195,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "point",
+       "dir": "up",
+       "at": "कि हाथ",
+       "dur": 2.0,
+       "hold": true
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "moonface",
+     "at": [
+      0,
+      23,
+      -48
+     ],
+     "r": 13,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.0,
+       2.4,
+       16.5
+      ],
+      "look": [
+       0.5,
+       13,
+       -30
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       4.6,
+       2.4,
+       15.0
+      ],
+      "look": [
+       0.5,
+       13.5,
+       -30
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "lines": [
+    "पूर्णिमा की रात",
+    "चाँद छतों के *इतना पास* तैरता है",
+    "कि हाथ बढ़ाओ",
+    "तो *छू लो।*"
+   ]
+  },
+  {
+   "set": "chandgali",
+   "setOpts": {
+    "boards": true
+   },
+   "mood": "glownight",
+   "cast": {},
+   "props": [
+    {
+     "type": "moonface",
+     "at": [
+      0,
+      22,
+      -40
+     ],
+     "r": 14,
+     "anim": [
+      {
+       "do": "glow",
+       "at": "बड़ी बड़ी",
+       "dur": 1.2
+      },
+      {
+       "do": "look",
+       "at": "घर घर",
+       "dur": 1.2,
+       "deg": -22
+      }
+     ],
+     "move": {
+      "to": [
+       -3,
+       19,
+       -38
+      ],
+      "at": "घर घर",
+      "dur": 1.2
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       22
+      ],
+      "look": [
+       0,
+       16,
+       -40
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       6,
+       17
+      ],
+      "look": [
+       0,
+       17,
+       -40
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पीला चेहरा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पीला",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "एक बड़ा सा *पीला चेहरा।*",
+    "*बड़ी बड़ी आँखें।*",
+    "जो *घर घर में* झाँकता है।"
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "cast": {},
+   "props": [
+    {
+     "type": "moonface",
+     "at": [
+      0,
+      30,
+      -60
+     ],
+     "r": 14,
+     "anim": [
+      {
+       "do": "glow",
+       "at": "start+0.2",
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       32.1,
+       -22
+      ],
+      "look": [
+       0,
+       32.1,
+       -47.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       32.1,
+       -25
+      ],
+      "look": [
+       0,
+       32.1,
+       -47.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "night_hit",
+     "at": "start",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "और जिसकी *आँख* उससे मिल गई..."
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "boards": false
+   },
+   "mood": "vivid",
+   "cast": {},
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": []
+    },
+    {
+     "type": "book",
+     "at": [
+      -1.2,
+      0.05,
+      -0.6
+     ],
+     "yaw": 30
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       4.6,
+       4.2
+      ],
+      "look": [
+       -3.6,
+       1.8,
+       -3.6
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       -0.9,
+       4.2,
+       3.0
+      ],
+      "look": [
+       -3.6,
+       1.8,
+       -3.6
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "बिस्तर खाली",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "खाली",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "सुबह उसका बिस्तर",
+    "*खाली* मिलता है।"
+   ]
+  },
+  {
+   "set": "chandgali",
+   "setOpts": {
+    "boards": true
+   },
+   "mood": "glownight",
+   "cast": {},
+   "props": [
+    {
+     "type": "ghanta",
+     "at": [
+      1.2,
+      0,
+      8.0
+     ],
+     "anim": [
+      {
+       "do": "ring",
+       "at": "घंटी",
+       "dur": 2.2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       2.6,
+       13.5
+      ],
+      "look": [
+       1.2,
+       2.2,
+       8.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       1.2,
+       2.5,
+       12.2
+      ],
+      "look": [
+       1.2,
+       2.2,
+       8.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "रात 9 बजे 🔔",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "नौ बजते",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "घंटी",
+     "gain": 0.6
+    },
+    {
+     "sfx": "ding",
+     "at": "घंटी+0.6",
+     "gain": 0.5
+    },
+    {
+     "sfx": "ding",
+     "at": "घंटी+1.2",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "इसलिए उस रात",
+    "*नौ बजते ही*",
+    "मंदिर की *घंटी* बजती है।"
+   ]
+  },
+  {
+   "set": "chandgali",
+   "setOpts": {
+    "boards": true,
+    "noBoard": [
+     3
+    ]
+   },
+   "mood": "glownight",
+   "cast": {
+    "papa": {
+     "at": [
+      3.7,
+      0,
+      -1.4
+     ],
+     "face": 245,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "slam",
+       "at": "खिड़कियों",
+       "dur": 1.5,
+       "times": 3,
+       "arm": "R"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "boardwin",
+     "at": [
+      1.98,
+      2.7,
+      -2.88
+     ],
+     "w": 1.9,
+     "h": 2.0,
+     "glow": true,
+     "anim": [
+      {
+       "do": "nail",
+       "at": "खिड़कियों",
+       "dur": 1.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.6,
+       3.6,
+       7.6
+      ],
+      "look": [
+       2.6,
+       2.7,
+       -2.4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       -2.0,
+       3.5,
+       6.6
+      ],
+      "look": [
+       2.6,
+       2.7,
+       -2.4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "खिड़कियों पे तख्ते",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "खिड़कियों",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और हर घर",
+    "खिड़कियों पे *तख्ते* ठोकता है।"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "moonCracks": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "spot": "bed",
+     "expr": "nervous"
+    },
+    "mummy": {
+     "at": [
+      -0.7,
+      0,
+      -1.0
+     ],
+     "face": -55,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "talk",
+       "at": "start",
+       "dur": 1.6
+      },
+      {
+       "do": "point",
+       "at": "बाहर मत",
+       "dur": 1.4,
+       "hold": true
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      3.3,
+      0,
+      -4.6
+     ],
+     "face": -40,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6.2,
+       5.4,
+       5.4
+      ],
+      "look": [
+       -0.6,
+       3.0,
+       -2.6
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       -5.6,
+       5.2,
+       4.6
+      ],
+      "look": [
+       -0.6,
+       3.0,
+       -2.6
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "12 बजे के बाद बाहर मत निकलना",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 46
+     },
+     "at": "बारह बजे",
+     "dur": 1.8,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी हर बार",
+    "एक ही बात बोलती हैं।",
+    "*बारह बजे* के बाद",
+    "कमरे से *बाहर मत* निकलना।"
+   ]
+  },
+  {
+   "set": "chandgali",
+   "setOpts": {
+    "boards": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "golu": {
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "float",
+       "at": "गोलू"
+      },
+      {
+       "do": "move",
+       "to": [
+        0,
+        10.5,
+        4.0
+       ],
+       "at": "गोलू",
+       "dur": 1.6
+      },
+      {
+       "do": "scared",
+       "at": "गोलू",
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "moonface",
+     "at": [
+      0,
+      24,
+      4.0
+     ],
+     "r": 8,
+     "anim": [
+      {
+       "do": "glow",
+       "at": "गोलू",
+       "dur": 1.2
+      }
+     ]
+    },
+    {
+     "type": "moonbeam",
+     "at": [
+      0,
+      16.2,
+      4.0
+     ],
+     "len": 16.2,
+     "r": 3.2,
+     "startOff": true,
+     "anim": [
+      {
+       "do": "on",
+       "at": "start",
+       "dur": 0.35
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6,
+       29
+      ],
+      "look": [
+       0,
+       12.5,
+       4
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       0,
+       7,
+       26
+      ],
+      "look": [
+       0,
+       13.5,
+       4
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "गोलू",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "गोलू",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh_long",
+     "at": "गोलू",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "पिछले महीने चाँद",
+    "मेरे दोस्त *गोलू* को",
+    "*ले गया।*"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "boards": false
+   },
+   "mood": "vivid",
+   "cast": {
+    "monu": {
+     "at": [
+      1.6,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "sus"
+    }
+   },
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": []
+    }
+   ],
+   "camera": {
+    "on": "monu",
+    "shot": "close",
+    "from": "front",
+    "move": "push",
+    "amount": 0.25
+   },
+   "fx": [
+    {
+     "icon": "dots",
+     "on": "monu",
+     "at": "नोटिस",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पर उसके बाद",
+    "मैंने कुछ *नोटिस* किया।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "mood": "vivid",
+   "setOpts": {},
+   "cast": {
+    "mummyd": {
+     "spot": "center",
+     "face": 0,
+     "expr": "smile",
+     "hold": {
+      "type": "bandage",
+      "arm": "R"
+     },
+     "do": [
+      {
+       "do": "show",
+       "at": "मम्मी के",
+       "dur": 2.0,
+       "hold": true
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "mummyd",
+    "shot": "medium",
+    "from": "front-right",
+    "move": "push",
+    "amount": 0.2
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पट्टी 🩹",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पट्टी",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "हर पूर्णिमा के अगले दिन",
+    "मम्मी के हाथ पे",
+    "*पट्टी* होती है।"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "boards": false
+   },
+   "mood": "vivid",
+   "cast": {
+    "papa": {
+     "at": [
+      1.6,
+      0,
+      -5.4
+     ],
+     "face": 20,
+     "expr": "blank"
+    }
+   },
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": [],
+     "scratch": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.0,
+       2.4,
+       3.4
+      ],
+      "look": [
+       3.6,
+       3.6,
+       -6.8
+      ],
+      "fov": 64
+     },
+     "to": {
+      "pos": [
+       3.0,
+       3.4,
+       2.6
+      ],
+      "look": [
+       3.6,
+       5.2,
+       -6.8
+      ],
+      "fov": 64
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पापा से भी ऊपर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "भी ऊपर",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "night_hit",
+     "at": "लंबी",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "और दरवाज़े पे",
+    "*लंबी लंबी खरोंचें।*",
+    "पापा की हाइट से",
+    "*भी ऊपर।*"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "mood": "vivid",
+   "setOpts": {},
+   "cast": {
+    "mummyd": {
+     "spot": "center",
+     "face": 0,
+     "expr": "smile",
+     "hold": {
+      "type": "bandage",
+      "arm": "R"
+     },
+     "do": [
+      {
+       "do": "talk",
+       "at": "तो बोलीं",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "on": "mummyd",
+    "shot": "close",
+    "from": "front",
+    "move": "push",
+    "amount": 0.2
+   },
+   "fx": [
+    {
+     "say": "कुत्ता था 🐶",
+     "on": "mummyd",
+     "at": "कुत्ता था",
+     "dur": 1.0,
+     "size": 34
+    }
+   ],
+   "lines": [
+    "मम्मी से पूछा",
+    "तो बोलीं,",
+    "*कुत्ता था।*"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "boards": false
+   },
+   "mood": "vivid",
+   "cast": {
+    "monu": {
+     "at": [
+      1.6,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "है ही",
+       "dur": 0.9
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": [],
+     "scratch": true
+    }
+   ],
+   "camera": {
+    "on": "monu",
+    "shot": "close",
+    "from": "front-left",
+    "move": "push",
+    "amount": 0.25
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "monu",
+     "at": "है ही",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पर हमारे घर में तो",
+    "कुत्ता *है ही नहीं।*"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "moonCracks": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "spot": "bed",
+     "expr": "scared"
+    }
+   },
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": [],
+     "scratch": true,
+     "gap": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.6,
+       8.8,
+       0.8
+      ],
+      "look": [
+       -3.6,
+       1.8,
+       -4.8
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       -3.6,
+       8.2,
+       0.2
+      ],
+      "look": [
+       -3.6,
+       1.8,
+       -4.8
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "रात 12 बजे",
+      "style": "banner",
+      "bg": "#111111",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "बारह बज",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "tick",
+     "at": "बारह बज",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "आज फिर *पूर्णिमा* है।",
+    "*बारह बज* चुके हैं।"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "moonCracks": true
+   },
+   "mood": "glownight",
+   "cast": {},
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": [
+      {
+       "do": "knock",
+       "at": "खटखट",
+       "dur": 1.0
+      }
+     ],
+     "scratch": true,
+     "gap": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.0,
+       3.6,
+       1.0
+      ],
+      "look": [
+       4.2,
+       3.4,
+       -6.8
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0.2,
+       3.6,
+       -0.4
+      ],
+      "look": [
+       4.2,
+       3.4,
+       -6.8
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "खटखट",
+     "gain": 0.7
+    },
+    {
+     "sfx": "thud",
+     "at": "खटखट+0.31",
+     "gain": 0.7
+    },
+    {
+     "sfx": "thud",
+     "at": "खटखट+0.62",
+     "gain": 0.7
+    },
+    {
+     "say": "बेटा... दरवाज़ा खोलो",
+     "pos": [
+      0.62,
+      0.36
+     ],
+     "at": "बेटा",
+     "dur": 1.7,
+     "size": 30
+    }
+   ],
+   "lines": [
+    "और दरवाज़े पे *खटखट* हुई।",
+    "बेटा...",
+    "*दरवाज़ा खोलो।*"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "moonCracks": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "spot": "bedside",
+     "face": 40,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": "start",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": [],
+     "scratch": true,
+     "gap": true
+    }
+   ],
+   "camera": {
+    "on": "monu",
+    "shot": "close",
+    "from": "front",
+    "move": "push",
+    "amount": 0.3
+   },
+   "lines": [
+    "आवाज़ बिल्कुल",
+    "*मम्मी की* थी।"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "moonCracks": true
+   },
+   "mood": "glownight",
+   "cast": {},
+   "props": [
+    {
+     "type": "pdoor",
+     "at": [
+      4.2,
+      0,
+      -6.85
+     ],
+     "anim": [
+      {
+       "do": "grow",
+       "at": "जो परछाईं",
+       "dur": 1.6
+      }
+     ],
+     "scratch": true,
+     "gap": true,
+     "feet": true,
+     "shadow": true
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.4,
+       0.9,
+       0.6
+      ],
+      "look": [
+       4.2,
+       1.4,
+       -6.8
+      ],
+      "fov": 66
+     },
+     "to": {
+      "pos": [
+       3.4,
+       1.3,
+       0.9
+      ],
+      "look": [
+       4.2,
+       5.4,
+       -6.8
+      ],
+      "fov": 66
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "छत तक लंबी",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "छत तक",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "riser",
+     "at": "जो परछाईं",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "पर दरवाज़े के नीचे",
+    "जो परछाईं थी...",
+    "वो *छत तक* लंबी थी।"
+   ]
+  },
+  {
+   "set": "chandkamra",
+   "setOpts": {
+    "moonCracks": true,
+    "front": true
+   },
+   "mood": "glownight",
+   "cast": {
+    "monu": {
+     "at": [
+      1.4,
+      0,
+      0.6
+     ],
+     "face": 152,
+     "expr": "scared",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "मम्मी"
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -1.7,
+      0,
+      2.3
+     ],
+     "face": 140,
+     "expr": "smile",
+     "hold": "cup",
+     "do": [
+      {
+       "do": "appear",
+       "at": "मम्मी",
+       "sfx": false
+      }
+     ]
+    }
+   },
+   "props": [],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.4,
+       4.8,
+       -5.8
+      ],
+      "look": [
+       -0.1,
+       3.3,
+       1.6
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       4.8,
+       4.6,
+       -4.8
+      ],
+      "look": [
+       -0.1,
+       3.3,
+       1.6
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "night_hit",
+     "at": "मम्मी",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.1,
+     "at": "मम्मी",
+     "sfx": false
+    },
+    {
+     "punch": 0.14,
+     "at": "सोया नहीं"
+    },
+    {
+     "say": "बेटा, सोया नहीं अभी तक?",
+     "on": "mummy",
+     "at": "बेटा",
+     "dur": 2.4,
+     "size": 30
+    }
+   ],
+   "lines": [
+    "और तभी पीछे से",
+    "*मम्मी* बोलीं...",
+    "बेटा,",
+    "*सोया नहीं* अभी तक?"
+   ]
+  }
+ ]
+}
