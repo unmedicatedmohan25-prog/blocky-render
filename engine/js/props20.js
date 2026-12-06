@@ -65,7 +65,7 @@ Object.assign(PROPS, {
     const stoneCol = new THREE.Color('#b3b1a8');
     return { obj: g, update(t, an = [], sh) {
       const A = actorOf(o, sh); if (!A) return;
-      if (!saved) { saved = []; mats = []; for (const L of [A.c.legL, A.c.legR]) L.traverse(m => { if (m.isMesh) { saved.push([m, m.material]); const sm = m.material.clone(); sm.map = null; mats.push([sm, m.material.color.clone()]); } }); }
+      if (!saved) { saved = []; mats = []; for (const L of [A.c.legL, A.c.legR]) L.traverse(m => { if (m.isMesh) { const om = m.userData.origMat || (m.userData.origMat = m.material); saved.push([m, om]); const sm = om.clone(); sm.map = null; mats.push([sm, om.color.clone()]); } }); }
       let k = 0; for (const a of an) if (a.n === 'stone' && t >= a.t0) k = io(clamp01((t - a.t0) / (a.dur || .5)));
       saved.forEach(([m, orig], i) => {
         if (k <= 0) { m.material = orig; return; }
@@ -111,9 +111,20 @@ Object.assign(PROPS, {
     box(1.95, .12, 3.05, cream2, 0, 3.12, 0, body);
     const hood = mesh(new THREE.SphereGeometry(1.05, 18, 10, 0, Math.PI, 0, Math.PI / 2), cream); hood.rotation.y = -Math.PI / 2; hood.scale.set(1.05, 1.15, .95); hood.position.set(0, 3.1, -.55); body.add(hood);
     for (let i = 0; i < 3; i++) { const r = mesh(new THREE.TorusGeometry(1.0, .045, 6, 20, Math.PI), cream2); r.rotation.y = Math.PI / 2; r.scale.set(1, 1.2, 1); r.position.set(0, 3.1, -.75 - i * .28); body.add(r); }
-    if (o.baby !== false) { const bh = rb(.9, .85, .8, .25, M(o.skin || '#f1c9a5', { roughness: .5 })); bh.position.set(0, 3.45, .3); body.add(bh);
-      const eyes = M('#1b120c'); for (const s of [-1, 1]) box(.1, .14, .04, eyes, s * .18, 3.52, .71, body); const mo = box(.24, .08, .04, M('#c0392b'), 0, 3.3, .71, body); void mo;
-      box(.45, .22, .45, M(o.hair || '#ff7a1a', { roughness: .8 }), .05, 3.95, .25, body); box(1.6, .3, 1.3, M('#7fd0a0', { roughness: .9 }), 0, 3.18, .95, body); }
+    const bb = { on: o.baby !== false };
+    if (bb.on) { const skin = M(o.skin || '#f1c9a5', { roughness: .5 });
+      const head = new THREE.Group(); head.position.set(0, 3.45, .3); body.add(head); bb.head = head;
+      const bh = rb(.9, .85, .8, .25, skin); head.add(bh);
+      const eyes = M('#1b120c'), wh = M('#ffffff', { emissive: '#ffffff', emissiveIntensity: .3 });
+      bb.eyes = []; for (const s of [-1, 1]) { const e = new THREE.Group(); e.position.set(s * .2, .08, .41); head.add(e); box(.13, .16, .04, eyes, 0, 0, 0, e); box(.05, .05, .02, wh, .03, .04, .025, e); bb.eyes.push(e); }
+      for (const s of [-1, 1]) box(.14, .08, .02, M('#ff8fa3', { roughness: .8 }), s * .3, -.08, .41, head);
+      const mouth = new THREE.Group(); mouth.position.set(0, -.18, .41); head.add(mouth); bb.mouth = mouth;
+      const mm = M('#c0392b'); bb.smile = new THREE.Group(); mouth.add(bb.smile); box(.2, .06, .03, mm, 0, -.03, 0, bb.smile); for (const s of [-1, 1]) box(.06, .06, .03, mm, s * .12, .01, 0, bb.smile);
+      bb.open = new THREE.Group(); mouth.add(bb.open); box(.2, .16, .03, mm, 0, -.04, 0, bb.open); box(.14, .05, .02, M('#ff9fb0'), 0, -.09, .02, bb.open);
+      box(.45, .22, .45, M(o.hair || '#ff7a1a', { roughness: .8 }), .05, .5, -.05, head);
+      const bow = M(o.bow || '#ff4f9a', { roughness: .5 }); for (const s of [-1, 1]) box(.2, .18, .1, bow, .05 + s * .16, .66, -.05, head); box(.1, .1, .12, bow, .05, .66, -.05, head);
+      bb.arms = []; for (const s of [-1, 1]) { const a = new THREE.Group(); a.position.set(s * .55, 3.3, .85); body.add(a); box(.24, .55, .24, M('#7fd0a0', { roughness: .9 }), 0, .2, 0, a); box(.22, .2, .22, skin, 0, .52, 0, a); bb.arms.push(a); }
+      box(1.6, .3, 1.3, M('#7fd0a0', { roughness: .9 }), 0, 3.18, .95, body); }
     for (const s of [-1, 1]) { const l = box(.08, 2.2, .08, ch, s * .75, 1.25, .6, body); l.rotation.x = .5; const l2 = box(.08, 2.2, .08, ch, s * .75, 1.25, -.6, body); l2.rotation.x = -.5; }
     for (const s of [-1, 1]) { const h = box(.08, .08, 2.0, ch, s * .7, 3.6, -2.0, body); h.rotation.x = -.7; }
     const hb = cyl(.1, .1, 1.6, M('#f4f1e8', { roughness: .4 }), 0, 4.25, -2.75, body, 10); hb.rotation.z = Math.PI / 2;
@@ -125,6 +136,14 @@ Object.assign(PROPS, {
         if (a.n === 'roll') { const tt = Math.min(t, a.t0 + (a.dur || 1)) - a.t0; spin += tt * tt * 3 + tt * 4; if (u < 1) wob = .06 * Math.sin(t * 17); }
         if (a.n === 'tip') tip = (a.p?.amount ?? .19) * io(u); }
       wheels.forEach(w => { w.rotation.x = spin; }); body.rotation.set(tip, 0, wob);
+      if (bb.on) { let mode = 'smile', lk = 0;
+        for (const a of an) { if (t < a.t0) continue; if (a.n === 'roll' && t < a.t0 + (a.dur || 1) + .6) mode = 'scared'; if (a.n === 'laugh' && t < a.t0 + (a.dur || 3)) { mode = 'laugh'; lk = t - a.t0; } if (a.n === 'scared' && t < a.t0 + (a.dur || 3)) mode = 'scared'; }
+        const bl = (t % 2.7) < .12 && mode !== 'scared'; bb.eyes.forEach(e => { e.scale.y = bl ? .15 : mode === 'scared' ? 1.3 : 1; });
+        bb.smile.visible = mode === 'smile'; bb.open.visible = mode !== 'smile'; bb.open.scale.y = mode === 'laugh' ? .8 + .4 * Math.abs(Math.sin(lk * 9)) : 1.2;
+        const sp = mode === 'laugh' ? 10 : mode === 'scared' ? 16 : 2.2, amp = mode === 'smile' ? .35 : .6;
+        bb.arms.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.z = s * (mode === 'scared' ? .5 : .25) + s * amp * .5 * Math.sin(t * sp + i * 1.7); a.rotation.x = -(mode === 'smile' ? .6 : 1.1) + amp * Math.sin(t * sp * .8 + i); });
+        bb.head.rotation.z = (mode === 'laugh' ? .12 : .06) * Math.sin(t * (mode === 'laugh' ? 9 : 1.6)); bb.head.rotation.x = mode === 'laugh' ? -.12 + .06 * Math.sin(t * 9) : 0;
+        bb.head.position.y = 3.45 + (mode === 'laugh' ? .05 * Math.abs(Math.sin(t * 9)) : mode === 'scared' ? .03 * Math.sin(t * 30) : .02 * Math.sin(t * 2.2)); }
     } };
   },
 });
@@ -157,7 +176,7 @@ SETS.parkhill = function (opts = {}) {
   { const r = rng(3); for (const [x, z, s, p] of [[-14, 12, 1.4, 0], [14, 14, 1.5, 0], [-24, 22, 1.8, 1], [22, 26, 1.9, 1], [-6, 28, 1.6, 0], [8, 32, 1.7, 1], [-34, 10, 1.6, 0], [34, 12, 1.7, 0]]) ptree(g, x, 0, z, s + r() * .2, !!p); }
   for (const [x, z, s] of [[-16, -6, 1.3], [16, -10, 1.4], [-18, -18, 1.2], [18, -20, 1.3]]) ptree(g, x, BOTY * (TOPZ - z) / (TOPZ - BOTZ), z, s, false);
   bench(g, -5, 11.5, 0); bench(g, 6, 12, 0);
-  const lp = new THREE.Group(); lp.position.set(8.5, 0, 7.5); g.add(lp); cyl(.12, .16, 5.6, M('#2b2d31', { metalness: .5 }), 0, 2.8, 0, lp, 8); box(1.4, .12, .12, M('#2b2d31'), .6, 5.6, 0, lp); sph(.32, M('#fff6d8', { emissive: '#fff0b0', emissiveIntensity: .4 }), 1.2, 5.4, 0, lp, 10);
+  const lp = new THREE.Group(); lp.position.set(12, 0, 7.5); g.add(lp); cyl(.12, .16, 5.6, M('#2b2d31', { metalness: .5 }), 0, 2.8, 0, lp, 8); box(1.4, .12, .12, M('#2b2d31'), .6, 5.6, 0, lp); sph(.32, M('#fff6d8', { emissive: '#fff0b0', emissiveIntensity: .4 }), 1.2, 5.4, 0, lp, 10);
   const path = mesh(new THREE.PlaneGeometry(3.2, 60), M('#c9b48a', { roughness: 1 }), false, true); path.rotation.x = -Math.PI / 2; path.rotation.z = Math.PI / 2; path.position.set(0, .02, 9); g.add(path);
   const spots = { top: { pos: [0, 0, 9] }, center: { pos: [0, 0, 9] }, bench: { pos: [-5, 0, 10.6], seat: 1.35 }, hill: { pos: [0, -3, -9], yaw: 180 }, low: { pos: [0, -5, -19], yaw: 180 }, bottom: { pos: [0, -6, -26], yaw: 180 }, edge: { pos: [0, -6, -29], yaw: 180 } };
   return { group: g, spots, update(t) { ducks.forEach((d, i) => { d.rotation.y = .3 * Math.sin(t * .4 + i); }); } };

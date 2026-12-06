@@ -157,17 +157,17 @@ Object.assign(PROPS, {
       const cl = claw(blue(), 2.4 * S, lo); cl.position.y = -3.5 * S; cl.traverse(m => m.isMesh && add(m));
       arms.push({ up, lo, s, cl });
     }
-    add(cyl(.9 * S, 1.3 * S, 1.2 * S, dblue(), 0, 14.2 * S, 0, body, 16));
-    const head = vHead(1.6 * S, '#2350c0', body, false); head.position.set(0, 15.7 * S, .3 * S);
-    for (let i = 0; i < 5; i++) { const hs = mesh(new THREE.ConeGeometry(.22 * S, 1.3 * S, 6), dblue()); hs.position.set((i - 2) * .55 * S, 17.6 * S, -.3 * S); hs.rotation.z = (i - 2) * -.25; body.add(hs); add(hs); }
+    add(cyl(1.1 * S, 1.4 * S, 1.4 * S, dblue(), 0, 14.4 * S, 0, body, 16));
+    const head = vHead(2.4 * S, '#2350c0', body, false); head.position.set(0, 16.6 * S, .4 * S);
+    for (let i = 0; i < 5; i++) { const hs = mesh(new THREE.ConeGeometry(.22 * S, 1.3 * S, 6), dblue()); hs.position.set((i - 2) * .75 * S, 19.0 * S, -.4 * S); hs.rotation.z = (i - 2) * -.25; body.add(hs); add(hs); }
     const tents = [];
     for (let k = 0; k < 9; k++) {
       const a = (k / 8 - .5) * 2.4; const root = new THREE.Group(); root.position.set(Math.sin(a) * 1.6 * S, 12.6 * S, -1.4 * S); root.rotation.set(-.5, 0, -a * .85); body.add(root);
       let par = root; const segs = [];
       for (let i = 0; i < 9; i++) {
-        const c = new THREE.Color().setHSL((k * .11 + i * .1) % 1, .9, .55), hx = '#' + c.getHexString();
+        const c = new THREE.Color().setHSL(k / 9, .85, .5 + i * .025), hx = '#' + c.getHexString();
         const seg = new THREE.Group(); seg.position.y = i ? 1.25 * S : 0; par.add(seg);
-        const r0 = .42 * S * (1 - i / 10), r1 = .42 * S * (1 - (i + 1) / 10);
+        const r0 = .6 * S * (1 - i / 11), r1 = .6 * S * (1 - (i + 1) / 11);
         const cm = mesh(new THREE.CylinderGeometry(r1, r0, 1.3 * S, 10), gloss(hx, { emissive: hx, emissiveIntensity: .35 })); cm.position.y = .65 * S; seg.add(cm); add(cm);
         segs.push(seg); par = seg;
       }
@@ -188,7 +188,7 @@ Object.assign(PROPS, {
       const gb = prog(an, 'grab', t) || 0, fe = prog(an, 'fear', t) || 0, k = prog(an, 'black', t) ?? 0, sk = prog(an, 'shrink', t) || 0;
       for (const A of arms) { const grab = A.s > 0 ? gb : 0;
         A.up.rotation.x = -.25 - grab * .75 + Math.sin(t * 1.4 + A.s) * .08; A.up.rotation.z = A.s * (.35 - grab * .1); A.lo.rotation.x = -.5 - grab * .3; }
-      for (const T of tents) T.segs.forEach((s, i) => { s.rotation.x = Math.sin(t * 2.1 + T.ph + i * .6) * .16; s.rotation.z = Math.cos(t * 1.7 + T.ph + i * .5) * .12; });
+      for (const T of tents) T.segs.forEach((s, i) => { s.rotation.x = (i ? -.17 : 0) + Math.sin(t * 2.1 + T.ph + i * .6) * .22; s.rotation.z = Math.cos(t * 1.7 + T.ph + i * .5) * .2; });
       let shake = 0; if (active(an, 'writhe', t)) shake = Math.sin(t * 40) * .25 * S; if (active(an, 'black', t)) shake += Math.sin(t * 33) * .12 * S;
       body.position.x = shake; body.rotation.z = shake * .02;
       head.rotation.y = Math.sin(t * .8) * .15 + (fe ? Math.sin(t * 20) * .05 : 0);

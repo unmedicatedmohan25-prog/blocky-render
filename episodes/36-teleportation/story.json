@@ -1,0 +1,3290 @@
+{
+ "title": "टेलीपोर्ट",
+ "logline": "Whenever my crush says my name I teleport next to her — class, her family dinner, her sleepover. She knew all along.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 36,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "monu": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#2f9e44",
+   "shirtDesign": "stripes",
+   "accent": "#111111",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#1d1d22",
+   "hair": "spiky",
+   "hairColor": "#1f6b2c",
+   "shoes": "#111111"
+  },
+  "monu_pj": {
+   "preset": "boy",
+   "skin": "#c98d5e",
+   "shirt": "#9cc8ff",
+   "shirtDesign": "stripes",
+   "accent": "#ffffff",
+   "sleeves": "long",
+   "bottom": "pants",
+   "pants": "#9cc8ff",
+   "hair": "spiky",
+   "hairColor": "#1f6b2c",
+   "shoes": "#f1c9a5"
+  },
+  "riya": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#c2185b",
+   "shirtDesign": "plain",
+   "pants": "#2a2a35",
+   "hair": "bun",
+   "hairColor": "#0f0b0a",
+   "extras": [
+    "blush"
+   ]
+  },
+  "saheli": {
+   "preset": "girl",
+   "skin": "#d9a57a",
+   "shirt": "#ff8a3d",
+   "shirtDesign": "heart",
+   "pants": "#2b3a6b",
+   "hair": "bob",
+   "hairColor": "#1b120c"
+  },
+  "madam": {
+   "preset": "aunty",
+   "odhniHead": false
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#3a7bd5",
+   "pants": "#2c2c34",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "odhniHead": false,
+   "skin": "#d9a57a"
+  },
+  "g1": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#ff5fa2",
+   "pants": "#6fa8ff",
+   "hair": "pony",
+   "hairColor": "#5a3a1e"
+  },
+  "g2": {
+   "preset": "girl",
+   "skin": "#c98d5e",
+   "shirt": "#9b59d0",
+   "pants": "#2a2a35",
+   "hair": "bob",
+   "hairColor": "#1b120c"
+  },
+  "g3": {
+   "preset": "girl",
+   "skin": "#f1c9a5",
+   "shirt": "#ffb35c",
+   "pants": "#5b4a3a",
+   "hair": "bun",
+   "hairColor": "#3b2716"
+  },
+  "g4": {
+   "preset": "girl",
+   "skin": "#b97a4a",
+   "shirt": "#4fd1c5",
+   "pants": "#2b3a6b",
+   "hair": "pony",
+   "hairColor": "#1b120c"
+  },
+  "g5": {
+   "preset": "girl",
+   "skin": "#e2b48a",
+   "shirt": "#ff6b6b",
+   "pants": "#6fa8ff",
+   "hair": "bob",
+   "hairColor": "#6b3a1e"
+  },
+  "g6": {
+   "preset": "girl",
+   "skin": "#c98d5e",
+   "shirt": "#ffd84d",
+   "pants": "#2a2a35",
+   "hair": "pony",
+   "hairColor": "#3b2716"
+  },
+  "g7": {
+   "preset": "girl",
+   "skin": "#f1c9a5",
+   "shirt": "#7ad67a",
+   "pants": "#5b4a3a",
+   "hair": "bun",
+   "hairColor": "#1b120c"
+  },
+  "g8": {
+   "preset": "girl",
+   "skin": "#b97a4a",
+   "shirt": "#c77dff",
+   "pants": "#2b3a6b",
+   "hair": "bob",
+   "hairColor": "#5a3a1e"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.35
+   },
+   "cast": {
+    "monu": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "अजीब",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       21.0
+      ],
+      "look": [
+       0,
+       5.2,
+       1.5
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.8,
+       18.0
+      ],
+      "look": [
+       0,
+       5.0,
+       1.5
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "टेलीपोर्ट का श्राप",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अजीब",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में",
+    "मुझ पे एक",
+    "*अजीब श्राप* है।"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.35
+   },
+   "cast": {
+    "riya": {
+     "at": [
+      -2.1,
+      0,
+      1.6
+     ],
+     "face": 15,
+     "expr": "talk",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "smile",
+       "at": "पता"
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      2.1,
+      0,
+      1.6
+     ],
+     "face": -15,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "appear",
+       "at": "टेलीपोर्ट"
+      },
+      {
+       "expr": "nervous",
+       "at": "पता"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "teleswirl",
+     "at": [
+      2.1,
+      0,
+      1.6
+     ],
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "go",
+       "at": "टेलीपोर्ट",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       19.0
+      ],
+      "look": [
+       0,
+       5.0,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       16.5
+      ],
+      "look": [
+       0,
+       4.8,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "हाँ, मोनू ने बोला...",
+     "on": "riya",
+     "at": "नाम",
+     "dur": 1.6
+    },
+    {
+     "sfx": "night_hit",
+     "at": "टेलीपोर्ट",
+     "gain": 0.4
+    },
+    {
+     "icon": "question",
+     "on": "monu",
+     "at": "पता",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "जब भी मेरी *क्रश*",
+    "मेरा *नाम* लेती है,",
+    "मैं *टेलीपोर्ट* होकर",
+    "सीधा उसके *बगल में*",
+    "पहुँच जाता हूँ।",
+    "और उसे",
+    "*कुछ नहीं पता।*"
+   ],
+   "mood": "vivid"
+  },
+  {
+   "set": "classroom",
+   "setOpts": {
+    "board": "ग्रह का नाम\nबताओ?"
+   },
+   "mood": "vivid",
+   "cast": {
+    "s1": {
+     "expr": "blank",
+     "spot": "desk1"
+    },
+    "s2": {
+     "expr": "sleepy",
+     "spot": "desk3"
+    },
+    "s3": {
+     "expr": "blank",
+     "spot": "desk4"
+    },
+    "s4": {
+     "expr": "blank",
+     "spot": "desk6"
+    },
+    "riya": {
+     "expr": "smile",
+     "spot": "desk2"
+    },
+    "madam": {
+     "at": [
+      -5.6,
+      0,
+      5.4
+     ],
+     "face": 150,
+     "expr": "talk",
+     "do": [
+      {
+       "do": "point",
+       "at": "ग्रह",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       7.2,
+       9.6
+      ],
+      "look": [
+       -1.2,
+       2.8,
+       -1.2
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       6.8,
+       9.4
+      ],
+      "look": [
+       -1.2,
+       3.0,
+       -1.2
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "एक ग्रह का नाम?",
+     "on": "madam",
+     "at": "ग्रह",
+     "dur": 1.4
+    }
+   ],
+   "lines": [
+    "शुरुआत हुई",
+    "*मैथ्स की क्लास* में।",
+    "मैडम ने उससे",
+    "एक *ग्रह* का नाम पूछा।"
+   ]
+  },
+  {
+   "set": "classroom",
+   "setOpts": {
+    "board": "ग्रह का नाम\nबताओ?"
+   },
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "expr": "love",
+     "spot": "desk2"
+    },
+    "s1": {
+     "expr": "blank",
+     "spot": "desk1"
+    },
+    "s3": {
+     "expr": "blank",
+     "spot": "desk4"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.0,
+       9.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.9,
+       8.0
+      ],
+      "look": [
+       0,
+       3.4,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मोनू!",
+     "on": "riya",
+     "at": "मेरा",
+     "dur": 1.2
+    }
+   ],
+   "lines": [
+    "और पता नहीं क्यों,",
+    "उसने *मेरा नाम*",
+    "ले लिया।"
+   ]
+  },
+  {
+   "set": "classroom",
+   "setOpts": {
+    "board": "ग्रह का नाम\nबताओ?"
+   },
+   "mood": "vivid",
+   "cast": {
+    "s1": {
+     "expr": "shock",
+     "spot": "desk1"
+    },
+    "s2": {
+     "expr": "shock",
+     "spot": "desk3"
+    },
+    "s3": {
+     "expr": "shock",
+     "spot": "desk4"
+    },
+    "s4": {
+     "expr": "shock",
+     "spot": "desk6"
+    },
+    "riya": {
+     "expr": "smile",
+     "spot": "desk2"
+    },
+    "monu": {
+     "at": [
+      2.1,
+      0,
+      1.9
+     ],
+     "face": -20,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "appear",
+       "at": "start+0.05"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "teleswirl",
+     "at": [
+      2.1,
+      0,
+      1.9
+     ],
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "go",
+       "at": "start+0.05",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.0,
+       6.4,
+       9.6
+      ],
+      "look": [
+       1.2,
+       3.2,
+       -0.6
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       -0.8,
+       6.2,
+       9.2
+      ],
+      "look": [
+       1.2,
+       3.3,
+       -0.6
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "night_hit",
+     "at": "start+0.05",
+     "gain": 0.4
+    },
+    {
+     "icon": "exclaim",
+     "on": "s1",
+     "at": "चीख",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "icon": "exclaim",
+     "on": "s2",
+     "at": "चीख",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "icon": "exclaim",
+     "on": "s3",
+     "at": "चीख",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "icon": "exclaim",
+     "on": "s4",
+     "at": "चीख",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "shake": 0.06,
+     "at": "चीख",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "मैं सीधा उसकी",
+    "*बेंच के बगल* में",
+    "खड़ा था।",
+    "पूरी क्लास",
+    "*चीख पड़ी।*"
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "cast": {
+    "monu_pj": {
+     "at": [
+      1.5,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "फिर"
+      },
+      {
+       "do": "vanish",
+       "at": "फिर+0.25"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    },
+    {
+     "type": "teleswirl",
+     "at": [
+      1.5,
+      0,
+      1.5
+     ],
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "go",
+       "at": "फिर",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       5.0,
+       13.0
+      ],
+      "look": [
+       1.5,
+       4.0,
+       1.5
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.5,
+       4.9,
+       11.0
+      ],
+      "look": [
+       1.5,
+       4.1,
+       1.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "night_hit",
+     "at": "फिर",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "उसी *रात*",
+    "मैं *ब्रश* कर रहा था,",
+    "तभी *फिर से* हुआ।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "cast": {
+    "papa": {
+     "expr": "smile",
+     "spot": "chairL"
+    },
+    "riya": {
+     "expr": "smile",
+     "spot": "chairR"
+    },
+    "mummy": {
+     "at": [
+      -2.3999999999999995,
+      0,
+      -0.40000000000000013
+     ],
+     "face": 55,
+     "expr": "smile"
+    },
+    "monu_pj": {
+     "at": [
+      3.2,
+      0,
+      -1.4000000000000001
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "appear",
+       "at": "start+0.05"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    },
+    {
+     "type": "dinnerset",
+     "at": [
+      3.2,
+      2.75,
+      1.2
+     ],
+     "w": 4.2,
+     "d": 2.4,
+     "spoonPlate": 0
+    },
+    {
+     "type": "teleswirl",
+     "at": [
+      3.2,
+      0,
+      -1.4000000000000001
+     ],
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "go",
+       "at": "start+0.05",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.2,
+       6.2,
+       14.7
+      ],
+      "look": [
+       3.2,
+       3.6,
+       0.6
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       3.2,
+       5.8,
+       12.799999999999999
+      ],
+      "look": [
+       3.2,
+       3.8,
+       0.6
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "night_hit",
+     "at": "start+0.05",
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "पजामे में",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पजामे",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मैं उसके घर,",
+    "*डिनर टेबल* पे",
+    "पहुँच गया।",
+    "*पजामे में।*",
+    "मुँह में *ब्रश* के साथ।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "cast": {
+    "papa": {
+     "expr": "shock",
+     "spot": "chairL"
+    },
+    "riya": {
+     "expr": "cringe",
+     "spot": "chairR"
+    },
+    "mummy": {
+     "at": [
+      -2.3999999999999995,
+      0,
+      -0.40000000000000013
+     ],
+     "face": 55,
+     "expr": "smile"
+    },
+    "monu_pj": {
+     "at": [
+      3.2,
+      0,
+      -1.4000000000000001
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    },
+    {
+     "type": "dinnerset",
+     "at": [
+      3.2,
+      2.75,
+      1.2
+     ],
+     "w": 4.2,
+     "d": 2.4,
+     "spoonPlate": 0,
+     "anim": [
+      {
+       "do": "drop",
+       "at": "चम्मच",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.800000000000001,
+       5.4,
+       9.2
+      ],
+      "look": [
+       0.8000000000000003,
+       3.6,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.4,
+       5.2,
+       8.2
+      ],
+      "look": [
+       0.8000000000000003,
+       3.6,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "चम्मच+0.4",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "उसके *पापा* के हाथ से",
+    "*चम्मच* गिर गया।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "cast": {
+    "papa": {
+     "expr": "shock",
+     "spot": "chairL"
+    },
+    "riya": {
+     "expr": "cringe",
+     "spot": "chairR"
+    },
+    "mummy": {
+     "at": [
+      -2.3999999999999995,
+      0,
+      -0.40000000000000013
+     ],
+     "face": 55,
+     "expr": "happy"
+    },
+    "monu_pj": {
+     "at": [
+      3.2,
+      0,
+      -1.4000000000000001
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    },
+    {
+     "type": "dinnerset",
+     "at": [
+      3.2,
+      2.75,
+      1.2
+     ],
+     "w": 4.2,
+     "d": 2.4,
+     "spoonPlate": 0
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.2,
+       5.4,
+       10.7
+      ],
+      "look": [
+       -0.7999999999999998,
+       3.8,
+       0.19999999999999996
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.8000000000000003,
+       5.2,
+       9.7
+      ],
+      "look": [
+       -0.7999999999999998,
+       3.8,
+       0.19999999999999996
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "बेटा, खीर खा के जाओगे?",
+     "on": "mummy",
+     "at": "बेटा",
+     "dur": 1.8
+    }
+   ],
+   "lines": [
+    "उसकी *मम्मी* ने पूछा,",
+    "बेटा,",
+    "*खीर* खा के जाओगे?"
+   ]
+  },
+  {
+   "set": "gali",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199",
+    "scale": 1.35
+   },
+   "mood": "glownight",
+   "cast": {
+    "papa": {
+     "at": [
+      -0.5,
+      0,
+      1.0
+     ],
+     "face": 90,
+     "expr": "angry",
+     "seat": 2.3,
+     "base": "sit"
+    },
+    "monu_pj": {
+     "at": [
+      -1.85,
+      0,
+      1.0
+     ],
+     "face": 90,
+     "expr": "nervous",
+     "seat": 2.3,
+     "base": "sit"
+    }
+   },
+   "props": [
+    {
+     "type": "scooter",
+     "at": [
+      -0.4,
+      0,
+      1.0
+     ],
+     "scale": 1.4,
+     "color": "#c8352e"
+    },
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.0,
+       4.6,
+       12.0
+      ],
+      "look": [
+       -0.8,
+       3.4,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       6.0,
+       4.4,
+       10.5
+      ],
+      "look": [
+       -0.8,
+       3.5,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "dots",
+     "on": "monu_pj",
+     "at": "एकदम",
+     "dur": 1.4,
+     "gain": 0.6
+    },
+    {
+     "sfx": "crickets",
+     "at": "पूरे",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "फिर उसके पापा",
+    "मुझे *स्कूटर* पे",
+    "घर छोड़ के गए।",
+    "पूरे रास्ते",
+    "*एकदम चुप।*"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      -16
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": "चिल्लाया",
+       "dur": 1.2
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      2.4,
+      0,
+      -3.0
+     ],
+     "face": 180,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "vanish",
+       "at": "चिल्लाया+0.3"
+      }
+     ]
+    },
+    "s1": {
+     "face": 90,
+     "expr": "blank",
+     "spot": "lockerL"
+    },
+    "s2": {
+     "face": -90,
+     "expr": "blank",
+     "spot": "lockerR"
+    }
+   },
+   "props": [
+    {
+     "type": "teleswirl",
+     "at": [
+      2.4,
+      0,
+      -3.0
+     ],
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "go",
+       "at": "चिल्लाया",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.6,
+       5.6,
+       8.0
+      ],
+      "look": [
+       0,
+       3.6,
+       -12
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.2,
+       5.4,
+       6.5
+      ],
+      "look": [
+       0,
+       3.6,
+       -12
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मोनूऊऊ!",
+     "on": "riya",
+     "at": "नाम",
+     "dur": 1.4
+    },
+    {
+     "sfx": "night_hit",
+     "at": "चिल्लाया",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*बुधवार* को",
+    "उसने स्कूल के *कॉरिडोर*",
+    "के उस पार से",
+    "मेरा नाम *चिल्लाया।*"
+   ]
+  },
+  {
+   "set": "school",
+   "setOpts": {},
+   "mood": "vivid",
+   "cast": {
+    "riya": {
+     "at": [
+      0,
+      0,
+      -16
+     ],
+     "face": -90,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "smirk",
+       "at": "चौंकी"
+      }
+     ]
+    },
+    "monu": {
+     "at": [
+      -1.3,
+      0,
+      -16
+     ],
+     "face": 90,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "appear",
+       "at": "start+0.05"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "teleswirl",
+     "at": [
+      -1.3,
+      0,
+      -16
+     ],
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "go",
+       "at": "start+0.05",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.65,
+       5.0,
+       -6.0
+      ],
+      "look": [
+       -0.65,
+       4.2,
+       -16
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -0.65,
+       4.9,
+       -7.5
+      ],
+      "look": [
+       -0.65,
+       4.3,
+       -16
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "नाक",
+     "gain": 0.4
+    },
+    {
+     "icon": "heart",
+     "on": "monu",
+     "at": "चौंकी",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "मैं *इतना पास* पहुँचा,",
+    "कि हमारी",
+    "*नाक टकरा* गई।",
+    "और वो",
+    "*चौंकी तक नहीं।*"
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "cast": {
+    "monu_pj": {
+     "expr": "asleep",
+     "do": [
+      {
+       "do": "vanish",
+       "at": "फिर+0.2"
+      }
+     ],
+     "spot": "bed"
+    }
+   },
+   "props": [
+    {
+     "type": "teleswirl",
+     "at": [
+      -3.2,
+      0,
+      -3.1
+     ],
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "go",
+       "at": "फिर",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       7.5,
+       7.5
+      ],
+      "look": [
+       -3.2,
+       1.6,
+       -2.8
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       1.0,
+       7.0,
+       6.5
+      ],
+      "look": [
+       -3.2,
+       1.6,
+       -2.8
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "on": "monu_pj",
+     "at": "सो",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "sfx": "night_hit",
+     "at": "फिर",
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "स्लीपओवर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "स्लीपओवर",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*शनिवार* को",
+    "मैं *सो* गया।",
+    "और फिर से *पजामे* में,",
+    "सीधा उसकी",
+    "*स्लीपओवर* के बीच में।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      0.0,
+      0,
+      -4.1
+     ],
+     "face": -0.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "saheli": {
+     "at": [
+      3.88,
+      0,
+      -2.84
+     ],
+     "face": -36.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g1": {
+     "at": [
+      6.28,
+      0,
+      0.46
+     ],
+     "face": -72.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g2": {
+     "at": [
+      6.28,
+      0,
+      4.54
+     ],
+     "face": -108.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g3": {
+     "at": [
+      3.88,
+      0,
+      7.84
+     ],
+     "face": -144.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g4": {
+     "at": [
+      0.0,
+      0,
+      9.1
+     ],
+     "face": -180.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g5": {
+     "at": [
+      -3.88,
+      0,
+      7.84
+     ],
+     "face": 144.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g6": {
+     "at": [
+      -6.28,
+      0,
+      4.54
+     ],
+     "face": 108.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g7": {
+     "at": [
+      -6.28,
+      0,
+      0.46
+     ],
+     "face": 72.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g8": {
+     "at": [
+      -3.88,
+      0,
+      -2.84
+     ],
+     "face": 36.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "monu_pj": {
+     "at": [
+      0.0,
+      0,
+      2.5
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "appear",
+       "at": "start+0.05"
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      -5.5
+     ],
+     "yaw": -0.0,
+     "color": "#ff7ab8"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      -3.97
+     ],
+     "yaw": -36.0,
+     "color": "#9b7bff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      0.03
+     ],
+     "yaw": -72.0,
+     "color": "#5fc8ff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      4.97
+     ],
+     "yaw": -108.0,
+     "color": "#ffb35c"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      8.97
+     ],
+     "yaw": -144.0,
+     "color": "#7ad67a"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      10.5
+     ],
+     "yaw": -180.0,
+     "color": "#ff6b6b"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      8.97
+     ],
+     "yaw": 144.0,
+     "color": "#ffd84d"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      4.97
+     ],
+     "yaw": 108.0,
+     "color": "#c77dff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      0.03
+     ],
+     "yaw": 72.0,
+     "color": "#4fd1c5"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      -3.97
+     ],
+     "yaw": 36.0,
+     "color": "#ff9ecb"
+    },
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    },
+    {
+     "type": "teleswirl",
+     "at": [
+      0.0,
+      0,
+      2.5
+     ],
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "go",
+       "at": "start+0.05",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       23.0,
+       8.5
+      ],
+      "look": [
+       0.0,
+       0,
+       2.9
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0.0,
+       20.5,
+       7.7
+      ],
+      "look": [
+       0.0,
+       0,
+       2.9
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "night_hit",
+     "at": "start+0.05",
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "दस लड़कियाँ",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "लड़कियाँ",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*दस बिस्तर।*",
+    "*दस लड़कियाँ।*",
+    "सब मुझे",
+    "*घूर* रही थीं।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      0.0,
+      0,
+      -4.1
+     ],
+     "face": -0.0,
+     "expr": "cringe",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "saheli": {
+     "at": [
+      3.88,
+      0,
+      -2.84
+     ],
+     "face": -36.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "point",
+       "at": "पसंद",
+       "dur": 1.2
+      }
+     ]
+    },
+    "g1": {
+     "at": [
+      6.28,
+      0,
+      0.46
+     ],
+     "face": -72.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g2": {
+     "at": [
+      6.28,
+      0,
+      4.54
+     ],
+     "face": -108.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g3": {
+     "at": [
+      3.88,
+      0,
+      7.84
+     ],
+     "face": -144.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g4": {
+     "at": [
+      0.0,
+      0,
+      9.1
+     ],
+     "face": -180.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g5": {
+     "at": [
+      -3.88,
+      0,
+      7.84
+     ],
+     "face": 144.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g6": {
+     "at": [
+      -6.28,
+      0,
+      4.54
+     ],
+     "face": 108.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g7": {
+     "at": [
+      -6.28,
+      0,
+      0.46
+     ],
+     "face": 72.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g8": {
+     "at": [
+      -3.88,
+      0,
+      -2.84
+     ],
+     "face": 36.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "monu_pj": {
+     "at": [
+      0.0,
+      0,
+      2.5
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      -5.5
+     ],
+     "yaw": -0.0,
+     "color": "#ff7ab8"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      -3.97
+     ],
+     "yaw": -36.0,
+     "color": "#9b7bff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      0.03
+     ],
+     "yaw": -72.0,
+     "color": "#5fc8ff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      4.97
+     ],
+     "yaw": -108.0,
+     "color": "#ffb35c"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      8.97
+     ],
+     "yaw": -144.0,
+     "color": "#7ad67a"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      10.5
+     ],
+     "yaw": -180.0,
+     "color": "#ff6b6b"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      8.97
+     ],
+     "yaw": 144.0,
+     "color": "#ffd84d"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      4.97
+     ],
+     "yaw": 108.0,
+     "color": "#c77dff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      0.03
+     ],
+     "yaw": 72.0,
+     "color": "#4fd1c5"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      -3.97
+     ],
+     "yaw": 36.0,
+     "color": "#ff9ecb"
+    },
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.88,
+       4.8,
+       6.16
+      ],
+      "look": [
+       2.28,
+       2.8,
+       -2.84
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.88,
+       4.7,
+       5.16
+      ],
+      "look": [
+       2.28,
+       2.8,
+       -2.84
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "मैंने तो बस पूछा था, तुझे कौन पसंद है!",
+     "on": "saheli",
+     "at": "सहेली",
+     "dur": 2.6
+    }
+   ],
+   "lines": [
+    "उसकी *सहेली* बोली,",
+    "मैंने तो बस पूछा था",
+    "कि तुझे",
+    "*कौन पसंद* है!"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      0.0,
+      0,
+      -4.1
+     ],
+     "face": -0.0,
+     "expr": "cringe",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "scared",
+       "at": "छुपा",
+       "dur": 1.6,
+       "hold": true
+      }
+     ]
+    },
+    "saheli": {
+     "at": [
+      3.88,
+      0,
+      -2.84
+     ],
+     "face": -36.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "g1": {
+     "at": [
+      6.28,
+      0,
+      0.46
+     ],
+     "face": -72.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "g2": {
+     "at": [
+      6.28,
+      0,
+      4.54
+     ],
+     "face": -108.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "g3": {
+     "at": [
+      3.88,
+      0,
+      7.84
+     ],
+     "face": -144.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "g4": {
+     "at": [
+      0.0,
+      0,
+      9.1
+     ],
+     "face": -180.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "g5": {
+     "at": [
+      -3.88,
+      0,
+      7.84
+     ],
+     "face": 144.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "g6": {
+     "at": [
+      -6.28,
+      0,
+      4.54
+     ],
+     "face": 108.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "g7": {
+     "at": [
+      -6.28,
+      0,
+      0.46
+     ],
+     "face": 72.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "g8": {
+     "at": [
+      -3.88,
+      0,
+      -2.84
+     ],
+     "face": 36.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit",
+     "do": [
+      {
+       "do": "turn",
+       "to": "riya",
+       "at": "मुड़",
+       "dur": 0.5
+      }
+     ]
+    },
+    "monu_pj": {
+     "at": [
+      0.0,
+      0,
+      2.5
+     ],
+     "face": 0,
+     "expr": "nervous"
+    }
+   },
+   "props": [
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      -5.5
+     ],
+     "yaw": -0.0,
+     "color": "#ff7ab8"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      -3.97
+     ],
+     "yaw": -36.0,
+     "color": "#9b7bff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      0.03
+     ],
+     "yaw": -72.0,
+     "color": "#5fc8ff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      4.97
+     ],
+     "yaw": -108.0,
+     "color": "#ffb35c"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      8.97
+     ],
+     "yaw": -144.0,
+     "color": "#7ad67a"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      10.5
+     ],
+     "yaw": -180.0,
+     "color": "#ff6b6b"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      8.97
+     ],
+     "yaw": 144.0,
+     "color": "#ffd84d"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      4.97
+     ],
+     "yaw": 108.0,
+     "color": "#c77dff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      0.03
+     ],
+     "yaw": 72.0,
+     "color": "#4fd1c5"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      -3.97
+     ],
+     "yaw": 36.0,
+     "color": "#ff9ecb"
+    },
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.5,
+       8.0,
+       15.5
+      ],
+      "look": [
+       -0.4,
+       2.6,
+       -2.5
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       7.0,
+       7.6,
+       14.3
+      ],
+      "look": [
+       -0.4,
+       2.8,
+       -2.9000000000000004
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "छुपा",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "सबने *मुड़* के",
+    "उसे देखा।",
+    "और मेरी क्रश ने",
+    "अपना *मुँह छुपा* लिया।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      0.0,
+      0,
+      -4.1
+     ],
+     "face": -0.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "saheli": {
+     "at": [
+      3.88,
+      0,
+      -2.84
+     ],
+     "face": -36.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g1": {
+     "at": [
+      6.28,
+      0,
+      0.46
+     ],
+     "face": -72.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g2": {
+     "at": [
+      6.28,
+      0,
+      4.54
+     ],
+     "face": -108.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g3": {
+     "at": [
+      3.88,
+      0,
+      7.84
+     ],
+     "face": -144.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g4": {
+     "at": [
+      0.0,
+      0,
+      9.1
+     ],
+     "face": -180.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g5": {
+     "at": [
+      -3.88,
+      0,
+      7.84
+     ],
+     "face": 144.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g6": {
+     "at": [
+      -6.28,
+      0,
+      4.54
+     ],
+     "face": 108.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g7": {
+     "at": [
+      -6.28,
+      0,
+      0.46
+     ],
+     "face": 72.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g8": {
+     "at": [
+      -3.88,
+      0,
+      -2.84
+     ],
+     "face": 36.0,
+     "expr": "sus",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "monu_pj": {
+     "at": [
+      0.0,
+      0,
+      2.5
+     ],
+     "face": 180,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0.0,
+        0,
+        0.10000000000000009
+       ],
+       "at": 0,
+       "dur": 1.0
+      },
+      {
+       "do": "talk",
+       "at": "समझाने",
+       "dur": 2.2
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      -5.5
+     ],
+     "yaw": -0.0,
+     "color": "#ff7ab8"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      -3.97
+     ],
+     "yaw": -36.0,
+     "color": "#9b7bff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      0.03
+     ],
+     "yaw": -72.0,
+     "color": "#5fc8ff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      4.97
+     ],
+     "yaw": -108.0,
+     "color": "#ffb35c"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      8.97
+     ],
+     "yaw": -144.0,
+     "color": "#7ad67a"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      10.5
+     ],
+     "yaw": -180.0,
+     "color": "#ff6b6b"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      8.97
+     ],
+     "yaw": 144.0,
+     "color": "#ffd84d"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      4.97
+     ],
+     "yaw": 108.0,
+     "color": "#c77dff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      0.03
+     ],
+     "yaw": 72.0,
+     "color": "#4fd1c5"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      -3.97
+     ],
+     "yaw": 36.0,
+     "color": "#ff9ecb"
+    },
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.5,
+       6.0,
+       -10.5
+      ],
+      "look": [
+       0.0,
+       3.8,
+       0.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       5.2,
+       5.8,
+       -9.7
+      ],
+      "look": [
+       0.0,
+       3.9,
+       0.2999999999999998
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "monu_pj",
+     "at": "श्राप",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "मैं *समझाने* लगा,",
+    "देखो,",
+    "ये एक *श्राप* है..."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      0.0,
+      0,
+      -4.1
+     ],
+     "face": -0.0,
+     "expr": "smirk",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "saheli": {
+     "at": [
+      3.88,
+      0,
+      -2.84
+     ],
+     "face": -36.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g1": {
+     "at": [
+      6.28,
+      0,
+      0.46
+     ],
+     "face": -72.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g2": {
+     "at": [
+      6.28,
+      0,
+      4.54
+     ],
+     "face": -108.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g3": {
+     "at": [
+      3.88,
+      0,
+      7.84
+     ],
+     "face": -144.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g4": {
+     "at": [
+      0.0,
+      0,
+      9.1
+     ],
+     "face": -180.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g5": {
+     "at": [
+      -3.88,
+      0,
+      7.84
+     ],
+     "face": 144.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g6": {
+     "at": [
+      -6.28,
+      0,
+      4.54
+     ],
+     "face": 108.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g7": {
+     "at": [
+      -6.28,
+      0,
+      0.46
+     ],
+     "face": 72.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g8": {
+     "at": [
+      -3.88,
+      0,
+      -2.84
+     ],
+     "face": 36.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "monu_pj": {
+     "at": [
+      0.0,
+      0,
+      0.10000000000000009
+     ],
+     "face": 180,
+     "expr": "shock"
+    }
+   },
+   "props": [
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      -5.5
+     ],
+     "yaw": -0.0,
+     "color": "#ff7ab8"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      -3.97
+     ],
+     "yaw": -36.0,
+     "color": "#9b7bff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      0.03
+     ],
+     "yaw": -72.0,
+     "color": "#5fc8ff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      4.97
+     ],
+     "yaw": -108.0,
+     "color": "#ffb35c"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      8.97
+     ],
+     "yaw": -144.0,
+     "color": "#7ad67a"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      10.5
+     ],
+     "yaw": -180.0,
+     "color": "#ff6b6b"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      8.97
+     ],
+     "yaw": 144.0,
+     "color": "#ffd84d"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      4.97
+     ],
+     "yaw": 108.0,
+     "color": "#c77dff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      0.03
+     ],
+     "yaw": 72.0,
+     "color": "#4fd1c5"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      -3.97
+     ],
+     "yaw": 36.0,
+     "color": "#ff9ecb"
+    },
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.6,
+       3.9,
+       -0.6999999999999997
+      ],
+      "look": [
+       0.0,
+       3.0,
+       -4.1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       2.3,
+       3.8,
+       -1.0999999999999996
+      ],
+      "look": [
+       0.0,
+       3.0,
+       -4.1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "वो बोली,",
+    "*मुझे पता है।*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "cast": {
+    "riya": {
+     "at": [
+      0.0,
+      0,
+      -4.1
+     ],
+     "face": -0.0,
+     "expr": "love",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "saheli": {
+     "at": [
+      3.88,
+      0,
+      -2.84
+     ],
+     "face": -36.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g1": {
+     "at": [
+      6.28,
+      0,
+      0.46
+     ],
+     "face": -72.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g2": {
+     "at": [
+      6.28,
+      0,
+      4.54
+     ],
+     "face": -108.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g3": {
+     "at": [
+      3.88,
+      0,
+      7.84
+     ],
+     "face": -144.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g4": {
+     "at": [
+      0.0,
+      0,
+      9.1
+     ],
+     "face": -180.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g5": {
+     "at": [
+      -3.88,
+      0,
+      7.84
+     ],
+     "face": 144.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g6": {
+     "at": [
+      -6.28,
+      0,
+      4.54
+     ],
+     "face": 108.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g7": {
+     "at": [
+      -6.28,
+      0,
+      0.46
+     ],
+     "face": 72.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "g8": {
+     "at": [
+      -3.88,
+      0,
+      -2.84
+     ],
+     "face": 36.0,
+     "expr": "shock",
+     "seat": 0.55,
+     "base": "sit"
+    },
+    "monu_pj": {
+     "at": [
+      0.0,
+      0,
+      0.10000000000000009
+     ],
+     "face": 180,
+     "expr": "love"
+    }
+   },
+   "props": [
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      -5.5
+     ],
+     "yaw": -0.0,
+     "color": "#ff7ab8"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      -3.97
+     ],
+     "yaw": -36.0,
+     "color": "#9b7bff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      0.03
+     ],
+     "yaw": -72.0,
+     "color": "#5fc8ff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      7.61,
+      0,
+      4.97
+     ],
+     "yaw": -108.0,
+     "color": "#ffb35c"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      4.7,
+      0,
+      8.97
+     ],
+     "yaw": -144.0,
+     "color": "#7ad67a"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      0.0,
+      0,
+      10.5
+     ],
+     "yaw": -180.0,
+     "color": "#ff6b6b"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      8.97
+     ],
+     "yaw": 144.0,
+     "color": "#ffd84d"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      4.97
+     ],
+     "yaw": 108.0,
+     "color": "#c77dff"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -7.61,
+      0,
+      0.03
+     ],
+     "yaw": 72.0,
+     "color": "#4fd1c5"
+    },
+    {
+     "type": "sleepbag",
+     "at": [
+      -4.7,
+      0,
+      -3.97
+     ],
+     "yaw": 36.0,
+     "color": "#ff9ecb"
+    },
+    {
+     "type": "toothbrush",
+     "follow": "monu_pj"
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6.0,
+       7.5,
+       7.0
+      ],
+      "look": [
+       0.0,
+       3.0,
+       -2.0999999999999996
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       5.5,
+       7.1,
+       6.3
+      ],
+      "look": [
+       0.0,
+       3.0,
+       -2.0999999999999996
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": "बार",
+     "dur": 1.6,
+     "gain": 0.6
+    },
+    {
+     "icon": "heart",
+     "on": "monu_pj",
+     "at": "क्यों",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "तुम्हें क्या लगता है,",
+    "मैं *बार बार*",
+    "तुम्हारा नाम",
+    "*क्यों लेती थी?*"
+   ],
+   "setOpts": {}
+  }
+ ]
+}
