@@ -1,0 +1,226 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 39.185,
+ "lines": [
+  {
+   "text": "Agla din.",
+   "start": 0.0,
+   "end": 0.767
+  },
+  {
+   "text": "*Bittu.*",
+   "start": 0.767,
+   "end": 1.493
+  },
+  {
+   "text": "Mohalle ka sabse *chhota* ladka.",
+   "start": 1.493,
+   "end": 2.869
+  },
+  {
+   "text": "Niyam tha",
+   "start": 2.869,
+   "end": 3.279
+  },
+  {
+   "text": "har koi apni *height* khud chunega.",
+   "start": 3.279,
+   "end": 4.913
+  },
+  {
+   "text": "Subah saat baje",
+   "start": 4.913,
+   "end": 5.571
+  },
+  {
+   "text": "poore mohalle ne *form* bhara.",
+   "start": 5.571,
+   "end": 6.885
+  },
+  {
+   "text": "Sharma ji ne likha",
+   "start": 6.885,
+   "end": 7.63
+  },
+  {
+   "text": "*saat foot.*",
+   "start": 7.63,
+   "end": 8.177
+  },
+  {
+   "text": "Gupta aunty ne likha",
+   "start": 8.177,
+   "end": 9.198
+  },
+  {
+   "text": "*aath.*",
+   "start": 9.198,
+   "end": 9.598
+  },
+  {
+   "text": "Aur Pappu bhaiya ne likha",
+   "start": 9.598,
+   "end": 10.607
+  },
+  {
+   "text": "*pachaas.*",
+   "start": 10.607,
+   "end": 11.091
+  },
+  {
+   "text": "Taaki sabko",
+   "start": 11.091,
+   "end": 11.598
+  },
+  {
+   "text": "*neecha* dikha sakein.",
+   "start": 11.598,
+   "end": 12.762
+  },
+  {
+   "text": "Nau baje tak",
+   "start": 12.762,
+   "end": 13.225
+  },
+  {
+   "text": "koi apne *ghar* mein",
+   "start": 13.225,
+   "end": 13.92
+  },
+  {
+   "text": "nahi ghus pa raha tha.",
+   "start": 13.92,
+   "end": 14.853
+  },
+  {
+   "text": "Chai ka cup",
+   "start": 14.853,
+   "end": 15.288
+  },
+  {
+   "text": "*angoothe* jitna.",
+   "start": 15.288,
+   "end": 16.064
+  },
+  {
+   "text": "Bus mein aadha aadmi andar.",
+   "start": 16.064,
+   "end": 17.096
+  },
+  {
+   "text": "Aadha *chhat se bahar.*",
+   "start": 17.096,
+   "end": 18.004
+  },
+  {
+   "text": "Pappu bhaiya ka sir *baadalon* mein.",
+   "start": 18.004,
+   "end": 19.539
+  },
+  {
+   "text": "Subah se *bheeg* rahe hain.",
+   "start": 19.539,
+   "end": 20.851
+  },
+  {
+   "text": "Aur koi kisi ko",
+   "start": 20.851,
+   "end": 21.424
+  },
+  {
+   "text": "*gale* nahi laga pa raha tha.",
+   "start": 21.424,
+   "end": 22.575
+  },
+  {
+   "text": "Beech mein",
+   "start": 22.575,
+   "end": 22.933
+  },
+  {
+   "text": "*ghutne* aa jaate the.",
+   "start": 22.933,
+   "end": 23.909
+  },
+  {
+   "text": "Raat ko poora mohalla",
+   "start": 23.909,
+   "end": 24.816
+  },
+  {
+   "text": "*gali mein* so raha tha.",
+   "start": 24.816,
+   "end": 25.822
+  },
+  {
+   "text": "Aur khidki ke andar baithkar",
+   "start": 25.822,
+   "end": 26.966
+  },
+  {
+   "text": "sirf ek insaan",
+   "start": 26.966,
+   "end": 27.539
+  },
+  {
+   "text": "*roti* kha raha tha.",
+   "start": 27.539,
+   "end": 28.404
+  },
+  {
+   "text": "*Bittu.*",
+   "start": 28.404,
+   "end": 29.661
+  },
+  {
+   "text": "Usne apni height",
+   "start": 29.661,
+   "end": 30.306
+  },
+  {
+   "text": "*badli hi nahi* thi.",
+   "start": 30.306,
+   "end": 31.198
+  },
+  {
+   "text": "Poora mohalla uski *khidki* par jhukkar bola,",
+   "start": 31.198,
+   "end": 33.353
+  },
+  {
+   "text": "bhai please.",
+   "start": 33.353,
+   "end": 34.012
+  },
+  {
+   "text": "Niyam *wapas* le le.",
+   "start": 34.012,
+   "end": 35.21
+  },
+  {
+   "text": "Aur zindagi mein",
+   "start": 35.21,
+   "end": 35.817
+  },
+  {
+   "text": "*pehli baar*...",
+   "start": 35.817,
+   "end": 36.458
+  },
+  {
+   "text": "poora mohalla Bittu se",
+   "start": 36.458,
+   "end": 37.419
+  },
+  {
+   "text": "*aankh milaakar*",
+   "start": 37.419,
+   "end": 38.076
+  },
+  {
+   "text": "baat kar raha tha.",
+   "start": 38.076,
+   "end": 38.835
+  }
+ ]
+}
