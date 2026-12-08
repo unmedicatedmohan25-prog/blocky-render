@@ -1,0 +1,186 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 36.149,
+ "lines": [
+  {
+   "text": "Agla din.",
+   "start": 0.0,
+   "end": 0.551
+  },
+  {
+   "text": "*Mausam waale uncle.*",
+   "start": 0.551,
+   "end": 1.841
+  },
+  {
+   "text": "Jo tees saal se TV par",
+   "start": 1.841,
+   "end": 2.746
+  },
+  {
+   "text": "*galat mausam* bata rahe the.",
+   "start": 2.746,
+   "end": 4.171
+  },
+  {
+   "text": "Niyam tha",
+   "start": 4.171,
+   "end": 4.578
+  },
+  {
+   "text": "tumhara *mood* hi tumhara *mausam* hoga.",
+   "start": 4.578,
+   "end": 6.304
+  },
+  {
+   "text": "Subah poora mohalla",
+   "start": 6.304,
+   "end": 7.105
+  },
+  {
+   "text": "*rang birangi* ho gaya.",
+   "start": 7.105,
+   "end": 8.053
+  },
+  {
+   "text": "Khush logon ke upar",
+   "start": 8.053,
+   "end": 8.755
+  },
+  {
+   "text": "*dhoop.*",
+   "start": 8.755,
+   "end": 9.118
+  },
+  {
+   "text": "Gusse waalon ke upar",
+   "start": 9.118,
+   "end": 10.05
+  },
+  {
+   "text": "*bijli.*",
+   "start": 10.05,
+   "end": 10.479
+  },
+  {
+   "text": "Pinky didi ke upar",
+   "start": 10.479,
+   "end": 11.216
+  },
+  {
+   "text": "crush ko dekhte hi *indradhanush.*",
+   "start": 11.216,
+   "end": 12.742
+  },
+  {
+   "text": "Aur jo jhoothi smile de rahe the...",
+   "start": 12.742,
+   "end": 14.423
+  },
+  {
+   "text": "unke upar dhoop mein bhi *baarish.*",
+   "start": 14.423,
+   "end": 16.297
+  },
+  {
+   "text": "Office se laute papa ke upar",
+   "start": 16.297,
+   "end": 17.553
+  },
+  {
+   "text": "*kaale baadal* the.",
+   "start": 17.553,
+   "end": 18.472
+  },
+  {
+   "text": "Par bete ke gale lagte hi",
+   "start": 18.472,
+   "end": 19.697
+  },
+  {
+   "text": "*dhoop* nikal aayi.",
+   "start": 19.697,
+   "end": 20.865
+  },
+  {
+   "text": "Sabse bura haal",
+   "start": 20.865,
+   "end": 21.463
+  },
+  {
+   "text": "*mausam waale uncle* ka tha.",
+   "start": 21.463,
+   "end": 22.576
+  },
+  {
+   "text": "Aunty subah se",
+   "start": 22.576,
+   "end": 23.156
+  },
+  {
+   "text": "*naraaz* thi.",
+   "start": 23.156,
+   "end": 23.739
+  },
+  {
+   "text": "Aur unke ghar ke andar",
+   "start": 23.739,
+   "end": 24.818
+  },
+  {
+   "text": "*ole* pad rahe the.",
+   "start": 24.818,
+   "end": 25.808
+  },
+  {
+   "text": "Uncle poora din chhaata lekar",
+   "start": 25.808,
+   "end": 26.986
+  },
+  {
+   "text": "*sorry* bolte rahe.",
+   "start": 26.986,
+   "end": 27.942
+  },
+  {
+   "text": "Shaam tak poore mohalle mein",
+   "start": 27.942,
+   "end": 28.933
+  },
+  {
+   "text": "*dhoop* thi.",
+   "start": 28.933,
+   "end": 29.455
+  },
+  {
+   "text": "Bas ek ghar ko *chhodkar.*",
+   "start": 29.455,
+   "end": 30.982
+  },
+  {
+   "text": "Gali ka *aakhri ghar.*",
+   "start": 30.982,
+   "end": 32.137
+  },
+  {
+   "text": "Jahan mahino se *toofan*",
+   "start": 32.137,
+   "end": 33.357
+  },
+  {
+   "text": "ruka hi nahi tha.",
+   "start": 33.357,
+   "end": 34.506
+  },
+  {
+   "text": "Par kisi ne",
+   "start": 34.506,
+   "end": 34.954
+  },
+  {
+   "text": "*dhyaan hi nahi* diya.",
+   "start": 34.954,
+   "end": 35.799
+  }
+ ]
+}
