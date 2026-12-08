@@ -72,6 +72,11 @@ Object.assign(PROPS, {
     }
     return { obj: g };
   },
+  thali(o = {}) {                                                            // an EMPTY steel thali (nothing on it), o.s scale
+    const g = new THREE.Group(); const S = o.s ?? 1; const steel = M('#d7dbe0', { metalness: .75, roughness: .22 });
+    cyl(.95 * S, .85 * S, .08 * S, steel, 0, .04 * S, 0, g, 32); const rim = mesh(new THREE.TorusGeometry(.92 * S, .06 * S, 8, 40), steel); rim.rotation.x = Math.PI / 2; rim.position.y = .1 * S; g.add(rim);
+    return { obj: g };
+  },
   aloo(o = {}) {
     const g = new THREE.Group(); const S = o.s ?? 1;
     const p = sph(.32 * S, M('#c8955a', { roughness: 1 }), 0, 0, 0, g, 12); p.scale.set(1.35, .9, 1);
