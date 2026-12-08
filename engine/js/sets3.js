@@ -114,7 +114,24 @@ Object.assign(SETS, {
     side((p, w, f) => building(p, 40, Math.PI, w, f), 9, -42, .15);
     side((p, w, f) => building(-38, p, Math.PI / 2, w, f), 8, -36, .15);
     side((p, w, f) => building(38, p, -Math.PI / 2, w, f), 8, -36, .15);
-    // skyline towers far away
+    // ep 40: opts.skyline === false -> no city towers; Cocomelon-style layered backdrop instead (low pastel mohalla roofs + round trees)
+    if (opts.skyline === false) {
+      const PAST = ['#ffb3c7', '#ffd27a', '#9fe0ff', '#b8f08a', '#ffc49a', '#d7b8ff', '#fff19a', '#8ff0d8'];
+      for (let i = 0; i < 70; i++) {   // low 2-3 storey houses with tanks, 55-85 out
+        const a = i / 70 * Math.PI * 2 + r() * .05, dd = 55 + r() * 30, w = 7 + r() * 4, h = 6 + (r() * 3 | 0) * 3.2;
+        const hg = new THREE.Group(); hg.position.set(Math.cos(a) * dd, 0, Math.sin(a) * dd); hg.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); g.add(hg);
+        box(w, h, 7, M(PAST[i % PAST.length], { roughness: .9 }), 0, h / 2, -3.5, hg);
+        box(w + .4, .45, 7.4, M('#fffaf0'), 0, h + .22, -3.5, hg);
+        for (let k = 0; k < 2; k++) box(1.3, 1.5, .1, M('#4a6fd0', { roughness: .4 }), (k - .5) * w * .45, h * .62, .02, hg);
+        if (r() < .7) cyl(.8, .8, 1.3, M('#2b2f38'), (r() - .5) * (w - 2), h + 1.1, -3.5, hg, 14);
+      }
+      const leaf = ['#3fcf4a', '#5ad84f', '#2fb84a', '#7be05a'];
+      for (let i = 0; i < 60; i++) {   // round puffy trees 75-115 out
+        const a = r() * Math.PI * 2, dd = 78 + r() * 38, x = Math.cos(a) * dd, z = Math.sin(a) * dd, sc = 1.6 + r() * 1.2;
+        cyl(.5 * sc, .6 * sc, 3 * sc, M('#8a5a32'), x, 1.5 * sc, z, g, 10);
+        const c = sph(2.6 * sc, M(leaf[i % 4], { roughness: 1 }), x, 4.6 * sc, z, g, 14); c.castShadow = false;
+      }
+    } else
     for (let i = 0; i < 46; i++) {
       const a = r() * Math.PI * 2, dd = 95 + r() * 90, w = 10 + r() * 12, h = 30 + r() * 60;
       const x = Math.cos(a) * dd, z = Math.sin(a) * dd; const tg = new THREE.Group(); tg.position.set(x, 0, z); tg.rotation.y = Math.atan2(-x, -z); g.add(tg);

@@ -221,11 +221,12 @@ export const PROPS = {
   // scooter (side view along x)
   scooter(o = {}) {
     const g = new THREE.Group(); const bm = M(o.color || '#2bb2a0', { roughness: .3, metalness: .2 }), tm = M('#1c1c1c');
-    for (const sx of [-1.1, 1.1]) { const w = cyl(.45, .45, .35, tm, sx, .45, 0, g, 16); w.rotation.x = Math.PI / 2; const hb = cyl(.2, .2, .37, M('#bfc5cc'), sx, .45, 0, g, 10); hb.rotation.x = Math.PI / 2; }
-    const back = rb(1.7, .9, .9, .3, bm); back.position.set(-.55, 1.05, 0); g.add(back);
+    const L = o.long || 1, dx = -(L - 1) * .65;   // o.long > 1 stretches seat + rear body backwards (room for 2 riders)
+    for (const sx0 of [-1.1, 1.1]) { const sx = sx0 < 0 ? sx0 + dx * 2 : sx0; const w = cyl(.45, .45, .35, tm, sx, .45, 0, g, 16); w.rotation.x = Math.PI / 2; const hb = cyl(.2, .2, .37, M('#bfc5cc'), sx, .45, 0, g, 10); hb.rotation.x = Math.PI / 2; }
+    const back = rb(1.7 * L, .9, .9, .3, bm); back.position.set(-.55 + dx, 1.05, 0); g.add(back);
     box(1.0, .18, .8, M('#2a2a2a'), .2, .62, 0, g);
     const front = rb(.4, 1.5, .8, .12, bm); front.position.set(1.0, 1.25, 0); front.rotation.z = -.25; g.add(front);
-    const seat = rb(1.3, .22, .7, .1, M('#3a2a1e')); seat.position.set(-.55, 1.6, 0); g.add(seat);
+    const seat = rb(1.3 * L, .22, .7, .1, M('#3a2a1e')); seat.position.set(-.55 + dx, 1.6, 0); g.add(seat);
     cyl(.06, .06, .9, M('#888'), 1.18, 2.15, 0, g, 8); box(.1, .1, 1.2, M('#222'), 1.25, 2.6, 0, g);
     sph(.16, emissive('#fff6c8', 1.2), 1.33, 2.25, 0, g, 10);
     return { obj: g };

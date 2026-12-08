@@ -159,7 +159,7 @@ export function drawTitle(ctx, W, H, t, t0, dur, o = {}) {
     let sz = o.size || 78; ctx.font = `900 ${sz}px ${FONT_BLACK}`; const mw = Math.max(...lines.map(l => ctx.measureText(l).width)); if (mw > W * .86) { sz *= W * .86 / mw; ctx.font = `900 ${sz}px ${FONT_BLACK}`; }
     ctx.fillStyle = o.color || '#ffffff'; lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * sz * 1.1)); ctx.restore();
   } else { // banner at top
-    ctx.save(); const k = E.back(clamp(age / .2)) * fout; ctx.translate(W * .45, o.y ?? H * .195); // .195: a 2-line-free banner's top edge stays below the 14% top zone even at pop overshoot ctx.scale(k, k); // straight (no tilt); inside the Shorts safe zone
+    ctx.save(); const k = E.back(clamp(age / .2)) * fout; ctx.translate(o.fx != null ? W * o.fx : W * .45, o.fy != null ? H * o.fy : (o.y ?? H * .195)); // .195: a 2-line-free banner's top edge stays below the 14% top zone even at pop overshoot ctx.scale(k, k); // straight (no tilt); inside the Shorts safe zone
     let bsz = o.size || 58; ctx.font = `900 ${bsz}px ${FONT_BLACK}`; const mw0 = Math.max(...lines.map(l => ctx.measureText(l).width)); if (mw0 > W * .7) { bsz *= W * .7 / mw0; ctx.font = `900 ${bsz}px ${FONT_BLACK}`; } o = { ...o, size: bsz }; const tw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 60; const bh = lines.length * (o.size || 58) * 1.1 + 34;
     ctx.fillStyle = o.bg || '#ffdc1f'; ctx.strokeStyle = '#111'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-tw / 2, -bh / 2, tw, bh, 16); ctx.fill(); ctx.stroke();
     ctx.fillStyle = o.color || '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * (o.size || 58) * 1.1 + 3)); ctx.restore();

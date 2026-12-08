@@ -159,7 +159,7 @@ export function makeCharacter(specIn = {}, name = 'npc') {
   if (o.backpack) { const b = mesh(new RoundedBoxGeometry(1.5, 1.5, .6, 2, .15), M(o.backpack)); b.position.set(0, 1.1, -.75); upper.add(b); }
   if (o.cape) { const cp = mesh(new THREE.BoxGeometry(2.1, 3.2, .08), M(o.cape, { side: THREE.DoubleSide })); cp.position.set(0, .45, -.56); cp.rotation.x = .08; upper.add(cp); c.cape = cp; }
   const neck = c.neck = new THREE.Group(); neck.position.y = 2.02; upper.add(neck);
-  const head = mesh(GEO.head, skinM); head.position.y = .6; neck.add(head); c.head = head;
+  const head = mesh(GEO.head, skinM); head.position.y = .6; neck.add(head); c.head = head; head.name = 'head';
   c.face = new THREE.Mesh(GEO.face, faceMaterial(faceParts(o.expr, c.extras))); c.face.position.y = .6; neck.add(c.face);
   if (o.mooch) { const mm = M(o.mooch, { roughness: .8 }); const mb = mesh(new RoundedBoxGeometry(.62, .14, .14, 2, .06), mm); mb.position.set(0, .5, .62); neck.add(mb); for (const sx of [-1, 1]) { const e = mesh(new RoundedBoxGeometry(.34, .12, .12, 2, .05), mm); e.position.set(sx * .4, .56, .58); e.rotation.z = sx * .7; neck.add(e); const t = mesh(new THREE.SphereGeometry(.08, 8, 6), mm); t.position.set(sx * .52, .68, .55); neck.add(t); } }
   if (o.bindi) { const b = mesh(new THREE.CylinderGeometry(.055, .055, .02, 12), M(o.bindi, { roughness: .3 })); b.rotation.x = Math.PI / 2; b.position.set(0, .93, .625); neck.add(b); }

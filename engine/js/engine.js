@@ -49,6 +49,7 @@ import './props26.js';
 import './props27.js';
 import './props28.js';
 import './props29.js';
+import './props30.js';
 import './sets5.js';
 import './setsmc.js';
 import * as VX from './voxel.js';
@@ -492,6 +493,10 @@ const MOODS = {
   glownight: { top: '#0a1540', hor: '#3a5aa8', bot: '#1a2a60', fog: ['#22346e', 60, 280], hemi: ['#c8d4ff', '#2a2840', 1.0], sun: ['#ffe8c8', .9, [6, 22, 26]], stars: 1, clouds: 0, bloom: [.3, .9], exp: 1.0 },
   // doomnight (ep 17): stormy green night, still cartoon-bright: green-teal sky, front key follows camera so faces read
   doomnight: { top: '#06231a', hor: '#2f7a5a', bot: '#123a2c', fog: ['#1f5a44', 50, 240], hemi: ['#d4ffe8', '#1c3a2c', 1.25], sun: ['#e8fff0', 1.1, [6, 22, 26]], stars: 0, clouds: 0, bloom: [.42, .82], exp: 1.06 },
+  // toon / toonnight (ep 40 chunav, user: "cartoon lighting, bright everywhere, like Cocomelon"): strong sky + bright ground bounce fill,
+  // soft low-contrast sun, a gentle camera key so no face or wall side goes dark, clean bright sky
+  toon: { top: '#2f9bff', hor: '#c4ecff', bot: '#a6dcff', fog: ['#d2f0ff', 120, 460], hemi: ['#ffffff', '#dfe8f2', 2.6], sun: ['#fffaf0', 2.1, [10, 30, 22]], stars: 0, clouds: 1, bloom: [.14, .98], exp: 1.04 },
+  toonnight: { top: '#0e1a5c', hor: '#3a56c0', bot: '#22327e', fog: ['#2c3c90', 80, 320], hemi: ['#c8d0ff', '#3a3c70', 1.5], sun: ['#ffeed4', .9, [6, 22, 26]], stars: 1, clouds: 0, bloom: [.32, .86], exp: 1.04 },
   night: { top: '#010208', hor: '#0a1636', bot: '#050b1e', fog: ['#060c22', 30, 200], hemi: ['#2a3f8a', '#0a0d18', .9], sun: ['#7f9cff', .55, [-10, 26, 12]], stars: 1, clouds: 0, bloom: [.55, .72], exp: 1.05 },
 };
 function setMood(mood, set) {
@@ -501,14 +506,14 @@ function setMood(mood, set) {
   scene.fog.color.set(m.fog[0]); scene.fog.near = m.fog[1]; scene.fog.far = m.fog[2];
   hemi.color.set(m.hemi[0]); hemi.groundColor.set(m.hemi[1]); hemi.intensity = m.hemi[2] * (set.interior ? .8 : 1);
   sun.color.set(m.sun[0]); sun.intensity = m.sun[1] * (set.interior ? .55 : 1); curSunDir = V(...m.sun[2]).normalize();
-  stars.visible = !!m.stars && !set.noSky; moon.visible = (mood === 'night' || mood === 'glownight' || mood === 'mcnight' || mood === 'firenight' || mood === 'townnight') && !set.noSky; clouds.visible = !!m.clouds && !set.noSky; clouds.userData.mat.emissive.set(mood === 'sunset' || mood === 'ghatsunset' ? '#ffb090' : '#dfe9ff');
+  stars.visible = !!m.stars && !set.noSky; moon.visible = (mood === 'night' || mood === 'toonnight' || mood === 'glownight' || mood === 'mcnight' || mood === 'firenight' || mood === 'townnight') && !set.noSky; clouds.visible = !!m.clouds && !set.noSky; clouds.userData.mat.emissive.set(mood === 'sunset' || mood === 'ghatsunset' ? '#ffb090' : '#dfe9ff');
   sky.visible = !set.noSky; scene.fog.far = set.noSky ? 2000 : m.fog[2]; scene.background = set.noSky ? null : null;
   bloom.strength = m.bloom[0]; bloom.threshold = m.bloom[1]; renderer.toneMappingExposure = m.exp;
   camLight.intensity = mood === 'night' || mood === 'firenight' ? (set.interior ? 5 : 7) : 0;
-  if (mood === 'ghatsunset') { camLight.color.set('#ffe2c4'); camLight.intensity = 6; } else if (mood === 'glownight' || mood === 'doomnight') { camLight.color.set(mood === 'doomnight' ? '#f0fff4' : '#fff0dc'); camLight.intensity = set.interior ? 5 : 7; } else camLight.color.set('#9fb4ff');
-  const nl = set.nightLight; if ((mood === 'night' || mood === 'firenight' || mood === 'glownight' || mood === 'doomnight') && nl) { nightFill.position.set(...nl.pos); nightFill.color.set(nl.color); nightFill.intensity = nl.intensity; } else nightFill.intensity = 0;
+  if (mood === 'ghatsunset') { camLight.color.set('#ffe2c4'); camLight.intensity = 6; } else if (mood === 'glownight' || mood === 'doomnight') { camLight.color.set(mood === 'doomnight' ? '#f0fff4' : '#fff0dc'); camLight.intensity = set.interior ? 5 : 7; } else if (mood === 'toon' || mood === 'toonnight') { camLight.color.set('#fff6ea'); camLight.intensity = mood === 'toon' ? (set.interior ? 2.2 : 2.6) : (set.interior ? 5 : 6.5); } else camLight.color.set('#9fb4ff');
+  const nl = set.nightLight; if ((mood === 'night' || mood === 'toonnight' || mood === 'firenight' || mood === 'glownight' || mood === 'doomnight') && nl) { nightFill.position.set(...nl.pos); nightFill.color.set(nl.color); nightFill.intensity = nl.intensity; } else nightFill.intensity = 0;
   if (/^mc(night|cave)$/.test(mood)) camLight.intensity = set.interior ? 10 : 8;
-  set.setMood?.(mood === 'firenight' ? 'night' : mood);
+  set.setMood?.(mood === 'firenight' ? 'night' : mood === 'toon' ? 'vivid' : mood === 'toonnight' ? 'glownight' : mood);
 }
 function moodAt(sh, t) {
   let m = sh.mood || 'day';
@@ -615,7 +620,7 @@ function events() {
   const pick = (f, def, g = 1) => { if (f.sfx === false) return; add(f._t + (f.sfxOffset || 0), f.sfx || def, (f.gain ?? 1) * g, Object.keys(f).find(k => !k.startsWith('_') && k !== 'at') || ''); };
   SHOTS.forEach((sh, si) => {
     if (si > 0 && style.cutSfx) add(sh.start, style.cutSfx === true ? 'tick' : style.cutSfx, style.cutGain ?? .35, 'cut');
-    const tin = typeof sh.in === 'string' ? sh.in : sh.in?.type; if (tin) add(sh.start, { flash: 'flash', zoom: 'whoosh', whip: 'whoosh', glitch: 'glitch', fade: null }[tin], .8, 'transition');
+    const tin = typeof sh.in === 'string' ? sh.in : sh.in?.type; if (tin && sh.inSfx !== false) add(sh.start, { flash: 'flash', zoom: 'whoosh', whip: 'whoosh', glitch: 'glitch', fade: null }[tin], .8, 'transition');
     let prevMood = sh.mood || 'day';
     for (const f of sh.fx) {
       if (f.mood) { pick(f, f.mood === 'night' ? 'night_hit' : 'day_chime', f.mood === 'night' ? 1 : .7); prevMood = f.mood; }
