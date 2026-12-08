@@ -1,0 +1,241 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 44.659,
+ "lines": [
+  {
+   "text": "Agla din.",
+   "start": 0.0,
+   "end": 0.52
+  },
+  {
+   "text": "*Sharma ji.*",
+   "start": 0.52,
+   "end": 1.255
+  },
+  {
+   "text": "Niyam tha",
+   "start": 1.255,
+   "end": 1.613
+  },
+  {
+   "text": "koi bhi *jhooth* nahi bol paayega.",
+   "start": 1.613,
+   "end": 2.971
+  },
+  {
+   "text": "Kyunki Sharma ji apne bete *Sonu* ke liye",
+   "start": 2.971,
+   "end": 4.519
+  },
+  {
+   "text": "rishta dhoondh rahe the.",
+   "start": 4.519,
+   "end": 5.535
+  },
+  {
+   "text": "Aur har ladki waala",
+   "start": 5.535,
+   "end": 6.308
+  },
+  {
+   "text": "*jhooth* bolta tha.",
+   "start": 6.308,
+   "end": 7.234
+  },
+  {
+   "text": "Subah se mohalle mein",
+   "start": 7.234,
+   "end": 8.067
+  },
+  {
+   "text": "*sach ka toofan* aa gaya.",
+   "start": 8.067,
+   "end": 9.046
+  },
+  {
+   "text": "Gupta ji se poocha,",
+   "start": 9.046,
+   "end": 9.842
+  },
+  {
+   "text": "kaise ho?",
+   "start": 9.842,
+   "end": 10.293
+  },
+  {
+   "text": "Bole, *biwi se darr* lagta hai.",
+   "start": 10.293,
+   "end": 11.818
+  },
+  {
+   "text": "Doodh waale bhaiya bole,",
+   "start": 11.818,
+   "end": 12.671
+  },
+  {
+   "text": "*aadha paani* hai.",
+   "start": 12.671,
+   "end": 13.468
+  },
+  {
+   "text": "Dadi ne poocha,",
+   "start": 13.468,
+   "end": 13.988
+  },
+  {
+   "text": "khaana kaisa bana?",
+   "start": 13.988,
+   "end": 14.737
+  },
+  {
+   "text": "Poora ghar ek saath bola...",
+   "start": 14.737,
+   "end": 16.196
+  },
+  {
+   "text": "*namak zyada hai.*",
+   "start": 16.196,
+   "end": 17.384
+  },
+  {
+   "text": "Dopahar ko",
+   "start": 17.384,
+   "end": 17.827
+  },
+  {
+   "text": "*ladki waale* aaye.",
+   "start": 17.827,
+   "end": 18.666
+  },
+  {
+   "text": "Sharma ji ne chhaati chaudi karke kaha,",
+   "start": 18.666,
+   "end": 20.549
+  },
+  {
+   "text": "hamara Sonu *doctor* hai.",
+   "start": 20.549,
+   "end": 21.876
+  },
+  {
+   "text": "Sonu bola...",
+   "start": 21.876,
+   "end": 22.514
+  },
+  {
+   "text": "Main *doctor nahi* hoon.",
+   "start": 22.514,
+   "end": 23.62
+  },
+  {
+   "text": "Teen saal pehle college chhod diya.",
+   "start": 23.62,
+   "end": 25.365
+  },
+  {
+   "text": "Mujhe *gaana* gaana hai.",
+   "start": 25.365,
+   "end": 26.721
+  },
+  {
+   "text": "Ladki boli,",
+   "start": 26.721,
+   "end": 27.103
+  },
+  {
+   "text": "mujhe bhi arranged marriage nahi karni.",
+   "start": 27.103,
+   "end": 28.548
+  },
+  {
+   "text": "Main *kisi aur se* pyaar karti hoon.",
+   "start": 28.548,
+   "end": 29.887
+  },
+  {
+   "text": "*Kisse?*",
+   "start": 29.887,
+   "end": 30.342
+  },
+  {
+   "text": "Dono ne ek doosre ki taraf",
+   "start": 30.342,
+   "end": 31.372
+  },
+  {
+   "text": "*ungli* utha di.",
+   "start": 31.372,
+   "end": 32.059
+  },
+  {
+   "text": "*Do saal* se",
+   "start": 32.059,
+   "end": 32.426
+  },
+  {
+   "text": "chhupkar mil rahe the.",
+   "start": 32.426,
+   "end": 33.547
+  },
+  {
+   "text": "Poora kamra",
+   "start": 33.547,
+   "end": 34.003
+  },
+  {
+   "text": "*Sharma ji* ko dekh raha tha.",
+   "start": 34.003,
+   "end": 35.106
+  },
+  {
+   "text": "Sabko laga",
+   "start": 35.106,
+   "end": 35.511
+  },
+  {
+   "text": "ab *chillaayenge.*",
+   "start": 35.511,
+   "end": 36.287
+  },
+  {
+   "text": "Par unke munh se bhi",
+   "start": 36.287,
+   "end": 37.056
+  },
+  {
+   "text": "*sach* hi nikla.",
+   "start": 37.056,
+   "end": 37.882
+  },
+  {
+   "text": "Mujhe bhi *gaana* gaana tha",
+   "start": 37.882,
+   "end": 39.132
+  },
+  {
+   "text": "beta.",
+   "start": 39.132,
+   "end": 39.779
+  },
+  {
+   "text": "Us shaam Sharma ji ne",
+   "start": 39.779,
+   "end": 40.655
+  },
+  {
+   "text": "apna *naam wapas* le liya.",
+   "start": 40.655,
+   "end": 41.835
+  },
+  {
+   "text": "Aur raat ko chhat se",
+   "start": 41.835,
+   "end": 42.756
+  },
+  {
+   "text": "do *besuri* aawaazein aa rahi thi.",
+   "start": 42.756,
+   "end": 44.309
+  }
+ ]
+}
