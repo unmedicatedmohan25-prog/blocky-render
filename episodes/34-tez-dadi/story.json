@@ -5,7 +5,7 @@
  "fps": 30,
  "width": 720,
  "height": 1280,
- "tail": 0.8,
+ "tail": 0.3,
  "seed": 34,
  "style": {
   "caption": {
@@ -183,10 +183,6 @@
     }
    },
    "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    },
     {
      "type": "dust",
      "follow": "dadi2"
@@ -395,12 +391,7 @@
      ]
     }
    },
-   "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    }
-   ],
+   "props": [],
    "camera": {
     "raw": {
      "from": {
@@ -638,10 +629,6 @@
    },
    "props": [
     {
-     "type": "cathood",
-     "follow": "chintu"
-    },
-    {
      "type": "table",
      "at": [
       1.0,
@@ -753,6 +740,7 @@
      ],
      "yaw": -90,
      "day": 17,
+     "label": "17",
      "w": 3.4
     }
    ],
@@ -841,12 +829,7 @@
      ]
     }
    },
-   "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    }
-   ],
+   "props": [],
    "camera": {
     "raw": {
      "from": {
@@ -940,12 +923,7 @@
      "expr": "sad"
     }
    },
-   "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    }
-   ],
+   "props": [],
    "camera": {
     "raw": {
      "from": {
@@ -1015,12 +993,7 @@
      ]
     }
    },
-   "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    }
-   ],
+   "props": [],
    "camera": {
     "raw": {
      "from": {
@@ -1129,10 +1102,6 @@
     }
    },
    "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    },
     {
      "type": "ropewrap",
      "follow": "dadi",
@@ -1279,14 +1248,14 @@
     },
     "chintu": {
      "at": [
-      -1.9,
+      -2.75,
       0,
-      -0.5
+      0.25
      ],
-     "face": -35,
+     "face": -150,
      "size": 0.7,
      "base": "sit",
-     "seat": 1.55,
+     "seat": 2.2,
      "expr": "angry",
      "do": [
       {
@@ -1298,10 +1267,6 @@
     }
    },
    "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    },
     {
      "type": "ropewrap",
      "follow": "dadi",
@@ -1481,14 +1446,14 @@
     },
     "chintu": {
      "at": [
-      -1.9,
+      -2.75,
       0,
-      -0.5
+      0.25
      ],
-     "face": -35,
+     "face": -150,
      "size": 0.7,
      "base": "sit",
-     "seat": 1.55,
+     "seat": 2.2,
      "expr": "scared",
      "do": [
       {
@@ -1504,10 +1469,6 @@
     }
    },
    "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    },
     {
      "type": "ropewrap",
      "follow": "dadi",
@@ -1626,10 +1587,6 @@
    },
    "props": [
     {
-     "type": "cathood",
-     "follow": "chintu"
-    },
-    {
      "type": "ropewrap",
      "at": [
       -3.2,
@@ -1708,12 +1665,7 @@
      ]
     }
    },
-   "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    }
-   ],
+   "props": [],
    "camera": {
     "raw": {
      "from": {
@@ -1794,10 +1746,6 @@
     }
    },
    "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    },
     {
      "type": "burst",
      "at": [
@@ -2127,10 +2075,6 @@
    },
    "props": [
     {
-     "type": "cathood",
-     "follow": "chintu"
-    },
-    {
      "type": "pantspile",
      "at": [
       1.6,
@@ -2237,10 +2181,6 @@
    },
    "props": [
     {
-     "type": "cathood",
-     "follow": "chintu"
-    },
-    {
      "type": "tiffin",
      "at": [
       1.4,
@@ -2332,10 +2272,6 @@
     }
    },
    "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    },
     {
      "type": "chair",
      "at": [
@@ -2468,10 +2404,6 @@
     }
    },
    "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    },
     {
      "type": "chair",
      "at": [
@@ -2757,10 +2689,6 @@
     }
    },
    "props": [
-    {
-     "type": "cathood",
-     "follow": "chintu"
-    },
     {
      "type": "chair",
      "at": [

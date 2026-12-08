@@ -55,9 +55,12 @@ Object.assign(PROPS, {
       c.save(); fitText(c, [o.title || 'OCTOBER'], w, h * .14, { color: '#fff', maxSize: 90 }); c.restore();
       const x0 = w * .05, y0 = h * .19, cw = w * .9 / 7, ch = h * .78 / 4.3;
       for (let d = 1; d <= 28; d++) { const i = d - 1, x = x0 + (i % 7) * cw, y = y0 + Math.floor(i / 7) * ch;
-        c.fillStyle = '#1b1b1b'; c.font = `900 ${Math.round(ch * .58)}px 'BS Black', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(d), x + cw / 2, y + ch / 2);
-        if (d === day) { c.fillStyle = '#fffdf6'; c.fillRect(x + 2, y + 2, cw - 4, ch - 4); c.strokeStyle = '#e8302a'; c.lineWidth = 8; c.strokeRect(x + 3, y + 3, cw - 6, ch - 6);
-          c.fillStyle = '#e8302a'; c.font = `900 ${Math.round(ch * .5)}px 'BS Black', sans-serif`; c.fillText(String(o.label ?? 100), x + cw / 2, y + ch / 2); }
+        c.strokeStyle = '#d6d0c2'; c.lineWidth = 2; c.strokeRect(x, y, cw, ch);
+        const fs = Math.round(Math.min(ch * .5, cw * .44));
+        c.fillStyle = '#1b1b1b'; c.font = `900 ${fs}px 'BS Black', sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+        if (d !== day) c.fillText(String(d), x + cw / 2, y + ch / 2);
+        else { c.fillStyle = '#e8302a'; c.fillText(String(o.label ?? d), x + cw / 2, y + ch / 2);
+          c.strokeStyle = '#e8302a'; c.lineWidth = 7; c.beginPath(); c.ellipse(x + cw / 2, y + ch / 2, cw * .46, ch * .44, 0, 0, Math.PI * 2); c.stroke(); }
       }
     }, { px: 512 });
     box(W + .16, H + .16, .1, M('#3a2a1c'), 0, 0, -.06, g); g.add(p);
