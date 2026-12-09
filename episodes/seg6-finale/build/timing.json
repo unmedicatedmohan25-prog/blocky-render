@@ -1,0 +1,406 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 85.016,
+ "lines": [
+  {
+   "text": "Aakhri din.",
+   "start": 0.0,
+   "end": 0.539
+  },
+  {
+   "text": "*Chhatha ummeedvaar.*",
+   "start": 0.539,
+   "end": 1.658
+  },
+  {
+   "text": "Jise koi",
+   "start": 1.658,
+   "end": 1.997
+  },
+  {
+   "text": "*jaanta hi nahi* tha.",
+   "start": 1.997,
+   "end": 2.921
+  },
+  {
+   "text": "Form par naam ki jagah bas likha tha...",
+   "start": 2.921,
+   "end": 4.851
+  },
+  {
+   "text": "*gali ka aakhri ghar.*",
+   "start": 4.851,
+   "end": 6.227
+  },
+  {
+   "text": "Niyam tha",
+   "start": 6.227,
+   "end": 6.642
+  },
+  {
+   "text": "koi bhi *akela* nahi rahega.",
+   "start": 6.642,
+   "end": 7.883
+  },
+  {
+   "text": "Jo bhi akela mehsoos karega",
+   "start": 7.883,
+   "end": 9.071
+  },
+  {
+   "text": "uske sir ke upar ek *diya* jal jaayega.",
+   "start": 9.071,
+   "end": 10.721
+  },
+  {
+   "text": "Aur woh tabhi bujhega",
+   "start": 10.721,
+   "end": 11.572
+  },
+  {
+   "text": "jab koi aakar uske *paas baithega.*",
+   "start": 11.572,
+   "end": 13.047
+  },
+  {
+   "text": "Sabko laga ye to",
+   "start": 13.047,
+   "end": 13.721
+  },
+  {
+   "text": "sabse *boring* niyam hai.",
+   "start": 13.721,
+   "end": 15.059
+  },
+  {
+   "text": "Subah sabse pehla diya jala...",
+   "start": 15.059,
+   "end": 16.293
+  },
+  {
+   "text": "*Pappu bhaiya* ke sir par.",
+   "start": 16.293,
+   "end": 17.343
+  },
+  {
+   "text": "*Chaalis girlfriend* ke baad bhi.",
+   "start": 17.343,
+   "end": 18.761
+  },
+  {
+   "text": "*Chaalison* milne aayi.",
+   "start": 18.761,
+   "end": 19.753
+  },
+  {
+   "text": "Diya aur *tez* ho gaya.",
+   "start": 19.753,
+   "end": 21.243
+  },
+  {
+   "text": "Dopahar tak poori gali mein",
+   "start": 21.243,
+   "end": 22.319
+  },
+  {
+   "text": "*diye hi diye.*",
+   "start": 22.319,
+   "end": 22.933
+  },
+  {
+   "text": "Class ke sabse",
+   "start": 22.933,
+   "end": 23.546
+  },
+  {
+   "text": "*mazaakiya ladke* ke sir par.",
+   "start": 23.546,
+   "end": 24.82
+  },
+  {
+   "text": "Din bhar online rehne waali",
+   "start": 24.82,
+   "end": 25.95
+  },
+  {
+   "text": "*Pinky didi* ke sir par.",
+   "start": 25.95,
+   "end": 26.935
+  },
+  {
+   "text": "Aur raat ko khaane ki mez par...",
+   "start": 26.935,
+   "end": 28.325
+  },
+  {
+   "text": "*mummy* ke sir par.",
+   "start": 28.325,
+   "end": 29.223
+  },
+  {
+   "text": "Poora ghar",
+   "start": 29.223,
+   "end": 29.632
+  },
+  {
+   "text": "unke saamne baitha tha.",
+   "start": 29.632,
+   "end": 30.64
+  },
+  {
+   "text": "Par *bees saal* mein kisi ne nahi poochha tha",
+   "start": 30.64,
+   "end": 32.531
+  },
+  {
+   "text": "ki unhone *khaana khaaya* ya nahi.",
+   "start": 32.531,
+   "end": 34.29
+  },
+  {
+   "text": "Us raat pehli baar",
+   "start": 34.29,
+   "end": 34.962
+  },
+  {
+   "text": "*papa ne bartan* dhoye.",
+   "start": 34.962,
+   "end": 35.869
+  },
+  {
+   "text": "Aur mummy ka diya",
+   "start": 35.869,
+   "end": 36.738
+  },
+  {
+   "text": "*bujh gaya.*",
+   "start": 36.738,
+   "end": 37.647
+  },
+  {
+   "text": "Phir kisi ne",
+   "start": 37.647,
+   "end": 38.086
+  },
+  {
+   "text": "*chhat se* dekha.",
+   "start": 38.086,
+   "end": 38.756
+  },
+  {
+   "text": "Poori gali mein andhera tha...",
+   "start": 38.756,
+   "end": 40.04
+  },
+  {
+   "text": "bas *ek ghar* ko chhodkar.",
+   "start": 40.04,
+   "end": 41.228
+  },
+  {
+   "text": "Gali ka *aakhri ghar.*",
+   "start": 41.228,
+   "end": 42.259
+  },
+  {
+   "text": "Wahan itne diye jal rahe the",
+   "start": 42.259,
+   "end": 43.618
+  },
+  {
+   "text": "jaise *Diwali* ho.",
+   "start": 43.618,
+   "end": 44.795
+  },
+  {
+   "text": "Poora mohalla",
+   "start": 44.795,
+   "end": 45.349
+  },
+  {
+   "text": "*darwaze* par pahuncha.",
+   "start": 45.349,
+   "end": 46.326
+  },
+  {
+   "text": "Darwaza khula to saamne",
+   "start": 46.326,
+   "end": 47.305
+  },
+  {
+   "text": "ek *boodhe uncle* khade the.",
+   "start": 47.305,
+   "end": 48.532
+  },
+  {
+   "text": "Wahi jo Bittu ko",
+   "start": 48.532,
+   "end": 49.211
+  },
+  {
+   "text": "*cycle* sikhaate the.",
+   "start": 49.211,
+   "end": 50.199
+  },
+  {
+   "text": "Wahi jo Golu ki har",
+   "start": 50.199,
+   "end": 50.897
+  },
+  {
+   "text": "*kati patang* lautaate the.",
+   "start": 50.897,
+   "end": 52.07
+  },
+  {
+   "text": "Aunty ke jaane ke baad *baarah saal* se",
+   "start": 52.07,
+   "end": 53.929
+  },
+  {
+   "text": "koi unke ghar nahi aaya tha.",
+   "start": 53.929,
+   "end": 55.504
+  },
+  {
+   "text": "Aur mohalle ko unka",
+   "start": 55.504,
+   "end": 56.412
+  },
+  {
+   "text": "*naam tak* yaad nahi tha.",
+   "start": 56.412,
+   "end": 57.941
+  },
+  {
+   "text": "Beta main *jeetne* ke liye",
+   "start": 57.941,
+   "end": 59.169
+  },
+  {
+   "text": "nahi khada hua tha.",
+   "start": 59.169,
+   "end": 60.401
+  },
+  {
+   "text": "Bas dekhna tha...",
+   "start": 60.401,
+   "end": 61.432
+  },
+  {
+   "text": "koi *aata hai* ya nahi.",
+   "start": 61.432,
+   "end": 63.1
+  },
+  {
+   "text": "Us raat poora mohalla",
+   "start": 63.1,
+   "end": 63.977
+  },
+  {
+   "text": "unke *aangan* mein baitha.",
+   "start": 63.977,
+   "end": 65.101
+  },
+  {
+   "text": "*Chai* bani.",
+   "start": 65.101,
+   "end": 65.502
+  },
+  {
+   "text": "Puraani baatein nikli.",
+   "start": 65.502,
+   "end": 66.492
+  },
+  {
+   "text": "Aur ek ek karke",
+   "start": 66.492,
+   "end": 67.096
+  },
+  {
+   "text": "saare diye *bujh gaye.*",
+   "start": 67.096,
+   "end": 68.401
+  },
+  {
+   "text": "Agle din *voting* hui.",
+   "start": 68.401,
+   "end": 69.307
+  },
+  {
+   "text": "*Bittu* ne unhe vote diya.",
+   "start": 69.307,
+   "end": 70.336
+  },
+  {
+   "text": "*Sharma ji* ne.",
+   "start": 70.336,
+   "end": 70.858
+  },
+  {
+   "text": "*Gupta aunty* ne.",
+   "start": 70.858,
+   "end": 71.574
+  },
+  {
+   "text": "*Mausam waale uncle* ne bhi.",
+   "start": 71.574,
+   "end": 72.861
+  },
+  {
+   "text": "Uncle poore mohalle ke vote se",
+   "start": 72.861,
+   "end": 74.092
+  },
+  {
+   "text": "*jeet gaye.*",
+   "start": 74.092,
+   "end": 74.685
+  },
+  {
+   "text": "Aur unka niyam ban gaya...",
+   "start": 74.685,
+   "end": 75.875
+  },
+  {
+   "text": "*hamesha ke liye.*",
+   "start": 75.875,
+   "end": 77.033
+  },
+  {
+   "text": "Isiliye aaj bhi is mohalle mein",
+   "start": 77.033,
+   "end": 78.289
+  },
+  {
+   "text": "jab kisi ke sir par *diya* jalta hai...",
+   "start": 78.289,
+   "end": 79.838
+  },
+  {
+   "text": "Poori gali *chai lekar*",
+   "start": 79.838,
+   "end": 80.623
+  },
+  {
+   "text": "pahunch jaati hai.",
+   "start": 80.623,
+   "end": 81.47
+  },
+  {
+   "text": "Aur ab sabko",
+   "start": 81.47,
+   "end": 82.056
+  },
+  {
+   "text": "unka *naam* yaad hai.",
+   "start": 82.056,
+   "end": 83.293
+  },
+  {
+   "text": "*Ramnath Verma.*",
+   "start": 83.293,
+   "end": 84.666
+  }
+ ]
+}

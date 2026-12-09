@@ -158,12 +158,13 @@ Object.assign(PROPS, {
       shadow.material.transparent = true; shadow.material.depthWrite = false; shadow.position.set(0, SH / 2, .3); g.add(shadow);
     }
     return { obj: g, update(t, an = []) {
-      let rx = 0, gk = shadow ? 1 : 0;
+      let rx = 0, gk = shadow ? 1 : 0, op = o.open ? 1 : 0;
       for (const a of an) {
         if (a.n === 'knock' && t >= a.t0 && t < a.t0 + (a.dur || 1)) { const u = t - a.t0; const beat = (u * 3.2) % 1; rx = beat < .18 ? Math.sin(beat / .18 * Math.PI) * .018 : 0; }
         if (a.n === 'grow' && shadow) gk = t < a.t0 ? .3 : .3 + .7 * io(clamp01((t - a.t0) / (a.dur || 1.5)));
       }
-      leaf.rotation.y = -rx * 2; leaf.position.z = rx * 3;
+      for (const a of an) if (a.n === 'open' && t >= a.t0) op = io(clamp01((t - a.t0) / (a.dur || .8)));
+      leaf.rotation.y = -rx * 2 - op * 1.75; leaf.position.z = rx * 3;
       if (shadow) { shadow.scale.y = gk; shadow.position.y = (CEIL - .1) * gk / 2; }
     } };
   },

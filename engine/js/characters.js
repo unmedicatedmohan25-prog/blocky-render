@@ -153,6 +153,7 @@ export function makeCharacter(specIn = {}, name = 'npc') {
   const shirtM = M(o.shirt), skinM = new THREE.MeshStandardMaterial({ color: o.skin, roughness: .5 });
   c.skinMat = skinM;
   const torso = mesh(GEO.torso, shirtM); torso.position.y = 1; upper.add(torso);
+  if ((o.extras || []).includes('belly')) { const bl = mesh(new RoundedBoxGeometry(1.86, 1.25, .62, 3, .28), shirtM); bl.position.set(0, .7, .5); upper.add(bl); }
   if (o.shirtDesign && o.shirtDesign !== 'plain') { const d = new THREE.Mesh(GEO.shirtDecal, shirtMaterial(o.shirtDesign, o.shirt, o.accent)); d.position.set(0, 1, .505); upper.add(d); }
   if (o.bowtie) for (const s of [-1, 1]) { const b = mesh(new THREE.BoxGeometry(.32, .26, .1), M(o.bowtie)); b.position.set(s * .19, 1.86, .54); b.rotation.z = s * .35; upper.add(b); }
   if (o.suspenders) for (const s of [-.55, .55]) { const b = mesh(new THREE.BoxGeometry(.18, 2.02, 1.03), M(o.suspenders)); b.position.set(s, 1, 0); upper.add(b); }
