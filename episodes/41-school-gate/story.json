@@ -1,0 +1,2146 @@
+{
+ "title": "स्कूल का गेट",
+ "logline": "Step out of the school gate after your last day and you become an uncle in one second; step back in and you're a kid again.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 41,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "size": 0.85,
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#9a2a2a",
+   "pants": "#1f2b5a",
+   "sleeves": "short",
+   "backpack": "#2b7bf0"
+  },
+  "s1": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "size": 0.85,
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#9a2a2a",
+   "pants": "#1f2b5a",
+   "sleeves": "short",
+   "backpack": "#2b7bf0"
+  },
+  "u1": {
+   "preset": "boss",
+   "skin": "#b97a4a",
+   "shirt": "#3a5f8a",
+   "shirtDesign": "tie",
+   "accent": "#c0392b",
+   "pants": "#2a2d36",
+   "hair": "bald",
+   "mooch": "#1b120c"
+  },
+  "bittu": {
+   "preset": "boy",
+   "skin": "#d9a072",
+   "hair": "spiky",
+   "hairColor": "#3b2716",
+   "size": 0.85,
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tie",
+   "accent": "#9a2a2a",
+   "pants": "#1f2b5a",
+   "sleeves": "short",
+   "backpack": "#2b7bf0"
+  },
+  "bu": {
+   "preset": "boss",
+   "skin": "#d9a072",
+   "hair": "bald",
+   "mooch": "#1b120c",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#4a7fbf",
+   "shirtDesign": "tie",
+   "accent": "#c0392b",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "pk": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#4a7fbf",
+   "shirtDesign": "tie",
+   "accent": "#c0392b",
+   "pants": "#3a3d44",
+   "bottom": "shorts",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "size": 0.62
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#d6336c",
+   "pants": "#d6336c",
+   "odhni": "#ffd21f",
+   "odhniHead": false
+  },
+  "mk": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#d6336c",
+   "shirtDesign": "plain",
+   "pants": "#ffd21f",
+   "hair": "pony",
+   "hairColor": "#1b120c",
+   "size": 0.62
+  },
+  "dadi": {
+   "preset": "dadi",
+   "skin": "#c99266"
+  },
+  "dk": {
+   "preset": "girl",
+   "skin": "#c99266",
+   "shirt": "#f4f1e8",
+   "shirtDesign": "plain",
+   "pants": "#d9a62a",
+   "hair": "buns",
+   "hairColor": "#e6e6e6",
+   "extras": [
+    "glasses"
+   ],
+   "size": 0.62
+  },
+  "sharma": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "kurta",
+   "accent": "#ffffff",
+   "pants": "#f2f2f2",
+   "kurtaTail": true,
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "beard": null,
+   "mooch": "#3b2716",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "sk": {
+   "preset": "desi_kid",
+   "skin": "#e0b083",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "kurta",
+   "accent": "#ffffff",
+   "pants": "#f2f2f2",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "mooch": "#3b2716",
+   "extras": [
+    "glasses"
+   ],
+   "size": 0.62
+  },
+  "chowki": {
+   "preset": "dad",
+   "skin": "#8a5a36",
+   "shirt": "#b8955a",
+   "shirtDesign": "police",
+   "pants": "#7a6440",
+   "hat": "police",
+   "hatColor": "#6b5a3a",
+   "beard": null,
+   "mooch": "#1b120c"
+  }
+ },
+ "shots": [
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "jhula41",
+     "at": [
+      -12,
+      0,
+      -14
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "k1": {
+     "preset": "desi_kid",
+     "at": [
+      -8,
+      0,
+      -9
+     ],
+     "face": 30,
+     "size": 0.62,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "k2": {
+     "preset": "girl",
+     "at": [
+      6,
+      0,
+      -10
+     ],
+     "face": -30,
+     "size": 0.62,
+     "expr": "grin",
+     "shirt": "#ffd21f",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0.3,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.5,
+       26
+      ],
+      "look": [
+       0,
+       5.5,
+       -8
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       17
+      ],
+      "look": [
+       0,
+       4.6,
+       -8
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "bell",
+     "at": 0,
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "जादुई गेट",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "जादुई",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में,",
+    "स्कूल का *गेट* *जादुई* है।"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "jhula41",
+     "at": [
+      -12,
+      0,
+      -14
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "k1": {
+     "preset": "desi_kid",
+     "at": [
+      -8,
+      0,
+      -9
+     ],
+     "face": 30,
+     "size": 0.62,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "k2": {
+     "preset": "girl",
+     "at": [
+      6,
+      0,
+      -10
+     ],
+     "face": -30,
+     "size": 0.62,
+     "expr": "grin",
+     "shirt": "#ffd21f",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0.3,
+       "dur": 30
+      }
+     ]
+    },
+    "s1": {
+     "at": [
+      -1.2,
+      0,
+      -6
+     ],
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.2,
+        0,
+        3.0
+       ],
+       "at": 1.0,
+       "dur": 2.2
+      },
+      {
+       "do": "vanish",
+       "at": "सेकंड+.25"
+      }
+     ],
+     "size": 0.85
+    },
+    "u1": {
+     "at": [
+      -1.2,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "hide",
+       "at": 0
+      },
+      {
+       "do": "appear",
+       "at": "सेकंड+.25"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5,
+       5.2,
+       15
+      ],
+      "look": [
+       -1,
+       3.6,
+       -1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.2,
+       4.8,
+       13
+      ],
+      "look": [
+       -1.2,
+       3.4,
+       1
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "सेकंड+.25",
+     "color": "#fff6c8"
+    },
+    {
+     "sparkle": "u1",
+     "at": "सेकंड+.25"
+    },
+    {
+     "sfx": "magic",
+     "at": "सेकंड+.25",
+     "gain": 0.8
+    },
+    {
+     "title": {
+      "text": "12वीं के बाद बाहर = अंकल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "अंकल",
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*बारहवीं* के आखिरी दिन,",
+    "जो गेट से *बाहर* निकला,",
+    "वो एक *सेकंड* में",
+    "*अंकल* बन जाता है।"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "tond41",
+     "follow": "bu",
+     "color": "#2a2d36"
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      0,
+      -5
+     ],
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0,
+        0,
+        2.4
+       ],
+       "at": 0,
+       "dur": 1.3
+      },
+      {
+       "do": "vanish",
+       "at": "निकले+.1"
+      }
+     ],
+     "size": 0.85
+    },
+    "bu": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "hide",
+       "at": 0
+      },
+      {
+       "do": "appear",
+       "at": "निकले+.1"
+      },
+      {
+       "expr": "scared",
+       "at": "बॉस"
+      }
+     ],
+     "hold": "phone",
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4,
+       12.5
+      ],
+      "look": [
+       0,
+       3.4,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       9.5
+      ],
+      "look": [
+       0,
+       3.8,
+       2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "निकले+.1",
+     "color": "#fff6c8"
+    },
+    {
+     "sparkle": "bu",
+     "at": "निकले+.1"
+    },
+    {
+     "sfx": "magic",
+     "at": "निकले+.1",
+     "gain": 0.8
+    },
+    {
+     "title": {
+      "text": "तोंद + मूंछ + गंजा",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "तोंद",
+     "dur": 1.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "बॉस कॉलिंग...",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "बॉस",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "phone",
+     "at": "बॉस-.2",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*बिट्टू भैया* बाहर निकले।",
+    "*तोंद,* *मूंछ,*",
+    "*गंजा सिर,*",
+    "और फोन पे *बॉस* चिल्ला रहा था।"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.6,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "angry",
+       "at": "तय"
+      }
+     ],
+     "size": 0.85
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       10.5
+      ],
+      "look": [
+       0.4,
+       4.0,
+       -1.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.4,
+       8.0
+      ],
+      "look": [
+       0.5,
+       4.0,
+       -1.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "आखिरी दिन",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "आखिरी",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "बाहर? कभी नहीं!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "निकलूंगा",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "आज मेरा *आखिरी दिन* था।",
+    "मैंने तय किया,",
+    "मैं बाहर",
+    "*निकलूंगा ही नहीं।*"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      9,
+      0,
+      6.5
+     ],
+     "face": -60,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.8,
+        0,
+        3.2
+       ],
+       "at": 0,
+       "dur": 2.0
+      },
+      {
+       "face": 180,
+       "at": 2.1
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.0,
+       4.4,
+       -9.0
+      ],
+      "look": [
+       2.4,
+       3.6,
+       3.8
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       4.2,
+       -7.6
+      ],
+      "look": [
+       1.8,
+       3.8,
+       3.2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "papa",
+     "at": "थके",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "EMI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ई",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*पापा* मुझे लेने आए।",
+    "*थके हुए,*",
+    "*कमर* में दर्द,",
+    "सिर पे *ई एम आई।*"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      1.8,
+      0,
+      3.2
+     ],
+     "face": 200,
+     "expr": "sad",
+     "size": 1
+    },
+    "me": {
+     "at": [
+      -4.2,
+      0,
+      -2.6
+     ],
+     "face": 40,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "wave",
+       "at": "पापा,",
+       "dur": 1.6
+      }
+     ],
+     "size": 0.85
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6.5,
+       4.8,
+       -8.5
+      ],
+      "look": [
+       1.5,
+       3.4,
+       2.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -6.0,
+       4.6,
+       -7.6
+      ],
+      "look": [
+       1.5,
+       3.4,
+       2.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "मैंने कहा,",
+    "पापा, बस एक बार",
+    "*अंदर आओ।*"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      1.8,
+      0,
+      3.2
+     ],
+     "face": 190,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.0,
+        0,
+        -1.6
+       ],
+       "at": "पैर-.4",
+       "dur": 1.2
+      },
+      {
+       "do": "vanish",
+       "at": "बच्चे"
+      }
+     ],
+     "size": 1
+    },
+    "pk": {
+     "at": [
+      1.0,
+      0,
+      -1.6
+     ],
+     "face": 190,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "hide",
+       "at": 0
+      },
+      {
+       "do": "appear",
+       "at": "बच्चे"
+      }
+     ],
+     "size": 0.62
+    },
+    "me": {
+     "at": [
+      -5.2,
+      0,
+      -3.8
+     ],
+     "face": 40,
+     "expr": "grin",
+     "size": 0.85
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.2,
+       4.3,
+       -10
+      ],
+      "look": [
+       1.2,
+       3.0,
+       1.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -1.8,
+       4.0,
+       -8.6
+      ],
+      "look": [
+       1.0,
+       2.8,
+       0.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "बच्चे",
+     "color": "#fff6c8"
+    },
+    {
+     "sparkle": "pk",
+     "at": "बच्चे"
+    },
+    {
+     "sfx": "magic",
+     "at": "बच्चे",
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "पापा ने गेट के *अंदर* पैर रखा,",
+    "और पापा",
+    "फिर से *बच्चे* बन गए।"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {
+    "pk": {
+     "at": [
+      1.0,
+      0,
+      -1.6
+     ],
+     "face": 10,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0.2,
+       "dur": 1.6
+      }
+     ],
+     "size": 0.62
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.0,
+       3.0,
+       7.0
+      ],
+      "look": [
+       1.0,
+       2.3,
+       -1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.0,
+       2.9,
+       5.6
+      ],
+      "look": [
+       1.0,
+       2.3,
+       -1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "कमर का दर्द गायब!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "गायब",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "यार,",
+    "मेरी *कमर का दर्द*",
+    "*गायब!*"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "jhula41",
+     "at": [
+      -12,
+      0,
+      -14
+     ],
+     "rider": "pk",
+     "anim": [
+      {
+       "do": "go",
+       "at": 0,
+       "amp": 38
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "pk": {
+     "at": [
+      -13.6,
+      0,
+      -14
+     ],
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 2.2
+      }
+     ],
+     "size": 0.62
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3,
+       5.0,
+       -2
+      ],
+      "look": [
+       -12.6,
+       3.6,
+       -14
+      ],
+      "fov": 42
+     },
+     "to": {
+      "pos": [
+       1.5,
+       4.8,
+       -3
+      ],
+      "look": [
+       -12.6,
+       3.6,
+       -14
+      ],
+      "fov": 42
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "swing",
+     "at": 0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "पापा सीधे *झूले* पे भागे।"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "jhula41",
+     "at": [
+      -12,
+      0,
+      -14
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      3.5,
+      0,
+      6.5
+     ],
+     "face": 200,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        1.0,
+        0,
+        -1.8
+       ],
+       "at": 0,
+       "dur": 1.9
+      },
+      {
+       "do": "vanish",
+       "at": "बच्ची"
+      }
+     ],
+     "size": 1
+    },
+    "mk": {
+     "at": [
+      1.0,
+      0,
+      -1.8
+     ],
+     "face": 200,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "hide",
+       "at": 0
+      },
+      {
+       "do": "appear",
+       "at": "बच्ची"
+      }
+     ],
+     "size": 0.62
+    },
+    "me": {
+     "at": [
+      -5.2,
+      0,
+      -3.8
+     ],
+     "face": 40,
+     "expr": "grin",
+     "size": 0.85
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.2,
+       4.3,
+       -10
+      ],
+      "look": [
+       1.4,
+       3.0,
+       2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.8,
+       4.0,
+       -8.6
+      ],
+      "look": [
+       1.0,
+       2.8,
+       0.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "बच्ची",
+     "color": "#fff6c8"
+    },
+    {
+     "sparkle": "mk",
+     "at": "बच्ची"
+    },
+    {
+     "sfx": "magic",
+     "at": "बच्ची",
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "*मम्मी* गुस्से में अंदर आईं,",
+    "और *चोटी* वाली",
+    "छोटी *बच्ची* बन गईं।"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -2.2,
+      0,
+      2.4
+     ],
+     "face": 180,
+     "expr": "calm",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -2.2,
+        0,
+        -1.6
+       ],
+       "at": 0,
+       "dur": 0.6
+      },
+      {
+       "do": "vanish",
+       "at": "दादी+.55"
+      }
+     ],
+     "size": 1
+    },
+    "dk": {
+     "at": [
+      -2.2,
+      0,
+      -1.6
+     ],
+     "face": 180,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "hide",
+       "at": 0
+      },
+      {
+       "do": "appear",
+       "at": "दादी+.55"
+      }
+     ],
+     "size": 0.62
+    },
+    "sharma": {
+     "at": [
+      2.6,
+      0,
+      4.4
+     ],
+     "face": 180,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        2.6,
+        0,
+        -1.6
+       ],
+       "at": "शर्मा-.2",
+       "dur": 0.7
+      },
+      {
+       "do": "vanish",
+       "at": "शर्मा+.5"
+      }
+     ],
+     "size": 1
+    },
+    "sk": {
+     "at": [
+      2.6,
+      0,
+      -1.6
+     ],
+     "face": 180,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "hide",
+       "at": 0
+      },
+      {
+       "do": "appear",
+       "at": "शर्मा+.5"
+      }
+     ],
+     "size": 0.62
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       15.5
+      ],
+      "look": [
+       0.2,
+       3.0,
+       0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       13.5
+      ],
+      "look": [
+       0.2,
+       3.0,
+       -0.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "दादी+.55",
+     "color": "#fff6c8"
+    },
+    {
+     "sparkle": "dk",
+     "at": "दादी+.55"
+    },
+    {
+     "sfx": "magic",
+     "at": "दादी+.55",
+     "gain": 0.8
+    },
+    {
+     "flash": true,
+     "at": "शर्मा+.5",
+     "color": "#fff6c8"
+    },
+    {
+     "sparkle": "sk",
+     "at": "शर्मा+.5"
+    },
+    {
+     "sfx": "magic",
+     "at": "शर्मा+.5",
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "फिर *दादी* आईं,",
+    "फिर *शर्मा अंकल।*"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "sunset",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "jhula41",
+     "at": [
+      -12,
+      0,
+      -14
+     ],
+     "rider": "pk",
+     "anim": [
+      {
+       "do": "go",
+       "at": 0,
+       "amp": 30
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "pk": {
+     "at": [
+      -13.6,
+      0,
+      -14
+     ],
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 2.2
+      }
+     ],
+     "size": 0.62
+    },
+    "mk": {
+     "at": [
+      -3,
+      0,
+      -8
+     ],
+     "face": 20,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0.2,
+       "dur": 30
+      }
+     ],
+     "size": 0.62
+    },
+    "dk": {
+     "at": [
+      3,
+      0,
+      -12
+     ],
+     "face": -10,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0,
+       "dur": 30
+      }
+     ],
+     "size": 0.62
+    },
+    "sk": {
+     "at": [
+      9,
+      0,
+      -7
+     ],
+     "face": -40,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0.4,
+       "dur": 30
+      }
+     ],
+     "size": 0.62
+    },
+    "me": {
+     "at": [
+      2,
+      0,
+      -3
+     ],
+     "face": 10,
+     "expr": "grin",
+     "size": 0.85
+    },
+    "k1": {
+     "preset": "desi_kid",
+     "at": [
+      -8,
+      0,
+      -20
+     ],
+     "face": 20,
+     "size": 0.62,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0.2,
+       "dur": 30
+      }
+     ]
+    },
+    "k2": {
+     "preset": "girl",
+     "at": [
+      8,
+      0,
+      -17
+     ],
+     "face": -20,
+     "size": 0.62,
+     "expr": "grin",
+     "shirt": "#ffd21f",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "k3": {
+     "preset": "desi_kid",
+     "at": [
+      15,
+      0,
+      -12
+     ],
+     "face": -60,
+     "size": 0.62,
+     "expr": "grin",
+     "shirt": "#16a3a3"
+    },
+    "k4": {
+     "preset": "girl",
+     "at": [
+      -19,
+      0,
+      -8
+     ],
+     "face": 50,
+     "size": 0.62,
+     "expr": "grin",
+     "shirt": "#8e44d6",
+     "hair": "buns",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0.5,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4,
+       8.0,
+       -1.5
+      ],
+      "look": [
+       -3,
+       2.2,
+       -12
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       3.4,
+       7.6,
+       -2.6
+      ],
+      "look": [
+       -3,
+       2.2,
+       -12
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "पूरा मोहल्ला अंदर",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पूरा",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*शाम* तक,",
+    "*पूरा मोहल्ला* स्कूल के अंदर था।"
+   ]
+  },
+  {
+   "set": "schoolgate",
+   "setOpts": {},
+   "mood": "sunset",
+   "props": [
+    {
+     "type": "gate41",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "open": 1,
+     "anim": [
+      {
+       "do": "shut",
+       "at": 0,
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "type": "tala41",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "lock",
+       "at": "ताला"
+      }
+     ]
+    },
+    {
+     "type": "chabi41",
+     "at": [
+      1.9,
+      4.6,
+      2.2
+     ],
+     "anim": [
+      {
+       "do": "throw",
+       "at": "चाबी",
+       "dur": 0.9,
+       "by": [
+        -2.2,
+        -4.4,
+        -6.5
+       ],
+       "h": 4.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "chowki": {
+     "at": [
+      2.2,
+      0,
+      2.6
+     ],
+     "face": 190,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": "चाबी-.3",
+       "dur": 0.6
+      }
+     ],
+     "size": 1
+    },
+    "mk": {
+     "at": [
+      -4.6,
+      0,
+      -3.6
+     ],
+     "face": 30,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "चाबी+.5",
+       "dur": 1.4
+      }
+     ],
+     "size": 0.62
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.5,
+       4.6,
+       -10
+      ],
+      "look": [
+       1.0,
+       3.4,
+       1.5
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -1.2,
+       4.4,
+       -8.8
+      ],
+      "look": [
+       1.0,
+       3.4,
+       1.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "gate",
+     "at": 0.1,
+     "gain": 0.8
+    },
+    {
+     "sfx": "lock",
+     "at": "ताला",
+     "gain": 0.8
+    },
+    {
+     "sfx": "keys",
+     "at": "चाबी",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "ताला",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ताला",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*चौकीदार* ने गेट पे *ताला* लगाया,",
+    "और *चाबी* अंदर फेंक दी।"
+   ]
+  },
+  {
+   "set": "classroom",
+   "setOpts": {
+    "board": "CLASS 7\n7 × 8 = ?"
+   },
+   "mood": "vivid",
+   "cast": {
+    "mk": {
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 2.225806451612903
+      }
+     ],
+     "spot": "desk1",
+     "size": 0.62
+    },
+    "pk": {
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 2.225806451612903
+      }
+     ],
+     "spot": "desk2",
+     "size": 0.62
+    },
+    "dk": {
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 2.225806451612903
+      }
+     ],
+     "spot": "desk3",
+     "size": 0.62
+    },
+    "sk": {
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 2.225806451612903
+      }
+     ],
+     "spot": "desk4",
+     "size": 0.62
+    },
+    "me": {
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 1.6235294117647059
+      }
+     ],
+     "spot": "desk5",
+     "size": 0.85
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       9.2
+      ],
+      "look": [
+       0,
+       2.0,
+       -2.4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       8.2
+      ],
+      "look": [
+       0,
+       2.0,
+       -2.4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "सातवीं क्लास",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सातवीं",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अब पूरा मोहल्ला,",
+    "*सातवीं क्लास* में है।"
+   ]
+  },
+  {
+   "set": "classroom",
+   "setOpts": {
+    "board": "CLASS 7\n7 × 8 = ?"
+   },
+   "mood": "vivid",
+   "cast": {
+    "pk": {
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 2.225806451612903
+      }
+     ],
+     "spot": "desk2",
+     "size": 0.62
+    },
+    "me": {
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 1.6235294117647059
+      }
+     ],
+     "spot": "desk5",
+     "size": 0.85
+    }
+   },
+   "props": [
+    {
+     "type": "paper",
+     "text": "0/100",
+     "at": [
+      -1.05,
+      3.4,
+      1.3
+     ],
+     "yaw": 12,
+     "scale": 1.3
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       3.6,
+       5.6
+      ],
+      "look": [
+       -0.4,
+       2.7,
+       -0.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.1,
+       3.4,
+       4.8
+      ],
+      "look": [
+       -0.4,
+       2.7,
+       -0.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "फेल!",
+      "style": "banner",
+      "bg": "#ff0033",
+      "color": "#ffffff",
+      "size": 56
+     },
+     "at": "फेल",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "फेल",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "और पापा,",
+    "फिर से *मैथ्स* में",
+    "*फेल* हो गए।"
+   ]
+  }
+ ]
+}
