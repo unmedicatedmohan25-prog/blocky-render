@@ -67,13 +67,37 @@
   },
   "mystery": {
    "preset": "dad",
-   "shirt": "#3a3d48",
-   "shirtDesign": "hoodie",
-   "accent": "#3a3d48",
-   "pants": "#2a2c34",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
    "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e",
+   "odhni": "#2f3340",
+   "odhniPlain": true
+  },
+  "ramnath": {
+   "preset": "dad",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
+   "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e"
+  },
+  "bholu": {
+   "preset": "boy",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tank",
+   "sleeves": "none",
+   "pants": "#8fb8e8",
    "hair": "short",
-   "hairColor": "#15151a"
+   "hairColor": "#1b120c",
+   "skin": "#c58b5c",
+   "mooch": "#1b120c",
+   "extras": [
+    "belly"
+   ]
   },
   "pradhan": {
    "preset": "pradhan"
@@ -2983,14 +3007,14 @@
      "face": 0,
      "expr": "cool"
     },
-    "verma": {
+    "bholu": {
      "at": [
       6.3,
       0,
       12.0
      ],
      "face": 0,
-     "expr": "blank"
+     "expr": "sleepy"
     },
     "mystery": {
      "at": [
@@ -3200,14 +3224,14 @@
      "face": 0,
      "expr": "cool"
     },
-    "verma": {
+    "bholu": {
      "at": [
       6.3,
       0,
       12.0
      ],
      "face": 0,
-     "expr": "blank"
+     "expr": "sleepy"
     },
     "mystery": {
      "at": [
@@ -3416,14 +3440,14 @@
      "face": 0,
      "expr": "cool"
     },
-    "verma": {
+    "bholu": {
      "at": [
       6.3,
       0,
       12.0
      ],
      "face": 0,
-     "expr": "blank"
+     "expr": "sleepy"
     },
     "mystery": {
      "at": [
@@ -3963,14 +3987,14 @@
      "face": 0,
      "expr": "cool"
     },
-    "verma": {
+    "bholu": {
      "at": [
       6.3,
       0,
       12.0
      ],
      "face": 0,
-     "expr": "blank"
+     "expr": "sleepy"
     },
     "mystery": {
      "at": [
