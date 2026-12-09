@@ -67,29 +67,23 @@
   },
   "mystery": {
    "preset": "dad",
-   "shirt": "#3a3d48",
-   "shirtDesign": "hoodie",
-   "accent": "#3a3d48",
-   "pants": "#2a2c34",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
    "beard": null,
-   "hair": "short",
-   "hairColor": "#c9ccd1",
-   "skin": "#d6a77e"
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e",
+   "odhni": "#2f3340",
+   "odhniPlain": true
   },
   "ramnath": {
    "preset": "dad",
-   "shirt": "#3a3d48",
-   "shirtDesign": "hoodie",
-   "accent": "#3a3d48",
-   "pants": "#2a2c34",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
    "beard": null,
-   "hair": "short",
-   "hairColor": "#c9ccd1",
-   "mooch": "#d8dadf",
-   "skin": "#d6a77e",
-   "extras": [
-    "glasses"
-   ]
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e"
   },
   "bholu": {
    "preset": "boy",
@@ -361,7 +355,7 @@
     }
    ],
    "cast": {
-    "ramnath": {
+    "mystery": {
      "at": [
       0,
       0,
@@ -528,7 +522,7 @@
     }
    ],
    "cast": {
-    "ramnath": {
+    "mystery": {
      "at": [
       0,
       0,
@@ -1125,9 +1119,9 @@
    },
    "fx": [
     {
-     "sfx": "magic_soft",
+     "sfx": "diya_light",
      "at": "diya",
-     "gain": 0.55
+     "gain": 0.5
     }
    ],
    "lines": [
@@ -1332,9 +1326,9 @@
    },
    "fx": [
     {
-     "sfx": "tiny_pop",
+     "sfx": "diya_out",
      "at": "baithega",
-     "gain": 0.35
+     "gain": 0.5
     }
    ],
    "lines": [
@@ -1703,9 +1697,9 @@
      "gain": 0.3
     },
     {
-     "sfx": "magic_soft",
+     "sfx": "diya_light",
      "at": "Pappu",
-     "gain": 0.55
+     "gain": 0.5
     }
    ],
    "lines": [
@@ -2681,9 +2675,14 @@
      "gain": 0.7
     },
     {
-     "sfx": "magic_soft",
-     "at": 0.3,
-     "gain": 0.45
+     "sfx": "diya_light",
+     "at": 0.25,
+     "gain": 0.4
+    },
+    {
+     "sfx": "diya_light",
+     "at": 0.85,
+     "gain": 0.3
     }
    ],
    "lines": [
@@ -2805,7 +2804,7 @@
    },
    "fx": [
     {
-     "sfx": "magic_soft",
+     "sfx": "diya_light",
      "at": "mazaakiya",
      "gain": 0.45
     }
@@ -2905,7 +2904,7 @@
      "gain": 0.3
     },
     {
-     "sfx": "magic_soft",
+     "sfx": "diya_light",
      "at": "Pinky",
      "gain": 0.45
     }
@@ -3112,7 +3111,7 @@
      "gain": 0.4
     },
     {
-     "sfx": "magic_soft",
+     "sfx": "diya_light",
      "at": "mummy",
      "gain": 0.45
     }
@@ -3665,9 +3664,9 @@
    },
    "fx": [
     {
-     "sfx": "tiny_pop",
+     "sfx": "diya_out",
      "at": "bujh",
-     "gain": 0.4
+     "gain": 0.55
     }
    ],
    "lines": [
@@ -4770,9 +4769,14 @@
    },
    "fx": [
     {
+     "sfx": "door_creak",
+     "at": "khula",
+     "gain": 0.55
+    },
+    {
      "sfx": "riser_soft",
      "at": "khula",
-     "gain": 0.35
+     "gain": 0.3
     },
     {
      "punch": 0.06,
@@ -6592,8 +6596,13 @@
    },
    "fx": [
     {
-     "sfx": "magic_soft",
+     "sfx": "diya_out",
      "at": "ek",
+     "gain": 0.35
+    },
+    {
+     "sfx": "diya_out",
+     "at": "bujh",
      "gain": 0.3
     }
    ],
@@ -8043,7 +8052,7 @@
      "gain": 0.7
     },
     {
-     "sfx": "magic_soft",
+     "sfx": "diya_light",
      "at": "diya",
      "gain": 0.45
     }
@@ -8292,9 +8301,9 @@
      "gain": 0.45
     },
     {
-     "sfx": "tiny_pop",
+     "sfx": "diya_out",
      "at": "pahunch",
-     "gain": 0.35
+     "gain": 0.5
     }
    ],
    "lines": [

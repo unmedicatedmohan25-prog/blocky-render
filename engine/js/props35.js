@@ -166,7 +166,7 @@ Object.assign(PROPS, {
   },
 
   syringe(o = {}) {
-    const g = new THREE.Group(); const inner = new THREE.Group(); g.add(inner); const L = o.len ?? 9, R = L * .09;
+    const g = new THREE.Group(); const inner = new THREE.Group(); g.add(inner); const L = o.len ?? 9, R = L * .13;
     const glass = new THREE.MeshStandardMaterial({ color: '#dff3ff', transparent: true, opacity: .55, roughness: .1, metalness: .1 });
     cyl(R, R, L * .6, glass, 0, L * .32, 0, inner, 20);
     cyl(R * .82, R * .82, L * .38, glowM('#3fe07a', .5), 0, L * .22, 0, inner, 16);      // green medicine
@@ -258,13 +258,16 @@ Object.assign(PROPS, {
     const g = new THREE.Group(); const r = rng(o.seed ?? 2); const N = o.n ?? 6; const col = o.color || '#ffd84a';
     const it = [];
     for (let i = 0; i < N; i++) {
-      const p = textPlane(.9, .9, (c, w, h) => { c.fillStyle = col; c.font = `bold ${Math.round(h * .85)}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = '#ff9a1f'; c.shadowBlur = 10; c.fillText(i % 2 ? '♪' : '♫', w / 2, h / 2); }, { px: 128, transparent: true, emissiveI: .6 });
+      const p = textPlane(.9, .9, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = col; c.strokeStyle = col; c.shadowColor = '#ff9a1f'; c.shadowBlur = 8; c.lineWidth = w * .07;
+        const two = i % 2; const hx = [w * .3, w * .66]; const hy = [h * .74, h * .66];
+        for (let k = 0; k < (two ? 2 : 1); k++) { c.beginPath(); c.ellipse(hx[k], hy[k], w * .14, h * .1, -.4, 0, 7); c.fill(); c.beginPath(); c.moveTo(hx[k] + w * .12, hy[k]); c.lineTo(hx[k] + w * .12, h * .18 + (k ? h * -.02 : 0)); c.stroke(); }
+        c.beginPath(); if (two) { c.moveTo(hx[0] + w * .12, h * .18); c.lineTo(hx[1] + w * .12, h * .14); c.lineWidth = w * .12; c.stroke(); } else { c.moveTo(hx[0] + w * .12, h * .18); c.quadraticCurveTo(w * .7, h * .3, w * .62, h * .48); c.stroke(); } }, { px: 128, emissiveI: .6 });
       p.material.transparent = true; p.material.depthWrite = false; g.add(p); it.push({ p, ph: r(), x: (r() - .5) * 1.4 });
     }
     return { obj: g, update(t, an = [], sh) {
       const A = o.follow && sh?.actors?.[o.follow];
-      if (A) { A.c.root.updateMatrixWorld(true); A.c.neck.localToWorld(_v.set(.6, .9, .6)); g.position.copy(_v); }
-      for (const q of it) { const u = (t * .3 + q.ph) % 1; q.p.position.set(q.x + .3 * Math.sin(t * 2 + q.ph * 6), u * 3.2, 0); q.p.scale.setScalar(.5 + .6 * Math.sin(Math.PI * u)); q.p.material.opacity = Math.sin(Math.PI * u); }
+      if (A) { A.c.root.updateMatrixWorld(true); const of = o.off || [.6, .9, .6]; A.c.neck.localToWorld(_v.set(...of)); g.position.copy(_v); }
+      for (const q of it) { const u = (t * .3 + q.ph) % 1; q.p.position.set(q.x + .3 * Math.sin(t * 2 + q.ph * 6), u * (o.rise ?? 3.2), 0); q.p.scale.setScalar(.5 + .6 * Math.sin(Math.PI * u)); q.p.material.opacity = Math.sin(Math.PI * u); }
     } };
   },
 

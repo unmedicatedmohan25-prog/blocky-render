@@ -170,7 +170,7 @@ export function makeCharacter(specIn = {}, name = 'npc') {
   if (o.headphones) { const hm = M(o.headphones); const band = mesh(new THREE.TorusGeometry(.7, .07, 8, 24, Math.PI), hm); band.position.y = .72; neck.add(band); for (const s of [-1, 1]) { const cup = mesh(new THREE.CylinderGeometry(.24, .24, .2, 16), hm); cup.rotation.z = Math.PI / 2; cup.position.set(s * .7, .62, 0); neck.add(cup); } }
   addHeadwear(neck, o);
   if (o.odhni) {   // dupatta / odhni: over the head (default) and down the back, plus a drape across the chest
-    const om = new THREE.MeshStandardMaterial({ map: clothTex('bands', o.odhni, o.odhniAccent || '#f2c230'), roughness: .8, side: THREE.DoubleSide });
+    const om = new THREE.MeshStandardMaterial({ ...(o.odhniPlain ? { color: o.odhni } : { map: clothTex('bands', o.odhni, o.odhniAccent || '#f2c230') }), roughness: .8, side: THREE.DoubleSide });
     if (o.odhniHead !== false) { const hood = mesh(new THREE.SphereGeometry(.8, 22, 14, Math.PI * .62, Math.PI * 1.76, 0, Math.PI * .62), om); hood.position.y = .95; hood.scale.set(1, 1.05, 1); neck.add(hood); const back = mesh(new THREE.BoxGeometry(1.6, 3.4, .08), om); back.position.set(0, -1.0, -.62); back.rotation.x = .1; neck.add(back); }
     const drape = mesh(new THREE.BoxGeometry(.5, 2.4, 1.08), om); drape.position.set(.62, 1.05, .01); drape.rotation.z = .5; upper.add(drape);
   }
