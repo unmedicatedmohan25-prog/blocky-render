@@ -1,0 +1,251 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 56.775,
+ "lines": [
+  {
+   "text": "Agla din.",
+   "start": 0.0,
+   "end": 0.681
+  },
+  {
+   "text": "*Bholu bhaiya.*",
+   "start": 0.681,
+   "end": 1.823
+  },
+  {
+   "text": "Jo din mein",
+   "start": 1.823,
+   "end": 2.19
+  },
+  {
+   "text": "*chaudah ghante* sote hain.",
+   "start": 2.19,
+   "end": 3.237
+  },
+  {
+   "text": "Niyam tha raat ko jo *sapna* dekhoge...",
+   "start": 3.237,
+   "end": 5.124
+  },
+  {
+   "text": "agle din woh *sach* ho jaayega.",
+   "start": 5.124,
+   "end": 6.685
+  },
+  {
+   "text": "Bas *ek din* ke liye.",
+   "start": 6.685,
+   "end": 7.761
+  },
+  {
+   "text": "Subah mohalle mein",
+   "start": 7.761,
+   "end": 8.543
+  },
+  {
+   "text": "*biryani ki baarish* ho rahi thi.",
+   "start": 8.543,
+   "end": 9.915
+  },
+  {
+   "text": "Bholu bhaiya ka *sapna.*",
+   "start": 9.915,
+   "end": 10.841
+  },
+  {
+   "text": "Sharma ji chowk par",
+   "start": 10.841,
+   "end": 11.607
+  },
+  {
+   "text": "*Madhuri* ke saath naach rahe the.",
+   "start": 11.607,
+   "end": 13.0
+  },
+  {
+   "text": "Aur Sharma aunty peeche",
+   "start": 13.0,
+   "end": 13.943
+  },
+  {
+   "text": "*belan* lekar khadi thi.",
+   "start": 13.943,
+   "end": 15.038
+  },
+  {
+   "text": "Gupta aunty ke sir par",
+   "start": 15.038,
+   "end": 15.971
+  },
+  {
+   "text": "*Miss India* ka taaj.",
+   "start": 15.971,
+   "end": 17.0
+  },
+  {
+   "text": "Aur Pappu bhaiya...",
+   "start": 17.0,
+   "end": 17.723
+  },
+  {
+   "text": "wahi waala sapna jo *sabko* aata hai.",
+   "start": 17.723,
+   "end": 19.106
+  },
+  {
+   "text": "Chowk ke beech.",
+   "start": 19.106,
+   "end": 20.112
+  },
+  {
+   "text": "*Bina pant ke.*",
+   "start": 20.112,
+   "end": 21.363
+  },
+  {
+   "text": "Par dopahar ko",
+   "start": 21.363,
+   "end": 22.036
+  },
+  {
+   "text": "*bachchon ke sapne* sach hone lage.",
+   "start": 22.036,
+   "end": 23.807
+  },
+  {
+   "text": "Gali ke kone se",
+   "start": 23.807,
+   "end": 24.43
+  },
+  {
+   "text": "*bori waala baba* nikla.",
+   "start": 24.43,
+   "end": 25.516
+  },
+  {
+   "text": "Neem ke ped par",
+   "start": 25.516,
+   "end": 26.254
+  },
+  {
+   "text": "*ulti latki chudail.*",
+   "start": 26.254,
+   "end": 27.4
+  },
+  {
+   "text": "Bathroom ki *naali se haath.*",
+   "start": 27.4,
+   "end": 28.662
+  },
+  {
+   "text": "Aur chhat jitna bada *injection*",
+   "start": 28.662,
+   "end": 29.724
+  },
+  {
+   "text": "lekar doctor uncle.",
+   "start": 29.724,
+   "end": 30.719
+  },
+  {
+   "text": "Poora mohalla bhaagkar",
+   "start": 30.719,
+   "end": 31.626
+  },
+  {
+   "text": "*pradhan ji ke ghar* mein chhup gaya.",
+   "start": 31.626,
+   "end": 33.092
+  },
+  {
+   "text": "Ye *raakshas* aaye kahan se?",
+   "start": 33.092,
+   "end": 34.561
+  },
+  {
+   "text": "Tabhi Golu ne",
+   "start": 34.561,
+   "end": 35.082
+  },
+  {
+   "text": "*dheere se* kaha...",
+   "start": 35.082,
+   "end": 35.942
+  },
+  {
+   "text": "Mummy roz bolti hai so ja...",
+   "start": 35.942,
+   "end": 38.791
+  },
+  {
+   "text": "warna *bori waala baba* le jaayega.",
+   "start": 38.791,
+   "end": 42.709
+  },
+  {
+   "text": "Poore kamre mein *sannata.*",
+   "start": 42.709,
+   "end": 44.137
+  },
+  {
+   "text": "Har raakshas kisi",
+   "start": 44.137,
+   "end": 44.955
+  },
+  {
+   "text": "*maa baap ki dhamki* tha.",
+   "start": 44.955,
+   "end": 46.092
+  },
+  {
+   "text": "Jo barson se",
+   "start": 46.092,
+   "end": 46.609
+  },
+  {
+   "text": "*bachchon ke sapnon* mein reh raha tha.",
+   "start": 46.609,
+   "end": 48.61
+  },
+  {
+   "text": "Sooraj dhalte hi",
+   "start": 48.61,
+   "end": 49.276
+  },
+  {
+   "text": "saare raakshas *gaayab* ho gaye.",
+   "start": 49.276,
+   "end": 50.663
+  },
+  {
+   "text": "Us raat Bholu bhaiya ne",
+   "start": 50.663,
+   "end": 51.634
+  },
+  {
+   "text": "apna *naam waapas* le liya.",
+   "start": 51.634,
+   "end": 52.857
+  },
+  {
+   "text": "Aur mohalle ki har mummy ne",
+   "start": 52.857,
+   "end": 53.799
+  },
+  {
+   "text": "*pehli baar...*",
+   "start": 53.799,
+   "end": 54.413
+  },
+  {
+   "text": "Bori waale baba ki jagah",
+   "start": 54.413,
+   "end": 55.67
+  },
+  {
+   "text": "*lori* sunaayi.",
+   "start": 55.67,
+   "end": 56.425
+  }
+ ]
+}
