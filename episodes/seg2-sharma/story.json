@@ -67,13 +67,37 @@
   },
   "mystery": {
    "preset": "dad",
-   "shirt": "#3a3d48",
-   "shirtDesign": "hoodie",
-   "accent": "#3a3d48",
-   "pants": "#2a2c34",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
    "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e",
+   "odhni": "#2f3340",
+   "odhniPlain": true
+  },
+  "ramnath": {
+   "preset": "dad",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
+   "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e"
+  },
+  "bholu": {
+   "preset": "boy",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tank",
+   "sleeves": "none",
+   "pants": "#8fb8e8",
    "hair": "short",
-   "hairColor": "#15151a"
+   "hairColor": "#1b120c",
+   "skin": "#c58b5c",
+   "mooch": "#1b120c",
+   "extras": [
+    "belly"
+   ]
   },
   "pradhan": {
    "preset": "pradhan"
@@ -477,15 +501,21 @@
      "scale": 1.5
     },
     {
-     "type": "heightboard",
+     "type": "notice",
      "at": [
       2.6,
-      3.3,
+      0,
       1.5
      ],
      "w": 4.0,
-     "text": "SIRF SACH",
-     "sub": "JHOOTH BAND"
+     "h": 5.4,
+     "lift": 1.0,
+     "title": "SIRF SACH",
+     "icon": "truth",
+     "lines": [
+      "JHOOTH BAND"
+     ],
+     "hilite": true
     }
    ],
    "cast": {
@@ -1629,6 +1659,10 @@
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "table",
@@ -1795,11 +1829,14 @@
     "khaana kaisa bana?"
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "table",
@@ -1998,11 +2035,14 @@
     "*namak zyada hai.*"
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -2036,7 +2076,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "grin",
@@ -2048,7 +2088,7 @@
      "at": [
       -5.4,
       0,
-      1.0
+      1.5
      ],
      "face": 90,
      "expr": "nervous",
@@ -2138,11 +2178,14 @@
     "*ladki waale* aaye."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -2176,7 +2219,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "proud",
@@ -2194,7 +2237,7 @@
      "at": [
       -5.4,
       0,
-      1.0
+      1.5
      ],
      "face": 90,
      "expr": "nervous",
@@ -2209,12 +2252,12 @@
       "pos": [
        2.189,
        4.11,
-       1.435
+       1.135
       ],
       "look": [
        -4.38,
        3.792,
-       -4.106
+       -4.406
       ],
       "fov": 40
      },
@@ -2222,12 +2265,12 @@
       "pos": [
        1.306,
        4.145,
-       0.966
+       0.666
       ],
       "look": [
        -4.499,
        3.864,
-       -3.931
+       -4.231
       ],
       "fov": 40
      }
@@ -2250,11 +2293,14 @@
     "hamara Sonu *doctor* hai."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -2288,7 +2334,7 @@
      "at": [
       -5.4,
       0,
-      1.0
+      1.5
      ],
      "face": 90,
      "expr": "nervous",
@@ -2307,7 +2353,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "proud",
@@ -2322,12 +2368,12 @@
       "pos": [
        2.118,
        4.41,
-       3.736
+       4.236
       ],
       "look": [
        -4.639,
        3.829,
-       -0.509
+       -0.009
       ],
       "fov": 40
      },
@@ -2335,12 +2381,12 @@
       "pos": [
        1.366,
        4.41,
-       3.463
+       3.963
       ],
       "look": [
        -4.715,
        3.887,
-       -0.358
+       0.142
       ],
       "fov": 40
      }
@@ -2351,11 +2397,14 @@
     "Sonu bola..."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -2419,7 +2468,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "proud",
@@ -2481,11 +2530,14 @@
     "Mujhe *gaana* gaana hai."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -2604,11 +2656,14 @@
     "Main *kisi aur se* pyaar karti hoon."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -2651,7 +2706,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "shock",
@@ -2744,11 +2799,14 @@
     "*Kisse?*"
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -2859,11 +2917,14 @@
     "*ungli* utha di."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "hearts",
@@ -2971,11 +3032,14 @@
     "chhupkar mil rahe the."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -3009,7 +3073,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "shock",
@@ -3060,9 +3124,9 @@
        8.4
       ],
       "look": [
-       -3.4,
-       3.55,
-       -3.496
+       -3.352,
+       3.533,
+       -3.791
       ],
       "fov": 44
      },
@@ -3073,9 +3137,9 @@
        3.0
       ],
       "look": [
-       -4.366,
-       3.941,
-       -3.199
+       -4.317,
+       3.926,
+       -3.494
       ],
       "fov": 44
      }
@@ -3093,11 +3157,14 @@
     "*Sharma ji* ko dekh raha tha."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -3131,7 +3198,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "angry",
@@ -3152,12 +3219,12 @@
       "pos": [
        1.748,
        4.41,
-       -0.685
+       -0.985
       ],
       "look": [
        -4.82,
        3.873,
-       -4.052
+       -4.352
       ],
       "fov": 40
      },
@@ -3165,12 +3232,12 @@
       "pos": [
        0.782,
        4.41,
-       -0.944
+       -1.244
       ],
       "look": [
        -4.898,
        3.945,
-       -3.855
+       -4.155
       ],
       "fov": 40
      }
@@ -3193,11 +3260,14 @@
     "ab *chillaayenge.*"
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -3231,7 +3301,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "angry",
@@ -3251,12 +3321,12 @@
       "pos": [
        0.782,
        4.41,
-       -0.944
+       -1.244
       ],
       "look": [
        -4.898,
        3.945,
-       -3.855
+       -4.155
       ],
       "fov": 40
      },
@@ -3264,12 +3334,12 @@
       "pos": [
        0.009,
        4.41,
-       -1.151
+       -1.451
       ],
       "look": [
        -4.961,
        4.003,
-       -3.698
+       -3.998
       ],
       "fov": 40
      }
@@ -3281,11 +3351,14 @@
     "*sach* hi nikla."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "living_room",
+   "setOpts": {
+    "wall": "#bfe6d4",
+    "sofaW": 8
+   },
    "props": [
     {
      "type": "chair",
@@ -3319,7 +3392,7 @@
      "at": [
       -5.4,
       0,
-      -2.6
+      -2.9
      ],
      "face": 90,
      "expr": "cry",
@@ -3337,7 +3410,7 @@
      "at": [
       -5.4,
       0,
-      1.0
+      1.5
      ],
      "face": 90,
      "expr": "sad",
@@ -3389,8 +3462,7 @@
     "beta."
    ],
    "mood": "toon",
-   "inSfx": false,
-   "setOpts": {}
+   "inSfx": false
   },
   {
    "set": "gali",
