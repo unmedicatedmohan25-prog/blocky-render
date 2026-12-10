@@ -119,18 +119,23 @@ Object.assign(PROPS, {
       [new THREE.BoxGeometry(1.5, 1.9, .8), 2.95, ['#e8352e', '#2b7bf0', '#f28c1c', '#8e44d6', '#ff5fa2', '#16a3a3', '#f2f2f2', '#222428', '#f4c542', '#3cba54', '#c0392b', '#ff8a3d']],
       [new RoundedBoxGeometry(1.15, 1.15, 1.15, 2, .18), 4.5, ['#f1c9a5', '#e2b48a', '#c98d5e', '#b97a4a', '#8a5a36', '#d9a57a']],
       [new THREE.BoxGeometry(1.22, .42, 1.22), 5.2, ['#1b120c', '#0f0b0a', '#3b2716', '#5a3a1e', '#1b120c', '#6b3a1e']],
+      // arms (shirt colour), hands (skin colour), eyes + smile on the head front (+z faces the crowd's focus point)
+      [new THREE.BoxGeometry(.5, 1.5, .62), 3.15, null, -1.02, 0, 1], [new THREE.BoxGeometry(.5, 1.5, .62), 3.15, null, 1.02, 0, 1],
+      [new THREE.BoxGeometry(.48, .5, .58), 2.15, null, -1.02, 0, 2], [new THREE.BoxGeometry(.48, .5, .58), 2.15, null, 1.02, 0, 2],
+      [new THREE.BoxGeometry(.13, .22, .06), 4.62, ['#1a1a1a'], -.24, .585], [new THREE.BoxGeometry(.13, .22, .06), 4.62, ['#1a1a1a'], .24, .585],
+      [new THREE.BoxGeometry(.4, .07, .06), 4.22, ['#3a1a14'], 0, .585],
     ];
-    const per = pts.map(([x, z]) => ({ x, z, yaw: Math.atan2(face[0] - x, face[1] - z) + (R() - .5) * .5, h: .9 + R() * .18, ph: R() * 6.28, c: parts.map(p => p[2][Math.floor(R() * p[2].length)]) }));
+    const per = pts.map(([x, z]) => ({ x, z, yaw: Math.atan2(face[0] - x, face[1] - z) + (R() - .5) * .5, h: .9 + R() * .18, ph: R() * 6.28, c: parts.map(p => p[2] ? p[2][Math.floor(R() * p[2].length)] : null) })); per.forEach(p => parts.forEach((pt, i) => { if (!pt[2]) p.c[i] = p.c[pt[5]]; }));
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), col = new THREE.Color();
-    const insts = parts.map(([geo, y], pi) => {
+    const insts = parts.map(([geo, y, , ox = 0, oz = 0], pi) => {
       const im = new THREE.InstancedMesh(geo, M('#ffffff', { roughness: .8 }), Math.max(1, per.length)); im.castShadow = false; im.receiveShadow = true;
-      per.forEach((p, i) => im.setColorAt(i, col.set(p.c[pi]))); g.add(im); return [im, y];
+      per.forEach((p, i) => im.setColorAt(i, col.set(p.c[pi]))); g.add(im); return [im, y, ox, oz];
     });
     const setAll = (t) => {
-      for (const [im, y] of insts) {
+      for (const [im, y, ox, oz] of insts) {
         per.forEach((p, i) => {
           const bob = Math.abs(Math.sin(t * 2.2 + p.ph)) * .12 * (o.bob ?? 1);
-          e.set(0, p.yaw, 0); q.setFromEuler(e); sc.setScalar(S * p.h); pos.set(p.x, (y * p.h + bob) * S, p.z);
+          e.set(0, p.yaw, 0); q.setFromEuler(e); sc.setScalar(S * p.h); const k = S * p.h, cy = Math.cos(p.yaw), sy = Math.sin(p.yaw); pos.set(p.x + (ox * cy + oz * sy) * k, (y * p.h + bob) * S, p.z + (-ox * sy + oz * cy) * k);
           m4.compose(pos, q, sc); im.setMatrixAt(i, m4);
         });
         im.instanceMatrix.needsUpdate = true;

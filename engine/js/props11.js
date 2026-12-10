@@ -22,6 +22,21 @@ const glowM = (c, i = 2) => new THREE.MeshStandardMaterial({ color: c, emissive:
 const _v = new THREE.Vector3(), _f = new THREE.Vector3(), _q = new THREE.Quaternion(), _e = new THREE.Euler();
 
 // the picture inside the photo: papa at the river, soaked, laughing so hard his eyes are shut, holding a tiny fish
+function drawAunty(c, w, h) {   // portrait of a smiling older woman (bun, bindi, saree) on a soft studio background
+  const bg = c.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#f6d6b8'); bg.addColorStop(1, '#e8b48a'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+  const X = w * .5;
+  c.fillStyle = '#c2185b'; c.beginPath(); c.moveTo(X - w * .42, h); c.lineTo(X - w * .3, h * .66); c.lineTo(X + w * .3, h * .66); c.lineTo(X + w * .42, h); c.fill();
+  c.fillStyle = '#ffd21f'; c.beginPath(); c.moveTo(X - w * .3, h * .66); c.lineTo(X - w * .18, h * .66); c.lineTo(X + w * .12, h); c.lineTo(X - w * .02, h); c.fill();
+  c.fillStyle = '#e0e0e0'; c.beginPath(); c.arc(X, h * .17, w * .13, 0, 7); c.fill();
+  c.fillStyle = '#d0d0d0'; c.fillRect(X - w * .24, h * .2, w * .48, h * .14);
+  c.fillStyle = '#c98d5e'; c.fillRect(X - w * .2, h * .27, w * .4, h * .36);
+  c.fillStyle = '#d8d8d8'; c.fillRect(X - w * .22, h * .24, w * .44, h * .06);
+  c.fillStyle = '#c40018'; c.beginPath(); c.arc(X, h * .34, w * .025, 0, 7); c.fill();
+  c.fillStyle = '#1a1a1a'; c.fillRect(X - w * .1, h * .4, w * .04, h * .05); c.fillRect(X + w * .06, h * .4, w * .04, h * .05);
+  c.strokeStyle = '#1a1a1a'; c.lineWidth = w * .02; c.beginPath(); c.arc(X, h * .48, w * .08, .3, 2.84); c.stroke();
+  c.fillStyle = 'rgba(255,120,120,.35)'; c.beginPath(); c.arc(X - w * .13, h * .5, w * .04, 0, 7); c.arc(X + w * .13, h * .5, w * .04, 0, 7); c.fill();
+  c.strokeStyle = '#8a8a8a'; c.lineWidth = w * .012; c.strokeRect(X - w * .15, h * .385, w * .12, h * .08); c.strokeRect(X + w * .03, h * .385, w * .12, h * .08);
+}
 function drawPapa(c, w, h) {
   const sky = c.createLinearGradient(0, 0, 0, h * .5); sky.addColorStop(0, '#5fb0f0'); sky.addColorStop(1, '#cfeaff'); c.fillStyle = sky; c.fillRect(0, 0, w, h);
   c.fillStyle = '#ffffff'; for (const [x, y, r] of [[.18, .12, .07], [.26, .1, .08], [.34, .13, .06], [.8, .2, .06], [.87, .18, .07]]) { c.beginPath(); c.arc(x * w, y * h, r * w, 0, 7); c.fill(); }
@@ -53,7 +68,7 @@ Object.assign(PROPS, {
   photo(o = {}) {
     const g = new THREE.Group(); const S = o.scale ?? 1;
     const card = rb(1.3, 1.6, .04, .02, M('#fbfaf5', { roughness: .8 })); g.add(card);
-    const pic = textPlane(1.1, 1.15, drawPapa, { px: 256 }); pic.position.set(0, .13, .025); g.add(pic);
+    const pic = textPlane(1.1, 1.15, o.pic === 'aunty' ? drawAunty : drawPapa, { px: 256 }); pic.position.set(0, .13, .025); g.add(pic);
     const whiteM = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 0, transparent: true, opacity: o.blank ? 1 : 0, roughness: .8 });
     const wht = mesh(new THREE.PlaneGeometry(1.12, 1.17), whiteM, false, false); wht.position.set(0, .13, .03); g.add(wht);
     const halo = mesh(new THREE.PlaneGeometry(2.6, 2.9), new THREE.MeshBasicMaterial({ color: '#fff6d8', transparent: true, opacity: 0, depthWrite: false }), false, false); halo.position.z = -.02; g.add(halo);

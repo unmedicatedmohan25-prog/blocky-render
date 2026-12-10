@@ -68,6 +68,7 @@ export const ACTIONS = {
   sneak: (lt, u) => { const s = Math.sin(lt * 7); return { up: [.35, 0, 0], aL: [-.9, -.3, 0], aR: [-.9, .3, 0], hipY: 1.75, lL: .35 * s, lR: -.35 * s }; },
   kneel: () => ({ hipY: 1.1, lL: -1.4, lR: .3, up: [.1, 0, 0] }),
   hug: () => ({ aL: [-1.5, -.7, 0], aR: [-1.5, .7, 0], up: [.1, 0, 0] }),
+  openarms: () => ({ aL: [-.35, 0, 1.25], aR: [-.35, 0, -1.25], up: [-.08, 0, 0] }),   // arms spread wide to the sides (a hug that can't reach)
   sleepstand: (lt) => ({ neck: [.38 + .04 * Math.sin(lt * 1.6), 0, .1], up: [.08, 0, 0], aL: [0, 0, .04], aR: [0, 0, -.04], _face: 'asleep' }),
   // arms over the neighbours' shoulders (circles of three / the town ring); sway = gentle side rock
   link: (lt, u, p) => { const s = (p.sway ?? .05) * Math.sin(lt * (p.rate ?? 3)); return { aL: [.12, 0, 1.45], aR: [.12, 0, -1.45], up: [0, 0, s], neck: [0, 0, -s * .5] }; },

@@ -50,6 +50,34 @@ function diyaMesh(S = 1) {
   return { g, flame, h };
 }
 
+// picture icons for the rule boards (notice o.icon), drawn into a w x h box
+const ICONS = {
+  moneytree(c, w, h) {
+    for (const [cx, sc] of [[w * .22, .85], [w * .78, .85], [w * .5, 1.05]]) {
+      c.fillStyle = '#7a4a26'; c.fillRect(cx - 14 * sc, h * .55, 28 * sc, h * .42);
+      c.fillStyle = '#2fb84a'; for (const [dx, dy, r] of [[0, .32, .27], [-.1, .45, .19], [.1, .45, .19]]) { c.beginPath(); c.arc(cx + dx * w * sc, h * dy, r * h * sc, 0, 7); c.fill(); }
+      for (const [dx, dy] of [[-.07, .22], [.06, .33], [-.03, .46], [.09, .5], [-.1, .38]]) { c.save(); c.translate(cx + dx * w * sc, h * dy); c.rotate(dx * 3); c.fillStyle = '#cfe8b0'; c.fillRect(-22, -11, 44, 22); c.strokeStyle = '#4f8a35'; c.lineWidth = 3; c.strokeRect(-22, -11, 44, 22); c.fillStyle = '#2d5a1e'; c.font = 'bold 14px Arial'; c.textAlign = 'center'; c.fillText('500', 0, 5); c.restore(); }
+    }
+  },
+  weather(c, w, h) {
+    const sx = w * .3, sy = h * .45, R = h * .2;
+    c.strokeStyle = '#ffb300'; c.lineWidth = 10; for (let a = 0; a < 6.28; a += .785) { c.beginPath(); c.moveTo(sx + Math.cos(a) * R * 1.3, sy + Math.sin(a) * R * 1.3); c.lineTo(sx + Math.cos(a) * R * 1.65, sy + Math.sin(a) * R * 1.65); c.stroke(); }
+    c.fillStyle = '#ffc61a'; c.beginPath(); c.arc(sx, sy, R, 0, 7); c.fill();
+    c.fillStyle = '#222'; c.beginPath(); c.arc(sx - R * .35, sy - R * .15, 7, 0, 7); c.arc(sx + R * .35, sy - R * .15, 7, 0, 7); c.fill(); c.lineWidth = 6; c.strokeStyle = '#222'; c.beginPath(); c.arc(sx, sy + R * .1, R * .45, .3, 2.8); c.stroke();
+    c.fillStyle = '#6b7a8f'; for (const [x, y, r] of [[.62, .42, .13], [.72, .34, .17], [.83, .42, .13]]) { c.beginPath(); c.arc(w * x, h * y, h * r, 0, 7); c.fill(); }
+    c.fillRect(w * .62, h * .42, w * .21, h * .13);
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(w * .68, h * .42, 6, 0, 7); c.arc(w * .76, h * .42, 6, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.arc(w * .72, h * .53, 16, 3.6, 5.8); c.stroke();
+    c.strokeStyle = '#2b7bf0'; c.lineWidth = 6; for (const x of [.63, .7, .77, .84]) { c.beginPath(); c.moveTo(w * x, h * .62); c.lineTo(w * x - 10, h * .82); c.stroke(); }
+  },
+  truth(c, w, h) {
+    c.fillStyle = '#2bb84a'; c.beginPath(); c.roundRect(w * .1, h * .1, w * .36, h * .55, 30); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 18; c.lineCap = 'round'; c.beginPath(); c.moveTo(w * .19, h * .38); c.lineTo(w * .26, h * .5); c.lineTo(w * .38, h * .22); c.stroke();
+    c.fillStyle = '#e8352e'; c.beginPath(); c.roundRect(w * .54, h * .1, w * .36, h * .55, 30); c.fill();
+    c.strokeStyle = '#fff'; c.beginPath(); c.moveTo(w * .63, h * .22); c.lineTo(w * .81, h * .52); c.moveTo(w * .81, h * .22); c.lineTo(w * .63, h * .52); c.stroke();
+    c.fillStyle = '#1a1a22'; c.font = 'bold 44px Arial'; c.textAlign = 'center'; c.fillText('SACH', w * .28, h * .88); c.fillText('JHOOTH', w * .72, h * .88);
+  },
+};
+
 Object.assign(PROPS, {
   headdiya(o = {}) {
     const g = new THREE.Group(); const inner = new THREE.Group(); g.add(inner);
@@ -278,8 +306,9 @@ Object.assign(PROPS, {
     const half = new THREE.Shape(); half.moveTo(0, .9 * S); half.lineTo(.7 * S, 0); half.lineTo(0, -.9 * S); half.closePath();
     const k2 = new THREE.Mesh(new THREE.ShapeGeometry(half), new THREE.MeshStandardMaterial({ color: o.color2 || '#ffd21f', side: THREE.DoubleSide, roughness: .7 })); k2.position.z = .01; inner.add(k2);
     box(.04, 1.8 * S, .04, M('#7a5530'), 0, 0, .03, inner); const c = box(1.4 * S, .04, .04, M('#7a5530'), 0, .1 * S, .03, inner);
-    const tail = []; for (let i = 0; i < 4; i++) { const b = box(.22 * S, .14 * S, .02, M(i % 2 ? '#2b8cff' : '#ffffff'), 0, -1.05 * S - i * .26 * S, 0, inner); tail.push(b); }
-    return { obj: g, hold: { pos: [0, .9, .45], rot: [0, 0, 0] }, update(t) { tail.forEach((b, i) => { b.position.x = .12 * S * Math.sin(t * 5 - i); }); inner.rotation.z = .08 * Math.sin(t * 2); } };
+    const tail = []; if (o.tail !== false) for (let i = 0; i < 4; i++) { const b = box(.22 * S, .14 * S, .02, M(i % 2 ? '#2b8cff' : '#ffffff'), 0, -1.05 * S - i * .26 * S, 0, inner); tail.push(b); }
+    return { obj: g, hold: { pos: [0, .95 * S + .25, .45], rot: o.holdRot || [0, 0, 0] },   // hand grips the kite's bottom tip (was through the middle)
+      update(t) { tail.forEach((b, i) => { b.position.x = .12 * S * Math.sin(t * 5 - i); }); inner.rotation.z = .08 * Math.sin(t * 2); } };
   },
 
   notice(o = {}) {   // standing notice board / form: o.title (red header), o.lines (array), o.w (4.6), o.h (3.4), on two legs
@@ -288,6 +317,7 @@ Object.assign(PROPS, {
     box(W + .3, H + .3, .14, M('#7a4a26'), 0, H / 2, -.08, g);
     const p = textPlane(W, H, (c, w, h) => { c.fillStyle = '#fffdf4'; c.fillRect(0, 0, w, h); c.fillStyle = o.head || '#e8352e'; c.fillRect(0, 0, w, h * .24);
       fitText(c, [o.title || 'NOTICE'], w, h * .24, { color: '#ffffff', maxSize: 120 });
+      if (o.icon && ICONS[o.icon]) { c.save(); c.translate(0, h * .26); ICONS[o.icon](c, w, h * .5); c.restore(); const m = Math.max(1, lines.length); c.save(); c.translate(0, h * .77); lines.forEach((l, i) => { c.save(); c.translate(0, i * h * .21 / m); fitText(c, [l], w * .94, h * .21 / m, { color: i === lines.length - 1 && o.hilite ? '#e8352e' : '#1a1a22', maxSize: 110 }); c.restore(); }); c.restore(); return; }
       const n = Math.max(1, lines.length); c.save(); c.translate(0, h * .27);
       lines.forEach((l, i) => { c.save(); c.translate(0, i * h * .7 / n); fitText(c, [l], w * .94, h * .7 / n, { color: i === lines.length - 1 && o.hilite ? '#e8352e' : '#1a1a22', maxSize: 110 }); c.restore(); });
       c.restore(); }, { px: 512 });

@@ -189,16 +189,29 @@ export const SETS = {
     const rug = mesh(new THREE.CylinderGeometry(3.6, 3.6, .04, 40), M('#c0392b', { roughness: 1 }), false, true); rug.position.set(0, .03, 0); rug.scale.z = .7; g.add(rug);
     // sofa on the left, facing +x
     const so = new THREE.Group(); so.position.set(-5.4, 0, -.5); so.rotation.y = Math.PI / 2; g.add(so); const sm = M(opts.sofa || '#4a6fa5', { roughness: .9 });
-    so.add(mesh(new RoundedBoxGeometry(6, 1.1, 2.4, 3, .3), sm)); so.children[0].position.y = .9; const bk = mesh(new RoundedBoxGeometry(6, 1.8, .8, 3, .3), sm); bk.position.set(0, 1.9, -1.0); so.add(bk); for (const s of [-1, 1]) { const a = mesh(new RoundedBoxGeometry(.8, 1.6, 2.4, 3, .3), sm); a.position.set(s * 3.1, 1.2, 0); so.add(a); }
+    const SW = opts.sofaW || 6; so.add(mesh(new RoundedBoxGeometry(SW, 1.1, 2.4, 3, .3), sm)); so.children[0].position.y = .9; const bk = mesh(new RoundedBoxGeometry(SW, 1.8, .8, 3, .3), sm); bk.position.set(0, 1.9, -1.0); so.add(bk); for (const s of [-1, 1]) { const a = mesh(new RoundedBoxGeometry(.8, 1.6, 2.4, 3, .3), sm); a.position.set(s * (SW / 2 + .1), 1.2, 0); so.add(a); }
     for (const s of [-1.2, 1.2]) { const c = mesh(new RoundedBoxGeometry(1.2, 1.0, .4, 2, .15), M('#f2c230', { roughness: 1 })); c.position.set(s, 1.9, -.5); c.rotation.x = -.2; so.add(c); }
     // TV on the right wall, facing -x
     const tv = new THREE.Group(); tv.position.set(7.6, 0, -.5); tv.rotation.y = -Math.PI / 2; g.add(tv); box(4.5, 1.4, 1.4, M('#5a3a24'), 0, .7, 0, tv); box(4.6, 2.7, .2, M('#111'), 0, 3.0, 0, tv);
-    const scr = new THREE.MeshStandardMaterial({ color: '#203a7a', emissive: '#3a6fd8', emissiveIntensity: .6 }); const sp = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 2.4), scr); sp.position.set(0, 3.0, .11); tv.add(sp);
+    // TV shows the channel page with a big SUBSCRIBE button (user ask, ep 40). opts.tvChannel overrides the name.
+    const tvTex = canvasTex(860, 480, (c, w, h) => {
+      c.fillStyle = '#0f0f0f'; c.fillRect(0, 0, w, h);
+      const gr = c.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#ff4e50'); gr.addColorStop(1, '#f9a825'); c.fillStyle = gr; c.fillRect(0, 0, w, 150);
+      c.fillStyle = '#ff0000'; c.beginPath(); c.roundRect(28, 22, 92, 64, 16); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(62, 38); c.lineTo(62, 70); c.lineTo(90, 54); c.closePath(); c.fill();
+      c.fillStyle = '#fff'; c.font = 'bold 44px Arial'; c.fillText('YouTube', 134, 70);
+      c.fillStyle = '#ffd21f'; c.beginPath(); c.arc(110, 250, 72, 0, 7); c.fill(); c.fillStyle = '#1b120c'; c.fillRect(70, 205, 80, 34); c.fillStyle = '#e2b48a'; c.fillRect(74, 232, 72, 62);
+      c.fillStyle = '#111'; c.fillRect(92, 250, 10, 14); c.fillRect(118, 250, 10, 14); c.fillRect(96, 276, 28, 6);
+      c.fillStyle = '#fff'; c.font = 'bold 52px Arial'; c.fillText(opts.tvChannel || '@MohanMinecart', 205, 245); c.fillStyle = '#aaa'; c.font = '30px Arial'; c.fillText('Hindi blocky kahaniyan', 207, 290);
+      c.fillStyle = '#ff0000'; c.beginPath(); c.roundRect(210, 340, 440, 100, 50); c.fill(); c.fillStyle = '#fff'; c.font = 'bold 54px Arial'; c.textAlign = 'center'; c.fillText('SUBSCRIBE', 430, 408); c.textAlign = 'left';
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(720, 390, 34, Math.PI, 0); c.lineTo(754, 410); c.lineTo(686, 410); c.closePath(); c.fill(); c.beginPath(); c.arc(720, 418, 9, 0, 7); c.fill();
+      c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 4; c.beginPath(); c.moveTo(600, 420); c.lineTo(600, 470); c.lineTo(613, 458); c.lineTo(624, 478); c.lineTo(634, 473); c.lineTo(623, 453); c.lineTo(640, 452); c.closePath(); c.fill(); c.stroke();
+    });
+    const scr = new THREE.MeshStandardMaterial({ color: '#ffffff', map: tvTex, emissive: '#ffffff', emissiveMap: tvTex, emissiveIntensity: .6 }); const sp = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 2.4), scr); sp.position.set(0, 3.0, .11); tv.add(sp);
     box(3.2, .2, 1.8, M('#ffffff', { map: tex('wood') }), -1, 1.3, -.5, g); for (const [x, z] of [[-2.4, -1.2], [.4, -1.2], [-2.4, .2], [.4, .2]]) box(.15, 1.3, .15, M('#5a3a24'), x, .65, z, g);
     const fl = new THREE.Group(); fl.position.set(-7, 0, -5.4); g.add(fl); cyl(.08, .08, 4.6, M('#333'), 0, 2.3, 0, fl, 8); const lampM = emissive('#ffe2a8', .4); const sh = cyl(.5, .8, .9, lampM, 0, 4.7, 0, fl, 20); sh.castShadow = false;
     plant(g, 6.8, -5.5, 1.2); plant(g, -7.3, 5, 1);
     poster(g, 4, 4.6, -6.95, 0, 2.2, 1.6, (c, w, h) => { c.fillStyle = '#f4f1e8'; c.fillRect(0, 0, w, h); c.fillStyle = '#4f9a35'; c.fillRect(20, h * .55, w - 40, h * .35); c.fillStyle = '#ffd24a'; c.beginPath(); c.arc(w * .7, h * .35, 26, 0, 7); c.fill(); c.strokeStyle = '#5a3a24'; c.lineWidth = 16; c.strokeRect(0, 0, w, h); });
-    const shelf = new THREE.Group(); shelf.position.set(-7.6, 0, 2.2); g.add(shelf); box(.8, 4.4, 3, M('#7a4a2a'), 0, 2.2, 0, shelf); const r = rng(5); for (let y = 0; y < 3; y++) for (let i = 0; i < 6; i++) box(.6, .9, .25, M(['#e8352e', '#2b7bf0', '#f4c542', '#3cba54'][(i + y) % 4]), .1, .9 + y * 1.3, -1.2 + i * .45 + r() * .1, shelf);
+    const shelf = new THREE.Group(); shelf.position.set(-7.6, 0, 2.2); g.add(shelf); box(.8, 4.4, 3, M('#7a4a2a'), 0, 2.2, 0, shelf); const r = rng(5); for (let y = 0; y < 3; y++) for (let i = 0; i < 6; i++) box(.6, .9, .25, M(['#e8352e', '#2b7bf0', '#f4c542', '#3cba54'][(i + y) % 4]), .22, .9 + y * 1.3, -1.2 + i * .45 + r() * .1, shelf);
     const lights = interiorLights(g, [[0, 6.2, 0]]);
     return {
       group: g, interior: true, spots: { sofa: { pos: [-5.2, 0, -.5], yaw: 90, seat: 1.45 }, sofa2: { pos: [-5.2, 0, 1.3], yaw: 90, seat: 1.45 }, center: { pos: [1.5, 0, 1.5] }, tv: { pos: [5.5, 0, 1.5], yaw: -90 }, window: { pos: [-2, 0, -4.5], yaw: 180 }, door: { pos: [6, 0, 4] } },

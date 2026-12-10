@@ -272,7 +272,7 @@ function makePlans() {
     if (ex.walkers) sh.walkers = ex.walkers;
     if (ex.crowd) sh.crowd = planCrowd(ex.crowd, sh);
     // props
-    sh.props = (sh.props || []).map(p => { const pr = makeProp(p.type, p); if (!pr) { warn(`unknown prop "${p.type}"`); return null; } pr.obj.visible = false; scene.add(pr.obj); const pos = resolvePos(p.at ?? p.spot, sh.set, V(0, 0, 4)); return { pr, spec: p, pos, yaw: p.yaw || 0, mv: p.move ? { to: resolveTarget(p.move.to, sh, pos), t0: T(p.move.at ?? 0, sh), dur: p.move.dur ?? 1 } : null, an: (p.anim || []).map(a => ({ n: a.do, t0: T(a.at ?? 0, sh), dur: a.dur ?? .6, p: a })) }; }).filter(Boolean);
+    sh.props = (sh.props || []).map(p => { const pr = makeProp(p.type, p); if (!pr) { warn(`unknown prop "${p.type}"`); return null; } if (p.pscale) { const w = new THREE.Group(); w.add(pr.obj); w.scale.setScalar(p.pscale); pr.obj = w; } pr.obj.visible = false; scene.add(pr.obj); const pos = resolvePos(p.at ?? p.spot, sh.set, V(0, 0, 4)); return { pr, spec: p, pos, yaw: p.yaw || 0, mv: p.move ? { to: resolveTarget(p.move.to, sh, pos), t0: T(p.move.at ?? 0, sh), dur: p.move.dur ?? 1 } : null, an: (p.anim || []).map(a => ({ n: a.do, t0: T(a.at ?? 0, sh), dur: a.dur ?? .6, p: a })) }; }).filter(Boolean);
     sh.fx = (sh.fx || []).map(f => ({ ...f, _t: T(f.at, sh) }));
     sh.cam = sh.camera || {};
   }

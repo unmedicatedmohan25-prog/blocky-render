@@ -144,6 +144,9 @@ Object.assign(PROPS, {
       const spill = mesh(new THREE.PlaneGeometry(W * 1.1, 1.4), new THREE.MeshBasicMaterial({ color: '#ffd27a', transparent: true, opacity: .28, depthWrite: false }), false, false); spill.rotation.x = -Math.PI / 2; spill.position.set(0, .02, .8); g.add(spill);
       if (o.feet) for (const s of [-1, 1]) { const f = box(.5, .1, .06, M('#0a0806'), s * .45, .045, .17, g); f.castShadow = false;
         const fs = mesh(new THREE.PlaneGeometry(.45, 1.3), new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: .45, depthWrite: false }), false, false); fs.rotation.x = -Math.PI / 2; fs.position.set(s * .45, .025, .78); g.add(fs); } }
+    // o.hole: a warm lit doorway behind the leaf (door on a solid facade); o.flip: hinge on the right (mirror)
+    if (o.hole) { const hp = mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ color: '#ffd9a0', emissive: '#ffc070', emissiveIntensity: .9, roughness: 1 }), false, false); hp.position.set(0, H / 2 + .05, -.08); g.add(hp); }
+    if (o.flip) g.scale.x = -1;
     let shadow = null;
     if (o.shadow) {
       const SH = CEIL - .1, SW = W * 1.7;
