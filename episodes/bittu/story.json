@@ -1,0 +1,5033 @@
+{
+ "title": "Pradhan ji ka chunaav - bittu (9:16 short)",
+ "region": "india",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "tail": 0.3,
+ "seed": 40,
+ "style": {
+  "caption": {
+   "size": 54,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.74
+  },
+  "saturate": 1.3,
+  "contrast": 1.03,
+  "brightness": 1.04,
+  "vignette": 0
+ },
+ "cast": {
+  "bittu": {
+   "preset": "boy",
+   "size": 0.8,
+   "shirt": "#2bb673",
+   "shirtDesign": "plain",
+   "pants": "#2b4fb8",
+   "hairColor": "#1b120c"
+  },
+  "sharma": {
+   "preset": "dad",
+   "shirt": "#fff1b8",
+   "shirtDesign": "kurta",
+   "accent": "#e0d39a",
+   "pants": "#f4f4f4",
+   "beard": null,
+   "mooch": "#2b1d12",
+   "extras": [
+    "glasses"
+   ],
+   "hairColor": "#2b1d12"
+  },
+  "gupta": {
+   "preset": "aunty",
+   "shirt": "#ff7a1a",
+   "pants": "#ff7a1a",
+   "accent": "#ffe14d",
+   "ghagraBand": "#e8352e",
+   "odhni": "#ff5fa2"
+  },
+  "mausam": {
+   "preset": "boss",
+   "shirt": "#2a5fd0",
+   "accent": "#ffd21f",
+   "pants": "#1f3a8a",
+   "hairColor": "#3b2716",
+   "mooch": "#3b2716"
+  },
+  "verma": {
+   "preset": "dad",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
+   "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e"
+  },
+  "mystery": {
+   "preset": "dad",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
+   "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e",
+   "odhni": "#2f3340",
+   "odhniPlain": true
+  },
+  "ramnath": {
+   "preset": "dad",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
+   "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e"
+  },
+  "bholu": {
+   "preset": "boy",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tank",
+   "sleeves": "none",
+   "pants": "#8fb8e8",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "skin": "#c58b5c",
+   "mooch": "#1b120c",
+   "extras": [
+    "belly"
+   ]
+  },
+  "pradhan": {
+   "preset": "pradhan"
+  },
+  "yuva": {
+   "preset": "pradhan",
+   "hat": null,
+   "extras": [],
+   "hair": "short",
+   "hairColor": "#120c08",
+   "mooch": "#120c08",
+   "shirt": "#ffd84a",
+   "shirtDesign": "kurta",
+   "accent": "#e8b820",
+   "pants": "#ffffff",
+   "skin": "#c08452"
+  },
+  "patni": {
+   "preset": "dadi",
+   "shirt": "#d81b60",
+   "pants": "#d81b60",
+   "ghagraBand": "#ffd21f",
+   "odhni": "#ff8a3d",
+   "hairColor": "#8f8f8f"
+  },
+  "pappu": {
+   "preset": "boy",
+   "shirt": "#ff3b6b",
+   "shirtDesign": "plain",
+   "pants": "#22252c",
+   "mooch": "#120c08",
+   "hair": "spiky",
+   "hairColor": "#120c08",
+   "extras": [
+    "shades"
+   ]
+  },
+  "golu": {
+   "preset": "desi_kid",
+   "size": 0.7,
+   "shirt": "#ffd21f"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "shirt": "#1f9a6a",
+   "pants": "#1f9a6a",
+   "accent": "#ffffff",
+   "ghagraBand": "#ff5fa2",
+   "odhni": "#ff5fa2"
+  },
+  "bank": {
+   "preset": "boss",
+   "shirt": "#2a2d36",
+   "accent": "#c0392b"
+  },
+  "karz": {
+   "preset": "lungi_uncle"
+  },
+  "g1": {
+   "preset": "girl",
+   "shirt": "#ff5fa2"
+  },
+  "g2": {
+   "preset": "girl",
+   "shirt": "#8e44d6",
+   "hairColor": "#1b120c"
+  },
+  "g3": {
+   "preset": "rajasthani_woman"
+  },
+  "g4": {
+   "preset": "girl",
+   "shirt": "#1fb8c4",
+   "hairColor": "#2e1e12"
+  },
+  "g5": {
+   "preset": "girl",
+   "shirt": "#ffb31f",
+   "hairColor": "#1b120c"
+  },
+  "g6": {
+   "preset": "rajasthani_woman",
+   "shirt": "#2b7bf0",
+   "odhni": "#ffd21f"
+  },
+  "m1": {
+   "preset": "boy",
+   "shirt": "#e8352e"
+  },
+  "m2": {
+   "preset": "dad",
+   "shirt": "#2bb673",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "m3": {
+   "preset": "lungi_uncle",
+   "shirt": "#ffd84a"
+  },
+  "n1": {
+   "preset": "sardar"
+  },
+  "n2": {
+   "preset": "aunty",
+   "shirt": "#3a9ad9",
+   "pants": "#3a9ad9"
+  },
+  "n3": {
+   "preset": "rajasthani"
+  },
+  "pinky": {
+   "preset": "girl",
+   "shirt": "#ff5fa2",
+   "hairColor": "#1b120c"
+  },
+  "papa": {
+   "preset": "dad",
+   "shirt": "#ffffff",
+   "shirtDesign": "plain",
+   "accent": "#2a5fd0",
+   "pants": "#3a3d48",
+   "beard": null,
+   "mooch": "#1b120c",
+   "hairColor": "#1b120c"
+  },
+  "beta": {
+   "preset": "desi_kid",
+   "shirt": "#3fcf4a"
+  },
+  "joker": {
+   "preset": "boy",
+   "shirt": "#ffb31f",
+   "shirtDesign": "plain",
+   "hair": "spiky",
+   "hairColor": "#1b120c"
+  },
+  "kid1": {
+   "preset": "boy",
+   "shirt": "#2b7bf0"
+  },
+  "kid2": {
+   "preset": "girl",
+   "shirt": "#1fb8c4",
+   "hairColor": "#2e1e12"
+  },
+  "kid3": {
+   "preset": "boy",
+   "shirt": "#e8352e"
+  },
+  "kid4": {
+   "preset": "girl",
+   "shirt": "#8e44d6",
+   "hairColor": "#1b120c"
+  },
+  "dadi2": {
+   "preset": "dadi"
+  }
+ },
+ "shots": [
+  {
+   "set": "chowk",
+   "setOpts": {
+    "skyline": false,
+    "floods": false,
+    "barriers": false
+   },
+   "props": [
+    {
+     "type": "crowd",
+     "x0": -26,
+     "x1": 26,
+     "z0": -26,
+     "z1": -12,
+     "n": 170,
+     "seed": 3,
+     "face": [
+      0,
+      4
+     ],
+     "holes": [
+      [
+       0,
+       0,
+       10.5
+      ]
+     ]
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -23,
+      0,
+      -21
+     ],
+     "scale": 1.7
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      23,
+      0,
+      -21
+     ],
+     "scale": 1.7
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -25,
+      0,
+      6
+     ],
+     "scale": 1.7
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      25,
+      0,
+      6
+     ],
+     "scale": 1.7
+    },
+    {
+     "type": "potplant",
+     "at": [
+      8.683011669463312,
+      0,
+      6.079910225321088
+     ],
+     "scale": 1.5,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -8.683011669463314,
+      0,
+      6.079910225321087
+     ],
+     "scale": 1.5,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -8.683011669463312,
+      0,
+      -6.079910225321089
+     ],
+     "scale": 1.5,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      8.68301166946331,
+      0,
+      -6.079910225321092
+     ],
+     "scale": 1.5,
+     "flowers": "#ffd21f"
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      1.1,
+      0
+     ],
+     "face": 0,
+     "expr": "proud",
+     "hold": "mic",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "chunaav",
+       "dur": 1.6
+      },
+      {
+       "do": "talk",
+       "at": "niyam",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.025,
+       4.654,
+       13.212
+      ],
+      "look": [
+       -0.009,
+       3.914,
+       -0.016
+      ],
+      "fov": 40.0
+     },
+     "to": {
+      "pos": [
+       5.072,
+       4.828,
+       11.392
+      ],
+      "look": [
+       -0.006,
+       4.212,
+       -0.014
+      ],
+      "fov": 40.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "1 CHUNAAV = 1 NIYAM",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 66,
+      "fx": 0.45,
+      "fy": 0.17
+     },
+     "at": "niyam",
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "crowd_cheer",
+     "at": 0.05,
+     "gain": 0.5
+    },
+    {
+     "punch": 0.08,
+     "at": "niyam",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*Chunaav jeeto...*",
+    "*niyam* banao."
+   ],
+   "mood": "toon",
+   "inSfx": false
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "size": 0.8,
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "wave",
+       "at": "Bittu",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.586,
+       20.977
+      ],
+      "look": [
+       0.0,
+       2.466,
+       4.109
+      ],
+      "fov": 40.0
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.298,
+       15.484
+      ],
+      "look": [
+       0.0,
+       2.864,
+       4.074
+      ],
+      "fov": 40.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "DIN 1 : BITTU",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 66,
+      "fx": 0.45,
+      "fy": 0.17
+     },
+     "at": 0,
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh_soft",
+     "at": 0,
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*Bittu.*"
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "size": 0.8,
+     "face": 0,
+     "expr": "nervous"
+    },
+    "m2": {
+     "at": [
+      -4.8,
+      0,
+      3.6
+     ],
+     "face": 35,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "look",
+       "at": 0,
+       "dur": 2,
+       "yaw": -0.6,
+       "down": 0.5
+      }
+     ]
+    },
+    "n2": {
+     "at": [
+      4.8,
+      0,
+      3.6
+     ],
+     "face": -35,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "look",
+       "at": 0,
+       "dur": 2,
+       "yaw": 0.6,
+       "down": 0.5
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.53,
+       21.454
+      ],
+      "look": [
+       0.0,
+       3.696,
+       4.0
+      ],
+      "fov": 54.6
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.395,
+       20.162
+      ],
+      "look": [
+       0.0,
+       3.696,
+       4.0
+      ],
+      "fov": 54.6
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "tiny_pop",
+     "at": "chhota",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Mohalle ka sabse *chhota* ladka."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "heightboard",
+     "at": [
+      2.4,
+      3.3,
+      1.5
+     ],
+     "w": 4.0,
+     "text": "APNI HEIGHT CHUNO",
+     "sub": "1 se 50 FT"
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      -3.2,
+      0,
+      3.5
+     ],
+     "size": 0.8,
+     "face": 40,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "point",
+       "at": "height",
+       "dur": 1.2,
+       "dir": "forward",
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.713,
+       4.094,
+       18.535
+      ],
+      "look": [
+       -0.225,
+       3.688,
+       3.216
+      ],
+      "fov": 54.6
+     },
+     "to": {
+      "pos": [
+       -0.577,
+       4.094,
+       17.251
+      ],
+      "look": [
+       -0.243,
+       3.688,
+       3.162
+      ],
+      "fov": 54.6
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "NIYAM: APNI HEIGHT KHUD CHUNO",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 66,
+      "fx": 0.45,
+      "fy": 0.17
+     },
+     "at": "height",
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Niyam tha",
+    "har koi apni *height* khud chunega."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "table",
+     "at": [
+      0,
+      0,
+      1.0
+     ]
+    },
+    {
+     "type": "paper",
+     "at": [
+      -0.6,
+      2.72,
+      1.0
+     ],
+     "yaw": 10
+    },
+    {
+     "type": "paper",
+     "at": [
+      0.7,
+      2.72,
+      0.8
+     ],
+     "yaw": -15
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      -4.8,
+      0,
+      2.6
+     ],
+     "face": 60,
+     "expr": "grin",
+     "hold": {
+      "type": "paper",
+      "text": "FORM"
+     },
+     "do": [
+      {
+       "do": "talk",
+       "at": "form",
+       "dur": 1.0
+      }
+     ]
+    },
+    "gupta": {
+     "at": [
+      4.8,
+      0,
+      2.6
+     ],
+     "face": -60,
+     "expr": "smirk",
+     "hold": {
+      "type": "paper",
+      "text": "FORM"
+     }
+    },
+    "pappu": {
+     "at": [
+      0,
+      0,
+      -3.2
+     ],
+     "face": 0,
+     "expr": "cool",
+     "hold": {
+      "type": "paper",
+      "text": "FORM"
+     }
+    },
+    "m1": {
+     "at": [
+      -9.6,
+      0,
+      4.2
+     ],
+     "face": 70,
+     "expr": "smile"
+    },
+    "n2": {
+     "at": [
+      9.6,
+      0,
+      4.2
+     ],
+     "face": -70,
+     "expr": "smile"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       7.61,
+       25.933
+      ],
+      "look": [
+       0.0,
+       3.424,
+       1.59
+      ],
+      "fov": 54.6
+     },
+     "to": {
+      "pos": [
+       0.0,
+       7.231,
+       23.361
+      ],
+      "look": [
+       0.0,
+       3.484,
+       1.581
+      ],
+      "fov": 54.6
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "SUBAH 7 BAJE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 66,
+      "fx": 0.45,
+      "fy": 0.17
+     },
+     "at": "Subah",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "morning_birds",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "sfx": "paper_rustle",
+     "at": "form",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Subah saat baje",
+    "poore mohalle ne *form* bhara."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "paper",
+     "at": [
+      -1.281548955040811,
+      2.6,
+      4.540723237962305
+     ],
+     "yaw": 25,
+     "scale": 1.9,
+     "text": "7 FT",
+     "color": "#111"
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      -2.0,
+      0,
+      3.0
+     ],
+     "face": 25,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.696,
+       4.871,
+       9.672
+      ],
+      "look": [
+       -1.971,
+       3.796,
+       3.07
+      ],
+      "fov": 39.57
+     },
+     "to": {
+      "pos": [
+       0.396,
+       4.843,
+       8.93
+      ],
+      "look": [
+       -1.974,
+       3.888,
+       3.063
+      ],
+      "fov": 44.07
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.08,
+     "at": "saat",
+     "sfx": false
+    },
+    {
+     "sfx": "pen_scribble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Sharma ji ne likha",
+    "*saat foot.*"
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "paper",
+     "at": [
+      1.281548955040811,
+      2.6,
+      4.540723237962305
+     ],
+     "yaw": -25,
+     "scale": 1.9,
+     "text": "8 FT",
+     "color": "#111"
+    }
+   ],
+   "cast": {
+    "gupta": {
+     "at": [
+      2.0,
+      0,
+      3.0
+     ],
+     "face": -25,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.696,
+       4.871,
+       9.672
+      ],
+      "look": [
+       1.971,
+       3.796,
+       3.07
+      ],
+      "fov": 39.57
+     },
+     "to": {
+      "pos": [
+       -0.396,
+       4.843,
+       8.93
+      ],
+      "look": [
+       1.974,
+       3.888,
+       3.063
+      ],
+      "fov": 44.07
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.08,
+     "at": "aath",
+     "sfx": false
+    },
+    {
+     "sfx": "pen_scribble",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Gupta aunty ne likha",
+    "*aath.*"
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "paper",
+     "at": [
+      0.0,
+      2.6,
+      4.7
+     ],
+     "yaw": 0,
+     "scale": 1.9,
+     "text": "50 FT",
+     "color": "#e8243a"
+    }
+   ],
+   "cast": {
+    "pappu": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.091,
+       11.988
+      ],
+      "look": [
+       0.0,
+       3.598,
+       3.112
+      ],
+      "fov": 38.0
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.018,
+       10.59
+      ],
+      "look": [
+       0.0,
+       3.757,
+       3.095
+      ],
+      "fov": 38.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "punch": 0.2,
+     "at": "pachaas",
+     "sfx": false
+    },
+    {
+     "sfx": "boom_hit",
+     "at": "pachaas",
+     "gain": 0.55
+    },
+    {
+     "sfx": "pen_scribble",
+     "at": 0,
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Aur Pappu bhaiya ne likha",
+    "*pachaas.*"
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      -2.6,
+      0,
+      9.0
+     ],
+     "size": 0.8,
+     "face": 180,
+     "expr": "shock"
+    },
+    "sharma": {
+     "at": [
+      -7.0,
+      0,
+      1.0
+     ],
+     "face": 10,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "grow",
+       "at": "neecha",
+       "to": 1.27,
+       "dur": 0.5,
+       "sfx": false
+      }
+     ]
+    },
+    "gupta": {
+     "at": [
+      0.0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "grow",
+       "at": "neecha+.12",
+       "to": 1.45,
+       "dur": 0.5,
+       "sfx": false
+      }
+     ]
+    },
+    "pappu": {
+     "at": [
+      9.0,
+      0,
+      0.0
+     ],
+     "face": -10,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "grow",
+       "at": "neecha+.24",
+       "to": 3.0,
+       "dur": 0.7,
+       "sfx": false
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.401,
+       1.753,
+       21.884
+      ],
+      "look": [
+       0.338,
+       4.556,
+       0.721
+      ],
+      "fov": 59.8
+     },
+     "to": {
+      "pos": [
+       -1.627,
+       1.09,
+       19.98
+      ],
+      "look": [
+       0.225,
+       5.899,
+       0.566
+      ],
+      "fov": 59.8
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "grow_stretch",
+     "at": "neecha",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.06,
+     "at": "neecha+.3",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Taaki sabko",
+    "*neecha* dikha sakein."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "size": 1.27,
+     "at": [
+      1.0,
+      0,
+      6.5
+     ],
+     "face": 180,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "walk",
+       "to": "door5",
+       "at": "ghar",
+       "dur": 1.0
+      },
+      {
+       "expr": "dizzy",
+       "at": "nahi"
+      },
+      {
+       "do": "fall",
+       "at": "nahi",
+       "dur": 1.0,
+       "dir": "back",
+       "sfx": false
+      }
+     ]
+    },
+    "gupta": {
+     "size": 1.45,
+     "face": 180,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "shake",
+       "at": "Nau",
+       "dur": 2.0
+      }
+     ],
+     "spot": "door6"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -7.0,
+       6.0,
+       17.0
+      ],
+      "look": [
+       7.464,
+       4.048,
+       -1.984
+      ],
+      "fov": 36.0
+     },
+     "to": {
+      "pos": [
+       -6.0,
+       6.0,
+       15.5
+      ],
+      "look": [
+       7.553,
+       4.165,
+       -1.925
+      ],
+      "fov": 36.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "SUBAH 9 BAJE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 66,
+      "fx": 0.45,
+      "fy": 0.17
+     },
+     "at": "Nau",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "bonk",
+     "at": "nahi",
+     "gain": 0.8
+    },
+    {
+     "shake": 0.05,
+     "at": "nahi",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Nau baje tak",
+    "koi apne *ghar* mein",
+    "nahi ghus pa raha tha."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "tapri",
+     "at": [
+      -4.2,
+      0,
+      -1.5
+     ],
+     "yaw": 20
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "size": 1.27,
+     "at": [
+      0.8,
+      0,
+      3.2
+     ],
+     "face": -20,
+     "expr": "sad",
+     "hold": {
+      "type": "cup",
+      "scale": 0.6,
+      "color": "#ffffff"
+     },
+     "do": [
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.085,
+       5.0,
+       9.022
+      ],
+      "look": [
+       0.8,
+       5.0,
+       3.2
+      ],
+      "fov": 46.78
+     },
+     "to": {
+      "pos": [
+       -4.083,
+       5.0,
+       9.02
+      ],
+      "look": [
+       0.8,
+       5.0,
+       3.2
+      ],
+      "fov": 46.8
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "tiny_clink",
+     "at": "angoothe",
+     "gain": 0.6
+    },
+    {
+     "punch": 0.08,
+     "at": "angoothe",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Chai ka cup",
+    "*angoothe* jitna."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bus",
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "scale": 2.4,
+     "color": "#e8352e"
+    }
+   ],
+   "cast": {
+    "m1": {
+     "at": [
+      1.5,
+      0,
+      4.0
+     ],
+     "size": 2.6,
+     "face": 90,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "bahar",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -18.0,
+       6.0,
+       22.0
+      ],
+      "look": [
+       1.847,
+       8.228,
+       3.68
+      ],
+      "fov": 42.0
+     },
+     "to": {
+      "pos": [
+       -14.0,
+       7.0,
+       19.0
+      ],
+      "look": [
+       1.804,
+       9.147,
+       3.706
+      ],
+      "fov": 42.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "bus_idle",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "sfx": "bus_horn",
+     "at": "bahar",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Bus mein aadha aadmi andar.",
+    "Aadha *chhat se bahar.*"
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "cloud",
+     "at": [
+      9.5,
+      46.08,
+      -4.0
+     ],
+     "s": 3.6,
+     "glow": 0.25,
+     "color": "#d5dde8"
+    },
+    {
+     "type": "rain",
+     "at": [
+      9.0,
+      0,
+      1.0
+     ],
+     "w": 26,
+     "h": 43.58,
+     "d": 22,
+     "n": 1600
+    }
+   ],
+   "cast": {
+    "pappu": {
+     "size": 9.0,
+     "at": [
+      9.0,
+      0,
+      1.0
+     ],
+     "face": -15,
+     "expr": "sad"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -14.0,
+       3.5,
+       34.0
+      ],
+      "look": [
+       8.696,
+       10.467,
+       1.433
+      ],
+      "fov": 60.16
+     },
+     "to": {
+      "pos": [
+       -14.0,
+       3.5,
+       34.0
+      ],
+      "look": [
+       12.547,
+       33.705,
+       -4.093
+      ],
+      "fov": 60.16
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thunder_soft",
+     "at": "baadalon",
+     "gain": 0.5
+    },
+    {
+     "sfx": "rain_drizzle",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Pappu bhaiya ka sir *baadalon* mein."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "cloud",
+     "at": [
+      9.5,
+      46.08,
+      -4.0
+     ],
+     "s": 3.6,
+     "glow": 0.25,
+     "color": "#d5dde8"
+    },
+    {
+     "type": "rain",
+     "at": [
+      9.0,
+      0,
+      1.0
+     ],
+     "w": 26,
+     "h": 43.58,
+     "d": 22,
+     "n": 1600
+    }
+   ],
+   "cast": {
+    "pappu": {
+     "size": 9.0,
+     "at": [
+      9.0,
+      0,
+      1.0
+     ],
+     "face": -15,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "shake",
+       "at": "bheeg",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.91,
+       43.601,
+       39.08
+      ],
+      "look": [
+       8.953,
+       39.382,
+       1.152
+      ],
+      "fov": 52.0
+     },
+     "to": {
+      "pos": [
+       1.993,
+       43.331,
+       34.002
+      ],
+      "look": [
+       8.946,
+       39.675,
+       1.128
+      ],
+      "fov": 52.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "rain_drizzle",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "sfx": "sneeze",
+     "at": "hain",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Subah se *bheeg* rahe hain."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "gupta": {
+     "size": 1.45,
+     "at": [
+      -6.5,
+      0,
+      3.5
+     ],
+     "face": 90,
+     "expr": "love",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -4.6,
+        0,
+        3.5
+       ],
+       "at": "gale",
+       "dur": 0.8
+      },
+      {
+       "do": "openarms",
+       "at": "gale+.8",
+       "dur": 9
+      }
+     ]
+    },
+    "n2": {
+     "size": 1.35,
+     "at": [
+      6.0,
+      0,
+      3.5
+     ],
+     "face": -90,
+     "expr": "love",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        4.4,
+        0,
+        3.5
+       ],
+       "at": "gale",
+       "dur": 0.8
+      },
+      {
+       "do": "openarms",
+       "at": "gale+.8",
+       "dur": 9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.084,
+       9.185,
+       31.926
+      ],
+      "look": [
+       -0.281,
+       3.768,
+       3.847
+      ],
+      "fov": 52.0
+     },
+     "to": {
+      "pos": [
+       0.083,
+       8.931,
+       29.342
+      ],
+      "look": [
+       -0.275,
+       4.007,
+       3.815
+      ],
+      "fov": 52.0
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "Aur koi kisi ko",
+    "*gale* nahi laga pa raha tha."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "gupta": {
+     "size": 1.45,
+     "at": [
+      -4.6,
+      0,
+      3.5
+     ],
+     "face": 90,
+     "expr": "love",
+     "do": [
+      {
+       "do": "openarms",
+       "at": 0,
+       "dur": 9
+      },
+      {
+       "do": "walk",
+       "to": [
+        -2.75,
+        0,
+        3.5
+       ],
+       "at": 0,
+       "dur": 0.7
+      },
+      {
+       "do": "shake",
+       "at": "ghutne+.3",
+       "dur": 0.6
+      },
+      {
+       "expr": "angry",
+       "at": "ghutne+.4"
+      }
+     ]
+    },
+    "n2": {
+     "size": 1.35,
+     "at": [
+      4.4,
+      0,
+      3.5
+     ],
+     "face": -90,
+     "expr": "love",
+     "do": [
+      {
+       "do": "openarms",
+       "at": 0,
+       "dur": 9
+      },
+      {
+       "do": "walk",
+       "to": [
+        2.55,
+        0,
+        3.5
+       ],
+       "at": 0,
+       "dur": 0.7
+      },
+      {
+       "do": "shake",
+       "at": "ghutne+.3",
+       "dur": 0.6
+      },
+      {
+       "expr": "angry",
+       "at": "ghutne+.4"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.044,
+       2.12,
+       23.65
+      ],
+      "look": [
+       -0.148,
+       4.2,
+       3.501
+      ],
+      "fov": 59.8
+     },
+     "to": {
+      "pos": [
+       0.043,
+       2.12,
+       21.7
+      ],
+      "look": [
+       -0.144,
+       4.2,
+       3.501
+      ],
+      "fov": 59.8
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "bonk",
+     "at": "ghutne+.3",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.05,
+     "at": "ghutne+.3",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Beech mein",
+    "*ghutne* aa jaate the."
+   ],
+   "mood": "toon",
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "toonnight",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "size": 1.27,
+     "at": [
+      -15.0,
+      0,
+      4.5
+     ],
+     "face": 90,
+     "base": "lie",
+     "expr": "asleep"
+    },
+    "gupta": {
+     "size": 1.45,
+     "at": [
+      -3.0,
+      0,
+      6.0
+     ],
+     "face": 90,
+     "base": "lie",
+     "expr": "asleep"
+    },
+    "m1": {
+     "size": 1.6,
+     "at": [
+      11.0,
+      0,
+      4.8
+     ],
+     "face": -90,
+     "base": "lie",
+     "expr": "asleep"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.071,
+       7.416,
+       33.973
+      ],
+      "look": [
+       -1.764,
+       5.613,
+       3.756
+      ],
+      "fov": 59.8
+     },
+     "to": {
+      "pos": [
+       -2.068,
+       6.949,
+       30.061
+      ],
+      "look": [
+       -1.773,
+       5.004,
+       3.796
+      ],
+      "fov": 59.8
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "night_crickets",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "sfx": "snore",
+     "at": 0.4,
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "Raat ko poora mohalla",
+    "*gali mein* so raha tha."
+   ],
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "toonnight",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "khidki",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "lit": 1.0,
+     "wall": "#ff9ec0"
+    },
+    {
+     "type": "chair",
+     "at": [
+      0,
+      1.5,
+      -2.8
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      0,
+      1.5,
+      -1.3
+     ],
+     "color": "#b5743e"
+    },
+    {
+     "type": "plate",
+     "at": [
+      0.4,
+      4.220000000000001,
+      -1.1
+     ]
+    },
+    {
+     "type": "roti",
+     "at": [
+      0.4,
+      4.3,
+      -1.1
+     ],
+     "s": 0.9
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      1.5,
+      -2.8
+     ],
+     "size": 0.8,
+     "face": 0,
+     "base": "sit",
+     "seat": 1.3,
+     "expr": "happy",
+     "hold": {
+      "type": "roti",
+      "s": 0.6
+     },
+     "do": [
+      {
+       "do": "eat",
+       "at": "roti",
+       "dur": 1.6
+      }
+     ]
+    },
+    "gupta": {
+     "size": 1.45,
+     "at": [
+      -7.5,
+      0,
+      9.0
+     ],
+     "face": 90,
+     "base": "lie",
+     "expr": "asleep"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.0,
+       3.0,
+       20.0
+      ],
+      "look": [
+       -0.12,
+       3.996,
+       -2.118
+      ],
+      "fov": 40.0
+     },
+     "to": {
+      "pos": [
+       -1.5,
+       4.6,
+       12.0
+      ],
+      "look": [
+       -0.02,
+       4.133,
+       -2.607
+      ],
+      "fov": 40.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "snore",
+     "at": 0,
+     "gain": 0.35
+    },
+    {
+     "sfx": "chew",
+     "at": "roti",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Aur khidki ke andar baithkar",
+    "sirf ek insaan",
+    "*roti* kha raha tha."
+   ],
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "toonnight",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "khidki",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "lit": 1.0,
+     "wall": "#ff9ec0"
+    },
+    {
+     "type": "chair",
+     "at": [
+      0,
+      1.5,
+      -2.8
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      0,
+      1.5,
+      -1.3
+     ],
+     "color": "#b5743e"
+    },
+    {
+     "type": "plate",
+     "at": [
+      0.4,
+      4.220000000000001,
+      -1.1
+     ]
+    },
+    {
+     "type": "roti",
+     "at": [
+      0.4,
+      4.3,
+      -1.1
+     ],
+     "s": 0.9
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      1.5,
+      -2.8
+     ],
+     "size": 0.8,
+     "face": 0,
+     "base": "sit",
+     "seat": 1.3,
+     "expr": "happy",
+     "hold": {
+      "type": "roti",
+      "s": 0.6
+     },
+     "do": [
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.047,
+       5.341,
+       0.91
+      ],
+      "look": [
+       0.018,
+       4.7,
+       -2.769
+      ],
+      "fov": 52.0
+     },
+     "to": {
+      "pos": [
+       1.815,
+       5.337,
+       0.571
+      ],
+      "look": [
+       0.017,
+       4.743,
+       -2.771
+      ],
+      "fov": 52.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "chew",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Bittu.*"
+   ],
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "toonnight",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "khidki",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "lit": 1.0,
+     "wall": "#ff9ec0"
+    },
+    {
+     "type": "chair",
+     "at": [
+      0,
+      1.5,
+      -2.8
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      0,
+      1.5,
+      -1.3
+     ],
+     "color": "#b5743e"
+    },
+    {
+     "type": "plate",
+     "at": [
+      0.4,
+      4.220000000000001,
+      -1.1
+     ]
+    },
+    {
+     "type": "roti",
+     "at": [
+      0.4,
+      4.3,
+      -1.1
+     ],
+     "s": 0.9
+    },
+    {
+     "type": "paper",
+     "at": [
+      1.35,
+      4.75,
+      -0.6
+     ],
+     "yaw": -8,
+     "scale": 1.3,
+     "text": "4 FT",
+     "color": "#2b7bf0"
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      1.5,
+      -2.8
+     ],
+     "size": 0.8,
+     "face": 0,
+     "base": "sit",
+     "seat": 1.3,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "point",
+       "at": "badli",
+       "dur": 1.2,
+       "dir": "right",
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       5.1,
+       4.6
+      ],
+      "look": [
+       -0.005,
+       4.145,
+       -2.739
+      ],
+      "fov": 40.0
+     },
+     "to": {
+      "pos": [
+       -0.5,
+       5.1,
+       3.8
+      ],
+      "look": [
+       -0.004,
+       4.242,
+       -2.745
+      ],
+      "fov": 40.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "HEIGHT: SAME",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 66,
+      "fx": 0.45,
+      "fy": 0.17
+     },
+     "at": "badli",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Usne apni height",
+    "*badli hi nahi* thi."
+   ],
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "toonnight",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "khidki",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "lit": 1.0,
+     "wall": "#ff9ec0"
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      1.5,
+      -0.9
+     ],
+     "size": 0.8,
+     "face": 0,
+     "expr": "surprised"
+    },
+    "sharma": {
+     "size": 1.27,
+     "at": [
+      -3.6,
+      0,
+      6.2
+     ],
+     "face": 153,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "bola"
+      }
+     ]
+    },
+    "gupta": {
+     "size": 1.45,
+     "at": [
+      3.7,
+      0,
+      6.2
+     ],
+     "face": -152,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "bola"
+      }
+     ]
+    },
+    "m1": {
+     "size": 1.6,
+     "at": [
+      -11.2,
+      0,
+      7.4
+     ],
+     "face": 127,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "bola"
+      }
+     ]
+    },
+    "m2": {
+     "size": 1.5,
+     "at": [
+      11.0,
+      0,
+      7.4
+     ],
+     "face": -127,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "bola"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.047,
+       10.401,
+       30.124
+      ],
+      "look": [
+       -0.157,
+       4.329,
+       -0.745
+      ],
+      "fov": 52.0
+     },
+     "to": {
+      "pos": [
+       0.044,
+       9.859,
+       27.528
+      ],
+      "look": [
+       -0.148,
+       4.402,
+       -0.761
+      ],
+      "fov": 52.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "crowd_murmur",
+     "at": 0,
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Poora mohalla uski *khidki* par jhukkar bola,"
+   ],
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "toonnight",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "khidki",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "lit": 1.0,
+     "wall": "#ff9ec0"
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      1.5,
+      -0.9
+     ],
+     "size": 0.8,
+     "face": 0,
+     "expr": "surprised"
+    },
+    "sharma": {
+     "size": 1.27,
+     "at": [
+      -3.6,
+      0,
+      6.2
+     ],
+     "face": 153,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "please"
+      }
+     ]
+    },
+    "gupta": {
+     "size": 1.45,
+     "at": [
+      3.7,
+      0,
+      6.2
+     ],
+     "face": -152,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "please"
+      }
+     ]
+    },
+    "m1": {
+     "size": 1.6,
+     "at": [
+      -11.2,
+      0,
+      7.4
+     ],
+     "face": 127,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "please"
+      }
+     ]
+    },
+    "m2": {
+     "size": 1.5,
+     "at": [
+      11.0,
+      0,
+      7.4
+     ],
+     "face": -127,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "please"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.551,
+       5.911,
+       -1.042
+      ],
+      "look": [
+       4.653,
+       4.594,
+       5.484
+      ],
+      "fov": 52.0
+     },
+     "to": {
+      "pos": [
+       0.035,
+       5.837,
+       -0.036
+      ],
+      "look": [
+       4.533,
+       4.703,
+       5.574
+      ],
+      "fov": 52.0
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "bhai please.",
+    "Niyam *wapas* le le."
+   ],
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "toonnight",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "khidki",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "lit": 1.0,
+     "wall": "#ff9ec0"
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      1.5,
+      -0.9
+     ],
+     "size": 0.8,
+     "face": 0,
+     "expr": "surprised",
+     "do": [
+      {
+       "expr": "proud",
+       "at": "pehli"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       5.3,
+       6.5
+      ],
+      "look": [
+       0.006,
+       4.644,
+       -0.873
+      ],
+      "fov": 40.0
+     },
+     "to": {
+      "pos": [
+       1.4,
+       5.3,
+       5.2
+      ],
+      "look": [
+       0.005,
+       4.74,
+       -0.877
+      ],
+      "fov": 40.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "magic_soft",
+     "at": "pehli",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Aur zindagi mein",
+    "*pehli baar*..."
+   ],
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "toonnight",
+   "props": [
+    {
+     "type": "potplant",
+     "at": [
+      -19.5,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -6.2,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      6.0,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      15.8,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffffff"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      26,
+      0,
+      -7.1
+     ],
+     "scale": 1.35,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -26,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      4,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      30,
+      0,
+      41
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "khidki",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "lit": 1.0,
+     "wall": "#ff9ec0"
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      1.5,
+      -0.9
+     ],
+     "size": 0.8,
+     "face": 28,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "talk",
+       "at": "aankh",
+       "dur": 1.5
+      }
+     ]
+    },
+    "gupta": {
+     "size": 1.45,
+     "at": [
+      3.7,
+      0,
+      6.2
+     ],
+     "face": -152,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "Bittu"
+      }
+     ]
+    },
+    "m2": {
+     "size": 1.5,
+     "at": [
+      11.0,
+      0,
+      7.4
+     ],
+     "face": -127,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 20
+      },
+      {
+       "expr": "cry",
+       "at": "Bittu"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -16.949,
+       5.331,
+       11.959
+      ],
+      "look": [
+       2.764,
+       5.197,
+       3.47
+      ],
+      "fov": 44.2
+     },
+     "to": {
+      "pos": [
+       -15.9,
+       5.331,
+       11.333
+      ],
+      "look": [
+       2.732,
+       5.197,
+       3.391
+      ],
+      "fov": 44.2
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "poora mohalla Bittu se",
+    "*aankh milaakar*",
+    "baat kar raha tha."
+   ],
+   "inSfx": false,
+   "setOpts": {
+    "charpai": 0,
+    "scale": 1.35,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "locks": false
+   }
+  },
+  {
+   "set": "chowk",
+   "setOpts": {
+    "skyline": false,
+    "floods": false,
+    "barriers": false
+   },
+   "props": [
+    {
+     "type": "bushtree",
+     "at": [
+      -23,
+      0,
+      -21
+     ],
+     "scale": 1.7
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      23,
+      0,
+      -21
+     ],
+     "scale": 1.7
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      -25,
+      0,
+      6
+     ],
+     "scale": 1.7
+    },
+    {
+     "type": "bushtree",
+     "at": [
+      25,
+      0,
+      6
+     ],
+     "scale": 1.7
+    },
+    {
+     "type": "potplant",
+     "at": [
+      8.683011669463312,
+      0,
+      6.079910225321088
+     ],
+     "scale": 1.5,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -8.683011669463314,
+      0,
+      6.079910225321087
+     ],
+     "scale": 1.5,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      -8.683011669463312,
+      0,
+      -6.079910225321089
+     ],
+     "scale": 1.5,
+     "flowers": "#ff4f8a"
+    },
+    {
+     "type": "potplant",
+     "at": [
+      8.68301166946331,
+      0,
+      -6.079910225321092
+     ],
+     "scale": 1.5,
+     "flowers": "#ffd21f"
+    },
+    {
+     "type": "crowd",
+     "x0": -20,
+     "x1": 20,
+     "z0": -16,
+     "z1": -9,
+     "n": 70,
+     "face": [
+      0,
+      10
+     ]
+    }
+   ],
+   "cast": {
+    "mystery": {
+     "at": [
+      0,
+      0,
+      12.0
+     ],
+     "face": 180,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       5.6,
+       26.0
+      ],
+      "look": [
+       0.009,
+       3.791,
+       12.082
+      ],
+      "fov": 40.0
+     },
+     "to": {
+      "pos": [
+       1.2,
+       5.2,
+       21.5
+      ],
+      "look": [
+       0.006,
+       4.058,
+       12.05
+      ],
+      "fov": 40.0
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "FULL VIDEO",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 66,
+      "fx": 0.45,
+      "fy": 0.17
+     },
+     "at": "Poori",
+     "dur": 2.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "riser_soft",
+     "at": 0,
+     "gain": 0.4
+    },
+    {
+     "punch": 0.07,
+     "at": "Poori",
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*Chhatha ummeedvaar* kaun tha?",
+    "Poori video *channel* par."
+   ],
+   "mood": "toon",
+   "inSfx": false
+  }
+ ]
+}

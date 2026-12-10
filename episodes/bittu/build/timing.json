@@ -1,0 +1,241 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 43.855,
+ "lines": [
+  {
+   "text": "*Chunaav jeeto...*",
+   "start": 0.0,
+   "end": 1.154
+  },
+  {
+   "text": "*niyam* banao.",
+   "start": 1.154,
+   "end": 2.12
+  },
+  {
+   "text": "*Bittu.*",
+   "start": 2.12,
+   "end": 2.983
+  },
+  {
+   "text": "Mohalle ka sabse *chhota* ladka.",
+   "start": 2.983,
+   "end": 4.359
+  },
+  {
+   "text": "Niyam tha",
+   "start": 4.359,
+   "end": 4.769
+  },
+  {
+   "text": "har koi apni *height* khud chunega.",
+   "start": 4.769,
+   "end": 6.403
+  },
+  {
+   "text": "Subah saat baje",
+   "start": 6.403,
+   "end": 7.061
+  },
+  {
+   "text": "poore mohalle ne *form* bhara.",
+   "start": 7.061,
+   "end": 8.375
+  },
+  {
+   "text": "Sharma ji ne likha",
+   "start": 8.375,
+   "end": 9.12
+  },
+  {
+   "text": "*saat foot.*",
+   "start": 9.12,
+   "end": 9.667
+  },
+  {
+   "text": "Gupta aunty ne likha",
+   "start": 9.667,
+   "end": 10.688
+  },
+  {
+   "text": "*aath.*",
+   "start": 10.688,
+   "end": 11.088
+  },
+  {
+   "text": "Aur Pappu bhaiya ne likha",
+   "start": 11.088,
+   "end": 12.097
+  },
+  {
+   "text": "*pachaas.*",
+   "start": 12.097,
+   "end": 12.581
+  },
+  {
+   "text": "Taaki sabko",
+   "start": 12.581,
+   "end": 13.088
+  },
+  {
+   "text": "*neecha* dikha sakein.",
+   "start": 13.088,
+   "end": 14.252
+  },
+  {
+   "text": "Nau baje tak",
+   "start": 14.252,
+   "end": 14.715
+  },
+  {
+   "text": "koi apne *ghar* mein",
+   "start": 14.715,
+   "end": 15.41
+  },
+  {
+   "text": "nahi ghus pa raha tha.",
+   "start": 15.41,
+   "end": 16.343
+  },
+  {
+   "text": "Chai ka cup",
+   "start": 16.343,
+   "end": 16.778
+  },
+  {
+   "text": "*angoothe* jitna.",
+   "start": 16.778,
+   "end": 17.554
+  },
+  {
+   "text": "Bus mein aadha aadmi andar.",
+   "start": 17.554,
+   "end": 18.586
+  },
+  {
+   "text": "Aadha *chhat se bahar.*",
+   "start": 18.586,
+   "end": 19.494
+  },
+  {
+   "text": "Pappu bhaiya ka sir *baadalon* mein.",
+   "start": 19.494,
+   "end": 21.029
+  },
+  {
+   "text": "Subah se *bheeg* rahe hain.",
+   "start": 21.029,
+   "end": 22.341
+  },
+  {
+   "text": "Aur koi kisi ko",
+   "start": 22.341,
+   "end": 22.914
+  },
+  {
+   "text": "*gale* nahi laga pa raha tha.",
+   "start": 22.914,
+   "end": 24.065
+  },
+  {
+   "text": "Beech mein",
+   "start": 24.065,
+   "end": 24.423
+  },
+  {
+   "text": "*ghutne* aa jaate the.",
+   "start": 24.423,
+   "end": 25.399
+  },
+  {
+   "text": "Raat ko poora mohalla",
+   "start": 25.399,
+   "end": 26.306
+  },
+  {
+   "text": "*gali mein* so raha tha.",
+   "start": 26.306,
+   "end": 27.312
+  },
+  {
+   "text": "Aur khidki ke andar baithkar",
+   "start": 27.312,
+   "end": 28.456
+  },
+  {
+   "text": "sirf ek insaan",
+   "start": 28.456,
+   "end": 29.029
+  },
+  {
+   "text": "*roti* kha raha tha.",
+   "start": 29.029,
+   "end": 29.894
+  },
+  {
+   "text": "*Bittu.*",
+   "start": 29.894,
+   "end": 31.151
+  },
+  {
+   "text": "Usne apni height",
+   "start": 31.151,
+   "end": 31.796
+  },
+  {
+   "text": "*badli hi nahi* thi.",
+   "start": 31.796,
+   "end": 32.688
+  },
+  {
+   "text": "Poora mohalla uski *khidki* par jhukkar bola,",
+   "start": 32.688,
+   "end": 34.843
+  },
+  {
+   "text": "bhai please.",
+   "start": 34.843,
+   "end": 35.502
+  },
+  {
+   "text": "Niyam *wapas* le le.",
+   "start": 35.502,
+   "end": 36.7
+  },
+  {
+   "text": "Aur zindagi mein",
+   "start": 36.7,
+   "end": 37.307
+  },
+  {
+   "text": "*pehli baar*...",
+   "start": 37.307,
+   "end": 37.948
+  },
+  {
+   "text": "poora mohalla Bittu se",
+   "start": 37.948,
+   "end": 38.909
+  },
+  {
+   "text": "*aankh milaakar*",
+   "start": 38.909,
+   "end": 39.566
+  },
+  {
+   "text": "baat kar raha tha.",
+   "start": 39.566,
+   "end": 40.675
+  },
+  {
+   "text": "*Chhatha ummeedvaar* kaun tha?",
+   "start": 40.675,
+   "end": 42.195
+  },
+  {
+   "text": "Poori video *channel* par.",
+   "start": 42.195,
+   "end": 43.555
+  }
+ ]
+}
