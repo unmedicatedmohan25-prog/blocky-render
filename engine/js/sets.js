@@ -212,6 +212,8 @@ export const SETS = {
     plant(g, 6.8, -5.5, 1.2); plant(g, -7.3, 5, 1);
     poster(g, 4, 4.6, -6.95, 0, 2.2, 1.6, (c, w, h) => { c.fillStyle = '#f4f1e8'; c.fillRect(0, 0, w, h); c.fillStyle = '#4f9a35'; c.fillRect(20, h * .55, w - 40, h * .35); c.fillStyle = '#ffd24a'; c.beginPath(); c.arc(w * .7, h * .35, 26, 0, 7); c.fill(); c.strokeStyle = '#5a3a24'; c.lineWidth = 16; c.strokeRect(0, 0, w, h); });
     const shelf = new THREE.Group(); shelf.position.set(-7.6, 0, 2.2); g.add(shelf); box(.8, 4.4, 3, M('#7a4a2a'), 0, 2.2, 0, shelf); const r = rng(5); for (let y = 0; y < 3; y++) for (let i = 0; i < 6; i++) box(.6, .9, .25, M(['#e8352e', '#2b7bf0', '#f4c542', '#3cba54'][(i + y) % 4]), .22, .9 + y * 1.3, -1.2 + i * .45 + r() * .1, shelf);
+    // opts.softLight (ep 43): no white hot-spot on the ceiling - light hangs lower and is split in two, ceiling tinted like the walls
+    if (opts.softLight) for (const c of g.children) if (c.isMesh && c.geometry?.type === 'PlaneGeometry' && Math.abs(c.position.y - 7) < .01) c.material = new THREE.MeshBasicMaterial({ color: opts.ceil || '#e3d2ac' });
     const lights = interiorLights(g, [[0, 6.2, 0]]);
     return {
       group: g, interior: true, spots: { sofa: { pos: [-5.2, 0, -.5], yaw: 90, seat: 1.45 }, sofa2: { pos: [-5.2, 0, 1.3], yaw: 90, seat: 1.45 }, center: { pos: [1.5, 0, 1.5] }, tv: { pos: [5.5, 0, 1.5], yaw: -90 }, window: { pos: [-2, 0, -4.5], yaw: 180 }, door: { pos: [6, 0, 4] } },
