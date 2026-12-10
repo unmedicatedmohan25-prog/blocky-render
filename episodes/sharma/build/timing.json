@@ -1,0 +1,256 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 49.409,
+ "lines": [
+  {
+   "text": "*Chunaav jeeto...*",
+   "start": 0.0,
+   "end": 1.154
+  },
+  {
+   "text": "*niyam* banao.",
+   "start": 1.154,
+   "end": 2.12
+  },
+  {
+   "text": "*Sharma ji.*",
+   "start": 2.12,
+   "end": 2.825
+  },
+  {
+   "text": "Niyam tha",
+   "start": 2.825,
+   "end": 3.183
+  },
+  {
+   "text": "koi bhi *jhooth* nahi bol paayega.",
+   "start": 3.183,
+   "end": 4.541
+  },
+  {
+   "text": "Kyunki Sharma ji apne bete *Sonu* ke liye",
+   "start": 4.541,
+   "end": 6.089
+  },
+  {
+   "text": "rishta dhoondh rahe the.",
+   "start": 6.089,
+   "end": 7.105
+  },
+  {
+   "text": "Aur har ladki waala",
+   "start": 7.105,
+   "end": 7.878
+  },
+  {
+   "text": "*jhooth* bolta tha.",
+   "start": 7.878,
+   "end": 8.804
+  },
+  {
+   "text": "Subah se mohalle mein",
+   "start": 8.804,
+   "end": 9.637
+  },
+  {
+   "text": "*sach ka toofan* aa gaya.",
+   "start": 9.637,
+   "end": 10.616
+  },
+  {
+   "text": "Gupta ji se poocha,",
+   "start": 10.616,
+   "end": 11.412
+  },
+  {
+   "text": "kaise ho?",
+   "start": 11.412,
+   "end": 11.863
+  },
+  {
+   "text": "Bole, *biwi se darr* lagta hai.",
+   "start": 11.863,
+   "end": 13.388
+  },
+  {
+   "text": "Doodh waale bhaiya bole,",
+   "start": 13.388,
+   "end": 14.241
+  },
+  {
+   "text": "*aadha paani* hai.",
+   "start": 14.241,
+   "end": 15.038
+  },
+  {
+   "text": "Dadi ne poocha,",
+   "start": 15.038,
+   "end": 15.558
+  },
+  {
+   "text": "khaana kaisa bana?",
+   "start": 15.558,
+   "end": 16.307
+  },
+  {
+   "text": "Poora ghar ek saath bola...",
+   "start": 16.307,
+   "end": 17.766
+  },
+  {
+   "text": "*namak zyada hai.*",
+   "start": 17.766,
+   "end": 18.954
+  },
+  {
+   "text": "Dopahar ko",
+   "start": 18.954,
+   "end": 19.397
+  },
+  {
+   "text": "*ladki waale* aaye.",
+   "start": 19.397,
+   "end": 20.236
+  },
+  {
+   "text": "Sharma ji ne chhaati chaudi karke kaha,",
+   "start": 20.236,
+   "end": 22.119
+  },
+  {
+   "text": "hamara Sonu *doctor* hai.",
+   "start": 22.119,
+   "end": 23.446
+  },
+  {
+   "text": "Sonu bola...",
+   "start": 23.446,
+   "end": 24.084
+  },
+  {
+   "text": "Main *doctor nahi* hoon.",
+   "start": 24.084,
+   "end": 25.19
+  },
+  {
+   "text": "Teen saal pehle college chhod diya.",
+   "start": 25.19,
+   "end": 26.935
+  },
+  {
+   "text": "Mujhe *gaana* gaana hai.",
+   "start": 26.935,
+   "end": 28.291
+  },
+  {
+   "text": "Ladki boli,",
+   "start": 28.291,
+   "end": 28.673
+  },
+  {
+   "text": "mujhe bhi arranged marriage nahi karni.",
+   "start": 28.673,
+   "end": 30.118
+  },
+  {
+   "text": "Main *kisi aur se* pyaar karti hoon.",
+   "start": 30.118,
+   "end": 31.457
+  },
+  {
+   "text": "*Kisse?*",
+   "start": 31.457,
+   "end": 31.912
+  },
+  {
+   "text": "Dono ne ek doosre ki taraf",
+   "start": 31.912,
+   "end": 32.942
+  },
+  {
+   "text": "*ungli* utha di.",
+   "start": 32.942,
+   "end": 33.629
+  },
+  {
+   "text": "*Do saal* se",
+   "start": 33.629,
+   "end": 33.996
+  },
+  {
+   "text": "chhupkar mil rahe the.",
+   "start": 33.996,
+   "end": 35.117
+  },
+  {
+   "text": "Poora kamra",
+   "start": 35.117,
+   "end": 35.573
+  },
+  {
+   "text": "*Sharma ji* ko dekh raha tha.",
+   "start": 35.573,
+   "end": 36.676
+  },
+  {
+   "text": "Sabko laga",
+   "start": 36.676,
+   "end": 37.081
+  },
+  {
+   "text": "ab *chillaayenge.*",
+   "start": 37.081,
+   "end": 37.857
+  },
+  {
+   "text": "Par unke munh se bhi",
+   "start": 37.857,
+   "end": 38.626
+  },
+  {
+   "text": "*sach* hi nikla.",
+   "start": 38.626,
+   "end": 39.452
+  },
+  {
+   "text": "Mujhe bhi *gaana* gaana tha",
+   "start": 39.452,
+   "end": 40.702
+  },
+  {
+   "text": "beta.",
+   "start": 40.702,
+   "end": 41.349
+  },
+  {
+   "text": "Us shaam Sharma ji ne",
+   "start": 41.349,
+   "end": 42.225
+  },
+  {
+   "text": "apna *naam wapas* le liya.",
+   "start": 42.225,
+   "end": 43.405
+  },
+  {
+   "text": "Aur raat ko chhat se",
+   "start": 43.405,
+   "end": 44.326
+  },
+  {
+   "text": "do *besuri* aawaazein aa rahi thi.",
+   "start": 44.326,
+   "end": 46.229
+  },
+  {
+   "text": "*Chhatha ummeedvaar* kaun tha?",
+   "start": 46.229,
+   "end": 47.749
+  },
+  {
+   "text": "Poori video *channel* par.",
+   "start": 47.749,
+   "end": 49.109
+  }
+ ]
+}
