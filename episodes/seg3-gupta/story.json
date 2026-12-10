@@ -67,13 +67,37 @@
   },
   "mystery": {
    "preset": "dad",
-   "shirt": "#3a3d48",
-   "shirtDesign": "hoodie",
-   "accent": "#3a3d48",
-   "pants": "#2a2c34",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
    "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e",
+   "odhni": "#2f3340",
+   "odhniPlain": true
+  },
+  "ramnath": {
+   "preset": "dad",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
+   "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e"
+  },
+  "bholu": {
+   "preset": "boy",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tank",
+   "sleeves": "none",
+   "pants": "#8fb8e8",
    "hair": "short",
-   "hairColor": "#15151a"
+   "hairColor": "#1b120c",
+   "skin": "#c58b5c",
+   "mooch": "#1b120c",
+   "extras": [
+    "belly"
+   ]
   },
   "pradhan": {
    "preset": "pradhan"
@@ -447,15 +471,21 @@
      "scale": 1.5
     },
     {
-     "type": "heightboard",
+     "type": "notice",
      "at": [
       2.6,
-      3.3,
+      0,
       2.0
      ],
      "w": 4.0,
-     "text": "PAISE PED PAR",
-     "sub": "UGENGE"
+     "h": 5.4,
+     "lift": 1.0,
+     "title": "PAISE PED PAR",
+     "icon": "moneytree",
+     "lines": [
+      "UGENGE"
+     ],
+     "hilite": true
     }
    ],
    "cast": {
@@ -1374,21 +1404,23 @@
     {
      "type": "thar",
      "at": [
-      -6.2,
+      -7.6,
       0,
-      2.0
+      1.0
      ],
-     "yaw": 0
+     "yaw": 0,
+     "pscale": 1.75
     },
     {
      "type": "thar",
      "at": [
-      6.2,
+      7.6,
       0,
-      2.0
+      1.0
      ],
      "yaw": 0,
-     "color": "#e8352e"
+     "color": "#e8352e",
+     "pscale": 1.75
     }
    ],
    "cast": {
@@ -1416,26 +1448,26 @@
      "from": {
       "pos": [
        0.0,
-       5.169,
-       21.432
+       5.63,
+       23.92
       ],
       "look": [
        0.0,
-       3.6,
-       3.5
+       3.8,
+       3.0
       ],
       "fov": 42
      },
      "to": {
       "pos": [
        0.0,
-       4.951,
-       18.941
+       5.412,
+       21.43
       ],
       "look": [
        0.0,
-       3.6,
-       3.5
+       3.8,
+       3.0
       ],
       "fov": 42
      }
@@ -1486,6 +1518,7 @@
       0,
       4.0
      ],
+     "size": 0.7,
      "face": 0,
      "expr": "happy",
      "do": [
@@ -3150,13 +3183,13 @@
      "seed": 21
     },
     {
-     "type": "plate",
+     "type": "thali",
      "at": [
+      1.6,
       0,
-      1.4,
-      2.4
+      4.2
      ],
-     "h": 0
+     "s": 1.3
     }
    ],
    "cast": {
@@ -3182,29 +3215,29 @@
     "raw": {
      "from": {
       "pos": [
-       -0.6,
-       4.6,
-       9.6
+       0.4,
+       6.4,
+       14.5
       ],
       "look": [
-       2.01,
-       2.827,
-       2.543
+       2.765,
+       1.713,
+       2.776
       ],
-      "fov": 40
+      "fov": 44
      },
      "to": {
       "pos": [
-       -0.6,
-       4.2,
-       8.6
+       0.6,
+       6.0,
+       13.2
       ],
       "look": [
-       1.794,
-       2.595,
-       2.526
+       2.767,
+       1.766,
+       2.759
       ],
-      "fov": 40
+      "fov": 44
      }
     }
    },
