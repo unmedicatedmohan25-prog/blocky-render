@@ -139,7 +139,7 @@ Object.assign(PROPS, {
     }
     if (o.glasses) { const fm = M('#111'); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(.24, .05, 6, 16), fm); r.position.set(s * .55, .25, 1.32); H.add(r); } box(.4, .06, .06, fm, 0, .3, 1.32, H); }
     let paper = null;
-    if (o.akhbar) { paper = PROPS.akhbar42({ text: o.paper }).obj; paper.scale.setScalar(1.7); paper.position.set(0, -.35, 2.4); paper.rotation.set(-.15, 0, 0); H.add(paper); }
+    if (o.akhbar) { paper = PROPS.akhbar42({ text: o.paper }).obj; paper.scale.setScalar(1.25); paper.position.set(0, -1.25, 2.3); paper.rotation.set(-.55, 0, 0); H.add(paper); }
     B.scale.setScalar(o.s ?? 1);
     return { obj: g, update(t, an = []) {
       jaw.position.y = -.55; H.rotation.x = 0;

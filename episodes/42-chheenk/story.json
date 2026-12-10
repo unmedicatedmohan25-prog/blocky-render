@@ -1,0 +1,2256 @@
+{
+ "title": "छींक",
+ "logline": "In this mohalla, when you sneeze your soul jumps into the nearest person's body.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 42,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.85
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#d6336c",
+   "pants": "#d6336c",
+   "odhni": "#ffd21f",
+   "odhniHead": false
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#4a7fbf",
+   "shirtDesign": "tie",
+   "accent": "#c0392b",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "dadi": {
+   "preset": "dadi",
+   "skin": "#c99266"
+  },
+  "boss": {
+   "preset": "boss",
+   "skin": "#e0b083",
+   "hair": "bald",
+   "mooch": "#3b2716",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "sharma": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "kurta",
+   "accent": "#ffffff",
+   "pants": "#f2f2f2",
+   "kurtaTail": true,
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "beard": null,
+   "mooch": "#3b2716",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "uncle": {
+   "preset": "lungi_uncle",
+   "skin": "#a86f44"
+  },
+  "aunty1": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#16a3a3",
+   "pants": "#16a3a3",
+   "odhni": "#ff8a3d"
+  },
+  "pradhan": {
+   "preset": "pradhan",
+   "skin": "#b97a4a"
+  },
+  "c1": {
+   "preset": "sardar",
+   "skin": "#d9a072"
+  },
+  "c2": {
+   "preset": "rajasthani_woman",
+   "skin": "#c58c5c"
+  },
+  "c3": {
+   "preset": "dad",
+   "skin": "#8a5a36",
+   "shirt": "#3cba54",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "c4": {
+   "preset": "aunty",
+   "skin": "#b97a4a",
+   "shirt": "#8e44d6",
+   "pants": "#8e44d6",
+   "odhni": "#ffd21f"
+  },
+  "c5": {
+   "preset": "lungi_uncle",
+   "skin": "#c58c5c",
+   "shirt": "#ffffff"
+  },
+  "c6": {
+   "preset": "rajasthani",
+   "skin": "#a86f44"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3
+   },
+   "props": [
+    {
+     "type": "sneeze42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "follow": "uncle",
+     "anim": [
+      {
+       "do": "burst",
+       "at": "छींक",
+       "dur": 0.75
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#6be07a",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "आत्मा-.2",
+       "from": "uncle",
+       "to": "aunty1",
+       "dur": 1.1,
+       "h": 2.2
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3ee0c8",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "आत्मा-.2",
+       "from": "aunty1",
+       "to": "uncle",
+       "dur": 1.1,
+       "h": 3.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "uncle": {
+     "at": [
+      -2.5,
+      0,
+      2.2
+     ],
+     "face": 25,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "strain",
+       "at": "छींक-.6"
+      },
+      {
+       "do": "bow",
+       "at": "छींक",
+       "dur": 0.45
+      },
+      {
+       "expr": "shock",
+       "at": "शरीर"
+      },
+      {
+       "do": "panic",
+       "at": "शरीर",
+       "dur": 1.6
+      }
+     ],
+     "size": 1
+    },
+    "aunty1": {
+     "at": [
+      2.5,
+      0,
+      2.2
+     ],
+     "face": -25,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "disgust",
+       "at": "छींक+.2"
+      },
+      {
+       "expr": "shock",
+       "at": "पास"
+      },
+      {
+       "do": "facepalm",
+       "at": "शरीर",
+       "dur": 1.4
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.96,
+       21.93
+      ],
+      "look": [
+       0,
+       3.8,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.68,
+       17.41
+      ],
+      "look": [
+       0,
+       4.1,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sneeze_med",
+     "at": "छींक-0.43",
+     "gain": 0.75
+    },
+    {
+     "icon": "sneeze",
+     "on": "uncle",
+     "at": "छींक",
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "sfx": "whoosh",
+     "at": "आत्मा-.6",
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "छींक = आत्मा स्वैप",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "शरीर",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में,",
+    "*छींक* आई,",
+    "तो तुम्हारी *आत्मा,*",
+    "सबसे *पास* वाले के",
+    "*शरीर* में चली जाती है।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3
+   },
+   "props": [
+    {
+     "type": "sign",
+     "at": [
+      2.4,
+      0,
+      -0.2
+     ],
+     "pscale": 1.7,
+     "yaw": -12,
+     "text": "मिर्ची का तड़का\nमना है!"
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      -2.6,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "point",
+       "at": "मिर्ची",
+       "dur": 2.2
+      },
+      {
+       "do": "headshake",
+       "at": "मना",
+       "dur": 1.0
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.99,
+       5.76,
+       20.93
+      ],
+      "look": [
+       0.6,
+       4.6,
+       0.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.94,
+       5.91,
+       18.04
+      ],
+      "look": [
+       0.8,
+       4.9,
+       0.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "मना",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "इसलिए यहाँ,",
+    "*मिर्ची* का *तड़का* लगाना,",
+    "*मना* है।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "kadhai42",
+     "at": [
+      5.45,
+      3.06,
+      -6.4
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      4.8,
+      0,
+      -4.1
+     ],
+     "face": 180,
+     "expr": "smirk",
+     "do": [
+      {
+       "face": 140,
+       "at": "छुपके"
+      },
+      {
+       "expr": "sus",
+       "at": "छुपके"
+      },
+      {
+       "do": "sneak",
+       "at": "छुपके",
+       "dur": 1.0
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.23,
+       6.36,
+       10.22
+      ],
+      "look": [
+       4.6,
+       3.9,
+       -5.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.87,
+       5.93,
+       7.85
+      ],
+      "look": [
+       4.8,
+       3.9,
+       -5.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sizzle",
+     "at": 0,
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "पर आज *मम्मी* ने,",
+    "छुपके *छोले* बनाए।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "kadhai42",
+     "at": [
+      5.45,
+      3.06,
+      -6.4
+     ]
+    },
+    {
+     "type": "sneeze42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "follow": "me",
+     "anim": [
+      {
+       "do": "burst",
+       "at": "आक्छी",
+       "dur": 0.75
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -8.0,
+      0,
+      3.4
+     ],
+     "face": 90,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -0.8,
+        0,
+        -2.6
+       ],
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "face": 50,
+       "at": 1.7
+      },
+      {
+       "expr": "strain",
+       "at": "आ"
+      },
+      {
+       "do": "bow",
+       "at": "आक्छी",
+       "dur": 0.45
+      },
+      {
+       "expr": "shock",
+       "at": "आक्छी+.4"
+      }
+     ],
+     "size": 0.85
+    },
+    "mummy": {
+     "at": [
+      4.8,
+      0,
+      -4.1
+     ],
+     "face": 160,
+     "expr": "sus",
+     "do": [
+      {
+       "face": 300,
+       "at": "आ"
+      },
+      {
+       "expr": "scared",
+       "at": "आ"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.65,
+       3.83,
+       9.97
+      ],
+      "look": [
+       2.0,
+       4.5,
+       -3.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.61,
+       3.69,
+       9.09
+      ],
+      "look": [
+       2.1,
+       4.5,
+       -3.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sneeze_me",
+     "at": "आक्छी-0.11",
+     "gain": 0.5
+    },
+    {
+     "icon": "sneeze",
+     "on": "me",
+     "at": "आक्छी",
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "sfx": "sizzle",
+     "at": 0,
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "मैं *पानी* पीने आया,",
+    "और... आ...",
+    "*आक्छी!*"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "kadhai42",
+     "at": [
+      5.45,
+      3.06,
+      -6.4
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4fc3ff",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": 0.05,
+       "from": "me",
+       "to": "mummy",
+       "dur": 1.0,
+       "h": 2.2
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ff6fb5",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": 0.05,
+       "from": "mummy",
+       "to": "me",
+       "dur": 1.0,
+       "h": 3.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -0.8,
+      0,
+      -2.6
+     ],
+     "face": 50,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "angry",
+       "at": "मेरे"
+      },
+      {
+       "do": "point",
+       "at": "मेरे",
+       "dur": 1.2
+      }
+     ],
+     "size": 0.85
+    },
+    "mummy": {
+     "at": [
+      4.8,
+      0,
+      -4.1
+     ],
+     "face": 300,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "panic",
+       "at": "मम्मी",
+       "dur": 1.6
+      },
+      {
+       "expr": "pale",
+       "at": "मेरे"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.65,
+       3.83,
+       9.97
+      ],
+      "look": [
+       2.0,
+       4.5,
+       -3.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.61,
+       3.69,
+       9.09
+      ],
+      "look": [
+       2.1,
+       4.5,
+       -3.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "मैं मम्मी में",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मम्मी",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "मम्मी मुझमें",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मेरे",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "अब मैं,",
+    "*मम्मी* के शरीर में था,",
+    "और मम्मी,",
+    "*मेरे* शरीर में।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ff6fb5",
+     "size": 0.8,
+     "on": "me"
+    }
+   ],
+   "cast": {
+    "me": {
+     "face": 90,
+     "expr": "sus",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "seat": 1.6705882352941177
+      },
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "furious",
+       "at": "चैट"
+      }
+     ],
+     "spot": "chairL",
+     "size": 0.85
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.94,
+       5.05,
+       7.0
+      ],
+      "look": [
+       0.4,
+       3.6,
+       1.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       6.49,
+       4.71,
+       5.55
+      ],
+      "look": [
+       0.4,
+       3.7,
+       1.2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "me",
+     "at": "चैट",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "सारी चैट पढ़ ली!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "चैट",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "मम्मी ने मेरे *फोन* से,",
+    "मेरी सारी *चैट*",
+    "पढ़ लीं।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4fc3ff",
+     "size": 0.8,
+     "on": "mummy"
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      2.6,
+      0,
+      2.6
+     ],
+     "face": -45,
+     "expr": "smile",
+     "hold": "money",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "sad",
+       "at": "पाँच+.3"
+      }
+     ],
+     "size": 1
+    },
+    "mummy": {
+     "at": [
+      -2.0,
+      0,
+      2.6
+     ],
+     "face": 45,
+     "expr": "smirk",
+     "hold": {
+      "type": "money",
+      "arm": "L"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": "पाँच",
+       "dur": 30
+      },
+      {
+       "expr": "grin",
+       "at": "पाँच"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       5.05,
+       17.77
+      ],
+      "look": [
+       0.3,
+       3.6,
+       2.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.76,
+       15.45
+      ],
+      "look": [
+       0.3,
+       3.6,
+       2.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "kaching",
+     "at": "पाँच-.3",
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "5000 रुपये",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "पाँच",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और मैंने *मम्मी* बनके,",
+    "पापा से,",
+    "*पाँच हज़ार* ले लिए।"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "setOpts": {},
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "sneeze42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "follow": "papa",
+     "anim": [
+      {
+       "do": "burst",
+       "at": "छींक",
+       "dur": 0.75
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4fc3ff",
+     "size": 0.8,
+     "on": "mummy"
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffa53a",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "छींक+.45",
+       "from": "papa",
+       "to": "dadi",
+       "dur": 1.0,
+       "h": 2.2
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#b98cff",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "छींक+.45",
+       "from": "dadi",
+       "to": "papa",
+       "dur": 1.0,
+       "h": 3.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      2.6,
+      0,
+      2.6
+     ],
+     "face": -40,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "strain",
+       "at": "छींक-.7"
+      },
+      {
+       "do": "bow",
+       "at": "छींक",
+       "dur": 0.45
+      },
+      {
+       "expr": "shock",
+       "at": "दादी"
+      }
+     ],
+     "size": 1
+    },
+    "dadi": {
+     "at": [
+      -2.2,
+      0,
+      2.6
+     ],
+     "face": 40,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "छींक+.5"
+      },
+      {
+       "expr": "smirk",
+       "at": "दादी"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.05,
+       19.31
+      ],
+      "look": [
+       0.2,
+       3.6,
+       2.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.71,
+       16.32
+      ],
+      "look": [
+       0.2,
+       3.7,
+       2.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sneeze_papa",
+     "at": "छींक-1.09",
+     "gain": 0.7
+    },
+    {
+     "icon": "sneeze",
+     "on": "papa",
+     "at": "छींक",
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "sfx": "whoosh",
+     "at": "छींक+.2",
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "पापा दादी में",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "दादी",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर *पापा* को छींक आई,",
+    "और पापा,",
+    "*दादी* में चले गए।"
+   ]
+  },
+  {
+   "set": "office",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#b98cff",
+     "size": 0.8,
+     "on": "papa"
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -2.3,
+      0,
+      5.4
+     ],
+     "face": 60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "बॉस",
+       "dur": 1.0
+      },
+      {
+       "do": "slam",
+       "at": "डाँट",
+       "dur": 1.2
+      }
+     ],
+     "size": 1
+    },
+    "boss": {
+     "at": [
+      2.3,
+      0,
+      4.8
+     ],
+     "face": -55,
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "scared",
+       "at": "बॉस+.3"
+      },
+      {
+       "do": "tremble",
+       "at": "डाँट",
+       "dur": 2.0
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.46,
+       19.52
+      ],
+      "look": [
+       0.0,
+       3.7,
+       4.8
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.14,
+       17.92
+      ],
+      "look": [
+       0.0,
+       3.7,
+       4.8
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "papa",
+     "at": "डाँट",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "बॉस को डाँट!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "डाँट",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*दादी,*",
+    "पापा के शरीर में",
+    "*ऑफिस* गईं,",
+    "और *बॉस* को ही",
+    "*डाँट* आईं।"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199",
+    "scale": 1.3
+   },
+   "props": [
+    {
+     "type": "sneeze42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "follow": "c1",
+     "anim": [
+      {
+       "do": "burst",
+       "at": "पूरा",
+       "dur": 0.75
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ff5a5a",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "पूरा+.35",
+       "from": "c1",
+       "to": "c2",
+       "dur": 0.9,
+       "h": 1.8
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#7dff6a",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "पूरा+.35",
+       "from": "c2",
+       "to": "c1",
+       "dur": 0.9,
+       "h": 2.6
+      }
+     ]
+    },
+    {
+     "type": "sneeze42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "follow": "c3",
+     "anim": [
+      {
+       "do": "burst",
+       "at": "छींक",
+       "dur": 0.75
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#5ab4ff",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "छींक+.35",
+       "from": "c3",
+       "to": "c5",
+       "dur": 0.9,
+       "h": 1.8
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffd24a",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "छींक+.35",
+       "from": "c5",
+       "to": "c3",
+       "dur": 0.9,
+       "h": 2.6
+      }
+     ]
+    },
+    {
+     "type": "sneeze42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "follow": "c4",
+     "anim": [
+      {
+       "do": "burst",
+       "at": "किसको",
+       "dur": 0.75
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#d07aff",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "किसको+.35",
+       "from": "c4",
+       "to": "c6",
+       "dur": 0.9,
+       "h": 1.8
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4affd8",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "किसको+.35",
+       "from": "c6",
+       "to": "c4",
+       "dur": 0.9,
+       "h": 2.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "c1": {
+     "at": [
+      -5.0,
+      0,
+      -0.2
+     ],
+     "face": 20,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "strain",
+       "at": "पूरा-.5"
+      },
+      {
+       "do": "bow",
+       "at": "पूरा",
+       "dur": 0.45
+      },
+      {
+       "expr": "shock",
+       "at": "पूरा+.6"
+      }
+     ],
+     "size": 1
+    },
+    "c2": {
+     "at": [
+      -0.6,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "पूरा+.5"
+      },
+      {
+       "do": "panic",
+       "at": "पूरा+1.1",
+       "dur": 1.5
+      }
+     ],
+     "size": 1
+    },
+    "c3": {
+     "at": [
+      4.6,
+      0,
+      -0.2
+     ],
+     "face": -20,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "strain",
+       "at": "छींक-.5"
+      },
+      {
+       "do": "bow",
+       "at": "छींक",
+       "dur": 0.45
+      },
+      {
+       "expr": "shock",
+       "at": "छींक+.6"
+      }
+     ],
+     "size": 1
+    },
+    "c4": {
+     "at": [
+      -3.0,
+      0,
+      4.6
+     ],
+     "face": 25,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "strain",
+       "at": "किसको-.5"
+      },
+      {
+       "do": "bow",
+       "at": "किसको",
+       "dur": 0.45
+      },
+      {
+       "expr": "shock",
+       "at": "किसको+.6"
+      }
+     ],
+     "size": 1
+    },
+    "c5": {
+     "at": [
+      2.6,
+      0,
+      4.4
+     ],
+     "face": -10,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "छींक+.5"
+      },
+      {
+       "do": "panic",
+       "at": "छींक+1.1",
+       "dur": 1.5
+      }
+     ],
+     "size": 1
+    },
+    "c6": {
+     "at": [
+      7.2,
+      0,
+      4.0
+     ],
+     "face": -35,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "किसको+.5"
+      },
+      {
+       "do": "panic",
+       "at": "किसको+1.1",
+       "dur": 1.5
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.36,
+       11.12,
+       35.53
+      ],
+      "look": [
+       0.8,
+       3.0,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.36,
+       10.54,
+       32.63
+      ],
+      "look": [
+       0.8,
+       3.0,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sneeze_med",
+     "at": "पूरा-0.43",
+     "gain": 0.55
+    },
+    {
+     "icon": "sneeze",
+     "on": "c1",
+     "at": "पूरा",
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "sfx": "sneeze_f",
+     "at": "छींक-0.39",
+     "gain": 0.55
+    },
+    {
+     "icon": "sneeze",
+     "on": "c3",
+     "at": "छींक",
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "sfx": "sneeze_me",
+     "at": "किसको-0.11",
+     "gain": 0.55
+    },
+    {
+     "icon": "sneeze",
+     "on": "c4",
+     "at": "किसको",
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "sfx": "whoosh",
+     "at": "पूरा+.2",
+     "gain": 0.5
+    },
+    {
+     "sfx": "whoosh",
+     "at": "छींक+.2",
+     "gain": 0.5
+    },
+    {
+     "sfx": "whoosh",
+     "at": "किसको+.2",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "कौन किसमें?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "किसमें",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*शाम* तक,",
+    "*पूरा मोहल्ला*",
+    "छींक रहा था।",
+    "किसको पता,",
+    "कौन *किसमें* है।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3
+   },
+   "props": [
+    {
+     "type": "bhains42",
+     "at": [
+      4.4,
+      0,
+      0.6
+     ],
+     "yaw": -60,
+     "anim": [
+      {
+       "do": "nod",
+       "at": "भैंस",
+       "dur": 0.8
+      },
+      {
+       "do": "chew",
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    },
+    {
+     "type": "sneeze42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "follow": "sharma",
+     "anim": [
+      {
+       "do": "burst",
+       "at": 0.25,
+       "dur": 0.75
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffe14a",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": 0.35,
+       "from": "sharma",
+       "to": [
+        1.6,
+        3.4,
+        2.2
+       ],
+       "dur": 0.8,
+       "h": 2.0
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#e8e8e8",
+     "size": 0.8,
+     "hidden": true,
+     "anim": [
+      {
+       "do": "fly",
+       "at": 0.35,
+       "from": [
+        1.6,
+        3.4,
+        2.2
+       ],
+       "to": "sharma",
+       "dur": 0.8,
+       "h": 2.8
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      -2.8,
+      0,
+      2.2
+     ],
+     "face": 50,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "bow",
+       "at": 0.25,
+       "dur": 0.45
+      },
+      {
+       "expr": "shock",
+       "at": "भैंस"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.07,
+       5.52,
+       21.93
+      ],
+      "look": [
+       0.8,
+       3.2,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.07,
+       5.23,
+       19.04
+      ],
+      "look": [
+       0.8,
+       3.2,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sneeze_me",
+     "at": 0.14,
+     "gain": 0.55
+    },
+    {
+     "icon": "sneeze",
+     "on": "sharma",
+     "at": 0.25,
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "moo",
+     "at": "भैंस-.9",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "*शर्मा जी* की आत्मा,",
+    "उनकी *भैंस* में",
+    "चली गई।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3
+   },
+   "props": [
+    {
+     "type": "charpai",
+     "at": [
+      3.4,
+      0,
+      0.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "bhains42",
+     "at": [
+      3.4,
+      1.3,
+      0.0
+     ],
+     "lie": true,
+     "glasses": true,
+     "akhbar": true,
+     "paper": "मोहल्ला समाचार",
+     "anim": [
+      {
+       "do": "nod",
+       "at": 0.4,
+       "dur": 0.7
+      }
+     ]
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffe14a",
+     "size": 0.8,
+     "on": [
+      3.4,
+      5.4,
+      3.6
+     ]
+    },
+    {
+     "type": "ghaas42",
+     "at": [
+      -2.0,
+      0,
+      3.9
+     ],
+     "s": 1.3
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#e8e8e8",
+     "size": 0.8,
+     "on": "sharma"
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      -2.6,
+      0,
+      2.0
+     ],
+     "face": 25,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 30,
+       "hold": true
+      },
+      {
+       "expr": "talk",
+       "at": "घास"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.91,
+       5.08,
+       16.31
+      ],
+      "look": [
+       3.2,
+       2.9,
+       0.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.15,
+       4.57,
+       13.51
+      ],
+      "look": [
+       -1.6,
+       2.4,
+       2.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "moo",
+     "at": "खा-.9",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "और शर्मा जी का *शरीर,*",
+    "अब *घास* खा रहा है।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3
+   },
+   "props": [
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ff6fb5",
+     "size": 0.8,
+     "on": "me"
+    },
+    {
+     "type": "soul42",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4fc3ff",
+     "size": 0.8,
+     "on": "mummy"
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.5,
+      0,
+      2.2
+     ],
+     "face": 25,
+     "expr": "grin",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "headshake",
+       "at": "मना",
+       "dur": 1.0
+      },
+      {
+       "expr": "smirk",
+       "at": "मना"
+      }
+     ],
+     "size": 0.85
+    },
+    "mummy": {
+     "at": [
+      2.5,
+      0,
+      2.2
+     ],
+     "face": -25,
+     "expr": "sad",
+     "hold": "belan",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "cry",
+       "at": "छींकने"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.81,
+       18.68
+      ],
+      "look": [
+       0,
+       3.5,
+       2.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.62,
+       15.34
+      ],
+      "look": [
+       0,
+       3.6,
+       2.0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "वापसी कैंसल",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "मना",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "और *मम्मी?*",
+    "मम्मी ने,",
+    "वापस *छींकने* से,",
+    "*मना* कर दिया है।"
+   ]
+  }
+ ]
+}
