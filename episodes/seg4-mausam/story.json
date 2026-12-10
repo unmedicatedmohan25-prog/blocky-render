@@ -67,13 +67,37 @@
   },
   "mystery": {
    "preset": "dad",
-   "shirt": "#3a3d48",
-   "shirtDesign": "hoodie",
-   "accent": "#3a3d48",
-   "pants": "#2a2c34",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
    "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e",
+   "odhni": "#2f3340",
+   "odhniPlain": true
+  },
+  "ramnath": {
+   "preset": "dad",
+   "shirt": "#a9b0b8",
+   "shirtDesign": "plain",
+   "pants": "#7a828c",
+   "beard": null,
+   "hairColor": "#8a8f96",
+   "skin": "#d6a77e"
+  },
+  "bholu": {
+   "preset": "boy",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "tank",
+   "sleeves": "none",
+   "pants": "#8fb8e8",
    "hair": "short",
-   "hairColor": "#15151a"
+   "hairColor": "#1b120c",
+   "skin": "#c58b5c",
+   "mooch": "#1b120c",
+   "extras": [
+    "belly"
+   ]
   },
   "pradhan": {
    "preset": "pradhan"
@@ -569,15 +593,21 @@
      "scale": 1.5
     },
     {
-     "type": "heightboard",
+     "type": "notice",
      "at": [
       2.6,
-      3.3,
+      0,
       2.0
      ],
      "w": 4.0,
-     "text": "MOOD = MAUSAM",
-     "sub": "AAJ SE"
+     "h": 5.4,
+     "lift": 1.0,
+     "title": "MOOD = MAUSAM",
+     "icon": "weather",
+     "lines": [
+      "AAJ SE"
+     ],
+     "hilite": true
     }
    ],
    "cast": {
@@ -3150,18 +3180,6 @@
      "lit": 0.7,
      "wall": "#8f9bb3",
      "inner": "#d9d4c8"
-    },
-    {
-     "type": "weather",
-     "kind": "storm",
-     "at": [
-      0.0,
-      15.6,
-      3.2
-     ],
-     "s": 4.2,
-     "h": 15.6,
-     "seed": 31
     },
     {
      "type": "rain",

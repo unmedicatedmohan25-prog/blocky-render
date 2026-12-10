@@ -1,7 +1,7 @@
 // Ep 42 "छींक" props (original story: when you sneeze, your soul jumps into the nearest person's body).
 // soul42  : glowing ghost-wisp (round head, tapered tail, two eyes, smile), steady emissive (no flicker; gentle smooth bob).
 //           o.color, o.size (default 1), o.on = cast name it hovers above (head top), o.hidden (start hidden).
-//           anims: fly {from, to, h (arc), stay(true)}: chest of `from` -> above the head of `to` over dur, then stays there
+//           anims: fly {from, to, h (arc), stay(true)} (from/to = cast name or a fixed world point [x,y,z]): chest of `from` -> above the head of `to` over dur, then stays there
 //                  pop (appear above o.on / its current host), hide (shrinks away over dur)
 //           The orb turns to face the shot's camera (raw.from.pos).
 // sneeze42: spray of droplets + white puff from a cast member's face (follow: cast). anims burst (dur ~.7).
@@ -22,7 +22,8 @@ const io = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 const glow = (c, i = 1.6, op = 1) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i, roughness: .5, transparent: op < 1, opacity: op });
 const DEVA = "'BS Deva', 'BS Black'";
 
-function actorPt(sh, name, k) {   // k: 'chest' | 'top' | 'face'
+function actorPt(sh, name, k) {   // k: 'chest' | 'top' | 'face'; name may be a fixed world point [x,y,z]
+  if (Array.isArray(name)) return new THREE.Vector3(...name);
   const A = name && sh?.actors?.[name]; if (!A) return null;
   const r = A.c.root; r.updateMatrixWorld(true); const s = r.scale.y;
   const p = new THREE.Vector3(); r.getWorldPosition(p);
