@@ -1,0 +1,3153 @@
+{
+ "title": "दोस्ती का मीटर",
+ "logline": "In this mohalla the dirtier the gaali, the stronger the friendship.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 44,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.92
+  },
+  "lucky": {
+   "preset": "boy",
+   "skin": "#a86f44",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shirt": "#e8352e",
+   "shirtDesign": "stripe",
+   "accent": "#ffffff",
+   "pants": "#3a3d44",
+   "size": 0.92
+  },
+  "bunty": {
+   "preset": "boy",
+   "skin": "#d9a072",
+   "hair": "short",
+   "hairColor": "#2a1a10",
+   "shirt": "#ffb020",
+   "shirtDesign": "plain",
+   "pants": "#2b4fb8",
+   "size": 0.9
+  },
+  "pinty": {
+   "preset": "boy",
+   "skin": "#8a5a36",
+   "hair": "mohawk",
+   "hairColor": "#1b120c",
+   "shirt": "#16a3a3",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "size": 0.9
+  },
+  "sharmason": {
+   "preset": "boy",
+   "skin": "#e0b083",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "shirt": "#ffffff",
+   "shirtDesign": "tie",
+   "accent": "#7a1414",
+   "pants": "#6b5a3a",
+   "extras": [
+    "glasses"
+   ],
+   "size": 0.88
+  },
+  "meb": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.92,
+   "hat": "party",
+   "hatColor": "#ff3d8b"
+  },
+  "sharmab": {
+   "preset": "boy",
+   "skin": "#e0b083",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "shirt": "#ffffff",
+   "shirtDesign": "tie",
+   "accent": "#7a1414",
+   "pants": "#6b5a3a",
+   "extras": [
+    "glasses"
+   ],
+   "size": 0.88,
+   "hat": "party",
+   "hatColor": "#2b7bf0"
+  },
+  "luckymom": {
+   "preset": "aunty",
+   "skin": "#a86f44",
+   "shirt": "#8e44d6",
+   "pants": "#8e44d6",
+   "odhni": "#ffd21f"
+  },
+  "u1": {
+   "preset": "lungi_uncle",
+   "skin": "#a86f44"
+  },
+  "u2": {
+   "preset": "dad",
+   "skin": "#d9a072",
+   "shirt": "#4a7fbf",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "aunty1": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#e8282b",
+   "pants": "#e8282b",
+   "odhni": "#ffd21f"
+  },
+  "aunty2": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#3cba54",
+   "pants": "#3cba54",
+   "odhni": "#ff8a3d"
+  },
+  "dadi": {
+   "preset": "dadi",
+   "skin": "#c99266"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "u1",
+      "u2"
+     ],
+     "value": 95,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "दोस्ती",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 30
+      }
+     ],
+     "size": 1
+    },
+    "u2": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": 0.3,
+       "dur": 1.2
+      },
+      {
+       "expr": "laugh",
+       "at": "दोस्ती"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       19.78
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       18.19
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "गाली = दोस्ती",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "गाली",
+     "dur": 0.75,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "ding",
+     "at": "दोस्ती",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "इस मोहल्ले में,",
+    "*गाली* से पता चलता है,",
+    "*दोस्ती* कितनी पक्की है।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "bunty",
+      "pinty"
+     ],
+     "value": 0,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "दोस्ती का मीटर",
+       "dur": 0.45
+      },
+      {
+       "do": "set",
+       "at": "पचास",
+       "v": 50,
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": "अबे साले",
+       "dur": 1.1
+      },
+      {
+       "expr": "laugh",
+       "at": "और दोनों"
+      }
+     ],
+     "size": 0.9
+    },
+    "pinty": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "अबे साले+.3"
+      },
+      {
+       "do": "laugh",
+       "at": "अबे साले+.3",
+       "dur": 1.6
+      }
+     ],
+     "size": 0.9
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       19.78
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       18.19
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "दोस्ती का मीटर",
+     "gain": 0.45
+    },
+    {
+     "sfx": "levelup",
+     "at": "पचास",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "*बंटी* ने *पिंटू* को बोला,",
+    "*अबे साले,*",
+    "और दोनों के सिर पर",
+    "*दोस्ती का मीटर* आया,",
+    "*पचास* प्रतिशत।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "bunty",
+      "pinty"
+     ],
+     "value": 50,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0.35,
+       "v": 70,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "laugh",
+     "size": 0.9
+    },
+    "pinty": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 0.9
+      }
+     ],
+     "size": 0.9
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6.84,
+       4.44,
+       15.51
+      ],
+      "look": [
+       -0.6,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       6.23,
+       4.44,
+       14.53
+      ],
+      "look": [
+       -0.6,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "levelup",
+     "at": 0.35,
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "*कमीने* पे *सत्तर।*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "bunty",
+      "pinty"
+     ],
+     "value": 70,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0.35,
+       "v": 80,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 0.9
+      }
+     ],
+     "size": 0.9
+    },
+    "pinty": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "laugh",
+     "size": 0.9
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6.84,
+       4.44,
+       15.51
+      ],
+      "look": [
+       0.6,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -6.23,
+       4.44,
+       14.53
+      ],
+      "look": [
+       0.6,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "levelup",
+     "at": 0.35,
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "*चूतिये* पे *अस्सी।*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "bunty",
+      "pinty"
+     ],
+     "value": 80,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "set",
+       "at": "नब्बे",
+       "v": 90,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 30
+      }
+     ],
+     "size": 0.9
+    },
+    "pinty": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "slam",
+       "at": 0,
+       "dur": 0.9
+      },
+      {
+       "expr": "laugh",
+       "at": "नब्बे"
+      }
+     ],
+     "size": 0.9
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.93,
+       18.56
+      ],
+      "look": [
+       0,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.66,
+       16.12
+      ],
+      "look": [
+       0,
+       4.05,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "levelup",
+     "at": "नब्बे",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.06,
+     "at": 0,
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "और *भोसड़ीके* पे",
+    "सीधा *नब्बे।*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "sharmason",
+      "bunty"
+     ],
+     "value": 0,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "आप",
+       "dur": 0.45
+      },
+      {
+       "do": "wobble",
+       "at": "ज़ीरो",
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharmason": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "bow",
+       "at": "आप",
+       "dur": 1.2
+      }
+     ],
+     "size": 0.88
+    },
+    "bunty": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "sus",
+     "do": [
+      {
+       "expr": "cringe",
+       "at": "आप+.5"
+      },
+      {
+       "do": "headshake",
+       "at": "ज़ीरो",
+       "dur": 1.0
+      }
+     ],
+     "size": 0.9
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       19.78
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       18.19
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "आप",
+     "gain": 0.4
+    },
+    {
+     "sfx": "buzzer",
+     "at": "ज़ीरो",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*शर्मा जी* का बेटा",
+    "सबको *आप* बोलता है।",
+    "उसका मीटर *ज़ीरो।*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      1.8,
+      0,
+      0.0
+     ],
+     "cloth": "#ffffff"
+    }
+   ],
+   "cast": {
+    "sharmab": {
+     "at": [
+      -2.4,
+      0,
+      1.0
+     ],
+     "face": 35,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "slam",
+       "at": "अकेला",
+       "dur": 0.8
+      },
+      {
+       "expr": "cry",
+       "at": "अकेला+.5"
+      }
+     ],
+     "size": 0.88
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.67,
+       5.5,
+       16.99
+      ],
+      "look": [
+       -0.3,
+       3.55,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.54,
+       5.38,
+       15.04
+      ],
+      "look": [
+       -0.3,
+       3.55,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sadtrombone",
+     "at": "अकेला",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "बेचारा *बर्थडे* पे",
+    "*अकेला* केक काटता है।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "me",
+      "lucky"
+     ],
+     "value": 99,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.25,
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 35,
+     "expr": "grin",
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -35,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.2,
+       "dur": 1.2
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       19.78
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       18.19
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": 0.25,
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "मेरा और *लकी* का मीटर",
+    "*निन्यानवे* पे अटका था।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "me",
+      "lucky"
+     ],
+     "value": 99,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "buzz",
+       "at": "सौ",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 35,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "think",
+       "at": "ऐसी",
+       "dur": 3
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -35,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "think",
+       "at": "ऐसी+.2",
+       "dur": 3
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.84,
+       17.95
+      ],
+      "look": [
+       0,
+       4.35,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.79,
+       15.26
+      ],
+      "look": [
+       0,
+       4.55,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "100 = ???",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "सौ",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*सौ* के लिए",
+    "ऐसी गाली चाहिए थी,",
+    "जो आज तक",
+    "किसी ने *नहीं* दी।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "me",
+      "lucky"
+     ],
+     "value": 99,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "buzz",
+       "at": "बहनचोद+.75",
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "बहनचोद+.9"
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "बहनचोद",
+       "dur": 0.9
+      },
+      {
+       "expr": "sad",
+       "at": "बहनचोद+.9"
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6.19,
+       4.44,
+       16.12
+      ],
+      "look": [
+       -0.4,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       5.46,
+       4.44,
+       14.9
+      ],
+      "look": [
+       -0.4,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "बहनचोद+.75",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "लकी ने सब *ट्राई* किया।",
+    "*बहनचोद,* निन्यानवे।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "me",
+      "lucky"
+     ],
+     "value": 99,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "buzz",
+       "at": "मादरचोद+.75",
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "मादरचोद+.9"
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "मादरचोद",
+       "dur": 0.9
+      },
+      {
+       "expr": "sad",
+       "at": "मादरचोद+.9"
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6.19,
+       4.44,
+       16.12
+      ],
+      "look": [
+       0.4,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -5.46,
+       4.44,
+       14.9
+      ],
+      "look": [
+       0.4,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "मादरचोद+.75",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*मादरचोद,* निन्यानवे।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "me",
+      "lucky"
+     ],
+     "value": 99,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "buzz",
+       "at": "तेरी नानी की+.75",
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "तेरी नानी की+.9"
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "तेरी नानी की",
+       "dur": 0.9
+      },
+      {
+       "expr": "sad",
+       "at": "तेरी नानी की+.9"
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.68,
+       17.95
+      ],
+      "look": [
+       0,
+       3.95,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.42,
+       15.51
+      ],
+      "look": [
+       0,
+       4.05,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "तेरी नानी की+.75",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*तेरी नानी की...* निन्यानवे।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    },
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "meb",
+      "lucky"
+     ],
+     "value": 99,
+     "scale": 0.9,
+     "dy": 2.2
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 40,
+     "expr": "happy",
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      8.5,
+      0,
+      2.6
+     ],
+     "face": -90,
+     "expr": "grin",
+     "hold": "gift44",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        2.4,
+        0,
+        2.0
+       ],
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "face": -40,
+       "at": 1.65
+      },
+      {
+       "do": "show",
+       "at": "नया फोन",
+       "dur": 1.4
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.13,
+       5.01,
+       20.61
+      ],
+      "look": [
+       0.6,
+       3.55,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.09,
+       4.89,
+       18.78
+      ],
+      "look": [
+       0.4,
+       3.55,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "नया फोन",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "नया फोन",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "फिर मेरे *बर्थडे* पे,",
+    "लकी मेरे लिए",
+    "*नया फोन* लाया।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    },
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "meb",
+      "lucky"
+     ],
+     "value": 99,
+     "scale": 0.9,
+     "dy": 2.2
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 45,
+     "expr": "love",
+     "hold": "gift44",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "bow",
+       "at": "थैंक यू",
+       "dur": 1.4
+      },
+      {
+       "expr": "tearsmile",
+       "at": "थैंक यू"
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -45,
+     "expr": "grin",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "थैंक यू+.6"
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.17,
+       4.24,
+       14.9
+      ],
+      "look": [
+       0.0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.68,
+       4.22,
+       13.68
+      ],
+      "look": [
+       0.0,
+       3.85,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "और मेरे मुँह से",
+    "निकल गया,",
+    "*थैंक यू सो मच भाई।*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    },
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "meb",
+      "lucky"
+     ],
+     "value": 99,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "crash",
+       "at": "टन्न",
+       "v": 10,
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 45,
+     "expr": "shock",
+     "hold": "gift44",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -45,
+     "expr": "pale",
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.39,
+       16.12
+      ],
+      "look": [
+       0,
+       5.15,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.39,
+       14.65
+      ],
+      "look": [
+       0,
+       5.15,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "clang",
+     "at": "टन्न",
+     "gain": 0.75
+    },
+    {
+     "shake": 0.16,
+     "at": "टन्न",
+     "dur": 0.45,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*टन्न।*",
+    "मीटर सीधा *दस* प्रतिशत।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    }
+   ],
+   "cast": {
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -45,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "cry",
+       "at": 0,
+       "dur": 30
+      }
+     ],
+     "size": 0.92
+    },
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 45,
+     "expr": "nervous",
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       4.8,
+       9.2
+      ],
+      "look": [
+       2.2,
+       4.4,
+       1.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.3,
+       4.7,
+       8.4
+      ],
+      "look": [
+       2.2,
+       4.4,
+       1.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "लकी की आँखों में *आँसू।*",
+    "बोला,",
+    "*थैंक यू?*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    },
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "meb",
+      "lucky"
+     ],
+     "value": 10,
+     "scale": 0.9,
+     "dy": 2.2
+    }
+   ],
+   "cast": {
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -45,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.3
+      },
+      {
+       "do": "cry",
+       "at": "अजनबी",
+       "dur": 30
+      }
+     ],
+     "size": 0.92
+    },
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 45,
+     "expr": "pale",
+     "hold": "gift44",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       19.78
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       18.19
+      ],
+      "look": [
+       0,
+       3.75,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "तूने मुझे *थैंक यू* बोला?",
+    "हम *अजनबी* हैं क्या?"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    },
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "meb",
+      "lucky"
+     ],
+     "value": 10,
+     "scale": 0.9,
+     "dy": 2.2
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 45,
+     "expr": "pale",
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -45,
+     "expr": "cry",
+     "size": 0.92
+    },
+    "u1": {
+     "at": [
+      -7.6,
+      0,
+      -3.0
+     ],
+     "face": 30,
+     "expr": "shock",
+     "size": 1
+    },
+    "u2": {
+     "at": [
+      7.6,
+      0,
+      -3.0
+     ],
+     "face": -30,
+     "expr": "shock",
+     "size": 1
+    },
+    "aunty1": {
+     "at": [
+      -4.0,
+      0,
+      -6.0
+     ],
+     "face": 15,
+     "expr": "disgust",
+     "size": 1
+    },
+    "dadi": {
+     "at": [
+      4.0,
+      0,
+      -6.0
+     ],
+     "face": -15,
+     "expr": "shock",
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       6.15,
+       22.0
+      ],
+      "look": [
+       0,
+       3.75,
+       -1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.95,
+       20.0
+      ],
+      "look": [
+       0,
+       3.75,
+       -1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "crickets",
+     "at": 0,
+     "gain": 0.55
+    },
+    {
+     "title": {
+      "text": "थैंक यू = रिश्तेदार",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "रिश्तेदार",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "पूरा मोहल्ला *चुप।*",
+    "ऐसा तो सिर्फ",
+    "*रिश्तेदार* बोलते हैं।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 45,
+     "expr": "sad",
+     "do": [
+      {
+       "expr": "cool",
+       "at": "साँस"
+      },
+      {
+       "do": "stretch",
+       "at": "साँस",
+       "dur": 1.2
+      },
+      {
+       "expr": "furious",
+       "at": "और बोला"
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -45,
+     "expr": "cry",
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       4.8,
+       10.0
+      ],
+      "look": [
+       -2.2,
+       4.4,
+       1.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.7,
+       8.2
+      ],
+      "look": [
+       -2.2,
+       4.4,
+       1.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "inhale",
+     "at": "साँस",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "दोस्ती बचाने का",
+    "*एक ही* रास्ता था।",
+    "मैंने गहरी *साँस* ली,",
+    "और बोला,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 45,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.6
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -45,
+     "expr": "shock",
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.6,
+       8.2
+      ],
+      "look": [
+       -2.2,
+       4.4,
+       1.9
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.1,
+       4.6,
+       7.4
+      ],
+      "look": [
+       -2.2,
+       4.4,
+       1.9
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.14,
+     "at": 0.05,
+     "dur": 0.5,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*तेरी माँ का भोसड़ा,*",
+    "*लकी के बच्चे!*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    },
+    {
+     "type": "firework44",
+     "at": [
+      0,
+      0,
+      -8
+     ],
+     "n": 6,
+     "r": 10,
+     "h": 15,
+     "anim": [
+      {
+       "do": "go",
+       "at": "पटाखे",
+       "dur": 8
+      }
+     ]
+    },
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "meb",
+      "lucky"
+     ],
+     "value": 10,
+     "scale": 0.9,
+     "dy": 2.2,
+     "anim": [
+      {
+       "do": "set",
+       "at": "सौ",
+       "v": 100,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      2.0
+     ],
+     "face": 45,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "happy",
+       "at": "पटाखे"
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      2.4,
+      0,
+      2.0
+     ],
+     "face": -45,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "tearsmile",
+       "at": "सौ+.5"
+      }
+     ],
+     "size": 0.92
+    },
+    "u1": {
+     "at": [
+      -7.6,
+      0,
+      -3.0
+     ],
+     "face": 30,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "पटाखे",
+       "dur": 3
+      }
+     ],
+     "size": 1
+    },
+    "u2": {
+     "at": [
+      7.6,
+      0,
+      -3.0
+     ],
+     "face": -30,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "पटाखे+.2",
+       "dur": 3
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.39,
+       24.51
+      ],
+      "look": [
+       0,
+       5.15,
+       -0.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.51,
+       22.68
+      ],
+      "look": [
+       0,
+       5.75,
+       -0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "levelup",
+     "at": "सौ",
+     "gain": 0.65
+    },
+    {
+     "sfx": "fireworks",
+     "at": "पटाखे",
+     "gain": 0.6
+    },
+    {
+     "sfx": "cheer",
+     "at": "पटाखे+.3",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "मीटर *सौ।*",
+    "आसमान में *पटाखे।*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "partytable44",
+     "at": [
+      0.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#ffe3ef"
+    },
+    {
+     "type": "firework44",
+     "at": [
+      0,
+      0,
+      -8
+     ],
+     "n": 6,
+     "r": 10,
+     "h": 15,
+     "anim": [
+      {
+       "do": "go",
+       "at": 0,
+       "dur": 8
+      }
+     ]
+    },
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "meb",
+      "lucky"
+     ],
+     "value": 100,
+     "scale": 0.9,
+     "dy": 2.2
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -1.05,
+      0,
+      2.0
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "hug",
+       "at": 0,
+       "dur": 30
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      1.05,
+      0,
+      2.0
+     ],
+     "face": -90,
+     "expr": "tearsmile",
+     "do": [
+      {
+       "do": "hug",
+       "at": 0,
+       "dur": 30
+      }
+     ],
+     "size": 0.92
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.24,
+       17.47
+      ],
+      "look": [
+       0,
+       4.75,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.12,
+       15.64
+      ],
+      "look": [
+       0,
+       4.75,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "fireworks",
+     "at": 0,
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "लकी रोते रोते",
+    "*गले* लग गया।"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "firework44",
+     "at": [
+      0,
+      0,
+      -8
+     ],
+     "n": 6,
+     "r": 10,
+     "h": 15,
+     "anim": [
+      {
+       "do": "go",
+       "at": 0,
+       "dur": 8
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -3.4,
+      0,
+      2.6
+     ],
+     "face": 20,
+     "expr": "happy",
+     "do": [
+      {
+       "face": 170,
+       "at": "लकी की मम्मी"
+      },
+      {
+       "expr": "scared",
+       "at": "लकी की मम्मी+.3"
+      }
+     ],
+     "size": 0.92
+    },
+    "lucky": {
+     "at": [
+      3.4,
+      0,
+      2.6
+     ],
+     "face": -20,
+     "expr": "tearsmile",
+     "do": [
+      {
+       "face": -170,
+       "at": "लकी की मम्मी+.15"
+      },
+      {
+       "expr": "scared",
+       "at": "चप्पल"
+      }
+     ],
+     "size": 0.92
+    },
+    "luckymom": {
+     "at": [
+      0.0,
+      0,
+      -4.6
+     ],
+     "face": 0,
+     "expr": "furious",
+     "hold": "chappal44",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "point",
+       "dir": "up",
+       "at": "चप्पल",
+       "dur": 1.6
+      },
+      {
+       "expr": "sus",
+       "at": "नीचे"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       21.48
+      ],
+      "look": [
+       0,
+       3.75,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       19.54
+      ],
+      "look": [
+       0,
+       3.75,
+       -1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "चप्पल",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "पर पीछे",
+    "*लकी की मम्मी* खड़ी थीं।",
+    "उन्होंने *चप्पल* उठाई...",
+    "फिर *नीचे* रखी..."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "cast": {
+    "luckymom": {
+     "at": [
+      0.0,
+      0,
+      -4.6
+     ],
+     "face": 0,
+     "expr": "smile",
+     "hold": "chappal44",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "happy",
+       "at": "खाना"
+      },
+      {
+       "do": "wave",
+       "arm": "L",
+       "at": "कमीने",
+       "dur": 1.0
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.3,
+       6.0
+      ],
+      "look": [
+       0,
+       4.7,
+       -4.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.3,
+       5.0
+      ],
+      "look": [
+       0,
+       4.7,
+       -4.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "और बोलीं,",
+    "*खाना खा के जाइयो,*",
+    "*कमीने।*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dosti44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": [
+      "meb",
+      "luckymom"
+     ],
+     "value": 0,
+     "scale": 0.9,
+     "dy": 2.0,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0,
+       "dur": 0.45
+      },
+      {
+       "do": "set",
+       "at": "सौ प्रतिशत",
+       "v": 100,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "meb": {
+     "at": [
+      -2.4,
+      0,
+      -1.6
+     ],
+     "face": 60,
+     "expr": "nervous",
+     "do": [
+      {
+       "expr": "love",
+       "at": "सौ प्रतिशत"
+      }
+     ],
+     "size": 0.92
+    },
+    "luckymom": {
+     "at": [
+      2.4,
+      0,
+      -1.6
+     ],
+     "face": -60,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "happy",
+       "at": "सौ प्रतिशत"
+      }
+     ],
+     "size": 1
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.68,
+       15.86
+      ],
+      "look": [
+       0,
+       3.95,
+       -2.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.54,
+       14.39
+      ],
+      "look": [
+       0,
+       4.05,
+       -2.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "levelup",
+     "at": "सौ प्रतिशत",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*आंटी* के साथ भी,",
+    "*सौ प्रतिशत।*"
+   ]
+  }
+ ]
+}
