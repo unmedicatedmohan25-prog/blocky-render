@@ -1,0 +1,316 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 51.171,
+ "lines": [
+  {
+   "text": "Is mohalle mein",
+   "start": 0.0,
+   "end": 0.668
+  },
+  {
+   "text": "har kisi ko mahine ki",
+   "start": 0.668,
+   "end": 1.541
+  },
+  {
+   "text": "bas *das gaaliyan* milti hain.",
+   "start": 1.541,
+   "end": 2.974
+  },
+  {
+   "text": "*Pappu* ne *ek tareekh* ko hi",
+   "start": 2.974,
+   "end": 4.083
+  },
+  {
+   "text": "traffic mein *dason* uda di,",
+   "start": 4.083,
+   "end": 5.247
+  },
+  {
+   "text": "aur uske sir pe",
+   "start": 5.247,
+   "end": 5.912
+  },
+  {
+   "text": "*laal board* aa gaya,",
+   "start": 5.912,
+   "end": 6.743
+  },
+  {
+   "text": "*kota khatam.*",
+   "start": 6.743,
+   "end": 7.553
+  },
+  {
+   "text": "Ab use koi",
+   "start": 7.553,
+   "end": 7.993
+  },
+  {
+   "text": "*takkar* bhi maare,",
+   "start": 7.993,
+   "end": 8.764
+  },
+  {
+   "text": "toh munh se bas nikalta hai,",
+   "start": 8.764,
+   "end": 9.975
+  },
+  {
+   "text": "*aapka din shubh ho.*",
+   "start": 9.975,
+   "end": 11.056
+  },
+  {
+   "text": "*Sharma ji* gaaliyan",
+   "start": 11.056,
+   "end": 11.835
+  },
+  {
+   "text": "*FD* ki tarah bachate hain.",
+   "start": 11.835,
+   "end": 12.857
+  },
+  {
+   "text": "Teen saal se",
+   "start": 12.857,
+   "end": 13.344
+  },
+  {
+   "text": "ek bhi nahi di.",
+   "start": 13.344,
+   "end": 13.928
+  },
+  {
+   "text": "Ab unke paas",
+   "start": 13.928,
+   "end": 14.414
+  },
+  {
+   "text": "*teen sau saath* gaaliyan",
+   "start": 14.414,
+   "end": 15.388
+  },
+  {
+   "text": "jama hain.",
+   "start": 15.388,
+   "end": 16.026
+  },
+  {
+   "text": "Poora mohalla *darta* hai.",
+   "start": 16.026,
+   "end": 17.019
+  },
+  {
+   "text": "Jis din Sharma ji *phate,*",
+   "start": 17.019,
+   "end": 17.916
+  },
+  {
+   "text": "us din mohalla",
+   "start": 17.916,
+   "end": 18.484
+  },
+  {
+   "text": "*ud jayega.*",
+   "start": 18.484,
+   "end": 19.109
+  },
+  {
+   "text": "Aur *dadi?*",
+   "start": 19.109,
+   "end": 19.479
+  },
+  {
+   "text": "Dadi gaaliyan",
+   "start": 19.479,
+   "end": 20.113
+  },
+  {
+   "text": "*black* mein bechti hain.",
+   "start": 20.113,
+   "end": 21.169
+  },
+  {
+   "text": "Ek gaali *pachaas* rupaye.",
+   "start": 21.169,
+   "end": 22.278
+  },
+  {
+   "text": "*Behenchod* wali *sau.*",
+   "start": 22.278,
+   "end": 23.376
+  },
+  {
+   "text": "Mera kota toh har mahine",
+   "start": 23.376,
+   "end": 24.38
+  },
+  {
+   "text": "*paanch tareekh* tak khatam.",
+   "start": 24.38,
+   "end": 25.535
+  },
+  {
+   "text": "*Golu* ki wajah se.",
+   "start": 25.535,
+   "end": 26.438
+  },
+  {
+   "text": "Phir is mahine",
+   "start": 26.438,
+   "end": 26.974
+  },
+  {
+   "text": "*report card* aaya.",
+   "start": 26.974,
+   "end": 27.645
+  },
+  {
+   "text": "Maths mein *chaar* number.",
+   "start": 27.645,
+   "end": 28.783
+  },
+  {
+   "text": "*Papa* ne dekha,",
+   "start": 28.783,
+   "end": 29.438
+  },
+  {
+   "text": "munh khola…",
+   "start": 29.438,
+   "end": 29.973
+  },
+  {
+   "text": "aur unka kota bhi",
+   "start": 29.973,
+   "end": 30.807
+  },
+  {
+   "text": "*khatam* tha.",
+   "start": 30.807,
+   "end": 31.552
+  },
+  {
+   "text": "*Beta,*",
+   "start": 31.552,
+   "end": 31.788
+  },
+  {
+   "text": "aapka pradarshan",
+   "start": 31.788,
+   "end": 32.675
+  },
+  {
+   "text": "*atyant niraashajanak* hai.",
+   "start": 32.675,
+   "end": 34.235
+  },
+  {
+   "text": "Aankhen *laal,*",
+   "start": 34.235,
+   "end": 34.823
+  },
+  {
+   "text": "nas *phooli* hui,",
+   "start": 34.823,
+   "end": 35.465
+  },
+  {
+   "text": "par gaali *nahi* nikal rahi.",
+   "start": 35.465,
+   "end": 36.842
+  },
+  {
+   "text": "Phir papa seedhe",
+   "start": 36.842,
+   "end": 37.592
+  },
+  {
+   "text": "*dadi* ke kamre mein gaye",
+   "start": 37.592,
+   "end": 38.61
+  },
+  {
+   "text": "aur bole,",
+   "start": 38.61,
+   "end": 38.985
+  },
+  {
+   "text": "maa, *das gaali*",
+   "start": 38.985,
+   "end": 39.575
+  },
+  {
+   "text": "*udhaar* de do.",
+   "start": 39.575,
+   "end": 40.364
+  },
+  {
+   "text": "Dadi boli,",
+   "start": 40.364,
+   "end": 40.86
+  },
+  {
+   "text": "*byaaj* lagega.",
+   "start": 40.86,
+   "end": 41.804
+  },
+  {
+   "text": "Papa ne *paanch sau* diye,",
+   "start": 41.804,
+   "end": 42.853
+  },
+  {
+   "text": "wapas aaye,",
+   "start": 42.853,
+   "end": 43.35
+  },
+  {
+   "text": "aur phir…",
+   "start": 43.35,
+   "end": 43.856
+  },
+  {
+   "text": "*Naalayak!* *Gadhe!*",
+   "start": 43.856,
+   "end": 45.042
+  },
+  {
+   "text": "*Kamine!* *Haramkhor!*",
+   "start": 45.042,
+   "end": 46.411
+  },
+  {
+   "text": "*Chutiye!* *Bhosdike!*",
+   "start": 46.411,
+   "end": 47.979
+  },
+  {
+   "text": "Poori gali ki",
+   "start": 47.979,
+   "end": 48.45
+  },
+  {
+   "text": "*light* chali gayi.",
+   "start": 48.45,
+   "end": 49.293
+  },
+  {
+   "text": "Aur dadi ka",
+   "start": 49.293,
+   "end": 49.751
+  },
+  {
+   "text": "*naya supplier?*",
+   "start": 49.751,
+   "end": 50.363
+  },
+  {
+   "text": "*Sharma ji.*",
+   "start": 50.363,
+   "end": 50.821
+  }
+ ]
+}
