@@ -1,0 +1,226 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 41.061,
+ "lines": [
+  {
+   "text": "Is mohalle mein *gaali* do,",
+   "start": 0.0,
+   "end": 1.026
+  },
+  {
+   "text": "toh saamne wale ko",
+   "start": 1.026,
+   "end": 1.795
+  },
+  {
+   "text": "*tareef* sunai deti hai.",
+   "start": 1.795,
+   "end": 2.97
+  },
+  {
+   "text": "*Bunty* ne madam ko bola *chutiya,*",
+   "start": 2.97,
+   "end": 4.19
+  },
+  {
+   "text": "aur madam ko sunai diya,",
+   "start": 4.19,
+   "end": 5.118
+  },
+  {
+   "text": "aap bahut *achha padhati* hain.",
+   "start": 5.118,
+   "end": 6.338
+  },
+  {
+   "text": "*Sau mein sau* number.",
+   "start": 6.338,
+   "end": 7.368
+  },
+  {
+   "text": "Aur *tareef* karo,",
+   "start": 7.368,
+   "end": 7.98
+  },
+  {
+   "text": "toh saamne wale ko",
+   "start": 7.98,
+   "end": 8.687
+  },
+  {
+   "text": "*gaali* sunai deti hai.",
+   "start": 8.687,
+   "end": 9.735
+  },
+  {
+   "text": "*Pintu* ne aunty ko bola,",
+   "start": 9.735,
+   "end": 10.691
+  },
+  {
+   "text": "aunty aap bahut *sundar* lag rahi ho.",
+   "start": 10.691,
+   "end": 12.231
+  },
+  {
+   "text": "Aunty ne *chappal* utaar li.",
+   "start": 12.231,
+   "end": 13.599
+  },
+  {
+   "text": "Isliye yahan sab",
+   "start": 13.599,
+   "end": 14.221
+  },
+  {
+   "text": "*gaali dekar* hi",
+   "start": 14.221,
+   "end": 14.754
+  },
+  {
+   "text": "pyaar jatate hain.",
+   "start": 14.754,
+   "end": 15.665
+  },
+  {
+   "text": "*Mummy* papa ko tiffin dete hue",
+   "start": 15.665,
+   "end": 16.846
+  },
+  {
+   "text": "bolti hain, *le mar naalayak.*",
+   "start": 16.846,
+   "end": 17.979
+  },
+  {
+   "text": "Aur papa *sharma* jaate hain.",
+   "start": 17.979,
+   "end": 19.311
+  },
+  {
+   "text": "*Dadi* toh aashirwaad bhi",
+   "start": 19.311,
+   "end": 20.225
+  },
+  {
+   "text": "aise deti hain,",
+   "start": 20.225,
+   "end": 20.774
+  },
+  {
+   "text": "*jeeta reh bhosdike.*",
+   "start": 20.774,
+   "end": 21.751
+  },
+  {
+   "text": "*Sharma ji* ka beta",
+   "start": 21.751,
+   "end": 22.362
+  },
+  {
+   "text": "sabki *tareef* karta hai.",
+   "start": 22.362,
+   "end": 23.236
+  },
+  {
+   "text": "Poora mohalla use",
+   "start": 23.236,
+   "end": 23.891
+  },
+  {
+   "text": "*peet* chuka hai.",
+   "start": 23.891,
+   "end": 24.659
+  },
+  {
+   "text": "Phir mujhe",
+   "start": 24.659,
+   "end": 25.028
+  },
+  {
+   "text": "*Pinky* pasand aa gayi.",
+   "start": 25.028,
+   "end": 25.967
+  },
+  {
+   "text": "Maine bahut *himmat* karke bola,",
+   "start": 25.967,
+   "end": 27.24
+  },
+  {
+   "text": "Pinky, tum bahut",
+   "start": 27.24,
+   "end": 27.903
+  },
+  {
+   "text": "*pyaari* ho.",
+   "start": 27.903,
+   "end": 28.561
+  },
+  {
+   "text": "Aur Pinky ne mujhe",
+   "start": 28.561,
+   "end": 29.229
+  },
+  {
+   "text": "*joota* maara.",
+   "start": 29.229,
+   "end": 29.919
+  },
+  {
+   "text": "Agle din main *gulaab* leke gaya,",
+   "start": 29.919,
+   "end": 31.237
+  },
+  {
+   "text": "*ghutne* pe baitha,",
+   "start": 31.237,
+   "end": 31.975
+  },
+  {
+   "text": "aur bola,",
+   "start": 31.975,
+   "end": 32.464
+  },
+  {
+   "text": "*Pinky,* tu bahut badi",
+   "start": 32.464,
+   "end": 33.355
+  },
+  {
+   "text": "*haramkhor* hai!",
+   "start": 33.355,
+   "end": 34.223
+  },
+  {
+   "text": "Pinky ki aankhon mein *aansu* aa gaye.",
+   "start": 34.223,
+   "end": 35.647
+  },
+  {
+   "text": "Boli, main bhi tujhse",
+   "start": 35.647,
+   "end": 36.453
+  },
+  {
+   "text": "*pyaar* karti hoon, *kamine.*",
+   "start": 36.453,
+   "end": 37.65
+  },
+  {
+   "text": "Ab *shaadi ka card* chhapa hai.",
+   "start": 37.65,
+   "end": 38.895
+  },
+  {
+   "text": "Upar likha hai,",
+   "start": 38.895,
+   "end": 39.518
+  },
+  {
+   "text": "*zaroor aana, bhosdiwaalon.*",
+   "start": 39.518,
+   "end": 40.711
+  }
+ ]
+}

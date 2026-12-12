@@ -102,7 +102,7 @@ Object.assign(PROPS, {
     const P = canvasPlane(1.4, .95, 300, 204, false); const c = P.cx;
     const flush = lazy([() => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, 300, 204); c.fillStyle = '#2b7bf0'; c.fillRect(0, 0, 300, 50);
     FT(c, ['REPORT CARD'], 300, 50, { color: '#fff', maxSize: 38 });
-    c.save(); c.translate(0, 56); FT(c, [o.text || 'MATHS 4/100'], 300, 140, { color: '#e8131f', maxSize: 70 }); c.restore();
+    c.save(); c.translate(0, 56); FT(c, [o.text || 'MATHS 4/100'], 300, 140, { color: o.color || '#e8131f', maxSize: 70 }); c.restore();
     P.tx.needsUpdate = true; }]); P.g.position.z = .03; g.add(P.g);
     return { obj: g, hold: { pos: [0, .25, .5], rot: [0, 0, 0] }, update() { flush(); } };
   },
