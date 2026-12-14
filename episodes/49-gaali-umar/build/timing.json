@@ -1,0 +1,226 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 47.941,
+ "lines": [
+  {
+   "text": "Is mohalle mein jisko *gaali* do,",
+   "start": 0.0,
+   "end": 1.453
+  },
+  {
+   "text": "uski *umar* ek din",
+   "start": 1.453,
+   "end": 2.208
+  },
+  {
+   "text": "*badh* jaati hai.",
+   "start": 2.208,
+   "end": 3.164
+  },
+  {
+   "text": "*Sharma aunty* roz apni saas ko",
+   "start": 3.164,
+   "end": 4.604
+  },
+  {
+   "text": "*sau gaaliyan* deti hain,",
+   "start": 4.604,
+   "end": 5.744
+  },
+  {
+   "text": "*kameeni budhiya, chudail.*",
+   "start": 5.744,
+   "end": 7.063
+  },
+  {
+   "text": "Saas *112 saal* ki ho gayi hai.",
+   "start": 7.063,
+   "end": 8.643
+  },
+  {
+   "text": "Yahan sabke sar ke upar",
+   "start": 8.643,
+   "end": 9.55
+  },
+  {
+   "text": "unki *bachi hui umar* dikhti hai.",
+   "start": 9.55,
+   "end": 10.991
+  },
+  {
+   "text": "Aur meri *dadi* ke sar par likha tha,",
+   "start": 10.991,
+   "end": 12.479
+  },
+  {
+   "text": "sirf *teen din.*",
+   "start": 12.479,
+   "end": 13.44
+  },
+  {
+   "text": "Dikkat ye thi ki maine aaj tak",
+   "start": 13.44,
+   "end": 14.732
+  },
+  {
+   "text": "kisi ko *gaali* nahi di.",
+   "start": 14.732,
+   "end": 15.7
+  },
+  {
+   "text": "Main mohalle ka sabse",
+   "start": 15.7,
+   "end": 16.669
+  },
+  {
+   "text": "*sanskari* bachcha hoon.",
+   "start": 16.669,
+   "end": 17.945
+  },
+  {
+   "text": "Maine *himmat* karke bola,",
+   "start": 17.945,
+   "end": 19.09
+  },
+  {
+   "text": "dadi, aap thodi *gandi* ho.",
+   "start": 19.09,
+   "end": 20.235
+  },
+  {
+   "text": "Counter *hila tak nahi.*",
+   "start": 20.235,
+   "end": 21.523
+  },
+  {
+   "text": "Toh main gaya mohalle ke",
+   "start": 21.523,
+   "end": 22.502
+  },
+  {
+   "text": "sabse bade *gaalibaaz,*",
+   "start": 22.502,
+   "end": 23.383
+  },
+  {
+   "text": "*Lucky* ke paas.",
+   "start": 23.383,
+   "end": 24.17
+  },
+  {
+   "text": "Lucky ne ek raat mein mujhe",
+   "start": 24.17,
+   "end": 25.164
+  },
+  {
+   "text": "*gaaliyon ki poori kitaab*",
+   "start": 25.164,
+   "end": 26.112
+  },
+  {
+   "text": "rata di.",
+   "start": 26.112,
+   "end": 26.628
+  },
+  {
+   "text": "Subah main dadi ke saamne",
+   "start": 26.628,
+   "end": 27.693
+  },
+  {
+   "text": "khada hua, aur bola,",
+   "start": 27.693,
+   "end": 28.573
+  },
+  {
+   "text": "*Dadi,* tu bahut badi",
+   "start": 28.573,
+   "end": 29.393
+  },
+  {
+   "text": "*bhosdiwaali budhiya* hai!",
+   "start": 29.393,
+   "end": 30.742
+  },
+  {
+   "text": "Counter *teen se chaar* ho gaya.",
+   "start": 30.742,
+   "end": 31.93
+  },
+  {
+   "text": "Poore mohalle ki aankhon mein",
+   "start": 31.93,
+   "end": 33.118
+  },
+  {
+   "text": "*aansu* aa gaye.",
+   "start": 33.118,
+   "end": 33.888
+  },
+  {
+   "text": "Phir poora mohalla",
+   "start": 33.888,
+   "end": 34.745
+  },
+  {
+   "text": "*line* mein lag gaya.",
+   "start": 34.745,
+   "end": 35.602
+  },
+  {
+   "text": "Kisi ne bola *haramkhor,*",
+   "start": 35.602,
+   "end": 36.62
+  },
+  {
+   "text": "kisi ne bola *chutiya budhiya.*",
+   "start": 36.62,
+   "end": 38.159
+  },
+  {
+   "text": "Counter pahunch gaya",
+   "start": 38.159,
+   "end": 39.161
+  },
+  {
+   "text": "*das hazaar din.*",
+   "start": 39.161,
+   "end": 39.884
+  },
+  {
+   "text": "Dadi uthi, *chappal* uthayi,",
+   "start": 39.884,
+   "end": 41.053
+  },
+  {
+   "text": "aur boli,",
+   "start": 41.053,
+   "end": 41.563
+  },
+  {
+   "text": "*Ruk madarchod,*",
+   "start": 41.563,
+   "end": 42.271
+  },
+  {
+   "text": "ab main tujhe itni gaaliyan doongi",
+   "start": 42.271,
+   "end": 43.983
+  },
+  {
+   "text": "ki tu *do sau saal* jiyega!",
+   "start": 43.983,
+   "end": 45.305
+  },
+  {
+   "text": "Ab hamare ghar mein roz subah,",
+   "start": 45.305,
+   "end": 46.472
+  },
+  {
+   "text": "*gaaliyon ki aarti* hoti hai.",
+   "start": 46.472,
+   "end": 47.591
+  }
+ ]
+}

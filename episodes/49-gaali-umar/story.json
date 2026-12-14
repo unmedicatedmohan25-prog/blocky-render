@@ -1,0 +1,2673 @@
+{
+ "title": "Gaali Se Umar Badhti Hai",
+ "logline": "Every gaali you get adds one day to your life; a sanskari kid has to learn to swear to save his dadi.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 49,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.85
+  },
+  "lucky": {
+   "preset": "boy",
+   "skin": "#a86f44",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shirt": "#111111",
+   "shirtDesign": "plain",
+   "pants": "#1f3a8a",
+   "size": 0.85,
+   "extras": [
+    "shades"
+   ]
+  },
+  "golu": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#ffb020",
+   "shirtDesign": "number:7",
+   "pants": "#3a3d44",
+   "size": 0.72
+  },
+  "dadi": {
+   "preset": "dadi",
+   "skin": "#c99266"
+  },
+  "saas": {
+   "preset": "dadi",
+   "skin": "#d9a072",
+   "shirt": "#8a1f5a",
+   "pants": "#8a1f5a",
+   "odhni": "#8a1f5a"
+  },
+  "sharma_aunty": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#7a1fa2",
+   "pants": "#7a1fa2",
+   "odhni": "#ffd21f"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#e8282b",
+   "pants": "#e8282b",
+   "odhni": "#ffd21f"
+  },
+  "u1": {
+   "preset": "lungi_uncle",
+   "skin": "#a86f44",
+   "shirt": "#16a3a3"
+  },
+  "u2": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#8e44d6",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "aunty1": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#f28c28",
+   "pants": "#f28c28",
+   "odhni": "#1f9e8a"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "u2",
+     "v": 400,
+     "unit": "DIN",
+     "scale": 0.62,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.05,
+       "dur": 0.45
+      },
+      {
+       "do": "set",
+       "at": "gaali",
+       "v": 401,
+       "dur": 0.35,
+       "plus": "+1 DIN"
+      },
+      {
+       "do": "set",
+       "at": "badh",
+       "v": 402,
+       "dur": 0.35,
+       "plus": "+1 DIN"
+      }
+     ],
+     "dx": 0.2
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -2.4,
+      0,
+      1.4
+     ],
+     "face": 60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": 0.1,
+       "dur": 1.6
+      },
+      {
+       "do": "slam",
+       "at": "badh",
+       "dur": 0.7
+      }
+     ]
+    },
+    "u2": {
+     "at": [
+      2.4,
+      0,
+      1.4
+     ],
+     "face": -60,
+     "expr": "sus",
+     "do": [
+      {
+       "expr": "happy",
+       "at": "gaali+.3"
+      },
+      {
+       "do": "cheer",
+       "at": "badh+.2",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.17,
+       22.31
+      ],
+      "look": [
+       0,
+       3.95,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.93,
+       19.87
+      ],
+      "look": [
+       0,
+       3.95,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "gaali+.05",
+     "gain": 0.5
+    },
+    {
+     "sfx": "ding",
+     "at": "badh+.05",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Is mohalle mein jisko *gaali* do,",
+    "uski *umar* ek din",
+    "*badh* jaati hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "saas",
+     "v": 40870,
+     "unit": "DIN",
+     "scale": 0.62,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.05,
+       "dur": 0.45
+      },
+      {
+       "do": "set",
+       "at": "sau gaaliyan",
+       "v": 40920,
+       "dur": 1.0,
+       "plus": "+100 DIN",
+       "ease": "lin"
+      },
+      {
+       "do": "set",
+       "at": "kameeni",
+       "v": 40960,
+       "dur": 1.0,
+       "plus": "+1 DIN",
+       "ease": "lin"
+      }
+     ],
+     "dx": -0.2
+    }
+   ],
+   "cast": {
+    "sharma_aunty": {
+     "at": [
+      -2.3,
+      0,
+      1.4
+     ],
+     "face": 60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": 0.2,
+       "dur": 1.2
+      },
+      {
+       "do": "slam",
+       "at": "kameeni",
+       "dur": 0.7
+      },
+      {
+       "do": "point",
+       "at": "chudail",
+       "dur": 1.0
+      }
+     ]
+    },
+    "saas": {
+     "at": [
+      2.3,
+      0,
+      1.4
+     ],
+     "face": -60,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "nod",
+       "at": "sau gaaliyan",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.89,
+       19.82
+      ],
+      "look": [
+       0,
+       3.55,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.77,
+       17.99
+      ],
+      "look": [
+       0.6,
+       3.55,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "sau gaaliyan+.05",
+     "gain": 0.4
+    },
+    {
+     "sfx": "ding",
+     "at": "kameeni+.05",
+     "gain": 0.4
+    },
+    {
+     "sfx": "ding",
+     "at": "chudail+.05",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*Sharma aunty* roz apni saas ko",
+    "*sau gaaliyan* deti hain,",
+    "*kameeni budhiya, chudail.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "saas",
+     "v": 40960,
+     "unit": "DIN",
+     "scale": 0.62,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [],
+     "dx": -0.2
+    }
+   ],
+   "cast": {
+    "saas": {
+     "at": [
+      0.4,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0.1,
+       "dur": 30
+      }
+     ]
+    },
+    "sharma_aunty": {
+     "at": [
+      -3.4,
+      0,
+      0.6
+     ],
+     "face": 40,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.53,
+       15.55
+      ],
+      "look": [
+       0.2,
+       3.55,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.4,
+       14.33
+      ],
+      "look": [
+       0.2,
+       3.55,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "112 SAAL",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "112",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Saas *112 saal* ki ho gayi hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "u1",
+     "v": 9214,
+     "unit": "DIN",
+     "scale": 0.8,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.2,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "aunty1",
+     "v": 15402,
+     "unit": "DIN",
+     "scale": 0.8,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.5,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "golu",
+     "v": 25310,
+     "unit": "DIN",
+     "scale": 0.75,
+     "dy": 1.8,
+     "low": 5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.8,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "u2",
+     "v": 402,
+     "unit": "DIN",
+     "scale": 0.8,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 1.1,
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -4.2,
+      0,
+      0.6
+     ],
+     "face": 20,
+     "expr": "smile"
+    },
+    "aunty1": {
+     "at": [
+      -1.4,
+      0,
+      1.4
+     ],
+     "face": 10,
+     "expr": "smile"
+    },
+    "golu": {
+     "at": [
+      1.4,
+      0,
+      1.6
+     ],
+     "face": -10,
+     "expr": "grin"
+    },
+    "u2": {
+     "at": [
+      4.2,
+      0,
+      0.6
+     ],
+     "face": -20,
+     "expr": "happy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       5.7,
+       26.05
+      ],
+      "look": [
+       0,
+       3.75,
+       0.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.46,
+       23.61
+      ],
+      "look": [
+       0,
+       3.75,
+       0.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": 0.2,
+     "gain": 0.35
+    },
+    {
+     "sfx": "popup",
+     "at": 0.5,
+     "gain": 0.35
+    },
+    {
+     "sfx": "popup",
+     "at": 0.8,
+     "gain": 0.35
+    },
+    {
+     "sfx": "popup",
+     "at": 1.1,
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Yahan sabke sar ke upar",
+    "unki *bachi hui umar* dikhti hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 3,
+     "unit": "DIN",
+     "scale": 0.7,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.3,
+       "dur": 0.45
+      },
+      {
+       "do": "buzz",
+       "at": "teen din",
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "tired"
+    },
+    "me": {
+     "at": [
+      -1.4,
+      0,
+      2.2
+     ],
+     "face": 40,
+     "expr": "sad",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "teen din"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.56,
+       4.37,
+       18.69
+      ],
+      "look": [
+       0.8,
+       3.15,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.67,
+       4.08,
+       15.07
+      ],
+      "look": [
+       1.4,
+       3.35,
+       0.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "teen din",
+     "gain": 0.45
+    },
+    {
+     "sfx": "sadtrombone",
+     "at": "teen din+.4",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Aur meri *dadi* ke sar par likha tha,",
+    "sirf *teen din.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "headshake",
+       "at": "gaali",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.37,
+       14.9
+      ],
+      "look": [
+       0,
+       3.15,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.25,
+       13.07
+      ],
+      "look": [
+       0,
+       3.15,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Dikkat ye thi ki maine aaj tak",
+    "kisi ko *gaali* nahi di."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "cast": {
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      1.6
+     ],
+     "face": 60,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "bow",
+       "at": 0.1,
+       "dur": 1.6
+      }
+     ]
+    },
+    "u1": {
+     "at": [
+      1.8,
+      0,
+      1.2
+     ],
+     "face": -60,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "nod",
+       "at": "sanskari",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       19.87
+      ],
+      "look": [
+       0,
+       3.75,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       18.04
+      ],
+      "look": [
+       0,
+       3.75,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "100% SANSKARI",
+      "style": "banner",
+      "bg": "#ffd21f",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "sanskari",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Main mohalle ka sabse",
+    "*sanskari* bachcha hoon."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 3,
+     "unit": "DIN",
+     "scale": 0.7,
+     "dy": 2.0,
+     "low": 5,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "tired"
+    },
+    "me": {
+     "at": [
+      -1.0,
+      0,
+      2.2
+     ],
+     "face": 60,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "do": "point",
+       "at": "gandi",
+       "dur": 0.9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.36,
+       4.37,
+       17.47
+      ],
+      "look": [
+       0.6,
+       3.15,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.36,
+       4.25,
+       15.64
+      ],
+      "look": [
+       0.6,
+       3.15,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Maine *himmat* karke bola,",
+    "dadi, aap thodi *gandi* ho."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 3,
+     "unit": "DIN",
+     "scale": 0.8,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "buzz",
+       "at": "hila",
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "sus"
+    },
+    "me": {
+     "at": [
+      -1.0,
+      0,
+      2.2
+     ],
+     "face": 60,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.56,
+       4.75,
+       11.46
+      ],
+      "look": [
+       1.8,
+       4.75,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.56,
+       4.75,
+       10.6
+      ],
+      "look": [
+       1.8,
+       4.75,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "hila",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Counter *hila tak nahi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "cast": {
+    "me": {
+     "at": [
+      -5.0,
+      0,
+      1.8
+     ],
+     "face": 90,
+     "expr": "determined",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.8,
+        0,
+        1.8
+       ],
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "expr": "smile",
+       "at": "Lucky"
+      }
+     ]
+    },
+    "lucky": {
+     "at": [
+      2.2,
+      0,
+      1.2
+     ],
+     "face": -50,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "flex",
+       "at": "Lucky",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.57,
+       19.21
+      ],
+      "look": [
+       0,
+       3.35,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.33,
+       17.26
+      ],
+      "look": [
+       0.6,
+       3.35,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.3
+    },
+    {
+     "title": {
+      "text": "GAALIBAAZ LUCKY",
+      "style": "banner",
+      "bg": "#e8202a",
+      "color": "#fff",
+      "size": 56
+     },
+     "at": "Lucky",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Toh main gaya mohalle ke",
+    "sabse bade *gaalibaaz,*",
+    "*Lucky* ke paas."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "sofaW": 8,
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "gaalibook49",
+     "at": [
+      0.4,
+      0,
+      -0.4
+     ],
+     "scale": 0.9,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.05,
+       "dur": 0.5
+      },
+      {
+       "do": "flip",
+       "at": "kitaab",
+       "dur": 0.5
+      },
+      {
+       "do": "flip",
+       "at": "rata",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "lucky": {
+     "at": [
+      3.0,
+      0,
+      0.2
+     ],
+     "face": -50,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": 0.3,
+       "dur": 30
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -2.6,
+      0,
+      0.6
+     ],
+     "face": 40,
+     "expr": "scared",
+     "hold": "book",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "nod",
+       "at": "rata",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.04,
+       4.86,
+       17.12
+      ],
+      "look": [
+       0.2,
+       3.15,
+       -0.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.04,
+       4.61,
+       15.42
+      ],
+      "look": [
+       0.2,
+       3.15,
+       -0.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "swing",
+     "at": "kitaab",
+     "gain": 0.35
+    },
+    {
+     "sfx": "swing",
+     "at": "rata",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Lucky ne ek raat mein mujhe",
+    "*gaaliyon ki poori kitaab*",
+    "rata di."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 3,
+     "unit": "DIN",
+     "scale": 0.7,
+     "dy": 2.0,
+     "low": 5,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "tired"
+    },
+    "me": {
+     "at": [
+      -4.6,
+      0,
+      2.4
+     ],
+     "face": 90,
+     "expr": "determined",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1.0,
+        0,
+        2.2
+       ],
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.09,
+       4.61,
+       19.3
+      ],
+      "look": [
+       0.4,
+       3.15,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.23,
+       4.37,
+       17.47
+      ],
+      "look": [
+       0.6,
+       3.15,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "Subah main dadi ke saamne",
+    "khada hua, aur bola,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 3,
+     "unit": "DIN",
+     "scale": 0.7,
+     "dy": 2.0,
+     "low": 5,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "bhosdiwaali"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.0,
+      0,
+      2.2
+     ],
+     "face": 60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "slam",
+       "at": "Dadi",
+       "dur": 0.8
+      },
+      {
+       "do": "point",
+       "at": "bhosdiwaali",
+       "dur": 1.3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.53,
+       4.37,
+       14.94
+      ],
+      "look": [
+       0.2,
+       3.15,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.29,
+       4.25,
+       13.36
+      ],
+      "look": [
+       0.2,
+       3.15,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.08,
+     "at": "bhosdiwaali",
+     "dur": 0.4,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*Dadi,* tu bahut badi",
+    "*bhosdiwaali budhiya* hai!"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 3,
+     "unit": "DIN",
+     "scale": 0.8,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "set",
+       "at": "chaar",
+       "v": 4,
+       "dur": 0.35,
+       "plus": "+1 DIN"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "tearsmile",
+       "at": "chaar+.3"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.0,
+      0,
+      2.2
+     ],
+     "face": 60,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "grin",
+       "at": "chaar+.3"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.56,
+       4.79,
+       11.82
+      ],
+      "look": [
+       1.8,
+       4.55,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.56,
+       4.79,
+       11.09
+      ],
+      "look": [
+       1.8,
+       4.55,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "chaar",
+     "gain": 0.6
+    },
+    {
+     "sfx": "levelup",
+     "at": "chaar+.1",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Counter *teen se chaar* ho gaya."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 4,
+     "unit": "DIN",
+     "scale": 0.6,
+     "dy": 2.0,
+     "low": 5,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "tearsmile"
+    },
+    "me": {
+     "at": [
+      -1.0,
+      0,
+      2.2
+     ],
+     "face": 60,
+     "expr": "tearsmile"
+    },
+    "u1": {
+     "at": [
+      -4.2,
+      0,
+      -0.4
+     ],
+     "face": 30,
+     "expr": "tearsmile",
+     "do": [
+      {
+       "do": "cry",
+       "at": "aansu",
+       "dur": 2
+      }
+     ]
+    },
+    "aunty1": {
+     "at": [
+      -2.6,
+      0,
+      -1.4
+     ],
+     "face": 20,
+     "expr": "tearsmile",
+     "do": [
+      {
+       "do": "cry",
+       "at": "aansu",
+       "dur": 2
+      }
+     ]
+    },
+    "u2": {
+     "at": [
+      4.8,
+      0,
+      -1.0
+     ],
+     "face": -30,
+     "expr": "tearsmile",
+     "do": [
+      {
+       "do": "cry",
+       "at": "aansu",
+       "dur": 2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.04,
+       5.55,
+       23.75
+      ],
+      "look": [
+       0.2,
+       3.35,
+       0.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.04,
+       5.3,
+       21.92
+      ],
+      "look": [
+       0.2,
+       3.35,
+       0.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Poore mohalle ki aankhon mein",
+    "*aansu* aa gaye."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 4,
+     "unit": "DIN",
+     "scale": 0.7,
+     "dy": 2.0,
+     "low": 5,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      3.0,
+      0,
+      1.2
+     ],
+     "face": -80,
+     "expr": "sus"
+    },
+    "u1": {
+     "at": [
+      1.2,
+      0,
+      1.4
+     ],
+     "face": 90,
+     "expr": "determined"
+    },
+    "aunty1": {
+     "at": [
+      -0.5,
+      0,
+      1.4
+     ],
+     "face": 90,
+     "expr": "determined"
+    },
+    "sharma_aunty": {
+     "at": [
+      -2.2,
+      0,
+      1.4
+     ],
+     "face": 90,
+     "expr": "determined"
+    },
+    "u2": {
+     "at": [
+      -3.9,
+      0,
+      1.4
+     ],
+     "face": 90,
+     "expr": "determined"
+    },
+    "golu": {
+     "at": [
+      -5.4,
+      0,
+      1.4
+     ],
+     "face": 90,
+     "expr": "grin"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       5.75,
+       26.58
+      ],
+      "look": [
+       -0.6,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       5.5,
+       24.75
+      ],
+      "look": [
+       -0.4,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "Phir poora mohalla",
+    "*line* mein lag gaya."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 4,
+     "unit": "DIN",
+     "scale": 0.7,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "set",
+       "at": "haramkhor",
+       "v": 5,
+       "dur": 0.3,
+       "plus": "+1 DIN"
+      },
+      {
+       "do": "set",
+       "at": "chutiya",
+       "v": 6,
+       "dur": 0.3,
+       "plus": "+1 DIN"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "happy"
+    },
+    "u1": {
+     "at": [
+      -1.0,
+      0,
+      2.2
+     ],
+     "face": 60,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "haramkhor",
+       "dur": 1.0
+      }
+     ]
+    },
+    "aunty1": {
+     "at": [
+      -2.6,
+      0,
+      1.0
+     ],
+     "face": 50,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "slam",
+       "at": "chutiya",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.04,
+       4.61,
+       17.43
+      ],
+      "look": [
+       0.2,
+       3.15,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.04,
+       4.37,
+       15.6
+      ],
+      "look": [
+       0.2,
+       3.15,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "haramkhor+.05",
+     "gain": 0.5
+    },
+    {
+     "sfx": "ding",
+     "at": "chutiya+.05",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Kisi ne bola *haramkhor,*",
+    "kisi ne bola *chutiya budhiya.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 6,
+     "unit": "DIN",
+     "scale": 0.85,
+     "dy": 2.0,
+     "low": 5,
+     "anim": [
+      {
+       "do": "set",
+       "at": "Counter",
+       "v": 10000,
+       "dur": 2.0,
+       "plus": "+9,994 DIN",
+       "ease": "lin"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.0,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "das hazaar"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.56,
+       4.84,
+       12.68
+      ],
+      "look": [
+       1.8,
+       4.35,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.56,
+       4.84,
+       11.58
+      ],
+      "look": [
+       1.8,
+       4.35,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "coins",
+     "at": "Counter",
+     "gain": 0.4
+    },
+    {
+     "sfx": "levelup",
+     "at": "das hazaar",
+     "gain": 0.5
+    },
+    {
+     "sfx": "cheer",
+     "at": "das hazaar+.2",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Counter pahunch gaya",
+    "*das hazaar din.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 10000,
+     "unit": "DIN",
+     "scale": 0.7,
+     "dy": 2.0,
+     "low": 5,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      1.0,
+      0,
+      1.6
+     ],
+     "face": -30,
+     "expr": "furious",
+     "hold": {
+      "type": "chappal44",
+      "s": 1.6,
+      "color": "#e8202a"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": "chappal",
+       "dur": 60
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.8,
+      0,
+      2.2
+     ],
+     "face": 60,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       4.57,
+       16.73
+      ],
+      "look": [
+       -0.2,
+       3.35,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       4.33,
+       15.26
+      ],
+      "look": [
+       -0.2,
+       3.35,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "chappal",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Dadi uthi, *chappal* uthayi,",
+    "aur boli,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 10000,
+     "unit": "DIN",
+     "scale": 0.6,
+     "dy": 2.0,
+     "low": 5,
+     "anim": []
+    },
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "v": 21900,
+     "unit": "DIN",
+     "scale": 0.6,
+     "dy": 1.9,
+     "low": 5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.05,
+       "dur": 0.45
+      },
+      {
+       "do": "set",
+       "at": "Ruk",
+       "v": 21901,
+       "dur": 0.3,
+       "plus": "+1 DIN"
+      },
+      {
+       "do": "set",
+       "at": "gaaliyan",
+       "v": 30000,
+       "dur": 1.0,
+       "plus": "+1 DIN",
+       "ease": "lin"
+      },
+      {
+       "do": "set",
+       "at": "do sau",
+       "v": 73000,
+       "dur": 1.2,
+       "plus": "+200 SAAL",
+       "ease": "lin"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      1.6,
+      0,
+      1.6
+     ],
+     "face": -60,
+     "expr": "furious",
+     "hold": {
+      "type": "chappal44",
+      "s": 1.6,
+      "color": "#e8202a"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "slam",
+       "at": "Ruk",
+       "dur": 0.7
+      },
+      {
+       "do": "point",
+       "at": "do sau",
+       "dur": 1.2
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.8,
+      0,
+      2.0
+     ],
+     "face": 60,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "expr": "shock",
+       "at": "do sau"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.77,
+       18.56
+      ],
+      "look": [
+       0,
+       3.55,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.65,
+       16.73
+      ],
+      "look": [
+       0,
+       3.55,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": "Ruk",
+     "dur": 0.35,
+     "sfx": false
+    },
+    {
+     "sfx": "ding",
+     "at": "Ruk+.05",
+     "gain": 0.5
+    },
+    {
+     "sfx": "levelup",
+     "at": "do sau",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Ruk madarchod,*",
+    "ab main tujhe itni gaaliyan doongi",
+    "ki tu *do sau saal* jiyega!"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "sofaW": 8,
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadi",
+     "v": 10002,
+     "unit": "DIN",
+     "scale": 0.55,
+     "dy": 1.9,
+     "low": 5,
+     "anim": []
+    },
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "v": 73004,
+     "unit": "DIN",
+     "scale": 0.55,
+     "dy": 1.9,
+     "low": 5,
+     "anim": []
+    },
+    {
+     "type": "hearts",
+     "at": [
+      -2.4,
+      5.2,
+      0.8
+     ],
+     "to": [
+      4.6,
+      0,
+      0
+     ],
+     "n": 5,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "aarti",
+       "dur": 1.3
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -2.4,
+      0,
+      0.8
+     ],
+     "face": 50,
+     "expr": "furious",
+     "hold": {
+      "type": "aarti49",
+      "s": 0.55
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.4,
+      0,
+      0.8
+     ],
+     "face": -50,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "aarti",
+       "dur": 1.2
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -0.4,
+      0,
+      -1.4
+     ],
+     "face": 10,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "clap",
+       "at": 0.2,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.77,
+       18.78
+      ],
+      "look": [
+       0,
+       3.55,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.65,
+       16.95
+      ],
+      "look": [
+       0,
+       3.55,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "aarti",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Ab hamare ghar mein roz subah,",
+    "*gaaliyon ki aarti* hoti hai."
+   ]
+  }
+ ]
+}

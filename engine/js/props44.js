@@ -96,7 +96,7 @@ Object.assign(PROPS, {
 
   chappal44(o = {}) {
     const g = new THREE.Group(); const sole = M(o.color || '#3a6fd8', { roughness: .6 });
-    box(.5, 1.25, .1, sole, 0, .45, 0, g); box(.42, .1, .22, M('#f4f4f4'), 0, .7, .12, g);
+    box(.5, 1.25, .1, sole, 0, .45, 0, g); box(.42, .1, .22, M('#f4f4f4'), 0, .7, .12, g); g.scale.setScalar(o.s ?? 1);
     return { obj: g, hold: { pos: [0, -.1, .35], rot: [0, 0, 0] } };
   },
 
