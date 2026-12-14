@@ -1,0 +1,2740 @@
+{
+ "title": "Hichki",
+ "logline": "When someone remembers you, you hiccup and hear what they say about you.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 50,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.85
+  },
+  "golu": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#ffb020",
+   "shirtDesign": "number:7",
+   "pants": "#3a3d44",
+   "size": 0.7
+  },
+  "sharma": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "kurta",
+   "pants": "#f2f2f2",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "beard": null,
+   "mooch": "#1b120c",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "u1": {
+   "preset": "lungi_uncle",
+   "skin": "#a86f44",
+   "shirt": "#16a3a3"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#3a7d44",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "boss": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#1f2a44",
+   "shirtDesign": "tie",
+   "accent": "#e8202a",
+   "pants": "#1f2a44",
+   "hair": "short",
+   "hairColor": "#888888",
+   "beard": null,
+   "mooch": "#888888"
+  },
+  "pinky": {
+   "preset": "girl",
+   "skin": "#e0a878",
+   "shirt": "#ff5fa2",
+   "pants": "#6fa8ff",
+   "hair": "pony",
+   "hairColor": "#1b120c",
+   "size": 0.85
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#e8282b",
+   "pants": "#e8282b",
+   "odhni": "#ffd21f"
+  },
+  "didi": {
+   "preset": "girl",
+   "skin": "#c58c5c",
+   "shirt": "#8e44d6",
+   "pants": "#2a2d36",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "size": 0.92
+  },
+  "d1": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shirt": "#22c55e",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "size": 0.85
+  },
+  "d2": {
+   "preset": "boy",
+   "skin": "#a86f44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#ffb020",
+   "shirtDesign": "plain",
+   "pants": "#1f3a8a",
+   "size": 0.85
+  },
+  "d3": {
+   "preset": "boy",
+   "skin": "#d9a072",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#e8202a",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.85
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "golu",
+     "dx": 1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "hichki"
+      }
+     ]
+    },
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "golu",
+     "text": "MERA PYAARA\nGOLU!",
+     "kind": "love",
+     "scale": 0.72,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "bol",
+       "dur": 0.45
+      }
+     ],
+     "dx": 0.3
+    }
+   ],
+   "cast": {
+    "golu": {
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "jump",
+       "at": "hichki",
+       "dur": 0.35
+      },
+      {
+       "expr": "shock",
+       "at": "hichki"
+      },
+      {
+       "expr": "love",
+       "at": "bol"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.37,
+       16.12
+      ],
+      "look": [
+       0,
+       3.15,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.13,
+       13.68
+      ],
+      "look": [
+       0,
+       3.15,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "hichki",
+     "gain": 0.6
+    },
+    {
+     "sfx": "sparkle",
+     "at": "bol",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Is mohalle mein koi tumhe *yaad* kare,",
+    "toh tumhe *hichki* aati hai,",
+    "aur sunai deta hai",
+    "woh kya *bol* raha hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "scooter",
+     "at": [
+      4.6,
+      0,
+      0.6
+     ],
+     "yaw": -90,
+     "color": "#e8202a"
+    },
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "sharma",
+     "dx": 1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "Sharma ji"
+      }
+     ]
+    },
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "sharma",
+     "text": "SAALA KAMINA,\nSCOOTER LAUTA!",
+     "kind": "gaali",
+     "scale": 0.95,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "saala kamina",
+       "dur": 0.45
+      },
+      {
+       "do": "buzz",
+       "at": "saala kamina+.1",
+       "dur": 0.7
+      }
+     ],
+     "dx": -0.4
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      1.6,
+      0,
+      1.6
+     ],
+     "face": -20,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "jump",
+       "at": "Sharma ji",
+       "dur": 0.35
+      },
+      {
+       "expr": "shock",
+       "at": "Sharma ji"
+      },
+      {
+       "expr": "nervous",
+       "at": "saala kamina"
+      }
+     ]
+    },
+    "u1": {
+     "at": [
+      -3.6,
+      0,
+      -1.0
+     ],
+     "face": 40,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "sunai diya",
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.09,
+       4.77,
+       19.3
+      ],
+      "look": [
+       0.4,
+       3.55,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.36,
+       4.65,
+       17.59
+      ],
+      "look": [
+       0.6,
+       3.55,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "Sharma ji",
+     "gain": 0.6
+    },
+    {
+     "sfx": "buzzer",
+     "at": "saala kamina",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Sharma ji* ko hichki aayi,",
+    "aur sunai diya,",
+    "*saala kamina,*",
+    "mera scooter le gaya,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "scooter",
+     "at": [
+      4.6,
+      0,
+      0.6
+     ],
+     "yaw": -90,
+     "color": "#e8202a"
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      1.6,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.4,
+       4.13,
+       12.5
+      ],
+      "look": [
+       2.4,
+       3.15,
+       1.4
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2.5,
+       4.0,
+       11.4
+      ],
+      "look": [
+       2.5,
+       3.15,
+       1.4
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "sharma",
+     "at": "lautaya",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "aaj tak nahi *lautaya.*"
+   ]
+  },
+  {
+   "set": "office",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "dx": 1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "hichkiyan"
+      },
+      {
+       "do": "hic",
+       "at": "hichkiyan+.6"
+      },
+      {
+       "do": "hic",
+       "at": "hichkiyan+1.2"
+      },
+      {
+       "do": "hic",
+       "at": "boss+.5"
+      }
+     ]
+    },
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "text": "NIKAMMA!\nBHOSDIKE!",
+     "kind": "gaali",
+     "scale": 0.72,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "boss",
+       "dur": 0.45
+      },
+      {
+       "do": "buzz",
+       "at": "boss+.1",
+       "dur": 0.7
+      }
+     ],
+     "dx": -0.4
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "hold": "laptop",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "jump",
+       "at": "hichkiyan",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "hichkiyan+.6",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "hichkiyan+1.2",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "boss+.5",
+       "dur": 0.35
+      }
+     ]
+    },
+    "boss": {
+     "at": [
+      -3.4,
+      0,
+      -0.6
+     ],
+     "face": 30,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "slam",
+       "at": "boss",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.18,
+       5.21,
+       20.52
+      ],
+      "look": [
+       -0.8,
+       3.75,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.18,
+       5.09,
+       19.06
+      ],
+      "look": [
+       -0.8,
+       3.75,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan",
+     "gain": 0.6
+    },
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan+.6",
+     "gain": 0.5
+    },
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan+1.2",
+     "gain": 0.5
+    },
+    {
+     "sfx": "buzzer",
+     "at": "boss",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Papa* ko toh office mein",
+    "din bhar *hichkiyan* aati hain.",
+    "Sab *boss* ki gaaliyan."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "text": "HICHKI: 0",
+     "kind": "gaali",
+     "scale": 0.72,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "nahi",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "face": 0,
+     "expr": "sad"
+    },
+    "u1": {
+     "at": [
+      -4.0,
+      0,
+      -1.4
+     ],
+     "face": 60,
+     "expr": "laugh"
+    },
+    "golu": {
+     "at": [
+      4.0,
+      0,
+      -1.4
+     ],
+     "face": -60,
+     "expr": "laugh"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.37,
+       16.73
+      ],
+      "look": [
+       0,
+       3.15,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.13,
+       14.29
+      ],
+      "look": [
+       0,
+       3.15,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "nahi",
+     "gain": 0.4
+    },
+    {
+     "icon": "sad",
+     "on": "me",
+     "at": "yaad hi nahi",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Par mujhe aaj tak",
+    "ek bhi hichki *nahi* aayi.",
+    "Koi mujhe *yaad hi nahi* karta."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "hearts",
+     "at": [
+      -2.4,
+      4.8,
+      1.6
+     ],
+     "to": [
+      4.8,
+      0,
+      0
+     ],
+     "n": 5,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "Pinky",
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      1.6
+     ],
+     "face": 60,
+     "expr": "love"
+    },
+    "pinky": {
+     "at": [
+      2.4,
+      0,
+      1.4
+     ],
+     "face": -30,
+     "expr": "smile",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.66,
+       4.53,
+       16.77
+      ],
+      "look": [
+       0,
+       3.55,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.93,
+       4.28,
+       15.06
+      ],
+      "look": [
+       0,
+       3.55,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "Pinky",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Aur mujhe *Pinky* pasand hai.",
+    "Main din bhar use *yaad* karta hoon,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "text": "HICHKI: 0",
+     "kind": "gaali",
+     "scale": 0.72,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "hichki nahi",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "sad"
+    },
+    "pinky": {
+     "at": [
+      2.4,
+      0,
+      1.4
+     ],
+     "face": -30,
+     "expr": "smile",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       19.87
+      ],
+      "look": [
+       0,
+       3.75,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       18.04
+      ],
+      "look": [
+       0,
+       3.75,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "hichki nahi",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "par uski taraf se",
+    "ek bhi *hichki nahi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "cycle",
+     "at": [
+      -0.6,
+      0,
+      2.4
+     ],
+     "yaw": 90,
+     "color": "#2b7bf0"
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.6,
+      0,
+      2.2
+     ],
+     "face": 20,
+     "expr": "determined",
+     "do": [
+      {
+       "expr": "dizzy",
+       "at": "sau chakkar"
+      },
+      {
+       "do": "tremble",
+       "at": "sau chakkar",
+       "dur": 2
+      }
+     ]
+    },
+    "pinky": {
+     "at": [
+      3.2,
+      0,
+      -0.6
+     ],
+     "face": -20,
+     "expr": "bored",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.61,
+       18.08
+      ],
+      "look": [
+       0,
+       3.15,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.37,
+       16.37
+      ],
+      "look": [
+       0,
+       3.15,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "idea",
+     "on": "me",
+     "at": "plan",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "100 CHAKKAR",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "sau chakkar",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": "sau chakkar+.4",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Toh maine *plan* banaya.",
+    "Uske ghar ke saamne",
+    "cycle ke *sau chakkar* lagaye."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "gift44",
+     "at": [
+      1.4,
+      0,
+      1.8
+     ],
+     "color": "#7a3b12",
+     "s": 1.0
+    },
+    {
+     "type": "patang",
+     "at": [
+      2.8,
+      0.2,
+      2.4
+     ],
+     "color": "#ff3b6b",
+     "s": 1.2,
+     "anim": [
+      {
+       "do": "drop",
+       "at": "patang",
+       "dur": 0.6,
+       "h": 6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      1.8
+     ],
+     "face": 60,
+     "expr": "grin",
+     "hold": "rose",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "pinky": {
+     "at": [
+      2.4,
+      0,
+      1.0
+     ],
+     "face": -50,
+     "expr": "bored",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.28,
+       4.41,
+       16.77
+      ],
+      "look": [
+       0.4,
+       2.95,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.29,
+       15.31
+      ],
+      "look": [
+       0.4,
+       2.95,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "Chocolate",
+     "gain": 0.4
+    },
+    {
+     "sfx": "popup",
+     "at": "gulaab",
+     "gain": 0.4
+    },
+    {
+     "sfx": "whoosh",
+     "at": "patang",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*Chocolate* di, *gulaab* diya,",
+    "uski chhat pe *patang* bhi giraayi."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "gift44",
+     "at": [
+      1.4,
+      0,
+      1.8
+     ],
+     "color": "#7a3b12",
+     "s": 1.0
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      1.8
+     ],
+     "face": 20,
+     "expr": "sad",
+     "hold": "rose",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.16,
+       3.93,
+       12.46
+      ],
+      "look": [
+       -1.4,
+       2.95,
+       1.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -1.28,
+       3.8,
+       11.36
+      ],
+      "look": [
+       -1.4,
+       2.95,
+       1.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "ZERO HICHKI",
+      "style": "banner",
+      "bg": "#e8202a",
+      "color": "#fff",
+      "size": 56
+     },
+     "at": "zero",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Phir bhi,",
+    "*zero* hichki."
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "setOpts": {
+    "scale": 1.2,
+    "wall": "#ffd6e7"
+   },
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "dx": 1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "hichki"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.6,
+      0,
+      0.4
+     ],
+     "face": 0,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "jump",
+       "at": "hichki",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "uchhal",
+       "dur": 0.35
+      },
+      {
+       "expr": "shock",
+       "at": "hichki"
+      },
+      {
+       "expr": "happy",
+       "at": "uchhal"
+      },
+      {
+       "do": "cheer",
+       "at": "uchhal+.3",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.37,
+       13.94
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.25,
+       12.84
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "hichki",
+     "gain": 0.6
+    },
+    {
+     "sfx": "levelup",
+     "at": "uchhal",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Phir ek raat, *hichki!*",
+    "Main *uchhal* pada."
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "setOpts": {
+    "scale": 1.2,
+    "wall": "#ffd6e7"
+   },
+   "props": [
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "text": "KAHAN MAR GAYA\nNAALAYAK!",
+     "kind": "gaali",
+     "scale": 0.72,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "naalayak",
+       "dur": 0.45
+      },
+      {
+       "do": "buzz",
+       "at": "naalayak+.1",
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.6,
+      0,
+      0.4
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "naalayak"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.37,
+       13.94
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.25,
+       12.84
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "naalayak",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Sunai diya,",
+    "kahan mar gaya *naalayak,*",
+    "khana thanda ho raha hai."
+   ]
+  },
+  {
+   "set": "rasoi",
+   "mood": "glownight",
+   "setOpts": {},
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "furious",
+     "hold": "belan",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.0,
+       10.5
+      ],
+      "look": [
+       0,
+       3.6,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.0,
+       9.6
+      ],
+      "look": [
+       0,
+       3.6,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": "Mummy",
+     "dur": 0.9,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*Mummy* thi."
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "setOpts": {
+    "scale": 1.2,
+    "wall": "#ffd6e7"
+   },
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "dx": 1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "hichki"
+      }
+     ]
+    },
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "text": "SAALE, MERA\nCHARGER DE!",
+     "kind": "gaali",
+     "scale": 0.72,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "charger",
+       "dur": 0.45
+      },
+      {
+       "do": "buzz",
+       "at": "charger+.1",
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.6,
+      0,
+      0.4
+     ],
+     "face": 0,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "jump",
+       "at": "hichki",
+       "dur": 0.35
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.37,
+       13.94
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.25,
+       12.84
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "hichki",
+     "gain": 0.6
+    },
+    {
+     "sfx": "buzzer",
+     "at": "charger",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Phir *hichki.*",
+    "Saale, mera *charger* wapas kar."
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "setOpts": {
+    "scale": 1.2,
+    "wall": "#c9e8ff"
+   },
+   "cast": {
+    "didi": {
+     "at": [
+      0.6,
+      0,
+      0.4
+     ],
+     "face": 0,
+     "expr": "furious",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.37,
+       13.94
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.25,
+       12.84
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "didi",
+     "at": "Didi",
+     "dur": 0.8,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*Didi.*"
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "glownight",
+   "setOpts": {
+    "scale": 1.2,
+    "wall": "#ffd6e7"
+   },
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "dx": 1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "hichkiyan"
+      },
+      {
+       "do": "hic",
+       "at": "hichkiyan+.5"
+      },
+      {
+       "do": "hic",
+       "at": "hichkiyan+1.0"
+      },
+      {
+       "do": "hic",
+       "at": "hichkiyan+1.5"
+      },
+      {
+       "do": "hic",
+       "at": "Bhosdike+.6"
+      }
+     ]
+    },
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "text": "BHOSDIKE,\nPUBG PE AA!",
+     "kind": "gaali",
+     "scale": 0.72,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "Bhosdike",
+       "dur": 0.45
+      },
+      {
+       "do": "buzz",
+       "at": "Bhosdike+.1",
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.6,
+      0,
+      0.4
+     ],
+     "face": 0,
+     "expr": "dizzy",
+     "do": [
+      {
+       "do": "jump",
+       "at": "hichkiyan",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "hichkiyan+.5",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "hichkiyan+1.0",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "hichkiyan+1.5",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "Bhosdike+.6",
+       "dur": 0.35
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.37,
+       13.94
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.25,
+       12.84
+      ],
+      "look": [
+       0.6,
+       3.15,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan",
+     "gain": 0.6
+    },
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan+.5",
+     "gain": 0.5
+    },
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan+1.0",
+     "gain": 0.5
+    },
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan+1.5",
+     "gain": 0.5
+    },
+    {
+     "sfx": "buzzer",
+     "at": "Bhosdike",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Phir toh poori raat *hichkiyan.*",
+    "*Bhosdike,* PUBG pe aa."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": false
+   },
+   "cast": {
+    "d1": {
+     "at": [
+      -2.6,
+      0,
+      1.4
+     ],
+     "face": 25,
+     "expr": "grin",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "d2": {
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "d3": {
+     "at": [
+      2.6,
+      0,
+      1.4
+     ],
+     "face": -25,
+     "expr": "grin",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.57,
+       16.82
+      ],
+      "look": [
+       0,
+       3.35,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.45,
+       15.6
+      ],
+      "look": [
+       0,
+       3.35,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "Saare *dost.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "pinky",
+     "dx": -1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "Pinky+.4"
+      },
+      {
+       "do": "hic",
+       "at": "hichkiyan"
+      },
+      {
+       "do": "hic",
+       "at": "hichkiyan+.6"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "pinky": {
+     "at": [
+      4.6,
+      0,
+      1.6
+     ],
+     "face": -90,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        2.2,
+        0,
+        1.6
+       ],
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "do": "jump",
+       "at": "Pinky+.4",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "hichkiyan",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "hichkiyan+.6",
+       "dur": 0.35
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 60,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.73,
+       19.87
+      ],
+      "look": [
+       0,
+       3.75,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       18.04
+      ],
+      "look": [
+       0,
+       3.75,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "Pinky+.4",
+     "gain": 0.6
+    },
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan",
+     "gain": 0.5
+    },
+    {
+     "sfx": "hiccup",
+     "at": "hichkiyan+.6",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Agle din *Pinky* gusse mein",
+    "mere ghar aayi,",
+    "aur *hichkiyan* le rahi thi."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "pinky",
+     "dx": -1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "Pinky Pinky+.3"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "pinky": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -70,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "Kamine",
+       "dur": 2.4
+      },
+      {
+       "do": "jump",
+       "at": "Pinky Pinky+.3",
+       "dur": 0.35
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 60,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       4.53,
+       15.55
+      ],
+      "look": [
+       0.8,
+       3.55,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.9,
+       4.4,
+       14.33
+      ],
+      "look": [
+       0.9,
+       3.55,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.06,
+     "at": "Kamine",
+     "dur": 0.25,
+     "sfx": false
+    },
+    {
+     "sfx": "hiccup",
+     "at": "Pinky Pinky+.3",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*Kamine,* tu hi hai na",
+    "jo din bhar *Pinky Pinky* karta hai?"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "pinky",
+     "dx": -1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "hichki"
+      },
+      {
+       "do": "hic",
+       "at": "hichki+.6"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "pinky": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "jump",
+       "at": "hichki",
+       "dur": 0.35
+      },
+      {
+       "do": "jump",
+       "at": "hichki+.6",
+       "dur": 0.35
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -2.2,
+      0,
+      1.6
+     ],
+     "face": 60,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       4.33,
+       11.89
+      ],
+      "look": [
+       2.0,
+       3.35,
+       1.4
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2.0,
+       4.2,
+       10.67
+      ],
+      "look": [
+       2.0,
+       3.35,
+       1.4
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "hichki",
+     "gain": 0.6
+    },
+    {
+     "sfx": "hiccup",
+     "at": "hichki+.6",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Ek saal se teri wajah se",
+    "mujhe *hichki* aa rahi hai!"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "cast": {
+    "pinky": {
+     "at": [
+      1.6,
+      0,
+      1.6
+     ],
+     "face": -70,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "slam",
+       "at": "thappad-.15",
+       "dur": 0.7
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.4,
+      0,
+      1.6
+     ],
+     "face": 60,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "fall",
+       "at": "thappad+.1",
+       "dur": 1.4
+      },
+      {
+       "expr": "dizzy",
+       "at": "thappad+.1"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.33,
+       15.55
+      ],
+      "look": [
+       0,
+       3.35,
+       1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.2,
+       14.58
+      ],
+      "look": [
+       0,
+       3.35,
+       1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "slap",
+     "at": "thappad+.05",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.12,
+     "at": "thappad+.05",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "icon": "stars",
+     "on": "me",
+     "at": "thappad+.4",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Aur usne mujhe",
+    "*thappad* maara."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "hichki50",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "dx": 1.3,
+     "dy": 0.9,
+     "scale": 1.0,
+     "anim": [
+      {
+       "do": "hic",
+       "at": "hichki"
+      }
+     ]
+    },
+    {
+     "type": "hear47",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "text": "PAR SAALA HAI\nBAHUT CUTE",
+     "kind": "love",
+     "scale": 0.85,
+     "dy": 2.1,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "bahut cute",
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "type": "hearts",
+     "at": [
+      3.0,
+      4.6,
+      0.4
+     ],
+     "to": [
+      -4.4,
+      0,
+      1.0
+     ],
+     "n": 6,
+     "anim": [
+      {
+       "do": "fly",
+       "at": "bahut cute",
+       "dur": 1.3
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      1.6
+     ],
+     "face": 30,
+     "expr": "dizzy",
+     "do": [
+      {
+       "do": "jump",
+       "at": "hichki",
+       "dur": 0.35
+      },
+      {
+       "expr": "shock",
+       "at": "hichki"
+      },
+      {
+       "expr": "love",
+       "at": "bahut cute"
+      }
+     ]
+    },
+    "pinky": {
+     "at": [
+      3.0,
+      0,
+      0.4
+     ],
+     "face": 150,
+     "expr": "smirk",
+     "do": [
+      {
+       "expr": "love",
+       "at": "par saala"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.53,
+       16.21
+      ],
+      "look": [
+       0.4,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.4,
+       14.38
+      ],
+      "look": [
+       0.2,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "hiccup",
+     "at": "hichki",
+     "gain": 0.6
+    },
+    {
+     "sfx": "sparkle",
+     "at": "bahut cute",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "Tabhi mujhe *hichki* aayi,",
+    "aur sunai diya,",
+    "par saala hai",
+    "*bahut cute.*"
+   ]
+  }
+ ]
+}

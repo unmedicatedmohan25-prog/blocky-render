@@ -1,0 +1,261 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 48.756,
+ "lines": [
+  {
+   "text": "Is mohalle mein koi tumhe *yaad* kare,",
+   "start": 0.0,
+   "end": 1.617
+  },
+  {
+   "text": "toh tumhe *hichki* aati hai,",
+   "start": 1.617,
+   "end": 2.787
+  },
+  {
+   "text": "aur sunai deta hai",
+   "start": 2.787,
+   "end": 3.623
+  },
+  {
+   "text": "woh kya *bol* raha hai.",
+   "start": 3.623,
+   "end": 4.771
+  },
+  {
+   "text": "*Sharma ji* ko hichki aayi,",
+   "start": 4.771,
+   "end": 5.792
+  },
+  {
+   "text": "aur sunai diya,",
+   "start": 5.792,
+   "end": 6.404
+  },
+  {
+   "text": "*saala kamina,*",
+   "start": 6.404,
+   "end": 6.966
+  },
+  {
+   "text": "mera scooter le gaya,",
+   "start": 6.966,
+   "end": 7.833
+  },
+  {
+   "text": "aaj tak nahi *lautaya.*",
+   "start": 7.833,
+   "end": 8.952
+  },
+  {
+   "text": "*Papa* ko toh office mein",
+   "start": 8.952,
+   "end": 9.829
+  },
+  {
+   "text": "din bhar *hichkiyan* aati hain.",
+   "start": 9.829,
+   "end": 10.984
+  },
+  {
+   "text": "Sab *boss* ki gaaliyan.",
+   "start": 10.984,
+   "end": 12.015
+  },
+  {
+   "text": "Par mujhe aaj tak",
+   "start": 12.015,
+   "end": 12.668
+  },
+  {
+   "text": "ek bhi hichki *nahi* aayi.",
+   "start": 12.668,
+   "end": 13.601
+  },
+  {
+   "text": "Koi mujhe *yaad hi nahi* karta.",
+   "start": 13.601,
+   "end": 14.92
+  },
+  {
+   "text": "Aur mujhe *Pinky* pasand hai.",
+   "start": 14.92,
+   "end": 16.038
+  },
+  {
+   "text": "Main din bhar use *yaad* karta hoon,",
+   "start": 16.038,
+   "end": 17.351
+  },
+  {
+   "text": "par uski taraf se",
+   "start": 17.351,
+   "end": 18.031
+  },
+  {
+   "text": "ek bhi *hichki nahi.*",
+   "start": 18.031,
+   "end": 19.009
+  },
+  {
+   "text": "Toh maine *plan* banaya.",
+   "start": 19.009,
+   "end": 19.969
+  },
+  {
+   "text": "Uske ghar ke saamne",
+   "start": 19.969,
+   "end": 20.777
+  },
+  {
+   "text": "cycle ke *sau chakkar* lagaye.",
+   "start": 20.777,
+   "end": 22.19
+  },
+  {
+   "text": "*Chocolate* di, *gulaab* diya,",
+   "start": 22.19,
+   "end": 23.159
+  },
+  {
+   "text": "uski chhat pe *patang* bhi giraayi.",
+   "start": 23.159,
+   "end": 24.652
+  },
+  {
+   "text": "Phir bhi,",
+   "start": 24.652,
+   "end": 25.05
+  },
+  {
+   "text": "*zero* hichki.",
+   "start": 25.05,
+   "end": 25.875
+  },
+  {
+   "text": "Phir ek raat, *hichki!*",
+   "start": 25.875,
+   "end": 26.654
+  },
+  {
+   "text": "Main *uchhal* pada.",
+   "start": 26.654,
+   "end": 27.585
+  },
+  {
+   "text": "Sunai diya,",
+   "start": 27.585,
+   "end": 28.053
+  },
+  {
+   "text": "kahan mar gaya *naalayak,*",
+   "start": 28.053,
+   "end": 29.093
+  },
+  {
+   "text": "khana thanda ho raha hai.",
+   "start": 29.093,
+   "end": 30.185
+  },
+  {
+   "text": "*Mummy* thi.",
+   "start": 30.185,
+   "end": 30.853
+  },
+  {
+   "text": "Phir *hichki.*",
+   "start": 30.853,
+   "end": 31.54
+  },
+  {
+   "text": "Saale, mera *charger* wapas kar.",
+   "start": 31.54,
+   "end": 33.101
+  },
+  {
+   "text": "*Didi.*",
+   "start": 33.101,
+   "end": 33.613
+  },
+  {
+   "text": "Phir toh poori raat *hichkiyan.*",
+   "start": 33.613,
+   "end": 35.024
+  },
+  {
+   "text": "*Bhosdike,* PUBG pe aa.",
+   "start": 35.024,
+   "end": 35.947
+  },
+  {
+   "text": "Saare *dost.*",
+   "start": 35.947,
+   "end": 36.69
+  },
+  {
+   "text": "Agle din *Pinky* gusse mein",
+   "start": 36.69,
+   "end": 37.706
+  },
+  {
+   "text": "mere ghar aayi,",
+   "start": 37.706,
+   "end": 38.287
+  },
+  {
+   "text": "aur *hichkiyan* le rahi thi.",
+   "start": 38.287,
+   "end": 39.472
+  },
+  {
+   "text": "*Kamine,* tu hi hai na",
+   "start": 39.472,
+   "end": 40.302
+  },
+  {
+   "text": "jo din bhar *Pinky Pinky* karta hai?",
+   "start": 40.302,
+   "end": 41.795
+  },
+  {
+   "text": "Ek saal se teri wajah se",
+   "start": 41.795,
+   "end": 42.847
+  },
+  {
+   "text": "mujhe *hichki* aa rahi hai!",
+   "start": 42.847,
+   "end": 44.153
+  },
+  {
+   "text": "Aur usne mujhe",
+   "start": 44.153,
+   "end": 44.687
+  },
+  {
+   "text": "*thappad* maara.",
+   "start": 44.687,
+   "end": 45.465
+  },
+  {
+   "text": "Tabhi mujhe *hichki* aayi,",
+   "start": 45.465,
+   "end": 46.575
+  },
+  {
+   "text": "aur sunai diya,",
+   "start": 46.575,
+   "end": 47.241
+  },
+  {
+   "text": "par saala hai",
+   "start": 47.241,
+   "end": 47.851
+  },
+  {
+   "text": "*bahut cute.*",
+   "start": 47.851,
+   "end": 48.406
+  }
+ ]
+}
