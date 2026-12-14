@@ -1,0 +1,196 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 47.189,
+ "lines": [
+  {
+   "text": "Is mohalle mein jo *gaali* deta hai,",
+   "start": 0.0,
+   "end": 1.626
+  },
+  {
+   "text": "uski height ek inch *ghat* jaati hai,",
+   "start": 1.626,
+   "end": 3.311
+  },
+  {
+   "text": "aur jisko gaali di,",
+   "start": 3.311,
+   "end": 4.214
+  },
+  {
+   "text": "uski ek inch *badh* jaati hai.",
+   "start": 4.214,
+   "end": 5.799
+  },
+  {
+   "text": "*Pappu* ne *Bintu* ko bola,",
+   "start": 5.799,
+   "end": 7.018
+  },
+  {
+   "text": "*saale chutiye, kameene, kutte,*",
+   "start": 7.018,
+   "end": 8.644
+  },
+  {
+   "text": "aur *ginti* bhool gaya.",
+   "start": 8.644,
+   "end": 9.864
+  },
+  {
+   "text": "Ab Pappu, Bintu ke *ghutne* tak aata hai.",
+   "start": 9.864,
+   "end": 12.164
+  },
+  {
+   "text": "Main ghar mein sabse *chhota* hoon,",
+   "start": 12.164,
+   "end": 13.467
+  },
+  {
+   "text": "aur mera bada bhai *Bunty,*",
+   "start": 13.467,
+   "end": 14.432
+  },
+  {
+   "text": "mujhse poore *do foot* lamba.",
+   "start": 14.432,
+   "end": 15.742
+  },
+  {
+   "text": "Woh roz mujhe *machchhar* bolkar chidhata hai,",
+   "start": 15.742,
+   "end": 17.414
+  },
+  {
+   "text": "par *gaali* kabhi nahi deta.",
+   "start": 17.414,
+   "end": 18.409
+  },
+  {
+   "text": "*Kameena* bahut samajhdaar hai.",
+   "start": 18.409,
+   "end": 19.784
+  },
+  {
+   "text": "Toh maine *plan* banaya.",
+   "start": 19.784,
+   "end": 20.616
+  },
+  {
+   "text": "Pehle uska *cricket bat* chhupa diya.",
+   "start": 20.616,
+   "end": 22.13
+  },
+  {
+   "text": "Phir uski *crush* ko bata diya,",
+   "start": 22.13,
+   "end": 23.233
+  },
+  {
+   "text": "ki Bunty aaj bhi *bistar geela* karta hai.",
+   "start": 23.233,
+   "end": 25.016
+  },
+  {
+   "text": "Bunty ka *paara* chadh gaya,",
+   "start": 25.016,
+   "end": 26.017
+  },
+  {
+   "text": "aur woh chillaya,",
+   "start": 26.017,
+   "end": 26.804
+  },
+  {
+   "text": "*Ruk behenchod,*",
+   "start": 26.804,
+   "end": 27.633
+  },
+  {
+   "text": "aaj tu *nahi bachega!*",
+   "start": 27.633,
+   "end": 28.939
+  },
+  {
+   "text": "Woh ek inch *chhota,*",
+   "start": 28.939,
+   "end": 29.809
+  },
+  {
+   "text": "main ek inch *lamba.*",
+   "start": 29.809,
+   "end": 30.737
+  },
+  {
+   "text": "Aur gusse mein woh",
+   "start": 30.737,
+   "end": 31.607
+  },
+  {
+   "text": "*ruka hi nahi.*",
+   "start": 31.607,
+   "end": 32.365
+  },
+  {
+   "text": "*Haraami, gadhe,*",
+   "start": 32.365,
+   "end": 33.351
+  },
+  {
+   "text": "*bhosdike, kameene!*",
+   "start": 33.351,
+   "end": 34.784
+  },
+  {
+   "text": "Do minute mein main *chhe foot* ka,",
+   "start": 34.784,
+   "end": 36.046
+  },
+  {
+   "text": "aur Bunty meri *chappal* jitna.",
+   "start": 36.046,
+   "end": 37.459
+  },
+  {
+   "text": "Main *jeet ka dance* kar hi raha tha,",
+   "start": 37.459,
+   "end": 38.876
+  },
+  {
+   "text": "ki *mummy* aayi, aur boli,",
+   "start": 38.876,
+   "end": 39.94
+  },
+  {
+   "text": "*Haraamkhoron,*",
+   "start": 39.94,
+   "end": 40.642
+  },
+  {
+   "text": "phir lad rahe ho *tum dono!*",
+   "start": 40.642,
+   "end": 42.011
+  },
+  {
+   "text": "Mummy ek inch *chhoti* ho gayi.",
+   "start": 42.011,
+   "end": 43.219
+  },
+  {
+   "text": "Aur tab mujhe *samajh* aaya,",
+   "start": 43.219,
+   "end": 44.476
+  },
+  {
+   "text": "ki *bees saal* se papa ka sar,",
+   "start": 44.476,
+   "end": 45.604
+  },
+  {
+   "text": "*chhat* se kyun takraata hai.",
+   "start": 45.604,
+   "end": 46.839
+  }
+ ]
+}
