@@ -1,0 +1,211 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 39.745,
+ "lines": [
+  {
+   "text": "Is mohalle mein jo *gaali* deta hai,",
+   "start": 0.0,
+   "end": 1.512
+  },
+  {
+   "text": "uski jeb se ek *sikka* udke,",
+   "start": 1.512,
+   "end": 2.632
+  },
+  {
+   "text": "saamne wale ki *jeb* mein",
+   "start": 2.632,
+   "end": 3.696
+  },
+  {
+   "text": "chala jaata hai.",
+   "start": 3.696,
+   "end": 4.68
+  },
+  {
+   "text": "*Sharma ji* ne doodhwale ko bola,",
+   "start": 4.68,
+   "end": 6.145
+  },
+  {
+   "text": "*abe saale,* paani milaata hai?",
+   "start": 6.145,
+   "end": 7.493
+  },
+  {
+   "text": "*Ting!*",
+   "start": 7.493,
+   "end": 7.727
+  },
+  {
+   "text": "Ek rupaya *doodhwale* ka.",
+   "start": 7.727,
+   "end": 9.099
+  },
+  {
+   "text": "Mujhe *500* ka bat chahiye tha.",
+   "start": 9.099,
+   "end": 10.577
+  },
+  {
+   "text": "Jeb mein, *zero.*",
+   "start": 10.577,
+   "end": 11.516
+  },
+  {
+   "text": "Toh maine *Bunty* ko bola,",
+   "start": 11.516,
+   "end": 12.565
+  },
+  {
+   "text": "teri girlfriend",
+   "start": 12.565,
+   "end": 13.338
+  },
+  {
+   "text": "mujhe *line* deti hai.",
+   "start": 13.338,
+   "end": 14.276
+  },
+  {
+   "text": "Bunty bola, *kamine!*",
+   "start": 14.276,
+   "end": 15.104
+  },
+  {
+   "text": "*Ting!*",
+   "start": 15.104,
+   "end": 15.525
+  },
+  {
+   "text": "Phir Sharma ji ka *wig* kheencha.",
+   "start": 15.525,
+   "end": 17.02
+  },
+  {
+   "text": "*Gadhe!* *Ting!*",
+   "start": 17.02,
+   "end": 17.737
+  },
+  {
+   "text": "Poore din ki kamaai,",
+   "start": 17.737,
+   "end": 18.525
+  },
+  {
+   "text": "sirf *baarah rupaye.*",
+   "start": 18.525,
+   "end": 19.563
+  },
+  {
+   "text": "Phir mujhe *idea* aaya.",
+   "start": 19.563,
+   "end": 20.414
+  },
+  {
+   "text": "Maine papa ko",
+   "start": 20.414,
+   "end": 20.934
+  },
+  {
+   "text": "apna *result* dikhaaya.",
+   "start": 20.934,
+   "end": 22.032
+  },
+  {
+   "text": "*Naalayak!* *Nikamme!*",
+   "start": 22.032,
+   "end": 23.329
+  },
+  {
+   "text": "*Gadhe!*",
+   "start": 23.329,
+   "end": 23.761
+  },
+  {
+   "text": "*Ullu ke patthe!*",
+   "start": 23.761,
+   "end": 24.999
+  },
+  {
+   "text": "Aadhe ghante baad,",
+   "start": 24.999,
+   "end": 25.825
+  },
+  {
+   "text": "mere paas *600 rupaye* the.",
+   "start": 25.825,
+   "end": 27.182
+  },
+  {
+   "text": "*Bat* aa gaya.",
+   "start": 27.182,
+   "end": 27.762
+  },
+  {
+   "text": "Par shaam ko mummy ne",
+   "start": 27.762,
+   "end": 28.748
+  },
+  {
+   "text": "papa ka *purse* dekha.",
+   "start": 28.748,
+   "end": 29.734
+  },
+  {
+   "text": "*Khaali.*",
+   "start": 29.734,
+   "end": 30.34
+  },
+  {
+   "text": "Mummy boli, *nikamme,*",
+   "start": 30.34,
+   "end": 31.337
+  },
+  {
+   "text": "saari *tankhwah* uda di?",
+   "start": 31.337,
+   "end": 32.458
+  },
+  {
+   "text": "Aur saare sikke udke,",
+   "start": 32.458,
+   "end": 33.517
+  },
+  {
+   "text": "*papa* ke paas.",
+   "start": 33.517,
+   "end": 34.402
+  },
+  {
+   "text": "Ab papa *roz* jaanbujh ke",
+   "start": 34.402,
+   "end": 35.462
+  },
+  {
+   "text": "mummy ko *gussa* dilaate hain.",
+   "start": 35.462,
+   "end": 37.002
+  },
+  {
+   "text": "Bhagyawan, chai mein",
+   "start": 37.002,
+   "end": 37.906
+  },
+  {
+   "text": "*cheeni* kam hai.",
+   "start": 37.906,
+   "end": 38.597
+  },
+  {
+   "text": "*Saale buddhe!*",
+   "start": 38.597,
+   "end": 39.182
+  },
+  {
+   "text": "*Ting!*",
+   "start": 39.182,
+   "end": 39.395
+  }
+ ]
+}

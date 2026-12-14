@@ -1,0 +1,1992 @@
+{
+ "title": "Gaali ka sikka",
+ "logline": "Every gaali flies one coin from the swearer's pocket into the target's.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 54,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.85
+  },
+  "golu": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#ffb020",
+   "shirtDesign": "number:7",
+   "pants": "#3a3d44",
+   "size": 0.7
+  },
+  "bunty": {
+   "preset": "boy",
+   "skin": "#d9a072",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shirt": "#e8202a",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.9
+  },
+  "u1": {
+   "preset": "lungi_uncle",
+   "skin": "#a86f44",
+   "shirt": "#16a3a3"
+  },
+  "sharma": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "kurta",
+   "pants": "#f2f2f2",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "beard": null,
+   "mooch": "#1b120c",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "doodh": {
+   "preset": "dad",
+   "skin": "#a86f44",
+   "shirt": "#ffffff",
+   "shirtDesign": "kurta",
+   "pants": "#ffffff",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#3a7d44",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#e8282b",
+   "pants": "#e8282b",
+   "odhni": "#ffd21f"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "coin54",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "u1",
+     "to": "golu",
+     "anim": [
+      {
+       "do": "fly",
+       "at": "sikka-.1",
+       "n": 1,
+       "gap": 0.12,
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      1.6,
+      0,
+      1.4
+     ],
+     "face": -50,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.8
+      },
+      {
+       "expr": "shock",
+       "at": "sikka"
+      }
+     ]
+    },
+    "golu": {
+     "at": [
+      -1.8,
+      0,
+      1.6
+     ],
+     "face": 50,
+     "expr": "scared",
+     "do": [
+      {
+       "expr": "grin",
+       "at": "jeb+.2"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.97,
+       22.22
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.83,
+       20.23
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "sikka-.1",
+     "gain": 0.35
+    },
+    {
+     "sfx": "ting",
+     "at": "jeb-.1",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Is mohalle mein jo *gaali* deta hai,",
+    "uski jeb se ek *sikka* udke,",
+    "saamne wale ki *jeb* mein",
+    "chala jaata hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "cast": {
+    "sharma": {
+     "at": [
+      -1.6,
+      0,
+      1.6
+     ],
+     "face": 50,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "abe saale",
+       "dur": 1.6
+      }
+     ]
+    },
+    "doodh": {
+     "at": [
+      1.6,
+      0,
+      0.6
+     ],
+     "face": -40,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.97,
+       22.22
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.83,
+       20.23
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "sharma",
+     "at": "abe saale",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*Sharma ji* ne doodhwale ko bola,",
+    "*abe saale,* paani milaata hai?"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "coin54",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "sharma",
+     "to": "doodh",
+     "anim": [
+      {
+       "do": "fly",
+       "at": "Ting-.55",
+       "n": 1,
+       "gap": 0.12,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      -1.6,
+      0,
+      1.6
+     ],
+     "face": 50,
+     "expr": "shock"
+    },
+    "doodh": {
+     "at": [
+      1.6,
+      0,
+      0.6
+     ],
+     "face": -20,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "nod",
+       "at": "doodhwale",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.49,
+       17.25
+      ],
+      "look": [
+       0.4,
+       3.35,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.52,
+       4.34,
+       15.77
+      ],
+      "look": [
+       0.8,
+       3.35,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ting",
+     "at": "Ting",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "+1 RS",
+      "style": "banner",
+      "bg": "#18b24a",
+      "color": "#fff",
+      "size": 56
+     },
+     "at": "doodhwale",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Ting!*",
+    "Ek rupaya *doodhwale* ka."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "label": "JEB",
+     "unit": "RS",
+     "v": 0,
+     "low": 20,
+     "dy": 1.25,
+     "scale": 0.6,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "zero-.3",
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "zero",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.2,
+       16.37
+      ],
+      "look": [
+       0,
+       3.35,
+       1.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.06,
+       14.38
+      ],
+      "look": [
+       0,
+       3.35,
+       1.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "BAT = 500 RS",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "500",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "buzzer",
+     "at": "zero",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Mujhe *500* ka bat chahiye tha.",
+    "Jeb mein, *zero.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "label": "JEB",
+     "unit": "RS",
+     "v": 0,
+     "low": 20,
+     "dy": 1.25,
+     "scale": 0.6,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      1.6
+     ],
+     "face": 50,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "talk",
+       "at": "Bunty",
+       "dur": 2.4
+      }
+     ]
+    },
+    "bunty": {
+     "at": [
+      1.6,
+      0,
+      1.6
+     ],
+     "face": -50,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "line"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.97,
+       22.22
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.83,
+       20.23
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "line",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Toh maine *Bunty* ko bola,",
+    "teri girlfriend",
+    "mujhe *line* deti hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "label": "JEB",
+     "unit": "RS",
+     "v": 0,
+     "low": 20,
+     "dy": 1.25,
+     "scale": 0.6,
+     "anim": [
+      {
+       "do": "set",
+       "at": "Ting",
+       "v": 1,
+       "dur": 0.3,
+       "plus": "+1 RS"
+      }
+     ]
+    },
+    {
+     "type": "coin54",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "bunty",
+     "to": "me",
+     "anim": [
+      {
+       "do": "fly",
+       "at": "Ting-.55",
+       "n": 1,
+       "gap": 0.12,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      1.6,
+      0,
+      1.6
+     ],
+     "face": -50,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "kamine",
+       "dur": 1.2
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      1.6
+     ],
+     "face": 50,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "Ting+.1",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.97,
+       22.22
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.83,
+       20.23
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "bunty",
+     "at": "kamine",
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "sfx": "ting",
+     "at": "Ting",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Bunty bola, *kamine!*",
+    "*Ting!*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "label": "JEB",
+     "unit": "RS",
+     "v": 1,
+     "low": 20,
+     "dy": 1.25,
+     "scale": 0.6,
+     "anim": [
+      {
+       "do": "set",
+       "at": "Ting",
+       "v": 2,
+       "dur": 0.3,
+       "plus": "+1 RS"
+      }
+     ]
+    },
+    {
+     "type": "coin54",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "sharma",
+     "to": "me",
+     "anim": [
+      {
+       "do": "fly",
+       "at": "Ting-.55",
+       "n": 1,
+       "gap": 0.12,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      1.4,
+      0,
+      1.4
+     ],
+     "face": -50,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "furious",
+       "at": "Gadhe"
+      },
+      {
+       "do": "point",
+       "at": "Gadhe",
+       "dur": 1.2
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.4,
+      0,
+      1.6
+     ],
+     "face": 50,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "slam",
+       "at": "wig-.2",
+       "dur": 0.6
+      },
+      {
+       "do": "run",
+       "at": "Ting+.2",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.97,
+       22.22
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.83,
+       20.23
+      ],
+      "look": [
+       0,
+       3.55,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "WIG KHEENCHA!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "wig",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "whoosh",
+     "at": "wig",
+     "gain": 0.4
+    },
+    {
+     "sfx": "ting",
+     "at": "Ting",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Phir Sharma ji ka *wig* kheencha.",
+    "*Gadhe!* *Ting!*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "label": "JEB",
+     "unit": "RS",
+     "v": 2,
+     "low": 20,
+     "dy": 1.25,
+     "scale": 0.6,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0.2,
+       "v": 12,
+       "dur": 1.0,
+       "plus": null
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "cry",
+       "at": "baarah",
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.2,
+       15.66
+      ],
+      "look": [
+       0,
+       3.35,
+       1.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.06,
+       14.1
+      ],
+      "look": [
+       0,
+       3.35,
+       1.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "buzzer",
+     "at": "baarah",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Poore din ki kamaai,",
+    "sirf *baarah rupaye.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -0.6
+     ],
+     "face": 0,
+     "expr": "grin",
+     "hold": "paper",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.2,
+       12.75
+      ],
+      "look": [
+       0,
+       3.35,
+       -0.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.06,
+       11.33
+      ],
+      "look": [
+       0,
+       3.35,
+       -0.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "bulb",
+     "on": "me",
+     "at": "idea",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "popup",
+     "at": "idea",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Phir mujhe *idea* aaya."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "cast": {
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "face": 50,
+     "expr": "grin",
+     "hold": "paper",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      1.8,
+      0,
+      -0.8
+     ],
+     "face": -50,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "result+.2"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       3.73,
+       15.15
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       3.73,
+       13.87
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "RESULT: 4/100",
+      "style": "banner",
+      "bg": "#e8202a",
+      "color": "#fff",
+      "size": 56
+     },
+     "at": "result",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Maine papa ko",
+    "apna *result* dikhaaya."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "label": "JEB",
+     "unit": "RS",
+     "v": 12,
+     "low": 20,
+     "dy": 1.25,
+     "scale": 0.6,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0.1,
+       "v": 600,
+       "dur": 2.6,
+       "plus": "+1 RS"
+      }
+     ]
+    },
+    {
+     "type": "coin54",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "papa",
+     "to": "me",
+     "anim": [
+      {
+       "do": "fly",
+       "at": 0.05,
+       "n": 20,
+       "gap": 0.13,
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      1.8,
+      0,
+      -0.8
+     ],
+     "face": -50,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 3.0
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "face": 50,
+     "expr": "grin",
+     "hold": "paper",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       3.73,
+       15.15
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       3.73,
+       13.87
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "papa",
+     "at": 0,
+     "dur": 2.6,
+     "gain": 0.6
+    },
+    {
+     "sfx": "ting",
+     "at": "Naalayak",
+     "gain": 0.6
+    },
+    {
+     "sfx": "ting",
+     "at": "Nikamme",
+     "gain": 0.6
+    },
+    {
+     "sfx": "ting",
+     "at": "Gadhe",
+     "gain": 0.6
+    },
+    {
+     "sfx": "ting",
+     "at": "patthe",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.06,
+     "at": "Ullu",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*Naalayak!* *Nikamme!*",
+    "*Gadhe!*",
+    "*Ullu ke patthe!*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "label": "JEB",
+     "unit": "RS",
+     "v": 600,
+     "low": 20,
+     "dy": 1.25,
+     "scale": 0.6,
+     "anim": []
+    },
+    {
+     "type": "coinpile54",
+     "at": [
+      -1.6,
+      0,
+      0.4
+     ],
+     "s": 0.9,
+     "anim": [
+      {
+       "do": "grow",
+       "at": "600-.2",
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -1.6,
+      0,
+      -0.6
+     ],
+     "face": 20,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "600",
+       "dur": 1.6
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      1.8,
+      0,
+      -0.8
+     ],
+     "face": -50,
+     "expr": "sad"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       3.73,
+       15.15
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       3.73,
+       13.87
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "kaching",
+     "at": "600-.1",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "600 RS!",
+      "style": "banner",
+      "bg": "#18b24a",
+      "color": "#fff",
+      "size": 56
+     },
+     "at": "600",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Aadhe ghante baad,",
+    "mere paas *600 rupaye* the."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "bat51",
+     "at": [
+      1.4,
+      0,
+      2.2
+     ],
+     "s": 1.3
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "grin",
+     "hold": {
+      "type": "bat51",
+      "s": 1.0
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.2,
+       15.66
+      ],
+      "look": [
+       0,
+       3.35,
+       1.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.06,
+       14.38
+      ],
+      "look": [
+       0,
+       3.35,
+       1.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "levelup",
+     "at": "Bat",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Bat* aa gaya."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "cast": {
+    "mummy": {
+     "at": [
+      -1.4,
+      0,
+      -0.8
+     ],
+     "face": 30,
+     "expr": "sus",
+     "hold": "paper",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "shock",
+       "at": "Khaali"
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      1.8,
+      0,
+      -1.0
+     ],
+     "face": -40,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       3.73,
+       15.15
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       3.73,
+       13.87
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "PURSE: KHAALI",
+      "style": "banner",
+      "bg": "#111",
+      "color": "#fff",
+      "size": 56
+     },
+     "at": "Khaali",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "buzzer",
+     "at": "Khaali",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Par shaam ko mummy ne",
+    "papa ka *purse* dekha.",
+    "*Khaali.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "coin54",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "mummy",
+     "to": "papa",
+     "anim": [
+      {
+       "do": "fly",
+       "at": "udke-.2",
+       "n": 22,
+       "gap": 0.1,
+       "dur": 0.55
+      }
+     ]
+    },
+    {
+     "type": "coinpile54",
+     "at": [
+      1.8,
+      0,
+      0.2
+     ],
+     "s": 1.1,
+     "anim": [
+      {
+       "do": "grow",
+       "at": "papa-.2",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -1.4,
+      0,
+      -0.8
+     ],
+     "face": 50,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "nikamme",
+       "dur": 2.2
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      1.8,
+      0,
+      -1.0
+     ],
+     "face": -50,
+     "expr": "scared",
+     "do": [
+      {
+       "expr": "grin",
+       "at": "papa"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       3.73,
+       15.15
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       3.73,
+       13.87
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": "nikamme",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "ting",
+     "at": "udke",
+     "gain": 0.6
+    },
+    {
+     "sfx": "coindrop",
+     "at": "udke+.8",
+     "gain": 0.5
+    },
+    {
+     "sfx": "kaching",
+     "at": "papa",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Mummy boli, *nikamme,*",
+    "saari *tankhwah* uda di?",
+    "Aur saare sikke udke,",
+    "*papa* ke paas."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "glownight",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "coinpile54",
+     "at": [
+      0.3,
+      0,
+      0.2
+     ],
+     "s": 1.6,
+     "n": 110
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      -0.8
+     ],
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "nod",
+       "at": "roz",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.29,
+       13.46
+      ],
+      "look": [
+       0,
+       3.15,
+       -0.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.14,
+       11.9
+      ],
+      "look": [
+       0,
+       3.15,
+       -0.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "gussa",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Ab papa *roz* jaanbujh ke",
+    "mummy ko *gussa* dilaate hain."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "glownight",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "coin54",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "from": "mummy",
+     "to": "papa",
+     "anim": [
+      {
+       "do": "fly",
+       "at": "Ting-.55",
+       "n": 1,
+       "gap": 0.12,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      1.6,
+      0,
+      -0.8
+     ],
+     "face": -50,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -1.6,
+      0,
+      -0.8
+     ],
+     "face": 50,
+     "expr": "sus",
+     "do": [
+      {
+       "expr": "furious",
+       "at": "Saale"
+      },
+      {
+       "do": "point",
+       "at": "Saale",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       3.73,
+       15.15
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       3.73,
+       13.87
+      ],
+      "look": [
+       0,
+       3.45,
+       -0.9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": "Saale",
+     "dur": 0.8,
+     "gain": 0.6
+    },
+    {
+     "sfx": "ting",
+     "at": "Ting",
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "Bhagyawan, chai mein",
+    "*cheeni* kam hai.",
+    "*Saale buddhe!*",
+    "*Ting!*"
+   ]
+  }
+ ]
+}
