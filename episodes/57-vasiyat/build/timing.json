@@ -1,0 +1,241 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 49.239,
+ "lines": [
+  {
+   "text": "Is mohalle mein *dadaji*",
+   "start": 0.0,
+   "end": 0.853
+  },
+  {
+   "text": "jaate waqt apni *gaaliyan*",
+   "start": 0.853,
+   "end": 1.796
+  },
+  {
+   "text": "*vasiyat* mein baant'te hain.",
+   "start": 1.796,
+   "end": 3.074
+  },
+  {
+   "text": "*Sharma ji* ko ghar mila,",
+   "start": 3.074,
+   "end": 3.976
+  },
+  {
+   "text": "aur chhote bhai ko mila *bhosdike…*",
+   "start": 3.976,
+   "end": 5.33
+  },
+  {
+   "text": "aaj *traffic police* bhi",
+   "start": 5.33,
+   "end": 6.282
+  },
+  {
+   "text": "use *salaam* thokti hai.",
+   "start": 6.282,
+   "end": 7.685
+  },
+  {
+   "text": "Pichhle hafte mere *dadaji* upar gaye.",
+   "start": 7.685,
+   "end": 9.22
+  },
+  {
+   "text": "Aur aaj *vasiyat* khuli.",
+   "start": 9.22,
+   "end": 10.36
+  },
+  {
+   "text": "Vakil ne padha,",
+   "start": 10.36,
+   "end": 11.154
+  },
+  {
+   "text": "bade chacha ko… *behenchod.*",
+   "start": 11.154,
+   "end": 12.609
+  },
+  {
+   "text": "Chacha *khushi* se ro pade.",
+   "start": 12.609,
+   "end": 14.198
+  },
+  {
+   "text": "Chhote chacha ko *madarchod* mila,",
+   "start": 14.198,
+   "end": 15.418
+  },
+  {
+   "text": "aur dono bhaiyon mein",
+   "start": 15.418,
+   "end": 16.232
+  },
+  {
+   "text": "wahin *maar-peet* shuru.",
+   "start": 16.232,
+   "end": 17.291
+  },
+  {
+   "text": "*Bua* ko mila *kamini.*",
+   "start": 17.291,
+   "end": 18.297
+  },
+  {
+   "text": "Bua ne *fufa ji* pe test kiya,",
+   "start": 18.297,
+   "end": 19.617
+  },
+  {
+   "text": "fufa ji *behosh.*",
+   "start": 19.617,
+   "end": 20.634
+  },
+  {
+   "text": "*Papa* ko mila… *naalayak.*",
+   "start": 20.634,
+   "end": 21.711
+  },
+  {
+   "text": "Papa bole, ye toh",
+   "start": 21.711,
+   "end": 22.448
+  },
+  {
+   "text": "*bachpan* se roz milta tha.",
+   "start": 22.448,
+   "end": 23.838
+  },
+  {
+   "text": "Aur *mujhe?*",
+   "start": 23.838,
+   "end": 24.322
+  },
+  {
+   "text": "Ek band *lifafa.*",
+   "start": 24.322,
+   "end": 25.11
+  },
+  {
+   "text": "Upar likha tha,",
+   "start": 25.11,
+   "end": 25.837
+  },
+  {
+   "text": "*sirf ek baar* istemaal karna.",
+   "start": 25.837,
+   "end": 27.49
+  },
+  {
+   "text": "Poora parivaar *hansa.*",
+   "start": 27.49,
+   "end": 28.331
+  },
+  {
+   "text": "Sabse chhote ko,",
+   "start": 28.331,
+   "end": 28.906
+  },
+  {
+   "text": "sabse *chhoti* gaali.",
+   "start": 28.906,
+   "end": 29.859
+  },
+  {
+   "text": "Phir ek din *makaan maalik* aaya.",
+   "start": 29.859,
+   "end": 31.172
+  },
+  {
+   "text": "Bola, chhah mahine ka *kiraya* do,",
+   "start": 31.172,
+   "end": 32.434
+  },
+  {
+   "text": "warna aaj hi *ghar khaali.*",
+   "start": 32.434,
+   "end": 33.695
+  },
+  {
+   "text": "Chacha ne *behenchod* maara,",
+   "start": 33.695,
+   "end": 34.82
+  },
+  {
+   "text": "usne *kaan* khujaaya.",
+   "start": 34.82,
+   "end": 35.69
+  },
+  {
+   "text": "Bua ki *kamini* pe,",
+   "start": 35.69,
+   "end": 36.355
+  },
+  {
+   "text": "woh *hans* diya.",
+   "start": 36.355,
+   "end": 37.169
+  },
+  {
+   "text": "Tab maine *lifafa* khola…",
+   "start": 37.169,
+   "end": 38.171
+  },
+  {
+   "text": "aur *padh* diya.",
+   "start": 38.171,
+   "end": 39.004
+  },
+  {
+   "text": "Mohalle ke saare *sheeshe* toot gaye.",
+   "start": 39.004,
+   "end": 40.533
+  },
+  {
+   "text": "*Kutte* chup.",
+   "start": 40.533,
+   "end": 41.042
+  },
+  {
+   "text": "Mandir ki *ghanti*",
+   "start": 41.042,
+   "end": 41.756
+  },
+  {
+   "text": "apne aap baji.",
+   "start": 41.756,
+   "end": 42.567
+  },
+  {
+   "text": "Makaan maalik *ghutnon* pe baitha,",
+   "start": 42.567,
+   "end": 43.89
+  },
+  {
+   "text": "aur ghar ke *kaagaz*",
+   "start": 43.89,
+   "end": 44.624
+  },
+  {
+   "text": "*mere naam* kar diye.",
+   "start": 44.624,
+   "end": 45.608
+  },
+  {
+   "text": "Peeche se *dadi* dheere se boli,",
+   "start": 45.608,
+   "end": 46.783
+  },
+  {
+   "text": "woh gaali toh tere dadaji ne",
+   "start": 46.783,
+   "end": 47.91
+  },
+  {
+   "text": "*mujhe bhi* kabhi nahi di.",
+   "start": 47.91,
+   "end": 48.889
+  }
+ ]
+}
