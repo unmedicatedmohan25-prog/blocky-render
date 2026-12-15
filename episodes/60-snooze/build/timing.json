@@ -1,0 +1,186 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 44.773,
+ "lines": [
+  {
+   "text": "Is mohalle mein jo alarm pe *snooze* dabata hai,",
+   "start": 0.0,
+   "end": 2.059
+  },
+  {
+   "text": "woh *das saal* ke liye so jaata hai.",
+   "start": 2.059,
+   "end": 3.761
+  },
+  {
+   "text": "*Bunty* ne ek baar snooze dabaya,",
+   "start": 3.761,
+   "end": 5.071
+  },
+  {
+   "text": "aur utha to *paintees* ka tha.",
+   "start": 5.071,
+   "end": 6.277
+  },
+  {
+   "text": "Shaadishuda, *do bachche…*",
+   "start": 6.277,
+   "end": 7.325
+  },
+  {
+   "text": "aur *school ki uniform* mein.",
+   "start": 7.325,
+   "end": 8.981
+  },
+  {
+   "text": "Ab uska *beta* usi ke saath",
+   "start": 8.981,
+   "end": 9.905
+  },
+  {
+   "text": "*paanchvi* mein padhta hai.",
+   "start": 9.905,
+   "end": 11.121
+  },
+  {
+   "text": "*Sharma ji* ne honeymoon pe snooze dabaya tha.",
+   "start": 11.121,
+   "end": 12.979
+  },
+  {
+   "text": "Uthe, to biwi ki *doosri shaadi* mein",
+   "start": 12.979,
+   "end": 14.386
+  },
+  {
+   "text": "dulhe ke *phoofa* bane.",
+   "start": 14.386,
+   "end": 15.49
+  },
+  {
+   "text": "Kal meri zindagi ka sabse bada *interview* tha.",
+   "start": 15.49,
+   "end": 17.347
+  },
+  {
+   "text": "Maine *saat alarm* lagaaye.",
+   "start": 17.347,
+   "end": 18.622
+  },
+  {
+   "text": "Phone *almaari* mein band kiya,",
+   "start": 18.622,
+   "end": 19.89
+  },
+  {
+   "text": "*chaabi* Golu ko di,",
+   "start": 19.89,
+   "end": 20.629
+  },
+  {
+   "text": "aur mummy ko *baalti* leke",
+   "start": 20.629,
+   "end": 21.686
+  },
+  {
+   "text": "duty pe khada kiya.",
+   "start": 21.686,
+   "end": 22.731
+  },
+  {
+   "text": "Subah *chhe baje* alarm baja.",
+   "start": 22.731,
+   "end": 24.058
+  },
+  {
+   "text": "Neend mein mera haath *almaari* tak gaya…",
+   "start": 24.058,
+   "end": 25.584
+  },
+  {
+   "text": "aur andhere mein kisi ne",
+   "start": 25.584,
+   "end": 26.537
+  },
+  {
+   "text": "*chaabi* pakda di.",
+   "start": 26.537,
+   "end": 27.405
+  },
+  {
+   "text": "*Snooze.*",
+   "start": 27.405,
+   "end": 28.061
+  },
+  {
+   "text": "Aankh khuli, to *duniya badal* chuki thi.",
+   "start": 28.061,
+   "end": 29.938
+  },
+  {
+   "text": "Gaadiyaan *ud* rahi thi.",
+   "start": 29.938,
+   "end": 31.053
+  },
+  {
+   "text": "Papa ke *baal safed.*",
+   "start": 31.053,
+   "end": 32.192
+  },
+  {
+   "text": "Bas ek cheez nahi badli thi.",
+   "start": 32.192,
+   "end": 33.347
+  },
+  {
+   "text": "Mummy, usi *baalti* ke saath.",
+   "start": 33.347,
+   "end": 34.651
+  },
+  {
+   "text": "*Uth ja kamine!*",
+   "start": 34.651,
+   "end": 35.39
+  },
+  {
+   "text": "*Saadhe nau* baj gaye!",
+   "start": 35.39,
+   "end": 36.664
+  },
+  {
+   "text": "Main bhaagta hua *interview* pahuncha.",
+   "start": 36.664,
+   "end": 38.137
+  },
+  {
+   "text": "*Das saal late.*",
+   "start": 38.137,
+   "end": 38.89
+  },
+  {
+   "text": "Saamne wali kursi pe baitha tha",
+   "start": 38.89,
+   "end": 40.221
+  },
+  {
+   "text": "mera chhota bhai, *Golu.*",
+   "start": 40.221,
+   "end": 41.394
+  },
+  {
+   "text": "Bola, chaabi *maine hi* pakdaayi thi bhaiya…",
+   "start": 41.394,
+   "end": 43.003
+  },
+  {
+   "text": "ye kursi mujhe chahiye thi,",
+   "start": 43.003,
+   "end": 44.044
+  },
+  {
+   "text": "*chutiye.*",
+   "start": 44.044,
+   "end": 44.423
+  }
+ ]
+}
