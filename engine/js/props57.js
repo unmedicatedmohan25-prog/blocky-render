@@ -24,7 +24,7 @@ const clamp01 = x => Math.min(1, Math.max(0, x));
 const io = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 const back = u => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 const rnd = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
-function headPos(sh, name) { const A = sh?.actors?.[name]; if (!A || !A.c.head) return null; A.c.head.updateMatrixWorld(true); const p = new THREE.Vector3(); A.c.head.getWorldPosition(p); return p; }
+function headPos(sh, name) { const A = sh?.actors?.[name]; if (!A || !A.c.head) return null; A.c.head.updateWorldMatrix(true, false); const p = new THREE.Vector3(); A.c.head.getWorldPosition(p); return p; }
 function toLocal(g, P) { g.parent?.updateMatrixWorld(true); const inv = g.parent ? g.parent.matrixWorld.clone().invert() : new THREE.Matrix4(); return P.clone().applyMatrix4(inv); }
 function canvasPlane(W, H, cw, ch, both = true) {
   const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const cx = cv.getContext('2d');

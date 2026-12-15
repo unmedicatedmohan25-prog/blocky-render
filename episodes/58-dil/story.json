@@ -1,0 +1,3315 @@
+{
+ "title": "Dil mein dabi gaali",
+ "logline": "Every gaali you swallow piles up in your heart; papa and his boss finally let it out in the ICU.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 58,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#3a7d44",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#e8282b",
+   "pants": "#e8282b",
+   "odhni": "#ffd21f"
+  },
+  "boss": {
+   "preset": "boss",
+   "skin": "#e0b083",
+   "hair": "bald",
+   "hairColor": "#3b2716",
+   "mooch": "#3b2716",
+   "shirt": "#2a2d36",
+   "accent": "#c0392b",
+   "extras": [
+    "belly"
+   ]
+  },
+  "sharma": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "kurta",
+   "pants": "#f2f2f2",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "beard": null,
+   "mooch": "#1b120c",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "doctor": {
+   "preset": "doctor",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "chacha": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#f28c28",
+   "shirtDesign": "kurta",
+   "pants": "#f2f2f2",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c",
+   "kurtaTail": true
+  },
+  "cop": {
+   "preset": "cop",
+   "skin": "#a86f44",
+   "shirt": "#ffffff",
+   "pants": "#1c2c52",
+   "hatColor": "#ffffff",
+   "extras": [],
+   "mooch": "#1b120c"
+  },
+  "bahu": {
+   "preset": "aunty",
+   "skin": "#e0a878",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": "#ffd21f",
+   "odhniHead": true,
+   "bindi": "#c40018"
+  },
+  "saas": {
+   "preset": "dadi",
+   "skin": "#c99266",
+   "shirt": "#7a1fa2",
+   "pants": "#7a1fa2",
+   "odhni": "#7a1fa2",
+   "odhniAccent": "#ffd21f"
+  },
+  "u1": {
+   "preset": "lungi_uncle",
+   "skin": "#a86f44",
+   "shirt": "#16a3a3"
+  },
+  "u2": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#8e44d6",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "u1",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": "dil-.1",
+       "to": 2.0,
+       "dur": 1.4
+      },
+      {
+       "do": "beat",
+       "at": "dil",
+       "dur": 60,
+       "hz": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      1.6,
+      0,
+      1.4
+     ],
+     "face": -40,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "tremble",
+       "at": "munh",
+       "dur": 30
+      }
+     ]
+    },
+    "u2": {
+     "at": [
+      -2.6,
+      0,
+      0.6
+     ],
+     "face": 40,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 2.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       17.0
+      ],
+      "look": [
+       0,
+       4.6,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.5,
+       15.6
+      ],
+      "look": [
+       0,
+       4.6,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "u2",
+     "at": 0.1,
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "sfx": "heartbeat",
+     "at": "dil",
+     "gain": 0.6
+    },
+    {
+     "sfx": "inflate",
+     "at": "dil-.1",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Is mohalle mein jo *gaali*",
+    "munh tak nahi aati,",
+    "woh *dil* mein jama hoti rehti hai."
+   ]
+  },
+  {
+   "set": "office",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "sharma",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0.2,
+       "to": 2.2,
+       "dur": 2.0
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "boss": {
+     "at": [
+      2.2,
+      0,
+      0.6
+     ],
+     "face": -50,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    "sharma": {
+     "at": [
+      -2.2,
+      0,
+      0.6
+     ],
+     "face": 50,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "nod",
+       "at": 0.4,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       17.6
+      ],
+      "look": [
+       0,
+       4.6,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.5,
+       16.2
+      ],
+      "look": [
+       0,
+       4.6,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "boss",
+     "at": 0.1,
+     "dur": 1.6,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "30 SAAL",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "tees",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "heartbeat",
+     "at": 0.3,
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*Sharma ji* ne tees saal",
+    "*boss* ko gaali nahi di…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "clinic",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "xray58",
+     "at": [
+      0.6,
+      4.6,
+      -6.4
+     ],
+     "label": "GAALIYAN: FULL",
+     "anim": [
+      {
+       "do": "scan",
+       "at": "X-ray",
+       "dur": 1.0
+      },
+      {
+       "do": "found",
+       "at": "gaaliyon",
+       "dur": 3
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      -3.0,
+      0,
+      -3.6
+     ],
+     "face": 50,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "thasaathas",
+       "dur": 1.2
+      }
+     ]
+    },
+    "doctor": {
+     "at": [
+      4.0,
+      0,
+      -3.8
+     ],
+     "face": -50,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "point",
+       "at": "gaaliyon",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.6,
+       4.6
+      ],
+      "look": [
+       0.6,
+       4.2,
+       -6.4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.5,
+       3.6
+      ],
+      "look": [
+       0.6,
+       4.2,
+       -6.4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "scanbeep",
+     "at": "X-ray",
+     "gain": 0.45
+    },
+    {
+     "sfx": "alarm",
+     "at": "gaaliyon",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "aur *X-ray* mein unka dil",
+    "*gaaliyon* se thasaathas bhara nikla."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "clinic",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "u2",
+     "label": "GAALI PRESSURE",
+     "text": "380/240",
+     "style": "red",
+     "scale": 0.66,
+     "dy": 1.5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "gaali naapte",
+       "dur": 0.45
+      }
+     ],
+     "dx": 1.4
+    }
+   ],
+   "cast": {
+    "u2": {
+     "expr": "nervous",
+     "spot": "chair"
+    },
+    "doctor": {
+     "at": [
+      2.8,
+      0,
+      -1.6
+     ],
+     "face": -70,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "point",
+       "at": "BP",
+       "dur": 1.0
+      },
+      {
+       "expr": "shock",
+       "at": "naapte"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.0,
+       7.2,
+       9.0
+      ],
+      "look": [
+       0.6,
+       4.4,
+       -2.0
+      ],
+      "fov": 64
+     },
+     "to": {
+      "pos": [
+       2.8,
+       7.1,
+       8.2
+      ],
+      "look": [
+       0.6,
+       4.4,
+       -2.0
+      ],
+      "fov": 64
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "gaali naapte",
+     "gain": 0.5
+    },
+    {
+     "sfx": "alarm",
+     "at": "naapte+.3",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "Isliye yahan doctor *BP* nahi,",
+    "*gaali* naapte hain."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "signal",
+     "at": [
+      3.6,
+      0,
+      -0.6
+     ],
+     "yaw": -25,
+     "state": "red"
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "cop",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": "laal batti",
+       "to": 1.5,
+       "dur": 0.5
+      },
+      {
+       "do": "grow",
+       "at": "phool",
+       "to": 2.3,
+       "dur": 0.6
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "cop": {
+     "at": [
+      -0.8,
+      0,
+      1.4
+     ],
+     "face": 20,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "salute",
+       "at": 0,
+       "dur": 0.9
+      },
+      {
+       "do": "tremble",
+       "at": "phool",
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.2,
+       14.6
+      ],
+      "look": [
+       0.6,
+       4.2,
+       1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       5.1000000000000005,
+       13.4
+      ],
+      "look": [
+       0.6,
+       4.2,
+       1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "horn",
+     "at": 0.1,
+     "gain": 0.5
+    },
+    {
+     "sfx": "horn",
+     "at": "laal batti",
+     "gain": 0.45
+    },
+    {
+     "sfx": "inflate",
+     "at": "laal batti",
+     "gain": 0.5
+    },
+    {
+     "sfx": "inflate",
+     "at": "phool",
+     "gain": 0.55
+    },
+    {
+     "title": {
+      "text": "+1 INCH",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "phool",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Traffic* wale uncle ka dil",
+    "har *laal batti* pe",
+    "ek inch *phool* jaata hai."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "bahu",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": "Saas",
+       "to": 2.2,
+       "dur": 1.8
+      },
+      {
+       "do": "beat",
+       "at": "Saas",
+       "dur": 60,
+       "hz": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "saas": {
+     "at": [
+      2.2,
+      0,
+      -0.8
+     ],
+     "face": -50,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "point",
+       "at": "Saas",
+       "dur": 2.0
+      }
+     ]
+    },
+    "bahu": {
+     "at": [
+      -2.2,
+      0,
+      -0.8
+     ],
+     "face": 50,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "nod",
+       "at": "muskurati",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       16.6
+      ],
+      "look": [
+       0,
+       4.6,
+       -0.9
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.5,
+       15.4
+      ],
+      "look": [
+       0,
+       4.6,
+       -0.9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "saas",
+     "at": "Saas",
+     "dur": 1.4,
+     "gain": 0.6
+    },
+    {
+     "sfx": "heartbeat",
+     "at": "muskurati",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Aur sabse khatre mein hain *bahuein.*",
+    "*Saas* ke saamne muskurati hain,"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "glownight",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      -1.2
+     ]
+    },
+    {
+     "type": "ice58",
+     "at": [
+      0,
+      2.75,
+      -0.5
+     ],
+     "s": 1.2
+    }
+   ],
+   "cast": {
+    "bahu": {
+     "at": [
+      0,
+      0,
+      0.5
+     ],
+     "face": 0,
+     "expr": "strain",
+     "base": "lie",
+     "bed": 1.75
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       12.6,
+       8.4
+      ],
+      "look": [
+       0,
+       1.6,
+       -1.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.4,
+       12.0,
+       7.4
+      ],
+      "look": [
+       0,
+       1.6,
+       -1.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ice",
+     "at": "barf",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "aur raat ko seene pe",
+    "*barf* rakhke soti hain."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.4,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      5.0,
+      0,
+      -0.6
+     ],
+     "face": -90,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        0.6,
+        0,
+        -0.6
+       ],
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.0,
+       5.6,
+       14.4
+      ],
+      "look": [
+       1.0,
+       4.6,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.0,
+       5.5,
+       13.200000000000001
+      ],
+      "look": [
+       1.0,
+       4.6,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "heartbeat",
+     "at": 0.4,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Phir ek din *papa* office se laute,"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true
+   },
+   "props": [
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.4,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0.6,
+      0,
+      -0.6
+     ],
+     "face": -20,
+     "expr": "dizzy",
+     "do": [
+      {
+       "do": "faint",
+       "at": "sofe",
+       "dur": 30
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -3.6,
+      0,
+      -0.2
+     ],
+     "face": 50,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "panic",
+       "at": "gir",
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       5.6,
+       14.4
+      ],
+      "look": [
+       -0.6,
+       4.6,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       5.5,
+       13.200000000000001
+      ],
+      "look": [
+       -0.6,
+       4.6,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "thud",
+     "at": "gir+.2",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.09,
+     "at": "gir+.2",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "aur *sofe* pe gir pade."
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20,
+     "anim": [
+      {
+       "do": "crazy",
+       "at": 0,
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.6,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "dizzy"
+    },
+    "doctor": {
+     "at": [
+      0.6,
+      0,
+      1.4
+     ],
+     "face": -60,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "heart attack",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       12.6,
+       6.4
+      ],
+      "look": [
+       -2.6,
+       2.2,
+       -2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.7,
+       12.0,
+       5.6
+      ],
+      "look": [
+       -2.6,
+       2.2,
+       -2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ecg_fast",
+     "at": 0,
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Doctor bole, *heart attack.*"
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.6,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "doctor",
+     "label": "ANDAR PHANSI HAIN",
+     "text": "400 GAALIYAN\nSAB BOSS KE NAAM",
+     "style": "red",
+     "scale": 0.72,
+     "dy": 1.5,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "chaar sau",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "sad"
+    },
+    "doctor": {
+     "at": [
+      0.8,
+      0,
+      1.4
+     ],
+     "face": -50,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "point",
+       "at": "chaar sau",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       11.0,
+       13.0
+      ],
+      "look": [
+       -1.2,
+       3.2,
+       -1.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.7,
+       10.6,
+       12.0
+      ],
+      "look": [
+       -1.2,
+       3.2,
+       -1.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "chaar sau",
+     "gain": 0.5
+    },
+    {
+     "sfx": "ecg",
+     "at": 0,
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "Andar *chaar sau* gaaliyan phansi hain.",
+    "Sab *boss* ke naam."
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.6,
+       "dur": 0.1
+      },
+      {
+       "do": "grow",
+       "at": "achhe",
+       "to": 2.9,
+       "dur": 0.6
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "smile"
+    },
+    "mummy": {
+     "at": [
+      0.2,
+      0,
+      -0.4
+     ],
+     "face": -70,
+     "expr": "angry",
+     "hold": {
+      "type": "bossphoto58",
+      "s": 1.3
+     },
+     "do": [
+      {
+       "do": "show",
+       "at": "photo",
+       "dur": 30
+      },
+      {
+       "expr": "shock",
+       "at": "achhe"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       12.6,
+       6.4
+      ],
+      "look": [
+       -2.6,
+       2.2,
+       -2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.7,
+       12.0,
+       5.6
+      ],
+      "look": [
+       -2.6,
+       2.2,
+       -2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "inflate",
+     "at": "achhe",
+     "gain": 0.55
+    },
+    {
+     "sfx": "heartbeat",
+     "at": "achhe",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Mummy ne boss ki *photo* dikhaai.",
+    "Papa bole, sir bahut",
+    "*achhe insaan* hain."
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.8,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "sus"
+    },
+    "chacha": {
+     "at": [
+      -6.0,
+      0,
+      -3.2
+     ],
+     "face": 80,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "talk",
+       "at": "kaan",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       12.6,
+       6.4
+      ],
+      "look": [
+       -2.6,
+       2.2,
+       -2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.7,
+       12.0,
+       5.6
+      ],
+      "look": [
+       -2.6,
+       2.2,
+       -2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whisper",
+     "at": "kaan",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Chacha ne *kaan* mein gaali sikhaai."
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.8,
+       "dur": 0.1
+      },
+      {
+       "do": "grow",
+       "at": "kamine",
+       "to": 3.1,
+       "dur": 0.5
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "label": "",
+     "text": "AADARNIYA\nKAMINE JI",
+     "style": "white",
+     "scale": 0.72,
+     "dy": 1.3,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "aadarniya",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "smile"
+    },
+    "chacha": {
+     "at": [
+      -6.0,
+      0,
+      -3.2
+     ],
+     "face": 80,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "kamine",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       12.6,
+       6.4
+      ],
+      "look": [
+       -2.6,
+       2.2,
+       -2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.7,
+       12.0,
+       5.6
+      ],
+      "look": [
+       -2.6,
+       2.2,
+       -2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "aadarniya",
+     "gain": 0.5
+    },
+    {
+     "sfx": "inflate",
+     "at": "kamine",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Papa ne dohraaya,",
+    "*aadarniya kamine ji.*"
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20,
+     "anim": [
+      {
+       "do": "crazy",
+       "at": 0,
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "dizzy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.0,
+       5.4,
+       3.0
+      ],
+      "look": [
+       -6.2,
+       4.9,
+       -3.0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -4.2,
+       5.3,
+       2.0
+      ],
+      "look": [
+       -6.2,
+       4.9,
+       -3.0
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ecg_fast",
+     "at": 0,
+     "gain": 0.7
+    },
+    {
+     "shake": 0.05,
+     "at": 0.2,
+     "dur": 1.2,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*Machine* zor zor se",
+    "*beep* karne lagi."
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "hospbed",
+     "at": [
+      3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20,
+     "anim": [
+      {
+       "do": "crazy",
+       "at": 0,
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      6.2,
+      0,
+      -3.0
+     ],
+     "yaw": -20
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.9,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "dizzy"
+    },
+    "boss": {
+     "at": [
+      3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "strain"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       15.5,
+       11.0
+      ],
+      "look": [
+       0,
+       2.2,
+       -2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       15.0,
+       10.0
+      ],
+      "look": [
+       0,
+       2.2,
+       -2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "gurney",
+     "at": 0.05,
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Tabhi bagal wale *bed* pe",
+    "ek aur mareez aaya."
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "hospbed",
+     "at": [
+      3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      6.2,
+      0,
+      -3.0
+     ],
+     "yaw": -20,
+     "anim": [
+      {
+       "do": "crazy",
+       "at": 0,
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.9,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "boss",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "Same",
+       "dur": 0.4
+      },
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.9,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "boss",
+     "label": "",
+     "text": "BOSS",
+     "style": "red",
+     "scale": 0.6,
+     "dy": 1.4,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "Papa ka",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "shock"
+    },
+    "boss": {
+     "at": [
+      3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "strain"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       15.5,
+       11.0
+      ],
+      "look": [
+       0,
+       2.2,
+       -2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       15.0,
+       10.0
+      ],
+      "look": [
+       0,
+       2.2,
+       -2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "Papa ka",
+     "gain": 0.5
+    },
+    {
+     "sfx": "inflate",
+     "at": "Same",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Papa ka boss.*",
+    "Same problem."
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "hospbed",
+     "at": [
+      3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      6.2,
+      0,
+      -3.0
+     ],
+     "yaw": -20
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.9,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "boss",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.9,
+       "dur": 0.1
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "furious"
+    },
+    "boss": {
+     "at": [
+      3.0,
+      0,
+      0.09999999999999987
+     ],
+     "face": 0,
+     "base": "lie",
+     "bed": 2.3,
+     "expr": "furious"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       14.5,
+       9.6
+      ],
+      "look": [
+       0,
+       2.2,
+       -2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       13.6,
+       8.4
+      ],
+      "look": [
+       0,
+       2.2,
+       -2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "dam",
+     "at": "baandh",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.14,
+     "at": "baandh",
+     "dur": 0.5,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Dono ne ek doosre ko *dekha…*",
+    "aur tees saal ka",
+    "*baandh* toot gaya."
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "hospbed",
+     "at": [
+      3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      6.2,
+      0,
+      -3.0
+     ],
+     "yaw": -20
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.9,
+       "dur": 0.1
+      },
+      {
+       "do": "grow",
+       "at": "Chor",
+       "to": 2.4,
+       "dur": 0.3
+      },
+      {
+       "do": "grow",
+       "at": "Bhosdike",
+       "to": 1.0,
+       "dur": 0.4
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "boss",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 2.9,
+       "dur": 0.1
+      },
+      {
+       "do": "grow",
+       "at": "Kaamchor",
+       "to": 2.4,
+       "dur": 0.3
+      },
+      {
+       "do": "grow",
+       "at": "increment",
+       "to": 1.0,
+       "dur": 0.4
+      },
+      {
+       "do": "beat",
+       "at": 0,
+       "dur": 60,
+       "hz": 1.6
+      }
+     ],
+     "off": [
+      0,
+      -1.75,
+      0.7
+     ]
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "label": "",
+     "text": "CHOR BOSS!",
+     "style": "red",
+     "scale": 0.62,
+     "dy": 1.4,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "Chor",
+       "dur": 0.45
+      },
+      {
+       "do": "vanish",
+       "at": "Kaamchor",
+       "dur": 0.2
+      }
+     ]
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "boss",
+     "label": "",
+     "text": "KAAMCHOR!",
+     "style": "red",
+     "scale": 0.62,
+     "dy": 1.4,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "Kaamchor",
+       "dur": 0.45
+      },
+      {
+       "do": "vanish",
+       "at": "increment",
+       "dur": 0.2
+      }
+     ]
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "label": "",
+     "text": "BHOSDIKE!",
+     "style": "red",
+     "scale": 0.66,
+     "dy": 1.4,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "Bhosdike",
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "boss",
+     "label": "",
+     "text": "TERI INCREMENT\nKI MAA KI…",
+     "style": "red",
+     "scale": 0.66,
+     "dy": 1.4,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "increment",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -2.4,
+      0,
+      2.6
+     ],
+     "face": 70,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "Chor",
+       "dur": 1.0
+      },
+      {
+       "do": "slam",
+       "at": "Bhosdike",
+       "dur": 0.8
+      }
+     ]
+    },
+    "boss": {
+     "at": [
+      2.4,
+      0,
+      2.6
+     ],
+     "face": -70,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "point",
+       "at": "Kaamchor",
+       "dur": 1.0
+      },
+      {
+       "do": "slam",
+       "at": "increment",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.8,
+       19.6
+      ],
+      "look": [
+       0,
+       4.6,
+       2.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.7,
+       18.2
+      ],
+      "look": [
+       0,
+       4.6,
+       2.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.08,
+     "at": "Chor",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "shake": 0.08,
+     "at": "Kaamchor",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "shake": 0.12,
+     "at": "Bhosdike",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "shake": 0.1,
+     "at": "increment",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "sfx": "popup",
+     "at": "Chor",
+     "gain": 0.4
+    },
+    {
+     "sfx": "popup",
+     "at": "Kaamchor",
+     "gain": 0.4
+    },
+    {
+     "sfx": "popup",
+     "at": "Bhosdike",
+     "gain": 0.45
+    },
+    {
+     "sfx": "popup",
+     "at": "increment",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*Chor boss!*",
+    "*Kaamchor karmachari!*",
+    "*Bhosdike!*",
+    "Teri *increment* ki maa ki…"
+   ]
+  },
+  {
+   "set": "hospital",
+   "mood": "vivid",
+   "setOpts": {
+    "ward": true
+   },
+   "props": [
+    {
+     "type": "hospbed",
+     "at": [
+      -3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "hospbed",
+     "at": [
+      3.0,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      -6.2,
+      0,
+      -3.0
+     ],
+     "yaw": 20,
+     "anim": [
+      {
+       "do": "normal",
+       "at": 0,
+       "dur": 0.1
+      }
+     ]
+    },
+    {
+     "type": "monitor58",
+     "at": [
+      6.2,
+      0,
+      -3.0
+     ],
+     "yaw": -20,
+     "anim": [
+      {
+       "do": "normal",
+       "at": 0,
+       "dur": 0.1
+      }
+     ]
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 1.0,
+       "dur": 0.1
+      },
+      {
+       "do": "burst",
+       "at": "normal",
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "type": "dil58",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "boss",
+     "s": 0.55,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0,
+       "to": 1.0,
+       "dur": 0.1
+      },
+      {
+       "do": "burst",
+       "at": "normal",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -2.4,
+      0,
+      2.6
+     ],
+     "face": 30,
+     "expr": "happy"
+    },
+    "boss": {
+     "at": [
+      2.4,
+      0,
+      2.6
+     ],
+     "face": -30,
+     "expr": "happy"
+    },
+    "doctor": {
+     "at": [
+      0,
+      0,
+      -5.2
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "happy",
+       "at": "normal"
+      },
+      {
+       "do": "clap",
+       "at": "normal",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7.6,
+       21.0
+      ],
+      "look": [
+       0,
+       4.0,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       7.4,
+       19.6
+      ],
+      "look": [
+       0,
+       4.0,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ecg",
+     "at": "machine",
+     "gain": 0.5
+    },
+    {
+     "sfx": "levelup",
+     "at": "normal",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Poora *ICU* goonj gaya,",
+    "aur dono ki machine",
+    "ek saath *normal.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      -2.3,
+      0,
+      0.6
+     ],
+     "yaw": 30
+    },
+    {
+     "type": "chair",
+     "at": [
+      2.3,
+      0,
+      0.6
+     ],
+     "yaw": -30
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "label": "",
+     "text": "#@!$%",
+     "style": "red",
+     "scale": 0.7,
+     "dy": 1.3,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "gaali",
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "boss",
+     "label": "",
+     "text": "#@!&!",
+     "style": "red",
+     "scale": 0.7,
+     "dy": 1.3,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "gaali+.4",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -2.3,
+      0,
+      0.6
+     ],
+     "face": 30,
+     "expr": "grin",
+     "base": "sit",
+     "seat": 1.3,
+     "do": [
+      {
+       "do": "point",
+       "at": "gaali",
+       "dur": 1.2
+      }
+     ]
+    },
+    "boss": {
+     "at": [
+      2.3,
+      0,
+      0.6
+     ],
+     "face": -30,
+     "expr": "grin",
+     "base": "sit",
+     "seat": 1.3,
+     "do": [
+      {
+       "do": "laugh",
+       "at": "gaali+.4",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       16.1
+      ],
+      "look": [
+       0,
+       3.8,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.1000000000000005,
+       14.799999999999999
+      ],
+      "look": [
+       0,
+       3.8,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "HAR SUNDAY",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Sunday",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "popup",
+     "at": "gaali",
+     "gain": 0.4
+    },
+    {
+     "sfx": "popup",
+     "at": "gaali+.4",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Ab dono har *Sunday*",
+    "saath baithkar ek doosre ko",
+    "*gaali* dete hain."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      -2.3,
+      0,
+      0.6
+     ],
+     "yaw": 30
+    },
+    {
+     "type": "chair",
+     "at": [
+      2.3,
+      0,
+      0.6
+     ],
+     "yaw": -30
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "doctor",
+     "label": "DOCTOR KI SALAAH",
+     "text": "HAR SUNDAY\nGAALI DO",
+     "style": "green",
+     "scale": 1.0,
+     "dy": 1.6,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.05,
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -2.3,
+      0,
+      0.6
+     ],
+     "face": 30,
+     "expr": "laugh",
+     "base": "sit",
+     "seat": 1.3
+    },
+    "boss": {
+     "at": [
+      2.3,
+      0,
+      0.6
+     ],
+     "face": -30,
+     "expr": "laugh",
+     "base": "sit",
+     "seat": 1.3
+    },
+    "doctor": {
+     "at": [
+      0,
+      0,
+      -2.6
+     ],
+     "face": 0,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "nod",
+       "at": 0.2,
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.8,
+       16.6
+      ],
+      "look": [
+       0,
+       4.6,
+       -0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.7,
+       15.6
+      ],
+      "look": [
+       0,
+       4.6,
+       -0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": 0.05,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Doctor ki salaah* hai."
+   ]
+  }
+ ]
+}
