@@ -198,6 +198,9 @@
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "alarm60",
@@ -317,12 +320,14 @@
    "lines": [
     "Is mohalle mein jo alarm pe *snooze* dabata hai,",
     "woh *das saal* ke liye so jaata hai."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "alarm60",
@@ -435,12 +440,14 @@
    ],
    "lines": [
     "*Bunty* ne ek baar snooze dabaya,"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "alarm60",
@@ -539,8 +546,7 @@
    ],
    "lines": [
     "aur utha to *paintees* ka tha."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "gali",
@@ -659,7 +665,8 @@
    "set": "classroom",
    "mood": "vivid",
    "setOpts": {
-    "board": "CLASS 5"
+    "board": "CLASS 5",
+    "closed": true
    },
    "props": [],
    "cast": {
@@ -689,12 +696,12 @@
      "from": {
       "pos": [
        -2.1,
-       7.2,
+       6.6,
        9.7
       ],
       "look": [
        -2.1,
-       2.6,
+       2.4,
        -0.4
       ],
       "fov": 70
@@ -702,12 +709,12 @@
      "to": {
       "pos": [
        -2.1,
-       7.1,
+       6.5,
        9.4
       ],
       "look": [
        -2.1,
-       2.6,
+       2.4,
        -0.4
       ],
       "fov": 70
@@ -729,6 +736,9 @@
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "alarm60",
@@ -847,8 +857,7 @@
    ],
    "lines": [
     "*Sharma ji* ne honeymoon pe snooze dabaya tha."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "gali",
@@ -980,6 +989,9 @@
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "board57",
@@ -1064,12 +1076,14 @@
    ],
    "lines": [
     "Kal meri zindagi ka sabse bada *interview* tha."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "alarm60",
@@ -1266,12 +1280,14 @@
    ],
    "lines": [
     "Maine *saat alarm* lagaaye."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "almirah60",
@@ -1351,12 +1367,14 @@
    ],
    "lines": [
     "Phone *almaari* mein band kiya,"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "almirah60",
@@ -1444,12 +1462,14 @@
    ],
    "lines": [
     "*chaabi* Golu ko di,"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "almirah60",
@@ -1540,12 +1560,14 @@
    "lines": [
     "aur mummy ko *baalti* leke",
     "duty pe khada kiya."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "almirah60",
@@ -1599,12 +1621,12 @@
      "from": {
       "pos": [
        1.6,
-       8.4,
-       7.0
+       6.7,
+       7.4
       ],
       "look": [
        -4.0,
-       2.6,
+       2.4,
        -1.8
       ],
       "fov": 56
@@ -1612,12 +1634,12 @@
      "to": {
       "pos": [
        1.4,
-       8.2,
-       6.4
+       6.6,
+       6.8
       ],
       "look": [
        -4.0,
-       2.6,
+       2.4,
        -1.8
       ],
       "fov": 56
@@ -1638,12 +1660,14 @@
    ],
    "lines": [
     "Subah *chhe baje* alarm baja."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "glownight",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "almirah60",
@@ -1719,12 +1743,14 @@
    ],
    "lines": [
     "Neend mein mera haath *almaari* tak gaya…"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "glownight",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "almirah60",
@@ -1827,12 +1853,14 @@
    "lines": [
     "aur andhere mein kisi ne",
     "*chaabi* pakda di."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "glownight",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "alarm60",
@@ -1915,12 +1943,14 @@
    ],
    "lines": [
     "*Snooze.*"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "spinclock60",
@@ -1987,8 +2017,7 @@
    ],
    "lines": [
     "Aankh khuli, to *duniya badal* chuki thi."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "gali",
@@ -2132,6 +2161,9 @@
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [],
    "cast": {
     "mummy": {
@@ -2196,12 +2228,14 @@
    "lines": [
     "Bas ek cheez nahi badli thi.",
     "Mummy, usi *baalti* ke saath."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "bedroom",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "bucket60",
@@ -2347,8 +2381,7 @@
    "lines": [
     "*Uth ja kamine!*",
     "*Saadhe nau* baj gaye!"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "gali",

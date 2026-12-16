@@ -50,6 +50,16 @@ function room(g, { w = 18, d = 14, h = 7, wall = '#ece0b0', low = '#2f6ed8', flo
   if (ceiling) { const c = mesh(new THREE.PlaneGeometry(w, d), M('#f0efe8'), false, false); c.rotation.x = Math.PI / 2; c.position.y = h; g.add(c); }
   return { up, lo };
 }
+// opts.closed (ep 60, 2026-12-16): cameras stand in front of the open room and saw sky above the walls.
+// Extend the ceiling (down-facing, so top-down cams above it still see in) and both side walls forward to z = reach.
+function closeRoom(g, { w, d, h = 7, up, lo, reach = 34 }) {
+  const z0 = d / 2, L = reach - z0, zc = z0 + L / 2;
+  const c = mesh(new THREE.PlaneGeometry(w, L), M('#f0efe8'), false, false); c.rotation.x = Math.PI / 2; c.position.set(0, h, zc); g.add(c);
+  for (const [x, ry] of [[-w / 2, Math.PI / 2], [w / 2, -Math.PI / 2]]) {
+    const u = mesh(new THREE.PlaneGeometry(L, h - 2), up, false, true); u.position.set(x, 2 + (h - 2) / 2, zc); u.rotation.y = ry; g.add(u);
+    const l = mesh(new THREE.PlaneGeometry(L, 2), lo, false, true); l.position.set(x, 1, zc); l.rotation.y = ry; g.add(l);
+  }
+}
 function ceilingPanels(g, positions, y = 6.95) { const pm = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 1.4 }); for (const [x, z] of positions) { const p = new THREE.Mesh(new THREE.BoxGeometry(2.6, .08, .6), pm); p.position.set(x, y, z); g.add(p); } return pm; }
 function interiorLights(g, spots) { const ls = spots.map(([x, y, z]) => { const L = new THREE.PointLight('#fff4e0', 40, 40, 1.4); L.position.set(x, y, z); g.add(L); return L; }); return ls; }
 function poster(g, x, y, z, ry, w, h, draw) { const p = textPlane(w, h, draw); p.position.set(x, y, z); p.rotation.y = ry; g.add(p); return p; }
@@ -234,7 +244,7 @@ export const SETS = {
   },
 
   bedroom(opts = {}) {
-    const g = new THREE.Group(); room(g, { w: 16, d: 14, wall: opts.wall || '#bcd7f2', low: opts.trim || '#f4f4f4', floor: 'planks' });
+    const g = new THREE.Group(); const rm = room(g, { w: 16, d: 14, wall: opts.wall || '#bcd7f2', low: opts.trim || '#f4f4f4', floor: 'planks' }); if (opts.closed) closeRoom(g, { w: 16, d: 14, up: rm.up, lo: rm.lo });
     const sw = windowPane(3.6, 2.8, g, 4, 4.4, -6.95);
     // bed: head at -z, against back wall
     const bed = new THREE.Group(); bed.position.set(-2.5, 0, -3.2); g.add(bed); const wm = M('#ffffff', { map: tex('wood') });
@@ -253,7 +263,7 @@ export const SETS = {
   },
 
   classroom(opts = {}) {
-    const g = new THREE.Group(); room(g, { w: 18, d: 20, wall: '#ece0b0', low: '#2f6ed8' });
+    const g = new THREE.Group(); const rm = room(g, { w: 18, d: 20, wall: '#ece0b0', low: '#2f6ed8' }); if (opts.closed) closeRoom(g, { w: 18, d: 20, up: rm.up, lo: rm.lo });
     const winFns = [-4.5, .5, 5.5].map(z => windowPane(3.2, 2.6, g, -8.95, 4.1, z, Math.PI / 2));
     const board = textPlane(9, 3.4, (c, w, h) => { c.fillStyle = '#1f3a2a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8a5a3a'; c.lineWidth = 24; c.strokeRect(0, 0, w, h); fitText(c, String(opts.board || 'MATH\n7 × 8 = ?').split('\n'), w, h, { color: '#f4f4ea', maxSize: 120, font: "'BS Black'" }); }, { px: 400 });
     board.position.set(0, 4.3, 9.9); board.rotation.y = Math.PI; g.add(board);
