@@ -603,7 +603,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -662,7 +663,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -762,7 +764,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -887,7 +890,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1006,7 +1010,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1116,7 +1121,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1279,7 +1285,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1375,7 +1382,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1485,7 +1493,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1581,7 +1590,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1678,7 +1688,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1774,7 +1785,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1862,7 +1874,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {

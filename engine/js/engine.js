@@ -536,7 +536,23 @@ function setMood(mood, set) {
   if (mood === 'ghatsunset') { camLight.color.set('#ffe2c4'); camLight.intensity = 6; } else if (mood === 'glownight' || mood === 'doomnight') { camLight.color.set(mood === 'doomnight' ? '#f0fff4' : '#fff0dc'); camLight.intensity = set.interior ? 5 : 7; } else if (mood === 'toon' || mood === 'toonnight') { camLight.color.set('#fff6ea'); camLight.intensity = mood === 'toon' ? (set.interior ? 2.2 : 2.6) : (set.interior ? 5 : 6.5); } else camLight.color.set('#9fb4ff');
   const nl = set.nightLight; if ((mood === 'night' || mood === 'toonnight' || mood === 'firenight' || mood === 'glownight' || mood === 'doomnight') && nl) { nightFill.position.set(...nl.pos); nightFill.color.set(nl.color); nightFill.intensity = nl.intensity; } else nightFill.intensity = 0;
   if (/^mc(night|cave)$/.test(mood)) camLight.intensity = set.interior ? 10 : 8;
+  // INTERIOR LIGHT PROFILE (default for every interior set, 2026-12-16; user: "faces are too white and bright"):
+  // warm low hemi, front-low key instead of an overhead sun, bloom about off, exposure .94, camLight -30%
+  if (set.interior && !/^mc/.test(mood)) {
+    const nightish = /night/.test(mood);
+    if (!nightish) { hemi.color.set('#fff1e0'); hemi.groundColor.set('#8a7a66'); hemi.intensity = 1.15; sun.color.set('#fff6ea'); sun.intensity = .9; }
+    else { hemi.intensity = m.hemi[2] * .8; sun.intensity = m.sun[1] * .55; }
+    curSunDir = V(4, 9, 14).normalize();
+    bloom.strength = .04; bloom.threshold = .98; renderer.toneMappingExposure = .95;
+    camLight.intensity *= .7;
+  }
   set.setMood?.(mood === 'firenight' ? 'night' : mood === 'toon' ? 'vivid' : mood === 'toonnight' ? 'glownight' : mood);
+  // interior profile, part 2: the set's own ceiling point lights burn heads/faces -> scale them (idempotent across mood changes)
+  if (set.interior && !/^mc/.test(mood) && set.group) set.group.traverse(o => {
+    if (!o.isPointLight) return; const u = o.userData;
+    if (o.intensity !== u._scaledTo) u._base = o.intensity;
+    o.intensity = u._base * .55; u._scaledTo = o.intensity;
+  });
 }
 function moodAt(sh, t) {
   let m = sh.mood || 'day';

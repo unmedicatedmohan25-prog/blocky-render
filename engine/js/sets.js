@@ -184,7 +184,16 @@ export const SETS = {
   },
 
   living_room(opts = {}) {
-    const g = new THREE.Group(); room(g, { w: 18, d: 14, wall: opts.wall || '#e9d8b4', low: opts.trim || '#8a5a3a' });
+    const g = new THREE.Group();
+    // opts.room2 (2026-12-16, user: "sky in the top half / make the room bigger / put a ceiling"): 28 x 24 x 10 room, back wall still at z -7,
+    // front wall at z +17, solid matte ceiling over every camera position, so no camera inside sees past the walls.
+    if (opts.room2) {
+      const rg = new THREE.Group(); rg.position.set(0, 0, 5); g.add(rg);
+      room(rg, { w: 28, d: 24, h: 9, wall: opts.wall || '#e9d8b4', low: opts.trim || '#8a5a3a', ceiling: false });
+      const cm = new THREE.MeshBasicMaterial({ color: opts.ceil || '#cdb68a' });
+      const c = new THREE.Mesh(new THREE.PlaneGeometry(28, 24), cm); c.rotation.x = Math.PI / 2; c.position.set(0, 9, 5); g.add(c);
+      const fw = mesh(new THREE.PlaneGeometry(28, 9), M(opts.wall || '#e9d8b4', { roughness: .9 }), false, true); fw.position.set(0, 4.5, 17); fw.rotation.y = Math.PI; g.add(fw);
+    } else room(g, { w: 18, d: 14, wall: opts.wall || '#e9d8b4', low: opts.trim || '#8a5a3a' });
     const sw = windowPane(4, 2.8, g, -2, 4.4, -6.95);
     const rug = mesh(new THREE.CylinderGeometry(3.6, 3.6, .04, 40), M('#c0392b', { roughness: 1 }), false, true); rug.position.set(0, .03, 0); rug.scale.z = .7; g.add(rug);
     // sofa on the left, facing +x
@@ -214,7 +223,8 @@ export const SETS = {
     const shelf = new THREE.Group(); shelf.position.set(-7.6, 0, 2.2); g.add(shelf); box(.8, 4.4, 3, M('#7a4a2a'), 0, 2.2, 0, shelf); const r = rng(5); for (let y = 0; y < 3; y++) for (let i = 0; i < 6; i++) box(.6, .9, .25, M(['#e8352e', '#2b7bf0', '#f4c542', '#3cba54'][(i + y) % 4]), .22, .9 + y * 1.3, -1.2 + i * .45 + r() * .1, shelf);
     // opts.softLight (ep 43): no white hot-spot on the ceiling - light hangs lower and is split in two, ceiling tinted like the walls
     if (opts.softLight) for (const c of g.children) if (c.isMesh && c.geometry?.type === 'PlaneGeometry' && Math.abs(c.position.y - 7) < .01) c.material = new THREE.MeshBasicMaterial({ color: opts.ceil || '#e3d2ac' });
-    const lights = interiorLights(g, [[0, 6.2, 0]]);
+    const lights = interiorLights(g, opts.room2 ? [[0, 7.8, 1], [0, 7.8, 9]] : [[0, 6.2, 0]]);
+    
     return {
       group: g, interior: true, spots: { sofa: { pos: [-5.2, 0, -.5], yaw: 90, seat: 1.45 }, sofa2: { pos: [-5.2, 0, 1.3], yaw: 90, seat: 1.45 }, center: { pos: [1.5, 0, 1.5] }, tv: { pos: [5.5, 0, 1.5], yaw: -90 }, window: { pos: [-2, 0, -4.5], yaw: 180 }, door: { pos: [6, 0, 4] } },
       walkZone: null, crowd: null,
@@ -298,7 +308,7 @@ export const SETS = {
   },
 
   clinic(opts = {}) {
-    const g = new THREE.Group(); room(g, { w: 16, d: 14, wall: '#e8f4f2', low: '#5ec2b7', floor: 'tiles', floorRep: 5 });
+    const g = new THREE.Group(); room(g, { w: 16, d: 14, wall: '#e8eef0', low: '#5ec2b7', floor: 'tiles', floorRep: 5 });
     const sw = windowPane(3, 2.4, g, 5, 4.4, -6.95);
     // dentist chair facing +x (patient reclines, head toward -x)
     const ch = new THREE.Group(); ch.position.set(-1, 0, -1.5); g.add(ch); const cm = M('#2f8fd8', { roughness: .4 });
