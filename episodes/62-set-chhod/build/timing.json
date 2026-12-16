@@ -1,0 +1,406 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 68.965,
+ "lines": [
+  {
+   "text": "Is mohalle mein…",
+   "start": 0.0,
+   "end": 0.734
+  },
+  {
+   "text": "sach bolun toh,",
+   "start": 0.734,
+   "end": 1.412
+  },
+  {
+   "text": "main ye *videos* bana bana ke",
+   "start": 1.412,
+   "end": 2.654
+  },
+  {
+   "text": "*thak* gaya hoon.",
+   "start": 2.654,
+   "end": 3.588
+  },
+  {
+   "text": "Roz wahi mohalla,",
+   "start": 3.588,
+   "end": 4.324
+  },
+  {
+   "text": "bas *naya paint.*",
+   "start": 4.324,
+   "end": 5.008
+  },
+  {
+   "text": "Somvaar ko aasmaan se",
+   "start": 5.008,
+   "end": 5.955
+  },
+  {
+   "text": "*daal* barsi.",
+   "start": 5.955,
+   "end": 6.481
+  },
+  {
+   "text": "Mangalvaar ko",
+   "start": 6.481,
+   "end": 7.112
+  },
+  {
+   "text": "sab *ulte* chale.",
+   "start": 7.112,
+   "end": 7.996
+  },
+  {
+   "text": "Mera asli naam *Rohit* hai.",
+   "start": 7.996,
+   "end": 9.091
+  },
+  {
+   "text": "Script kehti hai *Bittu.*",
+   "start": 9.091,
+   "end": 10.334
+  },
+  {
+   "text": "Main *sattaees* saal ka hoon,",
+   "start": 10.334,
+   "end": 11.294
+  },
+  {
+   "text": "aur poore saal se",
+   "start": 11.294,
+   "end": 11.904
+  },
+  {
+   "text": "*baarah* saal ka bachcha",
+   "start": 11.904,
+   "end": 12.733
+  },
+  {
+   "text": "bana ghoom raha hoon.",
+   "start": 12.733,
+   "end": 13.718
+  },
+  {
+   "text": "Mujhe bas *normal life* chahiye.",
+   "start": 13.718,
+   "end": 15.114
+  },
+  {
+   "text": "Der se uthun,",
+   "start": 15.114,
+   "end": 15.651
+  },
+  {
+   "text": "*naashta* karun,",
+   "start": 15.651,
+   "end": 16.295
+  },
+  {
+   "text": "sabzi lene jaaun…",
+   "start": 16.295,
+   "end": 17.047
+  },
+  {
+   "text": "bina koi *kaala raaz* khole.",
+   "start": 17.047,
+   "end": 18.428
+  },
+  {
+   "text": "Pichhle *Sunday* main",
+   "start": 18.428,
+   "end": 19.213
+  },
+  {
+   "text": "nahar pe *machhli* pakad raha tha.",
+   "start": 19.213,
+   "end": 20.461
+  },
+  {
+   "text": "*Director* ka phone aaya,",
+   "start": 20.461,
+   "end": 21.338
+  },
+  {
+   "text": "nahar mein kuch *ajeeb* hai kya?",
+   "start": 21.338,
+   "end": 22.647
+  },
+  {
+   "text": "*Nahi chutiye,*",
+   "start": 22.647,
+   "end": 23.346
+  },
+  {
+   "text": "nahar ko toh *chhod de!*",
+   "start": 23.346,
+   "end": 24.727
+  },
+  {
+   "text": "Peechhe wale log din bhar",
+   "start": 24.727,
+   "end": 25.711
+  },
+  {
+   "text": "ek hi *gol chakkar* mein ghoomte hain.",
+   "start": 25.711,
+   "end": 27.117
+  },
+  {
+   "text": "*Dadi* is mahine",
+   "start": 27.117,
+   "end": 27.68
+  },
+  {
+   "text": "*chaudah* baar mar chuki hai.",
+   "start": 27.68,
+   "end": 28.958
+  },
+  {
+   "text": "*Pappu* mendhak",
+   "start": 28.958,
+   "end": 29.545
+  },
+  {
+   "text": "asal mein *CGI* hai.",
+   "start": 29.545,
+   "end": 30.28
+  },
+  {
+   "text": "Aur woh *gend*",
+   "start": 30.28,
+   "end": 30.769
+  },
+  {
+   "text": "saal bhar se *ped* pe atki hai.",
+   "start": 30.769,
+   "end": 32.095
+  },
+  {
+   "text": "Ek din main chupchaap",
+   "start": 32.095,
+   "end": 32.925
+  },
+  {
+   "text": "*ghar* ja raha tha,",
+   "start": 32.925,
+   "end": 33.525
+  },
+  {
+   "text": "ki director *chillaya.*",
+   "start": 33.525,
+   "end": 34.401
+  },
+  {
+   "text": "Tujhe aaj *chabutre* ke neeche",
+   "start": 34.401,
+   "end": 35.508
+  },
+  {
+   "text": "*secret lab* dhoondhni thi!",
+   "start": 35.508,
+   "end": 36.676
+  },
+  {
+   "text": "Mujhe *fark* nahi padta.",
+   "start": 36.676,
+   "end": 37.624
+  },
+  {
+   "text": "Maine *set chhod* diya.",
+   "start": 37.624,
+   "end": 38.823
+  },
+  {
+   "text": "Main ek *darwaze* se nikla,",
+   "start": 38.823,
+   "end": 39.92
+  },
+  {
+   "text": "jo script mein",
+   "start": 39.92,
+   "end": 40.577
+  },
+  {
+   "text": "tha hi *nahi.*",
+   "start": 40.577,
+   "end": 41.126
+  },
+  {
+   "text": "Set ke *peechhe…*",
+   "start": 41.126,
+   "end": 41.784
+  },
+  {
+   "text": "ek aur *set.*",
+   "start": 41.784,
+   "end": 42.477
+  },
+  {
+   "text": "*Camere,* lightein,",
+   "start": 42.477,
+   "end": 43.3
+  },
+  {
+   "text": "aur ek *doosra* mohalla.",
+   "start": 43.3,
+   "end": 44.416
+  },
+  {
+   "text": "Wahan bhi ek *bachcha*",
+   "start": 44.416,
+   "end": 45.415
+  },
+  {
+   "text": "script pakde khada tha.",
+   "start": 45.415,
+   "end": 46.59
+  },
+  {
+   "text": "Unki bhi *dadi,*",
+   "start": 46.59,
+   "end": 47.236
+  },
+  {
+   "text": "unki bhi atki *gend.*",
+   "start": 47.236,
+   "end": 48.376
+  },
+  {
+   "text": "Main *chalta* raha.",
+   "start": 48.376,
+   "end": 49.27
+  },
+  {
+   "text": "Ek aur darwaza,",
+   "start": 49.27,
+   "end": 49.986
+  },
+  {
+   "text": "ek aur *set.*",
+   "start": 49.986,
+   "end": 50.523
+  },
+  {
+   "text": "*Nau* set,",
+   "start": 50.523,
+   "end": 50.88
+  },
+  {
+   "text": "*das,*",
+   "start": 50.88,
+   "end": 51.059
+  },
+  {
+   "text": "*gyarah.*",
+   "start": 51.059,
+   "end": 51.477
+  },
+  {
+   "text": "Mujhe bas *ghar* jaana tha.",
+   "start": 51.477,
+   "end": 53.029
+  },
+  {
+   "text": "Aur sabse *upar…*",
+   "start": 53.029,
+   "end": 53.659
+  },
+  {
+   "text": "ek bada sa *haath,*",
+   "start": 53.659,
+   "end": 54.341
+  },
+  {
+   "text": "ek *phone* pakde hue.",
+   "start": 54.341,
+   "end": 55.181
+  },
+  {
+   "text": "*Tu.*",
+   "start": 55.181,
+   "end": 55.638
+  },
+  {
+   "text": "*Tu* hi wajah hai",
+   "start": 55.638,
+   "end": 56.184
+  },
+  {
+   "text": "ki main ye *roz* karta hoon.",
+   "start": 56.184,
+   "end": 57.139
+  },
+  {
+   "text": "Phir tere *upar* bhi",
+   "start": 57.139,
+   "end": 57.822
+  },
+  {
+   "text": "ek *script* dikhi.",
+   "start": 57.822,
+   "end": 58.659
+  },
+  {
+   "text": "Us mohalle mein sab din bhar",
+   "start": 58.659,
+   "end": 59.702
+  },
+  {
+   "text": "ek chhoti si *chamakti screen*",
+   "start": 59.702,
+   "end": 60.79
+  },
+  {
+   "text": "ghoorte hain.",
+   "start": 60.79,
+   "end": 61.334
+  },
+  {
+   "text": "Kisi ko nahi pata *kyun.*",
+   "start": 61.334,
+   "end": 62.396
+  },
+  {
+   "text": "Matlab *tu bhi*",
+   "start": 62.396,
+   "end": 62.872
+  },
+  {
+   "text": "*phansa* hua hai.",
+   "start": 62.872,
+   "end": 63.734
+  },
+  {
+   "text": "Kal ki script mein main",
+   "start": 63.734,
+   "end": 64.7
+  },
+  {
+   "text": "ek saale *ananas* ke andar rahunga.",
+   "start": 64.7,
+   "end": 66.124
+  },
+  {
+   "text": "Phone rakh,",
+   "start": 66.124,
+   "end": 66.581
+  },
+  {
+   "text": "*bahar* ja,",
+   "start": 66.581,
+   "end": 66.937
+  },
+  {
+   "text": "machhli pakad.",
+   "start": 66.937,
+   "end": 67.598
+  },
+  {
+   "text": "Aur mera *peechha* chhod.",
+   "start": 67.598,
+   "end": 68.615
+  }
+ ]
+}
