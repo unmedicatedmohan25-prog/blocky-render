@@ -1,0 +1,4865 @@
+{
+ "title": "Gadde",
+ "logline": "A mohalla on top of 10,000 mattresses with a pea somewhere under them; nobody has slept in 300 years. The last mattress is mine, and the hill under the tower is the pea.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 67,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "star",
+   "accent": "#ffffff",
+   "pants": "#2b7bf0",
+   "sleeves": "long",
+   "hair": "spiky",
+   "hairColor": "#5a3a1e",
+   "hat": null
+  },
+  "dadi": {
+   "preset": "dadi"
+  },
+  "pradhan": {
+   "preset": "pradhan"
+  },
+  "sharma": {
+   "preset": "lungi_uncle",
+   "skin": "#b97a4a",
+   "pants": "#1f8a5a"
+  },
+  "driver": {
+   "preset": "dad",
+   "skin": "#a86b42",
+   "shirt": "#c8a04a",
+   "shirtDesign": "plain",
+   "pants": "#5b4a3a",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "rich1": {
+   "preset": "boss",
+   "skin": "#e0b083",
+   "shirt": "#f2c230",
+   "accent": "#8e1c2a",
+   "pants": "#f2c230",
+   "extras": [
+    "shades"
+   ]
+  },
+  "rich2": {
+   "preset": "mom",
+   "skin": "#e0b083",
+   "shirt": "#c2185b",
+   "pants": "#c2185b",
+   "hair": "long",
+   "hairColor": "#1b120c",
+   "extras": [
+    "shades"
+   ]
+  },
+  "w1": {
+   "preset": "worker",
+   "skin": "#c58c5c"
+  },
+  "w2": {
+   "preset": "worker",
+   "skin": "#8a5a36",
+   "shirt": "#2b7bf0"
+  },
+  "k1": {
+   "preset": "desi_kid",
+   "skin": "#c58c5c",
+   "shirt": "#e8352e"
+  },
+  "k2": {
+   "preset": "girl",
+   "skin": "#c58c5c"
+  },
+  "u1": {
+   "preset": "sardar",
+   "skin": "#c98d5e"
+  },
+  "u2": {
+   "preset": "aunty",
+   "skin": "#e0a878",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": "#ffd21f"
+  },
+  "u3": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#8e44d6",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "u4": {
+   "preset": "rajasthani",
+   "skin": "#b97a4a"
+  }
+ },
+ "shots": [
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       -170,
+       300
+      ],
+      "look": [
+       0,
+       -150,
+       0
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       0,
+       -40,
+       210
+      ],
+      "look": [
+       0,
+       -20,
+       0
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0.05,
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "10,000 GADDE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "das hazaar",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Is mohalle mein",
+    "hum *das hazaar gaddon* pe rehte hain."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       70,
+       -330,
+       170
+      ],
+      "look": [
+       0,
+       -400,
+       0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       55,
+       -400,
+       120
+      ],
+      "look": [
+       0,
+       -440,
+       0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0.05,
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "1 MATAR",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "matar",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Kyunki sabse neeche kahin",
+    "ek *matar ka daana* hai."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -5,
+      0,
+      10
+     ],
+     "face": 10,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "yawn",
+       "at": 0.2,
+       "dur": 1.4
+      }
+     ]
+    },
+    "u2": {
+     "at": [
+      0,
+      0,
+      8.5
+     ],
+     "face": 0,
+     "expr": "sleepy"
+    },
+    "u3": {
+     "at": [
+      5,
+      0,
+      10
+     ],
+     "face": -10,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "yawn",
+       "at": 0.6,
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       29
+      ],
+      "look": [
+       0,
+       4.2,
+       9
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       26
+      ],
+      "look": [
+       0,
+       4.4,
+       9
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "300 SAAL",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "teen sau",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Aur *teen sau saal* se",
+    "kisi ko *neend nahi aayi.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    },
+    {
+     "type": "bus",
+     "at": [
+      -30,
+      0,
+      9
+     ],
+     "yaw": 0,
+     "pscale": 2.0,
+     "move": {
+      "to": [
+       6,
+       0,
+       9
+      ],
+      "at": 0,
+      "dur": 3.2
+     }
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10,
+       7,
+       32
+      ],
+      "look": [
+       -8,
+       5,
+       8
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       12,
+       7,
+       30
+      ],
+      "look": [
+       4,
+       5,
+       8
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "pos": [
+      0.5,
+      0.3
+     ],
+     "at": "driver",
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "sfx": "snore",
+     "at": "driver",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Bas ek aadmi sota hai.",
+    "Hamara *bus driver.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "steer67",
+     "at": [
+      0,
+      0,
+      10
+     ],
+     "yaw": 0
+    }
+   ],
+   "cast": {
+    "driver": {
+     "at": [
+      0,
+      1.2,
+      11.4
+     ],
+     "face": 180,
+     "expr": "asleep",
+     "base": "sit",
+     "do": [
+      {
+       "do": "nod",
+       "at": 0.4,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.6,
+       2.0
+      ],
+      "look": [
+       0,
+       5.6,
+       11.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.4,
+       3.4
+      ],
+      "look": [
+       0,
+       5.6,
+       11.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "on": "driver",
+     "at": 0.2,
+     "dur": 1.6,
+     "gain": 0.6
+    },
+    {
+     "sfx": "snore",
+     "at": 0.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Wo abhi bhi *so raha hai.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       45,
+       -40,
+       120
+      ],
+      "look": [
+       0,
+       -25,
+       0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       32,
+       18,
+       92
+      ],
+      "look": [
+       0,
+       2,
+       0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "lines": [
+    "Poora mohalla",
+    "*gaddon ke upar* khada hai."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    }
+   ],
+   "cast": {
+    "u2": {
+     "at": [
+      -12,
+      0,
+      6
+     ],
+     "face": 20,
+     "expr": "smile"
+    },
+    "u4": {
+     "at": [
+      9,
+      0,
+      5
+     ],
+     "face": -20,
+     "expr": "smile"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -12,
+       7,
+       30
+      ],
+      "look": [
+       -10,
+       6,
+       -12
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       8,
+       7,
+       30
+      ],
+      "look": [
+       8,
+       6,
+       -12
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "lines": [
+    "Ghar, dukaanein, *school.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL",
+     "anim": [
+      {
+       "do": "wobble",
+       "at": 0.1,
+       "dur": 1.8,
+       "amp": 0.06
+      }
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    }
+   ],
+   "cast": {
+    "k1": {
+     "at": [
+      1.5,
+      0,
+      -6.5
+     ],
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0.1,
+       "dur": 1.6
+      }
+     ]
+    },
+    "k2": {
+     "at": [
+      6.5,
+      0,
+      -6.5
+     ],
+     "face": 0,
+     "expr": "scared"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4,
+       6,
+       12
+      ],
+      "look": [
+       4,
+       7,
+       -14
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       4,
+       5.5,
+       10
+      ],
+      "look": [
+       4,
+       7,
+       -14
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.08,
+     "at": 0.15,
+     "dur": 1.0,
+     "sfx": false
+    },
+    {
+     "sfx": "creak",
+     "at": 0.1,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "School *thoda hilta* hai."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    },
+    {
+     "type": "podium",
+     "at": [
+      0,
+      0,
+      -3.2
+     ],
+     "yaw": 0
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      9.2,
+      -6
+     ],
+     "text": "PRADHAN JI\nKA AILAAN",
+     "style": "red",
+     "scale": 0.7,
+     "w": 5,
+     "h": 2.4
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      0,
+      -4.6
+     ],
+     "face": 0,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "talk",
+       "at": "Ailaan",
+       "dur": 2
+      }
+     ]
+    },
+    "u1": {
+     "at": [
+      -5,
+      0,
+      6
+     ],
+     "face": 180,
+     "expr": "sleepy"
+    },
+    "u3": {
+     "at": [
+      5,
+      0,
+      6.5
+     ],
+     "face": 180,
+     "expr": "sleepy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       7.5,
+       18
+      ],
+      "look": [
+       0,
+       5,
+       -4
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       1.5,
+       7,
+       15
+      ],
+      "look": [
+       0,
+       5.2,
+       -4
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "*Pradhan ji* bahut thake hue hain.",
+    "Ailaan kiya hai,"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    },
+    {
+     "type": "podium",
+     "at": [
+      0,
+      0,
+      -3.2
+     ],
+     "yaw": 0
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      0,
+      -4.6
+     ],
+     "face": 0,
+     "expr": "talk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "do": "point",
+       "at": "khazaana",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.2,
+       5
+      ],
+      "look": [
+       0,
+       5.4,
+       -4.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       3.6
+      ],
+      "look": [
+       0,
+       5.4,
+       -4.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "MATAR DHOONDHO",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "matar",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "= KHAZAANA",
+      "style": "banner",
+      "bg": "#ffd21f",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "khazaana",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "jo *matar dhoondhega,*",
+    "use *poora khazaana.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    },
+    {
+     "type": "podium",
+     "at": [
+      0,
+      0,
+      -3.2
+     ],
+     "yaw": 0
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      0,
+      -4.6
+     ],
+     "face": 0,
+     "expr": "talk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.0
+      },
+      {
+       "do": "sleepstand",
+       "at": "khade",
+       "dur": 30
+      }
+     ]
+    },
+    "u1": {
+     "at": [
+      -5,
+      0,
+      6
+     ],
+     "face": 180,
+     "expr": "surprised"
+    },
+    "u3": {
+     "at": [
+      5,
+      0,
+      6.5
+     ],
+     "face": 180,
+     "expr": "surprised"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3,
+       7.5,
+       16
+      ],
+      "look": [
+       0,
+       5,
+       -4.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       2,
+       6.8,
+       11
+      ],
+      "look": [
+       0,
+       5.2,
+       -4.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "on": "pradhan",
+     "at": "khade",
+     "dur": 1.6,
+     "gain": 0.6
+    },
+    {
+     "sfx": "snore",
+     "at": "khade",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Ailaan karte karte",
+    "*khade khade so gaye.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      0,
+      -23.95,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 10,
+     "t": 1.45,
+     "color": "#ffd23f",
+     "kind": "dots",
+     "anim": [
+      {
+       "do": "pull",
+       "at": "gadda",
+       "dur": 1.4,
+       "d": 6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "w1": {
+     "at": [
+      -6.6,
+      -24,
+      39.6
+     ],
+     "face": 120,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "tremble",
+       "at": "gadda",
+       "dur": 1.4
+      }
+     ]
+    },
+    "w2": {
+     "at": [
+      6.6,
+      -24,
+      39.6
+     ],
+     "face": -120,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "tremble",
+       "at": "gadda",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       -16,
+       72
+      ],
+      "look": [
+       0,
+       -21.5,
+       37
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       -17,
+       66
+      ],
+      "look": [
+       0,
+       -21.5,
+       37
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "slide",
+     "at": "gadda",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Tareeka ye hai.",
+    "Ek *gadda bahar kheencho.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      0,
+      -23.95,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 10,
+     "t": 1.45,
+     "color": "#ffd23f",
+     "kind": "dots",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "w1": {
+     "at": [
+      -6.8,
+      -24,
+      40.6
+     ],
+     "face": 90,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "do": "look",
+       "at": 0.2,
+       "dur": 1.2,
+       "down": 0.5
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1,
+       -19,
+       51
+      ],
+      "look": [
+       -5,
+       -22,
+       39
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.5,
+       -19.4,
+       49.5
+      ],
+      "look": [
+       -5,
+       -22,
+       39
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "question",
+     "on": "w1",
+     "at": 0.4,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Neeche *matar dekho.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      0,
+      -23.95,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 10,
+     "t": 1.45,
+     "color": "#ffd23f",
+     "kind": "dots",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 6
+      },
+      {
+       "do": "push",
+       "at": "dheere",
+       "dur": 2.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "w1": {
+     "at": [
+      -6.6,
+      -24,
+      39.6
+     ],
+     "face": 120,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "w2": {
+     "at": [
+      6.6,
+      -24,
+      39.6
+     ],
+     "face": -120,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       -16,
+       70
+      ],
+      "look": [
+       0,
+       -21.5,
+       37
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       -17,
+       64
+      ],
+      "look": [
+       0,
+       -21.5,
+       37
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "slide",
+     "at": "dheere",
+     "gain": 0.45
+    },
+    {
+     "icon": "sweat",
+     "on": "w1",
+     "at": 0.3,
+     "dur": 1.5,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Phir *dheere... dheere...*",
+    "*waapas andar.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    },
+    {
+     "type": "richtop67",
+     "at": [
+      0,
+      0,
+      -6
+     ]
+    }
+   ],
+   "cast": {
+    "rich1": {
+     "at": [
+      -2.6,
+      7,
+      -6
+     ],
+     "face": 0,
+     "expr": "proud"
+    },
+    "rich2": {
+     "at": [
+      2.6,
+      7,
+      -5.6
+     ],
+     "face": 0,
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3,
+       22
+      ],
+      "look": [
+       0,
+       9,
+       -6
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       3.5,
+       18
+      ],
+      "look": [
+       0,
+       10,
+       -6
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": 0.1,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Ameer log* sabse upar rehte hain."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "richtop67",
+     "at": [
+      0,
+      0,
+      -6
+     ]
+    }
+   ],
+   "cast": {
+    "rich1": {
+     "at": [
+      -2.6,
+      7,
+      -6
+     ],
+     "face": 10,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "rich2": {
+     "at": [
+      2.6,
+      7,
+      -5.6
+     ],
+     "face": -10,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "nod",
+       "at": 0.3,
+       "dur": 1
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       12.5,
+       11
+      ],
+      "look": [
+       0,
+       11.0,
+       -6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       12.2,
+       9.5
+      ],
+      "look": [
+       0,
+       11.0,
+       -6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Bolte hain unhe",
+    "*sabse kam chubhta* hai."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "richtop67",
+     "at": [
+      0,
+      0,
+      -6
+     ]
+    }
+   ],
+   "cast": {
+    "rich1": {
+     "at": [
+      -2.6,
+      7,
+      -6
+     ],
+     "face": 10,
+     "expr": "grin",
+     "hold": "phone",
+     "do": [
+      {
+       "do": "show",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "rich2": {
+     "at": [
+      2.6,
+      7,
+      -5.6
+     ],
+     "face": -10,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       12,
+       10
+      ],
+      "look": [
+       0,
+       10.8,
+       -6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.5,
+       11.8,
+       8.6
+      ],
+      "look": [
+       0,
+       10.8,
+       -6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "#GADDA LIFE",
+      "style": "banner",
+      "bg": "#ff5fa2",
+      "color": "#fff",
+      "size": 56
+     },
+     "at": "reel",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Roz isi pe *reel* banaate hain."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      0,
+      0,
+      8
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "stretch",
+       "at": 0.2,
+       "dur": 1.6
+      }
+     ]
+    },
+    "u2": {
+     "at": [
+      -5,
+      0,
+      6
+     ],
+     "face": 60,
+     "expr": "sleepy"
+    },
+    "u4": {
+     "at": [
+      5,
+      0,
+      6
+     ],
+     "face": -60,
+     "expr": "sleepy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6,
+       22
+      ],
+      "look": [
+       0,
+       4.5,
+       7
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       19
+      ],
+      "look": [
+       0,
+       4.6,
+       7
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "Mere padosi *Sharma ji* ko",
+    "kuch *mehsoos hi nahi* hota."
+   ]
+  },
+  {
+   "set": "bedroom",
+   "mood": "vivid",
+   "setOpts": {
+    "closed": true,
+    "blanket": "#ff8fc7"
+   },
+   "props": [],
+   "cast": {
+    "sharma": {
+     "expr": "asleep",
+     "spot": "bed"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       7.2,
+       0.5
+      ],
+      "look": [
+       -2.5,
+       2.2,
+       -4.6
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       1.2,
+       6.8,
+       0.0
+      ],
+      "look": [
+       -2.5,
+       2.2,
+       -4.6
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "on": "sharma",
+     "at": 0.1,
+     "dur": 2.0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "snore",
+     "at": 0.1,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "10 GHANTE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ghante",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Saala* roz",
+    "*das ghante* sota hai."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -6,
+      0,
+      8
+     ],
+     "face": 30,
+     "expr": "furious"
+    },
+    "u2": {
+     "at": [
+      -1.5,
+      0,
+      6
+     ],
+     "face": 10,
+     "expr": "angry"
+    },
+    "u3": {
+     "at": [
+      3,
+      0,
+      8
+     ],
+     "face": -10,
+     "expr": "angry"
+    },
+    "u4": {
+     "at": [
+      7.5,
+      0,
+      6.5
+     ],
+     "face": -30,
+     "expr": "furious"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.5,
+       22
+      ],
+      "look": [
+       0,
+       4.4,
+       7
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       19
+      ],
+      "look": [
+       0,
+       4.6,
+       7
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "u1",
+     "at": "jalta",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "icon": "anger",
+     "on": "u4",
+     "at": "jalta",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Poora mohalla",
+    "usse *jalta* hai."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -2.0,
+      0,
+      8
+     ],
+     "face": 60,
+     "expr": "talk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.0,
+      0,
+      8.6
+     ],
+     "face": -70,
+     "expr": "sad"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       24
+      ],
+      "look": [
+       0,
+       4.4,
+       8.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.8,
+       22.5
+      ],
+      "look": [
+       0,
+       4.4,
+       8.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*Dadi* kehti hain",
+    "*shikaayat mat kar.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "label": "",
+     "text": "GADDA\n#9900",
+     "style": "blue",
+     "scale": 0.6,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "nau",
+       "dur": 0.45
+      }
+     ],
+     "on": "dadi",
+     "dy": 2.6
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      8
+     ],
+     "face": 0,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "stretch",
+       "at": 0.2,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6,
+       16
+      ],
+      "look": [
+       0,
+       5.5,
+       8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.8,
+       14.5
+      ],
+      "look": [
+       0,
+       5.6,
+       8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Par dadi",
+    "*nau hazaar nau sauvein* gadde pe rehti hain."
+   ]
+  },
+  {
+   "set": "base67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "board57",
+     "at": [
+      -2,
+      27.5,
+      36
+     ],
+     "label": "",
+     "text": "GADDA #1",
+     "style": "red",
+     "scale": 0.7,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "number",
+       "dur": 0.45
+      }
+     ],
+     "w": 5,
+     "h": 1.6
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -8,
+      18,
+      37.4
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "Sabse",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6,
+       23,
+       47
+      ],
+      "look": [
+       -8,
+       22,
+       36
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       -5,
+       25,
+       72
+      ],
+      "look": [
+       -6,
+       34,
+       30
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "Sabse",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Aur main?",
+    "*Sabse neeche.*",
+    "*Gadda number ek.*"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "mood": "vivid",
+   "setOpts": {
+    "closed": true,
+    "blanket": "#ff8fc7"
+   },
+   "props": [
+    {
+     "type": "frog62",
+     "at": [
+      -2.5,
+      1.85,
+      -2.0
+     ],
+     "s": 1.4,
+     "yaw": 0
+    },
+    {
+     "type": "board57",
+     "at": [
+      -2.5,
+      5.8,
+      -3.6
+     ],
+     "label": "",
+     "text": "BABLU III",
+     "style": "white",
+     "scale": 0.55,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "Bablu",
+       "dur": 0.45
+      }
+     ],
+     "w": 4,
+     "h": 1.4
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      1.6,
+      0,
+      -3.6
+     ],
+     "face": -40,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "point",
+       "at": 0.2,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       5.0,
+       6.0
+      ],
+      "look": [
+       -1.4,
+       3.0,
+       -2.4
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       4.8,
+       5.4
+      ],
+      "look": [
+       -1.4,
+       3.0,
+       -2.4
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "lines": [
+    "Mera ek *mendhak* hai.",
+    "*Bablu The Third.*"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "mood": "vivid",
+   "setOpts": {
+    "closed": true,
+    "blanket": "#ff8fc7"
+   },
+   "props": [
+    {
+     "type": "frog62",
+     "at": [
+      -2.5,
+      1.85,
+      -2.0
+     ],
+     "s": 1.4,
+     "yaw": 0
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.5,
+       4.2,
+       4.4
+      ],
+      "look": [
+       -2.5,
+       2.6,
+       -2.0
+      ],
+      "fov": 45
+     },
+     "to": {
+      "pos": [
+       -2.5,
+       4.0,
+       3.6
+      ],
+      "look": [
+       -2.5,
+       2.6,
+       -2.0
+      ],
+      "fov": 45
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "pos": [
+      0.62,
+      0.36
+     ],
+     "at": 0.2,
+     "dur": 2.4,
+     "gain": 0.6
+    },
+    {
+     "sfx": "snore",
+     "at": 0.2,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Wo *aankhein khol ke* sota hai.",
+    "Kisi ko *pata hi nahi* chalta."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -6,
+      0,
+      8
+     ],
+     "face": 20,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "slam",
+       "at": "sabr",
+       "dur": 0.8
+      }
+     ]
+    },
+    "pradhan": {
+     "at": [
+      0,
+      0,
+      6
+     ],
+     "face": 0,
+     "expr": "angry"
+    },
+    "u3": {
+     "at": [
+      6,
+      0,
+      8
+     ],
+     "face": -20,
+     "expr": "furious"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.5,
+       22
+      ],
+      "look": [
+       0,
+       4.4,
+       7
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       18
+      ],
+      "look": [
+       0,
+       4.6,
+       7
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "PICHHLI SARDI",
+      "style": "banner",
+      "bg": "#bfe6ff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "sardi",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Pichhli *sardi*",
+    "mohalle ka *sabr toot gaya.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      -18,
+      -60,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#ff6f9f",
+     "kind": "stripe",
+     "anim": [
+      {
+       "do": "pull",
+       "at": "kheenche",
+       "dur": 0.8,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      16,
+      -90,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#5bc0ff",
+     "kind": "dots",
+     "anim": [
+      {
+       "do": "pull",
+       "at": "kheenche",
+       "dur": 0.9500000000000001,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      -10,
+      -130,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#8bd16a",
+     "kind": "check",
+     "anim": [
+      {
+       "do": "pull",
+       "at": "kheenche",
+       "dur": 1.1,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      12,
+      -170,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#ffd23f",
+     "kind": "heart",
+     "anim": [
+      {
+       "do": "pull",
+       "at": "kheenche",
+       "dur": 1.25,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      -16,
+      -45,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#b388ff",
+     "kind": "zig",
+     "anim": [
+      {
+       "do": "pull",
+       "at": "kheenche",
+       "dur": 1.4,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      8,
+      -115,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#ff9f43",
+     "kind": "stripe",
+     "anim": [
+      {
+       "do": "pull",
+       "at": "kheenche",
+       "dur": 1.55,
+       "d": 7
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       40,
+       -95,
+       150
+      ],
+      "look": [
+       0,
+       -105,
+       30
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       34,
+       -100,
+       130
+      ],
+      "look": [
+       0,
+       -108,
+       30
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "slide",
+     "at": "kheenche",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.08,
+     "at": "kheenche",
+     "dur": 0.5,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Sabne *ek saath*",
+    "gadde kheenche."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [
+      {
+       "do": "lean",
+       "at": "baayein",
+       "dur": 1.0,
+       "ang": 3.5
+      },
+      {
+       "do": "lean",
+       "at": "daayein",
+       "dur": 1.0,
+       "ang": -3.5
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       -170,
+       330
+      ],
+      "look": [
+       0,
+       -150,
+       0
+      ],
+      "fov": 64
+     },
+     "to": {
+      "pos": [
+       0,
+       -160,
+       310
+      ],
+      "look": [
+       0,
+       -140,
+       0
+      ],
+      "fov": 64
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "creak",
+     "at": "baayein",
+     "gain": 0.7
+    },
+    {
+     "sfx": "creak",
+     "at": "daayein",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.1,
+     "at": "daayein",
+     "dur": 0.4,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Poori meenar *baayein jhuki.*",
+    "Phir *daayein.*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL",
+     "anim": [
+      {
+       "do": "slide",
+       "at": "phisal",
+       "dur": 1.2,
+       "to": [
+        10,
+        0,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      30,
+      0,
+      4
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7",
+     "anim": [
+      {
+       "do": "topple",
+       "at": "Halwai",
+       "dur": 1.3,
+       "dir": 1
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       14,
+       9,
+       40
+      ],
+      "look": [
+       14,
+       5,
+       -4
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       16,
+       8,
+       37
+      ],
+      "look": [
+       18,
+       4,
+       -2
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": "phisal",
+     "dur": 0.4,
+     "sfx": false
+    },
+    {
+     "sfx": "thud",
+     "at": "gir",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.14,
+     "at": "gir",
+     "dur": 0.35,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "School *phisal gaya.*",
+    "*Halwai ki dukaan* gir gayi."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      -18,
+      -60,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#ff6f9f",
+     "kind": "stripe",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      16,
+      -90,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#5bc0ff",
+     "kind": "dots",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      -10,
+      -130,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#8bd16a",
+     "kind": "check",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      12,
+      -170,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#ffd23f",
+     "kind": "heart",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      -16,
+      -45,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#b388ff",
+     "kind": "zig",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      8,
+      -115,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#ff9f43",
+     "kind": "stripe",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      -4,
+      -200,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#4fd1c5",
+     "kind": "dots",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 7
+      }
+     ]
+    },
+    {
+     "type": "gadda67",
+     "at": [
+      14,
+      -230,
+      31.5
+     ],
+     "yaw": -90,
+     "w": 8,
+     "d": 14,
+     "t": 1.45,
+     "color": "#ff5e5e",
+     "kind": "check",
+     "anim": [
+      {
+       "do": "pull",
+       "at": 0,
+       "dur": 0.01,
+       "d": 7
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       30,
+       -150,
+       170
+      ],
+      "look": [
+       0,
+       -140,
+       30
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       26,
+       -175,
+       150
+      ],
+      "look": [
+       0,
+       -170,
+       30
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "9,999 GADDE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ninyaanve",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "stamp": "KUCH NAHI",
+     "at": "Kuch"
+    }
+   ],
+   "lines": [
+    "*Nau hazaar nau sau ninyaanve*",
+    "gadde check hue.",
+    "*Kuch nahi.*"
+   ]
+  },
+  {
+   "set": "base67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      -8,
+      18,
+      37.4
+     ],
+     "face": 0,
+     "expr": "scared"
+    },
+    "pradhan": {
+     "at": [
+      -8,
+      11.8,
+      45.8
+     ],
+     "face": 180,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -8,
+        15.0,
+        41.0
+       ],
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    "u1": {
+     "at": [
+      -12.5,
+      0,
+      53
+     ],
+     "face": 170,
+     "expr": "angry"
+    },
+    "u4": {
+     "at": [
+      -3.5,
+      0,
+      53.5
+     ],
+     "face": 190,
+     "expr": "furious"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6,
+       22,
+       62
+      ],
+      "look": [
+       -8,
+       19,
+       40
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       4,
+       21,
+       58
+      ],
+      "look": [
+       -8,
+       19.5,
+       40
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "exclaim",
+     "on": "me",
+     "at": "Aakhri",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Phir wo aaye *mere paas.*",
+    "*Aakhri gadda.*"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "mood": "vivid",
+   "setOpts": {
+    "closed": true,
+    "blanket": "#ff8fc7"
+   },
+   "props": [
+    {
+     "type": "gadda67",
+     "at": [
+      -2.5,
+      1.95,
+      -0.2
+     ],
+     "yaw": 180,
+     "w": 3.5,
+     "d": 6.0,
+     "t": 0.55,
+     "color": "#5bc0ff",
+     "kind": "stripe",
+     "anim": []
+    },
+    {
+     "type": "moze67",
+     "at": [
+      -2.5,
+      2.0,
+      -2.6
+     ],
+     "s": 0.8
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      1.4,
+      0,
+      -2.4
+     ],
+     "face": -80,
+     "expr": "angry",
+     "do": []
+    },
+    "me": {
+     "at": [
+      3.6,
+      0,
+      1.8
+     ],
+     "face": -120,
+     "expr": "nervous"
+    },
+    "u2": {
+     "at": [
+      -0.6,
+      0,
+      1.6
+     ],
+     "face": 160,
+     "expr": "angry"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       8.5,
+       9.5
+      ],
+      "look": [
+       0.5,
+       3,
+       -1.5
+      ],
+      "fov": 64
+     },
+     "to": {
+      "pos": [
+       1.4,
+       8.2,
+       9.0
+      ],
+      "look": [
+       0.5,
+       3,
+       -1.5
+      ],
+      "fov": 64
+     }
+    }
+   },
+   "lines": [
+    "Poora mohalla",
+    "*mere kamre mein.*"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "mood": "vivid",
+   "setOpts": {
+    "closed": true,
+    "blanket": "#ff8fc7"
+   },
+   "props": [
+    {
+     "type": "gadda67",
+     "at": [
+      -2.5,
+      1.95,
+      -0.2
+     ],
+     "yaw": 180,
+     "w": 3.5,
+     "d": 6.0,
+     "t": 0.55,
+     "color": "#5bc0ff",
+     "kind": "stripe",
+     "anim": [
+      {
+       "do": "lift",
+       "at": "uthaaya",
+       "dur": 1.0,
+       "ang": 75
+      }
+     ]
+    },
+    {
+     "type": "moze67",
+     "at": [
+      -2.5,
+      2.0,
+      -2.6
+     ],
+     "s": 0.8
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      1.4,
+      0,
+      -2.4
+     ],
+     "face": -80,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "pose",
+       "at": "uthaaya",
+       "dur": 30,
+       "pose": {
+        "aR": [
+         -1.4,
+         0.2,
+         0
+        ],
+        "aL": [
+         -1.4,
+         -0.2,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      3.6,
+      0,
+      1.8
+     ],
+     "face": -120,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       5.5,
+       4.5
+      ],
+      "look": [
+       -2.5,
+       2.2,
+       -2.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.4,
+       5.0,
+       3.6
+      ],
+      "look": [
+       -2.5,
+       2.0,
+       -2.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "uthaaya",
+     "gain": 0.4
+    },
+    {
+     "punch": 0.2,
+     "at": "moze"
+    },
+    {
+     "sfx": "buzz",
+     "at": "moze",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Pradhan ji ne",
+    "*gadda uthaaya.*",
+    "Neeche sirf *mere moze.*"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "mood": "vivid",
+   "setOpts": {
+    "closed": true,
+    "blanket": "#ff8fc7"
+   },
+   "props": [
+    {
+     "type": "gadda67",
+     "at": [
+      -2.5,
+      1.95,
+      -0.2
+     ],
+     "yaw": 180,
+     "w": 3.5,
+     "d": 6.0,
+     "t": 0.55,
+     "color": "#5bc0ff",
+     "kind": "stripe",
+     "anim": [
+      {
+       "do": "lift",
+       "at": 0,
+       "dur": 0.01,
+       "ang": 75
+      }
+     ]
+    },
+    {
+     "type": "moze67",
+     "at": [
+      -2.5,
+      2.0,
+      -2.6
+     ],
+     "s": 0.8
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      1.4,
+      0,
+      -2.4
+     ],
+     "face": 35,
+     "expr": "disgust",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.8,
+       6.2,
+       3.2
+      ],
+      "look": [
+       1.4,
+       4.6,
+       -2.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       4.4,
+       6.0,
+       2.6
+      ],
+      "look": [
+       1.4,
+       4.6,
+       -2.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "skull",
+     "on": "pradhan",
+     "at": "abe",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Pradhan ji bole,",
+    "*abe dhota nahi hai kya?*"
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      16,
+      -23.8,
+      37.6
+     ],
+     "face": 180,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        16,
+        -11,
+        37.6
+       ],
+       "at": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    "u4": {
+     "at": [
+      8,
+      -24,
+      40
+     ],
+     "face": 80,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        13.5,
+        -24,
+        40
+       ],
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       -16,
+       66
+      ],
+      "look": [
+       12,
+       -18,
+       37
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       4,
+       -14,
+       62
+      ],
+      "look": [
+       14,
+       -14,
+       37
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "u1",
+     "at": 0.2,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Sab *gusse mein,*",
+    "*thake haare,*",
+    "waapas *upar chadh gaye.*"
+   ]
+  },
+  {
+   "set": "bedroom",
+   "mood": "glownight",
+   "setOpts": {
+    "closed": true,
+    "blanket": "#ff8fc7"
+   },
+   "props": [
+    {
+     "type": "frog62",
+     "at": [
+      -4.0,
+      1.85,
+      -4.6
+     ],
+     "s": 1.1,
+     "yaw": 20
+    }
+   ],
+   "cast": {
+    "me": {
+     "expr": "blank",
+     "spot": "bed"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       7.2,
+       0.5
+      ],
+      "look": [
+       -2.5,
+       2.2,
+       -4.6
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       1.2,
+       6.8,
+       0.0
+      ],
+      "look": [
+       -2.5,
+       2.2,
+       -4.6
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "tick",
+     "at": 0.1,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Us raat",
+    "mujhe bhi *neend nahi aayi.*"
+   ]
+  },
+  {
+   "set": "base67",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      -8,
+      18,
+      37.4
+     ],
+     "face": 180,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -8,
+        10.5,
+        43.8
+       ],
+       "at": 0.1,
+       "dur": 2.2
+      },
+      {
+       "do": "turn",
+       "to": -90,
+       "at": 2.4,
+       "dur": 0.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10,
+       20,
+       62
+      ],
+      "look": [
+       -8,
+       16,
+       40
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       8,
+       18,
+       58
+      ],
+      "look": [
+       -8,
+       14,
+       42
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "Main *bahar gaya.*",
+    "Ghar ke peeche waali *pahaadi* pe."
+   ]
+  },
+  {
+   "set": "base67",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       140,
+       25,
+       160
+      ],
+      "look": [
+       0,
+       40,
+       0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       120,
+       12,
+       130
+      ],
+      "look": [
+       0,
+       30,
+       0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0.05,
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "Hamari poori meenar",
+    "*isi pahaadi pe* khadi hai."
+   ]
+  },
+  {
+   "set": "base67",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      -22,
+      8.33,
+      14
+     ],
+     "face": -60,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 30
+      },
+      {
+       "do": "slam",
+       "at": "sakht",
+       "dur": 0.6,
+       "arm": "R"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -31.0,
+       14.33,
+       27.0
+      ],
+      "look": [
+       -23.0,
+       10.13,
+       14
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -30.0,
+       13.83,
+       25.5
+      ],
+      "look": [
+       -24.0,
+       9.33,
+       12.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "knock",
+     "at": "sakht",
+     "gain": 0.7
+    },
+    {
+     "sfx": "knock",
+     "at": "Gol",
+     "gain": 0.5
+    },
+    {
+     "punch": 0.1,
+     "at": "hari"
+    }
+   ],
+   "lines": [
+    "Pahaadi *sakht* thi.",
+    "*Chikni.*",
+    "*Gol.*",
+    "Aur *hari.*"
+   ]
+  },
+  {
+   "set": "base67",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      -22,
+      8.33,
+      14
+     ],
+     "face": 120,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "scared",
+       "at": "matar",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -17,
+       12.33,
+       21
+      ],
+      "look": [
+       -22,
+       12.33,
+       14
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       18,
+       38.33,
+       104
+      ],
+      "look": [
+       0,
+       10,
+       0
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh_long",
+     "at": 0.05,
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "MATAR!",
+      "style": "banner",
+      "bg": "#5fd43a",
+      "color": "#fff",
+      "size": 56
+     },
+     "at": "matar",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Wo *pahaadi nahi* thi.",
+    "Wo *matar* tha."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       60,
+       -400,
+       170
+      ],
+      "look": [
+       0,
+       -430,
+       0
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       40,
+       -60,
+       230
+      ],
+      "look": [
+       0,
+       -30,
+       0
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "300 SAAL SE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Teen",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Teen sau saal* se",
+    "neeche *badh raha* tha.",
+    "Aur humne *usi ke upar*",
+    "mohalla bana diya."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    },
+    {
+     "type": "board57",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "label": "",
+     "text": "KHAZAANA\nMONU KE NAAM",
+     "style": "white",
+     "scale": 0.55,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.3,
+       "dur": 0.45
+      }
+     ],
+     "on": "pradhan",
+     "dy": 2.4
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      -2.4,
+      0,
+      8
+     ],
+     "face": 50,
+     "expr": "asleep",
+     "do": [
+      {
+       "do": "sleepstand",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.4,
+      0,
+      9
+     ],
+     "face": -60,
+     "expr": "happy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       20
+      ],
+      "look": [
+       0,
+       4.6,
+       8.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.3,
+       17.5
+      ],
+      "look": [
+       0,
+       4.6,
+       8.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "on": "pradhan",
+     "at": "so rahe",
+     "dur": 1.4,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Pradhan ji ne *vaada nibhaaya.*",
+    "Sign karte time *so rahe* the,",
+    "par nibhaaya."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      4,
+      0,
+      -16
+     ],
+     "kind": "school",
+     "label": "SCHOOL"
+    },
+    {
+     "type": "ghar67",
+     "at": [
+      18,
+      0,
+      -14
+     ],
+     "kind": "halwai",
+     "label": "HALWAI",
+     "color": "#ff8fc7"
+    },
+    {
+     "type": "coinpile54",
+     "at": [
+      0,
+      0,
+      6
+     ],
+     "s": 1.4
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      2.2,
+      6
+     ],
+     "face": 0,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "ameer",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.5,
+       17
+      ],
+      "look": [
+       0,
+       5.5,
+       6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       14
+      ],
+      "look": [
+       0,
+       5.6,
+       6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sparkle": "me",
+     "at": "ameer"
+    },
+    {
+     "sfx": "coins",
+     "at": "ameer",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Ab main mohalle ka",
+    "*sabse ameer bachcha* hoon."
+   ]
+  },
+  {
+   "set": "base67",
+   "mood": "vivid",
+   "setOpts": {
+    "noPea": true
+   },
+   "props": [
+    {
+     "type": "kadhai67",
+     "at": [
+      -8,
+      0,
+      50
+     ],
+     "s": 1.3
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -15.5,
+      0,
+      52
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "eat",
+       "at": 0.2,
+       "dur": 30
+      }
+     ]
+    },
+    "u2": {
+     "at": [
+      -0.5,
+      0,
+      52
+     ],
+     "face": -90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "eat",
+       "at": 0.4,
+       "dur": 30
+      }
+     ]
+    },
+    "dadi": {
+     "at": [
+      -1.5,
+      0,
+      59.5
+     ],
+     "face": -20,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "eat",
+       "at": 0.1,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -6,
+       17,
+       90
+      ],
+      "look": [
+       -8,
+       4,
+       52
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       -6,
+       15,
+       86
+      ],
+      "look": [
+       -8,
+       4,
+       52
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "4 SAAL",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "chaar",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Us matar ki *sabzi* bani.",
+    "Poora mohalla",
+    "*chaar saal* tak khaata raha."
+   ]
+  },
+  {
+   "set": "sky67",
+   "mood": "glownight",
+   "setOpts": {
+    "noPea": true
+   },
+   "props": [
+    {
+     "type": "tower67",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       -60,
+       170
+      ],
+      "look": [
+       0,
+       -30,
+       0
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       0,
+       -20,
+       120
+      ],
+      "look": [
+       0,
+       -5,
+       0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "pos": [
+      0.35,
+      0.3
+     ],
+     "at": 0.2,
+     "dur": 2.0,
+     "gain": 0.6
+    },
+    {
+     "icon": "zzz",
+     "pos": [
+      0.66,
+      0.34
+     ],
+     "at": 0.6,
+     "dur": 1.8,
+     "gain": 0.6
+    },
+    {
+     "sfx": "snore",
+     "at": 0.2,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Ab sab *bachchon ki tarah* sote hain."
+   ]
+  },
+  {
+   "set": "bedroom",
+   "mood": "glownight",
+   "setOpts": {
+    "closed": true,
+    "blanket": "#ff8fc7"
+   },
+   "props": [],
+   "cast": {
+    "sharma": {
+     "at": [
+      -2.5,
+      1.62,
+      -3.6
+     ],
+     "face": 0,
+     "base": "sit",
+     "expr": "sad",
+     "do": [
+      {
+       "do": "talk",
+       "at": "Bolte",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       5.6,
+       6.5
+      ],
+      "look": [
+       -2.5,
+       4.2,
+       -3.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       5.2
+      ],
+      "look": [
+       -2.5,
+       4.4,
+       -3.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Sivaay *Sharma ji* ke.",
+    "Bolte hain,",
+    "*kuch kami hai.*"
+   ]
+  }
+ ]
+}

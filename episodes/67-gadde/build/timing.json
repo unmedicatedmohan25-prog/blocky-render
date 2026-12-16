@@ -1,0 +1,486 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 82.083,
+ "lines": [
+  {
+   "text": "Is mohalle mein",
+   "start": 0.0,
+   "end": 0.583
+  },
+  {
+   "text": "hum *das hazaar gaddon* pe rehte hain.",
+   "start": 0.583,
+   "end": 1.927
+  },
+  {
+   "text": "Kyunki sabse neeche kahin",
+   "start": 1.927,
+   "end": 2.913
+  },
+  {
+   "text": "ek *matar ka daana* hai.",
+   "start": 2.913,
+   "end": 3.92
+  },
+  {
+   "text": "Aur *teen sau saal* se",
+   "start": 3.92,
+   "end": 4.787
+  },
+  {
+   "text": "kisi ko *neend nahi aayi.*",
+   "start": 4.787,
+   "end": 5.871
+  },
+  {
+   "text": "Bas ek aadmi sota hai.",
+   "start": 5.871,
+   "end": 6.846
+  },
+  {
+   "text": "Hamara *bus driver.*",
+   "start": 6.846,
+   "end": 7.713
+  },
+  {
+   "text": "Wo abhi bhi *so raha hai.*",
+   "start": 7.713,
+   "end": 8.943
+  },
+  {
+   "text": "Poora mohalla",
+   "start": 8.943,
+   "end": 9.563
+  },
+  {
+   "text": "*gaddon ke upar* khada hai.",
+   "start": 9.563,
+   "end": 10.647
+  },
+  {
+   "text": "Ghar, dukaanein, *school.*",
+   "start": 10.647,
+   "end": 11.679
+  },
+  {
+   "text": "School *thoda hilta* hai.",
+   "start": 11.679,
+   "end": 12.912
+  },
+  {
+   "text": "*Pradhan ji* bahut thake hue hain.",
+   "start": 12.912,
+   "end": 14.228
+  },
+  {
+   "text": "Ailaan kiya hai,",
+   "start": 14.228,
+   "end": 14.862
+  },
+  {
+   "text": "jo *matar dhoondhega,*",
+   "start": 14.862,
+   "end": 15.691
+  },
+  {
+   "text": "use *poora khazaana.*",
+   "start": 15.691,
+   "end": 16.52
+  },
+  {
+   "text": "Ailaan karte karte",
+   "start": 16.52,
+   "end": 17.3
+  },
+  {
+   "text": "*khade khade so gaye.*",
+   "start": 17.3,
+   "end": 18.329
+  },
+  {
+   "text": "Tareeka ye hai.",
+   "start": 18.329,
+   "end": 18.984
+  },
+  {
+   "text": "Ek *gadda bahar kheencho.*",
+   "start": 18.984,
+   "end": 20.043
+  },
+  {
+   "text": "Neeche *matar dekho.*",
+   "start": 20.043,
+   "end": 20.9
+  },
+  {
+   "text": "Phir *dheere... dheere...*",
+   "start": 20.9,
+   "end": 22.009
+  },
+  {
+   "text": "*waapas andar.*",
+   "start": 22.009,
+   "end": 22.814
+  },
+  {
+   "text": "*Ameer log* sabse upar rehte hain.",
+   "start": 22.814,
+   "end": 24.236
+  },
+  {
+   "text": "Bolte hain unhe",
+   "start": 24.236,
+   "end": 24.92
+  },
+  {
+   "text": "*sabse kam chubhta* hai.",
+   "start": 24.92,
+   "end": 25.92
+  },
+  {
+   "text": "Roz isi pe *reel* banaate hain.",
+   "start": 25.92,
+   "end": 27.384
+  },
+  {
+   "text": "Mere padosi *Sharma ji* ko",
+   "start": 27.384,
+   "end": 28.324
+  },
+  {
+   "text": "kuch *mehsoos hi nahi* hota.",
+   "start": 28.324,
+   "end": 29.358
+  },
+  {
+   "text": "*Saala* roz",
+   "start": 29.358,
+   "end": 29.735
+  },
+  {
+   "text": "*das ghante* sota hai.",
+   "start": 29.735,
+   "end": 30.534
+  },
+  {
+   "text": "Poora mohalla",
+   "start": 30.534,
+   "end": 31.098
+  },
+  {
+   "text": "usse *jalta* hai.",
+   "start": 31.098,
+   "end": 31.909
+  },
+  {
+   "text": "*Dadi* kehti hain",
+   "start": 31.909,
+   "end": 32.594
+  },
+  {
+   "text": "*shikaayat mat kar.*",
+   "start": 32.594,
+   "end": 33.437
+  },
+  {
+   "text": "Par dadi",
+   "start": 33.437,
+   "end": 33.806
+  },
+  {
+   "text": "*nau hazaar nau sauvein* gadde pe rehti hain.",
+   "start": 33.806,
+   "end": 35.704
+  },
+  {
+   "text": "Aur main?",
+   "start": 35.704,
+   "end": 36.073
+  },
+  {
+   "text": "*Sabse neeche.*",
+   "start": 36.073,
+   "end": 36.705
+  },
+  {
+   "text": "*Gadda number ek.*",
+   "start": 36.705,
+   "end": 37.643
+  },
+  {
+   "text": "Mera ek *mendhak* hai.",
+   "start": 37.643,
+   "end": 38.477
+  },
+  {
+   "text": "*Bablu The Third.*",
+   "start": 38.477,
+   "end": 39.164
+  },
+  {
+   "text": "Wo *aankhein khol ke* sota hai.",
+   "start": 39.164,
+   "end": 40.342
+  },
+  {
+   "text": "Kisi ko *pata hi nahi* chalta.",
+   "start": 40.342,
+   "end": 41.67
+  },
+  {
+   "text": "Pichhli *sardi*",
+   "start": 41.67,
+   "end": 42.18
+  },
+  {
+   "text": "mohalle ka *sabr toot gaya.*",
+   "start": 42.18,
+   "end": 43.115
+  },
+  {
+   "text": "Sabne *ek saath*",
+   "start": 43.115,
+   "end": 43.625
+  },
+  {
+   "text": "gadde kheenche.",
+   "start": 43.625,
+   "end": 44.22
+  },
+  {
+   "text": "Poori meenar *baayein jhuki.*",
+   "start": 44.22,
+   "end": 45.24
+  },
+  {
+   "text": "Phir *daayein.*",
+   "start": 45.24,
+   "end": 45.75
+  },
+  {
+   "text": "School *phisal gaya.*",
+   "start": 45.75,
+   "end": 46.472
+  },
+  {
+   "text": "*Halwai ki dukaan* gir gayi.",
+   "start": 46.472,
+   "end": 47.607
+  },
+  {
+   "text": "*Nau hazaar nau sau ninyaanve*",
+   "start": 47.607,
+   "end": 48.821
+  },
+  {
+   "text": "gadde check hue.",
+   "start": 48.821,
+   "end": 49.529
+  },
+  {
+   "text": "*Kuch nahi.*",
+   "start": 49.529,
+   "end": 49.984
+  },
+  {
+   "text": "Phir wo aaye *mere paas.*",
+   "start": 49.984,
+   "end": 50.945
+  },
+  {
+   "text": "*Aakhri gadda.*",
+   "start": 50.945,
+   "end": 51.752
+  },
+  {
+   "text": "Poora mohalla",
+   "start": 51.752,
+   "end": 52.353
+  },
+  {
+   "text": "*mere kamre mein.*",
+   "start": 52.353,
+   "end": 53.055
+  },
+  {
+   "text": "Pradhan ji ne",
+   "start": 53.055,
+   "end": 53.606
+  },
+  {
+   "text": "*gadda uthaaya.*",
+   "start": 53.606,
+   "end": 54.258
+  },
+  {
+   "text": "Neeche sirf *mere moze.*",
+   "start": 54.258,
+   "end": 55.21
+  },
+  {
+   "text": "Pradhan ji bole,",
+   "start": 55.21,
+   "end": 55.862
+  },
+  {
+   "text": "*abe dhota nahi hai kya?*",
+   "start": 55.862,
+   "end": 56.964
+  },
+  {
+   "text": "Sab *gusse mein,*",
+   "start": 56.964,
+   "end": 57.521
+  },
+  {
+   "text": "*thake haare,*",
+   "start": 57.521,
+   "end": 57.985
+  },
+  {
+   "text": "waapas *upar chadh gaye.*",
+   "start": 57.985,
+   "end": 59.113
+  },
+  {
+   "text": "Us raat",
+   "start": 59.113,
+   "end": 59.39
+  },
+  {
+   "text": "mujhe bhi *neend nahi aayi.*",
+   "start": 59.39,
+   "end": 60.404
+  },
+  {
+   "text": "Main *bahar gaya.*",
+   "start": 60.404,
+   "end": 61.05
+  },
+  {
+   "text": "Ghar ke peeche waali *pahaadi* pe.",
+   "start": 61.05,
+   "end": 62.295
+  },
+  {
+   "text": "Hamari poori meenar",
+   "start": 62.295,
+   "end": 63.079
+  },
+  {
+   "text": "*isi pahaadi pe* khadi hai.",
+   "start": 63.079,
+   "end": 64.247
+  },
+  {
+   "text": "Pahaadi *sakht* thi.",
+   "start": 64.247,
+   "end": 65.157
+  },
+  {
+   "text": "*Chikni.*",
+   "start": 65.157,
+   "end": 65.555
+  },
+  {
+   "text": "*Gol.*",
+   "start": 65.555,
+   "end": 65.783
+  },
+  {
+   "text": "Aur *hari.*",
+   "start": 65.783,
+   "end": 66.438
+  },
+  {
+   "text": "Wo *pahaadi nahi* thi.",
+   "start": 66.438,
+   "end": 67.25
+  },
+  {
+   "text": "Wo *matar* tha.",
+   "start": 67.25,
+   "end": 67.776
+  },
+  {
+   "text": "*Teen sau saal* se",
+   "start": 67.776,
+   "end": 68.398
+  },
+  {
+   "text": "neeche *badh raha* tha.",
+   "start": 68.398,
+   "end": 69.258
+  },
+  {
+   "text": "Aur humne *usi ke upar*",
+   "start": 69.258,
+   "end": 70.07
+  },
+  {
+   "text": "mohalla bana diya.",
+   "start": 70.07,
+   "end": 71.035
+  },
+  {
+   "text": "Pradhan ji ne *vaada nibhaaya.*",
+   "start": 71.035,
+   "end": 72.167
+  },
+  {
+   "text": "Sign karte time *so rahe* the,",
+   "start": 72.167,
+   "end": 73.162
+  },
+  {
+   "text": "par nibhaaya.",
+   "start": 73.162,
+   "end": 73.705
+  },
+  {
+   "text": "Ab main mohalle ka",
+   "start": 73.705,
+   "end": 74.384
+  },
+  {
+   "text": "*sabse ameer bachcha* hoon.",
+   "start": 74.384,
+   "end": 75.58
+  },
+  {
+   "text": "Us matar ki *sabzi* bani.",
+   "start": 75.58,
+   "end": 76.542
+  },
+  {
+   "text": "Poora mohalla",
+   "start": 76.542,
+   "end": 77.15
+  },
+  {
+   "text": "*chaar saal* tak khaata raha.",
+   "start": 77.15,
+   "end": 78.515
+  },
+  {
+   "text": "Ab sab *bachchon ki tarah* sote hain.",
+   "start": 78.515,
+   "end": 79.908
+  },
+  {
+   "text": "Sivaay *Sharma ji* ke.",
+   "start": 79.908,
+   "end": 80.724
+  },
+  {
+   "text": "Bolte hain,",
+   "start": 80.724,
+   "end": 81.157
+  },
+  {
+   "text": "*kuch kami hai.*",
+   "start": 81.157,
+   "end": 81.733
+  }
+ ]
+}
