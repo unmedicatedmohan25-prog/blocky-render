@@ -684,7 +684,7 @@ function events() {
       for (const a of A.acts) {
         if (a.p.sfx === false) continue; const g = a.p.gain ?? 1;
         if (a.n === 'clap' && a.p.sfx !== false && !a.p.quiet) clapTimes(a.t0, a.dur, a.p.rate || 4.5).forEach(tt => add(tt, a.p.sfx || 'clap', .9 * g, 'clap'));
-        if (a.n === 'slam') slamTimes(a.t0, a.dur, a.p.times || 1).forEach(tt => add(tt, a.p.sfx || 'impact', .9 * g, 'slam'));
+        if (a.n === 'slam' && !a.p.quiet) slamTimes(a.t0, a.dur, a.p.times || 1).forEach(tt => add(tt, a.p.sfx || 'impact', .9 * g, 'slam'));
         if (a.n === 'jump') add(a.t0, a.p.sfx || 'boing', .8 * g, 'jump');
         if (a.n === 'fall' || a.n === 'faint') add(a.t0 + a.dur * .62, a.p.sfx || 'thud', g, a.n);
         if (a.n === 'spin') add(a.t0, a.p.sfx || 'whoosh', .7 * g, 'spin');

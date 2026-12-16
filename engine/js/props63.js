@@ -235,8 +235,8 @@ Object.assign(PROPS, {
 
   boom63(o = {}) {
     const g = new THREE.Group(); const S = o.s ?? 1;
-    const fire = mesh(new THREE.SphereGeometry(1, 20, 14), EM('#ff8a1e', 2.2), false); g.add(fire);
-    const core = mesh(new THREE.SphereGeometry(.6, 16, 12), EM('#fff3b0', 3), false); g.add(core);
+    const fire = mesh(new THREE.SphereGeometry(1, 20, 14), EM('#ff5a00', 1.0), false); g.add(fire);
+    const core = mesh(new THREE.SphereGeometry(.6, 16, 12), EM('#ffd23a', 1.6), false); g.add(core);
     const smoke = []; for (let i = 0; i < 10; i++) { const s = mesh(new THREE.SphereGeometry(1, 12, 10), new THREE.MeshStandardMaterial({ color: '#8d8a86', transparent: true, opacity: .8, roughness: 1 }), false); g.add(s); smoke.push(s); }
     const NP = 120; const ip = strawSticks(NP, STRAWM()); g.add(ip);
     return { obj: g, update(t, an = []) {
