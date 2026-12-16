@@ -1,0 +1,791 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 129.012,
+ "lines": [
+  {
+   "text": "Is duniya mein,",
+   "start": 0.0,
+   "end": 0.642
+  },
+  {
+   "text": "hamara mohalla",
+   "start": 0.642,
+   "end": 1.339
+  },
+  {
+   "text": "*sau saal* mein sirf",
+   "start": 1.339,
+   "end": 2.142
+  },
+  {
+   "text": "*ek din* ke liye jaagta hai.",
+   "start": 2.142,
+   "end": 3.616
+  },
+  {
+   "text": "Sooraj dhalne se pehle",
+   "start": 3.616,
+   "end": 4.517
+  },
+  {
+   "text": "agar tum *line* ke bahar ho…",
+   "start": 4.517,
+   "end": 5.465
+  },
+  {
+   "text": "toh zameen se",
+   "start": 5.465,
+   "end": 5.987
+  },
+  {
+   "text": "*kohre ki deewar* uthti hai.",
+   "start": 5.987,
+   "end": 7.28
+  },
+  {
+   "text": "Dikhne mein *rui* jaisi,",
+   "start": 7.28,
+   "end": 8.194
+  },
+  {
+   "text": "par *patthar* jitni sakht.",
+   "start": 8.194,
+   "end": 9.56
+  },
+  {
+   "text": "Shaam ko woh poore mohalle",
+   "start": 9.56,
+   "end": 10.633
+  },
+  {
+   "text": "ko *dhak* leti hai,",
+   "start": 10.633,
+   "end": 11.267
+  },
+  {
+   "text": "aur hum sab jahan hain,",
+   "start": 11.267,
+   "end": 12.145
+  },
+  {
+   "text": "wahin *so jaate* hain.",
+   "start": 12.145,
+   "end": 13.274
+  },
+  {
+   "text": "Humein lagta hai",
+   "start": 13.274,
+   "end": 13.933
+  },
+  {
+   "text": "bas *ek raat* beeti…",
+   "start": 13.933,
+   "end": 14.591
+  },
+  {
+   "text": "par bahar, *sau saal*",
+   "start": 14.591,
+   "end": 15.297
+  },
+  {
+   "text": "nikal jaate hain.",
+   "start": 15.297,
+   "end": 16.353
+  },
+  {
+   "text": "Isliye shaam se",
+   "start": 16.353,
+   "end": 16.955
+  },
+  {
+   "text": "*ek ghanta* pehle,",
+   "start": 16.955,
+   "end": 17.556
+  },
+  {
+   "text": "mandir ka bada",
+   "start": 17.556,
+   "end": 18.112
+  },
+  {
+   "text": "*ghanta* bajta hai.",
+   "start": 18.112,
+   "end": 19.106
+  },
+  {
+   "text": "Ek baar *Ramdeen kaka*",
+   "start": 19.106,
+   "end": 20.001
+  },
+  {
+   "text": "bahar reh gaye.",
+   "start": 20.001,
+   "end": 20.686
+  },
+  {
+   "text": "Agli subah, line ke paas",
+   "start": 20.686,
+   "end": 21.686
+  },
+  {
+   "text": "unki *haddiyan* mili.",
+   "start": 21.686,
+   "end": 23.031
+  },
+  {
+   "text": "Mera chhota bhai *Munna*,",
+   "start": 23.031,
+   "end": 23.948
+  },
+  {
+   "text": "*chhe saal* ka tha.",
+   "start": 23.948,
+   "end": 24.874
+  },
+  {
+   "text": "Har baar jaagne par,",
+   "start": 24.874,
+   "end": 25.679
+  },
+  {
+   "text": "woh line ke paar se",
+   "start": 25.679,
+   "end": 26.434
+  },
+  {
+   "text": "mummy ke liye",
+   "start": 26.434,
+   "end": 26.988
+  },
+  {
+   "text": "ek *naya phool* laata.",
+   "start": 26.988,
+   "end": 27.843
+  },
+  {
+   "text": "Mummy unhe khidki pe",
+   "start": 27.843,
+   "end": 28.699
+  },
+  {
+   "text": "*barniyon* mein sajaati thi.",
+   "start": 28.699,
+   "end": 30.156
+  },
+  {
+   "text": "Munna ko *kohre* se",
+   "start": 30.156,
+   "end": 30.829
+  },
+  {
+   "text": "darr lagta tha.",
+   "start": 30.829,
+   "end": 31.453
+  },
+  {
+   "text": "Toh har raat woh",
+   "start": 31.453,
+   "end": 32.078
+  },
+  {
+   "text": "mera *haath* pakad ke kehta,",
+   "start": 32.078,
+   "end": 33.087
+  },
+  {
+   "text": "*subah milenge.*",
+   "start": 33.087,
+   "end": 34.162
+  },
+  {
+   "text": "Ek subah, line se",
+   "start": 34.162,
+   "end": 34.876
+  },
+  {
+   "text": "bahut door,",
+   "start": 34.876,
+   "end": 35.371
+  },
+  {
+   "text": "ek pahadi *neele phoolon*",
+   "start": 35.371,
+   "end": 36.47
+  },
+  {
+   "text": "se dhaki thi.",
+   "start": 36.47,
+   "end": 37.075
+  },
+  {
+   "text": "Munna use",
+   "start": 37.075,
+   "end": 37.515
+  },
+  {
+   "text": "*dekhta hi reh gaya.*",
+   "start": 37.515,
+   "end": 38.694
+  },
+  {
+   "text": "Us dopahar mujhe",
+   "start": 38.694,
+   "end": 39.322
+  },
+  {
+   "text": "Munna ko *sambhalna* tha.",
+   "start": 39.322,
+   "end": 40.218
+  },
+  {
+   "text": "Maine kitaab se",
+   "start": 40.218,
+   "end": 40.801
+  },
+  {
+   "text": "nazar uthaayi…",
+   "start": 40.801,
+   "end": 41.339
+  },
+  {
+   "text": "aur woh *gaayab* tha.",
+   "start": 41.339,
+   "end": 42.456
+  },
+  {
+   "text": "Shaam mein *do ghante*",
+   "start": 42.456,
+   "end": 43.308
+  },
+  {
+   "text": "baaki the.",
+   "start": 43.308,
+   "end": 43.759
+  },
+  {
+   "text": "Poora mohalla",
+   "start": 43.759,
+   "end": 44.36
+  },
+  {
+   "text": "use *dhoondhne* laga.",
+   "start": 44.36,
+   "end": 45.212
+  },
+  {
+   "text": "Bistaron ke neeche,",
+   "start": 45.212,
+   "end": 46.013
+  },
+  {
+   "text": "purane *kuein* mein.",
+   "start": 46.013,
+   "end": 47.115
+  },
+  {
+   "text": "Phir *ghanta* baja.",
+   "start": 47.115,
+   "end": 47.794
+  },
+  {
+   "text": "Sirf *ek ghanta* bacha.",
+   "start": 47.794,
+   "end": 48.959
+  },
+  {
+   "text": "Ghar pe, aaj ki *barni*",
+   "start": 48.959,
+   "end": 49.753
+  },
+  {
+   "text": "*khaali* thi.",
+   "start": 49.753,
+   "end": 50.249
+  },
+  {
+   "text": "Aur mujhe *neeli pahadi*",
+   "start": 50.249,
+   "end": 51.192
+  },
+  {
+   "text": "yaad aayi.",
+   "start": 51.192,
+   "end": 51.939
+  },
+  {
+   "text": "Main *bhaaga.*",
+   "start": 51.939,
+   "end": 52.466
+  },
+  {
+   "text": "Line ke theek bahar,",
+   "start": 52.466,
+   "end": 53.232
+  },
+  {
+   "text": "Munna ki chhoti si *chappal*",
+   "start": 53.232,
+   "end": 54.285
+  },
+  {
+   "text": "padi thi.",
+   "start": 54.285,
+   "end": 54.669
+  },
+  {
+   "text": "Aur kohra mere *ghutno*",
+   "start": 54.669,
+   "end": 55.531
+  },
+  {
+   "text": "tak aa chuka tha.",
+   "start": 55.531,
+   "end": 56.501
+  },
+  {
+   "text": "Main *ghantaghar* pe",
+   "start": 56.501,
+   "end": 57.266
+  },
+  {
+   "text": "chadh gaya.",
+   "start": 57.266,
+   "end": 57.745
+  },
+  {
+   "text": "Neeli pahadi pe,",
+   "start": 57.745,
+   "end": 58.367
+  },
+  {
+   "text": "ek chhota sa *laal dhabba* tha.",
+   "start": 58.367,
+   "end": 59.765
+  },
+  {
+   "text": "*Munna*, phool tod raha tha.",
+   "start": 59.765,
+   "end": 60.867
+  },
+  {
+   "text": "Maine ghanta",
+   "start": 60.867,
+   "end": 61.445
+  },
+  {
+   "text": "*baar baar* bajaaya.",
+   "start": 61.445,
+   "end": 62.535
+  },
+  {
+   "text": "Munna ne *upar* dekha,",
+   "start": 62.535,
+   "end": 63.363
+  },
+  {
+   "text": "aur *bhaaga.*",
+   "start": 63.363,
+   "end": 64.18
+  },
+  {
+   "text": "Line pe kohra",
+   "start": 64.18,
+   "end": 64.759
+  },
+  {
+   "text": "*papa se bhi ooncha*",
+   "start": 64.759,
+   "end": 65.548
+  },
+  {
+   "text": "ho chuka tha.",
+   "start": 65.548,
+   "end": 66.127
+  },
+  {
+   "text": "Papa ne *seedhi* pakdi,",
+   "start": 66.127,
+   "end": 67.021
+  },
+  {
+   "text": "aur main upar chadh gaya.",
+   "start": 67.021,
+   "end": 68.376
+  },
+  {
+   "text": "Munna neele phool liye",
+   "start": 68.376,
+   "end": 69.295
+  },
+  {
+   "text": "khet paar bhaaga,",
+   "start": 69.295,
+   "end": 69.972
+  },
+  {
+   "text": "aur *kooda.*",
+   "start": 69.972,
+   "end": 70.607
+  },
+  {
+   "text": "Maine uska *haath*",
+   "start": 70.607,
+   "end": 71.253
+  },
+  {
+   "text": "pakad liya…",
+   "start": 71.253,
+   "end": 71.668
+  },
+  {
+   "text": "par kohra uthta gaya,",
+   "start": 71.668,
+   "end": 72.453
+  },
+  {
+   "text": "aur uska haath *phisal* gaya.",
+   "start": 72.453,
+   "end": 73.814
+  },
+  {
+   "text": "Papa upar chadhe,",
+   "start": 73.814,
+   "end": 74.526
+  },
+  {
+   "text": "par *seedhi toot* gayi.",
+   "start": 74.526,
+   "end": 75.442
+  },
+  {
+   "text": "Hum gire, aur kohra",
+   "start": 75.442,
+   "end": 76.205
+  },
+  {
+   "text": "*band* ho gaya.",
+   "start": 76.205,
+   "end": 77.264
+  },
+  {
+   "text": "Maine kohre pe",
+   "start": 77.264,
+   "end": 77.88
+  },
+  {
+   "text": "*haath* rakha.",
+   "start": 77.88,
+   "end": 78.445
+  },
+  {
+   "text": "Us paar, uske chhote se",
+   "start": 78.445,
+   "end": 79.369
+  },
+  {
+   "text": "*haath ki parchhai* thi.",
+   "start": 79.369,
+   "end": 80.744
+  },
+  {
+   "text": "Awaaz aayi…",
+   "start": 80.744,
+   "end": 81.248
+  },
+  {
+   "text": "*subah milenge.*",
+   "start": 81.248,
+   "end": 82.676
+  },
+  {
+   "text": "Jab main jaaga,",
+   "start": 82.676,
+   "end": 83.256
+  },
+  {
+   "text": "kohra *ja chuka* tha.",
+   "start": 83.256,
+   "end": 84.03
+  },
+  {
+   "text": "Mujhe darr tha,",
+   "start": 84.03,
+   "end": 84.61
+  },
+  {
+   "text": "ki Munna ki",
+   "start": 84.61,
+   "end": 85.045
+  },
+  {
+   "text": "*haddiyan* milengi.",
+   "start": 85.045,
+   "end": 86.169
+  },
+  {
+   "text": "Par poore mohalle ke",
+   "start": 86.169,
+   "end": 87.023
+  },
+  {
+   "text": "chaaron taraf,",
+   "start": 87.023,
+   "end": 87.626
+  },
+  {
+   "text": "*neele phoolon ka ghera* tha.",
+   "start": 87.626,
+   "end": 89.082
+  },
+  {
+   "text": "Line pe ek *boodha aadmi*",
+   "start": 89.082,
+   "end": 90.016
+  },
+  {
+   "text": "neele phool liye khada tha.",
+   "start": 90.016,
+   "end": 91.146
+  },
+  {
+   "text": "Woh muskuraya aur bola…",
+   "start": 91.146,
+   "end": 92.079
+  },
+  {
+   "text": "maine kaha tha na,",
+   "start": 92.079,
+   "end": 92.767
+  },
+  {
+   "text": "*subah milenge.*",
+   "start": 92.767,
+   "end": 93.906
+  },
+  {
+   "text": "Woh *Munna* tha.",
+   "start": 93.906,
+   "end": 94.609
+  },
+  {
+   "text": "Mera chhota bhai…",
+   "start": 94.609,
+   "end": 95.429
+  },
+  {
+   "text": "*ek sau chhe saal* ka.",
+   "start": 95.429,
+   "end": 96.967
+  },
+  {
+   "text": "Pehli raat woh kohre ko",
+   "start": 96.967,
+   "end": 97.903
+  },
+  {
+   "text": "*peetta* raha,",
+   "start": 97.903,
+   "end": 98.396
+  },
+  {
+   "text": "jab tak haath",
+   "start": 98.396,
+   "end": 98.938
+  },
+  {
+   "text": "nahi *dukhe.*",
+   "start": 98.938,
+   "end": 99.731
+  },
+  {
+   "text": "Har saal woh ek bade",
+   "start": 99.731,
+   "end": 100.49
+  },
+  {
+   "text": "patthar pe",
+   "start": 100.49,
+   "end": 100.917
+  },
+  {
+   "text": "ek *lakeer* kheenchta.",
+   "start": 100.917,
+   "end": 101.771
+  },
+  {
+   "text": "Ab wahan",
+   "start": 101.771,
+   "end": 102.103
+  },
+  {
+   "text": "*sau lakeerein* thi.",
+   "start": 102.103,
+   "end": 103.162
+  },
+  {
+   "text": "Usne kohre ke theek bagal mein",
+   "start": 103.162,
+   "end": 104.491
+  },
+  {
+   "text": "ek chhota sa *ghar* banaya,",
+   "start": 104.491,
+   "end": 105.554
+  },
+  {
+   "text": "aur deewar pe",
+   "start": 105.554,
+   "end": 106.139
+  },
+  {
+   "text": "*mummy, papa aur mujhe*",
+   "start": 106.139,
+   "end": 107.043
+  },
+  {
+   "text": "banaya.",
+   "start": 107.043,
+   "end": 107.715
+  },
+  {
+   "text": "Sau saal woh *akela* tha.",
+   "start": 107.715,
+   "end": 108.699
+  },
+  {
+   "text": "Har raat baith ke",
+   "start": 108.699,
+   "end": 109.425
+  },
+  {
+   "text": "humein apna din sunaata,",
+   "start": 109.425,
+   "end": 110.461
+  },
+  {
+   "text": "aur kehta,",
+   "start": 110.461,
+   "end": 110.875
+  },
+  {
+   "text": "*subah milenge.*",
+   "start": 110.875,
+   "end": 111.999
+  },
+  {
+   "text": "Usne mummy ki",
+   "start": 111.999,
+   "end": 112.53
+  },
+  {
+   "text": "*khaali barni* mein",
+   "start": 112.53,
+   "end": 113.254
+  },
+  {
+   "text": "neele phool rakhe.",
+   "start": 113.254,
+   "end": 114.027
+  },
+  {
+   "text": "*Sau saal late.*",
+   "start": 114.027,
+   "end": 115.006
+  },
+  {
+   "text": "Mummy ne use aise",
+   "start": 115.006,
+   "end": 115.767
+  },
+  {
+   "text": "*thaam* liya,",
+   "start": 115.767,
+   "end": 116.256
+  },
+  {
+   "text": "jaise woh ab bhi",
+   "start": 116.256,
+   "end": 116.962
+  },
+  {
+   "text": "*chhe saal* ka ho.",
+   "start": 116.962,
+   "end": 118.118
+  },
+  {
+   "text": "Shaam ko woh line ke",
+   "start": 118.118,
+   "end": 118.938
+  },
+  {
+   "text": "*andar* ruka,",
+   "start": 118.938,
+   "end": 119.399
+  },
+  {
+   "text": "taaki hamare saath",
+   "start": 119.399,
+   "end": 120.219
+  },
+  {
+   "text": "*jaag* sake.",
+   "start": 120.219,
+   "end": 120.98
+  },
+  {
+   "text": "Woh apne purane",
+   "start": 120.98,
+   "end": 121.644
+  },
+  {
+   "text": "*bistar* pe leta,",
+   "start": 121.644,
+   "end": 122.256
+  },
+  {
+   "text": "aur maine uska",
+   "start": 122.256,
+   "end": 122.869
+  },
+  {
+   "text": "*haath* pakda.",
+   "start": 122.869,
+   "end": 123.43
+  },
+  {
+   "text": "Is baar,",
+   "start": 123.43,
+   "end": 123.736
+  },
+  {
+   "text": "maine *nahi chhoda.*",
+   "start": 123.736,
+   "end": 125.003
+  },
+  {
+   "text": "*Subah milenge,*",
+   "start": 125.003,
+   "end": 125.654
+  },
+  {
+   "text": "usne kaha.",
+   "start": 125.654,
+   "end": 126.742
+  },
+  {
+   "text": "Shuruaat mein,",
+   "start": 126.742,
+   "end": 127.304
+  },
+  {
+   "text": "tumne use",
+   "start": 127.304,
+   "end": 127.679
+  },
+  {
+   "text": "*intezaar* karte dekha tha?",
+   "start": 127.679,
+   "end": 128.662
+  }
+ ]
+}
