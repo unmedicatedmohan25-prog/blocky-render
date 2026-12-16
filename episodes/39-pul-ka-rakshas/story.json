@@ -120,22 +120,22 @@
    "fx": [
     {
      "title": {
-      "text": "पुल के नीचे",
+      "text": "PUL KE NEECHE",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "पुल",
+     "at": "pul",
      "dur": 1.3,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "इस मोहल्ले में,",
-    "नहर के *पुल के नीचे*",
-    "एक *राक्षस* रहता है।"
+    "Is mohalle mein,",
+    "nahar ke *pul ke neeche*",
+    "ek *rakshas* rehta hai."
    ]
   },
   {
@@ -163,21 +163,21 @@
      "anim": [
       {
        "do": "rise",
-       "at": "पहेली",
+       "at": "paheli",
        "dur": 1.0,
        "h": 13
       },
       {
        "do": "lean",
-       "at": "पहेली+1"
+       "at": "paheli+1"
       },
       {
        "do": "angry",
-       "at": "गलत"
+       "at": "galat"
       },
       {
        "do": "grab",
-       "at": "सीधा"
+       "at": "seedha"
       }
      ]
     }
@@ -204,11 +204,11 @@
       },
       {
        "face": 90,
-       "at": "पहेली"
+       "at": "paheli"
       },
       {
        "expr": "scared",
-       "at": "पहेली+.8"
+       "at": "paheli+.8"
       }
      ]
     }
@@ -246,23 +246,23 @@
    "fx": [
     {
      "sfx": "thud",
-     "at": "पहेली",
+     "at": "paheli",
      "gain": 0.5
     },
     {
      "shake": 0.08,
-     "at": "पहेली+.3",
+     "at": "paheli+.3",
      "sfx": false
     },
     {
      "title": {
-      "text": "गलत जवाब = पुल के नीचे",
+      "text": "GALAT JAWAAB = PUL KE NEECHE",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "सीधा",
+     "at": "seedha",
      "dur": 1.4,
      "sfx": "popup",
      "gain": 0.7
@@ -270,14 +270,14 @@
     {
      "fade": "out",
      "dur": 0.3,
-     "at": "नीचे+.5"
+     "at": "neeche+.5"
     }
    ],
    "lines": [
-    "जो भी *पुल पार* करे,",
-    "वो उससे एक *पहेली* पूछता है।",
-    "*गलत जवाब,*",
-    "तो सीधा *पुल के नीचे।*"
+    "Jo bhi *pul paar* kare,",
+    "woh usse ek *paheli* poochhta hai.",
+    "*Galat jawaab,*",
+    "toh seedha *pul ke neeche.*"
    ]
   },
   {
@@ -308,50 +308,50 @@
     "raw": {
      "from": {
       "pos": [
-       6,
-       4.6,
-       13.0
+       3,
+       5.2,
+       19.0
       ],
       "look": [
-       6,
-       3.9,
+       3,
+       3.6,
        4.2
       ],
-      "fov": 46
+      "fov": 52
      },
      "to": {
       "pos": [
-       6,
-       4.5,
-       11.0
+       3,
+       5.0,
+       16.5
       ],
       "look": [
-       6,
-       3.9,
+       3,
+       3.6,
        4.2
       ],
-      "fov": 46
+      "fov": 52
      }
     }
    },
    "fx": [
     {
      "title": {
-      "text": "2004 से गायब",
+      "text": "2004 SE GAAYAB",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "गायब",
+     "at": "gaayab",
      "dur": 1.3,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "*डाकिया चाचा,*",
-    "दो हज़ार चार से *गायब* हैं।"
+    "*Dakiya chacha,*",
+    "do hazaar chaar se *gaayab* hain."
    ]
   },
   {
@@ -406,66 +406,66 @@
     "raw": {
      "from": {
       "pos": [
-       -6,
-       5.0,
-       19
+       -2,
+       6.0,
+       23
       ],
       "look": [
        -6,
-       1.6,
+       2.0,
        2
       ],
-      "fov": 50
+      "fov": 56
      },
      "to": {
       "pos": [
-       -6,
-       4.4,
-       15.5
+       -8,
+       4.6,
+       16.5
       ],
       "look": [
        -6,
-       1.6,
+       2.0,
        2
       ],
-      "fov": 50
+      "fov": 56
      }
     }
    },
    "fx": [
     {
      "title": {
-      "text": "नियम",
+      "text": "NIYAM",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "नियम",
+     "at": "niyam",
      "dur": 1.1,
      "sfx": "popup",
      "gain": 0.7
     },
     {
      "title": {
-      "text": "वो हारा = सब आज़ाद",
+      "text": "WOH HAARA = SAB AAZAAD",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "हारा",
+     "at": "haara",
      "dur": 1.5,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "पर एक *नियम* है।",
-    "*सही जवाब* दो,",
-    "तो तुम भी एक पहेली पूछ सकते हो।",
-    "वो *हारा,*",
-    "तो सबको *छोड़ना* पड़ेगा।"
+    "Par ek *niyam* hai.",
+    "*Sahi jawaab* do,",
+    "toh tum bhi ek paheli poochh sakte ho.",
+    "Woh *haara,*",
+    "toh sabko *chhodna* padega."
    ]
   },
   {
@@ -527,14 +527,14 @@
     {
      "icon": "sweat",
      "on": "maa",
-     "at": "बीमार",
+     "at": "beemar",
      "dur": 1.2,
      "gain": 0.6
     }
    ],
    "lines": [
-    "एक रात",
-    "माँ बहुत *बीमार* हो गईं।"
+    "Ek raat",
+    "maa bahut *beemar* ho gayi."
    ],
    "setOpts": {}
   },
@@ -586,21 +586,21 @@
    "fx": [
     {
      "title": {
-      "text": "नहर के उस पार",
+      "text": "NAHAR KE US PAAR",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "उस",
+     "at": "us",
      "dur": 1.3,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "और *अस्पताल,*",
-    "नहर के *उस पार।*"
+    "Aur *aspataal,*",
+    "nahar ke *us paar.*"
    ]
   },
   {
@@ -628,13 +628,13 @@
      "anim": [
       {
        "do": "rise",
-       "at": "राक्षस",
+       "at": "rakshas",
        "dur": 1.1,
        "h": 13
       },
       {
        "do": "lean",
-       "at": "काई"
+       "at": "kaai"
       }
      ]
     }
@@ -661,11 +661,11 @@
       },
       {
        "face": 90,
-       "at": "राक्षस"
+       "at": "rakshas"
       },
       {
        "expr": "shock",
-       "at": "राक्षस+.6"
+       "at": "rakshas+.6"
       }
      ]
     }
@@ -703,33 +703,33 @@
    "fx": [
     {
      "sfx": "thud",
-     "at": "राक्षस",
+     "at": "rakshas",
      "gain": 0.5
     },
     {
      "shake": 0.08,
-     "at": "राक्षस+.4",
+     "at": "rakshas+.4",
      "sfx": false
     },
     {
      "title": {
-      "text": "आँखें हेडलाइट जैसी",
+      "text": "AANKHEN HEADLIGHT JAISI",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "हेडलाइट",
+     "at": "headlight",
      "dur": 1.2,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "भैया *पुल पे* चढ़े।",
-    "*राक्षस* ऊपर आया।",
-    "*काई* से ढका,",
-    "आँखें *हेडलाइट* जैसी।"
+    "Bhaiya *pul pe* chadhe.",
+    "*Rakshas* upar aaya.",
+    "*Kaai* se dhaka,",
+    "aankhen *headlight* jaisi."
    ]
   },
   {
@@ -762,11 +762,11 @@
       },
       {
        "do": "angry",
-       "at": "गलत"
+       "at": "galat"
       },
       {
        "do": "grab",
-       "at": "खींच"
+       "at": "kheench"
       }
      ]
     }
@@ -775,72 +775,72 @@
     "raw": {
      "from": {
       "pos": [
-       -4.0,
-       6.4,
-       -6.0
+       -9.0,
+       7.6,
+       -3.0
       ],
       "look": [
        5.6,
        7.0,
        -8
       ],
-      "fov": 44
+      "fov": 50
      },
      "to": {
       "pos": [
-       -10,
-       8.0,
-       -1.0
+       -12,
+       8.4,
+       0.0
       ],
       "look": [
        4,
        5.0,
        -8
       ],
-      "fov": 44
+      "fov": 50
      }
     }
    },
    "fx": [
     {
      "title": {
-      "text": "गलत",
+      "text": "GALAT",
       "style": "banner",
       "bg": "#ff0033",
       "color": "#ffffff",
       "size": 56
      },
-     "at": "गलत",
+     "at": "galat",
      "dur": 1.0,
      "sfx": "popup",
      "gain": 0.7
     },
     {
      "sfx": "ding",
-     "at": "गलत",
+     "at": "galat",
      "gain": 0.5
     },
     {
      "sfx": "whoosh",
-     "at": "खींच",
+     "at": "kheench",
      "gain": 0.6
     },
     {
      "shake": 0.12,
-     "at": "खींच",
+     "at": "kheench",
      "sfx": false
     },
     {
      "fade": "out",
-     "dur": 0.3,
-     "at": "ले+.2"
+     "dur": 0.25,
+     "at": "le+.45"
     }
    ],
    "lines": [
-    "भैया का जवाब,",
-    "*गलत।*",
-    "और राक्षस उन्हें",
-    "*खींच के नीचे* ले गया।"
+    "Bhaiya ka jawaab,",
+    "*galat.*",
+    "Aur rakshas unhe",
+    "*kheench ke neeche* le gaya."
    ]
   },
   {
@@ -868,13 +868,13 @@
      "anim": [
       {
        "do": "rise",
-       "at": "राक्षस",
+       "at": "rakshas",
        "dur": 1.2,
        "h": 13
       },
       {
        "do": "lean",
-       "at": "झुक"
+       "at": "jhuk"
       }
      ]
     }
@@ -904,11 +904,11 @@
       },
       {
        "face": 90,
-       "at": "राक्षस"
+       "at": "rakshas"
       },
       {
        "expr": "shock",
-       "at": "राक्षस+.6"
+       "at": "rakshas+.6"
       }
      ]
     }
@@ -946,33 +946,33 @@
    "fx": [
     {
      "sfx": "thud",
-     "at": "राक्षस",
+     "at": "rakshas",
      "gain": 0.5
     },
     {
      "shake": 0.1,
-     "at": "राक्षस+.4",
+     "at": "rakshas+.4",
      "sfx": false
     },
     {
      "title": {
-      "text": "बस से भी ऊँचा",
+      "text": "BUS SE BHI OONCHA",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "ऊँचा",
+     "at": "ooncha",
      "dur": 1.2,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "*अगली सुबह,*",
-    "मैं खुद *पुल पे* गया।",
-    "राक्षस *बस से भी ऊँचा* था।",
-    "झुक के बोला,"
+    "*Agli subah,*",
+    "main khud *pul pe* gaya.",
+    "Rakshas *bus se bhi ooncha* tha.",
+    "Jhuk ke bola,"
    ]
   },
   {
@@ -1052,22 +1052,22 @@
    "fx": [
     {
      "title": {
-      "text": "जितने लोगे, उतने पीछे छोड़ोगे?",
+      "text": "Jitne loge, utne peeche chhodoge?",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "जितने",
+     "at": "jitne",
      "dur": 2.6,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "जितने *लोगे,*",
-    "उतने *पीछे छोड़ोगे।*",
-    "बताओ, *क्या?*"
+    "Jitne *loge,*",
+    "utne *peeche chhodoge.*",
+    "Batao, *kya?*"
    ]
   },
   {
@@ -1120,11 +1120,11 @@
       },
       {
        "face": 90,
-       "at": "मैंने"
+       "at": "maine"
       },
       {
        "expr": "grin",
-       "at": "कदम"
+       "at": "kadam"
       }
      ]
     }
@@ -1162,23 +1162,23 @@
    "fx": [
     {
      "title": {
-      "text": "कदम!",
+      "text": "KADAM!",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "कदम",
+     "at": "kadam",
      "dur": 1.0,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "पुल पे भैया के",
-    "*मिट्टी वाले निशान* थे।",
-    "मैंने कहा,",
-    "*कदम।*"
+    "Pul pe bhaiya ke",
+    "*mitti wale nishaan* the.",
+    "Maine kaha,",
+    "*kadam.*"
    ]
   },
   {
@@ -1211,7 +1211,7 @@
       },
       {
        "do": "angry",
-       "at": "शाबाश"
+       "at": "shabaash"
       }
      ]
     }
@@ -1230,12 +1230,12 @@
      "do": [
       {
        "do": "cheer",
-       "at": "शाबाश",
+       "at": "shabaash",
        "dur": 1.0
       },
       {
        "expr": "smirk",
-       "at": "मेरी"
+       "at": "meri"
       }
      ]
     }
@@ -1272,29 +1272,29 @@
    },
    "fx": [
     {
-     "say": "शाबाश!",
+     "say": "Shabaash!",
      "on": "monu",
-     "at": "शाबाश",
+     "at": "shabaash",
      "dur": 1.0
     },
     {
      "title": {
-      "text": "मेरी बारी",
+      "text": "MERI BAARI",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "मेरी",
+     "at": "meri",
      "dur": 1.1,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "नीचे से भैया चिल्लाए,",
-    "*शाबाश!*",
-    "अब *मेरी बारी।*"
+    "Neeche se bhaiya chillaye,",
+    "*shabaash!*",
+    "Ab *meri baari.*"
    ]
   },
   {
@@ -1346,7 +1346,7 @@
      "do": [
       {
        "do": "point",
-       "at": "भूरी",
+       "at": "bhoori",
        "dur": 2.0
       }
      ]
@@ -1356,51 +1356,51 @@
     "raw": {
      "from": {
       "pos": [
-       17,
-       13,
-       1
+       -14,
+       11,
+       4
       ],
       "look": [
-       0,
+       1,
        3.0,
        -6.8
       ],
-      "fov": 48
+      "fov": 50
      },
      "to": {
       "pos": [
-       16,
-       12.5,
-       0
+       -13,
+       10.5,
+       3
       ],
       "look": [
-       0,
+       1,
        3.0,
        -6.8
       ],
-      "fov": 48
+      "fov": 50
      }
     }
    },
    "fx": [
     {
      "title": {
-      "text": "भूरी है, लकड़ी जैसी है?",
+      "text": "Bhoori hai, lakdi jaisi hai?",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "भूरी",
+     "at": "bhoori",
      "dur": 2.0,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "*भूरी* है,",
-    "और *लकड़ी जैसी* है।",
-    "बताओ, *क्या?*"
+    "*Bhoori* hai,",
+    "aur *lakdi jaisi* hai.",
+    "Batao, *kya?*"
    ]
   },
   {
@@ -1434,11 +1434,11 @@
       },
       {
        "do": "scratch",
-       "at": "सिर"
+       "at": "sir"
       },
       {
        "do": "count",
-       "at": "गिना"
+       "at": "gina"
       }
      ]
     }
@@ -1490,16 +1490,16 @@
     {
      "icon": "dots",
      "on": "monu",
-     "at": "सोचता",
+     "at": "sochta",
      "dur": 1.0,
      "gain": 0.6
     }
    ],
    "lines": [
-    "राक्षस *बैठ* गया।",
-    "*सोचता* रहा।",
-    "*सिर खुजाया,*",
-    "उंगलियों पे *गिना।*"
+    "Rakshas *baith* gaya.",
+    "*Sochta* raha.",
+    "*Sir khujaaya,*",
+    "ungliyon pe *gina.*"
    ]
   },
   {
@@ -1629,21 +1629,21 @@
    "fx": [
     {
      "title": {
-      "text": "पूरा मोहल्ला",
+      "text": "POORA MOHALLA",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "पूरा",
+     "at": "poora",
      "dur": 1.0,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "पूरा मोहल्ला",
-    "*देखने* आ गया।"
+    "Poora mohalla",
+    "*dekhne* aa gaya."
    ]
   },
   {
@@ -1729,48 +1729,48 @@
    "fx": [
     {
      "title": {
-      "text": "शहद?",
+      "text": "SHAHAD?",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "शहद",
+     "at": "shahad",
      "dur": 0.9,
      "sfx": "popup",
      "gain": 0.7
     },
     {
      "title": {
-      "text": "मिट्टी?",
+      "text": "MITTI?",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "मिट्टी",
+     "at": "mitti",
      "dur": 0.9,
      "sfx": "popup",
      "gain": 0.7
     },
     {
      "title": {
-      "text": "भालू के पंजे?",
+      "text": "BHAALU KE PANJE?",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "भालू",
+     "at": "bhaalu",
      "dur": 1.3,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "*शहद...*",
-    "*मिट्टी* में मिला...",
-    "*भालू के पंजे* से?"
+    "*Shahad...*",
+    "*mitti* mein mila...",
+    "*bhaalu ke panje* se?"
    ]
   },
   {
@@ -1833,26 +1833,26 @@
    "fx": [
     {
      "title": {
-      "text": "लकड़ी!",
+      "text": "LAKDI!",
       "style": "banner",
       "bg": "#ff0033",
       "color": "#ffffff",
       "size": 56
      },
-     "at": "लकड़ी",
+     "at": "lakdi",
      "dur": 1.0,
      "sfx": "popup",
      "gain": 0.7
     },
     {
      "sfx": "ding",
-     "at": "लकड़ी",
+     "at": "lakdi",
      "gain": 0.5
     }
    ],
    "lines": [
-    "मैंने कहा,",
-    "*लकड़ी।*"
+    "Maine kaha,",
+    "*lakdi.*"
    ]
   },
   {
@@ -1910,8 +1910,8 @@
     }
    },
    "lines": [
-    "राक्षस ने नहर में",
-    "*तैरती लकड़ियाँ* देखीं,"
+    "Rakshas ne nahar mein",
+    "*tairti lakdiyaan* dekhi,"
    ]
   },
   {
@@ -1945,7 +1945,7 @@
       },
       {
        "do": "facepalm",
-       "at": "सिर"
+       "at": "sir"
       }
      ]
     }
@@ -1996,12 +1996,12 @@
    "fx": [
     {
      "sfx": "thud",
-     "at": "सिर",
+     "at": "sir",
      "gain": 0.4
     }
    ],
    "lines": [
-    "और *सिर पकड़* लिया।"
+    "aur *sir pakad* liya."
    ]
   },
   {
@@ -2019,7 +2019,7 @@
      "anim": [
       {
        "do": "lift",
-       "at": "कंबल",
+       "at": "kambal",
        "dur": 1.2,
        "by": 28
       }
@@ -2037,7 +2037,7 @@
      "anim": [
       {
        "do": "lift",
-       "at": "कंबल"
+       "at": "kambal"
       }
      ]
     },
@@ -2063,7 +2063,7 @@
      "do": [
       {
        "do": "cheer",
-       "at": "भैया",
+       "at": "bhaiya",
        "dur": 1.4
       }
      ]
@@ -2079,7 +2079,7 @@
      "do": [
       {
        "do": "cheer",
-       "at": "केला",
+       "at": "kela",
        "dur": 1.4
       }
      ]
@@ -2118,33 +2118,33 @@
    "fx": [
     {
      "sfx": "whoosh",
-     "at": "कंबल",
+     "at": "kambal",
      "gain": 0.6
     },
     {
      "shake": 0.08,
-     "at": "कंबल+.6",
+     "at": "kambal+.6",
      "sfx": false
     },
     {
      "title": {
-      "text": "डाकिया चाचा 2004",
+      "text": "DAKIYA CHACHA 2004",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "केला",
+     "at": "kela",
      "dur": 1.4,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "फिर उसने पुल को",
-    "*कंबल की तरह* उठाया।",
-    "और नीचे से निकले *भैया,*",
-    "और *केला* पकड़े *डाकिया चाचा।*"
+    "Phir usne pul ko",
+    "*kambal ki tarah* uthaaya.",
+    "Aur neeche se nikle *bhaiya,*",
+    "aur *kela* pakde *dakiya chacha.*"
    ]
   },
   {
@@ -2178,11 +2178,11 @@
       },
       {
        "do": "scratch",
-       "at": "पहेलियाँ"
+       "at": "paheliyan"
       },
       {
        "do": "facepalm",
-       "at": "नहीं"
+       "at": "nahi"
       }
      ]
     }
@@ -2201,7 +2201,7 @@
      "do": [
       {
        "do": "cheer",
-       "at": "नहीं",
+       "at": "nahi",
        "dur": 1.2
       }
      ]
@@ -2251,53 +2251,54 @@
     "raw": {
      "from": {
       "pos": [
-       0,
-       7.0,
-       27
+       1,
+       7.5,
+       23
       ],
       "look": [
        6,
        5.0,
-       4
+       3
       ],
-      "fov": 56
+      "fov": 64
      },
      "to": {
       "pos": [
-       1,
-       6.8,
-       25
+       2,
+       7.2,
+       21.5
       ],
       "look": [
-       6,
+       6.5,
        5.0,
-       4
+       3
       ],
-      "fov": 56
+      "fov": 64
      }
     }
    },
    "fx": [
     {
      "title": {
-      "text": "आज तक नहीं जीता",
+      "text": "AAJ TAK NAHI JEETA",
       "style": "banner",
       "bg": "#ffffff",
       "color": "#111",
       "size": 56
      },
-     "at": "नहीं",
+     "at": "nahi",
      "dur": 1.3,
      "sfx": "popup",
      "gain": 0.7
     }
    ],
    "lines": [
-    "माँ अब *ठीक* हैं।",
-    "और राक्षस,",
-    "स्कूल में बच्चों से *पहेलियाँ* खेलता है।",
-    "आज तक",
-    "*नहीं जीता।*"
+    "Maa ab *theek* hain.",
+    "Aur rakshas,",
+    "school mein bachchon se",
+    "*paheliyan* khelta hai.",
+    "Aaj tak",
+    "*nahi jeeta.*"
    ]
   }
  ]

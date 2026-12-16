@@ -99,7 +99,7 @@ SETS.nahar = function (opts = {}) {
     const winM = M('#5d8fc2', { roughness: .25, metalness: .3 });
     for (let f = 0; f < 2; f++) for (let k = 0; k < 4; k++) if (!(f === 0 && (k === 1 || k === 2))) box(3, 2.6, .2, winM, -7.5 + k * 5, 4 + f * 6.5, 5.05, hp);
     box(4.6, 6.4, .3, M('#9fc6e8', { roughness: .2 }), 0, 3.2, 5.1, hp);
-    const sign = textPlane(11, 2.2, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d61f2c'; c.lineWidth = h * .06; c.strokeRect(0, 0, w, h); fitText(c, ['अस्पताल'], w, h, { color: '#d61f2c', font: DEVA, maxSize: 90 }); }, { px: 300 });
+    const sign = textPlane(11, 2.2, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d61f2c'; c.lineWidth = h * .06; c.strokeRect(0, 0, w, h); fitText(c, ['HOSPITAL'], w, h, { color: '#d61f2c', font: DEVA, maxSize: 90 }); }, { px: 300 });
     sign.position.set(0, 12.6, 5.12); hp.add(sign);
     const red = M('#e8202e', { emissive: '#e8202e', emissiveIntensity: .35 }); glowMats.push(red);
     box(1, 3.2, 1, red, 0, 17.8, 0, hp); box(3.2, 1, 1, red, 0, 17.8, 0, hp);
@@ -240,15 +240,15 @@ Object.assign(PROPS, {
     cyl(.15, .18, 6.5, M('#2b2d31', { metalness: .4 }), 0, 3.25, 0, g, 8);
     const p = textPlane(2.6, 3.4, (c, w, h) => {
       c.fillStyle = '#f7f3e6'; c.fillRect(0, 0, w, h);
-      fitText(c, ['गुमशुदा'], w, h * .2, { color: '#111', font: DEVA, maxSize: 80 });
+      fitText(c, ['GUMSHUDA'], w, h * .2, { color: '#111', font: DEVA, maxSize: 80 });
       const px = w * .3, py = h * .22, pw = w * .4, ph = h * .36;
       c.fillStyle = '#dfe6ee'; c.fillRect(px, py, pw, ph);
       c.fillStyle = '#c58c5c'; c.fillRect(px + pw * .25, py + ph * .22, pw * .5, ph * .42);
       c.fillStyle = '#1f3f8a'; c.fillRect(px + pw * .2, py + ph * .1, pw * .6, ph * .16); c.fillRect(px + pw * .2, py + ph * .24, pw * .7, ph * .05);
       c.fillStyle = '#111'; c.fillRect(px + pw * .36, py + ph * .38, pw * .07, ph * .07); c.fillRect(px + pw * .58, py + ph * .38, pw * .07, ph * .07);
       c.fillStyle = '#2a5ab8'; c.fillRect(px + pw * .12, py + ph * .66, pw * .76, ph * .34);
-      c.save(); c.translate(0, h * .6); fitText(c, [o.name || 'डाकिया चाचा'], w, h * .18, { color: '#111', font: DEVA, maxSize: 70 }); c.restore();
-      c.save(); c.translate(0, h * .78); fitText(c, [o.since || '2004 से'], w, h * .2, { color: '#c40018', font: DEVA, maxSize: 80 }); c.restore();
+      c.save(); c.translate(0, h * .6); fitText(c, [o.name || 'DAKIYA CHACHA'], w, h * .18, { color: '#111', font: DEVA, maxSize: 70 }); c.restore();
+      c.save(); c.translate(0, h * .78); fitText(c, [o.since || 'SINCE 2004'], w, h * .2, { color: '#c40018', font: DEVA, maxSize: 80 }); c.restore();
     }, { px: 360 });
     p.position.set(0, 4.3, .2); g.add(p);
     return { obj: g };
@@ -261,7 +261,7 @@ Object.assign(PROPS, {
     box(5.2, .6, 1.6, st, 0, .3, 0, g);
     const tp = textPlane(3.9, 5.0, (c, w, h) => {
       c.fillStyle = '#8d939c'; c.fillRect(0, 0, w, h);
-      const L = o.lines || ['नियम', 'सही जवाब दो', 'तो तुम पूछो', 'वो हारा', 'तो सब आज़ाद'];
+      const L = o.lines || ['NIYAM', 'SAHI JAWAAB DO', 'TOH TUM POOCHHO', 'WOH HAARA', 'TOH SAB AAZAAD'];
       L.forEach((s, i) => { c.save(); c.translate(0, i * h / L.length); fitText(c, [s], w, h / L.length, { color: i ? '#24272c' : '#7a0c12', font: DEVA, maxSize: i ? 70 : 96 }); c.restore(); });
     }, { px: 360 });
     tp.position.set(0, 2.85, .52); g.add(tp);

@@ -3,333 +3,338 @@
  "total": 58.056,
  "lines": [
   {
-   "text": "इस मोहल्ले में,",
+   "text": "Is mohalle mein,",
    "start": 0.0,
-   "end": 0.84
+   "end": 0.743
   },
   {
-   "text": "नहर के *पुल के नीचे*",
-   "start": 0.84,
-   "end": 1.821
+   "text": "nahar ke *pul ke neeche*",
+   "start": 0.743,
+   "end": 1.772
   },
   {
-   "text": "एक *राक्षस* रहता है।",
-   "start": 1.821,
+   "text": "ek *rakshas* rehta hai.",
+   "start": 1.772,
    "end": 2.901
   },
   {
-   "text": "जो भी *पुल पार* करे,",
+   "text": "Jo bhi *pul paar* kare,",
    "start": 2.901,
-   "end": 3.819
+   "end": 3.73
   },
   {
-   "text": "वो उससे एक *पहेली* पूछता है।",
-   "start": 3.819,
-   "end": 5.231
+   "text": "woh usse ek *paheli* poochhta hai.",
+   "start": 3.73,
+   "end": 5.128
   },
   {
-   "text": "*गलत जवाब,*",
-   "start": 5.231,
-   "end": 5.726
+   "text": "*Galat jawaab,*",
+   "start": 5.128,
+   "end": 5.697
   },
   {
-   "text": "तो सीधा *पुल के नीचे।*",
-   "start": 5.726,
+   "text": "toh seedha *pul ke neeche.*",
+   "start": 5.697,
    "end": 6.885
   },
   {
-   "text": "*डाकिया चाचा,*",
+   "text": "*Dakiya chacha,*",
    "start": 6.885,
-   "end": 7.53
+   "end": 7.476
   },
   {
-   "text": "दो हज़ार चार से *गायब* हैं।",
-   "start": 7.53,
+   "text": "do hazaar chaar se *gaayab* hain.",
+   "start": 7.476,
    "end": 8.855
   },
   {
-   "text": "पर एक *नियम* है।",
+   "text": "Par ek *niyam* hai.",
    "start": 8.855,
-   "end": 9.563
+   "end": 9.607
   },
   {
-   "text": "*सही जवाब* दो,",
-   "start": 9.563,
-   "end": 10.201
+   "text": "*Sahi jawaab* do,",
+   "start": 9.607,
+   "end": 10.252
   },
   {
-   "text": "तो तुम भी एक पहेली पूछ सकते हो।",
-   "start": 10.201,
-   "end": 11.83
+   "text": "toh tum bhi ek paheli poochh sakte ho.",
+   "start": 10.252,
+   "end": 11.918
   },
   {
-   "text": "वो *हारा,*",
-   "start": 11.83,
-   "end": 12.255
+   "text": "Woh *haara,*",
+   "start": 11.918,
+   "end": 12.348
   },
   {
-   "text": "तो सबको *छोड़ना* पड़ेगा।",
-   "start": 12.255,
+   "text": "toh sabko *chhodna* padega.",
+   "start": 12.348,
    "end": 13.63
   },
   {
-   "text": "एक रात",
+   "text": "Ek raat",
    "start": 13.63,
-   "end": 13.985
+   "end": 13.966
   },
   {
-   "text": "माँ बहुत *बीमार* हो गईं।",
-   "start": 13.985,
-   "end": 15.192
+   "text": "maa bahut *beemar* ho gayi.",
+   "start": 13.966,
+   "end": 15.141
   },
   {
-   "text": "और *अस्पताल,*",
-   "start": 15.192,
-   "end": 15.831
+   "text": "Aur *aspataal,*",
+   "start": 15.141,
+   "end": 15.757
   },
   {
-   "text": "नहर के *उस पार।*",
-   "start": 15.831,
+   "text": "nahar ke *us paar.*",
+   "start": 15.757,
    "end": 16.641
   },
   {
-   "text": "भैया *पुल पे* चढ़े।",
+   "text": "Bhaiya *pul pe* chadhe.",
    "start": 16.641,
-   "end": 17.6
+   "end": 17.612
   },
   {
-   "text": "*राक्षस* ऊपर आया।",
-   "start": 17.6,
-   "end": 18.485
+   "text": "*Rakshas* upar aaya.",
+   "start": 17.612,
+   "end": 18.475
   },
   {
-   "text": "*काई* से ढका,",
-   "start": 18.485,
-   "end": 19.075
+   "text": "*Kaai* se dhaka,",
+   "start": 18.475,
+   "end": 19.068
   },
   {
-   "text": "आँखें *हेडलाइट* जैसी।",
-   "start": 19.075,
+   "text": "aankhen *headlight* jaisi.",
+   "start": 19.068,
    "end": 20.355
   },
   {
-   "text": "भैया का जवाब,",
+   "text": "Bhaiya ka jawaab,",
    "start": 20.355,
-   "end": 21.039
+   "end": 21.073
   },
   {
-   "text": "*गलत।*",
-   "start": 21.039,
-   "end": 21.244
+   "text": "*galat.*",
+   "start": 21.073,
+   "end": 21.381
   },
   {
-   "text": "और राक्षस उन्हें",
-   "start": 21.244,
-   "end": 22.201
+   "text": "Aur rakshas unhe",
+   "start": 21.381,
+   "end": 22.099
   },
   {
-   "text": "*खींच के नीचे* ले गया।",
-   "start": 22.201,
+   "text": "*kheench ke neeche* le gaya.",
+   "start": 22.099,
    "end": 23.327
   },
   {
-   "text": "*अगली सुबह,*",
+   "text": "*Agli subah,*",
    "start": 23.327,
-   "end": 23.942
+   "end": 23.874
   },
   {
-   "text": "मैं खुद *पुल पे* गया।",
-   "start": 23.942,
-   "end": 25.018
+   "text": "main khud *pul pe* gaya.",
+   "start": 23.874,
+   "end": 24.967
   },
   {
-   "text": "राक्षस *बस से भी ऊँचा* था।",
-   "start": 25.018,
-   "end": 26.402
+   "text": "Rakshas *bus se bhi ooncha* tha.",
+   "start": 24.967,
+   "end": 26.486
   },
   {
-   "text": "झुक के बोला,",
-   "start": 26.402,
+   "text": "Jhuk ke bola,",
+   "start": 26.486,
    "end": 27.194
   },
   {
-   "text": "जितने *लोगे,*",
+   "text": "Jitne *loge,*",
    "start": 27.194,
-   "end": 27.976
+   "end": 27.889
   },
   {
-   "text": "उतने *पीछे छोड़ोगे।*",
-   "start": 27.976,
-   "end": 29.28
+   "text": "utne *peeche chhodoge.*",
+   "start": 27.889,
+   "end": 29.358
   },
   {
-   "text": "बताओ, *क्या?*",
-   "start": 29.28,
+   "text": "Batao, *kya?*",
+   "start": 29.358,
    "end": 30.276
   },
   {
-   "text": "पुल पे भैया के",
+   "text": "Pul pe bhaiya ke",
    "start": 30.276,
-   "end": 30.977
+   "end": 30.95
   },
   {
-   "text": "*मिट्टी वाले निशान* थे।",
-   "start": 30.977,
-   "end": 32.062
+   "text": "*mitti wale nishaan* the.",
+   "start": 30.95,
+   "end": 31.986
   },
   {
-   "text": "मैंने कहा,",
-   "start": 32.062,
-   "end": 32.572
+   "text": "Maine kaha,",
+   "start": 31.986,
+   "end": 32.452
   },
   {
-   "text": "*कदम।*",
-   "start": 32.572,
+   "text": "*kadam.*",
+   "start": 32.452,
    "end": 32.863
   },
   {
-   "text": "नीचे से भैया चिल्लाए,",
+   "text": "Neeche se bhaiya chillaye,",
    "start": 32.863,
-   "end": 34.048
+   "end": 34.032
   },
   {
-   "text": "*शाबाश!*",
-   "start": 34.048,
-   "end": 34.397
+   "text": "*shabaash!*",
+   "start": 34.032,
+   "end": 34.457
   },
   {
-   "text": "अब *मेरी बारी।*",
-   "start": 34.397,
+   "text": "Ab *meri baari.*",
+   "start": 34.457,
    "end": 35.194
   },
   {
-   "text": "*भूरी* है,",
+   "text": "*Bhoori* hai,",
    "start": 35.194,
-   "end": 35.681
+   "end": 35.775
   },
   {
-   "text": "और *लकड़ी जैसी* है।",
-   "start": 35.681,
-   "end": 36.737
+   "text": "aur *lakdi jaisi* hai.",
+   "start": 35.775,
+   "end": 36.871
   },
   {
-   "text": "बताओ, *क्या?*",
-   "start": 36.737,
+   "text": "Batao, *kya?*",
+   "start": 36.871,
    "end": 37.487
   },
   {
-   "text": "राक्षस *बैठ* गया।",
+   "text": "Rakshas *baith* gaya.",
    "start": 37.487,
-   "end": 38.319
+   "end": 38.427
   },
   {
-   "text": "*सोचता* रहा।",
-   "start": 38.319,
-   "end": 38.873
+   "text": "*Sochta* raha.",
+   "start": 38.427,
+   "end": 39.034
   },
   {
-   "text": "*सिर खुजाया,*",
-   "start": 38.873,
-   "end": 39.497
+   "text": "*Sir khujaaya,*",
+   "start": 39.034,
+   "end": 39.642
   },
   {
-   "text": "उंगलियों पे *गिना।*",
-   "start": 39.497,
-   "end": 40.467
+   "text": "ungliyon pe *gina.*",
+   "start": 39.642,
+   "end": 40.471
   },
   {
-   "text": "पूरा मोहल्ला",
-   "start": 40.467,
-   "end": 41.229
+   "text": "Poora mohalla",
+   "start": 40.471,
+   "end": 41.135
   },
   {
-   "text": "*देखने* आ गया।",
-   "start": 41.229,
+   "text": "*dekhne* aa gaya.",
+   "start": 41.135,
    "end": 41.953
   },
   {
-   "text": "*शहद...*",
+   "text": "*Shahad...*",
    "start": 41.953,
-   "end": 42.512
+   "end": 42.666
   },
   {
-   "text": "*मिट्टी* में मिला...",
-   "start": 42.512,
-   "end": 44.004
+   "text": "*mitti* mein mila...",
+   "start": 42.666,
+   "end": 43.934
   },
   {
-   "text": "*भालू के पंजे* से?",
-   "start": 44.004,
+   "text": "*bhaalu ke panje* se?",
+   "start": 43.934,
    "end": 45.422
   },
   {
-   "text": "मैंने कहा,",
+   "text": "Maine kaha,",
    "start": 45.422,
-   "end": 45.937
+   "end": 45.924
   },
   {
-   "text": "*लकड़ी।*",
-   "start": 45.937,
+   "text": "*lakdi.*",
+   "start": 45.924,
    "end": 46.359
   },
   {
-   "text": "राक्षस ने नहर में",
+   "text": "Rakshas ne nahar mein",
    "start": 46.359,
-   "end": 47.203
+   "end": 47.263
   },
   {
-   "text": "*तैरती लकड़ियाँ* देखीं,",
-   "start": 47.203,
-   "end": 48.288
+   "text": "*tairti lakdiyaan* dekhi,",
+   "start": 47.263,
+   "end": 48.268
   },
   {
-   "text": "और *सिर पकड़* लिया।",
-   "start": 48.288,
+   "text": "aur *sir pakad* liya.",
+   "start": 48.268,
    "end": 49.172
   },
   {
-   "text": "फिर उसने पुल को",
+   "text": "Phir usne pul ko",
    "start": 49.172,
-   "end": 50.014
+   "end": 49.893
   },
   {
-   "text": "*कंबल की तरह* उठाया।",
-   "start": 50.014,
-   "end": 50.996
+   "text": "*kambal ki tarah* uthaaya.",
+   "start": 49.893,
+   "end": 51.057
   },
   {
-   "text": "और नीचे से निकले *भैया,*",
-   "start": 50.996,
-   "end": 52.189
+   "text": "Aur neeche se nikle *bhaiya,*",
+   "start": 51.057,
+   "end": 52.276
   },
   {
-   "text": "और *केला* पकड़े *डाकिया चाचा।*",
-   "start": 52.189,
+   "text": "aur *kela* pakde *dakiya chacha.*",
+   "start": 52.276,
    "end": 53.762
   },
   {
-   "text": "माँ अब *ठीक* हैं।",
+   "text": "Maa ab *theek* hain.",
    "start": 53.762,
-   "end": 54.462
+   "end": 54.502
   },
   {
-   "text": "और राक्षस,",
-   "start": 54.462,
-   "end": 54.971
+   "text": "Aur rakshas,",
+   "start": 54.502,
+   "end": 54.995
   },
   {
-   "text": "स्कूल में बच्चों से *पहेलियाँ* खेलता है।",
-   "start": 54.971,
-   "end": 56.943
+   "text": "school mein bachchon se",
+   "start": 54.995,
+   "end": 55.981
   },
   {
-   "text": "आज तक",
-   "start": 56.943,
-   "end": 57.197
+   "text": "*paheliyan* khelta hai.",
+   "start": 55.981,
+   "end": 56.917
   },
   {
-   "text": "*नहीं जीता।*",
-   "start": 57.197,
+   "text": "Aaj tak",
+   "start": 56.917,
+   "end": 57.213
+  },
+  {
+   "text": "*nahi jeeta.*",
+   "start": 57.213,
    "end": 57.706
   }
  ]
