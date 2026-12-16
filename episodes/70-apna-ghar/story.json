@@ -1,0 +1,1706 @@
+{
+ "title": "Apna ghar",
+ "logline": "In this mohalla every house belongs to someone who comments: Sharma ji's Taj (no bathroom), Bunty's ship, Golu and Riya's rope-joined roofs; half the gali is still empty - comment your name.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 70,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "sharma": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#f4e1a8",
+   "shirtDesign": "kurta",
+   "pants": "#f2f2f2",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "bunty": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#e8352e",
+   "shirtDesign": "plain",
+   "pants": "#1c2c52",
+   "hair": "spiky",
+   "hairColor": "#1b120c"
+  },
+  "golu": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "hair": "short",
+   "hairColor": "#1b120c"
+  },
+  "riya": {
+   "preset": "girl",
+   "skin": "#e0a878",
+   "shirt": "#ff5fa2",
+   "pants": "#6fa8ff",
+   "hair": "pony",
+   "hairColor": "#1b120c"
+  },
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#f2c14e",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36"
+  },
+  "dost": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shirt": "#1f8a5a",
+   "shirtDesign": "plain",
+   "pants": "#1c2c52"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "bare": [
+     "door4",
+     "door5",
+     "door6"
+    ]
+   },
+   "props": [
+    {
+     "type": "taj70",
+     "at": [
+      0,
+      0,
+      -12.0
+     ],
+     "s": 1.15
+    },
+    {
+     "type": "card70",
+     "at": [
+      0.0,
+      4.743,
+      25.005
+     ],
+     "yaw": -0.0,
+     "pitch": 0.0717,
+     "mode": "feed",
+     "s": 1.0,
+     "window": true
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      3.6,
+      0,
+      -3.0
+     ],
+     "face": -10,
+     "expr": "proud",
+     "hold": {
+      "type": "lota70"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       27.0
+      ],
+      "look": [
+       0,
+       7.4,
+       -12.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.616,
+       26.781
+      ],
+      "look": [
+       0,
+       7.4,
+       -12.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": 0.15,
+     "gain": 0.4
+    },
+    {
+     "sfx": "click",
+     "at": "comment",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Is mohalle mein har ghar *usi ka* hota hai,",
+    "jo meri videos pe *comment* karta hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "bare": [
+     "door4",
+     "door5",
+     "door6"
+    ]
+   },
+   "props": [
+    {
+     "type": "taj70",
+     "at": [
+      0,
+      0,
+      -12.0
+     ],
+     "s": 1.15
+    },
+    {
+     "type": "card70",
+     "at": [
+      0.0,
+      4.743,
+      25.005
+     ],
+     "yaw": -0.0,
+     "pitch": 0.0717,
+     "mode": "feed",
+     "s": 1.0,
+     "window": true
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      3.6,
+      0,
+      -3.0
+     ],
+     "face": -10,
+     "expr": "proud",
+     "hold": {
+      "type": "lota70"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.616,
+       26.781
+      ],
+      "look": [
+       0,
+       7.4,
+       -12.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       5.674,
+       12.039
+      ],
+      "look": [
+       0,
+       7.4,
+       -12.0
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "in"
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "photo-.3",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Sharma ji* ne Taj Mahal ki photo daali."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "bare": [
+     "door4",
+     "door5",
+     "door6"
+    ]
+   },
+   "props": [
+    {
+     "type": "taj70",
+     "at": [
+      0,
+      0,
+      -12.0
+     ],
+     "s": 1.15
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      3.6,
+      0,
+      -3.0
+     ],
+     "face": -20,
+     "expr": "grin",
+     "hold": {
+      "type": "lota70"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "nod",
+       "at": 0.1,
+       "dur": 0.9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7.0,
+       3.4,
+       9.0
+      ],
+      "look": [
+       1.0,
+       7.5,
+       -12.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       6.6,
+       3.5,
+       8.0
+      ],
+      "look": [
+       1.0,
+       7.5,
+       -12.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": 0.05,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*Taj Mahal* mila…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "bare": [
+     "door4",
+     "door5",
+     "door6"
+    ]
+   },
+   "props": [
+    {
+     "type": "taj70",
+     "at": [
+      0,
+      0,
+      -12.0
+     ],
+     "s": 1.15
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      3.6,
+      0,
+      -3.0
+     ],
+     "face": -15,
+     "expr": "strain",
+     "hold": {
+      "type": "lota70"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.2,
+       4.6,
+       6.8
+      ],
+      "look": [
+       3.5,
+       3.8,
+       -3.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.1,
+       4.5,
+       6.0
+      ],
+      "look": [
+       3.5,
+       3.8,
+       -3.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "BATHROOM? NAHI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "bathroom",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "sweat",
+     "on": "sharma",
+     "at": "bathroom",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "bas *bathroom* banana bhool gaye."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "ship70",
+     "at": [
+      0,
+      0,
+      3.6
+     ]
+    },
+    {
+     "type": "card70",
+     "at": [
+      5.179,
+      7.19,
+      19.483
+     ],
+     "yaw": 18.06,
+     "pitch": -0.1939,
+     "mode": "bubble",
+     "s": 0.56,
+     "user": "bunty_bhaiya_07",
+     "text": "ghar nahi, jahaaz chahiye",
+     "avatar": "#4a7fd6",
+     "likes": "341",
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.05,
+       "dur": 0.28
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -0.8,
+      3.05,
+      3.6
+     ],
+     "face": 15,
+     "expr": "grin"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6.0,
+       7.2,
+       22.0
+      ],
+      "look": [
+       0.0,
+       3.4,
+       3.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       5.954,
+       7.171,
+       21.86
+      ],
+      "look": [
+       0.0,
+       3.4,
+       3.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": 0.05,
+     "gain": 0.5
+    },
+    {
+     "sfx": "horn",
+     "at": "jahaaz",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "*Bunty* bola, ghar nahi, *jahaaz* chahiye."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "ship70",
+     "at": [
+      0,
+      0,
+      3.6
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -0.8,
+      3.05,
+      3.6
+     ],
+     "face": 15,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.6,
+       6.6,
+       16.0
+      ],
+      "look": [
+       -0.4,
+       4.2,
+       3.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.3,
+       6.5,
+       15.0
+      ],
+      "look": [
+       -0.4,
+       4.2,
+       3.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "horn",
+     "at": 0.9,
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Ab woh jahaaz mein *rehta* hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "bare": [
+     "door4",
+     "door5"
+    ]
+   },
+   "props": [
+    {
+     "type": "roofpair70",
+     "at": [
+      -4.5,
+      0,
+      -9.0
+     ],
+     "rope": false,
+     "c1": "#3fb8b0",
+     "c2": "#e86a92"
+    },
+    {
+     "type": "card70",
+     "at": [
+      -4.5,
+      12.549,
+      3.29
+     ],
+     "yaw": -0.0,
+     "pitch": -0.2365,
+     "mode": "bubble",
+     "s": 0.56,
+     "user": "golu_007",
+     "text": "bas bagal mein @riya ka ghar ho",
+     "tag": "@riya",
+     "avatar": "#3fb8b0",
+     "likes": "1.2k",
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0.05,
+       "dur": 0.28
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "golu": {
+     "at": [
+      -7.3,
+      6.62,
+      -10.7
+     ],
+     "face": 50,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "look",
+       "at": "Riya",
+       "dur": 1.0
+      }
+     ]
+    },
+    "riya": {
+     "at": [
+      -1.7,
+      6.62,
+      -10.7
+     ],
+     "face": -50,
+     "expr": "smile"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.5,
+       12.4,
+       6.0
+      ],
+      "look": [
+       -4.5,
+       8.4,
+       -10.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -4.5,
+       12.365,
+       5.854
+      ],
+      "look": [
+       -4.5,
+       8.4,
+       -10.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": 0.05,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Aur *Golu* ne likha,",
+    "bas bagal mein *Riya* ka ghar ho."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "bare": [
+     "door4",
+     "door5"
+    ]
+   },
+   "props": [
+    {
+     "type": "roofpair70",
+     "at": [
+      -4.5,
+      0,
+      -9.0
+     ],
+     "rope": false,
+     "c1": "#3fb8b0",
+     "c2": "#e86a92"
+    }
+   ],
+   "cast": {
+    "riya": {
+     "at": [
+      -1.7,
+      6.62,
+      -10.7
+     ],
+     "face": -50,
+     "expr": "shock",
+     "hold": {
+      "type": "phone"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "laugh",
+       "at": 0.6
+      }
+     ]
+    },
+    "golu": {
+     "at": [
+      -7.3,
+      6.62,
+      -10.7
+     ],
+     "face": 50,
+     "expr": "smile"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.2,
+       10.6,
+       -1.6
+      ],
+      "look": [
+       -1.9,
+       8.6,
+       -10.7
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.0,
+       10.5,
+       -2.3
+      ],
+      "look": [
+       -1.9,
+       8.6,
+       -10.7
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": 0.1,
+     "gain": 0.5
+    },
+    {
+     "icon": "heart",
+     "on": "riya",
+     "at": 0.6,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Riya ko *tag* kiya…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "bare": [
+     "door4",
+     "door5"
+    ]
+   },
+   "props": [
+    {
+     "type": "roofpair70",
+     "at": [
+      -4.5,
+      0,
+      -9.0
+     ],
+     "rope": true,
+     "c1": "#3fb8b0",
+     "c2": "#e86a92"
+    }
+   ],
+   "cast": {
+    "golu": {
+     "at": [
+      -7.3,
+      6.62,
+      -10.7
+     ],
+     "face": 50,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.2,
+       "dur": 2.0
+      }
+     ]
+    },
+    "riya": {
+     "at": [
+      -1.7,
+      6.62,
+      -10.7
+     ],
+     "face": -50,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.3,
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4.5,
+       12.0,
+       4.5
+      ],
+      "look": [
+       -4.5,
+       8.4,
+       -10.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -4.5,
+       12.8,
+       7.5
+      ],
+      "look": [
+       -4.5,
+       8.4,
+       -10.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "rassi",
+     "gain": 0.5
+    },
+    {
+     "icon": "heart",
+     "on": "golu",
+     "at": "rassi+.3",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "ab dono ki chhatein ek *rassi* se judi hain."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "rowCount": 14,
+    "signs": {
+     "door1": "subham_the__puri_king",
+     "door2": "whyyy__prxncee",
+     "door3": "musani360",
+     "door4": "nishantsaini3789",
+     "door5": "p3__pratik_0",
+     "door6": "paramjeet40117",
+     "door7": "priyansu_x67",
+     "door8": "your.arshu_0007"
+    },
+    "plotText": {
+     "door10": "TUMHARA\nNAAM?"
+    },
+    "empty": [
+     "door9",
+     "door10",
+     "door11",
+     "door12",
+     "door13",
+     "door14"
+    ]
+   },
+   "props": [],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       27.0,
+       6.0,
+       2.0
+      ],
+      "look": [
+       27.0,
+       5.5,
+       -6.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       44.0,
+       11.5,
+       19.0
+      ],
+      "look": [
+       36.0,
+       4.0,
+       -8.0
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "sfx": "thud",
+     "at": 0.35,
+     "gain": 0.45
+    },
+    {
+     "sfx": "thud",
+     "at": 0.6,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Par abhi *aadhi gali* khaali hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "rowCount": 14,
+    "signs": {
+     "door1": "subham_the__puri_king",
+     "door2": "whyyy__prxncee",
+     "door3": "musani360",
+     "door4": "nishantsaini3789",
+     "door5": "p3__pratik_0",
+     "door6": "paramjeet40117",
+     "door7": "priyansu_x67",
+     "door8": "your.arshu_0007"
+    },
+    "plotText": {
+     "door10": "TUMHARA\nNAAM?"
+    },
+    "empty": [
+     "door9",
+     "door10",
+     "door11",
+     "door12",
+     "door13",
+     "door14"
+    ]
+   },
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      54.0,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": 0.1,
+       "dur": 1.6
+      },
+      {
+       "do": "wave",
+       "at": "follow",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       54.0,
+       4.8,
+       9.6
+      ],
+      "look": [
+       54.0,
+       3.7,
+       -3.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       54.0,
+       4.7,
+       8.6
+      ],
+      "look": [
+       54.0,
+       3.7,
+       -3.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "NAAM + DESIGN COMMENT KARO",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "naam",
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "FOLLOW KARO",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "follow",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Comment mein apna *naam* likho,",
+    "mujhe *follow* karo,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "rowCount": 14,
+    "signs": {
+     "door1": "subham_the__puri_king",
+     "door2": "whyyy__prxncee",
+     "door3": "musani360",
+     "door4": "nishantsaini3789",
+     "door5": "p3__pratik_0",
+     "door6": "paramjeet40117",
+     "door7": "priyansu_x67",
+     "door8": "your.arshu_0007"
+    },
+    "plotText": {
+     "door10": "TUMHARA\nNAAM?"
+    },
+    "empty": [
+     "door9",
+     "door10",
+     "door11",
+     "door12",
+     "door13",
+     "door14"
+    ]
+   },
+   "props": [
+    {
+     "type": "card70",
+     "at": [
+      54.0,
+      5.052,
+      5.964
+     ],
+     "yaw": -0.0,
+     "pitch": -0.0945,
+     "mode": "bubble",
+     "s": 0.56,
+     "user": "rohit_2309",
+     "text": "neela ghar, chhat pe jhoola, 2 manzil",
+     "avatar": "#f2c14e",
+     "likes": "58",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "ghar",
+       "dur": 0.28
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      54.0,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "think",
+       "at": 0,
+       "dur": 1.4
+      },
+      {
+       "do": "show",
+       "at": "photo",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       54.0,
+       4.8,
+       8.6
+      ],
+      "look": [
+       54.0,
+       3.7,
+       -3.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       54.0,
+       4.786,
+       8.451
+      ],
+      "look": [
+       54.0,
+       3.7,
+       -3.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "ghar",
+     "gain": 0.5
+    },
+    {
+     "sfx": "thud",
+     "at": "Rang",
+     "gain": 0.45
+    },
+    {
+     "sfx": "thud",
+     "at": "chhat",
+     "gain": 0.4
+    },
+    {
+     "sfx": "click",
+     "at": "photo",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "aur batao kaisa *ghar* chahiye.",
+    "Rang, chhat, kuch bhi…",
+    "*photo* bhi daal do."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "rowCount": 14,
+    "signs": {
+     "door1": "subham_the__puri_king",
+     "door2": "whyyy__prxncee",
+     "door3": "musani360",
+     "door4": "nishantsaini3789",
+     "door5": "p3__pratik_0",
+     "door6": "paramjeet40117",
+     "door7": "priyansu_x67",
+     "door8": "your.arshu_0007"
+    },
+    "plotText": {
+     "door10": "TUMHARA\nNAAM?"
+    },
+    "empty": [
+     "door9",
+     "door10",
+     "door11",
+     "door12",
+     "door13",
+     "door14"
+    ]
+   },
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      60.3,
+      0,
+      -1.6
+     ],
+     "face": 25,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": "khaas",
+       "dur": 1.2
+      },
+      {
+       "do": "cheer",
+       "at": "bagal",
+       "dur": 1.2
+      }
+     ]
+    },
+    "dost": {
+     "at": [
+      66.7,
+      0,
+      -1.6
+     ],
+     "face": -25,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "bagal",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       63.5,
+       5.0,
+       12.8
+      ],
+      "look": [
+       63.5,
+       3.7,
+       -3.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       63.5,
+       4.9,
+       11.8
+      ],
+      "look": [
+       63.5,
+       3.7,
+       -3.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "TAG = BAGAL WALA GHAR",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "bagal",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "heart",
+     "on": "me",
+     "at": "khaas",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "icon": "heart",
+     "on": "dost",
+     "at": "bagal",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Apne sabse *khaas insaan* ko tag karo,",
+    "uska ghar tumhare *bagal* mein banega."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "rowCount": 14,
+    "signs": {
+     "door1": "subham_the__puri_king",
+     "door2": "whyyy__prxncee",
+     "door3": "musani360",
+     "door4": "nishantsaini3789",
+     "door5": "p3__pratik_0",
+     "door6": "paramjeet40117",
+     "door7": "priyansu_x67",
+     "door8": "your.arshu_0007"
+    },
+    "plotText": {
+     "door10": "TUMHARA\nNAAM?"
+    },
+    "empty": [
+     "door10",
+     "door11",
+     "door12",
+     "door13",
+     "door14"
+    ],
+    "noDoor": [
+     "door9"
+    ]
+   },
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      37.5,
+      0,
+      -2.4
+     ],
+     "face": 160,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "darwaza"
+      },
+      {
+       "do": "shrug",
+       "at": "darwaza",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       40.0,
+       5.0,
+       9.6
+      ],
+      "look": [
+       36.5,
+       3.6,
+       -5.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       39.6,
+       4.9,
+       8.8
+      ],
+      "look": [
+       36.5,
+       3.6,
+       -5.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "FOLLOW KARO",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "follow",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "DARWAZA NAHI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "darwaza",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "boing",
+     "at": "darwaza",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Aur dono *follow* kar lena…",
+    "warna ghar banega,",
+    "par *darwaza nahi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "bunting": true,
+    "rowCount": 14,
+    "signs": {
+     "door1": "subham_the__puri_king",
+     "door2": "whyyy__prxncee",
+     "door3": "musani360",
+     "door4": "nishantsaini3789",
+     "door5": "p3__pratik_0",
+     "door6": "paramjeet40117",
+     "door7": "priyansu_x67",
+     "door8": "your.arshu_0007"
+    },
+    "plotText": {
+     "door10": "TUMHARA\nNAAM?"
+    },
+    "empty": [
+     "door9",
+     "door10",
+     "door11",
+     "door12",
+     "door13",
+     "door14"
+    ]
+   },
+   "props": [],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       45.0,
+       3.4,
+       7.5
+      ],
+      "look": [
+       45.0,
+       2.4,
+       -6.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       45.0,
+       3.0,
+       2.8
+      ],
+      "look": [
+       45.0,
+       2.3,
+       -6.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sting",
+     "at": "apna ghar",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Agle video mein, *apna ghar* dhoondhna."
+   ]
+  }
+ ]
+}

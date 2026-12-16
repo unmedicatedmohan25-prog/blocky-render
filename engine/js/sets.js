@@ -134,13 +134,30 @@ export const SETS = {
       for (let i = 0; i < count; i++) {
         const W = step - .3, H = 6.5 + r() * 4.5, D = 6, x = x0 + i * step, col = COLS[(i + (flip ? 4 : 0)) % COLS.length];
         const h = new THREE.Group(); h.position.set(x, 0, zFront - D / 2 * (flip ? -1 : 1)); if (flip) h.rotation.y = Math.PI; g.add(h);
+        const key = tag + (i + 1);
+        // ep 70 opts: opts.empty [keys] -> empty plot (dirt, low brick boundary, board with opts.plotText[key] or blank);
+        // opts.signs {key: text} -> white name board above the door; opts.noDoor [keys] -> house without a door
+        if ((opts.bare || []).includes(key)) { if (!flip) doorSpots[key] = { pos: [x, 0, zFront + 1.4], yaw: 0, door: [x, 2.3, zFront + .2] }; continue; }   // ep 70: nothing on this lot
+        if ((opts.empty || []).includes(key)) {
+          box(W, .08, D, M('#9b7a52', { roughness: 1 }), 0, .04, 0, h);
+          for (const [w, d, px, pz] of [[W, .3, 0, -D / 2 + .15], [.3, D, -W / 2 + .15, 0], [.3, D, W / 2 - .15, 0]]) box(w, .5, d, M('#b5523b', { roughness: .95 }), px, .25, pz, h);
+          for (const s of [-1.2, 1.2]) box(.16, 2.6, .16, M('#7a4a2a'), s, 1.3, D / 2 - .6, h);
+          const bt = (opts.plotText || {})[key] || '';
+          const bd = textPlane(3.0, 1.5, (c, w, hh) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, hh); c.strokeStyle = '#333'; c.lineWidth = 10; c.strokeRect(0, 0, w, hh); if (bt) fitText(c, bt.split('\n'), w, hh, { color: '#111', maxSize: 120, font: "Arial, 'DejaVu Sans', sans-serif" }); }, { px: 200 });
+          bd.position.set(0, 2.3, D / 2 - .5); h.add(bd);
+          if (!flip) doorSpots[key] = { pos: [x, 0, zFront + 1.4], yaw: 0, door: [x, 2.3, zFront + .2] };
+          continue;
+        }
         box(W, H, D, M(col, { roughness: .9 }), 0, H / 2, 0, h);
         box(W + .2, .5, D + .2, M('#ffffff', { roughness: .9 }), 0, H + .25, 0, h);                    // parapet band
         box(W + .1, .35, .5, M('#f4f1e8'), 0, 4.95, D / 2 + .25, h);                                        // chajja (sunshade)
         const dx = (r() < .5 ? -1 : 1) * W * .2;
-        const door = box(2.2, 4.3, .14, M(DOORS[i % DOORS.length], { roughness: .6 }), dx, 2.15, D / 2 + .07, h);
-        box(2.6, .3, .2, M('#f4f1e8'), dx, 4.4, D / 2 + .1, h); for (const s of [-1.2, 1.2]) box(.2, 4.4, .2, M('#f4f1e8'), dx + s, 2.2, D / 2 + .1, h);
-        box(.06, 4.0, .05, M('#000000', { transparent: true, opacity: .35 }), dx, 2.15, D / 2 + .15, h);  // door split
+        const noDoor = (opts.noDoor || []).includes(key);
+        const door = noDoor ? null : box(2.2, 4.3, .14, M(DOORS[i % DOORS.length], { roughness: .6 }), dx, 2.15, D / 2 + .07, h);
+        if (!noDoor) { box(2.6, .3, .2, M('#f4f1e8'), dx, 4.4, D / 2 + .1, h); for (const s of [-1.2, 1.2]) box(.2, 4.4, .2, M('#f4f1e8'), dx + s, 2.2, D / 2 + .1, h);
+        box(.06, 4.0, .05, M('#000000', { transparent: true, opacity: .35 }), dx, 2.15, D / 2 + .15, h); }  // door split
+        const sg = (opts.signs || {})[key];
+        if (sg) { const sb = textPlane(W * .78, 1.25, (c, w, hh) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, hh); c.strokeStyle = '#1b1b1b'; c.lineWidth = 12; c.strokeRect(0, 0, w, hh); fitText(c, [sg], w, hh, { color: '#111', maxSize: 110, font: "Arial, 'DejaVu Sans', sans-serif" }); }, { px: 220 }); sb.position.set(0, 5.75, D / 2 + .52); h.add(sb); }
         if (opts.locks) { const lk = new THREE.Group(); lk.position.set(dx, 2.3, D / 2 + .2); h.add(lk); box(.5, .62, .22, lockM, 0, 0, 0, lk); const sh = mesh(new THREE.TorusGeometry(.17, .05, 8, 16, Math.PI), M('#bfc5cc', { metalness: .8, roughness: .25 })); sh.position.y = .3; lk.add(sh); box(.07, .16, .05, M('#3a2a0a'), 0, -.05, .12, lk); box(.9, .1, .1, M('#bfc5cc', { metalness: .8 }), 0, .36, -.04, lk); }
         void door;
         const wx = -dx * 1.1;
@@ -152,7 +169,7 @@ export const SETS = {
         if (!flip) doorSpots[tag + (i + 1)] = { pos: [x + dx, 0, zFront + 1.4], yaw: 0, door: [x + dx, 2.3, zFront + .2] };
       }
     };
-    row(-6, false, 9, -36, 9, 'door');
+    row(-6, false, opts.rowCount || 9, -36, 9, 'door');
     row(34, true, 9, -36, 9, 'back');
     // electric poles + wires
     const poleM = M('#7d7f86'), wireM = M('#1a1a1a');
