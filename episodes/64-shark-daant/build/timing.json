@@ -1,0 +1,576 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 87.536,
+ "lines": [
+  {
+   "text": "Is mohalle mein…",
+   "start": 0.0,
+   "end": 0.699
+  },
+  {
+   "text": "poora mohalla",
+   "start": 0.699,
+   "end": 1.345
+  },
+  {
+   "text": "ek *shark* ke",
+   "start": 1.345,
+   "end": 1.829
+  },
+  {
+   "text": "*daanton* pe rehta hai.",
+   "start": 1.829,
+   "end": 2.997
+  },
+  {
+   "text": "Teen sau saal pehle",
+   "start": 2.997,
+   "end": 3.958
+  },
+  {
+   "text": "isne *sone* se bhara",
+   "start": 3.958,
+   "end": 4.859
+  },
+  {
+   "text": "ek *jahaaz* nigla tha…",
+   "start": 4.859,
+   "end": 5.82
+  },
+  {
+   "text": "aur tab se *munh*",
+   "start": 5.82,
+   "end": 6.54
+  },
+  {
+   "text": "band nahi kiya.",
+   "start": 6.54,
+   "end": 7.321
+  },
+  {
+   "text": "Kisi ko nahi pata *kyun.*",
+   "start": 7.321,
+   "end": 8.662
+  },
+  {
+   "text": "Mera naam *Bunty* hai.",
+   "start": 8.662,
+   "end": 9.426
+  },
+  {
+   "text": "Yahan har aadmi",
+   "start": 9.426,
+   "end": 10.01
+  },
+  {
+   "text": "ek *daant* pe",
+   "start": 10.01,
+   "end": 10.415
+  },
+  {
+   "text": "*ghar* banata hai.",
+   "start": 10.415,
+   "end": 11.244
+  },
+  {
+   "text": "Din mein *do baar*",
+   "start": 11.244,
+   "end": 11.867
+  },
+  {
+   "text": "*jwaar* aata hai,",
+   "start": 11.867,
+   "end": 12.443
+  },
+  {
+   "text": "seedha *main bazaar*",
+   "start": 12.443,
+   "end": 13.21
+  },
+  {
+   "text": "ke beech se.",
+   "start": 13.21,
+   "end": 13.889
+  },
+  {
+   "text": "Aur shark ke daant",
+   "start": 13.889,
+   "end": 14.574
+  },
+  {
+   "text": "*girte* rehte hain.",
+   "start": 14.574,
+   "end": 15.259
+  },
+  {
+   "text": "Daant gira,",
+   "start": 15.259,
+   "end": 15.67
+  },
+  {
+   "text": "toh *ghar* bhi gaya.",
+   "start": 15.67,
+   "end": 16.555
+  },
+  {
+   "text": "*Ameer* log",
+   "start": 16.555,
+   "end": 16.921
+  },
+  {
+   "text": "aage wale daanton pe",
+   "start": 16.921,
+   "end": 17.699
+  },
+  {
+   "text": "rehte hain.",
+   "start": 17.699,
+   "end": 18.156
+  },
+  {
+   "text": "*Samandar view.*",
+   "start": 18.156,
+   "end": 18.951
+  },
+  {
+   "text": "*Dadi* nabbe saal",
+   "start": 18.951,
+   "end": 19.594
+  },
+  {
+   "text": "ek hi daant pe rahin.",
+   "start": 19.594,
+   "end": 20.436
+  },
+  {
+   "text": "Kabhi *neeche* nahi utrin,",
+   "start": 20.436,
+   "end": 21.425
+  },
+  {
+   "text": "darr tha kahin",
+   "start": 21.425,
+   "end": 22.019
+  },
+  {
+   "text": "daant na *gir* jaaye.",
+   "start": 22.019,
+   "end": 23.011
+  },
+  {
+   "text": "Aur main?",
+   "start": 23.011,
+   "end": 23.398
+  },
+  {
+   "text": "Sabse *peechhe,*",
+   "start": 23.398,
+   "end": 24.061
+  },
+  {
+   "text": "ek *kaale sade* daant pe.",
+   "start": 24.061,
+   "end": 25.11
+  },
+  {
+   "text": "Raat ko is *saale* ke",
+   "start": 25.11,
+   "end": 25.939
+  },
+  {
+   "text": "pet ki *gudgud*",
+   "start": 25.939,
+   "end": 26.547
+  },
+  {
+   "text": "sunaai deti hai.",
+   "start": 26.547,
+   "end": 27.52
+  },
+  {
+   "text": "Ye *Pappu* hai,",
+   "start": 27.52,
+   "end": 27.985
+  },
+  {
+   "text": "mera *mendhak.*",
+   "start": 27.985,
+   "end": 28.544
+  },
+  {
+   "text": "Ise mohalle ki *makkhiyan*",
+   "start": 28.544,
+   "end": 29.521
+  },
+  {
+   "text": "bahut pasand hain.",
+   "start": 29.521,
+   "end": 30.465
+  },
+  {
+   "text": "Mohalle ke beech mein",
+   "start": 30.465,
+   "end": 31.36
+  },
+  {
+   "text": "khada hai *Panchayat Bhawan.*",
+   "start": 31.36,
+   "end": 32.554
+  },
+  {
+   "text": "Seedha munh ki *chhat* tak.",
+   "start": 32.554,
+   "end": 33.599
+  },
+  {
+   "text": "Iski *ghadi*",
+   "start": 33.599,
+   "end": 34.046
+  },
+  {
+   "text": "aaj tak nahi chali.",
+   "start": 34.046,
+   "end": 35.042
+  },
+  {
+   "text": "Phir pichhli garmi",
+   "start": 35.042,
+   "end": 35.913
+  },
+  {
+   "text": "*Pradhan ji* ne",
+   "start": 35.913,
+   "end": 36.512
+  },
+  {
+   "text": "*elaan* kiya.",
+   "start": 36.512,
+   "end": 37.057
+  },
+  {
+   "text": "Jo *sona* dhoondh ke laayega,",
+   "start": 37.057,
+   "end": 38.255
+  },
+  {
+   "text": "sona *uska.*",
+   "start": 38.255,
+   "end": 38.945
+  },
+  {
+   "text": "Subah tak poora mohalla",
+   "start": 38.945,
+   "end": 40.063
+  },
+  {
+   "text": "*gale* ke paas khada tha.",
+   "start": 40.063,
+   "end": 41.125
+  },
+  {
+   "text": "*Rassiyan,*",
+   "start": 41.125,
+   "end": 41.572
+  },
+  {
+   "text": "*diving suit,*",
+   "start": 41.572,
+   "end": 42.131
+  },
+  {
+   "text": "aur dadi ka",
+   "start": 42.131,
+   "end": 42.634
+  },
+  {
+   "text": "*dental floss.*",
+   "start": 42.634,
+   "end": 43.505
+  },
+  {
+   "text": "Floss *ek kilometre*",
+   "start": 43.505,
+   "end": 44.275
+  },
+  {
+   "text": "chhota pad gaya.",
+   "start": 44.275,
+   "end": 44.949
+  },
+  {
+   "text": "Toh main *upar* hi",
+   "start": 44.949,
+   "end": 45.574
+  },
+  {
+   "text": "ruk gaya.",
+   "start": 45.574,
+   "end": 46.159
+  },
+  {
+   "text": "Woh log *do din* tak",
+   "start": 46.159,
+   "end": 46.943
+  },
+  {
+   "text": "neeche utarte rahe.",
+   "start": 46.943,
+   "end": 47.895
+  },
+  {
+   "text": "Pet mein mile *joote,*",
+   "start": 47.895,
+   "end": 48.791
+  },
+  {
+   "text": "*cyclein,*",
+   "start": 48.791,
+   "end": 49.183
+  },
+  {
+   "text": "ek *piano…*",
+   "start": 49.183,
+   "end": 49.575
+  },
+  {
+   "text": "par *jahaaz* nahi.",
+   "start": 49.575,
+   "end": 50.559
+  },
+  {
+   "text": "Sab *chupchaap*",
+   "start": 50.559,
+   "end": 51.137
+  },
+  {
+   "text": "upar aa gaye.",
+   "start": 51.137,
+   "end": 51.668
+  },
+  {
+   "text": "Kisi ne ek *shabd*",
+   "start": 51.668,
+   "end": 52.294
+  },
+  {
+   "text": "nahi bola.",
+   "start": 52.294,
+   "end": 53.028
+  },
+  {
+   "text": "Tabhi *Pappu*",
+   "start": 53.028,
+   "end": 53.514
+  },
+  {
+   "text": "Panchayat Bhawan ki",
+   "start": 53.514,
+   "end": 54.34
+  },
+  {
+   "text": "*ghadi* pe kooda…",
+   "start": 54.34,
+   "end": 54.923
+  },
+  {
+   "text": "aur ghadi *ghoom* gayi.",
+   "start": 54.923,
+   "end": 55.997
+  },
+  {
+   "text": "*Ghadiyan* aise",
+   "start": 55.997,
+   "end": 56.515
+  },
+  {
+   "text": "nahi ghoomtin.",
+   "start": 56.515,
+   "end": 57.075
+  },
+  {
+   "text": "*Steering wheel*",
+   "start": 57.075,
+   "end": 57.636
+  },
+  {
+   "text": "ghoomte hain.",
+   "start": 57.636,
+   "end": 58.354
+  },
+  {
+   "text": "*Gol gol*",
+   "start": 58.354,
+   "end": 58.679
+  },
+  {
+   "text": "khidkiyan.",
+   "start": 58.679,
+   "end": 59.219
+  },
+  {
+   "text": "Jhande ka *khamba…*",
+   "start": 59.219,
+   "end": 59.977
+  },
+  {
+   "text": "asal mein *mastool.*",
+   "start": 59.977,
+   "end": 61.042
+  },
+  {
+   "text": "Ye Panchayat Bhawan",
+   "start": 61.042,
+   "end": 61.993
+  },
+  {
+   "text": "*nahi* tha.",
+   "start": 61.993,
+   "end": 62.441
+  },
+  {
+   "text": "*Naak ke bal* khada",
+   "start": 62.441,
+   "end": 63.224
+  },
+  {
+   "text": "*jahaaz* tha!",
+   "start": 63.224,
+   "end": 64.028
+  },
+  {
+   "text": "Shark ne ise",
+   "start": 64.028,
+   "end": 64.509
+  },
+  {
+   "text": "kabhi *nigla* hi nahi.",
+   "start": 64.509,
+   "end": 65.327
+  },
+  {
+   "text": "Jahaaz *jabdon* mein",
+   "start": 65.327,
+   "end": 66.097
+  },
+  {
+   "text": "*atak* gaya,",
+   "start": 66.097,
+   "end": 66.482
+  },
+  {
+   "text": "aur hamare *pardadaon* ne",
+   "start": 66.482,
+   "end": 67.444
+  },
+  {
+   "text": "iske chaaron taraf",
+   "start": 67.444,
+   "end": 68.214
+  },
+  {
+   "text": "*mohalla* basa diya.",
+   "start": 68.214,
+   "end": 69.184
+  },
+  {
+   "text": "Isiliye teen sau saal se",
+   "start": 69.184,
+   "end": 70.245
+  },
+  {
+   "text": "iska munh *band* nahi hua.",
+   "start": 70.245,
+   "end": 71.307
+  },
+  {
+   "text": "Ye *kar hi nahi* sakta.",
+   "start": 71.307,
+   "end": 72.409
+  },
+  {
+   "text": "Aur *sona?*",
+   "start": 72.409,
+   "end": 72.828
+  },
+  {
+   "text": "*Captain* ke cabin mein…",
+   "start": 72.828,
+   "end": 73.906
+  },
+  {
+   "text": "jo ab *Pradhan ji* ka",
+   "start": 73.906,
+   "end": 74.805
+  },
+  {
+   "text": "*daftar* hai.",
+   "start": 74.805,
+   "end": 75.404
+  },
+  {
+   "text": "Bees saal se woh",
+   "start": 75.404,
+   "end": 76.182
+  },
+  {
+   "text": "*khazaane* ke sandook ko",
+   "start": 76.182,
+   "end": 77.32
+  },
+  {
+   "text": "*table* bana ke baithe the.",
+   "start": 77.32,
+   "end": 78.778
+  },
+  {
+   "text": "Maine *dhoondha,*",
+   "start": 78.778,
+   "end": 79.376
+  },
+  {
+   "text": "toh sona *mera.*",
+   "start": 79.376,
+   "end": 79.928
+  },
+  {
+   "text": "Ab main samandar ka",
+   "start": 79.928,
+   "end": 80.665
+  },
+  {
+   "text": "sabse *ameer* bachcha hoon.",
+   "start": 80.665,
+   "end": 81.877
+  },
+  {
+   "text": "Jahaaz *yahin* rahega.",
+   "start": 81.877,
+   "end": 82.641
+  },
+  {
+   "text": "Hum *yahin* rahenge.",
+   "start": 82.641,
+   "end": 83.521
+  },
+  {
+   "text": "Aur shark teen sau saal se",
+   "start": 83.521,
+   "end": 84.636
+  },
+  {
+   "text": "*shikayat* karna chaah raha hai…",
+   "start": 84.636,
+   "end": 85.964
+  },
+  {
+   "text": "par *saala*",
+   "start": 85.964,
+   "end": 86.389
+  },
+  {
+   "text": "*bol hi nahi* sakta.",
+   "start": 86.389,
+   "end": 87.186
+  }
+ ]
+}

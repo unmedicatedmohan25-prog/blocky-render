@@ -266,7 +266,7 @@ Object.assign(PROPS, {
     const papers = new THREE.Group(); lidP.add(papers);
     for (let i = 0; i < 3; i++) { const p = box(1.6, .04, 2.1, M('#ffffff'), -1.6 + i * .5, .52 + i * .04, 1.6 + i * .1, papers); p.rotation.y = (i - 1) * .2; }
     const np = textPlane(2.4, .55, (c, w, h) => { c.fillStyle = '#1a1a1a'; c.fillRect(0, 0, w, h); fitText(c, ['PRADHAN JI'], w, h, { color: '#ffd23f', maxSize: 80 }); }, { px: 256 });
-    np.position.set(1.4, .85, 2.9); np.rotation.x = -.25; lidP.add(np); box(2.4, .5, .3, M('#3a2a1a'), 1.4, .7, 2.75, lidP);
+    np.position.set(1.4, .75, 2.93); lidP.add(np); box(2.4, .5, .3, M('#3a2a1a'), 1.4, .7, 2.75, lidP);
     const cup = cyl(.25, .22, .5, M('#ffffff'), 2.3, .76, .8, lidP, 10);
     const glow = new THREE.PointLight('#ffcc55', 0, 12, 1.6); glow.position.set(0, 4, 1); root.add(glow);
     return { obj: g, update(t, an = []) {

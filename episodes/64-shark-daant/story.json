@@ -1,0 +1,3238 @@
+{
+ "title": "Shark ke daant",
+ "logline": "The mohalla lives on a giant shark's teeth; the panchayat bhawan is the gold ship stuck in its jaws.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 64,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "bunty": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "star",
+   "accent": "#ffd21f",
+   "pants": "#1f2b4a",
+   "hair": "short",
+   "hairColor": "#4a2a14",
+   "hat": null
+  },
+  "dadi": {
+   "preset": "dadi",
+   "skin": "#c99266",
+   "shirt": "#f4f4f4",
+   "pants": "#f4f4f4",
+   "odhni": "#f4f4f4",
+   "odhniAccent": "#e8352e"
+  },
+  "pradhan": {
+   "preset": "pradhan",
+   "skin": "#b97a4a"
+  },
+  "ameer": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#ffd21f",
+   "shirtDesign": "kurta",
+   "pants": "#f2f2f2",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "u1": {
+   "preset": "lungi_uncle",
+   "skin": "#a86f44",
+   "shirt": "#f28c28"
+  },
+  "u2": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#8e44d6",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "u3": {
+   "preset": "aunty",
+   "skin": "#e0a878",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": "#ffd21f"
+  },
+  "u4": {
+   "preset": "dad",
+   "skin": "#e0b083",
+   "shirt": "#3a7d44",
+   "shirtDesign": "kurta",
+   "pants": "#f2f2f2",
+   "hair": "short",
+   "hairColor": "#3b2716",
+   "beard": null,
+   "mooch": "#1b120c"
+  }
+ },
+ "shots": [
+  {
+   "set": "sea64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "shark64",
+     "at": [
+      0,
+      0,
+      -20
+     ],
+     "s": 1.6,
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10,
+       22,
+       95
+      ],
+      "look": [
+       0,
+       18,
+       -10
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       6,
+       24,
+       70
+      ],
+      "look": [
+       0,
+       20,
+       -10
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "splash",
+     "at": 0.1,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Is mohalle mein…",
+    "poora mohalla",
+    "ek *shark* ke",
+    "*daanton* pe rehta hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "sea64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "shark64",
+     "at": [
+      0,
+      0,
+      -20
+     ],
+     "s": 1.6,
+     "anim": []
+    },
+    {
+     "type": "ship70",
+     "at": [
+      -60,
+      0,
+      40
+     ],
+     "yaw": 60,
+     "pscale": 2.2,
+     "move": {
+      "to": [
+       -6,
+       0,
+       10
+      ],
+      "at": 0,
+      "dur": 5.0
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -30,
+       30,
+       110
+      ],
+      "look": [
+       -10,
+       10,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -24,
+       28,
+       96
+      ],
+      "look": [
+       -6,
+       12,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "300 SAAL PEHLE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Teen",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "sparkle",
+     "at": "sone",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Teen sau saal pehle",
+    "isne *sone* se bhara",
+    "ek *jahaaz* nigla tha…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "sea64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "shark64",
+     "at": [
+      0,
+      0,
+      -20
+     ],
+     "s": 1.6,
+     "anim": [
+      {
+       "do": "gape",
+       "at": "band",
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       28,
+       62
+      ],
+      "look": [
+       0,
+       26,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       30,
+       54
+      ],
+      "look": [
+       0,
+       28,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "KYUN?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "kyun",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "rumble",
+     "at": "munh",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "aur tab se *munh*",
+    "band nahi kiya.",
+    "Kisi ko nahi pata *kyun.*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "bunty": {
+     "at": [
+      0,
+      0,
+      16
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.1,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       5.0,
+       25.0
+      ],
+      "look": [
+       0,
+       4.6,
+       16
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.0,
+       5.0,
+       23.5
+      ],
+      "look": [
+       0,
+       4.6,
+       16
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Mera naam *Bunty* hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "u1": {
+     "at": [
+      -25.1,
+      12.5,
+      -3.4
+     ],
+     "face": 73.6,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": "daant",
+       "dur": 1.2
+      }
+     ]
+    },
+    "u3": {
+     "at": [
+      -20.8,
+      10.8,
+      16.9
+     ],
+     "face": 121.8,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": "ghar",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4,
+       16,
+       26
+      ],
+      "look": [
+       -14,
+       12,
+       0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       2,
+       18,
+       22
+      ],
+      "look": [
+       -16,
+       12,
+       -4
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "daant",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Yahan har aadmi",
+    "ek *daant* pe",
+    "*ghar* banata hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tide64",
+     "w": 52,
+     "d": 80,
+     "at": [
+      0,
+      0,
+      -4
+     ],
+     "anim": [
+      {
+       "do": "rise",
+       "at": "jwaar",
+       "to": 2.4,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "u2": {
+     "at": [
+      -2.0,
+      0,
+      12
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "panic",
+       "at": "jwaar",
+       "dur": 30
+      }
+     ]
+    },
+    "u4": {
+     "at": [
+      2.4,
+      0,
+      7
+     ],
+     "face": 0,
+     "expr": "pale",
+     "do": [
+      {
+       "do": "panic",
+       "at": "jwaar+.2",
+       "dur": 30
+      }
+     ]
+    },
+    "bunty": {
+     "at": [
+      -15.5,
+      10.2,
+      23.9
+     ],
+     "face": 142.1,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": "bazaar",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5,
+       15,
+       19
+      ],
+      "look": [
+       0,
+       1,
+       2
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       4,
+       15,
+       17
+      ],
+      "look": [
+       0,
+       1,
+       0
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "wave",
+     "at": "jwaar",
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "DIN MEIN 2 BAAR",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "do baar",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Din mein *do baar*",
+    "*jwaar* aata hai,",
+    "seedha *main bazaar*",
+    "ke beech se."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "setOpts": {
+    "tower": false
+   },
+   "props": [
+    {
+     "type": "tooth64",
+     "at": [
+      0,
+      0,
+      -6
+     ],
+     "h": 12,
+     "color": "#4fc3f7",
+     "anim": [
+      {
+       "do": "wobble",
+       "at": "girte",
+       "dur": 1.0
+      },
+      {
+       "do": "fall",
+       "at": "gira",
+       "dur": 1.3
+      }
+     ]
+    },
+    {
+     "type": "tide64",
+     "w": 52,
+     "d": 80,
+     "at": [
+      0,
+      0,
+      -4
+     ],
+     "y0": 1.0
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      6,
+      0,
+      2
+     ],
+     "face": -30,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "cry",
+       "at": "ghar",
+       "dur": 2.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10,
+       9,
+       22
+      ],
+      "look": [
+       0,
+       8,
+       -6
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       9,
+       9,
+       20
+      ],
+      "look": [
+       0,
+       6,
+       -6
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "crack",
+     "at": "gira",
+     "gain": 0.6
+    },
+    {
+     "sfx": "splash",
+     "at": "gira+1.0",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.1,
+     "at": "gira+1.0",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Aur shark ke daant",
+    "*girte* rehte hain.",
+    "Daant gira,",
+    "toh *ghar* bhi gaya."
+   ]
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "ameer": {
+     "at": [
+      -8.3,
+      9.6,
+      28.4
+     ],
+     "face": 160,
+     "expr": "smug",
+     "do": [
+      {
+       "do": "wave",
+       "at": "Samandar",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.0,
+       15.5,
+       17.5
+      ],
+      "look": [
+       -8.3,
+       11.8,
+       28.4
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       -3.6,
+       15.2,
+       18.6
+      ],
+      "look": [
+       -8.3,
+       11.8,
+       28.4
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "SAMANDAR VIEW",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Samandar",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Ameer* log",
+    "aage wale daanton pe",
+    "rehte hain.",
+    "*Samandar view.*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "board57",
+     "at": [
+      -25.1,
+      20.0,
+      -6.4
+     ],
+     "label": "",
+     "text": "90 SAAL",
+     "style": "red",
+     "scale": 0.7,
+     "dy": 0,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "nabbe",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -25.1,
+      12.5,
+      -3.4
+     ],
+     "face": 73.6,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": "nabbe",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -17.43,
+       14.9,
+       -1.14
+      ],
+      "look": [
+       -25.1,
+       14.9,
+       -3.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -18.03,
+       14.9,
+       -1.54
+      ],
+      "look": [
+       -25.1,
+       14.9,
+       -3.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "nabbe",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Dadi* nabbe saal",
+    "ek hi daant pe rahin."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "dadi": {
+     "at": [
+      -25.1,
+      12.5,
+      -3.4
+     ],
+     "face": 73.6,
+     "expr": "pale",
+     "do": [
+      {
+       "do": "look",
+       "at": "neeche",
+       "dur": 2.0
+      },
+      {
+       "do": "panic",
+       "at": "gir",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -19.34,
+       2.0,
+       -1.7
+      ],
+      "look": [
+       -25.1,
+       13.0,
+       -3.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -19.34,
+       2.6,
+       -1.7
+      ],
+      "look": [
+       -25.1,
+       13.5,
+       -3.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.06,
+     "at": "gir",
+     "dur": 0.5,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Kabhi *neeche* nahi utrin,",
+    "darr tha kahin",
+    "daant na *gir* jaaye."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "bunty": {
+     "at": [
+      -26.0,
+      15.7,
+      -38.3
+     ],
+     "face": 31.6,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "peechhe",
+       "dur": 1.2
+      },
+      {
+       "do": "point",
+       "at": "kaale",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -21.29,
+       17.9,
+       -30.63
+      ],
+      "look": [
+       -26.0,
+       18.099999999999998,
+       -38.3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -20.99,
+       17.7,
+       -31.43
+      ],
+      "look": [
+       -26.0,
+       18.099999999999998,
+       -38.3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Aur main?",
+    "Sabse *peechhe,*",
+    "ek *kaale sade* daant pe."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "glownight",
+   "props": [],
+   "cast": {
+    "bunty": {
+     "at": [
+      -26.0,
+      15.7,
+      -38.3
+     ],
+     "face": 31.6,
+     "expr": "shock",
+     "base": "sit",
+     "do": [
+      {
+       "expr": "pale",
+       "at": "gudgud"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -21.29,
+       17.9,
+       -30.63
+      ],
+      "look": [
+       -26.0,
+       18.099999999999998,
+       -38.3
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -21.09,
+       17.5,
+       -31.13
+      ],
+      "look": [
+       -26.0,
+       18.099999999999998,
+       -38.3
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "growl",
+     "at": "gudgud",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.12,
+     "at": "gudgud",
+     "dur": 0.9,
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "GUD GUD",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "gudgud",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Raat ko is *saale* ke",
+    "pet ki *gudgud*",
+    "sunaai deti hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "hopfrog64",
+     "at": [
+      -24.4,
+      15.7,
+      -37.099999999999994
+     ],
+     "s": 1.0,
+     "yaw": 60
+    },
+    {
+     "type": "flies64",
+     "at": [
+      -23.799999999999997,
+      18.099999999999998,
+      -37.099999999999994
+     ],
+     "n": 5,
+     "r": 1.4
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -26.8,
+      15.7,
+      -39.9
+     ],
+     "face": 60,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "point",
+       "at": "Pappu",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -18.4,
+       18.9,
+       -32.099999999999994
+      ],
+      "look": [
+       -24.799999999999997,
+       17.3,
+       -37.49999999999999
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -19.2,
+       18.7,
+       -32.89999999999999
+      ],
+      "look": [
+       -24.799999999999997,
+       17.3,
+       -37.49999999999999
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "croak",
+     "at": 0.2,
+     "gain": 0.55
+    },
+    {
+     "sfx": "buzz",
+     "at": "makkhiyan",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Ye *Pappu* hai,",
+    "mera *mendhak.*",
+    "Ise mohalle ki *makkhiyan*",
+    "bahut pasand hain."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "u2": {
+     "at": [
+      -3,
+      0,
+      -6
+     ],
+     "face": 0,
+     "expr": "happy"
+    },
+    "u3": {
+     "at": [
+      3,
+      0,
+      -5
+     ],
+     "face": 0,
+     "expr": "happy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3,
+       14
+      ],
+      "look": [
+       0,
+       14,
+       -14
+      ],
+      "fov": 62
+     },
+     "to": {
+      "pos": [
+       0,
+       3,
+       12
+      ],
+      "look": [
+       0,
+       40,
+       -14
+      ],
+      "fov": 62
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "Panchayat",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Mohalle ke beech mein",
+    "khada hai *Panchayat Bhawan.*",
+    "Seedha munh ki *chhat* tak."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "board57",
+     "at": [
+      4.2,
+      35.6,
+      -10.0
+     ],
+     "label": "",
+     "text": "BAND",
+     "style": "red",
+     "scale": 0.6,
+     "dy": 0,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "nahi",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       31,
+       2
+      ],
+      "look": [
+       0,
+       31,
+       -10.3
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       1.6,
+       31,
+       0
+      ],
+      "look": [
+       0,
+       31,
+       -10.3
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "tick",
+     "at": "ghadi",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Iski *ghadi*",
+    "aaj tak nahi chali."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      0,
+      -7.2
+     ],
+     "face": 0,
+     "expr": "smug",
+     "hold": {
+      "type": "megaphone62"
+     },
+     "do": [
+      {
+       "do": "talk",
+       "at": "elaan",
+       "dur": 3.0
+      }
+     ]
+    }
+   },
+   "extras": {
+    "crowd": {
+     "n": 14,
+     "center": [
+      0,
+      0,
+      6.5
+     ],
+     "yaw": 180,
+     "rows": 2,
+     "spacing": 4.0
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6,
+       12,
+       17
+      ],
+      "look": [
+       0,
+       4.0,
+       -6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       5,
+       12,
+       15
+      ],
+      "look": [
+       0,
+       4.0,
+       -7
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "JO DHOONDHE, SONA USKA!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "sona",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "applause",
+     "at": "uska",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Phir pichhli garmi",
+    "*Pradhan ji* ne",
+    "*elaan* kiya.",
+    "Jo *sona* dhoondh ke laayega,",
+    "sona *uska.*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "rope64",
+     "at": [
+      0,
+      0,
+      -44
+     ],
+     "n": 6,
+     "top": 9,
+     "bot": -20,
+     "w": 10
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -5,
+      0,
+      -36
+     ],
+     "face": 180,
+     "expr": "happy"
+    },
+    "u2": {
+     "at": [
+      0,
+      0,
+      -34
+     ],
+     "face": 180,
+     "expr": "happy"
+    },
+    "u4": {
+     "at": [
+      5,
+      0,
+      -36
+     ],
+     "face": 180,
+     "expr": "happy"
+    }
+   },
+   "extras": {
+    "crowd": {
+     "n": 12,
+     "center": [
+      0,
+      0,
+      -27
+     ],
+     "yaw": 180,
+     "rows": 2,
+     "spacing": 4.0
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       13,
+       10,
+       -18
+      ],
+      "look": [
+       0,
+       4,
+       -38
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       12,
+       10,
+       -21
+      ],
+      "look": [
+       0,
+       4,
+       -40
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "Subah tak poora mohalla",
+    "*gale* ke paas khada tha.",
+    "*Rassiyan,*",
+    "*diving suit,*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      -34
+     ],
+     "face": 0,
+     "expr": "happy",
+     "hold": {
+      "type": "floss64",
+      "len": 1.5
+     },
+     "do": [
+      {
+       "do": "show",
+       "at": "floss",
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       4.8,
+       -26.5
+      ],
+      "look": [
+       0,
+       4.2,
+       -34
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.0,
+       4.8,
+       -27.5
+      ],
+      "look": [
+       0,
+       4.2,
+       -34
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "floss",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "aur dadi ka",
+    "*dental floss.*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "bunty": {
+     "at": [
+      0,
+      0,
+      -36
+     ],
+     "face": 0,
+     "expr": "sus",
+     "hold": {
+      "type": "floss64",
+      "len": 3.0
+     },
+     "do": [
+      {
+       "do": "shrug",
+       "at": "upar",
+       "dur": 1.3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       5.0,
+       -27.5
+      ],
+      "look": [
+       0,
+       3.8,
+       -36
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.6,
+       5.0,
+       -29.0
+      ],
+      "look": [
+       0,
+       3.8,
+       -36
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "1 KM CHHOTA",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "kilometre",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Floss *ek kilometre*",
+    "chhota pad gaya.",
+    "Toh main *upar* hi",
+    "ruk gaya."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "stomach64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "rope64",
+     "at": [
+      0,
+      0,
+      6
+     ],
+     "n": 4,
+     "top": 32,
+     "bot": 0,
+     "w": 6
+    }
+   ],
+   "cast": {
+    "u1": {
+     "at": [
+      -2,
+      14,
+      6
+     ],
+     "face": 0,
+     "expr": "pale",
+     "base": "float"
+    },
+    "u4": {
+     "at": [
+      2,
+      20,
+      6
+     ],
+     "face": 0,
+     "expr": "shock",
+     "base": "float"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       10,
+       30
+      ],
+      "look": [
+       0,
+       14,
+       4
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       8,
+       27
+      ],
+      "look": [
+       0,
+       10,
+       4
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "2 DIN",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "do din",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Woh log *do din* tak",
+    "neeche utarte rahe."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "stomach64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "u2": {
+     "at": [
+      -8,
+      0,
+      8
+     ],
+     "face": -40,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "point",
+       "at": "joote",
+       "dur": 1.0
+      }
+     ]
+    },
+    "u3": {
+     "at": [
+      6,
+      0,
+      7
+     ],
+     "face": 40,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "point",
+       "at": "piano",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -4,
+       9,
+       26
+      ],
+      "look": [
+       -6,
+       2,
+       -2
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       4,
+       9,
+       24
+      ],
+      "look": [
+       6,
+       2,
+       -10
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "joote",
+     "gain": 0.4
+    },
+    {
+     "sfx": "popup",
+     "at": "cyclein",
+     "gain": 0.4
+    },
+    {
+     "sfx": "piano",
+     "at": "piano",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Pet mein mile *joote,*",
+    "*cyclein,*",
+    "ek *piano…*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "stomach64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "u2": {
+     "at": [
+      -3,
+      0,
+      8
+     ],
+     "face": 0,
+     "expr": "sad"
+    },
+    "u3": {
+     "at": [
+      3,
+      0,
+      8
+     ],
+     "face": 0,
+     "expr": "sad"
+    },
+    "u1": {
+     "at": [
+      -1,
+      0,
+      4
+     ],
+     "face": 0,
+     "expr": "sad"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       19
+      ],
+      "look": [
+       0,
+       4,
+       6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       17.5
+      ],
+      "look": [
+       0,
+       4,
+       6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "JAHAAZ: 0",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "jahaaz",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "par *jahaaz* nahi."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "u1": {
+     "at": [
+      -3,
+      0,
+      -30
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -3,
+        0,
+        -18
+       ],
+       "at": 0,
+       "dur": 2.6
+      }
+     ]
+    },
+    "u2": {
+     "at": [
+      2,
+      0,
+      -34
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        2,
+        0,
+        -22
+       ],
+       "at": 0.2,
+       "dur": 2.6
+      }
+     ]
+    },
+    "dadi": {
+     "at": [
+      -1,
+      0,
+      -38
+     ],
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -1,
+        0,
+        -27
+       ],
+       "at": 0.1,
+       "dur": 2.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       6,
+       7,
+       -19
+      ],
+      "look": [
+       0,
+       3.6,
+       -30
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       5.5,
+       7,
+       -20
+      ],
+      "look": [
+       0,
+       3.6,
+       -28
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [],
+   "lines": [
+    "Sab *chupchaap*",
+    "upar aa gaye.",
+    "Kisi ne ek *shabd*",
+    "nahi bola."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "setOpts": {
+    "tower": false
+   },
+   "props": [
+    {
+     "type": "shiptower64",
+     "at": [
+      0,
+      0,
+      -14
+     ]
+    },
+    {
+     "type": "hopfrog64",
+     "at": [
+      -3.0,
+      27.2,
+      -10.2
+     ],
+     "s": 0.9,
+     "to": [
+      3.0,
+      3.0,
+      0.4
+     ],
+     "arc": 2.2,
+     "anim": [
+      {
+       "do": "hop",
+       "at": "kooda",
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3,
+       29.5,
+       4
+      ],
+      "look": [
+       -1,
+       29.8,
+       -10
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.4,
+       30.2,
+       2
+      ],
+      "look": [
+       0,
+       30.5,
+       -10
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "croak",
+     "at": 0.2,
+     "gain": 0.5
+    },
+    {
+     "sfx": "boing",
+     "at": "kooda",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Tabhi *Pappu*",
+    "Panchayat Bhawan ki",
+    "*ghadi* pe kooda…"
+   ]
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "setOpts": {
+    "tower": false
+   },
+   "props": [
+    {
+     "type": "shiptower64",
+     "at": [
+      0,
+      0,
+      -14
+     ],
+     "anim": [
+      {
+       "do": "spin",
+       "at": 0.0,
+       "dur": 1.6,
+       "turns": 1.25
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       31,
+       1
+      ],
+      "look": [
+       0,
+       31,
+       -10
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0,
+       31,
+       -0.5
+      ],
+      "look": [
+       0,
+       31,
+       -10
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "creak",
+     "at": 0.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "aur ghadi *ghoom* gayi."
+   ]
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "setOpts": {
+    "tower": false
+   },
+   "props": [
+    {
+     "type": "shiptower64",
+     "at": [
+      0,
+      0,
+      -14
+     ],
+     "anim": [
+      {
+       "do": "spin",
+       "at": "Steering",
+       "dur": 1.6,
+       "turns": 1.25
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      5.4,
+      27.0,
+      -7.0
+     ],
+     "face": -60,
+     "expr": "shock",
+     "base": "float"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       7,
+       31,
+       5
+      ],
+      "look": [
+       0,
+       31,
+       -10
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       6,
+       31,
+       3
+      ],
+      "look": [
+       0,
+       31,
+       -10
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "STEERING WHEEL",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Steering",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "creak",
+     "at": "Steering",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Ghadiyan* aise",
+    "nahi ghoomtin.",
+    "*Steering wheel*",
+    "ghoomte hain."
+   ]
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "setOpts": {
+    "tower": false
+   },
+   "props": [
+    {
+     "type": "shiptower64",
+     "at": [
+      0,
+      0,
+      -14
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       16,
+       1
+      ],
+      "look": [
+       0,
+       18,
+       -10.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2,
+       22,
+       1
+      ],
+      "look": [
+       0,
+       24,
+       -10.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "Gol",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*Gol gol*",
+    "khidkiyan."
+   ]
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "setOpts": {
+    "tower": false
+   },
+   "props": [
+    {
+     "type": "shiptower64",
+     "at": [
+      0,
+      0,
+      -14
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10,
+       34,
+       8
+      ],
+      "look": [
+       10,
+       38,
+       -14
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       12,
+       35,
+       7
+      ],
+      "look": [
+       12,
+       37.5,
+       -14
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "MASTOOL",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "mastool",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Jhande ka *khamba…*",
+    "asal mein *mastool.*"
+   ]
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "setOpts": {
+    "tower": false
+   },
+   "props": [
+    {
+     "type": "shiptower64",
+     "at": [
+      0,
+      0,
+      -14
+     ],
+     "anim": [
+      {
+       "do": "peel",
+       "at": "Naak",
+       "dur": 1.2
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 180,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "panic",
+       "at": "jahaaz",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2,
+       3,
+       14
+      ],
+      "look": [
+       0,
+       18,
+       -14
+      ],
+      "fov": 66
+     },
+     "to": {
+      "pos": [
+       1,
+       3,
+       12
+      ],
+      "look": [
+       0,
+       22,
+       -14
+      ],
+      "fov": 66
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "Naak",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "JAHAAZ!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "jahaaz",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.1,
+     "at": "jahaaz",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Ye Panchayat Bhawan",
+    "*nahi* tha.",
+    "*Naak ke bal* khada",
+    "*jahaaz* tha!"
+   ]
+  },
+  {
+   "set": "sea64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "shark64",
+     "at": [
+      0,
+      0,
+      -20
+     ],
+     "s": 1.6,
+     "anim": [
+      {
+       "do": "gape",
+       "at": "atak",
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       14,
+       30,
+       44
+      ],
+      "look": [
+       0,
+       26,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       10,
+       30,
+       38
+      ],
+      "look": [
+       0,
+       28,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "creak",
+     "at": "atak",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.08,
+     "at": "atak",
+     "dur": 0.4,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Shark ne ise",
+    "kabhi *nigla* hi nahi.",
+    "Jahaaz *jabdon* mein",
+    "*atak* gaya,"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "dadi": {
+     "at": [
+      -20.8,
+      10.8,
+      16.9
+     ],
+     "face": 121.8,
+     "expr": "happy"
+    },
+    "u3": {
+     "at": [
+      -25.1,
+      12.5,
+      -3.4
+     ],
+     "face": 73.6,
+     "expr": "happy"
+    },
+    "u4": {
+     "at": [
+      20.8,
+      10.8,
+      16.9
+     ],
+     "face": -121.8,
+     "expr": "happy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       40,
+       36
+      ],
+      "look": [
+       0,
+       6,
+       -10
+      ],
+      "fov": 60
+     },
+     "to": {
+      "pos": [
+       0,
+       36,
+       30
+      ],
+      "look": [
+       0,
+       8,
+       -12
+      ],
+      "fov": 60
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "mohalla",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "aur hamare *pardadaon* ne",
+    "iske chaaron taraf",
+    "*mohalla* basa diya."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "sea64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "shark64",
+     "at": [
+      0,
+      0,
+      -20
+     ],
+     "s": 1.6,
+     "anim": [
+      {
+       "do": "gape",
+       "at": "band",
+       "dur": 2.2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -40,
+       22,
+       50
+      ],
+      "look": [
+       0,
+       18,
+       -14
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -34,
+       22,
+       44
+      ],
+      "look": [
+       0,
+       18,
+       -14
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "creak",
+     "at": "band",
+     "gain": 0.5
+    },
+    {
+     "shake": 0.06,
+     "at": "band",
+     "dur": 0.5,
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "NAHI HO SAKTA",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "kar",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Isiliye teen sau saal se",
+    "iska munh *band* nahi hua.",
+    "Ye *kar hi nahi* sakta."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "cabin64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "chest64",
+     "at": [
+      0,
+      0,
+      -2.4
+     ],
+     "s": 0.9
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      0,
+      -6.4
+     ],
+     "face": 0,
+     "expr": "smug",
+     "base": "sit",
+     "seat": 1.6
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       8.6
+      ],
+      "look": [
+       0,
+       4.4,
+       -4
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       6.2,
+       7.6
+      ],
+      "look": [
+       0,
+       4.4,
+       -4
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "CAPTAIN KA CABIN",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Captain",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Aur *sona?*",
+    "*Captain* ke cabin mein…",
+    "jo ab *Pradhan ji* ka",
+    "*daftar* hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "cabin64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "chest64",
+     "at": [
+      0,
+      0,
+      -2.4
+     ],
+     "s": 0.9
+    }
+   ],
+   "cast": {
+    "pradhan": {
+     "at": [
+      0,
+      0,
+      -6.4
+     ],
+     "face": 0,
+     "expr": "smug",
+     "base": "sit",
+     "seat": 1.6,
+     "do": [
+      {
+       "do": "slam",
+       "at": "table",
+       "dur": 0.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.8,
+       5.0,
+       4.0
+      ],
+      "look": [
+       0,
+       3.4,
+       -3.6
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       3.4,
+       4.8,
+       3.4
+      ],
+      "look": [
+       0,
+       3.4,
+       -3.6
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "20 SAAL",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Bees",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "thud",
+     "at": "table",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Bees saal se woh",
+    "*khazaane* ke sandook ko",
+    "*table* bana ke baithe the."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "cabin64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "chest64",
+     "at": [
+      0,
+      0,
+      -2.4
+     ],
+     "s": 0.9,
+     "anim": [
+      {
+       "do": "open",
+       "at": "dhoondha",
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      2.9,
+      0,
+      0.8
+     ],
+     "face": -60,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": "mera",
+       "dur": 1.8
+      }
+     ]
+    },
+    "pradhan": {
+     "at": [
+      -2.9,
+      0,
+      -0.8
+     ],
+     "face": 60,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": "ameer",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       9.6
+      ],
+      "look": [
+       0,
+       3.4,
+       -1.0
+      ],
+      "fov": 72
+     },
+     "to": {
+      "pos": [
+       0,
+       5.8,
+       9.0
+      ],
+      "look": [
+       0,
+       3.4,
+       -1.0
+      ],
+      "fov": 72
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "dhoondha",
+     "gain": 0.6
+    },
+    {
+     "sfx": "coins",
+     "at": "dhoondha+.3",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "SAMANDAR KA SABSE AMEER",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ameer",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Maine *dhoondha,*",
+    "toh sona *mera.*",
+    "Ab main samandar ka",
+    "sabse *ameer* bachcha hoon."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mouth64",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "bunty": {
+     "at": [
+      -26.0,
+      15.7,
+      -38.3
+     ],
+     "face": 31.6,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.1,
+       "dur": 1.2
+      }
+     ]
+    },
+    "dadi": {
+     "at": [
+      -25.8,
+      14.9,
+      -29.4
+     ],
+     "face": 37.7,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": "Hum",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -12,
+       20,
+       -18
+      ],
+      "look": [
+       -25.8,
+       16,
+       -34
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       -13,
+       20,
+       -20
+      ],
+      "look": [
+       -25.8,
+       16,
+       -34
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "Jahaaz *yahin* rahega.",
+    "Hum *yahin* rahenge."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "sea64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "shark64",
+     "at": [
+      0,
+      0,
+      -20
+     ],
+     "s": 1.6,
+     "anim": [
+      {
+       "do": "gape",
+       "at": "shikayat",
+       "dur": 2.0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       34,
+       16,
+       8
+      ],
+      "look": [
+       18,
+       13,
+       -8
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       31,
+       16,
+       5
+      ],
+      "look": [
+       18,
+       13,
+       -8
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "rumble",
+     "at": "shikayat",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Aur shark teen sau saal se",
+    "*shikayat* karna chaah raha hai…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "sea64",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "shark64",
+     "at": [
+      0,
+      0,
+      -20
+     ],
+     "s": 1.6,
+     "anim": [
+      {
+       "do": "gape",
+       "at": "saala",
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       30,
+       74
+      ],
+      "look": [
+       0,
+       22,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       30,
+       66
+      ],
+      "look": [
+       0,
+       22,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.08,
+     "at": "bol",
+     "dur": 0.4,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "par *saala*",
+    "*bol hi nahi* sakta."
+   ],
+   "setOpts": {}
+  }
+ ]
+}
