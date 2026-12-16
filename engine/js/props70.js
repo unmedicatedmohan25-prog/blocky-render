@@ -154,4 +154,29 @@ Object.assign(PROPS, {
     for (const sx of [-1, 1]) for (let i = 0; i < 8; i++) { const u = i / 7; const x = sx * (1.4 + u * 3.0), y = H + 1.95 - u * 1.0 - .25 * Math.sin(u * Math.PI); const m = new THREE.MeshStandardMaterial({ color: BC[(i + 2) % 5], emissive: BC[(i + 2) % 5], emissiveIntensity: 1.6 }); const s = sph(.09, m, x, y, D / 2 - .15, g, 8); s.castShadow = false; bulbs.push(m); }
     return { obj: g, update(t) { bulbs.forEach((m, i) => { m.emissiveIntensity = 1.2 + .6 * (Math.sin(t * 3 + i * 1.7) > 0 ? 1 : 0); }); } };
   },
+
+  // namelist70 (ep 70 v3): notice board on two wooden legs listing names. o.w, o.h (board size), o.y0 (board bottom), o.title, o.names [].
+  // Face is unlit (MeshBasic, no fog) so the names stay crisp; redrawn once the fonts are ready.
+  namelist70(o = {}) {
+    const g = new THREE.Group(); const W = o.w || 3.0, H = o.h || 4.8, y0 = o.y0 ?? 2.4;
+    for (const sx of [-1, 1]) box(.2, y0 + .3, .2, M('#7a4a2a', { roughness: .9 }), sx * (W / 2 - .35), (y0 + .3) / 2, -.12, g);
+    box(W + .24, H + .24, .12, M('#7a4a2a', { roughness: .9 }), 0, y0 + H / 2, -.1, g);
+    const cw = 640, ch = Math.round(640 * H / W);
+    const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const c = cv.getContext('2d');
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false, fog: false })); p.position.set(0, y0 + H / 2, -.03); g.add(p);
+    const F = "Arial, 'DejaVu Sans', sans-serif"; const names = o.names || []; const title = o.title || '';
+    const draw = () => {
+      c.fillStyle = '#ffffff'; c.fillRect(0, 0, cw, ch); c.strokeStyle = '#1b1b1b'; c.lineWidth = 10; c.strokeRect(5, 5, cw - 10, ch - 10);
+      const rows = names.length + (title ? 1.4 : 0); const lh = (ch - 40) / rows; let fs = Math.floor(lh * .74);
+      c.font = `bold ${fs}px ${F}`; while (fs > 10 && Math.max(...names.map(n => c.measureText(n).width)) > cw * .9) { fs -= 1; c.font = `bold ${fs}px ${F}`; }
+      c.textAlign = 'center'; c.textBaseline = 'middle'; let y = 20;
+      if (title) { let ts = Math.floor(lh * .95); c.font = `900 ${ts}px ${F}`; while (ts > 10 && c.measureText(title).width > cw * .9) { ts -= 1; c.font = `900 ${ts}px ${F}`; }
+        c.fillStyle = '#d61f2c'; c.fillText(title, cw / 2, y + lh * .7); y += lh * 1.4; c.fillStyle = '#d61f2c'; c.fillRect(40, y - lh * .12, cw - 80, 4); }
+      c.font = `bold ${fs}px ${F}`; c.fillStyle = '#111111'; names.forEach((n, i) => c.fillText(n, cw / 2, y + lh * (i + .5)));
+      tx.needsUpdate = true;
+    };
+    let drawn = null;
+    return { obj: g, update() { const k = fontOK() ? 'f' : 'n'; if (k !== drawn) { draw(); drawn = k; } } };
+  },
 });
