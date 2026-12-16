@@ -1,0 +1,526 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 85.341,
+ "lines": [
+  {
+   "text": "Is mohalle mein",
+   "start": 0.0,
+   "end": 0.582
+  },
+  {
+   "text": "har raat poora mohalla",
+   "start": 0.582,
+   "end": 1.432
+  },
+  {
+   "text": "*chaand saaf* karta hai.",
+   "start": 1.432,
+   "end": 2.483
+  },
+  {
+   "text": "Kehte hain chaand ki *dhool* ke neeche",
+   "start": 2.483,
+   "end": 3.923
+  },
+  {
+   "text": "itna *sona* hai…",
+   "start": 3.923,
+   "end": 4.452
+  },
+  {
+   "text": "ki sab *ameer* ho jaayein.",
+   "start": 4.452,
+   "end": 5.612
+  },
+  {
+   "text": "*Teen sau saal* ho gaye.",
+   "start": 5.612,
+   "end": 6.448
+  },
+  {
+   "text": "Ek *tukda* bhi nahi mila.",
+   "start": 6.448,
+   "end": 7.53
+  },
+  {
+   "text": "Woh *Sharma ji* dekho.",
+   "start": 7.53,
+   "end": 8.52
+  },
+  {
+   "text": "*1994* mein",
+   "start": 8.52,
+   "end": 8.986
+  },
+  {
+   "text": "poora ek *gaddha* chamka diya tha.",
+   "start": 8.986,
+   "end": 10.559
+  },
+  {
+   "text": "*Somvaar* tak",
+   "start": 10.559,
+   "end": 11.142
+  },
+  {
+   "text": "phir *dhool.*",
+   "start": 11.142,
+   "end": 11.924
+  },
+  {
+   "text": "Har raat poora mohalla",
+   "start": 11.924,
+   "end": 12.815
+  },
+  {
+   "text": "*seedhi* chadhta hai.",
+   "start": 12.815,
+   "end": 13.613
+  },
+  {
+   "text": "*Chaalees laakh* seedhiyan.",
+   "start": 13.613,
+   "end": 14.691
+  },
+  {
+   "text": "*Tiffin* le ke jaana.",
+   "start": 14.691,
+   "end": 15.642
+  },
+  {
+   "text": "System *simple* hai.",
+   "start": 15.642,
+   "end": 16.5
+  },
+  {
+   "text": "Dhool *jhaado,*",
+   "start": 16.5,
+   "end": 17.089
+  },
+  {
+   "text": "*eent* dabao,",
+   "start": 17.089,
+   "end": 17.571
+  },
+  {
+   "text": "*pradhan ji* ko becho.",
+   "start": 17.571,
+   "end": 18.483
+  },
+  {
+   "text": "Ek eent,",
+   "start": 18.483,
+   "end": 18.804
+  },
+  {
+   "text": "*ek sikka.*",
+   "start": 18.804,
+   "end": 19.433
+  },
+  {
+   "text": "Aadha mohalla",
+   "start": 19.433,
+   "end": 19.932
+  },
+  {
+   "text": "*chaand ki eenton* se bana hai.",
+   "start": 19.932,
+   "end": 21.131
+  },
+  {
+   "text": "*Ameeron* ke paas",
+   "start": 21.131,
+   "end": 21.785
+  },
+  {
+   "text": "jhaadu wale *truck* hain.",
+   "start": 21.785,
+   "end": 22.791
+  },
+  {
+   "text": "Ek raat mein",
+   "start": 22.791,
+   "end": 23.294
+  },
+  {
+   "text": "poora *gaddha.*",
+   "start": 23.294,
+   "end": 23.897
+  },
+  {
+   "text": "*Aam log?*",
+   "start": 23.897,
+   "end": 24.199
+  },
+  {
+   "text": "*Jhaadu.*",
+   "start": 24.199,
+   "end": 24.751
+  },
+  {
+   "text": "*Padosi* ne *robot* khareeda.",
+   "start": 24.751,
+   "end": 25.811
+  },
+  {
+   "text": "Pehle hi din",
+   "start": 25.811,
+   "end": 26.293
+  },
+  {
+   "text": "*kinaare* se gir gaya.",
+   "start": 26.293,
+   "end": 27.112
+  },
+  {
+   "text": "Saala ab",
+   "start": 27.112,
+   "end": 27.449
+  },
+  {
+   "text": "*satellite* hai.",
+   "start": 27.449,
+   "end": 28.275
+  },
+  {
+   "text": "*Dadi?*",
+   "start": 28.275,
+   "end": 28.473
+  },
+  {
+   "text": "Dadi bas *angoothe* pe thook lagaati hai…",
+   "start": 28.473,
+   "end": 30.058
+  },
+  {
+   "text": "aur chaand *ragad* deti hai.",
+   "start": 30.058,
+   "end": 31.347
+  },
+  {
+   "text": "Aur main?",
+   "start": 31.347,
+   "end": 31.686
+  },
+  {
+   "text": "*Toothbrush.*",
+   "start": 31.686,
+   "end": 32.219
+  },
+  {
+   "text": "Pichhle saal itna kamaya",
+   "start": 32.219,
+   "end": 33.236
+  },
+  {
+   "text": "ki *doosra* toothbrush le liya.",
+   "start": 33.236,
+   "end": 34.647
+  },
+  {
+   "text": "Aur mera mendhak *Tinku.*",
+   "start": 34.647,
+   "end": 35.609
+  },
+  {
+   "text": "Kitchen ke *sink* mein sota hai.",
+   "start": 35.609,
+   "end": 36.812
+  },
+  {
+   "text": "Chaand pe *helmet* pehenta hai.",
+   "start": 36.812,
+   "end": 38.015
+  },
+  {
+   "text": "Ek shabd *sunaai* nahi deta.",
+   "start": 38.015,
+   "end": 39.274
+  },
+  {
+   "text": "Wahan *sab milta* hai.",
+   "start": 39.274,
+   "end": 40.13
+  },
+  {
+   "text": "Har khoya *moza.*",
+   "start": 40.13,
+   "end": 40.785
+  },
+  {
+   "text": "Ek *gaay.*",
+   "start": 40.785,
+   "end": 41.137
+  },
+  {
+   "text": "Aur woh *gend*",
+   "start": 41.137,
+   "end": 41.641
+  },
+  {
+   "text": "jo maine *doosri class* mein",
+   "start": 41.641,
+   "end": 42.748
+  },
+  {
+   "text": "deewar paar maari thi.",
+   "start": 42.748,
+   "end": 43.905
+  },
+  {
+   "text": "Phir ek raat",
+   "start": 43.905,
+   "end": 44.441
+  },
+  {
+   "text": "*pradhan ji* ne *elaan* kiya.",
+   "start": 44.441,
+   "end": 45.567
+  },
+  {
+   "text": "Ek *aakhri gaddha* bacha hai.",
+   "start": 45.567,
+   "end": 46.8
+  },
+  {
+   "text": "Jo kabhi kisi ne",
+   "start": 46.8,
+   "end": 47.496
+  },
+  {
+   "text": "saaf nahi kiya.",
+   "start": 47.496,
+   "end": 48.193
+  },
+  {
+   "text": "Jo saaf karega,",
+   "start": 48.193,
+   "end": 48.837
+  },
+  {
+   "text": "*sona uska.*",
+   "start": 48.837,
+   "end": 49.519
+  },
+  {
+   "text": "Subah tak logon ne",
+   "start": 49.519,
+   "end": 50.263
+  },
+  {
+   "text": "*gaadiyan* bech di.",
+   "start": 50.263,
+   "end": 51.007
+  },
+  {
+   "text": "*Furniture.*",
+   "start": 51.007,
+   "end": 51.502
+  },
+  {
+   "text": "*Ghar.*",
+   "start": 51.502,
+   "end": 51.75
+  },
+  {
+   "text": "Badi *machine* lene ke liye.",
+   "start": 51.75,
+   "end": 52.841
+  },
+  {
+   "text": "Main apna *toothbrush* le gaya.",
+   "start": 52.841,
+   "end": 54.281
+  },
+  {
+   "text": "Poora *bawaal.*",
+   "start": 54.281,
+   "end": 54.858
+  },
+  {
+   "text": "Truck *takra* rahe the.",
+   "start": 54.858,
+   "end": 55.723
+  },
+  {
+   "text": "*Kamine* ek doosre ki",
+   "start": 55.723,
+   "end": 56.492
+  },
+  {
+   "text": "*dhool* chura rahe the.",
+   "start": 56.492,
+   "end": 57.357
+  },
+  {
+   "text": "Dadi *dono angoothe* laga rahi thi.",
+   "start": 57.357,
+   "end": 58.903
+  },
+  {
+   "text": "*Dasven din* subah",
+   "start": 58.903,
+   "end": 59.687
+  },
+  {
+   "text": "aakhri dhool bhi gayi.",
+   "start": 59.687,
+   "end": 60.751
+  },
+  {
+   "text": "Aur…",
+   "start": 60.751,
+   "end": 60.919
+  },
+  {
+   "text": "*kuch nahi.*",
+   "start": 60.919,
+   "end": 61.423
+  },
+  {
+   "text": "Sona nahi.",
+   "start": 61.423,
+   "end": 61.927
+  },
+  {
+   "text": "Bas *patthar.*",
+   "start": 61.927,
+   "end": 62.743
+  },
+  {
+   "text": "Logon ne *sab kuch* laga diya tha.",
+   "start": 62.743,
+   "end": 64.135
+  },
+  {
+   "text": "Us raat",
+   "start": 64.135,
+   "end": 64.457
+  },
+  {
+   "text": "*teen sau saal* mein pehli baar,",
+   "start": 64.457,
+   "end": 65.742
+  },
+  {
+   "text": "koi seedhi *nahi chadha.*",
+   "start": 65.742,
+   "end": 67.013
+  },
+  {
+   "text": "Main kitchen mein",
+   "start": 67.013,
+   "end": 67.801
+  },
+  {
+   "text": "*Tinku* ke saath baitha tha.",
+   "start": 67.801,
+   "end": 68.956
+  },
+  {
+   "text": "Tinku sink se *kooda,*",
+   "start": 68.956,
+   "end": 69.796
+  },
+  {
+   "text": "*saabun* se bhara.",
+   "start": 69.796,
+   "end": 70.531
+  },
+  {
+   "text": "Deewar pe uska *panja* chhapa…",
+   "start": 70.531,
+   "end": 71.738
+  },
+  {
+   "text": "*sone* ka.",
+   "start": 71.738,
+   "end": 72.306
+  },
+  {
+   "text": "Deewarein *chaand ki eenton* ki hain.",
+   "start": 72.306,
+   "end": 73.911
+  },
+  {
+   "text": "Aur chaand ki eentein…",
+   "start": 73.911,
+   "end": 74.873
+  },
+  {
+   "text": "*dhool* ki.",
+   "start": 74.873,
+   "end": 75.301
+  },
+  {
+   "text": "Maine *sponge* uthaya.",
+   "start": 75.301,
+   "end": 76.264
+  },
+  {
+   "text": "Deewar ragdi.",
+   "start": 76.264,
+   "end": 76.906
+  },
+  {
+   "text": "*Farsh.*",
+   "start": 76.906,
+   "end": 77.227
+  },
+  {
+   "text": "*Poora ghar.*",
+   "start": 77.227,
+   "end": 77.762
+  },
+  {
+   "text": "*Sona.*",
+   "start": 77.762,
+   "end": 78.229
+  },
+  {
+   "text": "Sona dhool ke *neeche* hi tha.",
+   "start": 78.229,
+   "end": 79.266
+  },
+  {
+   "text": "Bas *saabun* chahiye tha.",
+   "start": 79.266,
+   "end": 80.168
+  },
+  {
+   "text": "*Teen sau saal* se",
+   "start": 80.168,
+   "end": 80.754
+  },
+  {
+   "text": "hum use jhaad ke",
+   "start": 80.754,
+   "end": 81.341
+  },
+  {
+   "text": "*ghar* la rahe the.",
+   "start": 81.341,
+   "end": 82.172
+  },
+  {
+   "text": "Tumne *dekha* tha?",
+   "start": 82.172,
+   "end": 82.783
+  },
+  {
+   "text": "Poori video mein tha.",
+   "start": 82.783,
+   "end": 83.628
+  },
+  {
+   "text": "Pehle hi *shot* se.",
+   "start": 83.628,
+   "end": 84.286
+  },
+  {
+   "text": "Mujhse bhi *pehle.*",
+   "start": 84.286,
+   "end": 84.991
+  }
+ ]
+}

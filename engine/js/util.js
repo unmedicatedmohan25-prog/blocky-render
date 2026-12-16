@@ -9,6 +9,7 @@ export const E = {
   linear: t => t,
   in: t => t * t * t,
   out: t => 1 - Math.pow(1 - t, 3),
+  zip: t => { const k = Math.min(1, t / .3); return 1 - Math.pow(1 - k, 2.2); },   // ep 70 v4: whole move in the first 30% of the shot, fast-out
   inout: t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
   back: t => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
   elastic: t => (t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (2 * Math.PI) / 3) + 1),
