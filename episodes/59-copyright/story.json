@@ -513,7 +513,7 @@
      ],
      "on": "bhai",
      "label": "TING!",
-     "text": "+â‚¹1",
+     "text": "+₹1",
      "style": "green",
      "scale": 0.62,
      "dy": 1.4,
@@ -657,7 +657,7 @@
      ],
      "on": "bhai",
      "label": "AAJ KI KAMAAI",
-     "text": "â‚¹4,72,381",
+     "text": "₹4,72,381",
      "style": "green",
      "scale": 0.72,
      "dy": 1.45,
@@ -1068,7 +1068,7 @@
      ],
      "on": "u2",
      "label": "BALANCE",
-     "text": "â‚¹0",
+     "text": "₹0",
      "style": "red",
      "scale": 0.55,
      "dy": 1.5,
@@ -1170,7 +1170,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1270,7 +1271,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1727,7 +1729,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1828,7 +1831,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -1909,14 +1913,15 @@
     }
    ],
    "lines": [
-    "Aur usne *pehla shabd* bolaâ€¦"
+    "Aur usne *pehla shabd* bola…"
    ]
   },
   {
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -2331,7 +2336,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -2352,7 +2358,7 @@
      ],
      "on": "baby",
      "label": "3 MAHINE KA",
-     "text": "â‚¹1 CRORE",
+     "text": "₹1 CRORE",
      "style": "green",
      "scale": 0.62,
      "dy": 0.9,
@@ -2635,7 +2641,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -2715,7 +2722,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -2736,7 +2744,7 @@
      ],
      "on": "baby",
      "label": "POCKET MONEY",
-     "text": "â‚¹10",
+     "text": "₹10",
      "style": "green",
      "scale": 0.55,
      "dy": 0.9,
@@ -2837,7 +2845,8 @@
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -2980,14 +2989,15 @@
    ],
    "lines": [
     "Aur jis din use *gussa* aata hai,",
-    "mujhe apni gaali deta haiâ€¦"
+    "mujhe apni gaali deta hai…"
    ]
   },
   {
    "set": "living_room",
    "mood": "vivid",
    "setOpts": {
-    "softLight": true
+    "softLight": true,
+    "room2": true
    },
    "props": [
     {
@@ -2999,7 +3009,7 @@
      ],
      "on": "me",
      "label": "POCKET MONEY",
-     "text": "-â‚¹1",
+     "text": "-₹1",
      "style": "red",
      "scale": 0.62,
      "dy": 1.35,
