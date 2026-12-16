@@ -52,8 +52,10 @@ function room(g, { w = 18, d = 14, h = 7, wall = '#ece0b0', low = '#2f6ed8', flo
 }
 // opts.closed (ep 60, 2026-12-16): cameras stand in front of the open room and saw sky above the walls.
 // Extend the ceiling (down-facing, so top-down cams above it still see in) and both side walls forward to z = reach.
-function closeRoom(g, { w, d, h = 7, up, lo, reach = 34 }) {
+function closeRoom(g, { w, d, h = 7, up, lo, reach = 34, floor = 'planks', floorRep = 4 }) {
   const z0 = d / 2, L = reach - z0, zc = z0 + L / 2;
+  const ft = tex(floor, floorRep).clone(); ft.repeat.set(floorRep, floorRep * L / d); ft.needsUpdate = true;
+  const fl = mesh(new THREE.PlaneGeometry(w, L), M('#ffffff', { map: ft, roughness: .7 }), false, true); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, zc); g.add(fl);
   const c = mesh(new THREE.PlaneGeometry(w, L), M('#f0efe8'), false, false); c.rotation.x = Math.PI / 2; c.position.set(0, h, zc); g.add(c);
   for (const [x, ry] of [[-w / 2, Math.PI / 2], [w / 2, -Math.PI / 2]]) {
     const u = mesh(new THREE.PlaneGeometry(L, h - 2), up, false, true); u.position.set(x, 2 + (h - 2) / 2, zc); u.rotation.y = ry; g.add(u);
@@ -284,7 +286,7 @@ export const SETS = {
   },
 
   office(opts = {}) {
-    const g = new THREE.Group(); room(g, { w: 20, d: 16, wall: '#dfe4ea', low: '#9aa5b1', floor: 'carpet', floorRep: 6 });
+    const g = new THREE.Group(); const rm = room(g, { w: 20, d: 16, wall: '#dfe4ea', low: '#9aa5b1', floor: 'carpet', floorRep: 6 }); if (opts.closed) closeRoom(g, { w: 20, d: 16, up: rm.up, lo: rm.lo, floor: 'carpet', floorRep: 6 });
     // window wall with city
     const city = canvasTex(512, 200, (c, w, h) => { c.fillStyle = '#9fd0ff'; c.fillRect(0, 0, w, h); const r = rng(9); for (let i = 0; i < 26; i++) { const bw = 14 + r() * 30, bh = 40 + r() * 140, x = r() * w; c.fillStyle = `hsl(215,${15 + r() * 15}%,${45 + r() * 25}%)`; c.fillRect(x, h - bh, bw, bh); c.fillStyle = 'rgba(255,255,255,.5)'; for (let y = h - bh + 6; y < h - 6; y += 12) for (let xx = x + 4; xx < x + bw - 4; xx += 8) c.fillRect(xx, y, 4, 6); } });
     const cityN = canvasTex(512, 200, (c, w, h) => { c.fillStyle = '#081230'; c.fillRect(0, 0, w, h); const r = rng(9); for (let i = 0; i < 26; i++) { const bw = 14 + r() * 30, bh = 40 + r() * 140, x = r() * w; c.fillStyle = '#121a33'; c.fillRect(x, h - bh, bw, bh); c.fillStyle = 'rgba(255,214,120,.9)'; for (let y = h - bh + 6; y < h - 6; y += 12) for (let xx = x + 4; xx < x + bw - 4; xx += 8) if (r() < .5) c.fillRect(xx, y, 4, 6); } });

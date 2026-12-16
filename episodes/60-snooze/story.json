@@ -2503,6 +2503,9 @@
   {
    "set": "office",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "table",
@@ -2577,12 +2580,14 @@
    "fx": [],
    "lines": [
     "Saamne wali kursi pe baitha tha"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "office",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "table",
@@ -2680,12 +2685,14 @@
    ],
    "lines": [
     "mera chhota bhai, *Golu.*"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "office",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "table",
@@ -2777,12 +2784,14 @@
    "lines": [
     "Bola, chaabi *maine hi* pakdaayi thi bhaiya…",
     "ye kursi mujhe chahiye thi,"
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "office",
    "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
    "props": [
     {
      "type": "table",
@@ -2881,8 +2890,7 @@
    ],
    "lines": [
     "*chutiye.*"
-   ],
-   "setOpts": {}
+   ]
   }
  ]
 }
