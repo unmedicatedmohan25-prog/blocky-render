@@ -74,11 +74,17 @@ Object.assign(SETS, {
       const wm = M(opts.wall || '#bfe6dc', { roughness: .9 }), lo = M('#e9f5f1', { roughness: .9 });
       const wall = (w, x, z, ry) => { plane(g, w, H - 2, wm, x, 2 + (H - 2) / 2, z, ry); plane(g, w, 2, lo, x, 1, z, ry); };
       wall(W + 4, 0, zb, 0); wall(D + 6, -(W + 4) / 2, zb + (D + 6) / 2, Math.PI / 2); wall(D + 6, (W + 4) / 2, zb + (D + 6) / 2, -Math.PI / 2);
-      plane(g, W + 4, D + 6, M('#f2efe8'), 0, H, zb + (D + 6) / 2, 0, Math.PI / 2);
+      // opts.softLamps (ep 58 v3, 2026-12-16): matte tinted ceiling (no point-light hot spot), dim down-facing lamp panels
+      // (cameras above the ceiling no longer see white slabs floating mid-frame), walls run up to y 24 (no sky over the walls)
+      if (opts.softLamps) {
+        plane(g, W + 4, D + 6, new THREE.MeshBasicMaterial({ color: opts.ceil || '#d9e6e1' }), 0, H, zb + (D + 6) / 2, 0, Math.PI / 2);
+        const tw = 24 - H; plane(g, W + 4, tw, wm, 0, H + tw / 2, zb, 0); plane(g, D + 6, tw, wm, -(W + 4) / 2, H + tw / 2, zb + (D + 6) / 2, Math.PI / 2); plane(g, D + 6, tw, wm, (W + 4) / 2, H + tw / 2, zb + (D + 6) / 2, -Math.PI / 2);
+      } else plane(g, W + 4, D + 6, M('#f2efe8'), 0, H, zb + (D + 6) / 2, 0, Math.PI / 2);
       // window behind the bed (sky + buildings)
       const win = textPlane(5, 3.2, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#8fd0ff'); gr.addColorStop(1, '#d8f0ff'); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = '#9fb6c9'; [[.05, .55], [.22, .4], [.42, .62], [.6, .35], [.8, .5]].forEach(([x, y]) => c.fillRect(x * w, y * h, w * .15, h)); c.strokeStyle = '#ffffff'; c.lineWidth = 14; c.strokeRect(0, 0, w, h); c.beginPath(); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.stroke(); }, { px: 256 });
       win.position.set(4.2, 4.6, zb + .03); g.add(win);
-      panels(g, [0], [-3, 3], H - .05);
+      if (opts.softLamps) { const pm = new THREE.MeshStandardMaterial({ color: '#eef0ea', emissive: '#fff4e2', emissiveIntensity: .3 }); for (const z of [-3, 3]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), pm); p.rotation.x = Math.PI / 2; p.position.set(0, H - .03, z); g.add(p); } }
+      else panels(g, [0], [-3, 3], H - .05);
       const L1 = new THREE.PointLight('#fff8ee', 30, 40, 1.3); L1.position.set(0, 7, 2); g.add(L1);
       const spots = { bed: { pos: [0, 0, -1.5], yaw: 0, bed: 2.35 }, bedside: { pos: [3.6, 0, .4], yaw: -90 }, bedsideL: { pos: [-3.6, 0, .4], yaw: 90 }, center: { pos: [0, 0, 4] }, door: { pos: [5, 0, 5] } };
       return { group: g, interior: true, spots, setMood() { } };

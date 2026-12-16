@@ -1155,7 +1155,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -1286,7 +1287,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -1437,7 +1439,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -1582,7 +1585,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -1706,7 +1710,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -1863,7 +1868,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -1956,7 +1962,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -2100,7 +2107,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -2304,7 +2312,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -2477,7 +2486,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
@@ -2822,7 +2832,8 @@
    "set": "hospital",
    "mood": "vivid",
    "setOpts": {
-    "ward": true
+    "ward": true,
+    "softLamps": true
    },
    "props": [
     {
