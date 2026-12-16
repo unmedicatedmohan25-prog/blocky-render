@@ -74,6 +74,8 @@ export const ACTIONS = {
   link: (lt, u, p) => { const s = (p.sway ?? .05) * Math.sin(lt * (p.rate ?? 3)); return { aL: [.12, 0, 1.45], aR: [.12, 0, -1.45], up: [0, 0, s], neck: [0, 0, -s * .5] }; },
   hum: (lt) => ({ neck: [.05, 0, .06 * Math.sin(lt * 4)], _talk: true }),
   pose: (lt, u, p) => p.pose || {}, // raw custom pose
+  // ladder climb (ep 61 fix): hands/feet alternate one rung per half-cycle; pair with stepped 'move' {still:true} (gen-side) so the body rises rung by rung
+  climb: (lt, u, p) => { const r = p.rate || 2.2; const s = Math.sin(lt * r * Math.PI); const L = Math.max(0, s), R = Math.max(0, -s); return { aL: [-2.5 - .5 * L + .12 * R, 0, .12], aR: [-2.5 - .5 * R + .12 * L, 0, -.12], lL: -.2 - .9 * L, lR: -.2 - .9 * R, up: [(p.lean ?? .16), 0, 0], neck: [-.25, 0, 0] }; },
 };
 export const ACTION_NAMES = Object.keys(ACTIONS);
 // meeting times of hands for clap (for sfx/burst sync)
