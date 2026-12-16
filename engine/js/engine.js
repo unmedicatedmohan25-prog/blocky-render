@@ -76,6 +76,7 @@ import './props61.js';
 import './props62.js';
 import './props63.js';
 import './props64.js';
+import './props65.js';
 import './sets5.js';
 import './setsmc.js';
 import * as VX from './voxel.js';

@@ -1,0 +1,466 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 72.6,
+ "lines": [
+  {
+   "text": "Is mohalle mein",
+   "start": 0.0,
+   "end": 0.566
+  },
+  {
+   "text": "aaj tak koi *bahar nahi gaya.*",
+   "start": 0.566,
+   "end": 1.567
+  },
+  {
+   "text": "Hum *zameen ke neeche* rehte hain.",
+   "start": 1.567,
+   "end": 2.943
+  },
+  {
+   "text": "*Ek sau chawaalees* manzilein,",
+   "start": 2.943,
+   "end": 4.234
+  },
+  {
+   "text": "aur sirf *ek seedhi.*",
+   "start": 4.234,
+   "end": 5.095
+  },
+  {
+   "text": "*Pappu bhaiya*",
+   "start": 5.095,
+   "end": 5.687
+  },
+  {
+   "text": "Somvaar se",
+   "start": 5.687,
+   "end": 6.171
+  },
+  {
+   "text": "*sofa* lekar",
+   "start": 6.171,
+   "end": 6.655
+  },
+  {
+   "text": "*nabbevin* pe ja rahe hain.",
+   "start": 6.655,
+   "end": 7.785
+  },
+  {
+   "text": "*Saala* abhi",
+   "start": 7.785,
+   "end": 8.269
+  },
+  {
+   "text": "*pachaasvin* pe hai.",
+   "start": 8.269,
+   "end": 9.33
+  },
+  {
+   "text": "Mera naam *Monu* hai.",
+   "start": 9.33,
+   "end": 10.148
+  },
+  {
+   "text": "Paida hua *saathvin* pe.",
+   "start": 10.148,
+   "end": 11.119
+  },
+  {
+   "text": "School *teesvin* pe.",
+   "start": 11.119,
+   "end": 12.137
+  },
+  {
+   "text": "*Dadi* sauvin pe rehti hain.",
+   "start": 12.137,
+   "end": 13.183
+  },
+  {
+   "text": "Unhone *ninyaanvevin*",
+   "start": 13.183,
+   "end": 14.04
+  },
+  {
+   "text": "kabhi nahi dekhi.",
+   "start": 14.04,
+   "end": 14.753
+  },
+  {
+   "text": "Bahut *seedhiyan* hain.",
+   "start": 14.753,
+   "end": 15.857
+  },
+  {
+   "text": "*Lift?*",
+   "start": 15.857,
+   "end": 16.138
+  },
+  {
+   "text": "*Coming soon.*",
+   "start": 16.138,
+   "end": 16.913
+  },
+  {
+   "text": "*Do sau saal* se.",
+   "start": 16.913,
+   "end": 17.957
+  },
+  {
+   "text": "*Pachaasvin* pe ek *khidki* hai.",
+   "start": 17.957,
+   "end": 19.228
+  },
+  {
+   "text": "Bahar dikhati hai.",
+   "start": 19.228,
+   "end": 20.075
+  },
+  {
+   "text": "Sab *grey.*",
+   "start": 20.075,
+   "end": 20.499
+  },
+  {
+   "text": "Sab *mara hua.*",
+   "start": 20.499,
+   "end": 21.082
+  },
+  {
+   "text": "Kuch nahi *hilta.*",
+   "start": 21.082,
+   "end": 22.023
+  },
+  {
+   "text": "School ka *pehla niyam.*",
+   "start": 22.023,
+   "end": 23.039
+  },
+  {
+   "text": "Bahar ki hawa,",
+   "start": 23.039,
+   "end": 23.627
+  },
+  {
+   "text": "*das second* mein *khatam.*",
+   "start": 23.627,
+   "end": 24.697
+  },
+  {
+   "text": "Ye humein apne *naam se pehle* sikhate hain.",
+   "start": 24.697,
+   "end": 26.569
+  },
+  {
+   "text": "Koi *sawaal* nahi poochta.",
+   "start": 26.569,
+   "end": 27.892
+  },
+  {
+   "text": "Pichhle mahine",
+   "start": 27.892,
+   "end": 28.577
+  },
+  {
+   "text": "upar se seedhi pe kuch *gira.*",
+   "start": 28.577,
+   "end": 29.788
+  },
+  {
+   "text": "Seedha mere *joote* pe.",
+   "start": 29.788,
+   "end": 30.735
+  },
+  {
+   "text": "*Hara* tha.",
+   "start": 30.735,
+   "end": 31.157
+  },
+  {
+   "text": "*Zinda* tha.",
+   "start": 31.157,
+   "end": 31.631
+  },
+  {
+   "text": "Hamare yahan *titliyan* nahi hoti.",
+   "start": 31.631,
+   "end": 33.305
+  },
+  {
+   "text": "Toh main *roz* khidki dekhne laga.",
+   "start": 33.305,
+   "end": 34.568
+  },
+  {
+   "text": "Aur kuch *notice* kiya.",
+   "start": 34.568,
+   "end": 35.409
+  },
+  {
+   "text": "Ek *grey baadal,*",
+   "start": 35.409,
+   "end": 35.971
+  },
+  {
+   "text": "har *chaalees minute* mein",
+   "start": 35.971,
+   "end": 36.953
+  },
+  {
+   "text": "*wapas* aata hai.",
+   "start": 36.953,
+   "end": 37.561
+  },
+  {
+   "text": "*Same shape.*",
+   "start": 37.561,
+   "end": 38.028
+  },
+  {
+   "text": "*Same jagah.*",
+   "start": 38.028,
+   "end": 38.696
+  },
+  {
+   "text": "Toh ek raat *torch* li,",
+   "start": 38.696,
+   "end": 39.461
+  },
+  {
+   "text": "aur sabse *upar* tak chadh gaya.",
+   "start": 39.461,
+   "end": 40.857
+  },
+  {
+   "text": "Upar ek *darwaaza* tha.",
+   "start": 40.857,
+   "end": 41.778
+  },
+  {
+   "text": "Likha tha,",
+   "start": 41.778,
+   "end": 42.187
+  },
+  {
+   "text": "*mat kholna.*",
+   "start": 42.187,
+   "end": 42.698
+  },
+  {
+   "text": "*Kabhi nahi.*",
+   "start": 42.698,
+   "end": 43.21
+  },
+  {
+   "text": "*Sach mein.*",
+   "start": 43.21,
+   "end": 43.87
+  },
+  {
+   "text": "Darwaaze ke neeche se",
+   "start": 43.87,
+   "end": 44.784
+  },
+  {
+   "text": "kuch *ug* raha tha.",
+   "start": 44.784,
+   "end": 45.494
+  },
+  {
+   "text": "*Patla.*",
+   "start": 45.494,
+   "end": 45.799
+  },
+  {
+   "text": "*Hara.*",
+   "start": 45.799,
+   "end": 46.053
+  },
+  {
+   "text": "Hamare yahan *ghaas* nahi hoti.",
+   "start": 46.053,
+   "end": 47.322
+  },
+  {
+   "text": "Bas ghaas ka *poster* hai.",
+   "start": 47.322,
+   "end": 48.537
+  },
+  {
+   "text": "Maine *khol* diya.",
+   "start": 48.537,
+   "end": 49.261
+  },
+  {
+   "text": "*Roshni.*",
+   "start": 49.261,
+   "end": 49.623
+  },
+  {
+   "text": "*Hara hi hara.*",
+   "start": 49.623,
+   "end": 50.392
+  },
+  {
+   "text": "*Saans* roki.",
+   "start": 50.392,
+   "end": 51.138
+  },
+  {
+   "text": "*Aath…*",
+   "start": 51.138,
+   "end": 51.437
+  },
+  {
+   "text": "*Nau…*",
+   "start": 51.437,
+   "end": 51.661
+  },
+  {
+   "text": "*Das…*",
+   "start": 51.661,
+   "end": 51.885
+  },
+  {
+   "text": "*Gyaarah.*",
+   "start": 51.885,
+   "end": 52.782
+  },
+  {
+   "text": "Unhone humse *jhooth* bola tha.",
+   "start": 52.782,
+   "end": 54.116
+  },
+  {
+   "text": "Main *bhaaga,*",
+   "start": 54.116,
+   "end": 54.65
+  },
+  {
+   "text": "*hansa,*",
+   "start": 54.65,
+   "end": 54.917
+  },
+  {
+   "text": "ghaas mein *gira,*",
+   "start": 54.917,
+   "end": 55.611
+  },
+  {
+   "text": "aur *upar* dekha.",
+   "start": 55.611,
+   "end": 56.505
+  },
+  {
+   "text": "Aasmaan mein *seedhiyan* thi.",
+   "start": 56.505,
+   "end": 57.748
+  },
+  {
+   "text": "Meri poori duniya,",
+   "start": 57.748,
+   "end": 58.525
+  },
+  {
+   "text": "bas *ek manzil* thi.",
+   "start": 58.525,
+   "end": 59.502
+  },
+  {
+   "text": "Main *chadhta* gaya.",
+   "start": 59.502,
+   "end": 60.369
+  },
+  {
+   "text": "Ek aur darwaaza,",
+   "start": 60.369,
+   "end": 61.074
+  },
+  {
+   "text": "*samandar.*",
+   "start": 61.074,
+   "end": 61.562
+  },
+  {
+   "text": "Ek aur,",
+   "start": 61.562,
+   "end": 61.833
+  },
+  {
+   "text": "*shehar.*",
+   "start": 61.833,
+   "end": 62.213
+  },
+  {
+   "text": "Har darwaaza *alag.*",
+   "start": 62.213,
+   "end": 63.28
+  },
+  {
+   "text": "Phir ek din",
+   "start": 63.28,
+   "end": 63.736
+  },
+  {
+   "text": "kuch *sunai* diya.",
+   "start": 63.736,
+   "end": 64.445
+  },
+  {
+   "text": "Ek *phone.*",
+   "start": 64.445,
+   "end": 64.85
+  },
+  {
+   "text": "Ek *video.*",
+   "start": 64.85,
+   "end": 65.256
+  },
+  {
+   "text": "Aawaaz bilkul *mere jaisi.*",
+   "start": 65.256,
+   "end": 66.67
+  },
+  {
+   "text": "Is mohalle mein",
+   "start": 66.67,
+   "end": 67.241
+  },
+  {
+   "text": "aaj tak koi *bahar nahi gaya.*",
+   "start": 67.241,
+   "end": 68.252
+  },
+  {
+   "text": "Aaj raat koi",
+   "start": 68.252,
+   "end": 68.691
+  },
+  {
+   "text": "tumhare *farsh ke neeche* se",
+   "start": 68.691,
+   "end": 69.658
+  },
+  {
+   "text": "*khatkhataayega.*",
+   "start": 69.658,
+   "end": 70.317
+  },
+  {
+   "text": "*Please* khol dena.",
+   "start": 70.317,
+   "end": 70.976
+  },
+  {
+   "text": "Main bahut time se",
+   "start": 70.976,
+   "end": 71.635
+  },
+  {
+   "text": "*chadh raha hoon.*",
+   "start": 71.635,
+   "end": 72.25
+  }
+ ]
+}
