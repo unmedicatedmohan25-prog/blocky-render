@@ -1,0 +1,2205 @@
+{
+ "title": "PM mummy",
+ "logline": "What if my mummy became PM: WiFi off at 10, she bargains petrol down to 20, RBI is her steel dabba, a sweater law for 45-degree Rajasthan, a foreign guest fed till he faints, papa the opposition only says haan ji, and then the President turns out to be dadi.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 71,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#f4efe2",
+   "pants": "#f4efe2",
+   "odhni": "#ff7a1a"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "dadi": {
+   "preset": "dadi",
+   "skin": "#c99266"
+  },
+  "me": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#f2c14e",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36"
+  },
+  "sabzi": {
+   "preset": "lungi_uncle",
+   "skin": "#a8703f"
+  },
+  "rajbhai": {
+   "preset": "rajasthani",
+   "skin": "#a8703f",
+   "shirt": "#c0392b"
+  },
+  "guest": {
+   "preset": "boss",
+   "skin": "#f2cfb0",
+   "hair": "short",
+   "hairColor": "#e8c35a",
+   "shirt": "#2b3550",
+   "pants": "#2b3550"
+  }
+ },
+ "shots": [
+  {
+   "set": "lalqila71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "podium71",
+     "at": [
+      0,
+      12.0,
+      -3.1
+     ]
+    },
+    {
+     "type": "crowd",
+     "x0": -34,
+     "x1": 34,
+     "z0": 7,
+     "z1": 30,
+     "n": 260,
+     "face": [
+      0,
+      -4
+     ],
+     "seed": 71
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      12.0,
+      -4.4
+     ],
+     "face": 0,
+     "expr": "proud",
+     "hold": {
+      "type": "belan"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "wave",
+       "at": 0.3,
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       78.0
+      ],
+      "look": [
+       0,
+       15.0,
+       -6.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       6.5,
+       60.0
+      ],
+      "look": [
+       0,
+       15.0,
+       -6.0
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "inout"
+   },
+   "fx": [
+    {
+     "sfx": "crowd71",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Kya ho agar meri *mummy*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "lalqila71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "podium71",
+     "at": [
+      0,
+      12.0,
+      -3.1
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      12.0,
+      -4.4
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "hold": {
+      "type": "belan"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "point",
+       "at": "PM",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.8,
+       16.4,
+       12.5
+      ],
+      "look": [
+       0,
+       16.0,
+       -4.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.4,
+       16.3,
+       10.5
+      ],
+      "look": [
+       0,
+       16.0,
+       -4.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "PM MUMMY",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "PM",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "desh ki *PM* ban jaaye?"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "lalqila71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "podium71",
+     "at": [
+      0,
+      12.0,
+      -3.1
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      12.0,
+      -4.4
+     ],
+     "face": 0,
+     "expr": "angry",
+     "hold": {
+      "type": "belan"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "slam",
+       "at": "order",
+       "dur": 0.8,
+       "sfx": "impact"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       16.2,
+       7.6
+      ],
+      "look": [
+       0,
+       16.4,
+       -4.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.2,
+       16.2,
+       6.4
+      ],
+      "look": [
+       0,
+       16.4,
+       -4.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.08,
+     "at": "order",
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Pehla hi *order*…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "props": [
+    {
+     "type": "tower71",
+     "at": [
+      -9,
+      -2,
+      -40
+     ],
+     "h": 26,
+     "face": [
+      0,
+      20
+     ],
+     "anim": [
+      {
+       "do": "off",
+       "at": "band"
+      }
+     ]
+    },
+    {
+     "type": "tower71",
+     "at": [
+      7,
+      -2,
+      -48
+     ],
+     "h": 30,
+     "face": [
+      0,
+      20
+     ],
+     "anim": [
+      {
+       "do": "off",
+       "at": "band"
+      }
+     ]
+    },
+    {
+     "type": "tower71",
+     "at": [
+      -3,
+      -2,
+      -70
+     ],
+     "h": 36,
+     "face": [
+      0,
+      20
+     ],
+     "anim": [
+      {
+       "do": "off",
+       "at": "band"
+      }
+     ]
+    },
+    {
+     "type": "tower71",
+     "at": [
+      18,
+      -2,
+      -66
+     ],
+     "h": 34,
+     "face": [
+      0,
+      20
+     ],
+     "anim": [
+      {
+       "do": "off",
+       "at": "band"
+      }
+     ]
+    },
+    {
+     "type": "tower71",
+     "at": [
+      -22,
+      -2,
+      -60
+     ],
+     "h": 32,
+     "face": [
+      0,
+      20
+     ],
+     "anim": [
+      {
+       "do": "off",
+       "at": "band"
+      }
+     ]
+    },
+    {
+     "type": "wifisign",
+     "at": [
+      2.6,
+      7.6,
+      2.0
+     ],
+     "scale": 0.32,
+     "anim": [
+      {
+       "do": "drop",
+       "at": "band",
+       "dur": 0.6,
+       "to": 1
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      3.4
+     ],
+     "face": 0,
+     "expr": "happy",
+     "hold": {
+      "type": "phone"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "shock",
+       "at": "band"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.0,
+       3.6,
+       15.5
+      ],
+      "look": [
+       0.6,
+       7.5,
+       -30.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.0,
+       3.5,
+       14.0
+      ],
+      "look": [
+       0.6,
+       7.5,
+       -30.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "10 BAJE: WIFI BAND",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "band",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "wifioff",
+     "at": "band",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "raat *10 baje* ke baad,",
+    "poore desh ka *WiFi band.*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "stall71",
+     "at": [
+      0.6,
+      0,
+      0.6
+     ],
+     "text": "PYAAZ ₹5"
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -3.0,
+      0,
+      3.6
+     ],
+     "face": 55,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "look",
+       "at": 0,
+       "dur": 1.0
+      }
+     ]
+    },
+    "sabzi": {
+     "at": [
+      4.0,
+      0,
+      1.2
+     ],
+     "face": -50,
+     "expr": "smile"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       6.0,
+       19.0
+      ],
+      "look": [
+       -2.0,
+       3.4,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       5.7,
+       17.5
+      ],
+      "look": [
+       -2.0,
+       3.4,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "MEHNGAAI?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.05,
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Mehngaai?*",
+    "Mummy khud *mandi* gayi,"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "stall71",
+     "at": [
+      0.6,
+      0,
+      0.6
+     ],
+     "text": "PYAAZ ₹5"
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -3.0,
+      0,
+      3.6
+     ],
+     "face": 55,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.2
+      },
+      {
+       "do": "talk",
+       "at": 0.9,
+       "dur": 1.6
+      }
+     ]
+    },
+    "sabzi": {
+     "at": [
+      4.0,
+      0,
+      1.2
+     ],
+     "face": -50,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0.4,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       5.8,
+       21.0
+      ],
+      "look": [
+       0.9,
+       3.6,
+       2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.8,
+       5.7,
+       19.6
+      ],
+      "look": [
+       0.9,
+       3.6,
+       2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "sabzi",
+     "at": 0.6,
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": 0.2,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "sabzi wale se *mol-bhaav* kiya…"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "petrol71",
+     "at": [
+      -1.6,
+      0,
+      0.0
+     ],
+     "from": 105,
+     "anim": [
+      {
+       "do": "drop",
+       "at": "petrol",
+       "dur": 1.3,
+       "to": 20
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      1.6,
+      0,
+      2.6
+     ],
+     "face": -25,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "rupaye"
+      },
+      {
+       "do": "cheer",
+       "at": "rupaye",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.4,
+       17.0
+      ],
+      "look": [
+       0.0,
+       6.6,
+       0.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.5,
+       15.6
+      ],
+      "look": [
+       0.0,
+       6.8,
+       0.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "rupaye",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "PETROL ₹20",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "rupaye",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "aur *petrol* ho gaya *20 rupaye.*"
+   ],
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199"
+   }
+  },
+  {
+   "set": "kamra",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "dabba71",
+     "at": [
+      -1.2,
+      0,
+      0.6
+     ],
+     "s": 0.85,
+     "anim": [
+      {
+       "do": "open",
+       "at": "dabbe",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -1.2,
+      0,
+      -1.8
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       4.4,
+       8.0
+      ],
+      "look": [
+       -1.2,
+       2.4,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.7,
+       4.2,
+       7.0
+      ],
+      "look": [
+       -1.2,
+       2.4,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sparkle",
+     "at": "dabbe+.2",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "RBI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "dabbe",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Desh ka *saara paisa*…",
+    "ab mummy ke *steel ke dabbe* mein."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "lalqila71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "podium71",
+     "at": [
+      0,
+      12.0,
+      -3.1
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      12.0,
+      -4.4
+     ],
+     "face": 0,
+     "expr": "angry",
+     "hold": {
+      "type": "belan"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "point",
+       "at": "sweater",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.6,
+       16.4,
+       12.0
+      ],
+      "look": [
+       0,
+       16.0,
+       -4.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.2,
+       16.3,
+       10.2
+      ],
+      "look": [
+       0,
+       16.0,
+       -4.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "SWEATER COMPULSORY",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "sweater",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Phir naya *kaanoon*…",
+    "poore desh ko *sweater* pehenna padega."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "desert71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tempsign71",
+     "at": [
+      2.8,
+      0,
+      -0.4
+     ],
+     "yaw": -15,
+     "text": "45°C"
+    }
+   ],
+   "cast": {
+    "rajbhai": {
+     "at": [
+      -1.2,
+      0,
+      1.6
+     ],
+     "face": 15,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       4.8,
+       15.0
+      ],
+      "look": [
+       0.6,
+       4.2,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.7,
+       4.6,
+       13.6
+      ],
+      "look": [
+       0.6,
+       4.2,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "rajbhai",
+     "at": 0.2,
+     "dur": 2.4,
+     "gain": 0.6
+    },
+    {
+     "icon": "fire",
+     "on": "rajbhai",
+     "at": "degree",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*Rajasthan* mein bhi…",
+    "*45 degree* mein."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bhavan71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      0.4,
+      0,
+      5.6
+     ],
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "rotistack71",
+     "at": [
+      -0.4,
+      2.72,
+      5.4
+     ],
+     "n": 1
+    }
+   ],
+   "cast": {
+    "guest": {
+     "at": [
+      -0.6,
+      0,
+      3.6
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.2,
+       "dur": 1.4
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      3.6,
+      0,
+      4.2
+     ],
+     "face": -35,
+     "expr": "happy",
+     "hold": {
+      "type": "roti"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       5.6,
+       15.4
+      ],
+      "look": [
+       1.4,
+       3.6,
+       4.0
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       1.4,
+       5.5,
+       14.6
+      ],
+      "look": [
+       1.4,
+       3.6,
+       4.0
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "*Videsh* se mehmaan aaye…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bhavan71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      0.4,
+      0,
+      5.6
+     ],
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "rotistack71",
+     "at": [
+      -0.4,
+      2.72,
+      5.4
+     ],
+     "n": 2
+    }
+   ],
+   "cast": {
+    "guest": {
+     "at": [
+      -0.6,
+      0,
+      3.6
+     ],
+     "face": 0,
+     "expr": "smile"
+    },
+    "mummy": {
+     "at": [
+      3.6,
+      0,
+      4.2
+     ],
+     "face": -35,
+     "expr": "grin",
+     "hold": {
+      "type": "roti"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "point",
+       "at": "roti",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       5.6,
+       15.4
+      ],
+      "look": [
+       1.4,
+       3.6,
+       4.0
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       1.4,
+       5.5,
+       14.6
+      ],
+      "look": [
+       1.4,
+       3.6,
+       4.0
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "BAS EK AUR ROTI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "roti",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "mummy boli, bas *ek aur roti.*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bhavan71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      0.4,
+      0,
+      5.6
+     ],
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "rotistack71",
+     "at": [
+      -0.4,
+      2.72,
+      5.4
+     ],
+     "n": 3,
+     "anim": [
+      {
+       "do": "grow",
+       "at": 0.1,
+       "dur": 2.2,
+       "to": 18
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "guest": {
+     "at": [
+      -0.6,
+      0,
+      3.6
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0.4,
+       "dur": 3
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      3.6,
+      0,
+      4.2
+     ],
+     "face": -35,
+     "expr": "grin",
+     "hold": {
+      "type": "roti"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       5.4,
+       12.0
+      ],
+      "look": [
+       -0.5,
+       3.6,
+       4.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       5.3,
+       11.2
+      ],
+      "look": [
+       -0.5,
+       3.6,
+       4.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "guest",
+     "at": 0.5,
+     "dur": 1.5,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Ek aur… *ek aur*…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bhavan71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      0.4,
+      0,
+      5.6
+     ],
+     "color": "#f4f1ea"
+    },
+    {
+     "type": "rotistack71",
+     "at": [
+      -0.4,
+      2.72,
+      5.4
+     ],
+     "n": 18
+    }
+   ],
+   "cast": {
+    "guest": {
+     "at": [
+      -0.6,
+      0,
+      3.6
+     ],
+     "face": 0,
+     "expr": "dizzy",
+     "do": [
+      {
+       "do": "faint",
+       "at": "gir",
+       "dur": 1.4,
+       "sfx": "bodyfall71"
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      3.6,
+      0,
+      4.2
+     ],
+     "face": -35,
+     "expr": "shock",
+     "hold": {
+      "type": "roti"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -9.5,
+       5.6,
+       9.5
+      ],
+      "look": [
+       0.4,
+       2.6,
+       3.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -9.0,
+       5.4,
+       8.8
+      ],
+      "look": [
+       0.4,
+       2.4,
+       3.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": "gir+.6",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "mehmaan *gir gaye.*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "debate71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "ledwall71",
+     "at": [
+      0,
+      6.4,
+      -9.7
+     ]
+    },
+    {
+     "type": "podium71",
+     "at": [
+      -4.5,
+      0,
+      -1.0
+     ],
+     "text": "PM MUMMY"
+    },
+    {
+     "type": "podium71",
+     "at": [
+      4.5,
+      0,
+      -1.0
+     ],
+     "text": "VIPAKSH: PAPA",
+     "stripe": "#2b6cff",
+     "color": "#1d2a55"
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -4.5,
+      0,
+      -2.4
+     ],
+     "face": 15,
+     "expr": "smirk"
+    },
+    "papa": {
+     "at": [
+      4.5,
+      0,
+      -2.4
+     ],
+     "face": -15,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "wave",
+       "at": "opposition",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.2,
+       16.0
+      ],
+      "look": [
+       0,
+       4.6,
+       -3.0
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       14.6
+      ],
+      "look": [
+       0,
+       4.6,
+       -3.0
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "lines": [
+    "Aur *papa?*",
+    "Woh *opposition* ke neta bane…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "debate71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "ledwall71",
+     "at": [
+      0,
+      6.4,
+      -9.7
+     ]
+    },
+    {
+     "type": "podium71",
+     "at": [
+      -4.5,
+      0,
+      -1.0
+     ],
+     "text": "PM MUMMY"
+    },
+    {
+     "type": "podium71",
+     "at": [
+      4.5,
+      0,
+      -1.0
+     ],
+     "text": "VIPAKSH: PAPA",
+     "stripe": "#2b6cff",
+     "color": "#1d2a55"
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -4.5,
+      0,
+      -2.4
+     ],
+     "face": 15,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.0
+      },
+      {
+       "do": "talk",
+       "at": 0.8,
+       "dur": 2.0
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      4.5,
+      0,
+      -2.4
+     ],
+     "face": -15,
+     "expr": "nervous"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.8,
+       5.4,
+       6.6
+      ],
+      "look": [
+       -4.5,
+       4.4,
+       -2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.0,
+       5.4,
+       6.0
+      ],
+      "look": [
+       -4.5,
+       4.4,
+       -2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": 0.3,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "par har bahas mein ek hi jawaab…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "debate71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "ledwall71",
+     "at": [
+      0,
+      6.4,
+      -9.7
+     ]
+    },
+    {
+     "type": "podium71",
+     "at": [
+      -4.5,
+      0,
+      -1.0
+     ],
+     "text": "PM MUMMY"
+    },
+    {
+     "type": "podium71",
+     "at": [
+      4.5,
+      0,
+      -1.0
+     ],
+     "text": "VIPAKSH: PAPA",
+     "stripe": "#2b6cff",
+     "color": "#1d2a55"
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -4.5,
+      0,
+      -2.4
+     ],
+     "face": 15,
+     "expr": "angry"
+    },
+    "papa": {
+     "at": [
+      4.5,
+      0,
+      -2.4
+     ],
+     "face": -15,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "nod",
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.2,
+       5.2,
+       5.6
+      ],
+      "look": [
+       4.5,
+       4.4,
+       -2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.4,
+       5.2,
+       5.0
+      ],
+      "look": [
+       4.5,
+       4.4,
+       -2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "HAAN JI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.05,
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*'Haan ji.'*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "tv",
+     "at": [
+      5.6,
+      3.2,
+      1.4
+     ],
+     "yaw": -90
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "face": 90,
+     "expr": "happy",
+     "hold": {
+      "type": "cup"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.45
+      },
+      {
+       "expr": "shock",
+       "at": "pata"
+      }
+     ],
+     "spot": "sofa"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.8,
+       5.0,
+       2.6
+      ],
+      "look": [
+       -5.2,
+       3.4,
+       -0.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.4,
+       4.9,
+       2.2
+      ],
+      "look": [
+       -5.2,
+       3.4,
+       -0.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ding",
+     "at": "pata",
+     "gain": 0.5
+    },
+    {
+     "icon": "exclaim",
+     "on": "mummy",
+     "at": "pata",
+     "dur": 0.9,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Sab badhiya chal raha tha…",
+    "phir pata chala,"
+   ]
+  },
+  {
+   "set": "bhavan71",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      -6.4
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       14.0
+      ],
+      "look": [
+       0,
+       3.6,
+       -6.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.4,
+       4.0
+      ],
+      "look": [
+       0,
+       3.8,
+       -6.4
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "inout"
+   },
+   "fx": [
+    {
+     "sfx": "sting",
+     "at": "dadi",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "PRESIDENT: DADI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "dadi",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "desh ki *President*…",
+    "*dadi* hain."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bhavan71",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "order71",
+     "at": [
+      0,
+      2.74,
+      -3.3
+     ],
+     "anim": [
+      {
+       "do": "radd",
+       "at": "kaat+.25"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      -5.6
+     ],
+     "face": 0,
+     "expr": "angry",
+     "hold": {
+      "type": "stamp71"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "slam",
+       "at": "kaat",
+       "dur": 0.6,
+       "sfx": "stamp71"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.9,
+       7.0,
+       1.6
+      ],
+      "look": [
+       0,
+       2.8,
+       -3.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.8,
+       6.8,
+       1.0
+      ],
+      "look": [
+       0,
+       2.8,
+       -3.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": "kaat+.25",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Dadi ne mummy ka har kaanoon *kaat* diya…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bhavan71",
+   "mood": "vivid",
+   "props": [],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      -5.6
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 2.0
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      0,
+      0,
+      1.2
+     ],
+     "face": 180,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0.3,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.2,
+       5.0,
+       -5.6
+      ],
+      "look": [
+       0,
+       4.6,
+       1.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.8,
+       5.0,
+       -4.8
+      ],
+      "look": [
+       0,
+       4.7,
+       1.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.06,
+     "at": "WiFi",
+     "dur": 0.2,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*'Bahu, WiFi chalu karo.'*"
+   ],
+   "setOpts": {}
+  }
+ ]
+}

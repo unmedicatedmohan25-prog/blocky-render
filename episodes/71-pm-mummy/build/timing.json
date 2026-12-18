@@ -1,0 +1,151 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 34.135,
+ "lines": [
+  {
+   "text": "Kya ho agar meri *mummy*",
+   "start": 0.0,
+   "end": 1.079
+  },
+  {
+   "text": "desh ki *PM* ban jaaye?",
+   "start": 1.079,
+   "end": 2.389
+  },
+  {
+   "text": "Pehla hi *order*…",
+   "start": 2.389,
+   "end": 3.171
+  },
+  {
+   "text": "raat *10 baje* ke baad,",
+   "start": 3.171,
+   "end": 4.214
+  },
+  {
+   "text": "poore desh ka *WiFi band.*",
+   "start": 4.214,
+   "end": 5.818
+  },
+  {
+   "text": "*Mehngaai?*",
+   "start": 5.818,
+   "end": 6.277
+  },
+  {
+   "text": "Mummy khud *mandi* gayi,",
+   "start": 6.277,
+   "end": 7.31
+  },
+  {
+   "text": "sabzi wale se *mol-bhaav* kiya…",
+   "start": 7.31,
+   "end": 8.63
+  },
+  {
+   "text": "aur *petrol* ho gaya *20 rupaye.*",
+   "start": 8.63,
+   "end": 10.308
+  },
+  {
+   "text": "Desh ka *saara paisa*…",
+   "start": 10.308,
+   "end": 11.272
+  },
+  {
+   "text": "ab mummy ke *steel ke dabbe* mein.",
+   "start": 11.272,
+   "end": 13.138
+  },
+  {
+   "text": "Phir naya *kaanoon*…",
+   "start": 13.138,
+   "end": 14.028
+  },
+  {
+   "text": "poore desh ko *sweater* pehenna padega.",
+   "start": 14.028,
+   "end": 15.926
+  },
+  {
+   "text": "*Rajasthan* mein bhi…",
+   "start": 15.926,
+   "end": 16.876
+  },
+  {
+   "text": "*45 degree* mein.",
+   "start": 16.876,
+   "end": 17.947
+  },
+  {
+   "text": "*Videsh* se mehmaan aaye…",
+   "start": 17.947,
+   "end": 19.243
+  },
+  {
+   "text": "mummy boli, bas *ek aur roti.*",
+   "start": 19.243,
+   "end": 20.743
+  },
+  {
+   "text": "Ek aur… *ek aur*…",
+   "start": 20.743,
+   "end": 21.425
+  },
+  {
+   "text": "mehmaan *gir gaye.*",
+   "start": 21.425,
+   "end": 22.748
+  },
+  {
+   "text": "Aur *papa?*",
+   "start": 22.748,
+   "end": 23.157
+  },
+  {
+   "text": "Woh *opposition* ke neta bane…",
+   "start": 23.157,
+   "end": 24.502
+  },
+  {
+   "text": "par har bahas mein ek hi jawaab…",
+   "start": 24.502,
+   "end": 25.964
+  },
+  {
+   "text": "*'Haan ji.'*",
+   "start": 25.964,
+   "end": 26.79
+  },
+  {
+   "text": "Sab badhiya chal raha tha…",
+   "start": 26.79,
+   "end": 28.037
+  },
+  {
+   "text": "phir pata chala,",
+   "start": 28.037,
+   "end": 28.808
+  },
+  {
+   "text": "desh ki *President*…",
+   "start": 28.808,
+   "end": 29.699
+  },
+  {
+   "text": "*dadi* hain.",
+   "start": 29.699,
+   "end": 30.533
+  },
+  {
+   "text": "Dadi ne mummy ka har kaanoon *kaat* diya…",
+   "start": 30.533,
+   "end": 32.51
+  },
+  {
+   "text": "*'Bahu, WiFi chalu karo.'*",
+   "start": 32.51,
+   "end": 33.785
+  }
+ ]
+}

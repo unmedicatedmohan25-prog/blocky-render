@@ -72,6 +72,7 @@ import './props58.js';
 import './props59.js';
 import './props60.js';
 import './props70.js';
+import './props71.js';
 import './props61.js';
 import './props62.js';
 import './props63.js';
