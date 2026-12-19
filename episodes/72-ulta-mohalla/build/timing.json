@@ -1,0 +1,156 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 41.495,
+ "lines": [
+  {
+   "text": "Is mohalle mein log *muh se hagte* hain,",
+   "start": 0.0,
+   "end": 1.593
+  },
+  {
+   "text": "aur *gaand se khaate* hain.",
+   "start": 1.593,
+   "end": 3.158
+  },
+  {
+   "text": "Isliye jab *netaji bhaashan* dete hain,",
+   "start": 3.158,
+   "end": 4.598
+  },
+  {
+   "text": "poora mohalla *chhaata kholke* khada hota hai.",
+   "start": 4.598,
+   "end": 6.563
+  },
+  {
+   "text": "Yahan khaane pe *kursi nahi* hoti.",
+   "start": 6.563,
+   "end": 7.832
+  },
+  {
+   "text": "Sab apni *thaali pe baith* jaate hain.",
+   "start": 7.832,
+   "end": 9.442
+  },
+  {
+   "text": "Aur *toilet* dining table ke *beech* mein hota hai,",
+   "start": 9.442,
+   "end": 11.286
+  },
+  {
+   "text": "taaki poora parivaar saath baithke",
+   "start": 11.286,
+   "end": 12.742
+  },
+  {
+   "text": "*baatein* kar sake.",
+   "start": 12.742,
+   "end": 13.67
+  },
+  {
+   "text": "*Sharma aunty* itna bolti hain,",
+   "start": 13.67,
+   "end": 14.934
+  },
+  {
+   "text": "ki unke ghar ke bahar",
+   "start": 14.934,
+   "end": 15.829
+  },
+  {
+   "text": "*nagar nigam ki gaadi* roz khadi rehti hai.",
+   "start": 15.829,
+   "end": 17.819
+  },
+  {
+   "text": "Aur mummy jab bolti hain,",
+   "start": 17.819,
+   "end": 18.802
+  },
+  {
+   "text": "*mera muh mat khulwa…*",
+   "start": 18.802,
+   "end": 19.588
+  },
+  {
+   "text": "toh papa sach mein *bhaag* jaate hain.",
+   "start": 19.588,
+   "end": 21.363
+  },
+  {
+   "text": "Phir ek din hamari class mein",
+   "start": 21.363,
+   "end": 22.582
+  },
+  {
+   "text": "ek *naya ladka* aaya. *Bahar se.*",
+   "start": 22.582,
+   "end": 24.002
+  },
+  {
+   "text": "Lunch mein usne *tiffin* khola…",
+   "start": 24.002,
+   "end": 25.118
+  },
+  {
+   "text": "aur *muh se khaana* khaane laga.",
+   "start": 25.118,
+   "end": 26.48
+  },
+  {
+   "text": "Poori class *cheekh* padi.",
+   "start": 26.48,
+   "end": 27.554
+  },
+  {
+   "text": "Madam wahin *behosh.*",
+   "start": 27.554,
+   "end": 28.623
+  },
+  {
+   "text": "Koi uske paas nahi baitha.",
+   "start": 28.623,
+   "end": 29.781
+  },
+  {
+   "text": "Sab bole, *chhi,* kitna *ganda* hai.",
+   "start": 29.781,
+   "end": 31.297
+  },
+  {
+   "text": "Tabhi *principal sahab* use daantne aaye…",
+   "start": 31.297,
+   "end": 33.04
+  },
+  {
+   "text": "aur jaise hi *muh khola,*",
+   "start": 33.04,
+   "end": 34.191
+  },
+  {
+   "text": "Poori class ne *chhaate* khol liye.",
+   "start": 34.191,
+   "end": 35.633
+  },
+  {
+   "text": "Naya ladka *sir se paanv tak* bheeg gaya,",
+   "start": 35.633,
+   "end": 37.451
+  },
+  {
+   "text": "aur bola, *bhosdiwaalon,*",
+   "start": 37.451,
+   "end": 38.565
+  },
+  {
+   "text": "isiliye tumhare mohalle mein",
+   "start": 38.565,
+   "end": 40.031
+  },
+  {
+   "text": "*koi bahar ka nahi aata.*",
+   "start": 40.031,
+   "end": 41.145
+  }
+ ]
+}
