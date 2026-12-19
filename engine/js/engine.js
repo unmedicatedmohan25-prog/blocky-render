@@ -474,7 +474,12 @@ function applyMove(F, spec, u) {
   return F;
 }
 function cameraFor(sh, t) {
-  const spec = sh.cam; const u = inv(sh.start, sh.end, t);
+  const spec = sh.cam;
+  // ep48c: optional in-shot hard cuts: camera.cuts = [{at, raw|on/shot/..., in?}] — each cut is its own camera until the next one (default off)
+  if (spec.cuts?.length) { if (!spec._cuts) spec._cuts = spec.cuts.map(c => ({ ...c, _t: T(c.at, sh) })).sort((x, y) => x._t - y._t);
+    let i = -1; for (let j = 0; j < spec._cuts.length; j++) if (t >= spec._cuts[j]._t) i = j;
+    if (i >= 0) { const { at, _t, in: _in, ...cs } = spec._cuts[i]; const e = i + 1 < spec._cuts.length ? spec._cuts[i + 1]._t : sh.end; return cameraFor({ ...sh, cam: cs, start: _t, end: e }, t); } }
+  const u = inv(sh.start, sh.end, t);
   if (spec.raw) { const a = spec.raw.from, b = spec.raw.to || a; const k = (E[spec.ease || 'inout'])(u); const F = { pos: toV(a.pos).lerp(toV(b.pos), k), look: toV(a.look).lerp(toV(b.look), k), fov: lerp(a.fov || 50, b.fov || a.fov || 50, k), S: 6 }; return finishCam(F, sh, t, spec); }
   let F = applyMove(frameShot(spec, sh, t), spec, u);
   if (spec.whip) { const w = spec.whip, t0 = T(w.at, sh), dur = w.dur ?? .26; const B = applyMove(frameShot({ ...spec, ...w, on: w.to ?? w.on, move: w.move || 'push' }, sh, t), { ...spec, move: w.move || 'push' }, u); const k = E.inout(inv(t0, t0 + dur, t)); if (k > 0) { F.pos.lerp(B.pos, k); F.look.lerp(B.look, k); F.fov = lerp(F.fov, B.fov, k); F.fov *= 1 + .12 * Math.sin(k * Math.PI); } }
@@ -618,7 +623,8 @@ function frame(i) {
   const { sh } = stageFrame(t); // restore exact state for overlay projections
   ctx.filter = 'none';
   // transition in
-  const age = t - sh.start; const tin = typeof sh.in === 'string' ? { type: sh.in } : (sh.in || {});
+  let age = t - sh.start; let tin = typeof sh.in === 'string' ? { type: sh.in } : (sh.in || {});
+  if (sh.cam._cuts) { let cc = null; for (const x of sh.cam._cuts) if (t >= x._t) cc = x; if (cc && cc.in) { age = t - cc._t; tin = typeof cc.in === 'string' ? { type: cc.in } : cc.in; } }
   if (tin.type === 'zoom' && age < .18) { tctx.drawImage(out, 0, 0); const k = 1 - age / .18; for (let j = 1; j <= 5; j++) { const s = 1 + .05 * j * k; ctx.globalAlpha = .22 * k; ctx.drawImage(tmp, W / 2 - W * s / 2, H / 2 - H * s / 2, W * s, H * s); } ctx.globalAlpha = 1; }
   if (tin.type === 'whip' && age < .14) { tctx.drawImage(out, 0, 0); const k = 1 - age / .14; for (let j = 1; j <= 6; j++) { ctx.globalAlpha = .2 * k; ctx.drawImage(tmp, -j * 24 * k, 0); } ctx.globalAlpha = 1; }
   if (tin.type === 'glitch' && age < .16) { tctx.drawImage(out, 0, 0); const r = rng(Math.floor(t * 60)); for (let j = 0; j < 9; j++) { const y = r() * H, h = 10 + r() * 60, dx = (r() - .5) * 60; ctx.drawImage(tmp, 0, y, W, h, dx, y, W, h); } ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .35; ctx.drawImage(tmp, 8, 0); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }

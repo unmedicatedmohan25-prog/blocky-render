@@ -1,0 +1,466 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 94.831,
+ "lines": [
+  {
+   "text": "*Bittu* ke daant mein dard tha,",
+   "start": 0.0,
+   "end": 1.137
+  },
+  {
+   "text": "kyunki usne poore mohalle ki",
+   "start": 1.137,
+   "end": 2.323
+  },
+  {
+   "text": "*toffiyaan* churake kha li thi.",
+   "start": 2.323,
+   "end": 3.758
+  },
+  {
+   "text": "Doctor ne *X-ray* kiya aur bole,",
+   "start": 3.758,
+   "end": 4.967
+  },
+  {
+   "text": "daant mein toh koi",
+   "start": 4.967,
+   "end": 5.756
+  },
+  {
+   "text": "*keeda* nahi hai.",
+   "start": 5.756,
+   "end": 6.639
+  },
+  {
+   "text": "Phir X-ray thoda *neeche* gaya…",
+   "start": 6.639,
+   "end": 7.73
+  },
+  {
+   "text": "aur neeche…",
+   "start": 7.73,
+   "end": 8.157
+  },
+  {
+   "text": "aur *neeche.*",
+   "start": 8.157,
+   "end": 8.831
+  },
+  {
+   "text": "Doctor bole, madam,",
+   "start": 8.831,
+   "end": 9.539
+  },
+  {
+   "text": "keeda daant mein nahi,",
+   "start": 9.539,
+   "end": 10.388
+  },
+  {
+   "text": "iski *gaand* mein hai.",
+   "start": 10.388,
+   "end": 11.64
+  },
+  {
+   "text": "*Somvaar.*",
+   "start": 11.64,
+   "end": 12.037
+  },
+  {
+   "text": "Keede ne *shararat* wala button dabaya.",
+   "start": 12.037,
+   "end": 13.824
+  },
+  {
+   "text": "Bittu ne sote hue papa ki",
+   "start": 13.824,
+   "end": 14.875
+  },
+  {
+   "text": "*aadhi mooch* kaat di.",
+   "start": 14.875,
+   "end": 15.969
+  },
+  {
+   "text": "Papa aadhi mooch leke *office* gaye,",
+   "start": 15.969,
+   "end": 17.397
+  },
+  {
+   "text": "aur boss bola,",
+   "start": 17.397,
+   "end": 17.957
+  },
+  {
+   "text": "ye kaun sa *fashion* hai?",
+   "start": 17.957,
+   "end": 19.325
+  },
+  {
+   "text": "*Mangalvaar.*",
+   "start": 19.325,
+   "end": 19.857
+  },
+  {
+   "text": "Bittu ne *cheeni* ke dabbe mein",
+   "start": 19.857,
+   "end": 21.017
+  },
+  {
+   "text": "*namak* bhar diya.",
+   "start": 21.017,
+   "end": 21.894
+  },
+  {
+   "text": "Sharma ji ne *namkeen chai* pi,",
+   "start": 21.894,
+   "end": 23.087
+  },
+  {
+   "text": "muskuraaye, waah bhabhi ji bole,",
+   "start": 23.087,
+   "end": 24.436
+  },
+  {
+   "text": "aur bahar jaake *ulti* kar di.",
+   "start": 24.436,
+   "end": 26.079
+  },
+  {
+   "text": "*Budhvaar.*",
+   "start": 26.079,
+   "end": 26.495
+  },
+  {
+   "text": "Class mein sirf",
+   "start": 26.495,
+   "end": 27.095
+  },
+  {
+   "text": "*teen* bachche aaye the.",
+   "start": 27.095,
+   "end": 28.173
+  },
+  {
+   "text": "Bittu ne *baarah* alag awaazon mein",
+   "start": 28.173,
+   "end": 29.5
+  },
+  {
+   "text": "*present* bola.",
+   "start": 29.5,
+   "end": 30.269
+  },
+  {
+   "text": "Aur principal ne class ko",
+   "start": 30.269,
+   "end": 31.298
+  },
+  {
+   "text": "*sau percent attendance*",
+   "start": 31.298,
+   "end": 32.278
+  },
+  {
+   "text": "ka award de diya.",
+   "start": 32.278,
+   "end": 33.414
+  },
+  {
+   "text": "*Guruvaar.*",
+   "start": 33.414,
+   "end": 33.864
+  },
+  {
+   "text": "Keede ne *drama* wala button dabaya.",
+   "start": 33.864,
+   "end": 35.513
+  },
+  {
+   "text": "Bittu ne dadi ki *battisi* badal di,",
+   "start": 35.513,
+   "end": 36.999
+  },
+  {
+   "text": "*vampire* wale daanton se.",
+   "start": 36.999,
+   "end": 38.354
+  },
+  {
+   "text": "Satsang mein dadi *muskuraayi,*",
+   "start": 38.354,
+   "end": 39.486
+  },
+  {
+   "text": "aur aadhi aunties",
+   "start": 39.486,
+   "end": 40.165
+  },
+  {
+   "text": "*behosh* ho gayi.",
+   "start": 40.165,
+   "end": 41.204
+  },
+  {
+   "text": "*Shukravaar.*",
+   "start": 41.204,
+   "end": 41.807
+  },
+  {
+   "text": "Report card aaya.",
+   "start": 41.807,
+   "end": 42.629
+  },
+  {
+   "text": "Maths mein *chaar.*",
+   "start": 42.629,
+   "end": 43.651
+  },
+  {
+   "text": "Keede ne *jhooth* wala button dabaya,",
+   "start": 43.651,
+   "end": 45.075
+  },
+  {
+   "text": "aur chaar ke aage",
+   "start": 45.075,
+   "end": 45.762
+  },
+  {
+   "text": "*nau* lag gaya.",
+   "start": 45.762,
+   "end": 46.502
+  },
+  {
+   "text": "Papa ne poore mohalle mein",
+   "start": 46.502,
+   "end": 47.505
+  },
+  {
+   "text": "*laddoo* baant diye.",
+   "start": 47.505,
+   "end": 48.434
+  },
+  {
+   "text": "Phir teacher ka *phone* aaya,",
+   "start": 48.434,
+   "end": 49.453
+  },
+  {
+   "text": "aur papa ghar-ghar jaake",
+   "start": 49.453,
+   "end": 50.38
+  },
+  {
+   "text": "laddoo *wapas* maangne lage.",
+   "start": 50.38,
+   "end": 51.896
+  },
+  {
+   "text": "*Shanivaar.*",
+   "start": 51.896,
+   "end": 52.404
+  },
+  {
+   "text": "Bittu ne Gupta uncle ki ghanti",
+   "start": 52.404,
+   "end": 53.674
+  },
+  {
+   "text": "*chaalees* baar bajaayi aur bhaag gaya.",
+   "start": 53.674,
+   "end": 55.499
+  },
+  {
+   "text": "*Iktaalisvi* baar uncle",
+   "start": 55.499,
+   "end": 56.444
+  },
+  {
+   "text": "chappal leke darwaaze ke",
+   "start": 56.444,
+   "end": 57.489
+  },
+  {
+   "text": "peeche khade the.",
+   "start": 57.489,
+   "end": 58.435
+  },
+  {
+   "text": "Par is baar ghanti",
+   "start": 58.435,
+   "end": 59.043
+  },
+  {
+   "text": "*dadi* ne bajaayi thi.",
+   "start": 59.043,
+   "end": 59.932
+  },
+  {
+   "text": "Uncle ne chappal phenki,",
+   "start": 59.932,
+   "end": 61.145
+  },
+  {
+   "text": "aur dadi ne unhe *dho daala.*",
+   "start": 61.145,
+   "end": 62.479
+  },
+  {
+   "text": "*Bhosdike,* budhaape mein",
+   "start": 62.479,
+   "end": 63.692
+  },
+  {
+   "text": "*nishaana* lagaayega?",
+   "start": 63.692,
+   "end": 65.173
+  },
+  {
+   "text": "*Ravivaar.*",
+   "start": 65.173,
+   "end": 65.642
+  },
+  {
+   "text": "Bittu ne papa ke phone se",
+   "start": 65.642,
+   "end": 66.686
+  },
+  {
+   "text": "family group pe likha,",
+   "start": 66.686,
+   "end": 67.625
+  },
+  {
+   "text": "mera *promotion* ho gaya.",
+   "start": 67.625,
+   "end": 68.868
+  },
+  {
+   "text": "Shaam tak *saintaalees* rishtedaar",
+   "start": 68.868,
+   "end": 70.144
+  },
+  {
+   "text": "mithaai leke ghar pe khade the.",
+   "start": 70.144,
+   "end": 71.488
+  },
+  {
+   "text": "Aur papa ko sabke liye",
+   "start": 71.488,
+   "end": 72.518
+  },
+  {
+   "text": "*party* deni padi,",
+   "start": 72.518,
+   "end": 73.262
+  },
+  {
+   "text": "*loan* leke.",
+   "start": 73.262,
+   "end": 74.227
+  },
+  {
+   "text": "Doctor ne ek bada sa",
+   "start": 74.227,
+   "end": 75.074
+  },
+  {
+   "text": "*chimta* uthaaya.",
+   "start": 75.074,
+   "end": 76.016
+  },
+  {
+   "text": "Bittu *ulta* leta,",
+   "start": 76.016,
+   "end": 77.382
+  },
+  {
+   "text": "aur khiincho… khiincho…",
+   "start": 77.382,
+   "end": 79.378
+  },
+  {
+   "text": "*POP!*",
+   "start": 79.378,
+   "end": 79.893
+  },
+  {
+   "text": "Keeda *bahar.*",
+   "start": 79.893,
+   "end": 80.712
+  },
+  {
+   "text": "Agle din se Bittu",
+   "start": 80.712,
+   "end": 81.469
+  },
+  {
+   "text": "ekdum *sanskaari* ho gaya.",
+   "start": 81.469,
+   "end": 82.605
+  },
+  {
+   "text": "Time pe uthta, homework karta,",
+   "start": 82.605,
+   "end": 83.904
+  },
+  {
+   "text": "sabko *namaste.*",
+   "start": 83.904,
+   "end": 84.807
+  },
+  {
+   "text": "Aur poora ghar",
+   "start": 84.807,
+   "end": 85.292
+  },
+  {
+   "text": "*depression* mein chala gaya.",
+   "start": 85.292,
+   "end": 86.462
+  },
+  {
+   "text": "Papa bole, yaar,",
+   "start": 86.462,
+   "end": 87.098
+  },
+  {
+   "text": "koi *mazaa* hi nahi aa raha.",
+   "start": 87.098,
+   "end": 88.411
+  },
+  {
+   "text": "Sab bhaagkar phir",
+   "start": 88.411,
+   "end": 89.086
+  },
+  {
+   "text": "*doctor* ke paas gaye.",
+   "start": 89.086,
+   "end": 90.05
+  },
+  {
+   "text": "Par tab tak keeda",
+   "start": 90.05,
+   "end": 90.697
+  },
+  {
+   "text": "khud hi *wapas* kood chuka tha.",
+   "start": 90.697,
+   "end": 92.005
+  },
+  {
+   "text": "Aur Bittu ne doctor ki kursi ke neeche",
+   "start": 92.005,
+   "end": 93.51
+  },
+  {
+   "text": "*pataakha* laga diya tha.",
+   "start": 93.51,
+   "end": 94.481
+  }
+ ]
+}
