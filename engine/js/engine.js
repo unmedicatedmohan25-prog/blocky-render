@@ -81,6 +81,7 @@ import './props65.js';
 import './props66.js';
 import './props67.js';
 import './props72.js';
+import './props73.js';
 import './sets5.js';
 import './setsmc.js';
 import * as VX from './voxel.js';
@@ -290,7 +291,7 @@ function makePlans() {
         A.acts.push({ n, t0, dur: D(d, sh, t0, defDur), p: d, fade: d.fade ?? (['fall', 'faint', 'spin', 'jump'].includes(n) ? .02 : .12), hold: !!d.hold });
       }
       A.exprs.sort((x, y) => x.t - y.t);
-      if (a.hold) for (const h of [].concat(a.hold)) attachHeld(A, h);
+      if (a.hold) for (const h of [].concat(a.hold)) { attachHeld(A, h); if (h && h.anim && A.held) A.held._an = h.anim.map(q => ({ n: q.do, t0: T(q.at ?? 0, sh), dur: q.dur ?? .6, p: q })); }   // ep73: anims on held props
     }
     // extras
     sh.walkers = 0; sh.crowd = null;
@@ -590,7 +591,7 @@ function stageFrame(t) {
   for (const p of sh.props) { const tp = fzT(sh, t, p.spec.id); let pos = p.pos.clone(); if (p.mv) { const k = (p.spec.move.ease === 'out' ? E.out : E.inout)(inv(p.mv.t0, p.mv.t0 + p.mv.dur, tp)); pos.lerp(p.mv.to, k); } p.pr.obj.position.copy(pos); p.pr.obj.rotation.y = deg(p.yaw); p.pr.obj.visible = true; p.pr.update?.(tp, p.an, sh); }
   sh.set.update?.(fzT(sh, t, '_set'));
   if (PAINTS.length) applyPaints(sh, t);
-  for (const A of Object.values(sh.actors)) for (const H of A.helds || []) H.pr.update?.(t);
+  for (const A of Object.values(sh.actors)) for (const H of A.helds || []) H.pr.update?.(t, H.pr._an, sh);
   // 3D bulbs
   for (const f of sh.fx) if (f.bulb) { const key = sh.si + ':' + f.bulb + ':' + f._t; if (!bulbs.has(key)) { const b = makeProp('bulb'); scene.add(b.obj); bulbs.set(key, b); } const b = bulbs.get(key); const A = sh.actors[f.bulb]; if (!A) { warn(`bulb target ${f.bulb} missing`); continue; } const on = t >= f._t; b.obj.visible = on; if (on) { const hp = A.c.neck.localToWorld(V(0, 2.1, 0)); const k = inv(f._t, f._t + .45, t); b.obj.position.copy(hp); b.obj.position.y += .25 * Math.sin((t - f._t) * 9) * (1 - inv(f._t, f._t + .6, t)); b.obj.scale.setScalar(Math.max(.001, E.elastic(k) * .72)); b.obj.rotation.z = .25 * Math.sin((t - f._t) * 14) * (1 - inv(f._t, f._t + .6, t)); } }
   setMood(moodAt(sh, t), sh.set);

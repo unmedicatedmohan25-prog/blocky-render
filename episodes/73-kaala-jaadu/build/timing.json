@@ -1,0 +1,141 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 45.859,
+ "lines": [
+  {
+   "text": "Is mohalle mein *kaala jaadu* uspe nahi hota jispe karwao…",
+   "start": 0.0,
+   "end": 2.466
+  },
+  {
+   "text": "uspe hota hai jo *baba ko paise* deta hai.",
+   "start": 2.466,
+   "end": 4.632
+  },
+  {
+   "text": "Sharma aunty ne *bahu ke putle* mein sui chubhaayi…",
+   "start": 4.632,
+   "end": 6.531
+  },
+  {
+   "text": "aur *khud uchhal* padi.",
+   "start": 6.531,
+   "end": 7.586
+  },
+  {
+   "text": "Verma ji ne padosi ki *bhains* pe ghaas khaane ka jaadu karwaya…",
+   "start": 7.586,
+   "end": 10.003
+  },
+  {
+   "text": "aaj tak *Verma ji khud ghaas* charte hain.",
+   "start": 10.003,
+   "end": 11.799
+  },
+  {
+   "text": "*Bittu* ko *Pinky* se pyaar tha.",
+   "start": 11.799,
+   "end": 12.978
+  },
+  {
+   "text": "Par Pinky use *dekhti tak nahi* thi.",
+   "start": 12.978,
+   "end": 14.614
+  },
+  {
+   "text": "Toh Bittu ne *dimaag* lagaya. Pinky se bola,",
+   "start": 14.614,
+   "end": 16.24
+  },
+  {
+   "text": "baba ji *free* mein shaadi ki bhavishyavani karte hain,",
+   "start": 16.24,
+   "end": 18.345
+  },
+  {
+   "text": "bas *ikyaavan rupaye* dakshina.",
+   "start": 18.345,
+   "end": 19.789
+  },
+  {
+   "text": "Pinky ne *paise* diye…",
+   "start": 19.789,
+   "end": 20.634
+  },
+  {
+   "text": "aur baba ne *Pinky ka putla* bana diya.",
+   "start": 20.634,
+   "end": 22.418
+  },
+  {
+   "text": "Raat ko Bittu ne *putle ke kaan* mein bola,",
+   "start": 22.418,
+   "end": 24.243
+  },
+  {
+   "text": "kal subah tu jise *sabse pehle* dekhegi,",
+   "start": 24.243,
+   "end": 26.012
+  },
+  {
+   "text": "usi se tujhe *pyaar* ho jaayega.",
+   "start": 26.012,
+   "end": 27.638
+  },
+  {
+   "text": "Subah *saat baje* Bittu baal banake, *scent* lagake,",
+   "start": 27.638,
+   "end": 29.835
+  },
+  {
+   "text": "Pinky ke *darwaaze* ke saamne khada ho gaya.",
+   "start": 29.835,
+   "end": 32.007
+  },
+  {
+   "text": "Pinky ne *darwaaza* khola…",
+   "start": 32.007,
+   "end": 33.118
+  },
+  {
+   "text": "aur theek usi pal beech mein se",
+   "start": 33.118,
+   "end": 34.507
+  },
+  {
+   "text": "*Verma ji ghaas charte* hue nikal gaye.",
+   "start": 34.507,
+   "end": 36.429
+  },
+  {
+   "text": "Pinky ki aankhon mein *dil* aa gaye.",
+   "start": 36.429,
+   "end": 37.785
+  },
+  {
+   "text": "Usne Verma ji ke liye *ghaas ki maala* banaayi.",
+   "start": 37.785,
+   "end": 39.777
+  },
+  {
+   "text": "Ab Pinky roz Verma ji ke saath",
+   "start": 39.777,
+   "end": 41.006
+  },
+  {
+   "text": "*park mein ghaas charti* hai.",
+   "start": 41.006,
+   "end": 42.484
+  },
+  {
+   "text": "Bittu ghar pahuncha toh mummy boli,",
+   "start": 42.484,
+   "end": 43.876
+  },
+  {
+   "text": "*bhosdike,* ghaas khaane waale se *haar gaya?*",
+   "start": 43.876,
+   "end": 45.509
+  }
+ ]
+}

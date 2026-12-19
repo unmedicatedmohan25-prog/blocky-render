@@ -1,0 +1,1551 @@
+{
+ "title": "Kaala Jaadu",
+ "logline": "In this mohalla black magic hits whoever paid the baba; Bittu tricks Pinky into paying so he can make her love him.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 73,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "baba": {
+   "preset": "dad",
+   "skin": "#a86f44",
+   "shirt": "#2a1036",
+   "shirtDesign": "plain",
+   "pants": "#2a1036",
+   "hair": "short",
+   "hairColor": "#111111",
+   "beard": "#111111",
+   "mooch": "#111111"
+  },
+  "c1": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#16a3a3",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "sharma_aunty": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": "#1f6fbf",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "bahu": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#e8202a",
+   "pants": "#e8202a",
+   "odhni": "#ffd21f"
+  },
+  "verma": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#f2c230",
+   "shirtDesign": "plain",
+   "pants": "#5b4a3a",
+   "hair": "bald",
+   "beard": null,
+   "mooch": "#3a2a1a",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "bittu": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "hair": "spiky",
+   "hairColor": "#1b120c",
+   "shirt": "#1f6fbf",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "size": 0.92
+  },
+  "pinky": {
+   "preset": "girl",
+   "skin": "#e0a878",
+   "shirt": "#ff5fa2",
+   "shirtDesign": "heart",
+   "pants": "#ff5fa2",
+   "hair": "pony",
+   "hairColor": "#2a1a10",
+   "size": 0.88
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#1f8a5a",
+   "pants": "#1f8a5a",
+   "odhni": "#ffd21f"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "babashop73",
+     "at": [
+      0,
+      0,
+      -3.0
+     ]
+    },
+    {
+     "type": "putla73",
+     "at": [
+      0.6,
+      2.2,
+      -2.4
+     ],
+     "s": 1.9,
+     "shirt": "#16a3a3",
+     "pants": "#3a3d44",
+     "hair": "#1b120c",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "paise",
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "baba": {
+     "at": [
+      -1.6,
+      0,
+      -4.4
+     ],
+     "face": 0,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "point",
+       "at": "paise",
+       "dur": 1.2
+      }
+     ]
+    },
+    "c1": {
+     "at": [
+      3.6,
+      0,
+      0.8
+     ],
+     "face": -120,
+     "expr": "smirk",
+     "hold": {
+      "type": "note73"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 2.6
+      },
+      {
+       "expr": "shock",
+       "at": "deta"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.0,
+       3.9,
+       15.0
+      ],
+      "look": [
+       0.8,
+       3.3,
+       -2.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       1.0,
+       3.9,
+       13.6
+      ],
+      "look": [
+       0.8,
+       3.3,
+       -2.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "magic",
+     "at": "paise",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "JO PAISE DE, JAADU USPE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "deta",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Is mohalle mein *kaala jaadu* uspe nahi hota jispe karwao…",
+    "uspe hota hai jo *baba ko paise* deta hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [],
+   "cast": {
+    "sharma_aunty": {
+     "at": [
+      -2.4,
+      0,
+      1.8
+     ],
+     "face": 20,
+     "expr": "evil",
+     "hold": {
+      "type": "putla73",
+      "s": 0.9,
+      "pin": true,
+      "shirt": "#e8202a",
+      "pants": "#e8202a",
+      "hair": "#1b120c",
+      "odhni": "#ffd21f",
+      "anim": [
+       {
+        "do": "stab",
+        "at": "chubhaayi",
+        "dur": 0.35
+       }
+      ]
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "jump",
+       "at": "uchhal",
+       "dur": 0.8
+      },
+      {
+       "expr": "shock",
+       "at": "uchhal"
+      }
+     ]
+    },
+    "bahu": {
+     "at": [
+      2.4,
+      0,
+      1.4
+     ],
+     "face": -20,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "smirk",
+       "at": "uchhal"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.8,
+       17.0
+      ],
+      "look": [
+       0,
+       3.0,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       3.8,
+       15.6
+      ],
+      "look": [
+       0,
+       3.0,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "stab",
+     "at": "chubhaayi",
+     "gain": 0.55
+    },
+    {
+     "sfx": "yelp",
+     "at": "uchhal",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.06,
+     "at": "uchhal",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "icon": "anger",
+     "on": "sharma_aunty",
+     "at": "uchhal",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Sharma aunty ne *bahu ke putle* mein sui chubhaayi…",
+    "aur *khud uchhal* padi."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "bhains42",
+     "at": [
+      4.0,
+      0,
+      0.2
+     ],
+     "yaw": -60,
+     "glasses": true,
+     "akhbar": true,
+     "paper": "MOHALLA TIMES",
+     "anim": [
+      {
+       "do": "nod",
+       "at": "aaj",
+       "dur": 0.8
+      }
+     ]
+    },
+    {
+     "type": "ghaas42",
+     "at": [
+      -3.0,
+      0,
+      3.6
+     ],
+     "s": 1.3
+    }
+   ],
+   "cast": {
+    "verma": {
+     "at": [
+      -3.4,
+      0,
+      1.6
+     ],
+     "face": 20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 60,
+       "hold": true
+      },
+      {
+       "do": "eat",
+       "at": "khud",
+       "dur": 2.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       3.6,
+       19.0
+      ],
+      "look": [
+       -0.4,
+       2.6,
+       1.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       3.6,
+       17.6
+      ],
+      "look": [
+       -0.4,
+       2.6,
+       1.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "moo",
+     "at": "bhains",
+     "gain": 0.45
+    },
+    {
+     "sfx": "munch",
+     "at": "ghaas",
+     "gain": 0.55
+    },
+    {
+     "title": {
+      "text": "VERMA JI = BHAINS",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "aaj",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Verma ji ne padosi ki *bhains* pe ghaas khaane ka jaadu karwaya…",
+    "aaj tak *Verma ji khud ghaas* charte hain."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [],
+   "cast": {
+    "bittu": {
+     "at": [
+      -3.4,
+      0,
+      -0.6
+     ],
+     "face": 40,
+     "expr": "love",
+     "do": [
+      {
+       "do": "hum",
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "expr": "sad",
+       "at": "dekhti"
+      }
+     ]
+    },
+    "pinky": {
+     "at": [
+      7.5,
+      0,
+      3.0
+     ],
+     "face": -90,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        -9.5,
+        0,
+        3.0
+       ],
+       "at": 0.2,
+       "dur": 2.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.8,
+       17.0
+      ],
+      "look": [
+       -0.6,
+       3.0,
+       1.0
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       3.8,
+       15.8
+      ],
+      "look": [
+       -0.6,
+       3.0,
+       1.0
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "bittu",
+     "at": 0.1,
+     "dur": 1.6,
+     "gain": 0.6
+    },
+    {
+     "sfx": "swoosh",
+     "at": 0.25,
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "*Bittu* ko *Pinky* se pyaar tha.",
+    "Par Pinky use *dekhti tak nahi* thi."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "babashop73",
+     "at": [
+      10.0,
+      0,
+      -4.4
+     ]
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      -2.6,
+      0,
+      1.6
+     ],
+     "face": 60,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "think",
+       "at": 0,
+       "dur": 1.0
+      },
+      {
+       "do": "talk",
+       "at": "Pinky",
+       "dur": 3.2
+      },
+      {
+       "do": "point",
+       "at": "free",
+       "dur": 1.2
+      }
+     ]
+    },
+    "pinky": {
+     "at": [
+      2.2,
+      0,
+      1.6
+     ],
+     "face": -60,
+     "expr": "sus",
+     "do": [
+      {
+       "expr": "happy",
+       "at": "ikyaavan"
+      },
+      {
+       "do": "nod",
+       "at": "ikyaavan",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       3.9,
+       19.0
+      ],
+      "look": [
+       1.6,
+       3.0,
+       0.0
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       1.8,
+       3.9,
+       17.6
+      ],
+      "look": [
+       1.8,
+       3.0,
+       0.0
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "bulb",
+     "on": "bittu",
+     "at": "dimaag",
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "FREE*  (₹51 DAKSHINA)",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ikyaavan",
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Toh Bittu ne *dimaag* lagaya. Pinky se bola,",
+    "baba ji *free* mein shaadi ki bhavishyavani karte hain,",
+    "bas *ikyaavan rupaye* dakshina."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "babashop73",
+     "at": [
+      0,
+      0,
+      -3.0
+     ]
+    },
+    {
+     "type": "putla73",
+     "at": [
+      0.6,
+      2.2,
+      -2.4
+     ],
+     "s": 1.9,
+     "shirt": "#ff5fa2",
+     "pants": "#ff5fa2",
+     "hair": "#2a1a10",
+     "pony": true,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "putla",
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "baba": {
+     "at": [
+      -1.6,
+      0,
+      -4.4
+     ],
+     "face": 0,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "point",
+       "at": "putla",
+       "dur": 1.0
+      }
+     ]
+    },
+    "pinky": {
+     "at": [
+      3.4,
+      0,
+      0.8
+     ],
+     "face": -120,
+     "expr": "happy",
+     "hold": {
+      "type": "note73"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 1.4
+      }
+     ]
+    },
+    "bittu": {
+     "at": [
+      -5.6,
+      0,
+      2.4
+     ],
+     "face": 50,
+     "expr": "evil",
+     "do": [
+      {
+       "do": "laugh",
+       "at": "putla",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       3.9,
+       17.0
+      ],
+      "look": [
+       -0.6,
+       3.2,
+       -1.4
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       3.9,
+       15.6
+      ],
+      "look": [
+       -0.6,
+       3.2,
+       -1.4
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "magic",
+     "at": "putla",
+     "gain": 0.5
+    },
+    {
+     "icon": "dollar",
+     "on": "baba",
+     "at": "paise",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Pinky ne *paise* diye…",
+    "aur baba ne *Pinky ka putla* bana diya."
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "props": [],
+   "cast": {
+    "bittu": {
+     "at": [
+      0,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "evil",
+     "hold": {
+      "type": "putla73",
+      "s": 1.5,
+      "shirt": "#ff5fa2",
+      "pants": "#ff5fa2",
+      "hair": "#2a1a10",
+      "pony": true
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "talk",
+       "at": "kaan",
+       "dur": 4.0
+      },
+      {
+       "expr": "love",
+       "at": "pyaar"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       4.4,
+       12.0
+      ],
+      "look": [
+       0.4,
+       3.2,
+       1.5
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.8,
+       4.3,
+       11.0
+      ],
+      "look": [
+       0.4,
+       3.2,
+       1.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "PEHLA CHEHRA = PYAAR",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "pyaar",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Raat ko Bittu ne *putle ke kaan* mein bola,",
+    "kal subah tu jise *sabse pehle* dekhegi,",
+    "usi se tujhe *pyaar* ho jaayega."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "gali",
+   "mood": "morning",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [],
+   "cast": {
+    "bittu": {
+     "at": [
+      1.6,
+      0,
+      -2.6
+     ],
+     "face": -10,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "pose",
+       "at": "scent",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       4.0,
+       12.0
+      ],
+      "look": [
+       0.8,
+       3.6,
+       -3.4
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       1.2,
+       3.9,
+       10.6
+      ],
+      "look": [
+       0.8,
+       3.6,
+       -3.4
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "7:00 AM",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "saat",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "spray",
+     "at": "scent",
+     "gain": 0.5
+    },
+    {
+     "icon": "star",
+     "on": "bittu",
+     "at": "darwaaze",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Subah *saat baje* Bittu baal banake, *scent* lagake,",
+    "Pinky ke *darwaaze* ke saamne khada ho gaya."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "morning",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "ghaas42",
+     "at": [
+      -6.0,
+      0,
+      -2.0
+     ],
+     "s": 1.0
+    }
+   ],
+   "cast": {
+    "pinky": {
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "show",
+       "at": "darwaaza"
+      },
+      {
+       "expr": "surprised",
+       "at": "Verma"
+      },
+      {
+       "expr": "love",
+       "at": "nikal"
+      }
+     ],
+     "spot": "door5"
+    },
+    "bittu": {
+     "at": [
+      0.6,
+      0,
+      2.4
+     ],
+     "face": 180,
+     "expr": "cool",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "nikal"
+      }
+     ]
+    },
+    "verma": {
+     "at": [
+      -11.0,
+      0,
+      -2.0
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        11.0,
+        0,
+        -2.0
+       ],
+       "at": "beech",
+       "dur": 3.2
+      },
+      {
+       "do": "eat",
+       "at": "Verma",
+       "dur": 2.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       10.5,
+       6.0,
+       9.0
+      ],
+      "look": [
+       0,
+       3.2,
+       -2.4
+      ],
+      "fov": 58
+     },
+     "to": {
+      "pos": [
+       10.0,
+       5.9,
+       8.4
+      ],
+      "look": [
+       0,
+       3.2,
+       -2.4
+      ],
+      "fov": 58
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "door",
+     "at": "darwaaza",
+     "gain": 0.5
+    },
+    {
+     "sfx": "munch",
+     "at": "Verma",
+     "gain": 0.5
+    },
+    {
+     "icon": "heart",
+     "on": "pinky",
+     "at": "nikal",
+     "dur": 1.4,
+     "gain": 0.6
+    },
+    {
+     "sfx": "magic",
+     "at": "nikal",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Pinky ne *darwaaza* khola…",
+    "aur theek usi pal beech mein se",
+    "*Verma ji ghaas charte* hue nikal gaye."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "morning",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "grassmala73",
+     "on": "verma",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "maala",
+       "dur": 0.35
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "pinky": {
+     "at": [
+      -2.4,
+      0,
+      1.4
+     ],
+     "face": 50,
+     "expr": "love",
+     "do": [
+      {
+       "do": "openarms",
+       "at": "maala",
+       "dur": 1.2
+      }
+     ]
+    },
+    "verma": {
+     "at": [
+      2.2,
+      0,
+      1.4
+     ],
+     "face": -40,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 3.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       13.5
+      ],
+      "look": [
+       0,
+       3.8,
+       1.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.3,
+       12.6
+      ],
+      "look": [
+       0,
+       3.8,
+       1.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "pinky",
+     "at": "dil",
+     "dur": 1.6,
+     "gain": 0.6
+    },
+    {
+     "sfx": "popup",
+     "at": "maala",
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Pinky ki aankhon mein *dil* aa gaye.",
+    "Usne Verma ji ke liye *ghaas ki maala* banaayi."
+   ]
+  },
+  {
+   "set": "parkhill",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "bhains42",
+     "at": [
+      6.4,
+      0,
+      8.0
+     ],
+     "yaw": -110,
+     "anim": [
+      {
+       "do": "chew",
+       "at": 0,
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "type": "ghaas42",
+     "at": [
+      -2.2,
+      0,
+      11.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "ghaas42",
+     "at": [
+      2.2,
+      0,
+      11.6
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "grassmala73",
+     "on": "verma"
+    }
+   ],
+   "cast": {
+    "pinky": {
+     "at": [
+      -2.2,
+      0,
+      10.0
+     ],
+     "face": 20,
+     "expr": "love",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 60,
+       "hold": true
+      },
+      {
+       "do": "eat",
+       "at": "park",
+       "dur": 1.8
+      }
+     ]
+    },
+    "verma": {
+     "at": [
+      2.2,
+      0,
+      10.0
+     ],
+     "face": -20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "kneel",
+       "at": 0,
+       "dur": 60,
+       "hold": true
+      },
+      {
+       "do": "eat",
+       "at": 0.2,
+       "dur": 2.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       24.0
+      ],
+      "look": [
+       0,
+       2.2,
+       9.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       4.5,
+       22.8
+      ],
+      "look": [
+       0,
+       2.2,
+       9.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "pinky",
+     "at": 0.1,
+     "dur": 2.0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "munch",
+     "at": "park",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Ab Pinky roz Verma ji ke saath",
+    "*park mein ghaas charti* hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [],
+   "cast": {
+    "bittu": {
+     "at": [
+      5.6,
+      0,
+      2.6
+     ],
+     "face": -70,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        2.6,
+        0,
+        1.6
+       ],
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -2.2,
+      0,
+      1.2
+     ],
+     "face": 70,
+     "expr": "angry",
+     "do": [
+      {
+       "expr": "furious",
+       "at": "bhosdike"
+      },
+      {
+       "do": "point",
+       "at": "bhosdike",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       14.5
+      ],
+      "look": [
+       0.2,
+       3.6,
+       1.2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.3,
+       13.5
+      ],
+      "look": [
+       0.2,
+       3.6,
+       1.2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": "bhosdike",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Bittu ghar pahuncha toh mummy boli,",
+    "*bhosdike,* ghaas khaane waale se *haar gaya?*"
+   ]
+  }
+ ]
+}
