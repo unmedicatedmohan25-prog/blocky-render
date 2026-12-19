@@ -129,12 +129,18 @@ Object.assign(PROPS, {
     const g = new THREE.Group(); const target = new THREE.Color(BROWN); let saved = null;
     const drips = new THREE.Group(); g.add(drips);
     const dm = M(BROWN, { roughness: .25 });
-    for (const [x, y, z, s] of [[-.35, .95, .25, .3], [.3, .9, .3, .26], [0, 1.05, -.1, .34], [-.62, .2, .3, .22], [.6, .1, .32, .2]]) { const d = sph(s, dm, x, y, z, drips, 10); d.scale.y = 1.4; }
+    // v2 (ep72 fix 2026-12-20): small dribbles on top of the head + thin drips down the face (no big cap, no side 'ear' blobs).
+    for (const [x, y, z, s] of [[-.22, .74, .18, .12], [.2, .72, .24, .1], [.02, .78, -.12, .13], [.36, .66, -.05, .09]]) { const d = sph(s, dm, x, y, z, drips, 10); d.scale.y = .55; }
+    for (const [x, y, len] of [[-.3, .34, .36], [.33, .26, .44], [-.06, .5, .16]]) {
+      const z = Math.sqrt(.62 * .62 - x * x) + .005;   // sit ON the round face, not floating beside it
+      const d = sph(.05, dm, x, y, z, drips, 8); d.scale.set(1, len / .1, .6); sph(.062, dm, x, y - len / 2, z + .005, drips, 8); }
     return { obj: g, update(t, an, sh) {
       const A = sh?.actors?.[o.on]; if (!A) return;
       const a = (an || []).find(q => q.n === 'drench'); const k = a ? clamp01((t - a.t0) / (a.dur || .4)) : 0;
       if (!saved) { saved = []; A.c.root.traverse(m => { if (m.isMesh && m.material && m.material.color) { if (!m.userData.own72) { m.material = m.material.clone(); m.userData.own72 = 1; } saved.push([m.material, m.material.color.clone(), m.material.roughness]); } }); }
-      for (const [mat, c0, r0] of saved) { mat.color.copy(c0).lerp(target, k * (o.amount ?? .82)); if (mat.roughness != null) mat.roughness = r0 + (.25 - r0) * k; }
+      // v2: after the RGB lerp, pull the hue to brown so blue pants go dark brown (not maroon/purple).
+      const hsl = {}, th = {}; target.getHSL(th);
+      for (const [mat, c0, r0] of saved) { mat.color.copy(c0).lerp(target, k * (o.amount ?? .82)); mat.color.getHSL(hsl); mat.color.setHSL(hsl.h + (th.h - hsl.h) * k, hsl.s + (Math.max(hsl.s, .45) - hsl.s) * k * .6, hsl.l); if (mat.roughness != null) mat.roughness = r0 + (.25 - r0) * k; }
       const h = headObj(sh, o.on); drips.visible = k > .05;
       if (h) { h.updateMatrixWorld(true); const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(); h.matrixWorld.decompose(p, q, s); g.position.copy(toLocal(g, p)); g.quaternion.copy(q); g.scale.setScalar(s.y * k); }
     } };
