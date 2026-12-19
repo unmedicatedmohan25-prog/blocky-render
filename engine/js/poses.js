@@ -22,7 +22,7 @@ export const BASES = {
   walk: (t, ph, o = {}) => { const f = (o.cadence || 1.7), s = Math.sin((t * f + ph) * Math.PI * 2), a = o.amp || .62; return { lL: a * s, lR: -a * s, aL: [-a * .9 * s, 0, .06], aR: [a * .9 * s, 0, -.06], hipDY: .08 * Math.abs(Math.cos((t * f + ph) * Math.PI * 2)), up: [.05, .05 * s, 0] }; },
   run: (t, ph) => { const s = Math.sin((t * 2.8 + ph) * Math.PI * 2); return { lL: 1.0 * s, lR: -1.0 * s, aL: [-1.1 * s, 0, .1], aR: [1.1 * s, 0, -.1], hipDY: .18 * Math.abs(Math.cos((t * 2.8 + ph) * Math.PI * 2)), up: [.25, .08 * s, 0] }; },
   sit: (t, ph, o = {}) => ({ ...BASES.idle(t, ph), lL: -Math.PI / 2, lR: -Math.PI / 2, hipY: (o.seat ?? 1.35) + .5, up: [-(o.recline || 0) + .02 * Math.sin(t * 2.1 + ph), 0, 0] }),
-  lie: (t, ph, o = {}) => ({ body: [-Math.PI / 2, 0, 0], bodyY: (o.bed ?? 0) + .5, hipY: 0, up: [0, 0, 0], aL: [0, 0, .15], aR: [0, 0, -.15], neck: [.05 * Math.sin(t * .7 + ph), 0, 0], hipDY: 0 }),
+  lie: (t, ph, o = {}) => ({ body: [o.prone ? Math.PI / 2 : -Math.PI / 2, 0, 0], bodyY: (o.bed ?? 0) + .5, hipY: 0, up: [0, 0, 0], aL: [0, 0, .15], aR: [0, 0, -.15], neck: [.05 * Math.sin(t * .7 + ph), 0, 0], hipDY: 0 }),
   float: (t, ph) => ({ ...BASES.idle(t, ph), hipDY: .3 + .2 * Math.sin(t * 2 + ph) }),
 };
 // helpers

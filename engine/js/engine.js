@@ -257,7 +257,7 @@ function makePlans() {
       const c = castMember(name); const sp = typeof a.spot === 'string' ? spotOf(sh.set, a.spot) : null;
       const pos = a.at ? toV(a.at) : sp ? toV(sp.pos) : resolvePos(null, sh.set, V(0, 0, 6));
       const base = a.base || (sp?.seat != null ? 'sit' : sp?.bed != null ? 'lie' : 'idle');
-      sh.actors[name] = { c, a, pos, yaw: 0, base, baseOpts: { seat: a.seat ?? sp?.seat, bed: a.bed ?? sp?.bed, recline: a.recline ?? sp?.recline }, spotYaw: sp?.yaw, ph: (hash(name) % 1000) / 160 };
+      sh.actors[name] = { c, a, pos, yaw: 0, base, baseOpts: { seat: a.seat ?? sp?.seat, bed: a.bed ?? sp?.bed, recline: a.recline ?? sp?.recline, prone: a.prone }, spotYaw: sp?.yaw, ph: (hash(name) % 1000) / 160 };
     }
     // pass 2: facing + timeline
     for (const [name, A] of Object.entries(sh.actors)) {
@@ -281,7 +281,7 @@ function makePlans() {
           cur = to; curYaw = A.moves[A.moves.length - 1].endYaw; continue;
         }
         if (n === 'turn') { const y = faceYaw(d.to ?? d.face ?? 'front', cur, sh, curYaw); A.turns.push({ t0, t1: t0 + (d.dur ?? .3), from: curYaw, to: y }); curYaw = y; continue; }
-        if (['sit', 'stand', 'lie', 'idle', 'float'].includes(n)) { A.bases.push({ t: t0, b: n === 'stand' ? 'idle' : n, o: { seat: d.seat ?? A.baseOpts.seat, bed: d.bed ?? A.baseOpts.bed, recline: d.recline } }); continue; }
+        if (['sit', 'stand', 'lie', 'idle', 'float'].includes(n)) { A.bases.push({ t: t0, b: n === 'stand' ? 'idle' : n, o: { seat: d.seat ?? A.baseOpts.seat, bed: d.bed ?? A.baseOpts.bed, recline: d.recline, prone: d.prone ?? A.baseOpts.prone } }); continue; }
         if (n === 'appear' || n === 'vanish' || n === 'hide' || n === 'show') { A.vis.push({ t: t0, on: n === 'appear' || n === 'show', pop: n === 'appear' || n === 'vanish' }); continue; }
         if (n === 'expr') { A.exprs.push({ t: t0, e: d.face || d.expr || 'smile' }); continue; }
         if (n === 'size' || n === 'shrink' || n === 'grow') { A.sizes.push({ t0, dur: d.dur ?? .45, to: d.to ?? (n === 'shrink' ? .7 : 1), wob: d.wobble !== false }); if (d.sfx !== false) A.acts.push({ n: 'idle_sfx', t0, dur: .01, p: { sfx: d.sfx || (n === 'grow' ? 'boing' : 'shrink') }, fade: .01, hold: false, noPose: true }); continue; }
