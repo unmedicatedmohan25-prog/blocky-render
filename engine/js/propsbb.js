@@ -214,6 +214,16 @@ Object.assign(PROPS, {
     tag.m.position.set(.3 * S, 1.9 * S, .46 * S); tag.m.rotation.z = -.15; g.add(tag.m);
     return { obj: g, update() { tag.refresh(); } };
   },
+  // ep 74 v2: phone charger (white brick + 2 prongs + dangling cable), holdable, cartoon-big. o.s (1.5)
+  chargerbb(o = {}) {
+    const g = new THREE.Group(); const inner = new THREE.Group(); inner.scale.setScalar(o.s ?? 1.5); g.add(inner);
+    const W = M('#f6f6f2', { roughness: .4 });
+    box(.42, .52, .3, W, 0, 0, 0, inner); box(.3, .06, .2, M('#d8d8d2'), 0, .28, 0, inner);
+    for (const x of [-.09, .09]) box(.04, .2, .07, M('#c9ccd2', { metalness: .6, roughness: .3 }), x, .4, 0, inner);
+    let y = -.26; for (let i = 0; i < 6; i++) { const seg = cyl(.03, .03, .2, W, Math.sin(i * .9) * .08, y - .1, 0, inner, 8); seg.rotation.z = Math.cos(i * .9) * .35; y -= .19; }
+    box(.09, .16, .06, W, 0, y - .08, 0, inner);
+    return { obj: g, hold: { pos: [0, -.1, .45], rot: [0, 0, 0] } };
+  },
   dishstack(o = {}) {
     const g = new THREE.Group(); const n = o.n ?? 6;
     for (let i = 0; i < n; i++) { const p = cyl(.62, .5, .07, STEEL(), (i % 2 ? .03 : -.03), i * .085, 0, g, 24); p.castShadow = false; }

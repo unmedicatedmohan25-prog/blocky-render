@@ -663,7 +663,7 @@ for (const f of sh.fx) if (f.endcard) OV.drawEndCard(ctx, W2, H2, t, f._t, typeo
   if (tin.type === 'flash') OV.flash(ctx, W2, H2, 1 - clamp(age / .15));
   if (tin.type === 'fade') OV.flash(ctx, W2, H2, 1 - clamp(age / (tin.dur || .3)), '#000');
   const tout = typeof sh.out === 'string' ? { type: sh.out } : (sh.out || {}); if (tout.type === 'fade') OV.flash(ctx, W2, H2, clamp((t - (sh.end - (tout.dur || .3))) / (tout.dur || .3)), '#000');
-  for (const f of sh.fx) { if (f.flash && t >= f._t) OV.flash(ctx, W2, H2, 1 - clamp((t - f._t) / .15), f.color || '#ffffff'); if (f.fade && t >= f._t) OV.flash(ctx, W2, H2, f.fade === 'out' ? clamp((t - f._t) / (f.dur || .4)) : 1 - clamp((t - f._t) / (f.dur || .4)), '#000'); }
+  for (const f of sh.fx) { if (f.flash && t >= f._t) OV.flash(ctx, W2, H2, (f.alpha ?? 1) * (1 - clamp((t - f._t) / (f.fdur || .15))), f.color || '#ffffff'); if (f.fade && t >= f._t) OV.flash(ctx, W2, H2, f.fade === 'out' ? clamp((t - f._t) / (f.dur || .4)) : 1 - clamp((t - f._t) / (f.dur || .4)), '#000'); }
   if (style.progress) OV.progressBar(ctx, W2, H2, t / DURATION, style.highlight);
   if (style.progressTop) OV.progressTop(ctx, W2, H2, t / DURATION, typeof style.progressTop === 'object' ? style.progressTop : {});
   ctx.restore();

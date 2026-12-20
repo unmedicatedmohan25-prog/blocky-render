@@ -1,101 +1,106 @@
 {
  "source": "whisper word timestamps + pause detection (hand-mapped)",
- "total": 30.622,
+ "total": 27.736,
  "lines": [
   {
    "text": "Bigg Boss *chahte hain*…",
    "start": 0.0,
-   "end": 0.98
+   "end": 0.882
   },
   {
    "text": "aaj ghar mein koi *sharmaayega nahi.*",
-   "start": 0.98,
-   "end": 3.114
+   "start": 0.882,
+   "end": 2.653
   },
   {
    "text": "Tabhi *Love Didi* ki *re-entry* hui…",
-   "start": 3.114,
-   "end": 4.542
+   "start": 2.653,
+   "end": 3.954
   },
   {
    "text": "aur *Gamer Bhaiya* ka controller…",
-   "start": 4.542,
-   "end": 6.027
+   "start": 3.954,
+   "end": 5.308
   },
   {
    "text": "*gir gaya.*",
-   "start": 6.027,
-   "end": 7.184
+   "start": 5.308,
+   "end": 6.074
   },
   {
    "text": "Gamer Bhaiya…",
-   "start": 7.184,
-   "end": 7.899
+   "start": 6.074,
+   "end": 6.721
   },
   {
    "text": "aap *laal* kyun ho rahe hain?",
-   "start": 7.899,
-   "end": 9.665
+   "start": 6.721,
+   "end": 8.206
   },
   {
    "text": "Bhaiya bole, *garmi* lag rahi hai…",
-   "start": 9.665,
-   "end": 11.245
+   "start": 8.206,
+   "end": 9.633
   },
   {
    "text": "*December* mein.",
-   "start": 11.245,
-   "end": 12.466
+   "start": 9.633,
+   "end": 10.625
   },
   {
    "text": "*Confession room* mein bole…",
-   "start": 12.466,
-   "end": 13.663
+   "start": 10.625,
+   "end": 11.705
   },
   {
    "text": "woh toh bas meri *dost* hai.",
-   "start": 13.663,
-   "end": 15.156
+   "start": 11.705,
+   "end": 12.936
   },
   {
    "text": "Toh phir chehra *tamatar* kyun hai?",
-   "start": 15.156,
-   "end": 17.023
+   "start": 12.936,
+   "end": 14.476
   },
   {
    "text": "Udhar *Bittu*,",
-   "start": 17.023,
-   "end": 18.243
+   "start": 14.476,
+   "end": 15.582
   },
   {
    "text": "jo poore hafte *Didi ki burai* karta tha…",
-   "start": 18.243,
-   "end": 22.176
+   "start": 15.582,
+   "end": 19.11
   },
   {
    "text": "*Kaan pakad* ke *sorry* bolne laga.",
-   "start": 22.176,
-   "end": 24.195
+   "start": 19.11,
+   "end": 20.751
   },
   {
-   "text": "Par *asli twist*…",
-   "start": 24.195,
-   "end": 24.928
+   "text": "Par do second baad *Didi phir chali gayi*…",
+   "start": 20.751,
+   "end": 22.285
   },
   {
-   "text": "Didi ko wapas *mummy* ne bulaya tha…",
-   "start": 24.928,
-   "end": 26.578
+   "text": "woh toh bas apna *charger* lene aayi thi.",
+   "start": 22.285,
+   "end": 24.12
   },
   {
-   "text": "kyunki *bartan* koi nahi dho raha tha.",
-   "start": 26.578,
-   "end": 28.911
+   "text": "Aur Bhaiya ka controller…",
+   "start": 24.12,
+   "end": 25.189
+  },
+  {
+   "text": "*phir gir gaya.*",
+   "start": 25.189,
+   "end": 26.15
   },
   {
    "text": "Isliye Bigg Boss *chahte hain*—",
-   "start": 28.911,
-   "end": 30.272
+   "start": 26.15,
+   "end": 27.386
   }
  ]
 }

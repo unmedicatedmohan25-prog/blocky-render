@@ -1,6 +1,6 @@
 {
  "title": "Ghar Ka Bigg Boss: Love Didi ki re-entry",
- "logline": "The voice bans blushing; Love Didi re-enters from nani's, Gamer Bhaiya drops his controller and goes red, lies in the bathroom confession room, Bittu holds his ears and says sorry, and the twist: mummy called Didi back because nobody was washing the dishes. Loop ending.",
+ "logline": "The voice bans blushing; Love Didi re-enters, Gamer Bhaiya drops his controller and goes red, lies in the bathroom confession room, Bittu holds his ears and says sorry; twist: two seconds later Didi leaves again, she only came back for her charger, and the controller falls again. Loop ending.",
  "region": "india",
  "fps": 30,
  "width": 720,
@@ -46,13 +46,6 @@
    "pants": "#2a2d36",
    "hair": "spiky",
    "hairColor": "#1b120c"
-  },
-  "mummy": {
-   "preset": "aunty",
-   "skin": "#c58c5c",
-   "shirt": "#f4efe2",
-   "pants": "#f4efe2",
-   "odhni": "#ff7a1a"
   }
  },
  "shots": [
@@ -131,8 +124,8 @@
        0,
        -3.0
       ],
-      "at": 0.15,
-      "dur": 1.9,
+      "at": 0.1,
+      "dur": 1.6,
       "ease": "inout"
      }
     }
@@ -154,8 +147,8 @@
         0,
         -3.2
        ],
-       "at": 0.15,
-       "dur": 1.9
+       "at": 0.1,
+       "dur": 1.6
       }
      ]
     }
@@ -164,29 +157,29 @@
     "raw": {
      "from": {
       "pos": [
-       11.4,
-       3.2,
-       9.5
+       11.0,
+       3.8,
+       12.6
       ],
       "look": [
        10.2,
-       3.6,
-       -5.0
+       3.4,
+       -4.6
       ],
-      "fov": 48
+      "fov": 58
      },
      "to": {
       "pos": [
-       11.2,
-       3.4,
-       8.2
+       10.9,
+       3.7,
+       11.6
       ],
       "look": [
        10.1,
-       3.6,
+       3.4,
        -4.0
       ],
-      "fov": 48
+      "fov": 58
      }
     },
     "ease": "inout"
@@ -217,8 +210,8 @@
       "fx": 0.5,
       "fy": 0.565
      },
-     "at": 0.25,
-     "dur": 1.6,
+     "at": 0.2,
+     "dur": 1.5,
      "sfx": "popup",
      "gain": 0.5
     }
@@ -254,7 +247,7 @@
       },
       {
        "expr": "blush",
-       "at": 0.45
+       "at": 0.35
       }
      ],
      "spot": "sofa"
@@ -264,29 +257,29 @@
     "raw": {
      "from": {
       "pos": [
-       1.4,
-       4.6,
-       0.8
+       5.2,
+       4.9,
+       -0.4
       ],
       "look": [
        -5.2,
-       3.6,
-       -0.5
+       3.3,
+       -0.6
       ],
-      "fov": 48
+      "fov": 66
      },
      "to": {
       "pos": [
-       0.6,
-       4.5,
-       0.6
+       4.4,
+       4.85,
+       -0.4
       ],
       "look": [
        -5.2,
-       3.6,
-       -0.5
+       3.3,
+       -0.6
       ],
-      "fov": 48
+      "fov": 66
      }
     },
     "ease": "out"
@@ -302,16 +295,16 @@
       "fx": 0.5,
       "fy": 0.565
      },
-     "at": 0.1,
-     "dur": 1.4,
+     "at": 0.05,
+     "dur": 1.3,
      "sfx": "popup",
      "gain": 0.5
     },
     {
      "icon": "exclaim",
      "on": "me",
-     "at": 0.1,
-     "dur": 0.7,
+     "at": 0.05,
+     "dur": 0.6,
      "gain": 0.6
     }
    ],
@@ -339,7 +332,7 @@
       {
        "do": "fall",
        "at": 0,
-       "dur": 0.7
+       "dur": 0.6
       }
      ]
     }
@@ -348,26 +341,26 @@
     "raw": {
      "from": {
       "pos": [
-       0.6,
-       1.5,
-       6.0
+       0.8,
+       2.3,
+       7.6
       ],
       "look": [
        -1.0,
-       0.8,
+       0.9,
        2.4
       ],
       "fov": 46
      },
      "to": {
       "pos": [
-       0.4,
-       1.4,
-       5.5
+       0.6,
+       2.1,
+       7.0
       ],
       "look": [
        -1.0,
-       0.7,
+       0.8,
        2.4
       ],
       "fov": 46
@@ -377,7 +370,7 @@
    "fx": [
     {
      "sfx": "controllerdrop",
-     "at": 0.42,
+     "at": 0.36,
      "gain": 0.9
     }
    ],
@@ -399,11 +392,12 @@
       8.15,
       -6.6
      ],
+     "power": 8,
      "anim": [
       {
        "do": "on",
        "at": 0,
-       "dur": 2.4
+       "dur": 1.9
       }
      ]
     }
@@ -429,8 +423,8 @@
       },
       {
        "do": "tremble",
-       "at": 0.3,
-       "dur": 2
+       "at": 0.2,
+       "dur": 1.7
       }
      ],
      "spot": "sofa"
@@ -449,29 +443,29 @@
     "raw": {
      "from": {
       "pos": [
-       3.4,
-       6.6,
-       12.8
+       3.6,
+       6.8,
+       14.6
       ],
       "look": [
        -2.2,
-       3.2,
+       3.0,
        -1.0
       ],
-      "fov": 52
+      "fov": 60
      },
      "to": {
       "pos": [
-       3.0,
-       6.4,
-       12.0
+       3.2,
+       6.6,
+       13.8
       ],
       "look": [
        -2.2,
-       3.2,
+       3.0,
        -1.0
       ],
-      "fov": 52
+      "fov": 60
      }
     }
    },
@@ -480,40 +474,30 @@
      "flash": true,
      "at": 0,
      "color": "#ff1a1a",
+     "alpha": 0.3,
+     "fdur": 0.3,
      "sfx": "buzzer",
-     "gain": 0.8
+     "gain": 0.65
     },
     {
      "sfx": "redalert",
      "at": 0.05,
-     "gain": 0.45
+     "gain": 0.3
     },
     {
      "flash": true,
-     "at": 0.5,
+     "at": 0.9,
      "color": "#ff1a1a",
+     "alpha": 0.3,
+     "fdur": 0.3,
      "sfx": false,
-     "gain": 0.8
-    },
-    {
-     "flash": true,
-     "at": 1.0,
-     "color": "#ff1a1a",
-     "sfx": false,
-     "gain": 0.8
-    },
-    {
-     "flash": true,
-     "at": 1.5,
-     "color": "#ff1a1a",
-     "sfx": false,
-     "gain": 0.8
+     "gain": 0.7
     },
     {
      "icon": "sweat",
      "on": "me",
-     "at": 0.6,
-     "dur": 1.4,
+     "at": 0.5,
+     "dur": 1.3,
      "gain": 0.6
     }
    ],
@@ -541,8 +525,8 @@
       },
       {
        "do": "wave",
-       "at": 0.2,
-       "dur": 1.6
+       "at": 0.1,
+       "dur": 1.8
       }
      ],
      "spot": "sofa"
@@ -552,29 +536,29 @@
     "raw": {
      "from": {
       "pos": [
-       1.6,
-       4.5,
-       0.6
+       5.0,
+       4.9,
+       -0.4
       ],
       "look": [
        -5.2,
-       3.5,
-       -0.5
+       3.3,
+       -0.6
       ],
-      "fov": 46
+      "fov": 66
      },
      "to": {
       "pos": [
-       1.1,
        4.4,
-       0.4
+       4.85,
+       -0.4
       ],
       "look": [
        -5.2,
-       3.5,
-       -0.5
+       3.3,
+       -0.6
       ],
-      "fov": 46
+      "fov": 66
      }
     }
    },
@@ -582,7 +566,7 @@
     {
      "icon": "sweat",
      "on": "me",
-     "at": 0.2,
+     "at": 0.1,
      "dur": 1.6,
      "gain": 0.6
     },
@@ -595,7 +579,7 @@
       "size": 56
      },
      "at": "December",
-     "dur": 1.1,
+     "dur": 1.0,
      "sfx": "popup",
      "gain": 0.7
     }
@@ -621,8 +605,8 @@
       },
       {
        "do": "talk",
-       "at": 0.2,
-       "dur": 2.0
+       "at": 0.1,
+       "dur": 1.9
       },
       {
        "expr": "blushsmile",
@@ -637,28 +621,28 @@
      "from": {
       "pos": [
        0.5,
-       4.0,
-       10.4
+       4.4,
+       11.6
       ],
       "look": [
        0,
-       3.6,
+       3.2,
        0
       ],
-      "fov": 48
+      "fov": 64
      },
      "to": {
       "pos": [
        0.4,
-       3.9,
-       9.4
+       4.3,
+       10.8
       ],
       "look": [
        0,
-       3.6,
+       3.2,
        0
       ],
-      "fov": 48
+      "fov": 64
      }
     }
    },
@@ -691,8 +675,8 @@
       },
       {
        "do": "tremble",
-       "at": 0.2,
-       "dur": 1.5
+       "at": 0.1,
+       "dur": 1.2
       }
      ],
      "spot": "seat"
@@ -703,28 +687,28 @@
      "from": {
       "pos": [
        0.3,
-       3.9,
-       8.2
+       4.2,
+       11.0
       ],
       "look": [
        0,
-       3.6,
+       3.3,
        0
       ],
-      "fov": 46
+      "fov": 60
      },
      "to": {
       "pos": [
        0.2,
-       3.85,
-       5.6
+       4.0,
+       8.4
       ],
       "look": [
        0,
-       3.7,
+       3.5,
        0
       ],
-      "fov": 46
+      "fov": 60
      }
     },
     "ease": "out"
@@ -734,15 +718,10 @@
      "flash": true,
      "at": "tamatar",
      "color": "#ff1a1a",
+     "alpha": 0.3,
+     "fdur": 0.3,
      "sfx": "buzzer",
-     "gain": 0.7
-    },
-    {
-     "flash": true,
-     "at": "tamatar+.45",
-     "color": "#ff1a1a",
-     "sfx": false,
-     "gain": 0.8
+     "gain": 0.6
     },
     {
      "title": {
@@ -779,7 +758,7 @@
      "do": [
       {
        "expr": "scared",
-       "at": 0.5
+       "at": 0.4
       }
      ]
     }
@@ -788,29 +767,29 @@
     "raw": {
      "from": {
       "pos": [
-       4.4,
-       4.6,
-       9.8
+       4.8,
+       4.7,
+       13.4
       ],
       "look": [
        3.0,
-       3.7,
+       3.4,
        0.4
       ],
-      "fov": 48
+      "fov": 60
      },
      "to": {
       "pos": [
-       4.2,
-       4.5,
-       9.0
+       4.6,
+       4.6,
+       12.8
       ],
       "look": [
        3.0,
-       3.7,
+       3.4,
        0.4
       ],
-      "fov": 48
+      "fov": 60
      }
     }
    },
@@ -826,15 +805,15 @@
       "fy": 0.565
      },
      "at": 0.05,
-     "dur": 1.3,
+     "dur": 1.2,
      "sfx": "popup",
      "gain": 0.5
     },
     {
      "icon": "exclaim",
      "on": "bittu",
-     "at": 0.15,
-     "dur": 0.7,
+     "at": 0.1,
+     "dur": 0.6,
      "gain": 0.6
     }
    ],
@@ -850,6 +829,11 @@
    },
    "cast": {
     "me": {
+     "at": [
+      -5.2,
+      0,
+      -1.5
+     ],
      "face": 90,
      "expr": "sus",
      "hold": {
@@ -867,10 +851,14 @@
        "dur": 60,
        "seat": 1.45
       }
-     ],
-     "spot": "sofa"
+     ]
     },
     "bittu": {
+     "at": [
+      -5.2,
+      0,
+      2.5
+     ],
      "face": 90,
      "expr": "smirk",
      "do": [
@@ -882,40 +870,39 @@
       },
       {
        "do": "talk",
-       "at": 0.2,
-       "dur": 3.4
+       "at": 0.1,
+       "dur": 3.2
       }
-     ],
-     "spot": "sofa2"
+     ]
     }
    },
    "camera": {
     "raw": {
      "from": {
       "pos": [
-       2.0,
-       4.6,
-       2.4
+       9.6,
+       6.6,
+       0.5
       ],
       "look": [
        -5.2,
-       3.6,
-       0.4
+       3.0,
+       0.5
       ],
-      "fov": 50
+      "fov": 58
      },
      "to": {
       "pos": [
-       1.6,
-       4.5,
-       2.2
+       9.0,
+       6.5,
+       0.5
       ],
       "look": [
        -5.2,
-       3.6,
-       0.4
+       3.0,
+       0.5
       ],
-      "fov": 50
+      "fov": 58
      }
     }
    },
@@ -929,14 +916,14 @@
       "size": 56
      },
      "at": 0.05,
-     "dur": 1.2,
+     "dur": 1.1,
      "sfx": "popup",
      "gain": 0.7
     },
     {
      "icon": "dots",
      "on": "bittu",
-     "at": 0.5,
+     "at": 0.4,
      "dur": 2.4,
      "gain": 0.6
     }
@@ -981,28 +968,28 @@
      "from": {
       "pos": [
        0.0,
-       4.6,
-       15.6
+       4.8,
+       15.8
       ],
       "look": [
        0.0,
-       3.3,
+       3.2,
        0.6
       ],
-      "fov": 50
+      "fov": 60
      },
      "to": {
       "pos": [
        0.0,
-       4.5,
-       14.8
+       4.7,
+       15.2
       ],
       "look": [
        0.0,
-       3.3,
+       3.2,
        0.6
       ],
-      "fov": 50
+      "fov": 60
      }
     }
    },
@@ -1016,7 +1003,7 @@
       "size": 56
      },
      "at": "sorry",
-     "dur": 1.1,
+     "dur": 1.0,
      "sfx": "popup",
      "gain": 0.7
     }
@@ -1031,35 +1018,44 @@
    "setOpts": {},
    "props": [
     {
-     "type": "bbalert",
+     "type": "suitcasebb",
      "at": [
+      11.2,
       0,
-      8.15,
-      -6.6
+      -2.4
      ],
-     "anim": [
-      {
-       "do": "on",
-       "at": 0,
-       "dur": 1.0
-      }
-     ]
+     "s": 0.95,
+     "move": {
+      "to": [
+       11.6,
+       0,
+       -6.0
+      ],
+      "at": 0.1,
+      "dur": 1.7,
+      "ease": "inout"
+     }
     }
    ],
    "cast": {
-    "mummy": {
+    "didi": {
      "at": [
-      0.4,
+      9.8,
       0,
-      -1.6
+      -2.0
      ],
-     "face": 0,
-     "expr": "smirk",
+     "face": 180,
+     "expr": "cool",
      "do": [
       {
-       "do": "point",
-       "at": 0.3,
-       "dur": 1.0
+       "do": "walk",
+       "to": [
+        10.2,
+        0,
+        -6.2
+       ],
+       "at": 0.1,
+       "dur": 1.7
       }
      ]
     }
@@ -1068,168 +1064,72 @@
     "raw": {
      "from": {
       "pos": [
-       0.4,
-       4.6,
-       9.4
+       10.6,
+       4.2,
+       11.8
       ],
       "look": [
-       0.4,
-       3.8,
-       -1.6
+       10.2,
+       3.3,
+       -4.0
       ],
-      "fov": 48
+      "fov": 58
      },
      "to": {
       "pos": [
-       0.4,
-       4.5,
-       7.6
+       10.5,
+       4.2,
+       11.2
       ],
       "look": [
-       0.4,
-       3.8,
-       -1.6
+       10.2,
+       3.3,
+       -4.4
       ],
-      "fov": 48
+      "fov": 58
      }
-    },
-    "ease": "out"
+    }
    },
    "fx": [
     {
-     "sfx": "dhoom",
+     "sfx": "whoosh",
      "at": 0,
-     "gain": 0.9
+     "gain": 0.6
+    },
+    {
+     "sfx": "suitcase",
+     "at": 0.15,
+     "gain": 0.35
     },
     {
      "title": {
-      "text": "ASLI BIGG BOSS: MUMMY",
+      "text": "2 SECOND BAAD…",
       "style": "banner",
-      "bg": "#c40018",
-      "color": "#ffffff",
-      "size": 38,
-      "fx": 0.5,
-      "fy": 0.565
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
      },
-     "at": 0.15,
-     "dur": 1.4,
+     "at": 0.05,
+     "dur": 1.1,
      "sfx": "popup",
-     "gain": 0.5
-    }
-   ],
-   "lines": [
-    "Par *asli twist*…"
-   ]
-  },
-  {
-   "set": "bbhouse",
-   "mood": "vivid",
-   "setOpts": {},
-   "props": [
-    {
-     "type": "dishpile",
-     "at": [
-      0.6,
-      0,
-      1.4
-     ],
-     "s": 0.9
-    }
-   ],
-   "cast": {
-    "mummy": {
-     "at": [
-      -2.3,
-      0,
-      0.0
-     ],
-     "face": 50,
-     "expr": "grin",
-     "do": [
-      {
-       "do": "point",
-       "at": 0.2,
-       "dur": 1.2
-      }
-     ]
-    },
-    "didi": {
-     "at": [
-      3.5,
-      0,
-      0.2
-     ],
-     "face": -50,
-     "expr": "shock"
-    }
-   },
-   "camera": {
-    "raw": {
-     "from": {
-      "pos": [
-       0.5,
-       5.6,
-       15.8
-      ],
-      "look": [
-       0.5,
-       3.0,
-       0.4
-      ],
-      "fov": 52
-     },
-     "to": {
-      "pos": [
-       0.5,
-       5.5,
-       15.0
-      ],
-      "look": [
-       0.5,
-       3.0,
-       0.4
-      ],
-      "fov": 52
-     }
-    }
-   },
-   "fx": [
-    {
-     "sfx": "pots",
-     "at": 0.25,
      "gain": 0.7
     }
    ],
    "lines": [
-    "Didi ko wapas *mummy* ne bulaya tha…"
+    "Par do second baad *Didi phir chali gayi*…"
    ]
   },
   {
    "set": "bbhouse",
    "mood": "vivid",
    "setOpts": {},
-   "props": [
-    {
-     "type": "dishpile",
-     "at": [
-      0.6,
-      0,
-      1.4
-     ],
-     "s": 0.9
-    }
-   ],
    "cast": {
     "didi": {
-     "at": [
-      -1.6,
-      0,
-      0.8
-     ],
-     "face": 20,
-     "expr": "cry",
+     "face": 0,
+     "expr": "grin",
      "hold": {
-      "type": "dishstack"
+      "type": "chargerbb",
+      "s": 1.6
      },
      "do": [
       {
@@ -1237,48 +1137,219 @@
        "at": 0,
        "dur": 60
       }
-     ]
+     ],
+     "spot": "entry"
     }
    },
    "camera": {
     "raw": {
      "from": {
       "pos": [
-       0.4,
-       4.4,
-       9.4
+       10.6,
+       4.2,
+       8.0
       ],
       "look": [
-       -0.8,
-       3.3,
-       0.8
+       10.5,
+       3.4,
+       -5.4
       ],
-      "fov": 50
+      "fov": 56
      },
      "to": {
       "pos": [
-       0.3,
-       4.3,
-       8.6
+       10.6,
+       4.1,
+       6.4
       ],
       "look": [
-       -0.8,
-       3.3,
-       0.8
+       10.5,
+       3.5,
+       -5.4
       ],
-      "fov": 50
+      "fov": 56
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "SIRF CHARGER",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "charger",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "dhoom",
+     "at": "charger",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "woh toh bas apna *charger* lene aayi thi."
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {
+    "tv": "game"
+   },
+   "cast": {
+    "me": {
+     "face": 90,
+     "hold": {
+      "type": "controllerbb"
+     },
+     "expr": "blush",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.45
+      },
+      {
+       "expr": "cry",
+       "at": 0.9
+      }
+     ],
+     "spot": "sofa"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       5.0,
+       4.9,
+       -0.4
+      ],
+      "look": [
+       -5.2,
+       3.3,
+       -0.6
+      ],
+      "fov": 66
+     },
+     "to": {
+      "pos": [
+       4.0,
+       4.85,
+       -0.4
+      ],
+      "look": [
+       -5.2,
+       3.3,
+       -0.6
+      ],
+      "fov": 66
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": 0.2,
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Aur Bhaiya ka controller…"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {
+    "tv": "game"
+   },
+   "props": [
+    {
+     "type": "controllerbb",
+     "at": [
+      -1.0,
+      0,
+      2.4
+     ],
+     "fallAnim": true,
+     "y0": 2.6,
+     "anim": [
+      {
+       "do": "fall",
+       "at": 0,
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       2.3,
+       7.6
+      ],
+      "look": [
+       -1.0,
+       0.9,
+       2.4
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.6,
+       2.1,
+       7.0
+      ],
+      "look": [
+       -1.0,
+       0.8,
+       2.4
+      ],
+      "fov": 46
      }
     }
    },
    "fx": [
     {
-     "sfx": "evict",
-     "at": "dho",
-     "gain": 0.55
+     "sfx": "controllerdrop",
+     "at": 0.36,
+     "gain": 0.9
+    },
+    {
+     "title": {
+      "text": "PHIR SE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.3,
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
     }
    ],
    "lines": [
-    "kyunki *bartan* koi nahi dho raha tha."
+    "*phir gir gaya.*"
    ]
   },
   {
