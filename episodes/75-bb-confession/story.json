@@ -1,0 +1,1557 @@
+{
+ "title": "Ghar Ka Bigg Boss: Confession room",
+ "logline": "The voice orders everyone to complain in the bathroom confession room; papa falls asleep on the stool, then papa, dadi, Bittu and Gamer Bhaiya each complain and each ends with 'par mummy best hai'. Twist: mummy is right outside the bathroom door with a balti, listening. Loop ending.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 75,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "dadi": {
+   "preset": "dadi",
+   "skin": "#c99266"
+  },
+  "bittu": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#f2a03d",
+   "shirtDesign": "stripe",
+   "pants": "#2a2d36",
+   "hair": "spiky",
+   "hairColor": "#1b120c"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#f4efe2",
+   "pants": "#f4efe2",
+   "odhni": "#ff7a1a"
+  }
+ },
+ "shots": [
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "props": [],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       9.6
+      ],
+      "look": [
+       0,
+       5.4,
+       -3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       6.2
+      ],
+      "look": [
+       0,
+       5.4,
+       -3
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "inout"
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "TASK: KHUL KE SHIKAYAT",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 1.6,
+     "dur": 1.8,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Bigg Boss *chahte hain*…",
+    "aaj har gharwala *confession room* mein",
+    "*khul ke shikayat* karega."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.6,
+       6.2,
+       11.5
+      ],
+      "look": [
+       0.6,
+       2.6,
+       -1.5
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       2.6,
+       5.6,
+       10.0
+      ],
+      "look": [
+       0.6,
+       2.6,
+       -1.5
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "BATHROOM",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "bathroom",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Confession room tha hamara *bathroom*…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "papa": {
+     "face": 0,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0.25,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "yawn",
+       "at": 0.5,
+       "dur": 1.0
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       5.0,
+       13.4
+      ],
+      "look": [
+       0,
+       4.0,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.9,
+       12.6
+      ],
+      "look": [
+       0,
+       4.0,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "GHARWALA #2: PAPA",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.1,
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "sabse pehle gaye *Papa*…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "bbalert",
+     "at": [
+      -3.7,
+      7.7,
+      -2.75
+     ],
+     "anim": [
+      {
+       "do": "on",
+       "at": 0.6,
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "face": 0,
+     "expr": "asleep",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.6,
+       11.4
+      ],
+      "look": [
+       0,
+       4.3,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.55,
+       10.6
+      ],
+      "look": [
+       0,
+       4.3,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "zzz",
+     "on": "papa",
+     "at": 0.05,
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "flash": true,
+     "at": 0.6,
+     "color": "#ff1a1a",
+     "sfx": "buzzer",
+     "gain": 0.8
+    },
+    {
+     "sfx": "redalert",
+     "at": 0.65,
+     "gain": 0.4
+    },
+    {
+     "flash": true,
+     "at": 1.1,
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "aur andar jaake *so gaye.*"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "bbalert",
+     "at": [
+      -3.7,
+      7.7,
+      -2.75
+     ],
+     "anim": [
+      {
+       "do": "on",
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "face": 0,
+     "expr": "asleep",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "expr": "shock",
+       "at": 0.55
+      },
+      {
+       "do": "tremble",
+       "at": 0.6,
+       "dur": 0.8
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       4.5,
+       9.6
+      ],
+      "look": [
+       0,
+       4.4,
+       0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.45,
+       7.8
+      ],
+      "look": [
+       0,
+       4.4,
+       0
+      ],
+      "fov": 46
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": 0,
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    },
+    {
+     "flash": true,
+     "at": 0.45,
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    },
+    {
+     "icon": "exclaim",
+     "on": "papa",
+     "at": 0.6,
+     "dur": 0.7,
+     "gain": 0.6
+    },
+    {
+     "shake": 0.12,
+     "at": 0.6,
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Papa…",
+    "yeh *sone ki jagah* nahi hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "papa": {
+     "face": 0,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "talk",
+       "at": 0.1,
+       "dur": 2.6
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       4.6,
+       13.2
+      ],
+      "look": [
+       0,
+       4.1,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.55,
+       12.2
+      ],
+      "look": [
+       0,
+       4.1,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "papa",
+     "at": 0.2,
+     "dur": 1.2,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "6 AM: SEETI!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 1.5,
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "clock",
+     "on": "papa",
+     "at": 1.5,
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Papa bole, yeh ghar nahi *jail* hai…",
+    "subah *6 baje* cooker ki *seeti*…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "papa": {
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "nod",
+       "at": 0.1,
+       "dur": 0.8
+      },
+      {
+       "expr": "grin",
+       "at": 0.3
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.5,
+       8.6
+      ],
+      "look": [
+       0,
+       4.4,
+       0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.15,
+       4.5,
+       7.8
+      ],
+      "look": [
+       0,
+       4.4,
+       0
+      ],
+      "fov": 46
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "papa",
+     "at": 0.05,
+     "dur": 0.9,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "MUMMY BEST HAI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.05,
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Par *mummy best* hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "dadi": {
+     "face": 0,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "talk",
+       "at": 0.1,
+       "dur": 1.9
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       4.3,
+       13.2
+      ],
+      "look": [
+       0,
+       3.8,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.25,
+       12.2
+      ],
+      "look": [
+       0,
+       3.8,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "title": {
+      "text": "GHARWALI #6: DADI",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.05,
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.5
+    },
+    {
+     "icon": "anger",
+     "on": "dadi",
+     "at": 0.9,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Dadi boli, mera *serial* koi dekhne nahi deta…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "dadi": {
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "nod",
+       "at": 0.05,
+       "dur": 0.7
+      },
+      {
+       "expr": "grin",
+       "at": 0.25
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.1,
+       8.2
+      ],
+      "look": [
+       0,
+       4.0,
+       0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.15,
+       4.1,
+       7.4
+      ],
+      "look": [
+       0,
+       4.0,
+       0
+      ],
+      "fov": 46
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "dadi",
+     "at": 0.05,
+     "dur": 0.8,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "MUMMY BEST HAI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.05,
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Par *mummy best* hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "bittu": {
+     "face": 0,
+     "expr": "sad",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "talk",
+       "at": 0.1,
+       "dur": 1.6
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       4.1,
+       13.2
+      ],
+      "look": [
+       0,
+       3.6,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.05,
+       12.2
+      ],
+      "look": [
+       0,
+       3.6,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "title": {
+      "text": "GHARWALA #4: BITTU",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.05,
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.5
+    },
+    {
+     "icon": "phone",
+     "on": "bittu",
+     "at": 0.7,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Bittu bola, mera *phone* chhupa dete hain…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "bittu": {
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "nod",
+       "at": 0.05,
+       "dur": 0.7
+      },
+      {
+       "expr": "grin",
+       "at": 0.2
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       3.9,
+       8.0
+      ],
+      "look": [
+       0,
+       3.8,
+       0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.15,
+       3.9,
+       7.2
+      ],
+      "look": [
+       0,
+       3.8,
+       0
+      ],
+      "fov": 46
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "bittu",
+     "at": 0.05,
+     "dur": 0.8,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "MUMMY BEST HAI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.05,
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "par *mummy best* hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "me": {
+     "face": 0,
+     "expr": "sad",
+     "hold": {
+      "type": "phone"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "talk",
+       "at": 0.1,
+       "dur": 2.0
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       4.6,
+       13.2
+      ],
+      "look": [
+       0,
+       4.1,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.55,
+       12.2
+      ],
+      "look": [
+       0,
+       4.1,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.45
+    },
+    {
+     "title": {
+      "text": "GHARWALA #1: GAMER BHAIYA",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.05,
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "NO WIFI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 1.2,
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Aur maine kaha, *WiFi* ka password badal diya…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "me": {
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "nod",
+       "at": 0.05,
+       "dur": 0.7
+      },
+      {
+       "expr": "grin",
+       "at": 0.2
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.5,
+       8.6
+      ],
+      "look": [
+       0,
+       4.4,
+       0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.15,
+       4.5,
+       7.8
+      ],
+      "look": [
+       0,
+       4.4,
+       0
+      ],
+      "fov": 46
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": 0.05,
+     "dur": 0.8,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "MUMMY BEST HAI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.05,
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "par *mummy best* hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "bbalert",
+     "at": [
+      0,
+      8.15,
+      -6.6
+     ],
+     "anim": [
+      {
+       "do": "on",
+       "at": 0,
+       "dur": 1.9
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.0,
+       5.1,
+       5.4
+      ],
+      "look": [
+       4.0,
+       5.1,
+       -6.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.0,
+       5.1,
+       2.2
+      ],
+      "look": [
+       4.0,
+       5.1,
+       -6.8
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": 0,
+     "color": "#ff1a1a",
+     "sfx": "buzzer",
+     "gain": 0.7
+    },
+    {
+     "flash": true,
+     "at": 0.5,
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    },
+    {
+     "flash": true,
+     "at": 1.0,
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    },
+    {
+     "sfx": "redalert",
+     "at": 0.05,
+     "gain": 0.4
+    },
+    {
+     "title": {
+      "text": "MUMMY ITNI PASAND KYUN?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.3,
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Sabko achanak *mummy* itni pasand kyun hai?"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "bbdoor",
+     "at": [
+      -1.4,
+      0,
+      -6.45
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.4,
+       4.4,
+       5.0
+      ],
+      "look": [
+       -1.4,
+       4.4,
+       -6.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.4,
+       4.4,
+       3.2
+      ],
+      "look": [
+       -1.4,
+       4.4,
+       -6.4
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "inout"
+   },
+   "fx": [
+    {
+     "sfx": "dhoom",
+     "at": 0,
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "Kyunki *bathroom ke bahar*…"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "bbdoor",
+     "at": [
+      -1.4,
+      0,
+      -6.45
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      1.1,
+      0,
+      -5.0
+     ],
+     "face": -15,
+     "expr": "smirk",
+     "hold": {
+      "type": "baltibb"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.6,
+       4.6,
+       5.4
+      ],
+      "look": [
+       -1.2,
+       3.8,
+       -6.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -0.1,
+       4.6,
+       6.4
+      ],
+      "look": [
+       -0.1,
+       3.6,
+       -5.4
+      ],
+      "fov": 52
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "ASLI BIGG BOSS: MUMMY",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.15,
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*mummy* balti leke khadi thi…"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "bbdoor",
+     "at": [
+      -1.4,
+      0,
+      -6.45
+     ]
+    },
+    {
+     "type": "bbalert",
+     "at": [
+      0,
+      8.15,
+      -6.6
+     ],
+     "anim": [
+      {
+       "do": "on",
+       "at": 0.3,
+       "dur": 1.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      1.1,
+      0,
+      -5.0
+     ],
+     "face": -15,
+     "expr": "evil",
+     "hold": {
+      "type": "baltibb"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "nod",
+       "at": 0.3,
+       "dur": 0.9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       4.7,
+       1.8
+      ],
+      "look": [
+       1.1,
+       4.4,
+       -5.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.5,
+       4.65,
+       0.8
+      ],
+      "look": [
+       1.1,
+       4.45,
+       -5.0
+      ],
+      "fov": 48
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": 0.3,
+     "color": "#ff1a1a",
+     "sfx": "redalert",
+     "gain": 0.45
+    },
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": 0.4,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "aur *sab sun rahi thi.*"
+   ]
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "props": [],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.5,
+       11.2
+      ],
+      "look": [
+       0,
+       5.4,
+       -3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       9.6
+      ],
+      "look": [
+       0,
+       5.4,
+       -3
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "out"
+   },
+   "lines": [
+    "Isliye Bigg Boss *chahte hain*—"
+   ],
+   "setOpts": {}
+  }
+ ]
+}

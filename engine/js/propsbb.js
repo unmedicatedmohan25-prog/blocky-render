@@ -16,6 +16,8 @@
 //  suitcasebb: pink trolley suitcase, handle up, 'NANI GHAR' tag. o.s
 //  dishstack : stack of steel plates + 2 glasses (holdable, two hands look). o.n plates (6).
 //  dishpile  : big heap of dirty steel bartan (thalis, glasses, kadhai, patila) in a blue tub. o.s
+//  bbdoor    : (ep 75) closed bathroom door on a wall panel + glowing CONFESSION ROOM sign + ANDAR KOI HAI tag (faces +z). o.w
+//  baltibb   : (ep 75) blue balti + mug, holdable (hangs below hand). o.s
 // EXPRESSIONS added: blush (red face, wavy mouth, blush cheeks), blushsmile (red face, eyes closed, shy smile)
 // ACTIONS added: earhold (both hands on ears, small uthak-baithak bob)
 import * as THREE from 'three';
@@ -159,6 +161,31 @@ Object.assign(PROPS, {
     return { obj: g, update(t, an = []) {
       let p = 0; for (const a of an) if (a.n === 'on' && t >= a.t0 && t <= a.t0 + (a.dur || 2)) { const lt = t - a.t0; p = Math.max(p, (.5 - .5 * Math.cos(lt * Math.PI * 4)) * clamp01(lt / .08)); refl.rotation.y = lt * 9; }
       domeM.emissiveIntensity = .25 + 2.2 * p; PL.intensity = (o.power || 30) * p; } };
+  },
+  // ep 75: closed bathroom door on its own wall panel (faces +z, stand it ~0.3 in front of a wall). Red glowing CONFESSION ROOM sign
+  // above, warm light leaking under the door, small 'ANDAR KOI HAI' tag. o.w panel width (6), o.wall colour.
+  bbdoor(o = {}) {
+    const g = new THREE.Group(); const W = o.w ?? 6, H = 8.2; const wood = M('#7a4a2a', { roughness: .8 });
+    box(W, H, .25, M(o.wall || '#f1e6cf', { roughness: .9 }), 0, H / 2, -.15, g);
+    box(.3, 6.3, .35, wood, -1.6, 3.15, 0, g); box(.3, 6.3, .35, wood, 1.6, 3.15, 0, g); box(3.5, .3, .35, wood, 0, 6.3, 0, g);
+    box(2.9, 6.0, .18, M('#4aa3d8', { roughness: .6 }), 0, 3.12, .02, g);
+    for (const [y, h] of [[4.6, 2.2], [1.7, 2.6]]) box(2.3, h, .05, M('#3d8fc2', { roughness: .6 }), 0, y, .13, g);
+    sph(.15, M('#d4a531', { metalness: .5, roughness: .3 }), 1.1, 3.0, .2, g, 10);
+    const gap = mesh(new THREE.PlaneGeometry(2.9, .12), new THREE.MeshBasicMaterial({ color: '#fff0b8' }), false, false); gap.position.set(0, .06, .13); g.add(gap);
+    const sg = board(3.6, .8, (c, w, h) => { c.fillStyle = '#16121c'; c.fillRect(0, 0, w, h); c.strokeStyle = '#ff3045'; c.lineWidth = 7; c.strokeRect(5, 5, w - 10, h - 10); FT(c, ['CONFESSION ROOM'], w, h, { color: '#ff3a4c', maxSize: 120 }); }, { glow: 1.2 });
+    sg.m.position.set(0, 7.0, .05); g.add(sg.m); sg.m.onBeforeRender = () => sg.refresh();
+    const tg = board(1.4, .45, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c40018'; c.lineWidth = 6; c.strokeRect(3, 3, w - 6, h - 6); FT(c, ['ANDAR KOI HAI'], w, h, { color: '#c40018', maxSize: 90 }); });
+    tg.m.position.set(0, 5.4, .17); g.add(tg.m); tg.m.onBeforeRender = () => tg.refresh();
+    const L = new THREE.PointLight('#ff3045', 5, 6, 2); L.position.set(0, 7.0, .8); g.add(L);
+    return { obj: g };
+  },
+  // ep 75: blue plastic balti with a steel handle and an orange mug inside. Holdable (hangs below the hand). o.s
+  baltibb(o = {}) {
+    const g = new THREE.Group(); const S = o.s ?? 1;
+    cyl(.62 * S, .48 * S, 1.1 * S, M('#2d6fd8', { roughness: .45 }), 0, .55 * S, 0, g, 22); cyl(.6 * S, .6 * S, .04 * S, M('#7fb4ee'), 0, 1.0 * S, 0, g, 22);
+    const hd = new THREE.Mesh(new THREE.TorusGeometry(.6 * S, .035 * S, 6, 20, Math.PI), STEEL()); hd.position.y = 1.1 * S; g.add(hd);
+    cyl(.22 * S, .2 * S, .4 * S, M('#ff9a1f', { roughness: .5 }), .15 * S, 1.05 * S, 0, g, 12);
+    return { obj: g, hold: { pos: [0, -1.75 * S, 0], rot: [0, 0, 0] } };
   },
   bbcam(o = {}) { const g = new THREE.Group(); g.add(cctv()); return { obj: g }; },
   controllerbb(o = {}) {
