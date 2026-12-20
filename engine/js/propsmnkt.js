@@ -5,6 +5,7 @@
 //  mnktstamp   : the series "MUMMY NE KAHA THA" red rubber-stamp graphic. Screen-locked (rides the camera, any `at`).
 //                anim slam {dur:.14} (big -> slams to size, shakes), lives o.life s (1.4) then fades. o.y screen pos (-1..1, .38),
 //                o.lines (['MUMMY NE','KAHA THA']), o.rot deg (-8), o.w fraction of frame width (.84). Pair with sfx 'mnkt_stamp'.
+//                anim stay = already stamped from t0 (no slam), lives o.life (.5) then fades: carry the stamp over a cut into the next shot.
 //  mnktburst   : particle burst. o.kind 'leaves'|'sparkle'|'seeds'|'dust'|'shreds' (o.color for shreds/dust), o.n (26), o.life (1.0),
 //                o.spread (1), o.on cast name (bursts from that actor's belly; o.dy/o.dz offset in torso units) else at `at`.
 //                anim pop at t0.
@@ -23,6 +24,7 @@
 //  mnkt_ghar   : living_room room2 + softLight, dressed: family photo, wall clock, calendar, toran over the window, fridge, matka plant,
 //                dining table (opts.table !== false) at [4.5,0,3.5] (top y 2.55) with opts.tarbooz on it. Room x -14..14, z -7..17, ceil 9.
 //  mnkt_school : classroom closed (board text opts.board), dressed: alphabet + hindi charts on the side walls, wall clock, gamla plants.
+//  mnkt_clinic : clinic with the ceiling hot-spot tamed (ceiling planes matte, high lights x.45). Same spots as clinic.
 //  mnkt_gali   : gali (GVN colours, bunting) + extra flag bunting, matka plants by doors, a "GALI NO. 4" sign.
 import * as THREE from 'three';
 import { PROPS } from './props.js';
@@ -99,7 +101,8 @@ Object.assign(PROPS, {
       L.compose(V, Q, S); P.matrixWorld.multiplyMatrices(cam.matrixWorld, L);
     };
     return { obj: g, update(t, an) { draw(); st.sc = 0; st.op = 0; st.rot = 0; st.dx = 0;
-      for (const a of an || []) { if (a.n !== 'slam' || t < a.t0) continue; const e = t - a.t0, D = a.dur || .14, life = o.life ?? 1.4;
+      for (const a of an || []) { if (a.n === 'stay' && t >= a.t0) { const e = t - a.t0, life = o.life ?? .5; if (e <= life + .18) { st.sc = 1; st.op = e > life ? Math.max(0, 1 - (e - life) / .18) : 1; } continue; }
+        if (a.n !== 'slam' || t < a.t0) continue; const e = t - a.t0, D = a.dur || .14, life = o.life ?? 1.4;
         if (e > life + .18) continue; const u = clamp01(e / D);
         st.sc = e < D ? 2.3 - 1.3 * u * u : 1 + .05 * Math.exp(-(e - D) * 12) * Math.sin((e - D) * 40);
         st.op = e < D ? .3 + .7 * u : e > life ? Math.max(0, 1 - (e - life) / .18) : 1;
@@ -289,5 +292,14 @@ SETS.mnkt_gali = function (opts = {}) {
   matka(g, -9.5, -2.6, .9); matka(g, 9.8, -2.4, .9);
   if (opts.sign) { const s = board(2.8, .9, (c, w, h) => { c.fillStyle = '#1f6e3a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16); FT(c, [opts.signText || 'GALI NO. 4'], w * .85, h * .7, { color: '#fff', maxSize: 90 }); });
     s.m.position.set(-11.5, 6.4, -2.9); g.add(s.m); base._signRefresh = s.refresh; }
+  return base;
+};
+
+SETS.mnkt_clinic = function (opts = {}) {
+  const base = SETS.clinic(opts); const sm = base.setMood?.bind(base);
+  base.setMood = m => { sm?.(m); base.group.traverse(o => {
+    if (o.isLight && o.position.y > 4.5) { o.userData.i0 ??= o.intensity; o.intensity = o.userData.i0 * .45; }
+    if (o.isMesh && o.position.y > 6 && (o.material?.emissiveIntensity ?? 0) > .5) { o.userData.e0 ??= o.material.emissiveIntensity; o.material.emissiveIntensity = Math.min(.5, o.userData.e0); }
+    if (o.isMesh && o.position.y > 6.4 && o.geometry?.type === 'PlaneGeometry' && !o.userData.matte) { o.material = new THREE.MeshBasicMaterial({ color: '#d8d2c4' }); o.userData.matte = 1; } }); };
   return base;
 };

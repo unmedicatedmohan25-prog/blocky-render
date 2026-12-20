@@ -1,0 +1,161 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 30.807,
+ "lines": [
+  {
+   "text": "*Mummy ne kaha tha*",
+   "start": 0.0,
+   "end": 0.912
+  },
+  {
+   "text": "tarbooz ke *beej* nigle toh",
+   "start": 0.912,
+   "end": 2.279
+  },
+  {
+   "text": "pet mein *ped* ug jaayega…",
+   "start": 2.279,
+   "end": 3.517
+  },
+  {
+   "text": "maine *47* nigal liye.",
+   "start": 3.517,
+   "end": 4.924
+  },
+  {
+   "text": "Agli subah meri *naabhi* se",
+   "start": 4.924,
+   "end": 6.097
+  },
+  {
+   "text": "ek *patta* nikla.",
+   "start": 6.097,
+   "end": 7.123
+  },
+  {
+   "text": "*School* mein teacher",
+   "start": 7.123,
+   "end": 8.007
+  },
+  {
+   "text": "roz mujhe *gamle* ki tarah",
+   "start": 8.007,
+   "end": 9.047
+  },
+  {
+   "text": "*paani* dene lagi.",
+   "start": 9.047,
+   "end": 10.075
+  },
+  {
+   "text": "Teesre din",
+   "start": 10.075,
+   "end": 10.566
+  },
+  {
+   "text": "*shirt phaad* ke",
+   "start": 10.566,
+   "end": 11.221
+  },
+  {
+   "text": "poora *ped* nikal aaya…",
+   "start": 11.221,
+   "end": 12.149
+  },
+  {
+   "text": "*tarboozon* ke saath.",
+   "start": 12.149,
+   "end": 13.377
+  },
+  {
+   "text": "Papa ne gali mein",
+   "start": 13.377,
+   "end": 14.243
+  },
+  {
+   "text": "*thela* laga diya…",
+   "start": 14.243,
+   "end": 15.047
+  },
+  {
+   "text": "taaza tarbooz,",
+   "start": 15.047,
+   "end": 15.789
+  },
+  {
+   "text": "mere bete ke *pet* se…",
+   "start": 15.789,
+   "end": 16.717
+  },
+  {
+   "text": "*40 rupaye* kilo.",
+   "start": 16.717,
+   "end": 17.821
+  },
+  {
+   "text": "Poora *mohalla* line mein…",
+   "start": 17.821,
+   "end": 19.136
+  },
+  {
+   "text": "*Bittu* ne bhi",
+   "start": 19.136,
+   "end": 19.794
+  },
+  {
+   "text": "47 beej nigal liye.",
+   "start": 19.794,
+   "end": 21.146
+  },
+  {
+   "text": "Doctor bola,",
+   "start": 21.146,
+   "end": 21.764
+  },
+  {
+   "text": "ped *kaatna* padega…",
+   "start": 21.764,
+   "end": 22.691
+  },
+  {
+   "text": "mummy ne doctor ko",
+   "start": 22.691,
+   "end": 23.618
+  },
+  {
+   "text": "*chappal* maari.",
+   "start": 23.618,
+   "end": 24.722
+  },
+  {
+   "text": "Phir *dadi* ne",
+   "start": 24.722,
+   "end": 25.493
+  },
+  {
+   "text": "papa ki *shirt* kholi…",
+   "start": 25.493,
+   "end": 26.726
+  },
+  {
+   "text": "andar *1994* ka",
+   "start": 26.726,
+   "end": 27.574
+  },
+  {
+   "text": "*aam ka thhoontha.*",
+   "start": 27.574,
+   "end": 29.03
+  },
+  {
+   "text": "Aur yeh sab",
+   "start": 29.03,
+   "end": 29.544
+  },
+  {
+   "text": "isliye hua kyunki—",
+   "start": 29.544,
+   "end": 30.457
+  }
+ ]
+}

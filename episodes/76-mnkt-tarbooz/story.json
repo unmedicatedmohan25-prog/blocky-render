@@ -1,0 +1,1967 @@
+{
+ "title": "Tarbooz ka beej",
+ "logline": "Mummy said swallowing watermelon seeds grows a tree in your belly. I swallowed 47: a leaf from my navel, teacher waters me like a pot, a full tree with watermelons bursts out, papa sells them at 40 a kilo, Bittu swallows 47 too, mummy chappals the doctor, and dadi reveals papa's 1994 mango stump.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 76,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero",
+   "skin": "#c58c5c",
+   "size": 0.85
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#f4efe2",
+   "pants": "#f4efe2",
+   "odhni": "#ff7a1a"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#f4f4f4",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "dadi": {
+   "preset": "dadi",
+   "skin": "#c99266"
+  },
+  "bittu": {
+   "preset": "boy",
+   "skin": "#b77b4c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#2f9a3a",
+   "shirtDesign": "plain",
+   "pants": "#2a2d36",
+   "hat": null,
+   "size": 0.82
+  },
+  "teacher": {
+   "preset": "teacher",
+   "skin": "#c99266"
+  },
+  "doctor": {
+   "preset": "doctor",
+   "skin": "#b77b4c"
+  },
+  "s1": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#f2f2f2",
+   "hat": null,
+   "size": 0.8
+  },
+  "s2": {
+   "preset": "girl",
+   "skin": "#b77b4c",
+   "shirt": "#f2f2f2",
+   "size": 0.8
+  },
+  "s3": {
+   "preset": "boy",
+   "skin": "#a8703f",
+   "shirt": "#f2f2f2",
+   "hairColor": "#1b120c",
+   "hat": null,
+   "size": 0.8
+  }
+ },
+ "shots": [
+  {
+   "set": "mnkt_ghar",
+   "mood": "vivid",
+   "setOpts": {
+    "tarbooz": true,
+    "tableX": 5.5,
+    "tableZ": -3.6
+   },
+   "cast": {
+    "me": {
+     "at": [
+      -1.4,
+      0,
+      1.6
+     ],
+     "face": 35,
+     "expr": "smirk",
+     "hold": {
+      "type": "tarboozslice"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "eat",
+       "at": 0.5,
+       "dur": 3.2
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      3.2,
+      0,
+      1.0
+     ],
+     "face": -60,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "wag",
+       "at": 0,
+       "dur": 4.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       4.8,
+       14.6
+      ],
+      "look": [
+       0.9,
+       4.0,
+       1.3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.8,
+       4.7,
+       13.2
+      ],
+      "look": [
+       0.9,
+       4.0,
+       1.3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*Mummy ne kaha tha*",
+    "tarbooz ke *beej* nigle toh",
+    "pet mein *ped* ug jaayega…"
+   ]
+  },
+  {
+   "set": "mnkt_ghar",
+   "mood": "vivid",
+   "setOpts": {
+    "tarbooz": true,
+    "tableX": 5.5,
+    "tableZ": -3.6
+   },
+   "cast": {
+    "me": {
+     "at": [
+      -1.4,
+      0,
+      1.6
+     ],
+     "face": 35,
+     "expr": "happy",
+     "hold": {
+      "type": "tarboozslice"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      3.2,
+      0,
+      1.0
+     ],
+     "face": -60,
+     "expr": "angry"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       4.3,
+       6.6
+      ],
+      "look": [
+       -1.4,
+       3.6,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.6,
+       4.2,
+       5.9
+      ],
+      "look": [
+       -1.4,
+       3.6,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "props": [
+    {
+     "type": "mnktburst",
+     "at": [
+      -1.1,
+      3.5,
+      2.4
+     ],
+     "kind": "seeds",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "nigal"
+      }
+     ],
+     "n": 20,
+     "spread": 0.5,
+     "life": 0.7
+    }
+   ],
+   "fx": [
+    {
+     "title": {
+      "text": "47 BEEJ",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "nigal",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "mnkt_gulp",
+     "at": "nigal+.15",
+     "gain": 0.8
+    }
+   ],
+   "lines": [
+    "maine *47* nigal liye."
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tarbooztree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "stage": "none",
+     "skin": "#c58c5c",
+     "shirt": "#1d2a55",
+     "anim": [
+      {
+       "do": "sprout",
+       "at": "patta+.12",
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "type": "mnktburst",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "kind": "leaves",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "patta+.12"
+      }
+     ],
+     "on": "me",
+     "n": 16,
+     "spread": 0.6,
+     "life": 0.8
+    },
+    {
+     "type": "mnktstamp",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "y": -0.12,
+     "anim": [
+      {
+       "do": "slam",
+       "at": "patta+.58",
+       "dur": 0.14
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      1.5,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "sleepy",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "patta+.15"
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      5.6,
+      0,
+      3.4
+     ],
+     "face": -50,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "wag",
+       "at": "patta+.5",
+       "dur": 2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       3.5,
+       7.8
+      ],
+      "look": [
+       1.5,
+       3.0,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.5,
+       3.4,
+       6.8
+      ],
+      "look": [
+       1.5,
+       3.0,
+       1.5
+      ],
+      "fov": 50
+     }
+    },
+    "cuts": [
+     {
+      "raw": {
+       "from": {
+        "pos": [
+         2.6,
+         4.6,
+         10.0
+        ],
+        "look": [
+         5.6,
+         3.5,
+         3.4
+        ],
+        "fov": 46
+       },
+       "to": {
+        "pos": [
+         3.0,
+         4.5,
+         9.0
+        ],
+        "look": [
+         5.6,
+         3.5,
+         3.4
+        ],
+        "fov": 46
+       }
+      },
+      "at": "patta+.55",
+      "in": "zoom"
+     }
+    ]
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_pop",
+     "at": "patta+.12",
+     "gain": 0.8
+    },
+    {
+     "sfx": "mnkt_stamp",
+     "at": "patta+.58",
+     "gain": 1.2
+    },
+    {
+     "shake": 0.06,
+     "at": "patta+.62",
+     "dur": 0.2,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Agli subah meri *naabhi* se",
+    "ek *patta* nikla."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mnkt_school",
+   "mood": "vivid",
+   "setOpts": {
+    "board": "PAUDHE KO\nPAANI DO"
+   },
+   "props": [
+    {
+     "type": "tarbooztree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "stage": "sprout",
+     "skin": "#c58c5c",
+     "shirt": "#1d2a55"
+    },
+    {
+     "type": "mnktstamp",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "y": -0.12,
+     "life": 0.55,
+     "anim": [
+      {
+       "do": "stay",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "expr": "blank",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 30,
+       "seat": 1.38
+      }
+     ],
+     "spot": "desk2"
+    },
+    "teacher": {
+     "at": [
+      2.4,
+      0,
+      -1.8
+     ],
+     "face": -55,
+     "expr": "smile",
+     "hold": {
+      "type": "jhaari",
+      "pour": true
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "s1": {
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 30,
+       "seat": 1.38
+      },
+      {
+       "do": "laugh",
+       "at": 0.4,
+       "dur": 3
+      }
+     ],
+     "spot": "desk1"
+    },
+    "s2": {
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 30,
+       "seat": 1.38
+      },
+      {
+       "do": "laugh",
+       "at": 0.4,
+       "dur": 3
+      }
+     ],
+     "spot": "desk4"
+    },
+    "s3": {
+     "expr": "grin",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 30,
+       "seat": 1.38
+      },
+      {
+       "do": "laugh",
+       "at": 0.4,
+       "dur": 3
+      }
+     ],
+     "spot": "desk5"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.0,
+       5.8,
+       9.6
+      ],
+      "look": [
+       0.9,
+       4.6,
+       -0.2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       1.0,
+       5.7,
+       8.8
+      ],
+      "look": [
+       0.9,
+       4.6,
+       -0.2
+      ],
+      "fov": 52
+     }
+    },
+    "cuts": [
+     {
+      "raw": {
+       "from": {
+        "pos": [
+         -0.4,
+         4.9,
+         6.2
+        ],
+        "look": [
+         0.2,
+         4.1,
+         0.2
+        ],
+        "fov": 48
+       },
+       "to": {
+        "pos": [
+         -0.4,
+         4.8,
+         5.6
+        ],
+        "look": [
+         0.2,
+         4.1,
+         0.2
+        ],
+        "fov": 48
+       }
+      },
+      "at": "paani",
+      "in": "zoom"
+     }
+    ]
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_water",
+     "at": 0.2,
+     "gain": 0.5
+    },
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": "paani",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*School* mein teacher",
+    "roz mujhe *gamle* ki tarah",
+    "*paani* dene lagi."
+   ]
+  },
+  {
+   "set": "mnkt_gali",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tarbooztree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "stage": "sprout",
+     "skin": "#c58c5c",
+     "shirt": "#1d2a55",
+     "anim": [
+      {
+       "do": "grow",
+       "at": "phaad",
+       "dur": 0.55
+      }
+     ]
+    },
+    {
+     "type": "mnktburst",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "kind": "shreds",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "phaad"
+      }
+     ],
+     "on": "me",
+     "color": "#1d2a55",
+     "n": 18,
+     "spread": 0.8,
+     "life": 0.9
+    },
+    {
+     "type": "mnktburst",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "kind": "leaves",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "phaad+.1"
+      }
+     ],
+     "on": "me",
+     "n": 26,
+     "spread": 1.2,
+     "life": 1.0,
+     "seed": 9
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      4.0
+     ],
+     "face": 0,
+     "expr": "strain",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "phaad"
+      },
+      {
+       "do": "openarms",
+       "at": "tarboozon",
+       "dur": 1.2
+      },
+      {
+       "expr": "grin",
+       "at": "tarboozon"
+      }
+     ]
+    },
+    "bittu": {
+     "at": [
+      -4.2,
+      0,
+      5.0
+     ],
+     "face": 40,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "phaad+.2"
+      },
+      {
+       "do": "scared",
+       "at": "phaad+.2",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       3.9,
+       12.0
+      ],
+      "look": [
+       0.2,
+       3.2,
+       4.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.3,
+       3.8,
+       11.0
+      ],
+      "look": [
+       0.2,
+       3.2,
+       4.0
+      ],
+      "fov": 50
+     }
+    },
+    "cuts": [
+     {
+      "raw": {
+       "from": {
+        "pos": [
+         -1.0,
+         5.4,
+         20.0
+        ],
+        "look": [
+         -1.0,
+         4.4,
+         4.0
+        ],
+        "fov": 50
+       },
+       "to": {
+        "pos": [
+         -1.0,
+         5.2,
+         18.5
+        ],
+        "look": [
+         -1.0,
+         4.5,
+         4.0
+        ],
+        "fov": 50
+       }
+      },
+      "at": "ped",
+      "in": "whip"
+     },
+     {
+      "raw": {
+       "from": {
+        "pos": [
+         1.8,
+         5.9,
+         11.5
+        ],
+        "look": [
+         0.4,
+         5.3,
+         4.6
+        ],
+        "fov": 48
+       },
+       "to": {
+        "pos": [
+         1.6,
+         5.8,
+         10.5
+        ],
+        "look": [
+         0.4,
+         5.3,
+         4.6
+        ],
+        "fov": 48
+       }
+      },
+      "at": "tarboozon",
+      "in": "zoom"
+     }
+    ]
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_rip",
+     "at": "phaad",
+     "gain": 1.0
+    },
+    {
+     "sfx": "mnkt_whoosh",
+     "at": "ped",
+     "gain": 0.6
+    },
+    {
+     "sfx": "mnkt_pop",
+     "at": "tarboozon",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.1,
+     "at": "phaad+.05",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Teesre din",
+    "*shirt phaad* ke",
+    "poora *ped* nikal aaya…",
+    "*tarboozon* ke saath."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mnkt_gali",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tarboozthela",
+     "at": [
+      0.2,
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "tarbooztree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "stage": "tree",
+     "skin": "#c58c5c",
+     "shirt": "#1d2a55"
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -5.6,
+      0,
+      0.8
+     ],
+     "face": 25,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "openarms",
+       "at": "thela",
+       "dur": 1.2
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      3.8,
+      0,
+      3.2
+     ],
+     "face": -25,
+     "expr": "proud"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       6.4,
+       20.5
+      ],
+      "look": [
+       -0.4,
+       4.0,
+       0.8
+      ],
+      "fov": 55
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       6.2,
+       19.2
+      ],
+      "look": [
+       -0.4,
+       4.0,
+       0.8
+      ],
+      "fov": 55
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_pop",
+     "at": "thela",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Papa ne gali mein",
+    "*thela* laga diya…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mnkt_gali",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tarboozthela",
+     "at": [
+      0.2,
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "tarbooztree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "stage": "tree",
+     "skin": "#c58c5c",
+     "shirt": "#1d2a55"
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -5.6,
+      0,
+      0.8
+     ],
+     "face": 25,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.4
+      },
+      {
+       "do": "point",
+       "at": "pet",
+       "dur": 1.0,
+       "arm": "L",
+       "dir": "left"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      3.8,
+      0,
+      3.2
+     ],
+     "face": -25,
+     "expr": "proud"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.4,
+       5.3,
+       7.8
+      ],
+      "look": [
+       -5.2,
+       4.6,
+       0.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -2.6,
+       5.2,
+       7.0
+      ],
+      "look": [
+       -5.2,
+       4.6,
+       0.8
+      ],
+      "fov": 50
+     }
+    },
+    "cuts": [
+     {
+      "raw": {
+       "from": {
+        "pos": [
+         1.4,
+         5.8,
+         6.4
+        ],
+        "look": [
+         2.0,
+         5.6,
+         -1.1
+        ],
+        "fov": 46
+       },
+       "to": {
+        "pos": [
+         1.4,
+         5.8,
+         5.6
+        ],
+        "look": [
+         2.0,
+         5.7,
+         -1.1
+        ],
+        "fov": 46
+       }
+      },
+      "at": "rupaye",
+      "in": "zoom"
+     }
+    ]
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "₹40 KILO",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "rupaye",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "mnkt_kaching",
+     "at": "rupaye",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "taaza tarbooz,",
+    "mere bete ke *pet* se…",
+    "*40 rupaye* kilo."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mnkt_gali",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tarboozthela",
+     "at": [
+      0.2,
+      0,
+      0.6
+     ]
+    },
+    {
+     "type": "tarbooztree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "stage": "tree",
+     "skin": "#c58c5c",
+     "shirt": "#1d2a55"
+    },
+    {
+     "type": "crowd",
+     "x0": -16,
+     "x1": -7.4,
+     "z0": -0.6,
+     "z1": 2.2,
+     "n": 14,
+     "face": [
+      2,
+      1
+     ],
+     "seed": 76
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -5.6,
+      0,
+      0.8
+     ],
+     "face": 25,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0.2,
+       "dur": 1.2
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      3.8,
+      0,
+      3.2
+     ],
+     "face": -25,
+     "expr": "happy"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -3.0,
+       10.5,
+       24.0
+      ],
+      "look": [
+       -2.4,
+       3.4,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       -2.4,
+       10.0,
+       22.5
+      ],
+      "look": [
+       -2.0,
+       3.4,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_crowd",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Poora *mohalla* line mein…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mnkt_gali",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tarbooztree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "bittu",
+     "stage": "none",
+     "skin": "#c58c5c",
+     "shirt": "#1d2a55",
+     "anim": [
+      {
+       "do": "sprout",
+       "at": "nigal+.5",
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "type": "mnktburst",
+     "at": [
+      -2.2,
+      3.4,
+      5.0
+     ],
+     "kind": "seeds",
+     "anim": [
+      {
+       "do": "pop",
+       "at": "nigal"
+      }
+     ],
+     "n": 20,
+     "spread": 0.5,
+     "life": 0.7
+    }
+   ],
+   "cast": {
+    "bittu": {
+     "at": [
+      -2.6,
+      0,
+      4.2
+     ],
+     "face": 20,
+     "expr": "happy",
+     "hold": {
+      "type": "tarboozslice"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "expr": "proud",
+       "at": "nigal+.5"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.7,
+       4.8,
+       9.8
+      ],
+      "look": [
+       -2.6,
+       4.1,
+       4.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.9,
+       4.7,
+       9.0
+      ],
+      "look": [
+       -2.6,
+       4.1,
+       4.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_gulp",
+     "at": "nigal+.1",
+     "gain": 0.8
+    },
+    {
+     "sfx": "mnkt_pop",
+     "at": "nigal+.5",
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "BITTU: 47 BEEJ",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Bittu",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Bittu* ne bhi",
+    "47 beej nigal liye."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mnkt_clinic",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "tarbooztree",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "me",
+     "stage": "tree",
+     "skin": "#c58c5c",
+     "shirt": "#1d2a55"
+    }
+   ],
+   "cast": {
+    "doctor": {
+     "at": [
+      -2.4,
+      0,
+      1.8
+     ],
+     "face": 70,
+     "expr": "smirk",
+     "hold": {
+      "type": "aari"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "point",
+       "at": "kaatna",
+       "dur": 1.0,
+       "arm": "L"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.0,
+      0,
+      2.0
+     ],
+     "face": -30,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0.3,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.7,
+       14.5
+      ],
+      "look": [
+       -0.1,
+       4.0,
+       1.9
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.6,
+       13.2
+      ],
+      "look": [
+       -0.1,
+       4.0,
+       1.9
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": "kaatna",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Doctor bola,",
+    "ped *kaatna* padega…"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mnkt_clinic",
+   "mood": "vivid",
+   "props": [
+    {
+     "type": "flychappal",
+     "at": [
+      -2.2,
+      4.6,
+      2.2
+     ],
+     "from": [
+      8.4,
+      0.4,
+      1.4
+     ],
+     "h": 1.6,
+     "anim": [
+      {
+       "do": "throw",
+       "at": "chappal",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      6.2,
+      0,
+      3.4
+     ],
+     "face": -80,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "slam",
+       "at": "chappal-.2",
+       "dur": 0.5
+      }
+     ]
+    },
+    "doctor": {
+     "at": [
+      -2.4,
+      0,
+      1.8
+     ],
+     "face": 70,
+     "expr": "smirk",
+     "hold": {
+      "type": "aari"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "dizzy",
+       "at": "chappal+.45"
+      },
+      {
+       "do": "faint",
+       "at": "chappal+.5",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.7,
+       5.3,
+       8.8
+      ],
+      "look": [
+       6.2,
+       4.6,
+       3.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.1,
+       5.2,
+       8.2
+      ],
+      "look": [
+       6.2,
+       4.6,
+       3.4
+      ],
+      "fov": 50
+     }
+    },
+    "cuts": [
+     {
+      "raw": {
+       "from": {
+        "pos": [
+         0.4,
+         5.0,
+         9.6
+        ],
+        "look": [
+         -2.2,
+         4.3,
+         1.8
+        ],
+        "fov": 50
+       },
+       "to": {
+        "pos": [
+         0.3,
+         4.9,
+         9.0
+        ],
+        "look": [
+         -2.2,
+         4.0,
+         1.8
+        ],
+        "fov": 50
+       }
+      },
+      "at": "chappal",
+      "in": "whip"
+     }
+    ]
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": 0.1,
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "sfx": "mnkt_whoosh",
+     "at": "chappal",
+     "gain": 0.5
+    },
+    {
+     "sfx": "mnkt_slap",
+     "at": "chappal+.45",
+     "gain": 1.0
+    },
+    {
+     "shake": 0.1,
+     "at": "chappal+.47",
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "mummy ne doctor ko",
+    "*chappal* maari."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "mnkt_ghar",
+   "mood": "vivid",
+   "setOpts": {
+    "tarbooz": true,
+    "tableX": 5.5,
+    "tableZ": -3.6
+   },
+   "props": [
+    {
+     "type": "aamstump",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "shirt": "#f4f4f4",
+     "skin": "#c58c5c",
+     "anim": [
+      {
+       "do": "open",
+       "at": "kholi+.45",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.4,
+      0,
+      1.6
+     ],
+     "face": 70,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.0
+      },
+      {
+       "do": "openarms",
+       "at": "kholi+.4",
+       "dur": 1.0
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      2.8,
+      0,
+      1.4
+     ],
+     "face": -70,
+     "expr": "nervous",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "kholi+.6"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.2,
+       15.0
+      ],
+      "look": [
+       0.6,
+       4.2,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       5.1,
+       13.6
+      ],
+      "look": [
+       0.6,
+       4.2,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_rip",
+     "at": "kholi+.45",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Phir *dadi* ne",
+    "papa ki *shirt* kholi…"
+   ]
+  },
+  {
+   "set": "mnkt_ghar",
+   "mood": "vivid",
+   "setOpts": {
+    "tarbooz": true,
+    "tableX": 5.5,
+    "tableZ": -3.6
+   },
+   "props": [
+    {
+     "type": "aamstump",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "papa",
+     "shirt": "#f4f4f4",
+     "skin": "#c58c5c"
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      2.8,
+      0,
+      1.4
+     ],
+     "face": -70,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0.2,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       4.6,
+       5.4
+      ],
+      "look": [
+       2.6,
+       3.9,
+       1.6
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       4.5,
+       4.6
+      ],
+      "look": [
+       2.6,
+       3.9,
+       1.6
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_sting",
+     "at": "andar",
+     "gain": 0.7
+    },
+    {
+     "title": {
+      "text": "1994 KA AAM",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "aam",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "andar *1994* ka",
+    "*aam ka thhoontha.*"
+   ]
+  },
+  {
+   "set": "mnkt_ghar",
+   "mood": "vivid",
+   "setOpts": {
+    "tarbooz": true,
+    "tableX": 5.5,
+    "tableZ": -3.6
+   },
+   "cast": {
+    "me": {
+     "at": [
+      -1.4,
+      0,
+      1.6
+     ],
+     "face": 35,
+     "expr": "smirk",
+     "hold": {
+      "type": "tarboozslice"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 2
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      3.2,
+      0,
+      1.0
+     ],
+     "face": -60,
+     "expr": "angry",
+     "do": [
+      {
+       "do": "wag",
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       4.8,
+       14.6
+      ],
+      "look": [
+       0.9,
+       4.0,
+       1.3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.8,
+       4.8,
+       14.6
+      ],
+      "look": [
+       0.9,
+       4.0,
+       1.3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Aur yeh sab",
+    "isliye hua kyunki—"
+   ]
+  }
+ ]
+}
