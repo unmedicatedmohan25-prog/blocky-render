@@ -1,0 +1,101 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 30.622,
+ "lines": [
+  {
+   "text": "Bigg Boss *chahte hain*…",
+   "start": 0.0,
+   "end": 0.98
+  },
+  {
+   "text": "aaj ghar mein koi *sharmaayega nahi.*",
+   "start": 0.98,
+   "end": 3.114
+  },
+  {
+   "text": "Tabhi *Love Didi* ki *re-entry* hui…",
+   "start": 3.114,
+   "end": 4.542
+  },
+  {
+   "text": "aur *Gamer Bhaiya* ka controller…",
+   "start": 4.542,
+   "end": 6.027
+  },
+  {
+   "text": "*gir gaya.*",
+   "start": 6.027,
+   "end": 7.184
+  },
+  {
+   "text": "Gamer Bhaiya…",
+   "start": 7.184,
+   "end": 7.899
+  },
+  {
+   "text": "aap *laal* kyun ho rahe hain?",
+   "start": 7.899,
+   "end": 9.665
+  },
+  {
+   "text": "Bhaiya bole, *garmi* lag rahi hai…",
+   "start": 9.665,
+   "end": 11.245
+  },
+  {
+   "text": "*December* mein.",
+   "start": 11.245,
+   "end": 12.466
+  },
+  {
+   "text": "*Confession room* mein bole…",
+   "start": 12.466,
+   "end": 13.663
+  },
+  {
+   "text": "woh toh bas meri *dost* hai.",
+   "start": 13.663,
+   "end": 15.156
+  },
+  {
+   "text": "Toh phir chehra *tamatar* kyun hai?",
+   "start": 15.156,
+   "end": 17.023
+  },
+  {
+   "text": "Udhar *Bittu*,",
+   "start": 17.023,
+   "end": 18.243
+  },
+  {
+   "text": "jo poore hafte *Didi ki burai* karta tha…",
+   "start": 18.243,
+   "end": 22.176
+  },
+  {
+   "text": "*Kaan pakad* ke *sorry* bolne laga.",
+   "start": 22.176,
+   "end": 24.195
+  },
+  {
+   "text": "Par *asli twist*…",
+   "start": 24.195,
+   "end": 24.928
+  },
+  {
+   "text": "Didi ko wapas *mummy* ne bulaya tha…",
+   "start": 24.928,
+   "end": 26.578
+  },
+  {
+   "text": "kyunki *bartan* koi nahi dho raha tha.",
+   "start": 26.578,
+   "end": 28.911
+  },
+  {
+   "text": "Isliye Bigg Boss *chahte hain*—",
+   "start": 28.911,
+   "end": 30.272
+  }
+ ]
+}

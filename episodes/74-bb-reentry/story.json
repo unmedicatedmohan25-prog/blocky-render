@@ -1,0 +1,1325 @@
+{
+ "title": "Ghar Ka Bigg Boss: Love Didi ki re-entry",
+ "logline": "The voice bans blushing; Love Didi re-enters from nani's, Gamer Bhaiya drops his controller and goes red, lies in the bathroom confession room, Bittu holds his ears and says sorry, and the twist: mummy called Didi back because nobody was washing the dishes. Loop ending.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 74,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "didi": {
+   "preset": "girl",
+   "skin": "#e0ae84",
+   "shirt": "#7b3fe4",
+   "shirtDesign": "plain",
+   "accent": "#ffd21f",
+   "pants": "#1f2a44",
+   "hair": "pony",
+   "hairColor": "#2a1a10"
+  },
+  "bittu": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#f2a03d",
+   "shirtDesign": "stripe",
+   "pants": "#2a2d36",
+   "hair": "spiky",
+   "hairColor": "#1b120c"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#f4efe2",
+   "pants": "#f4efe2",
+   "odhni": "#ff7a1a"
+  }
+ },
+ "shots": [
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.0,
+       5.1,
+       3.6
+      ],
+      "look": [
+       4.0,
+       5.1,
+       -6.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.0,
+       5.1,
+       1.9
+      ],
+      "look": [
+       4.0,
+       5.1,
+       -6.8
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "inout"
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "RULE: NO SHARMANA",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "sharmaayega",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Bigg Boss *chahte hain*…",
+    "aaj ghar mein koi *sharmaayega nahi.*"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "suitcasebb",
+     "at": [
+      12.0,
+      0,
+      -5.9
+     ],
+     "s": 0.95,
+     "move": {
+      "to": [
+       11.7,
+       0,
+       -3.0
+      ],
+      "at": 0.15,
+      "dur": 1.9,
+      "ease": "inout"
+     }
+    }
+   ],
+   "cast": {
+    "didi": {
+     "at": [
+      10.2,
+      0,
+      -6.1
+     ],
+     "face": 0,
+     "expr": "cool",
+     "do": [
+      {
+       "do": "walk",
+       "to": [
+        9.9,
+        0,
+        -3.2
+       ],
+       "at": 0.15,
+       "dur": 1.9
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       11.4,
+       3.2,
+       9.5
+      ],
+      "look": [
+       10.2,
+       3.6,
+       -5.0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       11.2,
+       3.4,
+       8.2
+      ],
+      "look": [
+       10.1,
+       3.6,
+       -4.0
+      ],
+      "fov": 48
+     }
+    },
+    "ease": "inout"
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.7
+    },
+    {
+     "sfx": "dhoom",
+     "at": 0.1,
+     "gain": 0.9
+    },
+    {
+     "sfx": "suitcase",
+     "at": 0.2,
+     "gain": 0.35
+    },
+    {
+     "title": {
+      "text": "GHARWALI #5: LOVE DIDI",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.25,
+     "dur": 1.6,
+     "sfx": "popup",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Tabhi *Love Didi* ki *re-entry* hui…"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {
+    "tv": "game"
+   },
+   "cast": {
+    "me": {
+     "face": 90,
+     "hold": {
+      "type": "controllerbb"
+     },
+     "expr": "shock",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.45
+      },
+      {
+       "expr": "blush",
+       "at": 0.45
+      }
+     ],
+     "spot": "sofa"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       4.6,
+       0.8
+      ],
+      "look": [
+       -5.2,
+       3.6,
+       -0.5
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.5,
+       0.6
+      ],
+      "look": [
+       -5.2,
+       3.6,
+       -0.5
+      ],
+      "fov": 48
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "GHARWALA #1: GAMER BHAIYA",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.1,
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.5
+    },
+    {
+     "icon": "exclaim",
+     "on": "me",
+     "at": 0.1,
+     "dur": 0.7,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "aur *Gamer Bhaiya* ka controller…"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {
+    "tv": "game"
+   },
+   "props": [
+    {
+     "type": "controllerbb",
+     "at": [
+      -1.0,
+      0,
+      2.4
+     ],
+     "fallAnim": true,
+     "y0": 2.6,
+     "anim": [
+      {
+       "do": "fall",
+       "at": 0,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       1.5,
+       6.0
+      ],
+      "look": [
+       -1.0,
+       0.8,
+       2.4
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.4,
+       1.4,
+       5.5
+      ],
+      "look": [
+       -1.0,
+       0.7,
+       2.4
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "controllerdrop",
+     "at": 0.42,
+     "gain": 0.9
+    }
+   ],
+   "lines": [
+    "*gir gaya.*"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {
+    "tv": "game"
+   },
+   "props": [
+    {
+     "type": "bbalert",
+     "at": [
+      0,
+      8.15,
+      -6.6
+     ],
+     "anim": [
+      {
+       "do": "on",
+       "at": 0,
+       "dur": 2.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "face": 90,
+     "hold": {
+      "type": "controllerbb"
+     },
+     "expr": "blush",
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.45
+      },
+      {
+       "do": "tremble",
+       "at": 0.3,
+       "dur": 2
+      }
+     ],
+     "spot": "sofa"
+    },
+    "didi": {
+     "at": [
+      0.6,
+      0,
+      -1.4
+     ],
+     "face": -55,
+     "expr": "sus"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.4,
+       6.6,
+       12.8
+      ],
+      "look": [
+       -2.2,
+       3.2,
+       -1.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       3.0,
+       6.4,
+       12.0
+      ],
+      "look": [
+       -2.2,
+       3.2,
+       -1.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": 0,
+     "color": "#ff1a1a",
+     "sfx": "buzzer",
+     "gain": 0.8
+    },
+    {
+     "sfx": "redalert",
+     "at": 0.05,
+     "gain": 0.45
+    },
+    {
+     "flash": true,
+     "at": 0.5,
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    },
+    {
+     "flash": true,
+     "at": 1.0,
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    },
+    {
+     "flash": true,
+     "at": 1.5,
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    },
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": 0.6,
+     "dur": 1.4,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Gamer Bhaiya…",
+    "aap *laal* kyun ho rahe hain?"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {
+    "tv": "game"
+   },
+   "cast": {
+    "me": {
+     "face": 90,
+     "expr": "blush",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.45
+      },
+      {
+       "do": "wave",
+       "at": 0.2,
+       "dur": 1.6
+      }
+     ],
+     "spot": "sofa"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.6,
+       4.5,
+       0.6
+      ],
+      "look": [
+       -5.2,
+       3.5,
+       -0.5
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       1.1,
+       4.4,
+       0.4
+      ],
+      "look": [
+       -5.2,
+       3.5,
+       -0.5
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": 0.2,
+     "dur": 1.6,
+     "gain": 0.6
+    },
+    {
+     "title": {
+      "text": "DECEMBER",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "December",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Bhaiya bole, *garmi* lag rahi hai…",
+    "*December* mein."
+   ]
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "me": {
+     "face": 0,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "talk",
+       "at": 0.2,
+       "dur": 2.0
+      },
+      {
+       "expr": "blushsmile",
+       "at": "dost"
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       4.0,
+       10.4
+      ],
+      "look": [
+       0,
+       3.6,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       3.9,
+       9.4
+      ],
+      "look": [
+       0,
+       3.6,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Confession room* mein bole…",
+    "woh toh bas meri *dost* hai."
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbconfess",
+   "mood": "vivid",
+   "cast": {
+    "me": {
+     "face": 0,
+     "expr": "blush",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.2
+      },
+      {
+       "do": "tremble",
+       "at": 0.2,
+       "dur": 1.5
+      }
+     ],
+     "spot": "seat"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       3.9,
+       8.2
+      ],
+      "look": [
+       0,
+       3.6,
+       0
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       0.2,
+       3.85,
+       5.6
+      ],
+      "look": [
+       0,
+       3.7,
+       0
+      ],
+      "fov": 46
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "flash": true,
+     "at": "tamatar",
+     "color": "#ff1a1a",
+     "sfx": "buzzer",
+     "gain": 0.7
+    },
+    {
+     "flash": true,
+     "at": "tamatar+.45",
+     "color": "#ff1a1a",
+     "sfx": false,
+     "gain": 0.8
+    },
+    {
+     "title": {
+      "text": "TAMATAR!",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "tamatar",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Toh phir chehra *tamatar* kyun hai?"
+   ],
+   "setOpts": {}
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "cast": {
+    "bittu": {
+     "at": [
+      3.0,
+      0,
+      0.4
+     ],
+     "face": -25,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "scared",
+       "at": 0.5
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.4,
+       4.6,
+       9.8
+      ],
+      "look": [
+       3.0,
+       3.7,
+       0.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       4.2,
+       4.5,
+       9.0
+      ],
+      "look": [
+       3.0,
+       3.7,
+       0.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "GHARWALA #4: BITTU",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.05,
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.5
+    },
+    {
+     "icon": "exclaim",
+     "on": "bittu",
+     "at": 0.15,
+     "dur": 0.7,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Udhar *Bittu*,"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {
+    "tv": "game"
+   },
+   "cast": {
+    "me": {
+     "face": 90,
+     "expr": "sus",
+     "hold": {
+      "type": "controllerbb"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.45
+      }
+     ],
+     "spot": "sofa"
+    },
+    "bittu": {
+     "face": 90,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "seat": 1.45
+      },
+      {
+       "do": "talk",
+       "at": 0.2,
+       "dur": 3.4
+      }
+     ],
+     "spot": "sofa2"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.0,
+       4.6,
+       2.4
+      ],
+      "look": [
+       -5.2,
+       3.6,
+       0.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.6,
+       4.5,
+       2.2
+      ],
+      "look": [
+       -5.2,
+       3.6,
+       0.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "PICHLE HAFTE…",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.05,
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "dots",
+     "on": "bittu",
+     "at": 0.5,
+     "dur": 2.4,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "jo poore hafte *Didi ki burai* karta tha…"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "cast": {
+    "bittu": {
+     "at": [
+      2.4,
+      0,
+      0.6
+     ],
+     "face": -80,
+     "expr": "cry",
+     "do": [
+      {
+       "do": "earhold",
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "didi": {
+     "at": [
+      -2.4,
+      0,
+      0.6
+     ],
+     "face": 80,
+     "expr": "smirk"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.0,
+       4.6,
+       15.6
+      ],
+      "look": [
+       0.0,
+       3.3,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.5,
+       14.8
+      ],
+      "look": [
+       0.0,
+       3.3,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "SORRY DIDI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "sorry",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Kaan pakad* ke *sorry* bolne laga."
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "bbalert",
+     "at": [
+      0,
+      8.15,
+      -6.6
+     ],
+     "anim": [
+      {
+       "do": "on",
+       "at": 0,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0.4,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": 0.3,
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.6,
+       9.4
+      ],
+      "look": [
+       0.4,
+       3.8,
+       -1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.5,
+       7.6
+      ],
+      "look": [
+       0.4,
+       3.8,
+       -1.6
+      ],
+      "fov": 48
+     }
+    },
+    "ease": "out"
+   },
+   "fx": [
+    {
+     "sfx": "dhoom",
+     "at": 0,
+     "gain": 0.9
+    },
+    {
+     "title": {
+      "text": "ASLI BIGG BOSS: MUMMY",
+      "style": "banner",
+      "bg": "#c40018",
+      "color": "#ffffff",
+      "size": 38,
+      "fx": 0.5,
+      "fy": 0.565
+     },
+     "at": 0.15,
+     "dur": 1.4,
+     "sfx": "popup",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Par *asli twist*…"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "dishpile",
+     "at": [
+      0.6,
+      0,
+      1.4
+     ],
+     "s": 0.9
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.3,
+      0,
+      0.0
+     ],
+     "face": 50,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": 0.2,
+       "dur": 1.2
+      }
+     ]
+    },
+    "didi": {
+     "at": [
+      3.5,
+      0,
+      0.2
+     ],
+     "face": -50,
+     "expr": "shock"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       5.6,
+       15.8
+      ],
+      "look": [
+       0.5,
+       3.0,
+       0.4
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.5,
+       5.5,
+       15.0
+      ],
+      "look": [
+       0.5,
+       3.0,
+       0.4
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "pots",
+     "at": 0.25,
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Didi ko wapas *mummy* ne bulaya tha…"
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "dishpile",
+     "at": [
+      0.6,
+      0,
+      1.4
+     ],
+     "s": 0.9
+    }
+   ],
+   "cast": {
+    "didi": {
+     "at": [
+      -1.6,
+      0,
+      0.8
+     ],
+     "face": 20,
+     "expr": "cry",
+     "hold": {
+      "type": "dishstack"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.4,
+       9.4
+      ],
+      "look": [
+       -0.8,
+       3.3,
+       0.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.3,
+       8.6
+      ],
+      "look": [
+       -0.8,
+       3.3,
+       0.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "evict",
+     "at": "dho",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "kyunki *bartan* koi nahi dho raha tha."
+   ]
+  },
+  {
+   "set": "bbhouse",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       4.0,
+       5.1,
+       5.6
+      ],
+      "look": [
+       4.0,
+       5.1,
+       -6.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       4.0,
+       5.1,
+       3.6
+      ],
+      "look": [
+       4.0,
+       5.1,
+       -6.8
+      ],
+      "fov": 50
+     }
+    },
+    "ease": "out"
+   },
+   "lines": [
+    "Isliye Bigg Boss *chahte hain*—"
+   ]
+  }
+ ]
+}

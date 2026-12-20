@@ -1,0 +1,293 @@
+// "Mummy Ne Kaha Tha" series kit (built by M1 "76 mnkt tarbooz", 20 Dec 2026). M2-M5 ADD their episode props at the bottom.
+// ACTION
+//  wag         : mummy finger-wag (right arm raised, forearm swings side to side, little head shake). cast do:{do:'wag',at,dur}
+// FX / GRAPHICS
+//  mnktstamp   : the series "MUMMY NE KAHA THA" red rubber-stamp graphic. Screen-locked (rides the camera, any `at`).
+//                anim slam {dur:.14} (big -> slams to size, shakes), lives o.life s (1.4) then fades. o.y screen pos (-1..1, .38),
+//                o.lines (['MUMMY NE','KAHA THA']), o.rot deg (-8), o.w fraction of frame width (.84). Pair with sfx 'mnkt_stamp'.
+//  mnktburst   : particle burst. o.kind 'leaves'|'sparkle'|'seeds'|'dust'|'shreds' (o.color for shreds/dust), o.n (26), o.life (1.0),
+//                o.spread (1), o.on cast name (bursts from that actor's belly; o.dy/o.dz offset in torso units) else at `at`.
+//                anim pop at t0.
+// FOLLOW PROPS (o.on = cast name, ride the actor's torso)
+//  tarbooztree : stage o.stage 'none'|'sprout'|'tree' at start; anims sprout {dur} (navel leaf pops), grow {dur} (shirt rips, full tree with
+//                watermelons pops out of the belly, canopy above the head, trunk off to the right so the face stays clear).
+//                o.skin / o.shirt (ripped-shirt belly patch), o.melons (6).
+//  aamstump    : papa's opened shirt (o.shirt flaps, o.skin chest) with a 1994 mango-tree stump + tag. anim open {dur} swings the flaps
+//                open (closed before; no anim = open). o.tag ('1994').
+// HOLDABLES
+//  tarboozslice: watermelon wedge (red, rind, black seeds).   jhaari: green watering can, o.pour = water stream on.   aari: hand saw.
+// PROPS
+//  tarbooz     : whole watermelon (o.r .55; o.cut = cut half showing red).  tarboozthela: wooden cart piled with watermelons + board
+//                o.lines (['TAAZA TARBOOZ','BETE KE PET SE','₹40 KILO']); handles at -z, board faces +z, bed top y 2.3.
+// SETS (dressed wrappers over existing sets; every base opt still works)
+//  mnkt_ghar   : living_room room2 + softLight, dressed: family photo, wall clock, calendar, toran over the window, fridge, matka plant,
+//                dining table (opts.table !== false) at [4.5,0,3.5] (top y 2.55) with opts.tarbooz on it. Room x -14..14, z -7..17, ceil 9.
+//  mnkt_school : classroom closed (board text opts.board), dressed: alphabet + hindi charts on the side walls, wall clock, gamla plants.
+//  mnkt_gali   : gali (GVN colours, bunting) + extra flag bunting, matka plants by doors, a "GALI NO. 4" sign.
+import * as THREE from 'three';
+import { PROPS } from './props.js';
+import { SETS } from './sets.js';
+import { ACTIONS } from './poses.js';
+import { M, mesh, box, cyl, sph, rng, fitText, canvasTex } from './util.js';
+
+const fontOK = () => { try { return document.fonts.check("900 50px 'BS Black'"); } catch { return true; } };
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const back = u => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+const EM = (c, k = 1.2) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, roughness: .6 });
+function toLocal(g, P) { g.parent?.updateMatrixWorld(true); const inv = g.parent ? g.parent.matrixWorld.clone().invert() : new THREE.Matrix4(); return P.clone().applyMatrix4(inv); }
+// put group g on actor A's torso frame (upper group): g's children are authored in torso-local units
+function onTorso(g, A) {
+  const u = A.c.upper; u.updateMatrixWorld(true); const P = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(); u.matrixWorld.decompose(P, q, s);
+  g.position.copy(toLocal(g, P)); const pq = new THREE.Quaternion(); g.parent?.getWorldQuaternion(pq); g.quaternion.copy(pq.invert().multiply(q)); g.scale.copy(s);
+  g.visible = A.c.root.visible;
+}
+// text board redrawn once the series font is ready
+function board(w, h, draw, { px = 256, both = false, basic = false } = {}) {
+  const cw = Math.round(px * w / h), ch = px; const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const c = cv.getContext('2d');
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+  const mat = basic ? new THREE.MeshBasicMaterial({ map: tx, side: both ? THREE.DoubleSide : THREE.FrontSide, toneMapped: false }) : new THREE.MeshStandardMaterial({ map: tx, roughness: .75, side: both ? THREE.DoubleSide : THREE.FrontSide });
+  const m = mesh(new THREE.PlaneGeometry(w, h), mat, false, true); let drawn = '';
+  const refresh = () => { const k = fontOK() ? 'f' : 'n'; if (k === drawn) return; c.clearRect(0, 0, cw, ch); draw(c, cw, ch); tx.needsUpdate = true; drawn = k; };
+  refresh(); return { m, refresh };
+}
+const FT = (c, lines, w, h, o = {}) => fitText(c, lines, w, h, { font: "'BS Black'", ...o });
+let _melonTex = null;
+function melonTex() {
+  if (!_melonTex) _melonTex = canvasTex(256, 128, (c, w, h) => { c.fillStyle = '#3f9a3a'; c.fillRect(0, 0, w, h); c.fillStyle = '#1f5e22';
+    for (let i = 0; i < 10; i++) { c.beginPath(); const x = i * w / 10; c.moveTo(x, 0); for (let y = 0; y <= h; y += 8) c.lineTo(x + Math.sin(y * .15 + i) * 4 + 6, y); for (let y = h; y >= 0; y -= 8) c.lineTo(x + Math.sin(y * .15 + i) * 4 - 6, y); c.fill(); } });
+  return _melonTex;
+}
+function melon(r, parent, x = 0, y = 0, z = 0) { const m = sph(r, new THREE.MeshStandardMaterial({ map: melonTex(), roughness: .55 }), x, y, z, parent, 20); m.scale.set(1.25, 1, 1); return m; }
+function halfMelon(r, parent, x = 0, y = 0, z = 0) {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  const sh = mesh(new THREE.SphereGeometry(r, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: melonTex(), roughness: .55, side: THREE.DoubleSide })); sh.rotation.x = Math.PI; g.add(sh);
+  const top = mesh(new THREE.CircleGeometry(r * .96, 24), M('#ef3b45', { roughness: .6 })); top.rotation.x = -Math.PI / 2; top.position.y = .01; g.add(top);
+  const rind = mesh(new THREE.RingGeometry(r * .88, r * .99, 24), M('#f2f0d0')); rind.rotation.x = -Math.PI / 2; rind.position.y = .015; g.add(rind);
+  const rr = rng(7); for (let i = 0; i < 9; i++) { const a = rr() * 6.28, d = rr() * r * .6; const s = sph(r * .05, M('#111'), Math.cos(a) * d, .02, Math.sin(a) * d, g, 6); s.scale.set(1, .4, 1.6); }
+  g.scale.x = 1.2; return g;
+}
+const LEAF = () => M(['#2f9a3a', '#3cb043', '#278a33'][Math.random() * 3 | 0], { roughness: .8, side: THREE.DoubleSide });
+function leaf(parent, x, y, z, s = 1, ry = 0, rx = -.6) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.set(rx, ry, 0); parent.add(g); const lm = LEAF();
+  for (const [dx, dz, r] of [[0, .35, .32], [-.22, .2, .22], [.22, .2, .22], [0, .62, .2]]) { const l = sph(r * s, lm, dx * s, 0, dz * s, g, 10); l.scale.y = .18; }
+  return g;
+}
+
+// ------------------------------------------------------------------------------------------------ ACTION: finger-wag
+ACTIONS.wag = (lt) => { const w = Math.sin(lt * 15); return { aR: [-2.55, 0, .32 * w], up: [0, .05, 0], neck: [0, .12 * Math.sin(lt * 7.5), 0] }; };
+
+Object.assign(PROPS, {
+  // ---------------------------------------------------------------------------------------------- stamp graphic (screen-locked)
+  mnktstamp(o = {}) {
+    const g = new THREE.Group(); const lines = o.lines || ['MUMMY NE', 'KAHA THA'];
+    const W = 1100, H = 560; const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+    let drawn = ''; const draw = () => { const k = fontOK() ? 'f' : 'n'; if (k === drawn) return; drawn = k; c.clearRect(0, 0, W, H);
+      const red = '#e3122b'; c.fillStyle = 'rgba(255,255,255,.92)'; c.fillRect(28, 28, W - 56, H - 56);
+      c.strokeStyle = red; c.lineWidth = 26; c.strokeRect(40, 40, W - 80, H - 80); c.lineWidth = 9; c.strokeRect(78, 78, W - 156, H - 156);
+      FT(c, lines, W - 200, H - 190, { color: red, maxSize: 200, lineGap: 1.0 }); c.save(); c.translate(100, 95); c.restore();
+      // ink wear: punch small holes so it reads as a rubber stamp
+      const r = rng(31); c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 260; i++) { c.globalAlpha = .35 + r() * .5; c.beginPath(); c.arc(r() * W, r() * H, 1 + r() * 4.5, 0, 7); c.fill(); }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; tx.needsUpdate = true; };
+    draw();
+    const mat = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, opacity: 0 });
+    const P = new THREE.Mesh(new THREE.PlaneGeometry(1, H / W), mat); P.frustumCulled = false; P.renderOrder = 999; P.castShadow = P.receiveShadow = false; g.add(P);
+    const st = { sc: 0, rot: 0, dx: 0, op: 0 }; const L = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3();
+    P.onBeforeRender = (r, s, cam) => {
+      if (!cam.isPerspectiveCamera) return; const d = 2, vh = 2 * d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), vw = vh * cam.aspect;
+      const w = vw * (o.w ?? .84) * st.sc; V.set(st.dx * vw, (o.y ?? .38) * vh / 2, -d); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), THREE.MathUtils.degToRad((o.rot ?? -8) + st.rot)); S.set(w, w, 1);
+      L.compose(V, Q, S); P.matrixWorld.multiplyMatrices(cam.matrixWorld, L);
+    };
+    return { obj: g, update(t, an) { draw(); st.sc = 0; st.op = 0; st.rot = 0; st.dx = 0;
+      for (const a of an || []) { if (a.n !== 'slam' || t < a.t0) continue; const e = t - a.t0, D = a.dur || .14, life = o.life ?? 1.4;
+        if (e > life + .18) continue; const u = clamp01(e / D);
+        st.sc = e < D ? 2.3 - 1.3 * u * u : 1 + .05 * Math.exp(-(e - D) * 12) * Math.sin((e - D) * 40);
+        st.op = e < D ? .3 + .7 * u : e > life ? Math.max(0, 1 - (e - life) / .18) : 1;
+        st.rot = e > D && e < D + .25 ? Math.sin((e - D) * 50) * 1.6 * (1 - (e - D) / .25) : 0; }
+      mat.opacity = st.op; P.visible = st.op > .01; } };
+  },
+
+  // ---------------------------------------------------------------------------------------------- particle burst
+  mnktburst(o = {}) {
+    const g = new THREE.Group(); const kind = o.kind || 'leaves', n = o.n ?? 26, r = rng(o.seed ?? 77), sp = o.spread ?? 1; const parts = [];
+    for (let i = 0; i < n; i++) {
+      let m;
+      if (kind === 'leaves') { m = sph(.16, LEAF(), 0, 0, 0, g, 8); m.scale.set(1, .2, 1.6); }
+      else if (kind === 'sparkle') { m = mesh(new THREE.OctahedronGeometry(.11), EM(r() < .5 ? '#fff4a8' : '#ffffff', 2.2), false, false); g.add(m); }
+      else if (kind === 'seeds') { m = sph(.06, M('#151515', { roughness: .4 }), 0, 0, 0, g, 6); m.scale.set(1, .5, 1.6); }
+      else if (kind === 'shreds') { m = box(.26, .2, .03, M(o.color || '#1d2a55', { side: THREE.DoubleSide }), 0, 0, 0, g); }
+      else { m = sph(.28, M(o.color || '#e8dcc2', { transparent: true, opacity: .8, roughness: 1 }), 0, 0, 0, g, 8); }
+      const a = r() * Math.PI * 2, el = (r() - .25) * 1.6, v = (2.2 + r() * 3.2) * sp;
+      parts.push({ m, v: new THREE.Vector3(Math.cos(a) * Math.cos(el) * v, Math.sin(el) * v + 1.5, Math.sin(a) * Math.cos(el) * v * .7 + (o.on ? 1.2 * sp : 0)), sp: new THREE.Vector3(r() * 9, r() * 9, r() * 9) });
+    }
+    const grav = kind === 'sparkle' ? -1 : kind === 'dust' ? .6 : -7; let base = null;
+    return { obj: g, update(t, an, sh) {
+      const a = (an || []).find(q => q.n === 'pop'); const life = o.life ?? 1.0; const e = a ? t - a.t0 : -1;
+      if (o.on) { const A = sh?.actors?.[o.on]; if (A) { const u = A.c.upper; u.updateMatrixWorld(true); const P = new THREE.Vector3(0, .55 + (o.dy ?? 0), .55 + (o.dz ?? 0)).applyMatrix4(u.matrixWorld); g.position.copy(toLocal(g, P)); g.rotation.set(0, 0, 0); const s = new THREE.Vector3(); u.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), s); base = s.y; g.scale.setScalar(s.y); } }
+      g.visible = e >= 0 && e <= life; if (!g.visible) return; const k = e / life;
+      for (const p of parts) { p.m.position.set(p.v.x * e, p.v.y * e + .5 * grav * e * e, p.v.z * e); p.m.rotation.set(p.sp.x * e, p.sp.y * e, p.sp.z * e);
+        const s = kind === 'dust' ? .6 + k * 1.4 : kind === 'sparkle' ? Math.sin(Math.min(1, k) * Math.PI) * 1.4 : 1 - Math.max(0, k - .7) / .3; p.m.scale.setScalar(Math.max(.001, s)); if (kind === 'leaves') p.m.scale.set(s, s * .2, s * 1.6); if (kind === 'seeds') p.m.scale.set(s, s * .5, s * 1.6);
+        if (kind === 'dust') p.m.material.opacity = .8 * (1 - k); }
+    } };
+  },
+
+  // ---------------------------------------------------------------------------------------------- tree out of the belly
+  tarbooztree(o = {}) {
+    const g = new THREE.Group(); const bark = M('#6e4a2a', { roughness: .9 }), stem = M('#3f8a2c', { roughness: .8 });
+    // belly patch (ripped shirt)
+    const patch = new THREE.Group(); g.add(patch);
+    box(1.05, .95, .03, new THREE.MeshStandardMaterial({ color: o.skin || '#c58c5c', roughness: .5 }), 0, .62, .515, patch);
+    const shm = M(o.shirt || '#1d2a55', { side: THREE.DoubleSide }); const rr = rng(5);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; const tri = box(.22, .14, .02, shm, Math.cos(a) * .55, .62 + Math.sin(a) * .5, .535, patch); tri.rotation.z = a + rr() * .8; }
+    sph(.05, M('#7a4a2a'), 0, .45, .53, patch, 8);                                         // navel
+    // sprout (line 2)
+    const spr = new THREE.Group(); spr.position.set(0, .45, .52); g.add(spr);
+    const st = cyl(.045, .055, .7, stem, 0, .3, .12, spr, 8); st.rotation.x = .45;
+    leaf(spr, -.05, .62, .28, 1.0, .6, -.9); leaf(spr, .08, .58, .26, .85, -.9, -1.1);
+    // full tree
+    const tree = new THREE.Group(); tree.position.set(0, .5, .5); g.add(tree);
+    const pts = [[0, 0, 0], [.45, .45, .7], [1.05, 1.5, .95], [1.25, 2.7, .9], [1.1, 3.9, .6], [.5, 4.6, .4]];
+    for (let i = 0; i < pts.length - 1; i++) { const A = new THREE.Vector3(...pts[i]), B = new THREE.Vector3(...pts[i + 1]); const L = A.distanceTo(B); const r0 = .32 - i * .045;
+      const c = cyl(r0 - .04, r0, L + .1, bark, 0, 0, 0, tree, 10); c.position.copy(A).lerp(B, .5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); }
+    for (const [x, y, z, s, ry] of [[.7, 1.0, 1.0, .9, -.5], [1.4, 2.2, 1.1, 1.0, -1.2], [1.0, 3.2, 1.0, .9, .4]]) leaf(tree, x, y, z, s, ry, -.4);
+    // canopy: overlapping lobes above the head
+    const can = new THREE.Group(); can.position.set(.2, 4.9, .3); tree.add(can); const cm = [M('#2f9a3a', { roughness: .85 }), M('#3cb043', { roughness: .85 }), M('#258232', { roughness: .85 })];
+    const cr = rng(11); for (let i = 0; i < 16; i++) { const a = cr() * Math.PI * 2, d = cr() * 1.9; const l = sph(.8 + cr() * .5, cm[i % 3], Math.cos(a) * d * 1.3, (cr() - .3) * .9, Math.sin(a) * d * .8, can, 12); l.scale.y = .75; }
+    // watermelons hanging under the canopy, clear of the face (x away from 0)
+    const NM = o.melons ?? 6; const mpos = [[-2.0, -1.0, .6], [2.1, -1.1, .7], [-1.3, -1.25, 1.3], [1.6, -1.3, 1.5], [-2.4, -.6, -.4], [2.6, -.7, -.3], [0, -.9, 1.7]];
+    for (let i = 0; i < Math.min(NM, mpos.length); i++) { const [x, y, z] = mpos[i]; cyl(.03, .03, .5, stem, x, y + .45, z, can, 6); const m = melon(.48, can, x, y, z); m.rotation.y = i; }
+    let stage0 = o.stage || 'none';
+    return { obj: g, update(t, an, sh) {
+      const A = sh?.actors?.[o.on]; if (!A || !A.c.upper) { g.visible = false; return; } onTorso(g, A);
+      let sk = stage0 === 'sprout' ? 1 : 0, tk = stage0 === 'tree' ? 1 : 0;
+      for (const a of an || []) { if (t < a.t0) continue; const u = clamp01((t - a.t0) / (a.dur || .45));
+        if (a.n === 'sprout') sk = Math.max(sk, back(u)); if (a.n === 'grow') { tk = Math.max(tk, back(u)); } }
+      const sway = Math.sin(t * 2.2) * .03;
+      spr.visible = sk > .01 && tk < .5; spr.scale.setScalar(Math.max(.001, sk)); spr.rotation.z = sway * 2;
+      tree.visible = tk > .01; tree.scale.setScalar(Math.max(.001, tk)); tree.rotation.z = sway; patch.visible = tk > .01;
+    } };
+  },
+
+  // ---------------------------------------------------------------------------------------------- papa's 1994 mango stump
+  aamstump(o = {}) {
+    const g = new THREE.Group(); const sk = new THREE.MeshStandardMaterial({ color: o.skin || '#c58c5c', roughness: .5 }); const sm = M(o.shirt || '#f4f4f4', { side: THREE.DoubleSide });
+    box(1.15, 1.75, .03, sk, 0, .98, .51, g);
+    const flaps = []; for (const s of [-1, 1]) { const h = new THREE.Group(); h.position.set(s * .6, 1, .53); g.add(h); box(.62, 1.95, .04, sm, -s * .3, 0, 0, h); for (let i = 0; i < 4; i++) sph(.045, M('#d8d0bc'), -s * .52, .7 - i * .45, .03, h, 6); flaps.push([h, s]); }
+    const stump = new THREE.Group(); stump.position.set(0, 1.0, .53); g.add(stump);
+    const bark = M('#7a5030', { roughness: .95 }); const c = cyl(.36, .42, .5, bark, 0, 0, .25, stump, 14); c.rotation.x = Math.PI / 2;
+    const ringT = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#d9b47a'; x.fillRect(0, 0, w, h); x.strokeStyle = '#a8794a'; x.lineWidth = 3; for (let r = 8; r < 64; r += 9) { x.beginPath(); x.arc(64, 64, r, 0, 7); x.stroke(); } });
+    const top = mesh(new THREE.CircleGeometry(.36, 20), new THREE.MeshStandardMaterial({ map: ringT, roughness: .9 })); top.position.z = .505; stump.add(top);
+    leaf(stump, .25, .25, .45, .55, -.6, -1.2);                                                // a tiny stubborn sprout
+    const tag = board(.62, .36, (x, w, h) => { x.fillStyle = '#fff6dc'; x.fillRect(0, 0, w, h); x.strokeStyle = '#8a5a3a'; x.lineWidth = 8; x.strokeRect(0, 0, w, h); FT(x, [o.tag || '1994'], w * .86, h * .8, { color: '#b3122a', maxSize: 120 }); }, { both: true });
+    tag.m.position.set(-.38, -.5, .56); tag.m.rotation.z = .12; stump.add(tag.m); const strg = cyl(.01, .01, .32, M('#444'), -.25, -.22, .55, stump, 4); strg.rotation.z = .6;
+    return { obj: g, update(t, an, sh) {
+      const A = sh?.actors?.[o.on]; if (!A || !A.c.upper) { g.visible = false; return; } onTorso(g, A); tag.refresh();
+      const a = (an || []).find(q => q.n === 'open'); const k = a ? (t < a.t0 ? 0 : back(clamp01((t - a.t0) / (a.dur || .5)))) : 1;
+      for (const [h, s] of flaps) h.rotation.y = s * k * 1.9; stump.visible = k > .35; stump.scale.setScalar(Math.max(.001, clamp01((k - .35) / .4)));
+    } };
+  },
+
+  // ---------------------------------------------------------------------------------------------- holdables
+  tarboozslice(o = {}) {
+    const g = new THREE.Group(); const sh = new THREE.Shape(); sh.moveTo(-.5, 0); sh.absarc(0, 0, .5, Math.PI, 0, true); sh.lineTo(-.5, 0);
+    const red = mesh(new THREE.ExtrudeGeometry(sh, { depth: .16, bevelEnabled: false, curveSegments: 16 }), M('#ef3b45', { roughness: .6 })); red.position.z = -.08; red.rotation.z = Math.PI; g.add(red);
+    const rind = mesh(new THREE.TorusGeometry(.5, .06, 6, 18, Math.PI), M('#2f8a32')); rind.rotation.z = Math.PI; g.add(rind);
+    for (const [x, y] of [[-.2, -.2], [.1, -.25], [0, -.1], [.25, -.12], [-.05, -.32]]) { const s = sph(.03, M('#111'), x, y, .09, g, 6); s.scale.set(1, 1.6, .5); }
+    g.rotation.z = Math.PI; g.scale.setScalar(o.s ?? 1);
+    return { obj: g, hold: { pos: [0, -.3, .32], rot: [0, 0, 0] } };
+  },
+  jhaari(o = {}) {
+    const g = new THREE.Group(); const gm = M('#2fa84f', { roughness: .4, metalness: .2 });
+    const b = cyl(.32, .36, .62, gm, 0, 0, 0, g, 16); const sp = cyl(.04, .07, .9, gm, 0, .15, .55, g, 8); sp.rotation.x = 1.05;
+    const rose = cyl(.12, .06, .1, M('#d8d8d8', { metalness: .6 }), 0, .4, .96, g, 10); rose.rotation.x = 1.05;
+    const hd = mesh(new THREE.TorusGeometry(.26, .045, 6, 14, Math.PI), gm); hd.position.set(0, .3, -.12); hd.rotation.y = Math.PI / 2; g.add(hd);
+    const water = new THREE.Group(); g.add(water); const wm = new THREE.MeshStandardMaterial({ color: '#7fd0ff', transparent: true, opacity: .75, roughness: .1, emissive: '#3fa8ff', emissiveIntensity: .3 });
+    const drops = []; for (let i = 0; i < 18; i++) { const d = sph(.05, wm, 0, 0, 0, water, 6); drops.push(d); }
+    water.visible = !!o.pour;
+    return { obj: g, hold: { pos: [0, -.45, .5], rot: [.2, 0, 0] }, update(t) {
+      if (!o.pour) return; drops.forEach((d, i) => { const ph = ((t * 1.6 + i / drops.length) % 1); const sx = ((i * 37) % 7 - 3) * .03;
+        d.position.set(sx, .42 - ph * 1.6 - ph * ph * 1.2, 1.0 + ph * .5); d.scale.setScalar(.8 + (i % 3) * .3); }); } };
+  },
+  aari(o = {}) {
+    const g = new THREE.Group(); const bl = new THREE.Shape(); bl.moveTo(0, 0); bl.lineTo(1.5, -.05); bl.lineTo(1.5, .12); bl.lineTo(0, .32); bl.lineTo(0, 0);
+    const blade = mesh(new THREE.ExtrudeGeometry(bl, { depth: .02, bevelEnabled: false }), M('#c9ced6', { metalness: .8, roughness: .25 })); blade.position.set(.1, -.15, -.01); g.add(blade);
+    for (let i = 0; i < 14; i++) { const tth = box(.05, .05, .02, M('#9aa0a8', { metalness: .8 }), .2 + i * .095, -.17 + i * -.004, 0, g); tth.rotation.z = .8; }
+    box(.36, .42, .1, M('#b3122a'), -.05, .02, 0, g);
+    g.rotation.y = -Math.PI / 2; g.scale.setScalar(o.s ?? 1);
+    return { obj: g, hold: { pos: [0, -.4, .2], rot: [0, 0, 0] } };
+  },
+
+  // ---------------------------------------------------------------------------------------------- watermelons + cart
+  tarbooz(o = {}) { const g = new THREE.Group(); const r = o.r ?? .55; if (o.cut) halfMelon(r, g, 0, r * .02, 0); else { const m = melon(r, g, 0, r, 0); m.rotation.y = o.yaw ?? .4; } return { obj: g }; },
+  tarboozthela(o = {}) {
+    const g = new THREE.Group(); const wd = M('#a8703f', { roughness: .85 }), wd2 = M('#7a4a26', { roughness: .9 });
+    box(5.2, .25, 2.8, wd, 0, 2.2, 0, g); for (const s of [-1, 1]) { box(5.2, .45, .12, wd2, 0, 2.5, s * 1.4, g); box(.12, .45, 2.8, wd2, s * 2.6, 2.5, 0, g); }
+    for (const s of [-1, 1]) { const w = new THREE.Group(); w.position.set(.6, 1.1, s * 1.62); g.add(w); const t = mesh(new THREE.TorusGeometry(1.0, .1, 8, 24), M('#2a2a2a')); w.add(t);
+      for (let i = 0; i < 6; i++) { const sp = box(.07, 1.95, .05, wd2, 0, 0, 0, w); sp.rotation.z = i * Math.PI / 6; } }
+    for (const s of [-1, 1]) { const h = box(2.6, .14, .14, wd2, -3.6, 2.3, s * 1.1, g); h.rotation.z = .1; }
+    box(.16, 2.1, .16, wd2, -2.4, 1.05, 0, g);                                               // rest leg
+    // pile: 3 layers
+    const r = .5; let k = 0; for (let L = 0; L < 3; L++) { const nx = 4 - L, nz = 2 - (L > 1 ? 1 : 0); for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const m = melon(r, g, -1.6 + L * .55 + i * 1.12, 2.8 + L * .78, (nz === 1 ? 0 : -.55 + j * 1.1)); m.rotation.y = k++ * .9; } }
+    halfMelon(.55, g, 1.95, 2.36, .7);
+    // slices fanned at the front
+    for (let i = 0; i < 3; i++) { const sl = PROPS.tarboozslice({ s: .7 }).obj; sl.position.set(1.6 + i * .32, 2.45, -.6); sl.rotation.set(-Math.PI / 2 + .3, 0, .2 * i); g.add(sl); }
+    // board on a pole
+    cyl(.08, .08, 3.2, wd2, 2.3, 3.8, -1.2, g, 8);
+    const bd = board(3.8, 2.3, (c, w, h) => { c.fillStyle = '#ffd21f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#b3122a'; c.lineWidth = 16; c.strokeRect(8, 8, w - 16, h - 16);
+      FT(c, o.lines || ['TAAZA TARBOOZ', 'BETE KE PET SE', '₹40 KILO'], w * .88, h * .84, { color: '#b3122a', maxSize: 110 }); }, { px: 300 });
+    bd.m.position.set(2.3, 5.9, -1.1); g.add(bd.m); g.scale.setScalar(o.s ?? 1);
+    return { obj: g, update() { bd.refresh(); } };
+  },
+});
+
+// ------------------------------------------------------------------------------------------------ dressed sets
+function frame(parent, w, h, x, y, z, ry, draw) { const f = new THREE.Group(); f.position.set(x, y, z); f.rotation.y = ry; parent.add(f); box(w + .25, h + .25, .1, M('#6b3e1f', { roughness: .7 }), 0, 0, 0, f);
+  const p = mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: canvasTex(256, Math.round(256 * h / w), draw), roughness: .8 }), false, false); p.position.z = .06; f.add(p); return f; }
+function clock(parent, x, y, z, ry) { const c = new THREE.Group(); c.position.set(x, y, z); c.rotation.y = ry; parent.add(c); const r = cyl(.62, .62, .12, M('#b3122a'), 0, 0, 0, c, 24); r.rotation.x = Math.PI / 2;
+  const f = mesh(new THREE.CircleGeometry(.54, 24), M('#fbf6e9')); f.position.z = .07; c.add(f); const h1 = box(.05, .32, .02, M('#111'), 0, .13, .08, c); const h2 = box(.04, .44, .02, M('#111'), .15, -.12, .085, c); h2.rotation.z = 2.4; h1.rotation.z = -.3; return c; }
+function toran(parent, x0, x1, y, z, ry = 0) { const t = new THREE.Group(); t.position.set(0, 0, 0); parent.add(t); const n = Math.round((x1 - x0) / .5);
+  for (let i = 0; i <= n; i++) { const x = x0 + i * (x1 - x0) / n; const s = sph(.16, M(i % 2 ? '#ff8a1f' : '#ffd21f', { roughness: .8 }), x, y - Math.sin(i / n * Math.PI) * .25, z, t, 8); if (i % 2) { const l = sph(.14, M('#2f9a3a'), x, y - .4 - Math.sin(i / n * Math.PI) * .25, z, t, 6); l.scale.set(.6, 1.4, .3); } } return t; }
+function matka(parent, x, z, s = 1) { const p = PROPS.potplant ? PROPS.potplant({}) : null; if (p) { p.obj.position.set(x, 0, z); p.obj.scale.setScalar(s); parent.add(p.obj); } }
+
+SETS.mnkt_ghar = function (opts = {}) {
+  const base = SETS.living_room({ softLight: true, room2: true, ...opts }); const g = base.group; const BZ = -6.88;
+  frame(g, 2.4, 1.7, 4.2, 5.4, BZ, 0, (c, w, h) => { c.fillStyle = '#9fd0ff'; c.fillRect(0, 0, w, h); c.fillStyle = '#7fc46a'; c.fillRect(0, h * .72, w, h);
+    const ppl = [['#f4f4f4', '#c58c5c', .25], ['#f4efe2', '#c58c5c', .5], ['#1d2a55', '#c58c5c', .75]]; for (const [sh, sk, fx] of ppl) { c.fillStyle = sh; c.fillRect(w * fx - 22, h * .45, 44, 70); c.fillStyle = sk; c.fillRect(w * fx - 18, h * .22, 36, 36); c.fillStyle = '#1b120c'; c.fillRect(w * fx - 19, h * .2, 38, 10); }
+    c.fillStyle = '#ff7a1a'; c.fillRect(w * .5 - 24, h * .44, 12, 74); });
+  frame(g, 1.2, 1.5, 6.6, 5.0, BZ, 0, (c, w, h) => { c.fillStyle = '#f6e6c8'; c.fillRect(0, 0, w, h); c.fillStyle = '#c99266'; c.fillRect(w * .3, h * .25, w * .4, h * .3); c.fillStyle = '#eee'; c.fillRect(w * .26, h * .18, w * .48, h * .1); c.fillStyle = '#7a4a26'; c.fillRect(w * .2, h * .6, w * .6, h * .35); });   // dada ji
+  clock(g, -7.4, 6.4, BZ, 0);
+  const cal = frame(g, 1.5, 2.0, 9.4, 4.6, BZ, 0, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8202a'; c.fillRect(0, 0, w, h * .3); c.fillStyle = '#111';
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) c.fillRect(14 + j * 34, h * .38 + i * 30, 22, 14); });
+  toran(g, -4.2, .2, 6.25, BZ + .15);
+  // fridge back-right corner
+  const fr = new THREE.Group(); fr.position.set(11.6, 0, -5.4); g.add(fr); box(2.4, 5.6, 2.0, M('#c8202f', { roughness: .35, metalness: .1 }), 0, 2.8, 0, fr); box(2.42, .06, 2.02, M('#8a1520'), 0, 3.9, 0, fr);
+  box(.12, 1.2, .12, M('#ddd', { metalness: .6 }), -.9, 4.6, 1.05, fr); box(.12, 1.6, .12, M('#ddd', { metalness: .6 }), -.9, 2.6, 1.05, fr);
+  for (const [x, y, c] of [[.3, 4.6, '#ffd21f'], [.6, 3.3, '#2b6cff'], [.1, 2.4, '#2f9a3a']]) box(.3, .3, .05, M(c), x, y, 1.02, fr);
+  matka(g, -12, -5.2, 1.1); matka(g, 12.4, 6, 1.0);
+  if (opts.table !== false) { const tb = new THREE.Group(); tb.position.set(opts.tableX ?? 4.5, 0, opts.tableZ ?? 3.5); g.add(tb); box(3.6, .2, 2.2, M('#a8703f', { roughness: .7 }), 0, 2.45, 0, tb); for (const x of [-1.6, 1.6]) for (const z of [-.9, .9]) box(.2, 2.4, .2, M('#7a4a26'), x, 1.2, z, tb);
+    box(3.7, .03, 2.3, M('#f4efe2'), 0, 2.56, 0, tb);
+    if (opts.tarbooz) { halfMelon(.6, tb, -.6, 2.6, 0); const p = sph(.05, M('#ccc'), 0, 0, 0); const plate = cyl(.6, .5, .08, M('#e9edf1', { metalness: .5, roughness: .3 }), .8, 2.62, 0, tb, 20);
+      for (let i = 0; i < 3; i++) { const sl = PROPS.tarboozslice({ s: .55 }).obj; sl.position.set(.6 + i * .22, 2.72, -.1); sl.rotation.set(-Math.PI / 2 + .25, 0, .3 * i); tb.add(sl); } } }
+  base.spots = { ...base.spots, table: { pos: [opts.tableX ?? 4.5, 0, (opts.tableZ ?? 3.5) + 1.8], yaw: 180 } };
+  return base;
+};
+
+SETS.mnkt_school = function (opts = {}) {
+  const base = SETS.classroom({ closed: true, ...opts }); const g = base.group;
+  frame(g, 3.4, 2.2, -8.88, 4.4, 7.4, Math.PI / 2, (c, w, h) => { c.fillStyle = '#fff7d6'; c.fillRect(0, 0, w, h); const L = 'ABCDEFGHIJKL'; const cs = ['#e8202a', '#2b6cff', '#2f9a3a', '#ff8a1f'];
+    c.font = "900 30px 'BS Black', sans-serif"; c.textAlign = 'center'; for (let i = 0; i < 12; i++) { c.fillStyle = cs[i % 4]; c.fillText(L[i], 26 + (i % 6) * 41, 50 + (i / 6 | 0) * 60); } });
+  frame(g, 3.0, 2.2, 8.88, 4.4, -6.0, -Math.PI / 2, (c, w, h) => { c.fillStyle = '#e6f6ff'; c.fillRect(0, 0, w, h); c.fillStyle = '#2f9a3a'; c.beginPath(); c.arc(w / 2, h * .55, 50, 0, 7); c.fill(); c.fillStyle = '#7a4a26'; c.fillRect(w / 2 - 8, h * .55, 16, 60); c.fillStyle = '#111'; c.font = "900 26px 'BS Black', sans-serif"; c.textAlign = 'center'; c.fillText('PED LAGAO', w / 2, 34); });
+  clock(g, 0, 7.2, 9.85, Math.PI);
+  matka(g, -7.8, 8.6, 1.0); matka(g, 7.8, -8.6, .95);
+  return base;
+};
+
+SETS.mnkt_gali = function (opts = {}) {
+  const base = SETS.gali({ charpai: 0, locks: false, ground: '#4f9a35', lane: '#8a8f99', drain: '#8e9199', bunting: true, ...opts }); const g = base.group;
+  const r = rng(404); const cols = ['#ff3b5c', '#ffd21f', '#2bb3ff', '#3fd06b', '#ff8a1f', '#b06bff'];
+  for (const z of [-1.5, 6.5]) { cyl(.02, .02, 30, M('#333'), 0, 9.4, z, g, 4).rotation.z = Math.PI / 2; for (let x = -14; x <= 14; x += .9) { const f = mesh(new THREE.ConeGeometry(.28, .55, 3), M(cols[(r() * 6) | 0], { side: THREE.DoubleSide }), false, false); f.position.set(x, 9.1, z); f.rotation.x = Math.PI; g.add(f); } }
+  matka(g, -9.5, -2.6, .9); matka(g, 9.8, -2.4, .9);
+  if (opts.sign) { const s = board(2.8, .9, (c, w, h) => { c.fillStyle = '#1f6e3a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#fff'; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16); FT(c, [opts.signText || 'GALI NO. 4'], w * .85, h * .7, { color: '#fff', maxSize: 90 }); });
+    s.m.position.set(-11.5, 6.4, -2.9); g.add(s.m); base._signRefresh = s.refresh; }
+  return base;
+};
