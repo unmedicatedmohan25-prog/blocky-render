@@ -39,6 +39,13 @@ export const EXPRESSIONS = {
   kiss: { eyes: 'shut', brows: 'up', mouth: 'kiss', extras: ['blush'] },
   tearsmile: { eyes: 'closed', brows: 'sad', mouth: 'smile', extras: ['tears'] },
   hiccup: { eyes: 'closed', brows: 'up', mouth: 'bigO', extras: ['blush'] },
+  // MNKT M2 'muh tedha': frozen crooked pout (mouth never changes, eyes do)
+  tedha: { eyes: 'dot', brows: 'one', mouth: 'tedha' },
+  tedhafrozen: { eyes: 'wide', brows: 'up', mouth: 'tedha', extras: ['frost'] },
+  tedhashock: { eyes: 'wide', brows: 'up', mouth: 'tedha', extras: ['sweat'] },
+  tedhasad: { eyes: 'dot', brows: 'sad', mouth: 'tedha' },
+  tedhaproud: { eyes: 'closed', brows: 'up', mouth: 'tedha', extras: ['blush'] },
+  tedhacool: { eyes: 'half', brows: 'one', mouth: 'tedha', extras: ['blush'] },
 };
 export const EXPRESSION_NAMES = Object.keys(EXPRESSIONS);
 
@@ -96,11 +103,20 @@ function mouth(g, type) {
     case 'smirk': g.beginPath(); g.moveTo(x - 46, y + 2); g.quadraticCurveTo(x + 10, y + 22, x + 48, y - 18); g.stroke(); break;
     case 'kiss': g.fillStyle = '#d8405a'; g.beginPath(); g.ellipse(x + 6, y + 2, 14, 12, 0, 0, 7); g.fill(); g.strokeStyle = '#151515'; g.lineWidth = 6; g.beginPath(); g.ellipse(x + 6, y + 2, 14, 12, 0, 0, 7); g.stroke(); break;
     case 'tongue': g.beginPath(); g.moveTo(x - 40, y); g.lineTo(x + 40, y); g.stroke(); g.fillStyle = '#e8566a'; g.beginPath(); g.ellipse(x + 8, y + 16, 16, 18, 0, 0, Math.PI); g.fill(); break;
+    case 'tedha': { // duck-face pout shoved to the viewer's right and tilted, cheek pulled on the left
+      g.save(); g.translate(x + 54, y - 12); g.rotate(-.42);
+      g.fillStyle = '#d8405a'; g.beginPath(); g.ellipse(0, -9, 30, 15, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(0, 10, 27, 15, 0, 0, 7); g.fill();
+      g.strokeStyle = BLK; g.lineWidth = 7; g.beginPath(); g.ellipse(0, -9, 30, 15, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(0, 10, 27, 15, 0, 0, 7); g.stroke();
+      g.lineWidth = 6; g.beginPath(); g.moveTo(-24, 1); g.quadraticCurveTo(0, 5, 24, 0); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(-9, -14, 8, 4, 0, 0, 7); g.fill(); g.restore();
+      g.strokeStyle = BLK; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 46, y - 2); g.quadraticCurveTo(x - 6, y + 6, x + 22, y - 2); g.stroke();
+      g.lineWidth = 6; g.beginPath(); g.arc(x - 56, y - 6, 12, -.6, 1.4); g.stroke(); break; }
     default: g.beginPath(); g.arc(x, y - 52, 62, .23 * Math.PI, .77 * Math.PI); g.stroke();
   }
 }
 function extras(g, list) {
   for (const e of list) {
+    if (e === 'frost') { g.strokeStyle = 'rgba(170,225,255,.95)'; g.lineWidth = 5; g.lineCap = 'round'; for (const [fx, fy, r] of [[FW / 2 + 128, 214, 20], [FW / 2 - 118, 200, 16], [FW / 2 + 70, 272, 13], [FW / 2 - 40, 268, 11]]) { for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; g.beginPath(); g.moveTo(fx - Math.cos(a) * r, fy - Math.sin(a) * r); g.lineTo(fx + Math.cos(a) * r, fy + Math.sin(a) * r); g.stroke(); } } g.fillStyle = 'rgba(200,238,255,.35)'; g.beginPath(); g.ellipse(FW / 2 + 54, 216, 70, 44, -.4, 0, 7); g.fill(); }
     if (e === 'blush') { g.fillStyle = 'rgba(255,90,110,.45)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(FW / 2 + s * 120, 196, 30, 14, 0, 0, 7); g.fill(); } }
     if (e === 'freckles') { g.fillStyle = 'rgba(120,60,20,.6)'; for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(FW / 2 + s * (100 + (i % 2) * 18), 184 + (i >> 1) * 14, 4, 0, 7); g.fill(); } }
     if (e === 'sweat') { g.fillStyle = 'rgba(90,180,255,.95)'; const x = FW / 2 + 150, y = 40; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 26, y + 44, x, y + 52); g.quadraticCurveTo(x - 26, y + 44, x, y); g.fill(); }
@@ -133,6 +149,6 @@ export function faceParts(expr, actorExtras = [], { blink = false, mouthOpen = f
   const p = { ...base, extras: [...(base.extras || []), ...actorExtras] };
   if (p.extras.includes('shades') && blink) blink = false;
   if (blink && !['closed', 'shut', 'x', 'heart', 'squeeze', 'spiral'].includes(p.eyes)) p.eyes = 'shut';
-  if (mouthOpen) p.mouth = ({ smile: 'open', grin: 'laugh', smirk: 'open', flat: 'o', frown: 'sadOpen', wavy: 'open', teeth: 'grin', o: 'bigO', open: 'o', bigO: 'o', laugh: 'grin', sadOpen: 'frown', tongue: 'open', yawn: 'bigO' })[p.mouth] || 'open';
+  if (mouthOpen) p.mouth = ({ smile: 'open', grin: 'laugh', smirk: 'open', flat: 'o', frown: 'sadOpen', wavy: 'open', teeth: 'grin', o: 'bigO', open: 'o', bigO: 'o', laugh: 'grin', sadOpen: 'frown', tongue: 'open', yawn: 'bigO', tedha: 'tedha' })[p.mouth] || 'open';
   return p;
 }

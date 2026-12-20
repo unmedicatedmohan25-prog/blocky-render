@@ -1,0 +1,161 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 30.315,
+ "lines": [
+  {
+   "text": "*Mummy ne kaha tha*",
+   "start": 0.0,
+   "end": 0.808
+  },
+  {
+   "text": "muh *tedha* mat kar,",
+   "start": 0.808,
+   "end": 1.615
+  },
+  {
+   "text": "waise hi *reh jaayega*…",
+   "start": 1.615,
+   "end": 2.596
+  },
+  {
+   "text": "maine *selfie* ke liye",
+   "start": 2.596,
+   "end": 3.577
+  },
+  {
+   "text": "kar diya.",
+   "start": 3.577,
+   "end": 4.538
+  },
+  {
+   "text": "Tabhi *thandi hawa* chali…",
+   "start": 4.538,
+   "end": 5.737
+  },
+  {
+   "text": "aur mera muh",
+   "start": 5.737,
+   "end": 6.337
+  },
+  {
+   "text": "wahin *jam* gaya.",
+   "start": 6.337,
+   "end": 7.616
+  },
+  {
+   "text": "Ab *khaana* khaata hoon",
+   "start": 7.616,
+   "end": 8.373
+  },
+  {
+   "text": "toh aadha",
+   "start": 8.373,
+   "end": 8.709
+  },
+  {
+   "text": "*gaal* pe lagta hai.",
+   "start": 8.709,
+   "end": 9.84
+  },
+  {
+   "text": "*Bittu* ne video daal di…",
+   "start": 9.84,
+   "end": 10.995
+  },
+  {
+   "text": "do din mein",
+   "start": 10.995,
+   "end": 11.572
+  },
+  {
+   "text": "*10 lakh* views.",
+   "start": 11.572,
+   "end": 12.842
+  },
+  {
+   "text": "Poora *mohalla*",
+   "start": 12.842,
+   "end": 13.538
+  },
+  {
+   "text": "tedha muh karke",
+   "start": 13.538,
+   "end": 14.291
+  },
+  {
+   "text": "*reel* banane laga.",
+   "start": 14.291,
+   "end": 15.661
+  },
+  {
+   "text": "Papa ne ghar ke bahar",
+   "start": 15.661,
+   "end": 16.651
+  },
+  {
+   "text": "*board* laga diya…",
+   "start": 16.651,
+   "end": 17.407
+  },
+  {
+   "text": "asli tedha muh,",
+   "start": 17.407,
+   "end": 18.106
+  },
+  {
+   "text": "selfie *20 rupaye*.",
+   "start": 18.106,
+   "end": 19.479
+  },
+  {
+   "text": "Doctor ne mera muh",
+   "start": 19.479,
+   "end": 20.362
+  },
+  {
+   "text": "*seedha* karne ki koshish ki…",
+   "start": 20.362,
+   "end": 21.657
+  },
+  {
+   "text": "ab *doctor* ka muh",
+   "start": 21.657,
+   "end": 22.422
+  },
+  {
+   "text": "bhi tedha hai.",
+   "start": 22.422,
+   "end": 23.628
+  },
+  {
+   "text": "Phir *dadi* ne bataya…",
+   "start": 23.628,
+   "end": 24.845
+  },
+  {
+   "text": "mummy ka *gusse* wala muh bhi",
+   "start": 24.845,
+   "end": 26.517
+  },
+  {
+   "text": "*2003* se",
+   "start": 26.517,
+   "end": 26.974
+  },
+  {
+   "text": "aise hi atka hai.",
+   "start": 26.974,
+   "end": 28.538
+  },
+  {
+   "text": "Aur yeh sab",
+   "start": 28.538,
+   "end": 29.052
+  },
+  {
+   "text": "isliye hua kyunki—",
+   "start": 29.052,
+   "end": 29.965
+  }
+ ]
+}

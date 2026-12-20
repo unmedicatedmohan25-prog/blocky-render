@@ -6,7 +6,7 @@
 //                anim slam {dur:.14} (big -> slams to size, shakes), lives o.life s (1.4) then fades. o.y screen pos (-1..1, .38),
 //                o.lines (['MUMMY NE','KAHA THA']), o.rot deg (-8), o.w fraction of frame width (.84). Pair with sfx 'mnkt_stamp'.
 //                anim stay = already stamped from t0 (no slam), lives o.life (.5) then fades: carry the stamp over a cut into the next shot.
-//  mnktburst   : particle burst. o.kind 'leaves'|'sparkle'|'seeds'|'dust'|'shreds' (o.color for shreds/dust), o.n (26), o.life (1.0),
+//  mnktburst   : particle burst. o.kind 'leaves'|'sparkle'|'seeds'|'dust'|'shreds'|'ice'|'splat' (M2) (o.color for shreds/dust), o.n (26), o.life (1.0),
 //                o.spread (1), o.on cast name (bursts from that actor's belly; o.dy/o.dz offset in torso units) else at `at`.
 //                anim pop at t0.
 // FOLLOW PROPS (o.on = cast name, ride the actor's torso)
@@ -119,11 +119,13 @@ Object.assign(PROPS, {
       else if (kind === 'sparkle') { m = mesh(new THREE.OctahedronGeometry(.11), EM(r() < .5 ? '#fff4a8' : '#ffffff', 2.2), false, false); g.add(m); }
       else if (kind === 'seeds') { m = sph(.06, M('#151515', { roughness: .4 }), 0, 0, 0, g, 6); m.scale.set(1, .5, 1.6); }
       else if (kind === 'shreds') { m = box(.26, .2, .03, M(o.color || '#1d2a55', { side: THREE.DoubleSide }), 0, 0, 0, g); }
+      else if (kind === 'ice') { m = mesh(new THREE.OctahedronGeometry(.13), EM(r() < .5 ? '#c9f0ff' : '#ffffff', .9), false, false); g.add(m); }
+      else if (kind === 'splat') { m = sph(.13, M(r() < .6 ? (o.color || '#f2b53c') : '#fff6dc', { roughness: .5 }), 0, 0, 0, g, 8); }
       else { m = sph(.28, M(o.color || '#e8dcc2', { transparent: true, opacity: .8, roughness: 1 }), 0, 0, 0, g, 8); }
       const a = r() * Math.PI * 2, el = (r() - .25) * 1.6, v = (2.2 + r() * 3.2) * sp;
       parts.push({ m, v: new THREE.Vector3(Math.cos(a) * Math.cos(el) * v, Math.sin(el) * v + 1.5, Math.sin(a) * Math.cos(el) * v * .7 + (o.on ? 1.2 * sp : 0)), sp: new THREE.Vector3(r() * 9, r() * 9, r() * 9) });
     }
-    const grav = kind === 'sparkle' ? -1 : kind === 'dust' ? .6 : -7; let base = null;
+    const grav = kind === 'sparkle' ? -1 : kind === 'ice' ? -2 : kind === 'dust' ? .6 : -7; let base = null;
     return { obj: g, update(t, an, sh) {
       const a = (an || []).find(q => q.n === 'pop'); const life = o.life ?? 1.0; const e = a ? t - a.t0 : -1;
       if (o.on) { const A = sh?.actors?.[o.on]; if (A) { const u = A.c.upper; u.updateMatrixWorld(true); const P = new THREE.Vector3(0, .55 + (o.dy ?? 0), .55 + (o.dz ?? 0)).applyMatrix4(u.matrixWorld); g.position.copy(toLocal(g, P)); g.rotation.set(0, 0, 0); const s = new THREE.Vector3(); u.matrixWorld.decompose(new THREE.Vector3(), new THREE.Quaternion(), s); base = s.y; g.scale.setScalar(s.y); } }
@@ -303,3 +305,83 @@ SETS.mnkt_clinic = function (opts = {}) {
     if (o.isMesh && o.position.y > 6.4 && o.geometry?.type === 'PlaneGeometry' && !o.userData.matte) { o.material = new THREE.MeshBasicMaterial({ color: '#d8d2c4' }); o.userData.matte = 1; } }); };
   return base;
 };
+
+// ================================================================================================ M2 "77 mnkt muh tedha" (20 Dec)
+// windgust  : cold wind streaks + snowflakes blowing across, world space. anim blow {dur 1.2} at t0. o.x0/o.x1 (-9..9) travel, o.y (4), o.z (2), o.h band height (3).
+// selfieboard: "selfie point" standee: marigold-framed cut-out frame (hole x -1.6..1.6, y 1.4..5.2) on legs, top board o.lines
+//              (['ASLI TEDHA MUH','SELFIE ₹20']), ring light on a stand at +x. Faces +z. Stand an actor ~0.6 behind it (z -0.6).
+// reelphone : big phone screen (2.2 x 4) with my tedha-muh reel: '#TEDHAMUH' tag, hearts, eye + views counter. anim count {dur} counts
+//             0 -> o.to (1000000, shown in Indian commas). Faces +z. o.s scale.
+// photo2003 : holdable framed photo: young mummy with her angry face, '2003' label (hold like paper). o.s scale.
+function inr(n) { const s = String(Math.round(n)); if (s.length <= 3) return s; const l3 = s.slice(-3); return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + l3; }
+function drawTedhaFace(c, cx, cy, S, skin = '#c58c5c') {
+  c.fillStyle = '#1b120c'; c.fillRect(cx - S * .55, cy - S * .62, S * 1.1, S * .3);
+  c.fillStyle = skin; c.fillRect(cx - S * .5, cy - S * .45, S, S * .95);
+  c.fillStyle = '#151515'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(cx + s * S * .2, cy - S * .1, S * .05, S * .08, 0, 0, 7); c.fill(); }
+  c.save(); c.translate(cx + S * .18, cy + S * .22); c.rotate(-.42); c.fillStyle = '#d8405a'; c.beginPath(); c.ellipse(0, -S * .03, S * .11, S * .055, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(0, S * .04, S * .1, S * .055, 0, 0, 7); c.fill(); c.restore();
+}
+Object.assign(PROPS, {
+  windgust(o = {}) {
+    const g = new THREE.Group(); const r = rng(o.seed ?? 31); const x0 = o.x0 ?? -9, x1 = o.x1 ?? 9, y = o.y ?? 4, z = o.z ?? 2, H = o.h ?? 3; const parts = [];
+    const sm = new THREE.MeshBasicMaterial({ color: '#eaf8ff', transparent: true, opacity: .75, depthWrite: false });
+    for (let i = 0; i < 16; i++) { const L = 1.4 + r() * 2.2; const m = mesh(new THREE.BoxGeometry(L, .13, .13), sm, false, false); g.add(m); parts.push({ m, L, dy: (r() - .5) * H, dz: (r() - .5) * 2, d: r() * .45, w: r() * 6, snow: false }); }
+    for (let i = 0; i < 22; i++) { const m = mesh(new THREE.OctahedronGeometry(.09), EM('#ffffff', .8), false, false); g.add(m); parts.push({ m, dy: (r() - .5) * H, dz: (r() - .5) * 2.4, d: r() * .5, w: r() * 6, snow: true }); }
+    return { obj: g, update(t, an) {
+      const a = (an || []).find(q => q.n === 'blow'); const dur = a?.dur ?? 1.2; const e = a ? (t - a.t0) / dur : -1; g.visible = e >= 0 && e <= 1.25; if (!g.visible) return;
+      for (const p of parts) { const k = Math.min(1.3, Math.max(0, (e - p.d) / .75)); p.m.visible = k > 0 && k < 1.25; const x = x0 + (x1 - x0) * k;
+        p.m.position.set(x, y + p.dy + Math.sin(k * 6 + p.w) * .35, z + p.dz); if (p.snow) p.m.rotation.set(t * 5 + p.w, t * 4, 0); else p.m.rotation.z = Math.cos(k * 6 + p.w) * .2; }
+    } };
+  },
+  selfieboard(o = {}) {
+    const g = new THREE.Group(); const wd = M('#7a4a26', { roughness: .85 }); const pk = M('#ff3b8d', { roughness: .5 });
+    const X = 1.6, Y0 = 1.4, Y1 = 5.2, T = .5;
+    box(2 * X + 2 * T, T, .25, pk, 0, Y1 + T / 2, 0, g); box(2 * X + 2 * T, T, .25, pk, 0, Y0 - T / 2, 0, g);
+    for (const s of [-1, 1]) { box(T, Y1 - Y0 + 2 * T, .25, pk, s * (X + T / 2), (Y0 + Y1) / 2, 0, g); box(.22, Y0 - T, .22, wd, s * (X + .2), (Y0 - T) / 2, 0, g); }
+    const r = rng(9); const n = 34; for (let i = 0; i < n; i++) { const u = i / n; let x, y; const P = 2 * (2 * X + T) + 2 * (Y1 - Y0 + T), d = u * P, W = 2 * X + T, Hh = Y1 - Y0 + T;
+      if (d < W) { x = -X - T / 2 + d; y = Y1 + T / 2; } else if (d < W + Hh) { x = X + T / 2; y = Y1 + T / 2 - (d - W); } else if (d < 2 * W + Hh) { x = X + T / 2 - (d - W - Hh); y = Y0 - T / 2; } else { x = -X - T / 2; y = Y0 - T / 2 + (d - 2 * W - Hh); }
+      sph(.2, M(r() < .5 ? '#ff8a1f' : '#ffc21f', { roughness: .9 }), x, y, .16, g, 8); }
+    for (let i = 0; i < 2; i++) for (const s of [-1, 1]) { const l = sph(.18, M('#2f9a3a'), s * (X + .3), Y1 + .55 + i * .2, .1, g, 6); l.scale.set(1.8, .5, .5); }
+    const bd = board(4.6, 1.6, (c, w, h) => { c.fillStyle = '#ffd21f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#b3122a'; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14);
+      FT(c, o.lines || ['ASLI TEDHA MUH', 'SELFIE ₹20'], w * .9, h * .8, { color: '#b3122a', maxSize: 120 }); }, { px: 300 });
+    bd.m.position.set(0, Y1 + T + .95, .05); g.add(bd.m); for (const s of [-1, 1]) box(.16, 1.0, .16, wd, s * 1.6, Y1 + T + .2, -.05, g);
+    // ring light
+    const rl = new THREE.Group(); rl.position.set(o.ringX ?? 3.6, 0, .6); g.add(rl); cyl(.06, .06, 4.2, M('#222'), 0, 2.1, 0, rl, 8);
+    for (let i = 0; i < 3; i++) { const lg = box(.05, .05, 1.1, M('#222'), 0, .15, 0, rl); lg.rotation.y = i * 2.1; lg.position.set(Math.sin(i * 2.1) * .5, .12, Math.cos(i * 2.1) * .5); }
+    const ring = mesh(new THREE.TorusGeometry(.62, .1, 10, 32), EM('#ffffff', 1.6), false, false); ring.position.set(0, 4.6, 0); rl.add(ring);
+    box(.32, .55, .05, M('#111'), 0, 4.6, .04, rl);
+    g.scale.setScalar(o.s ?? 1);
+    return { obj: g, update() { bd.refresh(); } };
+  },
+  reelphone(o = {}) {
+    const g = new THREE.Group(); const S = o.s ?? 1; const to = o.to ?? 1000000;
+    const shell = box(2.4, 4.3, .18, M('#151518', { roughness: .3 }), 0, 0, 0, g); void shell;
+    const W = 512, Hh = 930; const cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const c = cv.getContext('2d');
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+    const scr = mesh(new THREE.PlaneGeometry(2.2, 4.0), new THREE.MeshBasicMaterial({ map: tx, toneMapped: false }), false, false); scr.position.z = .1; g.add(scr);
+    let last = '';
+    const draw = (v) => { const key = inr(v) + (fontOK() ? 'f' : 'n'); if (key === last) return; last = key;
+      const gr = c.createLinearGradient(0, 0, 0, Hh); gr.addColorStop(0, '#ff5fa2'); gr.addColorStop(1, '#7a3cff'); c.fillStyle = gr; c.fillRect(0, 0, W, Hh);
+      c.fillStyle = '#9fd0ff'; c.fillRect(40, 150, W - 80, 470); drawTedhaFace(c, W / 2, 400, 300);
+      c.fillStyle = '#1d2a55'; c.fillRect(W / 2 - 170, 560, 340, 60);
+      FT(c, ['#TEDHAMUH'], W * .9, 110, { color: '#fff', maxSize: 74 });
+      for (const [hx, hy, hs] of [[440, 680, 34], [400, 590, 22], [455, 520, 16]]) { c.fillStyle = '#ff2d55'; c.beginPath(); c.moveTo(hx, hy + hs); c.bezierCurveTo(hx - hs * 1.8, hy - hs * .2, hx - hs * .8, hy - hs * 1.5, hx, hy - hs * .5); c.bezierCurveTo(hx + hs * .8, hy - hs * 1.5, hx + hs * 1.8, hy - hs * .2, hx, hy + hs); c.fill(); }
+      c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(0, 700, W, 230);
+      c.save(); c.translate(0, 720); FT(c, [inr(v)], W * .92, 120, { color: '#ffffff', maxSize: 120 }); c.restore();
+      c.save(); c.translate(0, 840); FT(c, ['VIEWS'], W, 70, { color: '#ffd21f', maxSize: 60 }); c.restore(); tx.needsUpdate = true; };
+    draw(o.from ?? 0); g.scale.setScalar(S);
+    return { obj: g, update(t, an) { const a = (an || []).find(q => q.n === 'count'); let v = o.from ?? 0; if (a) { const k = Math.min(1, Math.max(0, (t - a.t0) / (a.dur ?? 1.5))); v = (o.from ?? 0) + (to - (o.from ?? 0)) * (k * k * (3 - 2 * k)); }
+      draw(v); } };
+  },
+  photo2003(o = {}) {
+    const g = new THREE.Group(); box(1.5, 1.85, .08, M('#6b3e1f', { roughness: .6 }), 0, 0, 0, g);
+    const bd = board(1.3, 1.65, (c, w, h) => { c.fillStyle = '#e9d7a8'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(120,80,30,.18)'; c.fillRect(0, 0, w, h);
+      const cx = w / 2, S = w * .5; c.fillStyle = '#f4efe2'; c.fillRect(cx - S * .55, h * .55, S * 1.1, h * .3); c.fillStyle = '#ff7a1a'; c.fillRect(cx - S * .5, h * .55, S * .22, h * .3);
+      c.fillStyle = '#1b120c'; c.fillRect(cx - S * .55, h * .12, S * 1.1, S * .3); c.fillStyle = '#c58c5c'; c.fillRect(cx - S * .48, h * .18, S * .96, S * .82);
+      const ey = h * .18 + S * .3; c.strokeStyle = '#151515'; c.lineWidth = 7; c.lineCap = 'round';
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(cx + s * S * .32, ey - S * .12); c.lineTo(cx + s * S * .08, ey - S * .04); c.stroke(); c.fillStyle = '#151515'; c.beginPath(); c.arc(cx + s * S * .2, ey + S * .04, 6, 0, 7); c.fill(); }
+      c.beginPath(); c.arc(cx, ey + S * .5, S * .22, 1.2 * Math.PI, 1.8 * Math.PI); c.stroke();
+      c.fillStyle = '#fbf6ea'; c.fillRect(0, h * .86, w, h * .14); c.save(); c.translate(0, h * .86); FT(c, ['2003'], w, h * .14, { color: '#b3122a', maxSize: 60 }); c.restore(); }, { px: 300 });
+    bd.m.position.z = .05; g.add(bd.m); g.scale.setScalar(o.s ?? 1);
+    return { obj: g, hold: { pos: [0, 0, .6], rot: [-1.0, 0, 0] }, update() { bd.refresh(); } };
+  },
+});
