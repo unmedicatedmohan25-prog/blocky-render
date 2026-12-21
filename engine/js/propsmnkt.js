@@ -641,3 +641,69 @@ Object.assign(PROPS, {
     g.scale.setScalar(o.s ?? 1); return { obj: g, hold: { pos: [0, -.3, .5], rot: [0, 0, 0] } };
   },
 });
+// ================================================================================================ M5 "80 mnkt sabzi" (22 Dec) - appended section
+// sabzithela : sabzi cart (faces +z; actor stands behind at z -1.7): wooden bed (top y 2.3) piled with tomato / aloo / pyaaz / bhindi /
+//              gobhi / dhaniya / nimbu heaps, hanging brass taraazu, striped umbrella, front board o.lines (['TAAZA SABZI']), o.upi adds a
+//              UPI QR standee on the bed. anim pop {dur .8}: every part springs up from nothing (staggered) - "the thela grows around me".
+// tokri      : bamboo basket heaped with tomatoes. o.on cast = on that head (anim pop springs it in), else sits at `at`.
+// sabziburst : veggies (aloo, pyaaz, tomato) tumble out from `at` and bounce on the floor (o.floor y, 0). o.n (14). anim pop.
+// mnktsign   : pop-up sign board o.lines, o.bg, o.fg, o.w/o.h; anim pop. Faces +z.
+const VEG = { tomato: ['#e8302a', .26], aloo: ['#b98a4e', .28], pyaaz: ['#b8487a', .26], nimbu: ['#ffd21f', .18] };
+function heap(parent, kind, x, z, n, r0, seed) { const r = rng(seed); const [c, s] = VEG[kind]; const m = M(c, { roughness: .55 }); const out = [];
+  for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * r0, layer = 1 - d / r0; const p = sph(s * (.85 + r() * .3), m, x + Math.cos(a) * d, 2.42 + s + layer * .55 * r0 + r() * .1, z + Math.sin(a) * d, parent, 10);
+    if (kind === 'aloo') p.scale.set(1.15, .85, 1); out.push(p); } return out; }
+const popE = k => k <= 0 ? 0.0001 : k >= 1 ? 1 : back(k);
+Object.assign(PROPS, {
+  sabzithela(o = {}) {
+    const g = new THREE.Group(); const wd = M('#a8703f', { roughness: .75 }), wd2 = M('#6b4423', { roughness: .8 }); const parts = [];
+    const P = (obj, d) => { parts.push({ obj, d, s0: obj.scale.clone() }); return obj; };
+    const cart = new THREE.Group(); g.add(cart); P(cart, 0);
+    box(5.6, .22, 2.6, wd, 0, 2.3, 0, cart); for (const s of [-1, 1]) { box(5.6, .4, .12, wd2, 0, 2.55, s * 1.3, cart); box(.12, .4, 2.6, wd2, s * 2.8, 2.55, 0, cart); }
+    for (const s of [-1, 1]) { const w = cyl(1.0, 1.0, .18, wd2, s * 1.6, 1.0, 1.4, cart, 20); w.rotation.x = Math.PI / 2; const w2 = cyl(1.0, 1.0, .18, wd2, s * 1.6, 1.0, -1.4, cart, 20); w2.rotation.x = Math.PI / 2;
+      for (let i = 0; i < 4; i++) { const sp = box(.07, 1.9, .05, wd, s * 1.6, 1.0, 1.42, cart); sp.rotation.z = i * Math.PI / 4; } }
+    for (const s of [-1, 1]) { const h = box(2.2, .14, .14, wd2, -3.8, 2.4, s * 1.0, cart); h.rotation.z = .12; }
+    const veg = new THREE.Group(); g.add(veg); P(veg, .18);
+    heap(veg, 'tomato', -1.9, -.3, 26, .75, 1); heap(veg, 'aloo', -.6, .45, 22, .7, 2); heap(veg, 'pyaaz', .7, -.4, 22, .7, 3); heap(veg, 'nimbu', 2.2, .6, 14, .45, 4);
+    const bh = M('#3f9a3a', { roughness: .6 }); for (let i = 0; i < 14; i++) { const b = box(.12, .12, .8, bh, 1.8 + (i % 4) * .17, 2.55 + (i / 4 | 0) * .13, -.5 + (i % 3) * .1, veg); b.rotation.y = .3 * (i % 3); }
+    const gob = new THREE.Group(); gob.position.set(-.6, 2.5, -.75); veg.add(gob); sph(.42, M('#f4f1e3', { roughness: .9 }), 0, .3, 0, gob, 10); for (let i = 0; i < 5; i++) { const l = sph(.3, bh, Math.cos(i * 1.26) * .38, .2, Math.sin(i * 1.26) * .38, gob, 6); l.scale.set(1, .5, 1); }
+    for (let i = 0; i < 4; i++) { const dg = new THREE.Group(); dg.position.set(2.5 - i * .3, 2.5, -1.0); veg.add(dg); for (let j = 0; j < 6; j++) { const st = box(.05, .7, .05, M('#2f9a3a'), (j - 3) * .05, .35, 0, dg); st.rotation.z = (j - 3) * .12; sph(.13, M('#4cc04a'), (j - 3) * .09, .75, 0, dg, 6); } }
+    const tz = new THREE.Group(); tz.position.set(-2.6, 5.0, 1.1); g.add(tz); P(tz, .35); const br = M('#d9a43a', { metalness: .8, roughness: .3 });
+    box(.06, 1.2, .06, br, 0, -.6, 0, tz); box(1.8, .08, .08, br, 0, -1.2, 0, tz); for (const s of [-1, 1]) { const pn = cyl(.38, .26, .1, br, s * .85, -2.1, 0, tz, 16); void pn; for (let i = 0; i < 3; i++) { const st = box(.02, .9, .02, br, s * .85 + Math.cos(i * 2.1) * .3, -1.65, Math.sin(i * 2.1) * .3, tz); st.rotation.z = -Math.cos(i * 2.1) * .3; } }
+    const um = new THREE.Group(); um.position.set(.4, 0, -1.4); g.add(um); P(um, .45); cyl(.08, .08, 8.2, M('#555'), 0, 4.1, 0, um, 8);
+    const ut = canvasTex(256, 32, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#ffd21f' : '#e8202a'; c.fillRect(i * w / 8, 0, w / 8, h); } });
+    const can = mesh(new THREE.ConeGeometry(3.6, 1.4, 16, 1, true), new THREE.MeshStandardMaterial({ map: ut, side: THREE.DoubleSide, roughness: .8 }), false, false); can.position.y = 8.6; um.add(can);
+    const bd = board(3.4, 1.0, (c, w, h) => { c.fillStyle = '#fff6e0'; c.fillRect(0, 0, w, h); c.strokeStyle = '#2f9a3a'; c.lineWidth = 12; c.strokeRect(6, 6, w - 12, h - 12); FT(c, o.lines || ['TAAZA SABZI'], w * .9, h * .78, { color: '#1f6e3a', maxSize: 110 }); }, { px: 220 });
+    bd.m.position.set(0, 1.85, 1.36); g.add(bd.m); P(bd.m, .3);
+    let qr = null; if (o.upi) { qr = board(1.5, 2.1, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#5f259f'; c.fillRect(0, 0, w, h * .2); c.save(); FT(c, ['PAPA UPI'], w * .9, h * .16, { color: '#fff', maxSize: 60 }); c.restore();
+        const r = rng(7); const q = w * .7, x0 = w * .15, y0 = h * .26, n = 17, cs = q / n; c.fillStyle = '#111'; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (r() < .5) c.fillRect(x0 + i * cs, y0 + j * cs, cs, cs);
+        for (const [a, b2] of [[0, 0], [n - 5, 0], [0, n - 5]]) { c.fillStyle = '#111'; c.fillRect(x0 + a * cs, y0 + b2 * cs, cs * 5, cs * 5); c.fillStyle = '#fff'; c.fillRect(x0 + (a + 1) * cs, y0 + (b2 + 1) * cs, cs * 3, cs * 3); c.fillStyle = '#111'; c.fillRect(x0 + (a + 2) * cs, y0 + (b2 + 2) * cs, cs, cs); }
+        c.save(); c.translate(0, h * .86); FT(c, ['SCAN & PAY'], w * .9, h * .12, { color: '#5f259f', maxSize: 50 }); c.restore(); }, { px: 260 });
+      qr.m.position.set(2.0, 3.75, .9); qr.m.rotation.y = -.25; g.add(qr.m); P(qr.m, .55); }
+    g.scale.setScalar(o.s ?? 1);
+    return { obj: g, update(t, an = []) { bd.refresh(); qr?.refresh(); const a = an.find(q => q.n === 'pop'); for (const p of parts) { const k = a ? (t - a.t0 - p.d * (a.dur ?? .8)) / ((a.dur ?? .8) * .55) : 1; const e = popE(k); p.obj.scale.copy(p.s0).multiplyScalar(e); p.obj.visible = e > .001; } } };
+  },
+  tokri(o = {}) {
+    const root = new THREE.Group(); const inner = new THREE.Group(); root.add(inner); const bam = M('#c9a15a', { roughness: .85 });
+    const b = cyl(.95, .6, .7, bam, 0, .35, 0, inner, 18); void b; for (let i = 0; i < 4; i++) { const rg = mesh(new THREE.TorusGeometry(.62 + i * .1, .035, 5, 18), M('#a8803f')); rg.rotation.x = Math.PI / 2; rg.position.y = .1 + i * .18; inner.add(rg); }
+    const tm = M('#e8302a', { roughness: .5 }); const r = rng(5); for (let i = 0; i < 16; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * .7; sph(.22, tm, Math.cos(a) * d, .75 + (.7 - d) * .45 + r() * .08, Math.sin(a) * d, inner, 10); }
+    inner.position.y = .55;
+    return { obj: root, update(t, an = [], sh) {
+      const a = an.find(q => q.n === 'pop'); const e = a ? popE((t - a.t0) / (a.dur ?? .5)) : 1; inner.scale.setScalar(e); inner.visible = e > .001;
+      if (o.on) { const h = sh?.actors?.[o.on]?.c?.head; root.visible = !!h; if (!h) return; h.updateMatrixWorld(true); root.parent?.updateMatrixWorld(true); const m = new THREE.Matrix4().copy(root.parent.matrixWorld).invert().multiply(h.matrixWorld); m.decompose(root.position, root.quaternion, root.scale); }
+    } };
+  },
+  sabziburst(o = {}) {
+    const g = new THREE.Group(); const r = rng(o.seed ?? 3); const n = o.n ?? 14; const ks = ['aloo', 'pyaaz', 'tomato', 'aloo']; const ps = [];
+    for (let i = 0; i < n; i++) { const [c, s] = VEG[ks[i % 4]]; const m = sph(s * 1.3, M(c, { roughness: .55 }), 0, 0, 0, g, 10); ps.push({ m, vx: (r() - .5) * 4, vz: (r() - .2) * 3.5, vy: 2 + r() * 3, d: r() * .25, s }); }
+    return { obj: g, update(t, an = []) { const a = an.find(q => q.n === 'pop'); g.updateMatrixWorld(true); const y0 = (o.floor ?? 0) - g.getWorldPosition(new THREE.Vector3()).y;
+      for (const p of ps) { const tt = a ? t - a.t0 - p.d : -1; p.m.visible = tt > 0; if (tt <= 0) continue; let y = p.vy * tt - 9 * tt * tt, x = p.vx * tt, z = p.vz * tt; const fl = y0 + p.s * 1.3;
+        if (y < fl) { const tl = (p.vy + Math.sqrt(p.vy * p.vy + 36 * -fl)) / 18; const t2 = tt - tl; x = p.vx * Math.min(tt, tl + .4) * 1; z = p.vz * Math.min(tt, tl + .4); y = fl + Math.max(0, p.vy * .35 * t2 - 9 * t2 * t2); } p.m.position.set(x, y, z); p.m.rotation.set(tt * 4, tt * 3, 0); } } };
+  },
+  mnktsign(o = {}) {
+    const g = new THREE.Group(); const W = o.w ?? 4, H = o.h ?? 2.4; const bd = board(W, H, (c, w, h) => { c.fillStyle = o.bg || '#ffd21f'; c.fillRect(0, 0, w, h); c.strokeStyle = o.fg || '#b3122a'; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14);
+      FT(c, o.lines || ['?'], w * .88, h * .84, { color: o.fg || '#b3122a', maxSize: 120 }); }, { px: 300 }); g.add(bd.m);
+    if (o.legs) for (const s of [-1, 1]) box(.12, o.legs, .12, M('#6b4423'), s * W * .4, -H / 2 - o.legs / 2, -.05, g);
+    g.scale.setScalar(o.s ?? 1);
+    return { obj: g, update(t, an = []) { bd.refresh(); const a = an.find(q => q.n === 'pop'); const e = a ? popE((t - a.t0) / (a.dur ?? .45)) : 1; g.scale.setScalar((o.s ?? 1) * e); g.visible = e > .001; } };
+  },
+});
