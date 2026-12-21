@@ -1,0 +1,146 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 30.486,
+ "lines": [
+  {
+   "text": "*Mummy ne kaha tha*",
+   "start": 0.0,
+   "end": 0.816
+  },
+  {
+   "text": "doodh nahi piyoge toh",
+   "start": 0.816,
+   "end": 1.866
+  },
+  {
+   "text": "*lambe* nahi hoge…",
+   "start": 1.866,
+   "end": 2.624
+  },
+  {
+   "text": "maine poora *gilaas*",
+   "start": 2.624,
+   "end": 3.557
+  },
+  {
+   "text": "pee liya.",
+   "start": 3.557,
+   "end": 4.823
+  },
+  {
+   "text": "Gilaas *neeche* rakha…",
+   "start": 4.823,
+   "end": 5.849
+  },
+  {
+   "text": "aur main seedha",
+   "start": 5.849,
+   "end": 6.634
+  },
+  {
+   "text": "*ek foot* lamba",
+   "start": 6.634,
+   "end": 7.298
+  },
+  {
+   "text": "ho gaya.",
+   "start": 7.298,
+   "end": 8.521
+  },
+  {
+   "text": "*Teesre* gilaas ke baad",
+   "start": 8.521,
+   "end": 9.601
+  },
+  {
+   "text": "mera *sir* darwaze se",
+   "start": 9.601,
+   "end": 10.562
+  },
+  {
+   "text": "*takraane* laga.",
+   "start": 10.562,
+   "end": 12.142
+  },
+  {
+   "text": "*Bittu* ne bhi",
+   "start": 12.142,
+   "end": 12.68
+  },
+  {
+   "text": "*paanch* gilaas piye…",
+   "start": 12.68,
+   "end": 13.542
+  },
+  {
+   "text": "uski bas *doodh wali* moonch",
+   "start": 13.542,
+   "end": 14.726
+  },
+  {
+   "text": "aayi.",
+   "start": 14.726,
+   "end": 15.795
+  },
+  {
+   "text": "Papa mujhse mohalle ki",
+   "start": 15.795,
+   "end": 16.916
+  },
+  {
+   "text": "atki *patangein* utarwaane lage…",
+   "start": 16.916,
+   "end": 18.449
+  },
+  {
+   "text": "*10 rupaye* patang.",
+   "start": 18.449,
+   "end": 20.134
+  },
+  {
+   "text": "*Dasve* gilaas pe main",
+   "start": 20.134,
+   "end": 21.086
+  },
+  {
+   "text": "chhat ki *tanki* ke",
+   "start": 21.086,
+   "end": 21.871
+  },
+  {
+   "text": "*barabar* ho gaya.",
+   "start": 21.871,
+   "end": 23.655
+  },
+  {
+   "text": "Phir *dadi* tabele se",
+   "start": 23.655,
+   "end": 24.597
+  },
+  {
+   "text": "hamari *bhains* le aayi…",
+   "start": 24.597,
+   "end": 26.257
+  },
+  {
+   "text": "Woh toh roz apna doodh",
+   "start": 26.257,
+   "end": 27.184
+  },
+  {
+   "text": "*khud* peeti hai.",
+   "start": 27.184,
+   "end": 28.653
+  },
+  {
+   "text": "Aur yeh sab",
+   "start": 28.653,
+   "end": 29.187
+  },
+  {
+   "text": "isliye hua kyunki—",
+   "start": 29.187,
+   "end": 30.136
+  }
+ ]
+}

@@ -613,7 +613,7 @@ Object.assign(PROPS, {
     const g = new THREE.Group(); const W = o.w ?? 3.6, H = o.h ?? 7.6, wd = M('#6b3e1f', { roughness: .7 });
     box(.35, H, .5, wd, -W / 2, H / 2, 0, g); box(.35, H, .5, wd, W / 2, H / 2, 0, g); box(W + .7, .45, .55, wd, 0, H + .1, 0, g);
     const dk = mesh(new THREE.PlaneGeometry(W, H), M('#2a1f19', { roughness: 1 }), false, false); dk.position.set(0, H / 2, -.22); g.add(dk);
-    const leaf = new THREE.Group(); leaf.position.set(-W / 2 + .1, 0, 0); leaf.rotation.y = -1.25; g.add(leaf); box(W - .2, H - .2, .16, M('#8a5a2e', { roughness: .6 }), (W - .2) / 2, H / 2, 0, leaf);
+    const leaf = new THREE.Group(); leaf.position.set(-W / 2 + .1, 0, -.1); leaf.rotation.y = 1.25; g.add(leaf); box(W - .2, H - .2, .16, M('#8a5a2e', { roughness: .6 }), (W - .2) / 2, H / 2, 0, leaf);
     for (const y of [H * .3, H * .7]) box(W - .9, .9, .05, M('#74481f'), (W - .2) / 2, y, .1, leaf);
     const pt = canvasTex(128, 256, (c, w, h) => { c.fillStyle = '#ff9f1f'; c.fillRect(0, 0, w, h); c.fillStyle = '#b3122a'; for (let y = 10; y < h; y += 36) for (let x = 8 + ((y / 36) % 2) * 14; x < w; x += 28) { c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill(); } });
     const cu = mesh(new THREE.PlaneGeometry(W * .45, H * .92), new THREE.MeshStandardMaterial({ map: pt, roughness: .9, side: THREE.DoubleSide }), false, false); cu.position.set(W * .26, H * .52, .3); g.add(cu);
