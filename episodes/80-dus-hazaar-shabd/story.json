@@ -1,0 +1,1451 @@
+{
+ "title": "Dus Hazaar Shabd",
+ "logline": "In this mohalla everyone gets only 10,000 words for life; dadi saved her last 3 for my wedding.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 80,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "pappu": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "shirt": "#16a3a3",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#1f8a5a",
+   "pants": "#1f8a5a",
+   "odhni": "#ffd21f"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#b97a4a",
+   "shirt": "#ff8c1a",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "dadi": {
+   "preset": "dadi"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": "#1f6fbf",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "uncle": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#f2c230",
+   "shirtDesign": "plain",
+   "pants": "#5b4a3a",
+   "hair": "bald",
+   "beard": null,
+   "mooch": "#3a2a1a",
+   "extras": [
+    "glasses"
+   ]
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "on": "me",
+     "v": 10000,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.2,
+     "scale": 0.7,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "das",
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "type": "umar49",
+     "on": "aunty",
+     "v": 10000,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.2,
+     "scale": 0.7,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "hazaar",
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "type": "umar49",
+     "on": "uncle",
+     "v": 10000,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.2,
+     "scale": 0.7,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "shabd",
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "aunty": {
+     "at": [
+      -3.4,
+      0,
+      3.4
+     ],
+     "face": 20,
+     "expr": "sus"
+    },
+    "me": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "point",
+       "at": "das",
+       "dur": 1.2
+      }
+     ]
+    },
+    "uncle": {
+     "at": [
+      3.4,
+      0,
+      3.4
+     ],
+     "face": -20,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       21.0
+      ],
+      "look": [
+       0,
+       4.8,
+       1.5
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       19.8
+      ],
+      "look": [
+       0,
+       4.8,
+       1.5
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "10,000 SHABD",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "milte",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "popup",
+     "at": "das",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Is mohalle mein har insaan ko poori zindagi mein",
+    "sirf *das hazaar shabd* milte hain."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "on": "pappu",
+     "v": 10000,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.2,
+     "scale": 0.62,
+     "anim": [
+      {
+       "do": "set",
+       "at": "game",
+       "v": 0,
+       "dur": 1.8,
+       "ease": "lin"
+      },
+      {
+       "do": "buzz",
+       "at": "ishaaron",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "pappu": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "furious",
+     "hold": {
+      "type": "phone",
+      "color": "#ff3b3b"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 3.0
+      },
+      {
+       "do": "talk",
+       "at": "game",
+       "dur": 1.8
+      },
+      {
+       "expr": "blank",
+       "at": "ishaaron"
+      },
+      {
+       "do": "wave",
+       "at": "ishaaron",
+       "dur": 1.0
+      },
+      {
+       "do": "point",
+       "at": "baat",
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.6,
+       12.5
+      ],
+      "look": [
+       0.2,
+       4.4,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.6,
+       11.6
+      ],
+      "look": [
+       0.2,
+       4.4,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "pappu",
+     "at": "game",
+     "dur": 1.4,
+     "gain": 0.6
+    },
+    {
+     "sfx": "tick",
+     "at": "game",
+     "gain": 0.4
+    },
+    {
+     "sfx": "buzzer",
+     "at": "ishaaron",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "CLASS 8",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "aathvi",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Pappu* ne saare shabd *aathvi class* mein hi",
+    "*game mein gaali* dene mein uda diye…",
+    "ab bas *ishaaron* mein baat karta hai."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "on": "mummy",
+     "v": 10000,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.2,
+     "scale": 0.62,
+     "anim": [
+      {
+       "do": "set",
+       "at": "Mummy",
+       "v": 0,
+       "dur": 3.4,
+       "ease": "lin"
+      },
+      {
+       "do": "buzz",
+       "at": "daantne",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.2,
+      0,
+      1.2
+     ],
+     "face": 70,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 3.6
+      },
+      {
+       "do": "point",
+       "at": "papa",
+       "dur": 1.2
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      2.6,
+      0,
+      1.6
+     ],
+     "face": -70,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 4.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.2,
+       18.0
+      ],
+      "look": [
+       0.2,
+       4.4,
+       1.2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.2,
+       17.0
+      ],
+      "look": [
+       0.2,
+       4.4,
+       1.2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "UMAR 25",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "pachees",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "tick",
+     "at": "Mummy",
+     "gain": 0.35
+    },
+    {
+     "sfx": "buzzer",
+     "at": "daantne",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Mummy* ke shabd *pachees* ki umar mein khatam ho gaye…",
+    "saare *papa ko daantne* mein."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "on": "mummy",
+     "v": 0,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.2,
+     "scale": 0.62,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.2,
+      0,
+      1.2
+     ],
+     "face": 70,
+     "expr": "angry"
+    },
+    "papa": {
+     "at": [
+      2.6,
+      0,
+      1.6
+     ],
+     "face": -70,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "tremble",
+       "at": "kaanpte",
+       "dur": 2.0
+      },
+      {
+       "expr": "pale",
+       "at": "kaanpte"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.0,
+       16.0
+      ],
+      "look": [
+       0.4,
+       4.4,
+       1.2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.6,
+       5.0,
+       15.0
+      ],
+      "look": [
+       0.4,
+       4.4,
+       1.2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.04,
+     "at": "kaanpte",
+     "dur": 0.5,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Ab mummy kuch nahi boltin, bas *ghoorti* hain…",
+    "aur papa aaj bhi *kaanpte* hain."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "on": "papa",
+     "v": 9990,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.2,
+     "scale": 0.62,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0,
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "type": "umar49",
+     "on": "mummy",
+     "v": 0,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.2,
+     "scale": 0.62,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.2,
+      0,
+      1.2
+     ],
+     "face": 70,
+     "expr": "angry",
+     "do": [
+      {
+       "expr": "furious",
+       "at": "mauka"
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      2.6,
+      0,
+      1.6
+     ],
+     "face": -70,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "talk",
+       "at": "Shaadi",
+       "dur": 0.5
+      },
+      {
+       "expr": "scared",
+       "at": "mauka"
+      },
+      {
+       "do": "tremble",
+       "at": "mauka",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.2,
+       18.0
+      ],
+      "look": [
+       0.2,
+       4.4,
+       1.2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.2,
+       17.0
+      ],
+      "look": [
+       0.2,
+       4.4,
+       1.2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "9,990 BAAKI",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "nabbe",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "icon": "anger",
+     "on": "mummy",
+     "at": "mauka",
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Papa ke paas abhi bhi *nau hazaar nau sau nabbe* shabd bache hain.",
+    "*Shaadi* ke baad bolne ka *mauka hi nahi* mila."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 1,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "on": "dadi",
+     "v": 3,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.0,
+     "scale": 0.62,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "dadi",
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "expr": "blank",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "hold": true
+      }
+     ],
+     "spot": "charpai1"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       18.0
+      ],
+      "look": [
+       0,
+       3.8,
+       3.0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       17.0
+      ],
+      "look": [
+       0,
+       3.8,
+       3.0
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "20 SAAL SE CHUP",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "bees",
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "popup",
+     "at": "teen",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Aur *dadi…* dadi *bees saal* se chup thi.",
+    "Unke paas bas *teen shabd* bache the."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 1,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "umar49",
+     "on": "dadi",
+     "v": 3,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.0,
+     "scale": 0.62,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "expr": "blank",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 60,
+       "hold": true
+      }
+     ],
+     "spot": "charpai1"
+    },
+    "aunty": {
+     "at": [
+      -3.8,
+      0,
+      5.6
+     ],
+     "face": 50,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.4
+      },
+      {
+       "do": "point",
+       "at": "meri",
+       "dur": 1.0
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      3.8,
+      0,
+      5.6
+     ],
+     "face": -50,
+     "expr": "love",
+     "do": [
+      {
+       "do": "shrug",
+       "at": "meri",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       22.0
+      ],
+      "look": [
+       0,
+       4.0,
+       3.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       21.0
+      ],
+      "look": [
+       0,
+       4.0,
+       3.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "me",
+     "at": "meri",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Poora mohalla kehta tha,",
+    "dadi aakhri teen shabd",
+    "*meri shaadi* ke liye bacha rahi hain."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      0,
+      0,
+      -5.0
+     ],
+     "sign": "SHAADI"
+    },
+    {
+     "type": "partytable44",
+     "at": [
+      7.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#e8202a"
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -7.0,
+      0,
+      3.0
+     ],
+     "face": 90,
+     "expr": "nervous",
+     "do": [
+      {
+       "do": "run",
+       "to": [
+        -1.6,
+        0,
+        2.6
+       ],
+       "at": "baaraat",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       19.0
+      ],
+      "look": [
+       -1.0,
+       4.0,
+       -1.0
+      ],
+      "fov": 56
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       18.0
+      ],
+      "look": [
+       -1.0,
+       4.0,
+       -1.0
+      ],
+      "fov": 56
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "2 GHANTE LATE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "late",
+     "dur": 1.3,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "dhol",
+     "at": 0.0,
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Meri *shaadi* ka din aaya…",
+    "aur main baaraat leke *do ghante late* pahuncha."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      0,
+      0,
+      -5.0
+     ],
+     "sign": "SHAADI"
+    },
+    {
+     "type": "partytable44",
+     "at": [
+      7.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#e8202a"
+    },
+    {
+     "type": "umar49",
+     "on": "dadi",
+     "v": 3,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 2.0,
+     "scale": 0.62,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "sit",
+       "at": 0,
+       "dur": 1.6,
+       "hold": false
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -4.2,
+      0,
+      2.0
+     ],
+     "face": 30,
+     "expr": "cry"
+    },
+    "papa": {
+     "at": [
+      4.2,
+      0,
+      2.0
+     ],
+     "face": -30,
+     "expr": "cry"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       20.0
+      ],
+      "look": [
+       0,
+       4.0,
+       0.6
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       18.6
+      ],
+      "look": [
+       0,
+       4.0,
+       0.6
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "gasp",
+     "at": "chup",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Poora *pandaal chup* ho gaya.",
+    "Dadi *dheere dheere* uthi.",
+    "Sabki aankhon mein *aansu* the."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      0,
+      0,
+      -5.0
+     ],
+     "sign": "SHAADI"
+    },
+    {
+     "type": "partytable44",
+     "at": [
+      7.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#e8202a"
+    },
+    {
+     "type": "umar49",
+     "on": "dadi",
+     "v": 3,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 1.8,
+     "scale": 0.5,
+     "anim": []
+    },
+    {
+     "type": "filmcam62",
+     "at": [
+      -2.4,
+      0,
+      5.5
+     ],
+     "yaw": 160,
+     "s": 0.8
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "angry",
+       "at": "boli"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       16.0
+      ],
+      "look": [
+       0,
+       4.0,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.4,
+       9.0
+      ],
+      "look": [
+       0,
+       4.3,
+       0.6
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "zoom",
+     "at": "zoom",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*Camera* waale ne *zoom* kiya…",
+    "dadi ne mujhe dekha… aur boli,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "shaadidoor",
+     "at": [
+      0,
+      0,
+      -5.0
+     ],
+     "sign": "SHAADI"
+    },
+    {
+     "type": "partytable44",
+     "at": [
+      7.0,
+      0,
+      -2.6
+     ],
+     "cloth": "#e8202a"
+    },
+    {
+     "type": "umar49",
+     "on": "dadi",
+     "v": 3,
+     "unit": "SHABD",
+     "label": "BAAKI",
+     "low": 5,
+     "dy": 1.8,
+     "scale": 0.45,
+     "anim": [
+      {
+       "do": "set",
+       "at": "Bhosdike",
+       "v": 0,
+       "dur": 1.0,
+       "ease": "lin"
+      },
+      {
+       "do": "buzz",
+       "at": "kyun",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "face": 0,
+     "expr": "furious",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.2
+      },
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       9.4
+      ],
+      "look": [
+       0,
+       4.7,
+       0.6
+      ],
+      "fov": 40
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       9.0
+      ],
+      "look": [
+       0,
+       4.7,
+       0.6
+      ],
+      "fov": 40
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "anger",
+     "on": "dadi",
+     "at": 0.0,
+     "dur": 1.0,
+     "gain": 0.6
+    },
+    {
+     "shake": 0.07,
+     "at": 0.05,
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "sfx": "buzzer",
+     "at": "kyun",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*Bhosdike, late kyun?*"
+   ]
+  }
+ ]
+}

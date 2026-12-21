@@ -1,0 +1,126 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 38.429,
+ "lines": [
+  {
+   "text": "Is mohalle mein har insaan ko poori zindagi mein",
+   "start": 0.0,
+   "end": 2.032
+  },
+  {
+   "text": "sirf *das hazaar shabd* milte hain.",
+   "start": 2.032,
+   "end": 3.905
+  },
+  {
+   "text": "*Pappu* ne saare shabd *aathvi class* mein hi",
+   "start": 3.905,
+   "end": 5.582
+  },
+  {
+   "text": "*game mein gaali* dene mein uda diye…",
+   "start": 5.582,
+   "end": 6.964
+  },
+  {
+   "text": "ab bas *ishaaron* mein baat karta hai.",
+   "start": 6.964,
+   "end": 8.694
+  },
+  {
+   "text": "*Mummy* ke shabd *pachees* ki umar mein khatam ho gaye…",
+   "start": 8.694,
+   "end": 10.855
+  },
+  {
+   "text": "saare *papa ko daantne* mein.",
+   "start": 10.855,
+   "end": 12.267
+  },
+  {
+   "text": "Ab mummy kuch nahi boltin, bas *ghoorti* hain…",
+   "start": 12.267,
+   "end": 14.045
+  },
+  {
+   "text": "aur papa aaj bhi *kaanpte* hain.",
+   "start": 14.045,
+   "end": 15.515
+  },
+  {
+   "text": "Papa ke paas abhi bhi *nau hazaar nau sau nabbe* shabd bache hain.",
+   "start": 15.515,
+   "end": 18.185
+  },
+  {
+   "text": "*Shaadi* ke baad bolne ka *mauka hi nahi* mila.",
+   "start": 18.185,
+   "end": 20.282
+  },
+  {
+   "text": "Aur *dadi…* dadi *bees saal* se chup thi.",
+   "start": 20.282,
+   "end": 21.98
+  },
+  {
+   "text": "Unke paas bas *teen shabd* bache the.",
+   "start": 21.98,
+   "end": 23.878
+  },
+  {
+   "text": "Poora mohalla kehta tha,",
+   "start": 23.878,
+   "end": 24.83
+  },
+  {
+   "text": "dadi aakhri teen shabd",
+   "start": 24.83,
+   "end": 25.735
+  },
+  {
+   "text": "*meri shaadi* ke liye bacha rahi hain.",
+   "start": 25.735,
+   "end": 27.463
+  },
+  {
+   "text": "Meri *shaadi* ka din aaya…",
+   "start": 27.463,
+   "end": 28.334
+  },
+  {
+   "text": "aur main baaraat leke *do ghante late* pahuncha.",
+   "start": 28.334,
+   "end": 30.323
+  },
+  {
+   "text": "Poora *pandaal chup* ho gaya.",
+   "start": 30.323,
+   "end": 31.525
+  },
+  {
+   "text": "Dadi *dheere dheere* uthi.",
+   "start": 31.525,
+   "end": 32.622
+  },
+  {
+   "text": "Sabki aankhon mein *aansu* the.",
+   "start": 32.622,
+   "end": 34.128
+  },
+  {
+   "text": "*Camera* waale ne *zoom* kiya…",
+   "start": 34.128,
+   "end": 35.272
+  },
+  {
+   "text": "dadi ne mujhe dekha… aur boli,",
+   "start": 35.272,
+   "end": 37.124
+  },
+  {
+   "text": "*Bhosdike, late kyun?*",
+   "start": 37.124,
+   "end": 38.079
+  }
+ ]
+}
