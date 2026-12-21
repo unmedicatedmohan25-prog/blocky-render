@@ -385,3 +385,219 @@ Object.assign(PROPS, {
     return { obj: g, hold: { pos: [0, 0, .6], rot: [-1.0, 0, 0] }, update() { bd.refresh(); } };
   },
 });
+
+// ================================================================================================ M3 "78 mnkt kauwa" (22 Dec) - appended section
+// Coordinates: kauwa / kauwaflock work in WORLD space -> put them at [0,0,0] (yaw 0); every point below is a world [x,y,z]
+// or a head slot {on:'cast', slot:'nose'|'top'|'topL'|'topR'|'stack'|'shoulderL'|'shoulderR'|'above'} (follows that actor's head).
+// kauwa      : one Indian house crow (black, grey hood, white eye glint), facing +z when perched. o.s scale (.8), o.at2 = perch point
+//              (world/slot; default the prop position), o.face deg (perched yaw, or 'target' cast name to look at), o.caw true = beak works.
+//              anims: fly {dur, from, to?, arc}  flies from -> to (to default = perch), flapping, faces travel; before t0 hidden if o.hidden.
+//                     bite {dur .35} lunge + beak snap.  caw {dur} beak opens/closes.  flyoff {dur, to} leaves (hidden after).
+//                     hover {dur} flaps in place.
+// kauwaflock : many crows. o.mode 'orbit' (circle o.center / o.on head, o.r, o.h), 'perch' (o.on cast: crows land on head slots
+//              o.slots list), 'sky' (fill box o.box [x0,x1,y0,y1,z0,z1], drifting loops), 'lift' (o.n crows carry a doodh balti
+//              from o.carryAt up to o.to). o.n, o.s, o.seed, o.from (entry point, world), o.lod 'lo' for big flocks.
+//              anims: swarm {dur} fly in from o.from (staggered; hidden before unless o.start), leave {dur, to}, land {dur} (perch),
+//                     lift {dur} (lift mode; milk drops spill).
+// kauwahelmet: "kauwa-proof" helmet: yellow dome, steel spikes, shiny CD hanging, red/white tape. o.on cast = worn (follows head),
+//              else stands at `at` (display, o.s).   helmetstall: table with 4 helmets + board o.lines (['KAUWA-PROOF HELMET','₹500']).
+// netastage  : neta ji stage: platform (top y 1.6) with red skirt, podium + mic, marigold garlands, loudspeaker pole, banner o.lines
+//              (['SADAK BAN GAYI!']). Faces +z, actor stands at [0,1.6,-0.6] behind the podium (podium at z +0.4).
+// doodhbalti : steel milk bucket (o.full milk surface), tag 'SHUDH DOODH'. stool:true adds a wooden stool under it (top y 2.2).
+// mnkt_rasoi : kitchen66 re-dressed for day: daylight window, gas stove + whistling pressure cooker (steam), steel utensil rack,
+//              toran, calendar, mnkt colours. Spots: stove [-4,0,-1.6] (faces the counter), center [0,0,2].
+const CROW_BK = () => M('#17181e', { roughness: .38, metalness: .15 });
+function makeCrow(lod) {
+  const c = new THREE.Group(); const bk = CROW_BK(), edge = M('#3b4258', { roughness: .4 }), hood = M('#9a9da6', { roughness: .6 }), bm = M('#2a2a2e', { roughness: .4 });
+  const body = new THREE.Group(); body.position.y = .72; c.add(body);
+  const tor = box(.6, .58, 1.0, bk, 0, 0, 0, body); tor.scale.set(1, 1, 1);
+  box(.5, .4, .3, bk, 0, -.08, .42, body);                                                  // chest
+  const head = new THREE.Group(); head.position.set(0, .38, .52); body.add(head);
+  box(.48, .44, .5, bk, 0, .08, .05, head);                                                 // black cap / face
+  if (lod !== 'lo') { box(.56, .4, .36, hood, 0, -.08, -.14, head); box(.54, .34, .34, hood, 0, -.32, -.18, head); box(.52, .26, .3, hood, 0, -.12, .12, head); }  // grey hood + nape (house crow)
+  const bU = new THREE.Group(); bU.position.set(0, .04, .3); head.add(bU); const up = box(.16, .12, .4, bm, 0, 0, .2, bU); up.rotation.x = .12;
+  const bL = new THREE.Group(); bL.position.set(0, -.04, .3); head.add(bL); box(.13, .07, .34, bm, 0, 0, .17, bL);
+  if (lod !== 'lo') for (const s of [-1, 1]) { box(.05, .12, .12, M('#ffffff'), s * .245, .14, .14, head); box(.055, .08, .07, M('#0a0a0a'), s * .25, .13, .17, head); }
+  const wings = [];
+  for (const s of [-1, 1]) { const w = new THREE.Group(); w.position.set(s * .3, .16, .08); body.add(w);
+    box(1.0, .07, .6, bk, s * .5, 0, -.05, w); box(.9, .05, .2, edge, s * .48, -.02, -.38, w);
+    if (lod !== 'lo') for (let i = 0; i < 3; i++) box(.42, .045, .13, edge, s * (1.12 + i * .02), -.01, .05 - i * .16, w);
+    const cl = new THREE.Group(); body.add(cl); box(.1, .42, .95, bk, s * .31, .04, -.1, cl); box(.11, .14, .8, edge, s * .31, -.12, -.16, cl); cl.visible = false; w.userData.cl = cl;
+    wings.push([w, s]); }
+  const tail = new THREE.Group(); tail.position.set(0, .05, -.48); body.add(tail); box(.36, .05, .6, bk, 0, 0, -.28, tail); if (lod !== 'lo') for (const s of [-1, 1]) { const f = box(.16, .045, .5, edge, s * .17, -.01, -.24, tail); f.rotation.y = s * .25; }
+  const legs = []; for (const s of [-1, 1]) { const l = new THREE.Group(); l.position.set(s * .14, .45, .05); c.add(l); box(.06, .45, .06, bm, 0, -.22, 0, l); box(.18, .04, .24, bm, 0, -.44, .06, l); legs.push(l); }
+  return { c, body, head, bU, bL, wings, tail, legs };
+}
+// pose: fold 1 = perched, 0 = wings out; ph flap phase; beak 0..1; fly 1 = legs tucked, body pitched
+function poseCrow(K, { fold = 1, ph = 0, beak = 0, fly = 0, pitch = 0, look = 0, tilt = 0 } = {}) {
+  const fl = Math.sin(ph); for (const [w, s] of K.wings) { const shut = fold > .5; w.visible = !shut; if (w.userData.cl) w.userData.cl.visible = shut; w.rotation.set(0, s * fold * 1.42, s * ((1 - fold) * (.15 + .95 * fl) + fold * -.12)); }
+  K.bL.rotation.x = .55 * beak; K.bU.rotation.x = -.18 * beak;
+  K.body.rotation.x = fly * .18 + pitch; K.body.position.y = .72 + (1 - fold) * .1 * -fl;
+  for (const l of K.legs) { l.rotation.x = fly * 1.2; l.visible = fly < .95 || true; }
+  K.head.rotation.set(-pitch * .6 + tilt * .2, look, tilt);
+  K.tail.rotation.x = -.15 + fly * .2 + .08 * Math.sin(ph * .5);
+}
+const HS = {
+  nose: [0, -1.0, 1.6], top: [0, .2, 0], topL: [-.4, .15, .05], topR: [.4, .15, .05], stack: [0, .72, 0], stack2: [0, 1.38, 0], above: [0, 2.6, .4],
+  shoulderL: [-1.05, -1.0, 0], shoulderR: [1.05, -1.0, 0],
+};
+function headInfo(sh, name) { const A = sh?.actors?.[name]; const h = A?.c?.head; if (!h) return null; h.updateMatrixWorld(true); const q = new THREE.Quaternion(); h.getWorldQuaternion(q); return { h, q, yaw: Math.atan2(...(() => { const f = new THREE.Vector3(0, 0, 1).applyQuaternion(q); return [f.x, f.z]; })()) }; }
+// world point for a spec (array or {on,slot,dy}); returns {p, yaw?}
+function wpt(sh, spec, fb) {
+  if (!spec) return fb ? { p: fb.clone() } : null;
+  if (Array.isArray(spec)) return { p: new THREE.Vector3(...spec) };
+  const I = headInfo(sh, spec.on); if (!I) return fb ? { p: fb.clone() } : null;
+  const L = (spec.slot && HS[spec.slot]) || spec.off || HS.top; const p = new THREE.Vector3(L[0], L[1] + (spec.dy ?? 0), L[2]).applyMatrix4(I.h.matrixWorld);
+  return { p, yaw: spec.slot === 'nose' ? I.yaw + Math.PI : I.yaw };
+}
+const sstep = k => k * k * (3 - 2 * k);
+function place(g, child, P) { g.updateMatrixWorld(true); child.position.copy(g.worldToLocal(P.clone())); }
+function setYaw(g, child, yawW) { const gq = new THREE.Quaternion(); g.getWorldQuaternion(gq); const gy = new THREE.Euler().setFromQuaternion(gq, 'YXZ').y; child.rotation.y = yawW - gy; }
+// one crow's flight from A to B at k in [0,1]: position, facing
+function flyPos(A, B, k, arc) { const P = A.clone().lerp(B, sstep(k)); P.y += Math.sin(Math.PI * k) * arc; return P; }
+
+let _milkM = null; const milkM = () => _milkM ??= M('#fbfbf7', { roughness: .3 });
+function balti(o = {}) {
+  const g = new THREE.Group(); const st = M('#c9d1d9', { metalness: .75, roughness: .25 });
+  const b = cyl(.62, .48, 1.05, st, 0, .52, 0, g, 24); void b; const rim = mesh(new THREE.TorusGeometry(.62, .05, 6, 24), st); rim.rotation.x = Math.PI / 2; rim.position.y = 1.05; g.add(rim);
+  if (o.full !== false) cyl(.58, .58, .04, milkM(), 0, .98, 0, g, 24);
+  const hd = mesh(new THREE.TorusGeometry(.62, .035, 6, 20, Math.PI), M('#888', { metalness: .6 })); hd.position.y = 1.05; hd.rotation.y = Math.PI / 2; g.add(hd);
+  const tg = board(.9, .45, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#1f6fd1'; c.lineWidth = 8; c.strokeRect(4, 4, w - 8, h - 8); FT(c, ['SHUDH', 'DOODH'], w * .86, h * .8, { color: '#1f6fd1', maxSize: 70 }); }, { px: 128 });
+  tg.m.position.set(0, .55, .58); tg.m.rotation.x = -.08; g.add(tg.m);
+  return { g, refresh: tg.refresh, handleY: 1.6 };
+}
+
+Object.assign(PROPS, {
+  kauwa(o = {}) {
+    const g = new THREE.Group(); const K = makeCrow(o.lod); g.add(K.c); const S = o.s ?? .8; K.c.scale.setScalar(S); const ph0 = (o.seed ?? 1) * 1.7;
+    return { obj: g, update(t, an = [], sh) {
+      g.updateMatrixWorld(true); const home = wpt(sh, o.at2, g.getWorldPosition(new THREE.Vector3()));
+      let P = home.p.clone(), yaw = home.yaw ?? ((o.face ?? 0) * Math.PI / 180), fold = 1, fly = 0, beak = 0, vis = true, pitch = 0, flapRate = 0;
+      if (typeof o.face === 'string') { const I = headInfo(sh, o.face); if (I) { const hp = I.h.getWorldPosition(new THREE.Vector3()); yaw = Math.atan2(hp.x - P.x, hp.z - P.z); } }
+      const fa = an.find(a => a.n === 'fly'); if (fa) { const k = (t - fa.t0) / (fa.dur || 1); const A = wpt(sh, fa.p.from, P).p;
+        if (k < 0) { P = A; vis = !o.hidden; fold = 0; fly = 1; flapRate = 1; } else if (k < 1) { const B = (wpt(sh, fa.p.to, null) || home).p; P = flyPos(A, B, k, fa.p.arc ?? 1.2); const P2 = flyPos(A, B, Math.min(1, k + .02), fa.p.arc ?? 1.2);
+          yaw = Math.atan2(P2.x - P.x, P2.z - P.z); fold = k > .85 ? (k - .85) / .15 : 0; fly = 1 - fold; flapRate = 1; pitch = -.15; } }
+      const ha = an.find(a => a.n === 'hover' && t >= a.t0 && t < a.t0 + a.dur); if (ha) { fold = 0; fly = 1; flapRate = 1; P.y += .12 * Math.sin(t * 20); }
+      const ba = an.find(a => a.n === 'bite' && t >= a.t0 && t < a.t0 + a.dur); let lunge = 0; if (ba) { const k = (t - ba.t0) / ba.dur; lunge = Math.sin(Math.PI * Math.min(1, k * 1.6)); beak = k < .35 ? 1 : Math.max(0, 1 - (k - .35) * 4); pitch = .35 * lunge; }
+      const ca = an.find(a => a.n === 'caw' && t >= a.t0 && t < a.t0 + a.dur); if (ca) beak = Math.max(beak, Math.max(0, Math.sin((t - ca.t0) * 14)));
+      if (!ca && !ba && o.caw && fold > .9) beak = Math.max(0, Math.sin(t * 9 + ph0)) ** 8;
+      const fo = an.find(a => a.n === 'flyoff'); if (fo && t >= fo.t0) { const k = (t - fo.t0) / (fo.dur || 1); if (k >= 1) vis = false; else { const B = wpt(sh, fo.p.to, P.clone().add(new THREE.Vector3(6, 8, -4))).p; const A = P.clone(); P = flyPos(A, B, k, .5); yaw = Math.atan2(B.x - A.x, B.z - A.z); fold = 0; fly = 1; flapRate = 1; } }
+      K.c.visible = vis; if (!vis) return;
+      if (lunge) P.add(new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).multiplyScalar(.35 * lunge * S));
+      place(g, K.c, P); setYaw(g, K.c, yaw);
+      poseCrow(K, { fold, fly, beak, pitch, ph: t * 22 * (flapRate || 0) + ph0, look: fold > .9 ? .35 * Math.sin(t * 1.3 + ph0) * (ba ? 0 : 1) : 0, tilt: fold > .9 ? .15 * Math.sin(t * 2.1 + ph0) : 0 });
+    } };
+  },
+
+  kauwaflock(o = {}) {
+    const g = new THREE.Group(); const r = rng(o.seed ?? 5); const n = o.n ?? 12; const S = o.s ?? .7; const mode = o.mode || 'orbit'; const birds = [];
+    for (let i = 0; i < n; i++) { const K = makeCrow(o.lod); K.c.scale.setScalar(S * (.85 + r() * .3)); g.add(K.c);
+      birds.push({ K, a0: r() * 6.283, w: (r() < .5 ? -1 : 1) * (.7 + r() * .6), rr: .7 + r() * .6, hy: (r() - .5), d: r() * .5, ph: r() * 6.283,
+        bx: r(), by: r(), bz: r(), sx: .5 + r(), sy: .6 + r() * .8, slot: (o.slots || ['topL', 'top', 'topR', 'stack', 'shoulderR', 'shoulderL'])[i % 6] }); }
+    let bal = null; if (mode === 'lift') { bal = balti({}); g.add(bal.g); }
+    const drops = []; if (mode === 'lift') for (let i = 0; i < 14; i++) { const d = sph(.09, milkM(), 0, 0, 0, g, 6); d.visible = false; drops.push({ d, t: r() * .6, x: (r() - .5) * .7, z: (r() - .5) * .7 }); }
+    const from = new THREE.Vector3(...(o.from || [-14, 12, 6]));
+    return { obj: g, update(t, an = [], sh) {
+      bal?.refresh(); g.updateMatrixWorld(true);
+      const sw = an.find(a => a.n === 'swarm' || a.n === 'land' || a.n === 'lift'); const lv = an.find(a => a.n === 'leave');
+      const k0 = sw ? (t - sw.t0) / (sw.dur || 1.2) : (o.start ? 9 : -1);
+      let C = new THREE.Vector3(...(o.center || [0, 6, 0])); if (o.on && mode === 'orbit') { const w = wpt(sh, { on: o.on, slot: 'above', dy: o.dy ?? 0 }, C); C = w.p; }
+      // lift: balti path
+      let BP = null; if (mode === 'lift') { const A = new THREE.Vector3(...(o.carryAt || [0, 2.2, 0])), B = new THREE.Vector3(...(o.to || [4, 14, -6])); const kl = sw ? Math.min(1, Math.max(0, (t - sw.t0) / (sw.dur || 2))) : 0;
+        BP = A.clone().lerp(B, kl * kl); BP.x += Math.sin(t * 3) * .15 * kl; place(g, bal.g, BP); bal.g.rotation.z = Math.sin(t * 4) * .12 * kl;
+        for (const q of drops) { const tt = ((t * 1.3 + q.t) % .8); q.d.visible = kl > 0 && kl < 1; if (q.d.visible) place(g, q.d, BP.clone().add(new THREE.Vector3(q.x, .9 - tt * tt * 14, q.z))); } }
+      birds.forEach((b, i) => { const K = b.K; let P, yaw, fold = 0, fly = 1, beak = 0;
+        // target spot for this bird (where it ends up)
+        let T;
+        if (mode === 'orbit') { const a = b.a0 + t * b.w * 1.4; const R = (o.r ?? 2.2) * b.rr; T = C.clone().add(new THREE.Vector3(Math.cos(a) * R, b.hy * (o.h ?? 1.6) + Math.sin(t * 2 + b.ph) * .3, Math.sin(a) * R)); yaw = a + (b.w > 0 ? Math.PI : 0); yaw = Math.atan2(-Math.sin(a) * b.w, Math.cos(a) * b.w); }
+        else if (mode === 'sky') { const X = o.box || [-14, 14, 8, 16, -8, 2]; const x = X[0] + (X[1] - X[0]) * ((((b.bx + t * .03 * b.sx * b.w) % 1) + 1) % 1); const y = X[2] + (X[3] - X[2]) * b.by + Math.sin(t * b.sy + b.ph) * .6; const z = X[4] + (X[5] - X[4]) * b.bz + Math.cos(t * b.sy * .8 + b.ph) * .8;
+          T = new THREE.Vector3(x, y, z); yaw = b.w > 0 ? Math.PI / 2 : -Math.PI / 2; yaw += Math.sin(t * b.sy + b.ph) * .5; }
+        else if (mode === 'perch') { const w = wpt(sh, { on: o.on, slot: b.slot }, C); T = w.p; yaw = (w.yaw ?? 0) + (b.slot.startsWith('shoulder') ? (b.slot === 'shoulderL' ? .5 : -.5) : (i % 2 ? .4 : -.3)); fold = 1; fly = 0; beak = Math.max(0, Math.sin(t * 8 + b.ph)) ** 10; }
+        else { const ang = i / n * 6.283; T = BP.clone().add(new THREE.Vector3(Math.cos(ang) * .9, 1.7 + Math.sin(t * 20 + b.ph) * .08, Math.sin(ang) * .9)); yaw = Math.atan2((o.to?.[0] ?? 4) - (o.carryAt?.[0] ?? 0), (o.to?.[2] ?? -6) - (o.carryAt?.[2] ?? 0)); }
+        // entry
+        const st = mode === 'perch' ? i * .16 : b.d * .6; const kk = mode === 'lift' ? 1 : (k0 - st) / (1 - (mode === 'perch' ? 0 : .3)) ;
+        if (!(k0 >= 0) && !o.start) { K.c.visible = false; return; }
+        if (kk < 1 && mode !== 'lift') { if (kk < 0) { K.c.visible = false; return; } const A = from.clone().add(new THREE.Vector3((b.bx - .5) * 4, (b.by - .5) * 3, (b.bz - .5) * 4)); P = flyPos(A, T, Math.min(1, kk * (mode === 'perch' ? 1.4 : 1)), .8); yaw = Math.atan2(T.x - A.x, T.z - A.z); fold = 0; fly = 1; }
+        else P = T;
+        if (mode === 'perch' && kk * 1.4 < 1 && kk >= 0) { fold = 0; fly = 1; }
+        if (lv && t >= lv.t0) { const kl = (t - lv.t0) / (lv.dur || 1) - b.d * .4; if (kl > 1) { K.c.visible = false; return; } if (kl > 0) { const B = new THREE.Vector3(...(lv.p.to || [16, 16, -6])); P = flyPos(P, B, kl, .5); yaw = Math.atan2(B.x - P.x, B.z - P.z); fold = 0; fly = 1; } }
+        K.c.visible = true; place(g, K.c, P); setYaw(g, K.c, yaw); poseCrow(K, { fold, fly, beak, ph: t * 21 + b.ph, pitch: fly ? -.1 : 0, look: fold ? .3 * Math.sin(t * 1.7 + b.ph) : 0, tilt: fold ? .2 * Math.sin(t * 2.3 + b.ph) : 0 });
+      });
+    } };
+  },
+
+  kauwahelmet(o = {}) {
+    const root = new THREE.Group(); const inner = new THREE.Group(); root.add(inner);
+    const yl = M(o.color || '#ffc21f', { roughness: .35 }), stl = M('#d9dee5', { metalness: .8, roughness: .2 });
+    const dome = mesh(new THREE.SphereGeometry(.8, 24, 14, 0, 6.283, 0, Math.PI / 2), yl); dome.position.y = .18; dome.scale.set(1, 1.05, 1.08); inner.add(dome);
+    const brim = cyl(.95, .95, .1, yl, 0, .2, .08, inner, 24); brim.scale.set(1, 1, 1.12);
+    for (const s of [-1, 1]) { const tp = box(.12, .55, .02, M(s < 0 ? '#e8202a' : '#ffffff'), s * .18, .62, .79, inner); tp.rotation.x = -.5; }
+    const sp = [[0, 1.0, 0], [.42, .86, .1], [-.42, .86, .1], [0, .88, .45], [0, .86, -.42], [.3, .72, .55], [-.3, .72, .55]];
+    for (const [x, y, z] of sp) { const c = mesh(new THREE.ConeGeometry(.08, .5, 8), stl); c.position.set(x, y + .15, z); c.lookAt(x * 3, y * 3 + 1, z * 3); c.rotateX(Math.PI / 2); inner.add(c); }
+    const cd = new THREE.Group(); cd.position.set(.8, .1, .2); inner.add(cd); box(.02, .45, .02, M('#eee'), 0, -.2, 0, cd);
+    const disc = mesh(new THREE.CylinderGeometry(.24, .24, .02, 24), new THREE.MeshStandardMaterial({ color: '#e6eef8', metalness: 1, roughness: .08, emissive: '#7fb6ff', emissiveIntensity: .25 })); disc.rotation.z = Math.PI / 2; disc.position.y = -.5; cd.add(disc);
+    inner.position.y = .32; const S = o.s ?? 1;
+    return { obj: root, update(t, an = [], sh) {
+      cd.rotation.y = Math.sin(t * 3) * .9;
+      if (o.on) { const h = sh?.actors?.[o.on]?.c?.head; root.visible = !!h; if (!h) return; h.updateMatrixWorld(true); root.parent?.updateMatrixWorld(true);
+        const m = new THREE.Matrix4().copy(root.parent ? root.parent.matrixWorld : new THREE.Matrix4()).invert().multiply(h.matrixWorld); m.decompose(root.position, root.quaternion, root.scale); }
+      else root.scale.setScalar(S);
+    } };
+  },
+
+  helmetstall(o = {}) {
+    const g = new THREE.Group(); const wd = M('#a8703f', { roughness: .7 }), wd2 = M('#7a4a26');
+    box(5.2, .2, 2.0, wd, 0, 2.3, 0, g); box(5.3, .03, 2.1, M('#e8202a'), 0, 2.42, 0, g); box(5.2, 1.4, .08, M('#e8202a'), 0, 1.55, .98, g);
+    for (const x of [-2.4, 2.4]) for (const z of [-.85, .85]) box(.18, 2.3, .18, wd2, x, 1.15, z, g);
+    for (let i = 0; i < 4; i++) { const h = PROPS.kauwahelmet({ s: .8, color: ['#ffc21f', '#2b8cff', '#ff5a1f', '#3fd06b'][i] }); h.obj.position.set(-1.8 + i * 1.2, 2.44, 0); h.obj.rotation.y = .3 - i * .2; g.add(h.obj); g.userData.hs = (g.userData.hs || []).concat(h); }
+    for (const x of [-2.4, 2.4]) cyl(.07, .07, 3.6, wd2, x, 4.1, -.85, g, 8);
+    const bd = board(5.2, 1.7, (c, w, h) => { c.fillStyle = '#ffd21f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#111'; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14);
+      FT(c, o.lines || ['KAUWA-PROOF HELMET', '₹500'], w * .9, h * .8, { color: '#b3122a', maxSize: 120 }); }, { px: 300 });
+    bd.m.position.set(0, 4.95, -.8); g.add(bd.m);
+    return { obj: g, update(t, an, sh) { bd.refresh(); for (const h of g.userData.hs) h.update(t, [], sh); } };
+  },
+
+  netastage(o = {}) {
+    const g = new THREE.Group(); const wd = M('#a0623a', { roughness: .7 });
+    box(9, 1.6, 4.4, wd, 0, .8, -1, g); box(9.1, 1.4, .1, M('#c8102e', { roughness: .8 }), 0, .78, 1.24, g);
+    for (let i = 0; i < 18; i++) sph(.18, M(i % 2 ? '#ff8a1f' : '#ffd21f', { roughness: .9 }), -4.3 + i * .5, 1.45 - Math.sin(i / 17 * Math.PI) * .45, 1.3, g, 8);
+    box(1.2, .25, .8, wd, 0, .12, 1.8, g);                                                          // step
+    const pd = PROPS.podium ? PROPS.podium({}) : null; if (pd) { pd.obj.position.set(0, 1.6, .4); pd.obj.scale.setScalar(.85); g.add(pd.obj); }
+    const mic = PROPS.mic ? PROPS.mic({}).obj : null; if (mic) { mic.position.set(0, 4.25, .2); mic.rotation.x = .6; g.add(mic); }
+    const bd = board(8.4, 2.4, (c, w, h) => { c.fillStyle = '#fff6e0'; c.fillRect(0, 0, w, h); c.fillStyle = '#ff8a1f'; c.fillRect(0, 0, w, h * .16); c.fillStyle = '#138808'; c.fillRect(0, h * .84, w, h * .16);
+      c.save(); c.translate(0, h * .18); FT(c, o.lines || ['SADAK BAN GAYI!'], w * .92, h * .64, { color: '#1d2a55', maxSize: 160 }); c.restore(); }, { px: 300 });
+    bd.m.position.set(0, 7.9, -3.0); g.add(bd.m); for (const x of [-4.0, 4.0]) cyl(.1, .1, 9.0, M('#555'), x, 3.9, -3.1, g, 8);
+    const pole = new THREE.Group(); pole.position.set(5.6, 0, -1.5); g.add(pole); cyl(.09, .09, 8, M('#666'), 0, 4, 0, pole, 8);
+    for (const s of [-1, 1]) { const hn = mesh(new THREE.ConeGeometry(.55, 1.1, 14, 1, true), M('#d9d9d9', { side: THREE.DoubleSide, metalness: .4 })); hn.position.set(s * .5, 7.4, .3); hn.rotation.set(-Math.PI / 2 + .3, 0, s * -.4); pole.add(hn); }
+    return { obj: g, update() { bd.refresh(); } };
+  },
+
+  doodhbalti(o = {}) { const B = balti(o); const g = new THREE.Group(); g.add(B.g); B.g.visible = !o.noBalti;
+    if (o.stool) { const wd = M('#7a4a26'); box(1.6, .15, 1.6, M('#a8703f'), 0, 2.15, 0, g); for (const x of [-.65, .65]) for (const z of [-.65, .65]) box(.14, 2.1, .14, wd, x, 1.05, z, g); B.g.position.y = 2.22; }
+    g.scale.setScalar(o.s ?? 1); return { obj: g, update() { B.refresh(); } }; },
+});
+
+SETS.mnkt_rasoi = function (opts = {}) {
+  const base = SETS.kitchen66(opts); const g = base.group;
+  g.traverse(m => { if (m.isMesh && m.geometry?.type === 'PlaneGeometry' && m.material?.map && Math.abs(m.position.z + 5.7) < .05) {
+    m.material = new THREE.MeshBasicMaterial({ map: canvasTex(256, 168, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5fb8ff'); gr.addColorStop(1, '#bfe6ff'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#ffffff'; for (const [x, y, s] of [[60, 40, 22], [80, 36, 28], [100, 44, 20], [190, 60, 18], [210, 55, 24]]) { c.beginPath(); c.arc(x, y, s, 0, 7); c.fill(); }
+      c.fillStyle = '#e8b27a'; c.fillRect(0, h * .7, w * .35, h * .3); c.fillStyle = '#f2d16b'; c.fillRect(w * .62, h * .62, w * .38, h * .38); c.fillStyle = '#3f9a3a'; c.beginPath(); c.arc(w * .48, h * .78, 30, 0, 7); c.fill(); }) }); } });
+  g.traverse(m => { if (m.isPointLight) m.intensity *= .8; });
+  // gas stove + cooker on the counter (left), utensil rack, toran, calendar
+  const sv = new THREE.Group(); sv.position.set(-4, 3.72, -4.6); g.add(sv); box(3.2, .3, 1.6, M('#1d1f24', { roughness: .4, metalness: .3 }), 0, .1, 0, sv);
+  for (const x of [-.8, .8]) { const rg = mesh(new THREE.TorusGeometry(.34, .06, 6, 16), M('#444', { metalness: .6 })); rg.rotation.x = Math.PI / 2; rg.position.set(x, .3, 0); sv.add(rg); const fl = mesh(new THREE.ConeGeometry(.3, .2, 12, 1, true), EM('#3d8bff', 1.6), false, false); fl.position.set(x, .38, 0); sv.add(fl); }
+  const ck = new THREE.Group(); ck.position.set(-.8, .4, 0); sv.add(ck); cyl(.55, .5, .9, M('#cfd6dd', { metalness: .8, roughness: .2 }), 0, .45, 0, ck, 20); cyl(.5, .5, .12, M('#b9c2cc', { metalness: .8 }), 0, .95, 0, ck, 20);
+  box(1.2, .12, .16, M('#111'), .85, .95, 0, ck); cyl(.07, .09, .25, M('#222'), 0, 1.12, 0, ck, 8);
+  const kd = PROPS.kadhai67 ? PROPS.kadhai67({}) : null; if (kd) { kd.obj.position.set(.8, .35, 0); kd.obj.scale.setScalar(.6); sv.add(kd.obj); }
+  const steam = []; for (let i = 0; i < 6; i++) { const s = sph(.16, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .6, depthWrite: false }), 0, 0, 0, ck, 8); steam.push(s); }
+  const rack = new THREE.Group(); rack.position.set(5, 6.4, -5.85); g.add(rack); box(4.4, .12, .12, M('#cfd6dd', { metalness: .8 }), 0, 0, 0, rack);
+  for (let i = 0; i < 5; i++) { const u = cyl(.28, .3, .5, M('#d9dee5', { metalness: .85, roughness: .2 }), -1.8 + i * .9, -.5, .1, rack, 14); u.rotation.x = .2; box(.04, .3, .04, M('#999'), -1.8 + i * .9, -.15, .05, rack); }
+  toran(g, -3.6, 3.6, 9.6, -5.5);
+  const cal = frame(g, 1.4, 1.9, 9.6, 7.0, -5.9, 0, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8202a'; c.fillRect(0, 0, w, h * .3); c.fillStyle = '#111'; for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) c.fillRect(14 + j * 34, h * .38 + i * 30, 22, 14); }); void cal;
+  matka(g, 10.5, -2.5, 1.1);
+  const up0 = base.update?.bind(base);
+  base.update = t => { up0?.(t); steam.forEach((s, i) => { const k = ((t * .8 + i / 6) % 1); s.position.set(Math.sin(i * 2 + t) * .15, 1.3 + k * 2.2, 0); s.scale.setScalar(.6 + k * 1.6); s.material.opacity = .55 * (1 - k); }); };
+  base.spots = { ...base.spots, stove: { pos: [-4, 0, -1.6], yaw: 180 } };
+  return base;
+};
