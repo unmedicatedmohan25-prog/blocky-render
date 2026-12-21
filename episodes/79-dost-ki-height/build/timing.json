@@ -1,0 +1,161 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 41.461,
+ "lines": [
+  {
+   "text": "Is mohalle mein *dost ko gaali* do,",
+   "start": 0.0,
+   "end": 1.256
+  },
+  {
+   "text": "toh uski *height ek inch* badh jaati hai…",
+   "start": 1.256,
+   "end": 2.754
+  },
+  {
+   "text": "aur gaali band, toh *ghatne* lagti hai.",
+   "start": 2.754,
+   "end": 4.654
+  },
+  {
+   "text": "Maine *Chintu* ko bola, *chal be chutiye…*",
+   "start": 4.654,
+   "end": 6.19
+  },
+  {
+   "text": "aur woh meri aankhon ke saamne *lamba* ho gaya.",
+   "start": 6.19,
+   "end": 8.335
+  },
+  {
+   "text": "Bas phir kya tha… *das saal* tak",
+   "start": 8.335,
+   "end": 9.434
+  },
+  {
+   "text": "maine use *roz gaali* di.",
+   "start": 9.434,
+   "end": 10.341
+  },
+  {
+   "text": "Subah, shaam, aur *game* mein toh har minute.",
+   "start": 10.341,
+   "end": 12.165
+  },
+  {
+   "text": "Chintu *nau foot* ka ho gaya.",
+   "start": 12.165,
+   "end": 13.24
+  },
+  {
+   "text": "*Pankhe* mein sir phansta tha,",
+   "start": 13.24,
+   "end": 14.365
+  },
+  {
+   "text": "aur *bus ki chhat* phaad ke baithta tha.",
+   "start": 14.365,
+   "end": 16.08
+  },
+  {
+   "text": "Ek din *America* waalon ne use dekha…",
+   "start": 16.08,
+   "end": 17.593
+  },
+  {
+   "text": "aur *basketball ki scholarship* de di.",
+   "start": 17.593,
+   "end": 19.469
+  },
+  {
+   "text": "Airport pe bola, *bhai,*",
+   "start": 19.469,
+   "end": 20.427
+  },
+  {
+   "text": "aaj jo bhi hoon,",
+   "start": 20.427,
+   "end": 21.102
+  },
+  {
+   "text": "*teri gaaliyon* ki wajah se hoon.",
+   "start": 21.102,
+   "end": 22.867
+  },
+  {
+   "text": "Woh chala gaya…",
+   "start": 22.867,
+   "end": 23.373
+  },
+  {
+   "text": "aur mohalle mein mere paas",
+   "start": 23.373,
+   "end": 24.3
+  },
+  {
+   "text": "*gaali dene* ke liye koi nahi bacha.",
+   "start": 24.3,
+   "end": 25.681
+  },
+  {
+   "text": "*Pappu* ko gaali di,",
+   "start": 25.681,
+   "end": 26.385
+  },
+  {
+   "text": "toh Pappu ki *mummy* ne *chappal* phenk di.",
+   "start": 26.385,
+   "end": 28.294
+  },
+  {
+   "text": "Teen mahine baad, *raat do baje,*",
+   "start": 28.294,
+   "end": 29.671
+  },
+  {
+   "text": "Chintu ka *video call* aaya.",
+   "start": 29.671,
+   "end": 31.134
+  },
+  {
+   "text": "*Ro* raha tha. Bola, bhai,",
+   "start": 31.134,
+   "end": 32.237
+  },
+  {
+   "text": "yahan koi *gaali nahi* deta…",
+   "start": 32.237,
+   "end": 33.524
+  },
+  {
+   "text": "main roz *chhota* ho raha hoon.",
+   "start": 33.524,
+   "end": 35.195
+  },
+  {
+   "text": "Kal *match* hai, team se *nikaal* denge…",
+   "start": 35.195,
+   "end": 36.518
+  },
+  {
+   "text": "ek *gaali de de* bhai.",
+   "start": 36.518,
+   "end": 37.674
+  },
+  {
+   "text": "Maine *gehri saans* li…",
+   "start": 37.674,
+   "end": 38.601
+  },
+  {
+   "text": "aur poore dil se bola,",
+   "start": 38.601,
+   "end": 39.529
+  },
+  {
+   "text": "*bhosdike,* bahut *yaad* aati hai teri.",
+   "start": 39.529,
+   "end": 41.111
+  }
+ ]
+}

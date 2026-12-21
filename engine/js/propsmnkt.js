@@ -601,3 +601,43 @@ SETS.mnkt_rasoi = function (opts = {}) {
   base.spots = { ...base.spots, stove: { pos: [-4, 0, -1.6], yaw: 180 } };
   return base;
 };
+
+// ================================================================================================ M4 "79 mnkt doodh" (22 Dec) - appended section
+// mnktdoor   : room doorway for mnkt_ghar's back wall: wooden frame o.w (3.6) x o.h (7.6 = 1.25 adult) with an open door leaf and a
+//              half-drawn printed parda. Faces +z. Put at [x, 0, -6.75].
+// tankistand : Indian overhead water tank: 4 steel legs o.h (11) + cross braces, platform, black ribbed tank (r 1.9, h 3.4) with lid,
+//              ladder and a down pipe. Top of tank = o.h + 3.6.
+// doodhglass : big steel-rimmed glass of milk (o.s); o.empty = milk film only. Holdable (hold like a cup).
+Object.assign(PROPS, {
+  mnktdoor(o = {}) {
+    const g = new THREE.Group(); const W = o.w ?? 3.6, H = o.h ?? 7.6, wd = M('#6b3e1f', { roughness: .7 });
+    box(.35, H, .5, wd, -W / 2, H / 2, 0, g); box(.35, H, .5, wd, W / 2, H / 2, 0, g); box(W + .7, .45, .55, wd, 0, H + .1, 0, g);
+    const dk = mesh(new THREE.PlaneGeometry(W, H), M('#2a1f19', { roughness: 1 }), false, false); dk.position.set(0, H / 2, -.22); g.add(dk);
+    const leaf = new THREE.Group(); leaf.position.set(-W / 2 + .1, 0, 0); leaf.rotation.y = -1.25; g.add(leaf); box(W - .2, H - .2, .16, M('#8a5a2e', { roughness: .6 }), (W - .2) / 2, H / 2, 0, leaf);
+    for (const y of [H * .3, H * .7]) box(W - .9, .9, .05, M('#74481f'), (W - .2) / 2, y, .1, leaf);
+    const pt = canvasTex(128, 256, (c, w, h) => { c.fillStyle = '#ff9f1f'; c.fillRect(0, 0, w, h); c.fillStyle = '#b3122a'; for (let y = 10; y < h; y += 36) for (let x = 8 + ((y / 36) % 2) * 14; x < w; x += 28) { c.beginPath(); c.arc(x, y, 7, 0, 7); c.fill(); } });
+    const cu = mesh(new THREE.PlaneGeometry(W * .45, H * .92), new THREE.MeshStandardMaterial({ map: pt, roughness: .9, side: THREE.DoubleSide }), false, false); cu.position.set(W * .26, H * .52, .3); g.add(cu);
+    cyl(.05, .05, W + .4, M('#c9c9c9', { metalness: .6 }), 0, H - .15, .3, g, 6).rotation.z = Math.PI / 2;
+    g.scale.setScalar(o.s ?? 1); return { obj: g };
+  },
+  tankistand(o = {}) {
+    const g = new THREE.Group(); const H = o.h ?? 11, st = M('#8d949c', { metalness: .6, roughness: .4 }), L = 1.7;
+    for (const x of [-L, L]) for (const z of [-L, L]) box(.25, H, .25, st, x, H / 2, z, g);
+    for (let y = 2.5; y < H; y += 3) for (const s of [-1, 1]) { box(2 * L, .14, .14, st, 0, y, s * L, g); box(.14, .14, 2 * L, st, s * L, y, 0, g); }
+    box(2 * L + .8, .3, 2 * L + .8, M('#9aa0a8', { metalness: .4 }), 0, H, 0, g);
+    const tk = M('#1d1f24', { roughness: .5 }); const t = cyl(1.9, 1.9, 3.4, tk, 0, H + 1.85, 0, g, 28); void t;
+    for (let i = 0; i < 4; i++) { const rg = mesh(new THREE.TorusGeometry(1.93, .06, 6, 28), tk); rg.rotation.x = Math.PI / 2; rg.position.y = H + .6 + i * .85; g.add(rg); }
+    const dome = mesh(new THREE.SphereGeometry(1.9, 24, 10, 0, 6.283, 0, Math.PI / 2), tk); dome.position.y = H + 3.55; dome.scale.y = .25; g.add(dome);
+    cyl(.6, .6, .3, tk, 0, H + 3.9, 0, g, 16);
+    for (let y = .6; y < H; y += .8) box(.9, .08, .08, st, L + .55, y, L + .3, g);
+    for (const x of [L + .1, L + 1.0]) box(.08, H, .08, st, x, H / 2, L + .3, g);
+    cyl(.12, .12, H + 1, M('#e8e8e8'), -L - .4, (H + 1) / 2, -L + .3, g, 8);
+    g.scale.setScalar(o.s ?? 1); return { obj: g };
+  },
+  doodhglass(o = {}) {
+    const g = new THREE.Group(); const gl = new THREE.MeshStandardMaterial({ color: '#e8f4ff', transparent: true, opacity: .35, roughness: .05 });
+    cyl(.4, .33, 1.1, gl, 0, .55, 0, g, 18); const rim = mesh(new THREE.TorusGeometry(.4, .04, 6, 20), M('#cfd6dd', { metalness: .8, roughness: .2 })); rim.rotation.x = Math.PI / 2; rim.position.y = 1.1; g.add(rim);
+    if (!o.empty) cyl(.36, .31, .95, milkM(), 0, .5, 0, g, 18); else cyl(.32, .32, .04, milkM(), 0, .05, 0, g, 18);
+    g.scale.setScalar(o.s ?? 1); return { obj: g, hold: { pos: [0, -.3, .5], rot: [0, 0, 0] } };
+  },
+});
