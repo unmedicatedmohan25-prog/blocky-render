@@ -1,0 +1,151 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 30.301,
+ "lines": [
+  {
+   "text": "*Mummy ne kaha tha*",
+   "start": 0.0,
+   "end": 0.811
+  },
+  {
+   "text": "padhai nahi karoge toh",
+   "start": 0.811,
+   "end": 1.912
+  },
+  {
+   "text": "*sabzi* bechoge…",
+   "start": 1.912,
+   "end": 2.607
+  },
+  {
+   "text": "maine *kitaab*",
+   "start": 2.607,
+   "end": 3.244
+  },
+  {
+   "text": "band kar di.",
+   "start": 3.244,
+   "end": 4.573
+  },
+  {
+   "text": "Kitaab *band* hote hi…",
+   "start": 4.573,
+   "end": 5.536
+  },
+  {
+   "text": "mere chaaron taraf",
+   "start": 5.536,
+   "end": 6.499
+  },
+  {
+   "text": "*sabzi ka thela*",
+   "start": 6.499,
+   "end": 7.221
+  },
+  {
+   "text": "ug aaya.",
+   "start": 7.221,
+   "end": 8.392
+  },
+  {
+   "text": "*School* mein basta khola…",
+   "start": 8.392,
+   "end": 9.446
+  },
+  {
+   "text": "toh *aloo pyaaz*",
+   "start": 9.446,
+   "end": 10.078
+  },
+  {
+   "text": "girne lage.",
+   "start": 10.078,
+   "end": 11.355
+  },
+  {
+   "text": "*Bittu* ne bhi",
+   "start": 11.355,
+   "end": 11.937
+  },
+  {
+   "text": "kitaab band ki…",
+   "start": 11.937,
+   "end": 12.636
+  },
+  {
+   "text": "uske sir pe *tamatar* ki",
+   "start": 12.636,
+   "end": 13.684
+  },
+  {
+   "text": "*tokri* aa gayi.",
+   "start": 13.684,
+   "end": 15.133
+  },
+  {
+   "text": "Papa ne thele pe",
+   "start": 15.133,
+   "end": 15.964
+  },
+  {
+   "text": "*UPI* laga diya…",
+   "start": 15.964,
+   "end": 16.667
+  },
+  {
+   "text": "roz ka *paanch hazaar*.",
+   "start": 16.667,
+   "end": 18.568
+  },
+  {
+   "text": "Mohalle ki saari *aunties*",
+   "start": 18.568,
+   "end": 19.777
+  },
+  {
+   "text": "mujhse hi *molbhaav*",
+   "start": 19.777,
+   "end": 20.697
+  },
+  {
+   "text": "karne lagi.",
+   "start": 20.697,
+   "end": 22.073
+  },
+  {
+   "text": "Phir *Sharma ji* ka beta aaya…",
+   "start": 22.073,
+   "end": 23.549
+  },
+  {
+   "text": "*IIT* wala.",
+   "start": 23.549,
+   "end": 24.486
+  },
+  {
+   "text": "Uski *mahine* ki salary…",
+   "start": 24.486,
+   "end": 25.655
+  },
+  {
+   "text": "meri ek din ki",
+   "start": 25.655,
+   "end": 26.369
+  },
+  {
+   "text": "*dhaniya* ki kamaai nikli.",
+   "start": 26.369,
+   "end": 28.483
+  },
+  {
+   "text": "Aur yeh sab",
+   "start": 28.483,
+   "end": 29.011
+  },
+  {
+   "text": "isliye hua kyunki—",
+   "start": 29.011,
+   "end": 29.951
+  }
+ ]
+}
