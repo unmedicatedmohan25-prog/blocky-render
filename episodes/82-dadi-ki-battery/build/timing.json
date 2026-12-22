@@ -1,0 +1,461 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 87.392,
+ "lines": [
+  {
+   "text": "Is mohalle mein,",
+   "start": 0.0,
+   "end": 0.813
+  },
+  {
+   "text": "har insaan ke *seene* pe",
+   "start": 0.813,
+   "end": 1.94
+  },
+  {
+   "text": "ek *battery* hoti hai…",
+   "start": 1.94,
+   "end": 2.941
+  },
+  {
+   "text": "jo sirf *apno ke paas*",
+   "start": 2.941,
+   "end": 3.942
+  },
+  {
+   "text": "charge hoti hai.",
+   "start": 3.942,
+   "end": 5.018
+  },
+  {
+   "text": "Main school se",
+   "start": 5.018,
+   "end": 5.66
+  },
+  {
+   "text": "*das percent* pe lautta…",
+   "start": 5.66,
+   "end": 6.622
+  },
+  {
+   "text": "dadi *gale* lagaati,",
+   "start": 6.622,
+   "end": 7.425
+  },
+  {
+   "text": "aur seedha *sau.*",
+   "start": 7.425,
+   "end": 8.42
+  },
+  {
+   "text": "Aur jiski battery",
+   "start": 8.42,
+   "end": 9.178
+  },
+  {
+   "text": "*zero* ho jaaye…",
+   "start": 9.178,
+   "end": 9.734
+  },
+  {
+   "text": "woh phir *nahi uthta.*",
+   "start": 9.734,
+   "end": 10.843
+  },
+  {
+   "text": "*Sharma dada* ki zero hui thi.",
+   "start": 10.843,
+   "end": 12.112
+  },
+  {
+   "text": "Unke *teen bete* the…",
+   "start": 12.112,
+   "end": 12.94
+  },
+  {
+   "text": "teenon *videsh* mein.",
+   "start": 12.94,
+   "end": 14.278
+  },
+  {
+   "text": "Mummy papa kaam pe jaate the,",
+   "start": 14.278,
+   "end": 15.519
+  },
+  {
+   "text": "toh mujhe *dadi ne paala.*",
+   "start": 15.519,
+   "end": 16.749
+  },
+  {
+   "text": "Woh roz bas",
+   "start": 16.749,
+   "end": 17.222
+  },
+  {
+   "text": "ek hi *sawaal* poochti…",
+   "start": 17.222,
+   "end": 18.115
+  },
+  {
+   "text": "*khana kha liya?*",
+   "start": 18.115,
+   "end": 19.146
+  },
+  {
+   "text": "Phir meri *naukri* lagi.",
+   "start": 19.146,
+   "end": 20.034
+  },
+  {
+   "text": "Ghar se *bahut door.*",
+   "start": 20.034,
+   "end": 20.981
+  },
+  {
+   "text": "Jaate waqt dadi ne mujhe",
+   "start": 20.981,
+   "end": 22.135
+  },
+  {
+   "text": "*achar ka dabba* diya…",
+   "start": 22.135,
+   "end": 23.057
+  },
+  {
+   "text": "aur boli, *ja,*",
+   "start": 23.057,
+   "end": 23.576
+  },
+  {
+   "text": "*meri battery bahut hai.*",
+   "start": 23.576,
+   "end": 25.13
+  },
+  {
+   "text": "Naye *sheher* mein,",
+   "start": 25.13,
+   "end": 25.842
+  },
+  {
+   "text": "meri battery roz *girti* thi.",
+   "start": 25.842,
+   "end": 27.162
+  },
+  {
+   "text": "Par har raat *dadi ka phone* aata…",
+   "start": 27.162,
+   "end": 28.475
+  },
+  {
+   "text": "*khana kha liya?*",
+   "start": 28.475,
+   "end": 29.105
+  },
+  {
+   "text": "Aur meri battery *badh* jaati.",
+   "start": 29.105,
+   "end": 30.716
+  },
+  {
+   "text": "Phir *kaam* badh gaya.",
+   "start": 30.716,
+   "end": 31.631
+  },
+  {
+   "text": "Main bolta, dadi,",
+   "start": 31.631,
+   "end": 32.33
+  },
+  {
+   "text": "*baad mein* baat karta hoon.",
+   "start": 32.33,
+   "end": 33.714
+  },
+  {
+   "text": "*Ek din…*",
+   "start": 33.714,
+   "end": 34.046
+  },
+  {
+   "text": "*ek hafta…*",
+   "start": 34.046,
+   "end": 34.511
+  },
+  {
+   "text": "phir *teen mahine.*",
+   "start": 34.511,
+   "end": 35.857
+  },
+  {
+   "text": "Dadi har shaam",
+   "start": 35.857,
+   "end": 36.542
+  },
+  {
+   "text": "*darwaze* pe baith ke,",
+   "start": 36.542,
+   "end": 37.455
+  },
+  {
+   "text": "mera *raasta* dekhti.",
+   "start": 37.455,
+   "end": 38.626
+  },
+  {
+   "text": "*Saath…*",
+   "start": 38.626,
+   "end": 39.066
+  },
+  {
+   "text": "*chaalis…*",
+   "start": 39.066,
+   "end": 39.682
+  },
+  {
+   "text": "*pandrah.*",
+   "start": 39.682,
+   "end": 40.736
+  },
+  {
+   "text": "Mummy boli, use *bula* loon?",
+   "start": 40.736,
+   "end": 41.964
+  },
+  {
+   "text": "Dadi ne haath se",
+   "start": 41.964,
+   "end": 42.762
+  },
+  {
+   "text": "battery *chhupa* li…",
+   "start": 42.762,
+   "end": 43.682
+  },
+  {
+   "text": "boli, use *mat bataana.*",
+   "start": 43.682,
+   "end": 44.787
+  },
+  {
+   "text": "*Kaam* mein hoga.",
+   "start": 44.787,
+   "end": 46.085
+  },
+  {
+   "text": "*Diwali* ki raat,",
+   "start": 46.085,
+   "end": 46.757
+  },
+  {
+   "text": "mera achar *khatam* ho gaya.",
+   "start": 46.757,
+   "end": 48.189
+  },
+  {
+   "text": "Dabbe ke *neeche,*",
+   "start": 48.189,
+   "end": 48.871
+  },
+  {
+   "text": "ek *parchi* chipki thi.",
+   "start": 48.871,
+   "end": 50.115
+  },
+  {
+   "text": "*Khatam* ho jaaye…",
+   "start": 50.115,
+   "end": 50.776
+  },
+  {
+   "text": "toh *ghar aa jaana.*",
+   "start": 50.776,
+   "end": 51.538
+  },
+  {
+   "text": "Aur bana doongi.",
+   "start": 51.538,
+   "end": 52.85
+  },
+  {
+   "text": "Maine phone lagaya.",
+   "start": 52.85,
+   "end": 53.857
+  },
+  {
+   "text": "*Pehli baar…*",
+   "start": 53.857,
+   "end": 54.39
+  },
+  {
+   "text": "dadi ne *nahi uthaya.*",
+   "start": 54.39,
+   "end": 55.747
+  },
+  {
+   "text": "Main *bhaaga.*",
+   "start": 55.747,
+   "end": 56.619
+  },
+  {
+   "text": "Poore mohalle mein",
+   "start": 56.619,
+   "end": 57.484
+  },
+  {
+   "text": "*diye* jal rahe the…",
+   "start": 57.484,
+   "end": 58.241
+  },
+  {
+   "text": "bas dadi ki *kursi* khaali thi.",
+   "start": 58.241,
+   "end": 59.988
+  },
+  {
+   "text": "Dadi *bistar* pe thi.",
+   "start": 59.988,
+   "end": 60.937
+  },
+  {
+   "text": "*Do percent.*",
+   "start": 60.937,
+   "end": 61.88
+  },
+  {
+   "text": "Maine unka *haath* pakda.",
+   "start": 61.88,
+   "end": 63.052
+  },
+  {
+   "text": "Dadi, *main aa gaya…*",
+   "start": 63.052,
+   "end": 63.873
+  },
+  {
+   "text": "par battery *nahi badhi.*",
+   "start": 63.873,
+   "end": 65.445
+  },
+  {
+   "text": "Tab mummy ne bataya…",
+   "start": 65.445,
+   "end": 66.285
+  },
+  {
+   "text": "*phone* se battery",
+   "start": 66.285,
+   "end": 67.02
+  },
+  {
+   "text": "charge *nahi hoti,* beta.",
+   "start": 67.02,
+   "end": 68.417
+  },
+  {
+   "text": "Woh har raat…",
+   "start": 68.417,
+   "end": 68.934
+  },
+  {
+   "text": "*apni battery*",
+   "start": 68.934,
+   "end": 69.503
+  },
+  {
+   "text": "*tujhe* de rahi thi.",
+   "start": 69.503,
+   "end": 71.078
+  },
+  {
+   "text": "Maine dadi ko",
+   "start": 71.078,
+   "end": 71.675
+  },
+  {
+   "text": "*gale* lagaya…",
+   "start": 71.675,
+   "end": 72.218
+  },
+  {
+   "text": "aur apni *saari battery*",
+   "start": 72.218,
+   "end": 73.249
+  },
+  {
+   "text": "unhe de di.",
+   "start": 73.249,
+   "end": 74.137
+  },
+  {
+   "text": "Aur rote rote,",
+   "start": 74.137,
+   "end": 74.894
+  },
+  {
+   "text": "bas itna poocha…",
+   "start": 74.894,
+   "end": 75.788
+  },
+  {
+   "text": "*dadi, khana kha liya?*",
+   "start": 75.788,
+   "end": 77.789
+  },
+  {
+   "text": "Dadi ne *aankhein* kholi.",
+   "start": 77.789,
+   "end": 78.878
+  },
+  {
+   "text": "Aur boli…",
+   "start": 78.878,
+   "end": 79.259
+  },
+  {
+   "text": "*tere bina,*",
+   "start": 79.259,
+   "end": 79.695
+  },
+  {
+   "text": "*kaise khaati?*",
+   "start": 79.695,
+   "end": 80.894
+  },
+  {
+   "text": "Us raat, hum dono ne",
+   "start": 80.894,
+   "end": 81.725
+  },
+  {
+   "text": "*saath* mein khana khaya.",
+   "start": 81.725,
+   "end": 82.833
+  },
+  {
+   "text": "Aur dono ki battery…",
+   "start": 82.833,
+   "end": 83.72
+  },
+  {
+   "text": "*sau* ho gayi.",
+   "start": 83.72,
+   "end": 84.774
+  },
+  {
+   "text": "Waise…",
+   "start": 84.774,
+   "end": 85.039
+  },
+  {
+   "text": "aaj *tumne* ghar pe poocha?",
+   "start": 85.039,
+   "end": 86.448
+  },
+  {
+   "text": "*Khana kha liya?*",
+   "start": 86.448,
+   "end": 87.042
+  }
+ ]
+}

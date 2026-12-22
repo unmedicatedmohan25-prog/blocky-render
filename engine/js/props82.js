@@ -34,7 +34,7 @@ Object.assign(PROPS, {
   achar82(o = {}) {
     const g = new THREE.Group(), i = new THREE.Group(); g.add(i); i.scale.setScalar(o.s ?? 1); if (o.at) g.position.set(...o.at); if (o.tilt) i.rotation.set(...o.tilt.map(d => d * Math.PI / 180)); const f = o.fill ?? 1;
     if (f > 0) { cyl(.5, .5, 1.15 * f, M('#c4651a', { roughness: .5 }), 0, -.62 + .575 * f, 0, i, 24); for (let k = 0; k < 14; k++) sph(.13, M(k % 3 ? '#6f8f1e' : '#b3261a'), .42 * Math.cos(k * 2.4), -.55 + 1.05 * f * ((k * .37) % 1), .42 * Math.sin(k * 2.4), i, 8); }
-    const gl = cyl(.58, .58, 1.4, new THREE.MeshStandardMaterial({ color: '#dff3ff', transparent: true, opacity: .16, roughness: .1 }), 0, 0, 0, i, 28); gl.castShadow = false; cyl(.6, .6, .1, M('#bcd6e2'), 0, -.7, 0, i, 28); cyl(.5, .62, .34, M('#d4121f'), 0, .82, 0, i, 24); cyl(.64, .64, .08, M('#ffd21f'), 0, .68, 0, i, 24);
+    const gl = cyl(.58, .58, 1.4, new THREE.MeshStandardMaterial({ color: '#dff3ff', transparent: true, opacity: f > 0 ? .16 : .42, roughness: .1 }), 0, 0, 0, i, 28); gl.castShadow = false; cyl(.6, .6, .1, M('#bcd6e2'), 0, -.7, 0, i, 28); cyl(.5, .62, .34, M('#d4121f'), 0, .82, 0, i, 24); cyl(.64, .64, .08, M('#ffd21f'), 0, .68, 0, i, 24);
     if (o.note) { const n = box(.8, .03, .6, M('#fff6cf'), 0, -.77, 0, i); n.rotation.y = .2; } return { obj: g };
   },
   note82(o = {}) {
@@ -49,7 +49,7 @@ Object.assign(PROPS, {
     for (let k = 0; k <= 26; k++) { const u = k / 26, x = -1.0 + 2.0 * u; sph(.12, M(k % 2 ? '#ff8c1a' : '#ffc61a'), x, 1.1 - 2.05 * Math.pow(Math.sin(Math.PI * u), .38), .2, g, 8); } return { obj: g };
   },
   thali82(o = {}) {
-    const R = new THREE.Group(), g = new THREE.Group(); R.add(g); if (o.at) R.position.set(...o.at); if (o.tilt) g.rotation.set(...o.tilt.map(d => d * Math.PI / 180)); g.scale.setScalar(o.s ?? 1); const st = M('#d5dade', { metalness: .6, roughness: .3 }); cyl(1.15, 1.0, .12, st, 0, .06, 0, g, 32); for (let k = 0; k < 3; k++) cyl(.46, .46, .05, M(k % 2 ? '#e0b277' : '#d8a565'), -.35, .16 + k * .055, .3, g, 20);
+    const R = new THREE.Group(), g = new THREE.Group(); R.add(g); if (o.at) R.position.set(...o.at); if (o.tilt) g.rotation.set(...o.tilt.map(d => d * Math.PI / 180)); g.scale.setScalar(o.s ?? 1); const st = M('#eef2f5', { metalness: .15, roughness: .35 }); cyl(1.15, 1.0, .12, st, 0, .06, 0, g, 32); for (let k = 0; k < 3; k++) cyl(.46, .46, .05, M(k % 2 ? '#e0b277' : '#d8a565'), -.35, .16 + k * .055, .3, g, 20);
     for (const [x, z, c] of [[.5, .4, '#e0a01c'], [.55, -.4, '#3f8f2c'], [-.3, -.6, '#c4651a']]) { cyl(.32, .27, .24, st, x, .22, z, g, 18); cyl(.28, .28, .02, M(c), x, .345, z, g, 18); } return { obj: R };
   },
   // calls82: phone screen filling the shot, missed-call page. o.name, o.count, o.when, o.scale.
