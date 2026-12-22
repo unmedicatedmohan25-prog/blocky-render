@@ -4,7 +4,7 @@
 // FX / GRAPHICS
 //  mnktstamp   : the series "MUMMY NE KAHA THA" red rubber-stamp graphic. Screen-locked (rides the camera, any `at`).
 //                anim slam {dur:.14} (big -> slams to size, shakes), lives o.life s (1.4) then fades. o.y screen pos (-1..1, .38),
-//                o.lines (['MUMMY NE','KAHA THA']), o.rot deg (-8), o.w fraction of frame width (.84). Pair with sfx 'mnkt_stamp'.
+//                o.lines (['MUMMY NE','KAHA THA']), o.rot deg (0), o.w fraction of frame width (.84). Pair with sfx 'mnkt_stamp'.
 //                anim stay = already stamped from t0 (no slam), lives o.life (.5) then fades: carry the stamp over a cut into the next shot.
 //  mnktburst   : particle burst. o.kind 'leaves'|'sparkle'|'seeds'|'dust'|'shreds'|'ice'|'splat' (M2) (o.color for shreds/dust), o.n (26), o.life (1.0),
 //                o.spread (1), o.on cast name (bursts from that actor's belly; o.dy/o.dz offset in torso units) else at `at`.
@@ -87,7 +87,10 @@ Object.assign(PROPS, {
     let drawn = ''; const draw = () => { const k = fontOK() ? 'f' : 'n'; if (k === drawn) return; drawn = k; c.clearRect(0, 0, W, H);
       const red = '#e3122b'; c.fillStyle = 'rgba(255,255,255,.92)'; c.fillRect(28, 28, W - 56, H - 56);
       c.strokeStyle = red; c.lineWidth = 26; c.strokeRect(40, 40, W - 80, H - 80); c.lineWidth = 9; c.strokeRect(78, 78, W - 156, H - 156);
-      FT(c, lines, W - 200, H - 190, { color: red, maxSize: 200, lineGap: 1.0 }); c.save(); c.translate(100, 95); c.restore();
+      // 23 Dec (user): straight banner, letters centred by their real ink box, equal space above / between / below the lines
+      c.fillStyle = red; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const iW = W - 156 - 90, iH = H - 156; let px = 210; const ms = () => lines.map(s => { c.font = `900 ${px}px 'BS Black'`; const m = c.measureText(s); return { s, l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent }; });
+      let q = ms(); while (px > 40 && (q.some(m => m.w > iW) || q.reduce((n, m) => n + m.a + m.d, 0) > iH * .8)) { px -= 4; q = ms(); }
+      const pad = (iH - q.reduce((n, m) => n + m.a + m.d, 0)) / (q.length + 1); let yy = 78; for (const m of q) { yy += pad + m.a; c.fillText(m.s, (W - m.w) / 2 + m.l, yy); yy += m.d; }
       // ink wear: punch small holes so it reads as a rubber stamp
       const r = rng(31); c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 260; i++) { c.globalAlpha = .35 + r() * .5; c.beginPath(); c.arc(r() * W, r() * H, 1 + r() * 4.5, 0, 7); c.fill(); }
       c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; tx.needsUpdate = true; };
@@ -97,7 +100,7 @@ Object.assign(PROPS, {
     const st = { sc: 0, rot: 0, dx: 0, op: 0 }; const L = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), S = new THREE.Vector3();
     P.onBeforeRender = (r, s, cam) => {
       if (!cam.isPerspectiveCamera) return; const d = 2, vh = 2 * d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), vw = vh * cam.aspect;
-      const w = vw * (o.w ?? .84) * st.sc; V.set(st.dx * vw, (o.y ?? .38) * vh / 2, -d); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), THREE.MathUtils.degToRad((o.rot ?? -8) + st.rot)); S.set(w, w, 1);
+      const w = vw * (o.w ?? .84) * st.sc; V.set(st.dx * vw, (o.y ?? .38) * vh / 2, -d); Q.setFromAxisAngle(new THREE.Vector3(0, 0, 1), THREE.MathUtils.degToRad((o.rot ?? 0) + st.rot)); S.set(w, w, 1);
       L.compose(V, Q, S); P.matrixWorld.multiplyMatrices(cam.matrixWorld, L);
     };
     return { obj: g, update(t, an) { draw(); st.sc = 0; st.op = 0; st.rot = 0; st.dx = 0;
@@ -106,7 +109,7 @@ Object.assign(PROPS, {
         if (e > life + .18) continue; const u = clamp01(e / D);
         st.sc = e < D ? 2.3 - 1.3 * u * u : 1 + .05 * Math.exp(-(e - D) * 12) * Math.sin((e - D) * 40);
         st.op = e < D ? .3 + .7 * u : e > life ? Math.max(0, 1 - (e - life) / .18) : 1;
-        st.rot = e > D && e < D + .25 ? Math.sin((e - D) * 50) * 1.6 * (1 - (e - D) / .25) : 0; }
+        }
       mat.opacity = st.op; P.visible = st.op > .01; } };
   },
 

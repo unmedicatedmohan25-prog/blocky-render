@@ -1,0 +1,2145 @@
+{
+ "title": "Gaali pe GST",
+ "logline": "Every gaali is taxed; the GST officer who raids papa is mummy, and papa has 20 years of her on tape.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 81,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "pappu": {
+   "preset": "boy",
+   "skin": "#b97a4a",
+   "shirt": "#19a7a0",
+   "shirtDesign": "plain"
+  },
+  "bachcha": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#ff8c1a",
+   "shirtDesign": "stripe",
+   "accent": "#ffffff",
+   "pants": "#2b4fb8"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "shirt": "#e0218a",
+   "pants": "#e0218a",
+   "odhni": "#2b6cff"
+  },
+  "uncle": {
+   "preset": "lungi_uncle"
+  },
+  "papa": {
+   "skin": "#b97a4a",
+   "shirt": "#2f86d6",
+   "shirtDesign": "plain",
+   "pants": "#26262c",
+   "sleeves": "short",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "mooch": "#1b120c",
+   "shoes": "#3a2a1a"
+  },
+  "officer": {
+   "preset": "aunty",
+   "shirt": "#15151a",
+   "shirtDesign": "suit",
+   "accent": "#c3121e",
+   "pants": "#15151a",
+   "ghagraBand": "#c3121e",
+   "sleeves": "long",
+   "odhni": null,
+   "shoes": "#111111"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "aunty",
+     "v": 0,
+     "scale": 0.52,
+     "dy": 2.3,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "gaali"
+      },
+      {
+       "do": "set",
+       "at": "GST",
+       "v": 18,
+       "dur": 0.3
+      }
+     ],
+     "dx": 0.35
+    },
+    {
+     "type": "gstboard81",
+     "on": "uncle",
+     "v": 0,
+     "scale": 0.52,
+     "dy": 2.3,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "gaali"
+      },
+      {
+       "do": "set",
+       "at": "GST+.15",
+       "v": 40,
+       "dur": 0.3
+      }
+     ],
+     "dx": -0.35
+    }
+   ],
+   "cast": {
+    "aunty": {
+     "at": [
+      -2.35,
+      0,
+      2.2
+     ],
+     "face": 45,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2
+      }
+     ]
+    },
+    "uncle": {
+     "at": [
+      2.35,
+      0,
+      2.2
+     ],
+     "face": -45,
+     "expr": "furious2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0.3,
+       "dur": 1.8
+      },
+      {
+       "do": "point",
+       "at": 0.5,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.3,
+       20
+      ],
+      "look": [
+       0,
+       4.8,
+       2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.3,
+       19
+      ],
+      "look": [
+       0,
+       4.8,
+       2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "GAALI PE GST",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "GST",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "mnkt_kaching",
+     "at": "GST",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Is mohalle mein,",
+    "*gaali* dene pe",
+    "*GST* lagta hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "receipt81",
+     "at": [
+      0,
+      9.6,
+      0.6
+     ],
+     "scale": 0.95,
+     "lines": [
+      [
+       "CHUTIYE",
+       "₹100"
+      ],
+      [
+       "GST 18%",
+       "₹18"
+      ]
+     ],
+     "big": "-₹18",
+     "anim": [
+      {
+       "do": "print",
+       "at": "ting",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "pappu": {
+     "at": [
+      -2.5,
+      0,
+      1.6
+     ],
+     "face": 55,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "talk",
+       "at": "chutiye",
+       "dur": 0.7
+      },
+      {
+       "do": "point",
+       "at": "chutiye",
+       "dur": 0.8
+      },
+      {
+       "expr": "shock",
+       "at": "ting"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.5,
+      0,
+      1.6
+     ],
+     "face": -45,
+     "expr": "angry2",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "Atharah"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       17
+      ],
+      "look": [
+       0,
+       5.3,
+       1.6
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       16
+      ],
+      "look": [
+       0,
+       5.3,
+       1.6
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "receipt",
+     "at": "ting",
+     "gain": 0.6
+    },
+    {
+     "sfx": "mnkt_kaching",
+     "at": "Atharah",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*Pappu* ne mujhe bola,",
+    "*chutiye…*",
+    "aur *ting.*",
+    "*Atharah rupaye* kat gaye."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "receipt81",
+     "at": [
+      0,
+      8.6,
+      0.4
+     ],
+     "scale": 0.8,
+     "lines": [
+      [
+       "SAALE",
+       "₹100"
+      ],
+      [
+       "GST 5%",
+       "₹5"
+      ]
+     ],
+     "big": "-₹5",
+     "anim": [
+      {
+       "do": "print",
+       "at": "paanch",
+       "dur": 0.3
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "bachcha": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "size": 0.72,
+     "expr": "evil2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 0.5
+      },
+      {
+       "expr": "surprised",
+       "at": "paanch"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       14.5
+      ],
+      "look": [
+       0,
+       4.6,
+       2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       14
+      ],
+      "look": [
+       0,
+       4.6,
+       2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "receipt",
+     "at": "paanch",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "*Chhoti gaali,*",
+    "*paanch percent.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "receipt81",
+     "at": [
+      0,
+      10.4,
+      0.2
+     ],
+     "scale": 1.05,
+     "lines": [
+      [
+       "MAA-BEHEN",
+       "₹100"
+      ],
+      [
+       "GST 40%",
+       "₹40"
+      ],
+      [
+       "LUXURY",
+       "ITEM"
+      ]
+     ],
+     "big": "-₹40",
+     "anim": [
+      {
+       "do": "print",
+       "at": "chaalis",
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "uncle": {
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "face": 0,
+     "expr": "furious2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 0.9
+      },
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 0.9
+      },
+      {
+       "expr": "shock",
+       "at": "chaalis"
+      },
+      {
+       "do": "facepalm",
+       "at": "Luxury",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       17
+      ],
+      "look": [
+       0,
+       5.2,
+       2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       15.8
+      ],
+      "look": [
+       0,
+       5.2,
+       2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "receipt",
+     "at": "chaalis",
+     "gain": 0.6
+    },
+    {
+     "shake": 0.1,
+     "at": "chaalis",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "title": {
+      "text": "LUXURY ITEM",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Luxury",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Aur *maa behen* waali,",
+    "seedha *chaalis.*",
+    "*Luxury item* hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "cast": {
+    "aunty": {
+     "at": [
+      -2.4,
+      0,
+      1.2
+     ],
+     "face": 18,
+     "expr": "proud",
+     "do": [
+      {
+       "do": "bow",
+       "at": 0.2,
+       "dur": 1.1
+      }
+     ]
+    },
+    "uncle": {
+     "at": [
+      2.4,
+      0,
+      1.2
+     ],
+     "face": -18,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "bow",
+       "at": 0.35,
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       18.2
+      ],
+      "look": [
+       0,
+       4.2,
+       1.2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       18.2
+      ],
+      "look": [
+       0,
+       4.2,
+       1.2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ping",
+     "at": 0.3,
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Poora mohalla *shareef* ho gaya…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "papa",
+     "v": 0,
+     "scale": 0.6,
+     "dy": 2.3,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0
+      },
+      {
+       "do": "set",
+       "at": 0.1,
+       "v": 960,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      2.2
+     ],
+     "face": 0,
+     "expr": "furious2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2
+      },
+      {
+       "do": "point",
+       "at": 0.1,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       14.5
+      ],
+      "look": [
+       0,
+       4.9,
+       2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       12.8
+      ],
+      "look": [
+       0,
+       4.9,
+       2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": 0,
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "icon": "anger",
+     "on": "papa",
+     "at": 0.1,
+     "dur": 1.0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "*siwaay* mere *papa* ke."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "papa",
+     "v": 960,
+     "scale": 0.55,
+     "dy": 2.3,
+     "anim": [
+      {
+       "do": "set",
+       "at": "abe",
+       "v": 1000,
+       "dur": 0.3,
+       "plus": "+₹40"
+      }
+     ],
+     "dx": 0.5
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -2.3,
+      0,
+      2
+     ],
+     "face": 50,
+     "expr": "yawn",
+     "do": [
+      {
+       "do": "stretch",
+       "at": 0,
+       "dur": 0.9
+      },
+      {
+       "expr": "happy",
+       "at": "abe"
+      },
+      {
+       "do": "wave",
+       "at": "abe",
+       "dur": 1.0
+      },
+      {
+       "do": "talk",
+       "at": "abe",
+       "dur": 1.0
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.4,
+      0,
+      2
+     ],
+     "face": -50,
+     "expr": "sleepy",
+     "do": [
+      {
+       "expr": "blank",
+       "at": "abe"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       16.4
+      ],
+      "look": [
+       0,
+       4.7,
+       2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       15.6
+      ],
+      "look": [
+       0,
+       4.7,
+       2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "GOOD MORNING",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "good",
+     "dur": 0.9,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "mnkt_kaching",
+     "at": "abe",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Unka *good morning* bhi,",
+    "*abe bhosdike* se",
+    "shuru hota hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "bill81",
+     "at": [
+      0,
+      0,
+      -0.6
+     ],
+     "h": 3.2,
+     "len": 11,
+     "anim": [
+      {
+       "do": "unroll",
+       "at": "bill",
+       "dur": 1.2
+      }
+     ]
+    },
+    {
+     "type": "gstboard81",
+     "on": "papa",
+     "v": 0,
+     "scale": 0.75,
+     "dy": 2.3,
+     "anim": [
+      {
+       "do": "pop",
+       "at": "chaar"
+      },
+      {
+       "do": "set",
+       "at": "chaar",
+       "v": 400000,
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "show",
+       "at": 0,
+       "dur": 4,
+       "hold": true
+      },
+      {
+       "expr": "shock",
+       "at": "bill+.3"
+      },
+      {
+       "do": "tremble",
+       "at": "chaar",
+       "dur": 1
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       9.5,
+       17
+      ],
+      "look": [
+       0,
+       3.9,
+       1.5
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       10,
+       18
+      ],
+      "look": [
+       0,
+       3.9,
+       1.5
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "receipt",
+     "at": "bill",
+     "gain": 0.6
+    },
+    {
+     "sfx": "whoosh",
+     "at": "bill+.2",
+     "gain": 0.4
+    },
+    {
+     "shake": 0.12,
+     "at": "chaar",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "sfx": "mnkt_kaching",
+     "at": "chaar",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "Mahine ke aakhir mein",
+    "*bill* aaya…",
+    "*chaar lakh rupaye.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "papa",
+     "v": 400000,
+     "scale": 0.7,
+     "dy": 2.3,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      1
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "furious2",
+       "at": "bhenchod"
+      },
+      {
+       "do": "talk",
+       "at": "bhenchod",
+       "dur": 0.6
+      },
+      {
+       "do": "panic",
+       "at": "bhenchod",
+       "dur": 0.7
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       12.5
+      ],
+      "look": [
+       0,
+       5.1,
+       1
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       10.8
+      ],
+      "look": [
+       0,
+       5.1,
+       1
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.15,
+     "at": "bhenchod",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "icon": "anger",
+     "on": "papa",
+     "at": "bhenchod",
+     "dur": 0.7,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Papa ne *bill* dekha",
+    "aur bole…",
+    "*bhenchod.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "papa",
+     "v": 400000,
+     "scale": 0.95,
+     "dy": 2.7,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0,
+       "v": 400040,
+       "dur": 0.15,
+       "plus": "+₹40"
+      },
+      {
+       "do": "buzz",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      1
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "nervous2",
+       "at": 0.3
+      },
+      {
+       "do": "facepalm",
+       "at": "chaalis",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.0,
+       11.8
+      ],
+      "look": [
+       0,
+       5.9,
+       1
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       6.0,
+       11
+      ],
+      "look": [
+       0,
+       5.9,
+       1
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_kaching",
+     "at": 0,
+     "gain": 0.65
+    },
+    {
+     "shake": 0.08,
+     "at": 0,
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*Ting.*",
+    "Chaar lakh,",
+    "*chaalis rupaye.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "bunting": true
+   },
+   "props": [],
+   "cast": {
+    "officer": {
+     "at": [
+      0,
+      0,
+      -3.6
+     ],
+     "face": 0,
+     "expr": "cool",
+     "hold": {
+      "type": "file81"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "walk",
+       "at": 0.2,
+       "to": [
+        0,
+        0,
+        3.4
+       ],
+       "dur": 2.7
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       3.0,
+       13.5
+      ],
+      "look": [
+       0,
+       4.2,
+       0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.0,
+       12.5
+      ],
+      "look": [
+       0,
+       4.7,
+       3
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "GST RAID",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "raid",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sfx": "knock",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "shake": 0.08,
+     "at": 0.2,
+     "dur": 0.4,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Agli subah ghar pe *raid* padi.",
+    "*Kaala coat,* kaala chashma,",
+    "haath mein *file.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "cast": {
+    "officer": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "cool",
+     "hold": {
+      "type": "file81"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "evil2",
+       "at": "chashma+.35"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.5,
+       9.6
+      ],
+      "look": [
+       0,
+       5.2,
+       2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.5,
+       7.6
+      ],
+      "look": [
+       0,
+       5.3,
+       2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "whoosh",
+     "at": "chashma+.2",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "*GST officer* ne",
+    "*chashma* utaara…"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "cast": {
+    "papa": {
+     "at": [
+      -2.2,
+      0,
+      2
+     ],
+     "face": 15,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 2
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.2,
+      0,
+      2
+     ],
+     "face": -15,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "facepalm",
+       "at": 0.8,
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       14.4
+      ],
+      "look": [
+       0,
+       4.6,
+       2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       12.8
+      ],
+      "look": [
+       0,
+       4.6,
+       2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "gasp",
+     "at": 0,
+     "gain": 0.6
+    },
+    {
+     "shake": 0.1,
+     "at": 0,
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "aur woh *meri mummy* nikli."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "papa",
+     "v": 400040,
+     "scale": 0.55,
+     "dy": 2.3,
+     "anim": [],
+     "dx": -0.5
+    }
+   ],
+   "cast": {
+    "officer": {
+     "at": [
+      -2.3,
+      0,
+      2
+     ],
+     "face": 50,
+     "expr": "smirk",
+     "hold": {
+      "type": "file81"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      2.4,
+      0,
+      2
+     ],
+     "face": -50,
+     "expr": "nervous2",
+     "do": [
+      {
+       "do": "tremble",
+       "at": 0.5,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       16.4
+      ],
+      "look": [
+       0,
+       4.7,
+       2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       15.4
+      ],
+      "look": [
+       0,
+       4.7,
+       2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "20 SAAL KA HISAAB",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "bees",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Mummy boli,",
+    "*bees saal* se",
+    "*ek ek gaali* likh rahi hoon."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "blank",
+     "hold": {
+      "type": "phone",
+      "color": "#e11d2e"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": "phone",
+       "dur": 60
+      },
+      {
+       "expr": "smirk",
+       "at": "phone+.2"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       12.2
+      ],
+      "look": [
+       0,
+       4.7,
+       2.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       9.6
+      ],
+      "look": [
+       0,
+       4.9,
+       2.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ping",
+     "at": "play",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "Papa *chup* rahe.",
+    "Bas jeb se *phone* nikaala…",
+    "aur *play* daba diya."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "rec81",
+     "at": [
+      0,
+      8.3,
+      1.4
+     ],
+     "scale": 0.84,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0,
+       "dur": 0.25
+      },
+      {
+       "do": "play",
+       "at": 0.2
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -2.3,
+      0,
+      2
+     ],
+     "face": 30,
+     "expr": "smirk",
+     "hold": {
+      "type": "phone",
+      "color": "#e11d2e"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      }
+     ]
+    },
+    "officer": {
+     "at": [
+      2.4,
+      0,
+      2
+     ],
+     "face": -30,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "pale",
+       "at": "Mummy"
+      },
+      {
+       "do": "tremble",
+       "at": "Mummy",
+       "dur": 1
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       16.6
+      ],
+      "look": [
+       0,
+       5.2,
+       2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       15.8
+      ],
+      "look": [
+       0,
+       5.2,
+       2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "gasp",
+     "at": "Mummy",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "*Bees saal* ki recording.",
+    "*Mummy ki.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "officer",
+     "v": 0,
+     "scale": 0.85,
+     "dy": 2.6,
+     "anim": [
+      {
+       "do": "pop",
+       "at": 0
+      },
+      {
+       "do": "set",
+       "at": "chaalis",
+       "v": 4000000,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "type": "bill81",
+     "at": [
+      0,
+      0,
+      3.9
+     ],
+     "h": 3.0,
+     "len": 7.4,
+     "anim": [
+      {
+       "do": "unroll",
+       "at": 0.3,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "officer": {
+     "at": [
+      0,
+      0,
+      0.9
+     ],
+     "face": 0,
+     "expr": "pale",
+     "do": [
+      {
+       "do": "show",
+       "at": 0,
+       "dur": 4,
+       "hold": true
+      },
+      {
+       "expr": "shock",
+       "at": "chaalis"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7.2,
+       15.6
+      ],
+      "look": [
+       0,
+       4.6,
+       2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       7.4,
+       16.2
+      ],
+      "look": [
+       0,
+       4.6,
+       2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "receipt",
+     "at": 0.3,
+     "gain": 0.6
+    },
+    {
+     "sfx": "mnkt_kaching",
+     "at": "chaalis",
+     "gain": 0.55
+    },
+    {
+     "shake": 0.12,
+     "at": "chaalis",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Mummy ka bill aaya…",
+    "*chaalis lakh.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "officer",
+     "v": 4000000,
+     "scale": 0.58,
+     "dy": 2.3,
+     "anim": [],
+     "dx": 0.7
+    }
+   ],
+   "cast": {
+    "officer": {
+     "at": [
+      -2.3,
+      0,
+      2
+     ],
+     "face": 45,
+     "expr": "furious2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.4
+      },
+      {
+       "do": "point",
+       "at": "bhosdike",
+       "dur": 1.6
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      2.4,
+      0,
+      2
+     ],
+     "face": -35,
+     "expr": "scared2",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "recording"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       16.2
+      ],
+      "look": [
+       0,
+       4.9,
+       2
+      ],
+      "fov": 54
+     },
+     "to": {
+      "pos": [
+       0,
+       5.4,
+       14.6
+      ],
+      "look": [
+       0,
+       4.9,
+       2
+      ],
+      "fov": 54
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.15,
+     "at": "bhosdike",
+     "dur": 0.3,
+     "sfx": false
+    },
+    {
+     "icon": "anger",
+     "on": "officer",
+     "at": "bhosdike",
+     "dur": 1.2,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Mummy chillaayi,",
+    "*bhosdike,*",
+    "tu *recording* kar raha tha?"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "gstboard81",
+     "on": "officer",
+     "v": 4000000,
+     "scale": 0.8,
+     "dy": 2.25,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0,
+       "v": 4000040,
+       "dur": 0.12,
+       "plus": "+₹40"
+      },
+      {
+       "do": "buzz",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "officer": {
+     "at": [
+      0,
+      0,
+      2
+     ],
+     "face": 0,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.8,
+       12.8
+      ],
+      "look": [
+       0,
+       5.6,
+       2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       5.8,
+       12.0
+      ],
+      "look": [
+       0,
+       5.6,
+       2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "mnkt_kaching",
+     "at": 0,
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Ting.*"
+   ]
+  }
+ ]
+}

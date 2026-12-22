@@ -1,0 +1,236 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 37.211,
+ "lines": [
+  {
+   "text": "Is mohalle mein,",
+   "start": 0.0,
+   "end": 0.734
+  },
+  {
+   "text": "*gaali* dene pe",
+   "start": 0.734,
+   "end": 1.355
+  },
+  {
+   "text": "*GST* lagta hai.",
+   "start": 1.355,
+   "end": 2.182
+  },
+  {
+   "text": "*Pappu* ne mujhe bola,",
+   "start": 2.182,
+   "end": 3.146
+  },
+  {
+   "text": "*chutiye…*",
+   "start": 3.146,
+   "end": 3.568
+  },
+  {
+   "text": "aur *ting.*",
+   "start": 3.568,
+   "end": 4.05
+  },
+  {
+   "text": "*Atharah rupaye* kat gaye.",
+   "start": 4.05,
+   "end": 5.516
+  },
+  {
+   "text": "*Chhoti gaali,*",
+   "start": 5.516,
+   "end": 5.981
+  },
+  {
+   "text": "*paanch percent.*",
+   "start": 5.981,
+   "end": 6.672
+  },
+  {
+   "text": "Aur *maa behen* waali,",
+   "start": 6.672,
+   "end": 7.578
+  },
+  {
+   "text": "seedha *chaalis.*",
+   "start": 7.578,
+   "end": 8.37
+  },
+  {
+   "text": "*Luxury item* hai.",
+   "start": 8.37,
+   "end": 9.363
+  },
+  {
+   "text": "Poora mohalla *shareef* ho gaya…",
+   "start": 9.363,
+   "end": 10.734
+  },
+  {
+   "text": "*siwaay* mere *papa* ke.",
+   "start": 10.734,
+   "end": 11.817
+  },
+  {
+   "text": "Unka *good morning* bhi,",
+   "start": 11.817,
+   "end": 12.697
+  },
+  {
+   "text": "*abe bhosdike* se",
+   "start": 12.697,
+   "end": 13.333
+  },
+  {
+   "text": "shuru hota hai.",
+   "start": 13.333,
+   "end": 14.169
+  },
+  {
+   "text": "Mahine ke aakhir mein",
+   "start": 14.169,
+   "end": 15.011
+  },
+  {
+   "text": "*bill* aaya…",
+   "start": 15.011,
+   "end": 15.385
+  },
+  {
+   "text": "*chaar lakh rupaye.*",
+   "start": 15.385,
+   "end": 16.333
+  },
+  {
+   "text": "Papa ne *bill* dekha",
+   "start": 16.333,
+   "end": 17.09
+  },
+  {
+   "text": "aur bole…",
+   "start": 17.09,
+   "end": 17.444
+  },
+  {
+   "text": "*bhenchod.*",
+   "start": 17.444,
+   "end": 18.198
+  },
+  {
+   "text": "*Ting.*",
+   "start": 18.198,
+   "end": 18.431
+  },
+  {
+   "text": "Chaar lakh,",
+   "start": 18.431,
+   "end": 18.849
+  },
+  {
+   "text": "*chaalis rupaye.*",
+   "start": 18.849,
+   "end": 19.75
+  },
+  {
+   "text": "Agli subah ghar pe *raid* padi.",
+   "start": 19.75,
+   "end": 21.037
+  },
+  {
+   "text": "*Kaala coat,* kaala chashma,",
+   "start": 21.037,
+   "end": 22.163
+  },
+  {
+   "text": "haath mein *file.*",
+   "start": 22.163,
+   "end": 23.064
+  },
+  {
+   "text": "*GST officer* ne",
+   "start": 23.064,
+   "end": 23.697
+  },
+  {
+   "text": "*chashma* utaara…",
+   "start": 23.697,
+   "end": 24.382
+  },
+  {
+   "text": "aur woh *meri mummy* nikli.",
+   "start": 24.382,
+   "end": 25.689
+  },
+  {
+   "text": "Mummy boli,",
+   "start": 25.689,
+   "end": 26.214
+  },
+  {
+   "text": "*bees saal* se",
+   "start": 26.214,
+   "end": 26.797
+  },
+  {
+   "text": "*ek ek gaali* likh rahi hoon.",
+   "start": 26.797,
+   "end": 28.279
+  },
+  {
+   "text": "Papa *chup* rahe.",
+   "start": 28.279,
+   "end": 28.916
+  },
+  {
+   "text": "Bas jeb se *phone* nikaala…",
+   "start": 28.916,
+   "end": 29.897
+  },
+  {
+   "text": "aur *play* daba diya.",
+   "start": 29.897,
+   "end": 30.831
+  },
+  {
+   "text": "*Bees saal* ki recording.",
+   "start": 30.831,
+   "end": 31.887
+  },
+  {
+   "text": "*Mummy ki.*",
+   "start": 31.887,
+   "end": 32.51
+  },
+  {
+   "text": "Mummy ka bill aaya…",
+   "start": 32.51,
+   "end": 33.313
+  },
+  {
+   "text": "*chaalis lakh.*",
+   "start": 33.313,
+   "end": 34.256
+  },
+  {
+   "text": "Mummy chillaayi,",
+   "start": 34.256,
+   "end": 34.913
+  },
+  {
+   "text": "*bhosdike,*",
+   "start": 34.913,
+   "end": 35.288
+  },
+  {
+   "text": "tu *recording* kar raha tha?",
+   "start": 35.288,
+   "end": 36.623
+  },
+  {
+   "text": "*Ting.*",
+   "start": 36.623,
+   "end": 36.861
+  }
+ ]
+}

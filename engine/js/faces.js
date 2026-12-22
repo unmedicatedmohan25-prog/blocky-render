@@ -16,6 +16,17 @@ export const EXPRESSIONS = {
   pale: { eyes: 'wide', brows: 'up', mouth: 'bigO', extras: ['sweat'], tint: '#f6f6f2' },
   scared: { eyes: 'wide', brows: 'sad', mouth: 'wavy', extras: ['sweat'] },
   sad: { eyes: 'dot', brows: 'sad', mouth: 'frown' },
+  // ep 81-82: the original 'sad'/'angry' brows are drawn the wrong way round (sad reads as angry). These *2 versions slant correctly; old eps keep the old look.
+  sad2: { eyes: 'dot', brows: 'sad2', mouth: 'frown' },
+  cry2: { eyes: 'cry', brows: 'sad2', mouth: 'sadOpen', extras: ['tears'] },
+  tearsmile2: { eyes: 'closed', brows: 'sad2', mouth: 'smile', extras: ['tears'] },
+  nervous2: { eyes: 'dot', brows: 'sad2', mouth: 'wavy', extras: ['sweat'] },
+  scared2: { eyes: 'wide', brows: 'sad2', mouth: 'wavy', extras: ['sweat'] },
+  softsmile: { eyes: 'dot', brows: 'sad2', mouth: 'smile' },
+  sleepshut: { eyes: 'shut', brows: 'none', mouth: 'flat' },
+  angry2: { eyes: 'dot', brows: 'angry2', mouth: 'frown' },
+  furious2: { eyes: 'squeeze', brows: 'angry2', mouth: 'teeth', extras: ['vein'], tint: '#e8432f' },
+  evil2: { eyes: 'half', brows: 'angry2', mouth: 'grin' },
   cry: { eyes: 'cry', brows: 'sad', mouth: 'sadOpen', extras: ['tears'] },
   angry: { eyes: 'dot', brows: 'angry', mouth: 'frown' },
   furious: { eyes: 'squeeze', brows: 'angry', mouth: 'teeth', extras: ['vein'], tint: '#e8432f' },
@@ -79,6 +90,8 @@ function brows(g, type) {
     if (type === 'up') { g.moveTo(x - 22, y + 2); g.quadraticCurveTo(x, y - 14, x + 22, y + 2); }
     else if (type === 'angry') { g.moveTo(x - s * 26, y - 10); g.lineTo(x + s * 20, y + 10); }
     else if (type === 'sad') { g.moveTo(x - s * 26, y + 8); g.lineTo(x + s * 20, y - 8); }
+    else if (type === 'sad2') { g.moveTo(x - s * 26, y - 10); g.lineTo(x + s * 20, y + 8); }
+    else if (type === 'angry2') { g.moveTo(x - s * 26, y + 10); g.lineTo(x + s * 20, y - 10); }
     else if (type === 'flat') { g.moveTo(x - 22, y + 4); g.lineTo(x + 22, y + 4); }
     else if (type === 'one') { if (s < 0) { g.moveTo(x - 22, y + 6); g.lineTo(x + 22, y + 6); } else { g.moveTo(x - 22, y + 2); g.quadraticCurveTo(x, y - 16, x + 22, y - 4); } }
     g.stroke();
