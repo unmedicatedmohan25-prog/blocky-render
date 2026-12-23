@@ -2061,11 +2061,6 @@
       {
        "expr": "tearsmile2",
        "at": "mat"
-      },
-      {
-       "do": "talk",
-       "at": "mat",
-       "dur": 1.8
       }
      ],
      "base": "sit",
