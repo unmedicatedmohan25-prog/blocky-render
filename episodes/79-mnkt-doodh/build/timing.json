@@ -1,146 +1,146 @@
 {
  "source": "whisper word timestamps + pause detection (hand-mapped)",
- "total": 30.486,
+ "total": 21.401,
  "lines": [
   {
    "text": "*Mummy ne kaha tha*",
    "start": 0.0,
-   "end": 0.816
+   "end": 0.682
   },
   {
    "text": "doodh nahi piyoge toh",
-   "start": 0.816,
-   "end": 1.866
+   "start": 0.682,
+   "end": 1.558
   },
   {
    "text": "*lambe* nahi hoge…",
-   "start": 1.866,
-   "end": 2.624
+   "start": 1.558,
+   "end": 2.191
   },
   {
    "text": "maine poora *gilaas*",
-   "start": 2.624,
-   "end": 3.557
+   "start": 2.191,
+   "end": 2.97
   },
   {
    "text": "pee liya.",
-   "start": 3.557,
-   "end": 4.823
+   "start": 2.97,
+   "end": 3.459
   },
   {
    "text": "Gilaas *neeche* rakha…",
-   "start": 4.823,
-   "end": 5.849
+   "start": 3.459,
+   "end": 4.312
   },
   {
    "text": "aur main seedha",
-   "start": 5.849,
-   "end": 6.634
+   "start": 4.312,
+   "end": 4.964
   },
   {
    "text": "*ek foot* lamba",
-   "start": 6.634,
-   "end": 7.298
+   "start": 4.964,
+   "end": 5.516
   },
   {
    "text": "ho gaya.",
-   "start": 7.298,
-   "end": 8.521
+   "start": 5.516,
+   "end": 6.317
   },
   {
    "text": "*Teesre* gilaas ke baad",
-   "start": 8.521,
-   "end": 9.601
+   "start": 6.317,
+   "end": 7.233
   },
   {
    "text": "mera *sir* darwaze se",
-   "start": 9.601,
-   "end": 10.562
+   "start": 7.233,
+   "end": 8.047
   },
   {
    "text": "*takraane* laga.",
-   "start": 10.562,
-   "end": 12.142
+   "start": 8.047,
+   "end": 8.809
   },
   {
    "text": "*Bittu* ne bhi",
-   "start": 12.142,
-   "end": 12.68
+   "start": 8.809,
+   "end": 9.257
   },
   {
    "text": "*paanch* gilaas piye…",
-   "start": 12.68,
-   "end": 13.542
+   "start": 9.257,
+   "end": 9.975
   },
   {
    "text": "uski bas *doodh wali* moonch",
-   "start": 13.542,
-   "end": 14.726
+   "start": 9.975,
+   "end": 10.962
   },
   {
    "text": "aayi.",
-   "start": 14.726,
-   "end": 15.795
+   "start": 10.962,
+   "end": 11.286
   },
   {
    "text": "Papa mujhse mohalle ki",
-   "start": 15.795,
-   "end": 16.916
+   "start": 11.286,
+   "end": 12.224
   },
   {
    "text": "atki *patangein* utarwaane lage…",
-   "start": 16.916,
-   "end": 18.449
+   "start": 12.224,
+   "end": 13.507
   },
   {
    "text": "*10 rupaye* patang.",
-   "start": 18.449,
-   "end": 20.134
+   "start": 13.507,
+   "end": 14.347
   },
   {
    "text": "*Dasve* gilaas pe main",
-   "start": 20.134,
-   "end": 21.086
+   "start": 14.347,
+   "end": 15.156
   },
   {
    "text": "chhat ki *tanki* ke",
-   "start": 21.086,
-   "end": 21.871
+   "start": 15.156,
+   "end": 15.823
   },
   {
    "text": "*barabar* ho gaya.",
-   "start": 21.871,
-   "end": 23.655
+   "start": 15.823,
+   "end": 16.589
   },
   {
    "text": "Phir *dadi* tabele se",
-   "start": 23.655,
-   "end": 24.597
+   "start": 16.589,
+   "end": 17.374
   },
   {
    "text": "hamari *bhains* le aayi…",
-   "start": 24.597,
-   "end": 26.257
+   "start": 17.374,
+   "end": 18.357
   },
   {
    "text": "Woh toh roz apna doodh",
-   "start": 26.257,
-   "end": 27.184
+   "start": 18.357,
+   "end": 19.14
   },
   {
    "text": "*khud* peeti hai.",
-   "start": 27.184,
-   "end": 28.653
+   "start": 19.14,
+   "end": 19.806
   },
   {
    "text": "Aur yeh sab",
-   "start": 28.653,
-   "end": 29.187
+   "start": 19.806,
+   "end": 20.254
   },
   {
    "text": "isliye hua kyunki—",
-   "start": 29.187,
-   "end": 30.136
+   "start": 20.254,
+   "end": 21.051
   }
  ]
 }

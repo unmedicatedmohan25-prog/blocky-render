@@ -283,11 +283,11 @@
       0,
       0
      ],
-     "y": -0.12,
+     "y": 0.5,
      "anim": [
       {
        "do": "slam",
-       "at": "ho+.05",
+       "at": "ho",
        "dur": 0.14
       }
      ]
@@ -397,7 +397,7 @@
         "fov": 46
        }
       },
-      "at": "ho+.05",
+      "at": "ho",
       "in": "zoom"
      }
     ]
@@ -421,12 +421,12 @@
     },
     {
      "sfx": "mnkt_stamp",
-     "at": "ho+.05",
+     "at": "ho",
      "gain": 2.6
     },
     {
      "sfx": "mnkt_gavel",
-     "at": "ho+.05",
+     "at": "ho",
      "gain": 1.8
     },
     {
@@ -451,6 +451,22 @@
     "tableZ": -3.6
    },
    "props": [
+    {
+     "type": "mnktstamp",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "y": 0.5,
+     "life": 0.3,
+     "anim": [
+      {
+       "do": "stay",
+       "at": 0
+      }
+     ]
+    },
     {
      "type": "mnktdoor",
      "at": [
