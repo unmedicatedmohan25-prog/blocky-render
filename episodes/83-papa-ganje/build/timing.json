@@ -1,0 +1,226 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 36.017,
+ "lines": [
+  {
+   "text": "Is mohalle mein",
+   "start": 0.0,
+   "end": 0.754
+  },
+  {
+   "text": "ek *gaali* do,",
+   "start": 0.754,
+   "end": 1.276
+  },
+  {
+   "text": "toh ek *baal* jhad jaata hai.",
+   "start": 1.276,
+   "end": 2.702
+  },
+  {
+   "text": "*Pappu* ne mujhe bola,",
+   "start": 2.702,
+   "end": 3.649
+  },
+  {
+   "text": "*chutiye.*",
+   "start": 3.649,
+   "end": 4.122
+  },
+  {
+   "text": "*Tup!* Ek baal gaya.",
+   "start": 4.122,
+   "end": 5.15
+  },
+  {
+   "text": "*Bunty bhaiya* ne ek",
+   "start": 5.15,
+   "end": 5.867
+  },
+  {
+   "text": "*online match* khela…",
+   "start": 5.867,
+   "end": 6.631
+  },
+  {
+   "text": "*aadha sir* saaf.",
+   "start": 6.631,
+   "end": 7.452
+  },
+  {
+   "text": "Aur mere *papa…*",
+   "start": 7.452,
+   "end": 7.914
+  },
+  {
+   "text": "poore *ganje* hain.",
+   "start": 7.914,
+   "end": 8.745
+  },
+  {
+   "text": "Papa bolte hain, beta,",
+   "start": 8.745,
+   "end": 9.505
+  },
+  {
+   "text": "*tension* se jhade hain.",
+   "start": 9.505,
+   "end": 10.555
+  },
+  {
+   "text": "Phir mujhe unki",
+   "start": 10.555,
+   "end": 11.259
+  },
+  {
+   "text": "*shaadi ki photo* mili.",
+   "start": 11.259,
+   "end": 12.234
+  },
+  {
+   "text": "Baal, *kamar tak.*",
+   "start": 12.234,
+   "end": 13.188
+  },
+  {
+   "text": "Ab sirf *ek baal* bacha hai.",
+   "start": 13.188,
+   "end": 14.259
+  },
+  {
+   "text": "Papa ne uska naam",
+   "start": 14.259,
+   "end": 14.974
+  },
+  {
+   "text": "rakha hai, *Raju.*",
+   "start": 14.974,
+   "end": 15.837
+  },
+  {
+   "text": "Raju ko *tel* lagta hai,",
+   "start": 15.837,
+   "end": 16.778
+  },
+  {
+   "text": "*kanghi* hoti hai,",
+   "start": 16.778,
+   "end": 17.497
+  },
+  {
+   "text": "aur raat ko *good night.*",
+   "start": 17.497,
+   "end": 18.749
+  },
+  {
+   "text": "Phir *Sharma ji* ne",
+   "start": 18.749,
+   "end": 19.426
+  },
+  {
+   "text": "papa ki nayi scooty",
+   "start": 19.426,
+   "end": 20.2
+  },
+  {
+   "text": "*thok di.*",
+   "start": 20.2,
+   "end": 20.738
+  },
+  {
+   "text": "Papa *kaanpe…*",
+   "start": 20.738,
+   "end": 21.419
+  },
+  {
+   "text": "*Raju* kaanpa…",
+   "start": 21.419,
+   "end": 22.101
+  },
+  {
+   "text": "par papa ne",
+   "start": 22.101,
+   "end": 22.714
+  },
+  {
+   "text": "*gaali nahi di.*",
+   "start": 22.714,
+   "end": 23.732
+  },
+  {
+   "text": "Tabhi peeche se awaaz aayi,",
+   "start": 23.732,
+   "end": 24.939
+  },
+  {
+   "text": "*abe bhosdike,*",
+   "start": 24.939,
+   "end": 25.543
+  },
+  {
+   "text": "*andha* hai kya?",
+   "start": 25.543,
+   "end": 26.346
+  },
+  {
+   "text": "*Dadi* thi.",
+   "start": 26.346,
+   "end": 26.785
+  },
+  {
+   "text": "Aur itni zor se chillayi,",
+   "start": 26.785,
+   "end": 27.884
+  },
+  {
+   "text": "ki unki *wig* gir gayi.",
+   "start": 27.884,
+   "end": 29.118
+  },
+  {
+   "text": "Papa bole, *maa,*",
+   "start": 29.118,
+   "end": 29.808
+  },
+  {
+   "text": "itni gaaliyan",
+   "start": 29.808,
+   "end": 30.562
+  },
+  {
+   "text": "*kisko* di?",
+   "start": 30.562,
+   "end": 31.151
+  },
+  {
+   "text": "Dadi boli,",
+   "start": 31.151,
+   "end": 31.585
+  },
+  {
+   "text": "*tujhe paala hai.*",
+   "start": 31.585,
+   "end": 32.644
+  },
+  {
+   "text": "Papa ke muh se nikla…",
+   "start": 32.644,
+   "end": 33.609
+  },
+  {
+   "text": "*bhenchod.*",
+   "start": 33.609,
+   "end": 34.502
+  },
+  {
+   "text": "*Tup.*",
+   "start": 34.502,
+   "end": 34.776
+  },
+  {
+   "text": "*Raju…* nahi raha.",
+   "start": 34.776,
+   "end": 35.667
+  }
+ ]
+}
