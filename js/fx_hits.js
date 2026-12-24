@@ -19,7 +19,7 @@ export const NOISE_TEX = (() => {
 })();
 // moonD = world direction of the moon. bb(T) = fire colour for a temperature 0..1.3. gfade = soft meeting with the deck (y = 0).
 export const NX = `uniform sampler2D nz; const vec3 moonD=vec3(-.3874,.7066,-.5926);
-vec3 bb(float T){ T=clamp(T,0.,1.35); return vec3(3.1*pow(T,1.25),1.75*pow(T,2.7),.62*pow(T,5.2)); }
+vec3 bb(float T){ T=clamp(T,0.,1.35); return vec3(2.5*pow(T,1.35),1.12*pow(T,2.9),.36*pow(T,5.4)); }
 float gfade(float y){ return y>-1.?smoothstep(-.01,.16,y):1.; }
 vec3 smokeLit(vec3 n,vec3 a,vec3 b,vec3 c){ float l=dot(n,moonD)*.5+.5; return mix(mix(a,b,smoothstep(.05,.6,l)),c,smoothstep(.5,1.,l)); }\n`;
 const WPX = 'float wpx(float z){ return z/projectionMatrix[1][1]*2./1920.; }\n'; // metres per pixel (of 1920) at view depth z
@@ -28,7 +28,7 @@ const uni = u => ({ nz: { value: NOISE_TEX }, uT: { value: 0 }, ...Object.fromEn
 const decl = u => Object.entries(u).map(([k, x]) => `uniform ${x?.isColor ? 'vec3' : 'float'} ${k};`).join(' ');
 // fs sets `vec4 o` (premultiplied). depth > 0 adds an invisible pass that writes depth where alpha is above it, so the lens blur knows where the effect is.
 function layers(group, geo, vs, head, fs, uniforms, order, depth) {
-  const mk = z => { const m = new THREE.ShaderMaterial({ ...(z ? { depthWrite: true, colorWrite: false, transparent: true } : PRE), side: THREE.DoubleSide, uniforms, vertexShader: vs, fragmentShader: `${NX}${head} void main(){ vec4 o=vec4(0.); ${fs} ${z ? `if(o.a<${z.toFixed(2)}) discard;` : 'if(o.a+o.r+o.g+o.b<.002) discard;'} gl_FragColor=o; }` }); const x = new THREE.Mesh(geo, m); x.frustumCulled = false; x.renderOrder = z ? 60 : order; group.add(x); };
+  const mk = z => { const m = new THREE.ShaderMaterial({ ...(z ? { depthWrite: true, colorWrite: false, transparent: true } : PRE), side: THREE.DoubleSide, uniforms, vertexShader: vs, fragmentShader: `${NX}${head} void main(){ vec4 o=vec4(0.); ${fs} ${z ? `if(max(o.a,max(o.r,o.b)*.3)<${z.toFixed(2)}) discard;` : 'if(o.a+o.r+o.g+o.b<.002) discard;'} gl_FragColor=o; }` }); const x = new THREE.Mesh(geo, m); x.frustumCulled = false; x.renderOrder = z ? 60 : order; group.add(x); };
   mk(0); if (depth) mk(depth);
 }
 
@@ -38,12 +38,12 @@ export const STREAK = 'float e=1.-q.y*q.y; float a=exp(-q.x*q.x*3.2)*(1.-q.x*q.x
 export const PUFF = `float r=length(q); if(r>1.) discard; float c=cos(vS.w),s=sin(vS.w); vec2 p=mat2(c,s,-s,c)*q; vec4 n=texture2D(nz,p*.16+vS.xx*vec2(1.,1.7)+uT*.012); vec4 m=texture2D(nz,p*.36+(n.rg-.5)*.22+vS.xx*3.1); float d=(1.-r*r)*1.1-(n.r*.55+m.a*.55)*(.55+.55*r)-vS.y; float a=smoothstep(0.,.75,d)*vC.a*gfade(vY);
   vec3 N=normalize(vRt*(q.x*.8+(m.r-.5)*2.2)+vUp*(q.y*.8+(m.g-.5)*2.2)+vFw*(.55+d*.5)); o=vec4(smokeLit(N,uA,uB,uC)*vC.rgb*(.72+.5*m.a)*a,a);`;
 export class Cards {
-  constructor(n, fs, { u = {}, order = 5, depth = 0, minPx = .7 } = {}) {
+  constructor(n, fs, { u = {}, order = 5, depth = 0, minPx = .7, near = [.12, .45] } = {}) {
     this.n = n; const g = this.geo = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     this.b = ['iP', 'iV', 'iC', 'iS'].map(k => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); g.setAttribute(k, a); return a; }); this.group = new THREE.Group(); this.u = uni(u); this.i = 0;
     const vy = 'varying vec2 q; varying vec4 vC,vS; varying float vY,vA; varying vec3 vRt,vUp,vFw;';
     layers(this.group, g, `attribute vec4 iP,iV,iC,iS; ${vy} ${WPX} void main(){ vec4 w=modelMatrix*vec4(iP.xyz,1.); vec4 mv=viewMatrix*w; vec2 m0=mv.xy; float K=length(modelMatrix[0].xyz), S=iP.w*K, mn=wpx(-mv.z)*${minPx.toFixed(2)}; vC=iC; vC.a*=min(1.,S/max(mn,1e-6)); S=S>0.?max(S,mn):0.; vS=iS; q=position.xy; vec3 ax=mat3(viewMatrix)*mat3(modelMatrix)*iV.xyz; float L=length(ax.xy); vec2 d=L>1e-5?ax.xy/L:vec2(0.,1.); float H=S+.5*L; vA=H/max(S,1e-6);
-      mv.xy+=(vec2(d.y,-d.x)*q.x*S+d*q.y*H); mv.z+=ax.z*.5*q.y; vRt=vec3(viewMatrix[0].x,viewMatrix[1].x,viewMatrix[2].x); vUp=vec3(viewMatrix[0].y,viewMatrix[1].y,viewMatrix[2].y); vFw=vec3(viewMatrix[0].z,viewMatrix[1].z,viewMatrix[2].z); vY=w.y+vRt.y*(mv.x-m0.x)+vUp.y*(mv.y-m0.y); vC.a*=smoothstep(.12,.45,-mv.z); gl_Position=projectionMatrix*mv; }`,
+      mv.xy+=(vec2(d.y,-d.x)*q.x*S+d*q.y*H); mv.z+=ax.z*.5*q.y; vRt=vec3(viewMatrix[0].x,viewMatrix[1].x,viewMatrix[2].x); vUp=vec3(viewMatrix[0].y,viewMatrix[1].y,viewMatrix[2].y); vFw=vec3(viewMatrix[0].z,viewMatrix[1].z,viewMatrix[2].z); vY=w.y+vRt.y*(mv.x-m0.x)+vUp.y*(mv.y-m0.y); vC.a*=smoothstep(${near[0].toFixed(2)},${near[1].toFixed(2)},-mv.z); gl_Position=projectionMatrix*mv; }`,
       `${vy} uniform float uT; ${decl(u)}`, fs, this.u, order, depth);
   }
   begin(t = 0) { this.i = 0; this.u.uT.value = t; }
@@ -76,12 +76,12 @@ export class Tubes {
     this.p = new Float32Array(c * 3); this.d = new Float32Array(c * 3); this.r = new Float32Array(c);
     g.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); g.setAttribute('aN', new THREE.BufferAttribute(this.d, 3)); g.setAttribute('aR', new THREE.BufferAttribute(this.r, 1));
     for (let i = 0; i < n; i++) for (let a = 0; a < rings - 1; a++) for (let j = 0; j < sides; j++) { const o = i * rings * sides, q = o + a * sides + j, w = o + a * sides + (j + 1) % sides; idx.push(q, w, q + sides, w, w + sides, q + sides); }
-    g.setIndex(idx); const lum = x => { const k = C(x); return .3 * k.r + .6 * k.g + .1 * k.b; };
+    g.setIndex(idx); const tame = x => { const k = C(x), l = .3 * k.r + .6 * k.g + .1 * k.b; return k.b > k.r ? k.lerp(new THREE.Color(l, l, l), .45) : k; }; const lum = x => { const k = C(x); return .3 * k.r + .6 * k.g + .1 * k.b; };
     layers.forEach((l, i) => {
       const dark = lum(l.lit || l.color) < .03; if (dark && !l.front) return; const last = i === layers.length - 1;
-      const m = new THREE.ShaderMaterial({ ...PRE, side: THREE.FrontSide, uniforms: { px: { value: (l.px || 0) * .5 }, mul: { value: l.mul ?? 1 }, c1: { value: C(l.color) }, c2: { value: C(l.lit || l.color) }, al: { value: dark ? .5 : last ? .85 : .4 }, op: { value: dark ? 1 : last ? .6 : .25 } },
-        vertexShader: `attribute vec3 aN; attribute float aR; uniform float px,mul; varying float vK;\n${WPX}void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); float w=wpx(-mv.z); vec3 n=normalize(mat3(modelViewMatrix)*aN+1e-6); vK=dot(n,normalize(-mv.xyz)); mv.xyz+=n*(aR*mul+px*w*smoothstep(0.,2.*w,aR)); gl_Position=projectionMatrix*mv; }`,
-        fragmentShader: 'uniform vec3 c1,c2; uniform float al,op; varying float vK; void main(){ float k=clamp(vK,0.,1.); float a=al*k*k; gl_FragColor=vec4(mix(c1,c2,k*k)*a,a*op); }' });
+      const m = new THREE.ShaderMaterial({ ...PRE, side: THREE.FrontSide, uniforms: { px: { value: (l.px || 0) * .5 }, mul: { value: l.mul ?? 1 }, c1: { value: tame(l.color) }, c2: { value: tame(l.lit || l.color) }, nz: { value: NOISE_TEX }, al: { value: dark ? .5 : last ? .85 : .4 }, op: { value: dark ? 1 : last ? .6 : .25 } },
+        vertexShader: `attribute vec3 aN; attribute float aR; uniform float px,mul; varying float vK; varying vec3 vL;\n${WPX}void main(){ vL=position; vec4 mv=modelViewMatrix*vec4(position,1.); float w=wpx(-mv.z); vec3 n=normalize(mat3(modelViewMatrix)*aN+1e-6); vK=dot(n,normalize(-mv.xyz)); mv.xyz+=n*(aR*mul+px*w*smoothstep(0.,2.*w,aR)); gl_Position=projectionMatrix*mv; }`,
+        fragmentShader: 'uniform vec3 c1,c2; uniform float al,op; uniform sampler2D nz; varying float vK; varying vec3 vL; void main(){ float k=clamp(vK,0.,1.); float a=al*k*k*smoothstep(.22,.72,texture2D(nz,vL.zy*1.7+vL.x).r*.5+texture2D(nz,vL.zy*4.3).b*.5+k*.12); gl_FragColor=vec4(mix(c1,c2,k*k)*a,a*op); }' });
       const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 4 + i; this.group.add(o);
     });
   }
@@ -99,7 +99,7 @@ export class Tubes {
 
 // ---------- Puffs: soft lit smoke volumes. bite 0..1 erodes them away ----------
 export class Puffs {
-  constructor(n, cols, px = 4, det = 7, alpha = .5) { this.c = new Cards(n, PUFF, { u: { uA: C(cols[0]), uB: C(cols[1]), uC: C(cols[2]) }, order: 3 }); this.group = this.c.group; this.L = Array.from({ length: n }, () => ({ p: V(), s: 0, r: 0, b: 0 })); this.al = alpha; }
+  constructor(n, cols, px = 4, det = 7, alpha = .5) { this.c = new Cards(n, PUFF, { u: { uA: C(cols[0]), uB: C(cols[1]), uC: C(cols[2]) }, order: 3, near: [.35, 1.6] }); this.group = this.c.group; this.L = Array.from({ length: n }, () => ({ p: V(), s: 0, r: 0, b: 0 })); this.al = alpha; }
   set(i, pos, s, rot = 0, bite = 0, ang = 0) { const l = this.L[i]; l.p.copy(pos); l.s = s; l.r = rot; l.b = clamp(bite); l.g = ang; }
   done(t = 0) { this.c.begin(t); this.L.forEach((l, i) => { if (l.s > 1e-4 && l.b < 1) this.c.add(l.p, l.s * 1.7, null, WHITE, this.al * Math.pow(1 - l.b, 1.2), i * .137 + (l.g || 0) * .05, l.b * .55, 0, l.r); }); this.c.end(); }
 }
@@ -118,7 +118,7 @@ export function slashArc({ center, normal, start = 0, sweep = 2.6, radius = 1.2,
   const geo = gridGeo(80, 6, (u, v) => at(u * sweep, radius - width * (1 - v), width * .3 * (1 - v) * (1 - v)).toArray());
   const S = sheet(geo, `float s=(v.x-tail)/max(.001,head-tail); if(s<0.||s>1.) discard; float in0=1.-v.y; float x=v.x*len;
     vec4 a1=texture2D(nz,vec2(x*.05+seed*.31,v.y*wid*1.6+seed*.17)), a2=texture2D(nz,vec2(x*.11+seed*.13,v.y*wid*4.5)); float fil=pow(a1.b,2.)*.7+pow(a2.r,3.)*2.2;
-    float body=pow(s,2.2)*(1.-smoothstep(.93,1.,s))*exp(-in0*3.4)*fil; float edge=exp(-in0*wid/.0055)*pow(s,1.4)*(1.-smoothstep(.97,1.,s))*(.4+a2.g); float k=(1.-rip); vec3 c=(mid*body*.75+hot*edge*1.5)*k; gl_FragColor=vec4(c,(body*.30+edge*.5)*k);`, { mid: P.mid, hot: P.hot, head: 0, tail: 0, rip: 0, wid: width, len: Math.abs(sweep) * radius, seed });
+    float body=pow(s,2.2)*(1.-smoothstep(.93,1.,s))*exp(-in0*3.4)*fil; float edge=exp(-in0*wid/.009)*pow(s,1.4)*(1.-smoothstep(.97,1.,s))*(.4+a2.g); float k=(1.-rip); vec3 c=(mid*body*.75+hot*edge*.8)*k; gl_FragColor=vec4(c,(body*.30+edge*.5)*k);`, { mid: P.mid, hot: P.hot, head: 0, tail: 0, rip: 0, wid: width, len: Math.abs(sweep) * radius, seed });
   group.add(S);
   return live(group, k => { const h = out(k / .42, 2.6), ta = .97 * Math.pow(smooth(.12, 1, k), 1.1), u = S.material.uniforms; u.head.value = Math.max(.02, h); u.tail.value = Math.min(ta, h - .01); u.rip.value = smooth(.35, 1, k); });
 }
@@ -126,11 +126,11 @@ export function slashArc({ center, normal, start = 0, sweep = 2.6, radius = 1.2,
 // ---------- blade clash: a shower of tiny molten steel grains ----------
 export function sparks({ pos, dir, n = 34, seed = 1, color = '#ffb02e', size = 1 } = {}) {
   const c = v3(pos), group = new THREE.Group(), r = rng(seed * 31 + 7), D = dir ? v3(dir).normalize() : null, N = n * 9, tint = new THREE.Color(color).lerp(new THREE.Color('#ffa23c'), .5);
-  const T = new Strips(N * 10, 'float a=exp(-x*x*3.)*(1.-x*x)*vS.w*smoothstep(0.,.25,1.-tt)*pow(tt,.8); float q=vS.y-(1.-tt)*.35; o=vec4(bb(q*1.05)*uK*2.4*a,a*.55);', { u: { uK: tint.clone().multiplyScalar(1 / Math.max(tint.r, .01)).lerp(WHITE, .5) }, order: 9, depth: .3, minPx: .75 }); group.add(T.group);
+  const T = new Strips(N * 10, 'float a=exp(-x*x*3.)*(1.-x*x)*vS.w*smoothstep(0.,.25,1.-tt)*pow(tt,.8); float q=vS.y-(1.-tt)*.35; o=vec4(bb(q*1.1)*uK*3.2*a,a*.55);', { u: { uK: tint.clone().multiplyScalar(1 / Math.max(tint.r, .01)).lerp(WHITE, .5) }, order: 9, depth: .1, minPx: .75 }); group.add(T.group);
   const F = new Cards(6, 'float r=length(q); if(r>1.) discard; float n=texture2D(nz,q*.11+vS.xx).r; float a=pow(1.-r,3.)*(.5+n)+.9*exp(-r*r*70.); o=vec4(vC.rgb*a*vC.a,a*vC.a*.25);', { order: 8 }); group.add(F.group);
   const M = new Puffs(5, [C('#1a1216'), C('#4a3c3c'), C('#8d7468')], 0, 0, .16); group.add(M.group); const ml = Array.from({ length: 5 }, () => [r() - .5, r(), r() - .5, r()]);
   const lobes = Array.from({ length: 5 }, () => { const z = r() * 2 - 1, a = r() * PI2, q = Math.sqrt(1 - z * z); return V(Math.cos(a) * q, z, Math.sin(a) * q); }); // grains leave in a few ragged jets, not evenly
-  const L = Array.from({ length: N }, (_, i) => { const z = r() * 2 - 1, a = r() * PI2, q = Math.sqrt(1 - z * z), d = V(Math.cos(a) * q, z, Math.sin(a) * q); d.multiplyScalar(i % 3 ? .42 : 1).addScaledVector(lobes[i % 5], i % 3 ? .8 : .1); if (D) d.addScaledVector(D, .25 + r() * .5); d.normalize(); const slow = r(); return { d, v: (.5 + 8.5 * slow * slow * r() + 1.6 * r()) * size, w: (.0011 + .0026 * r() * r()) * (.7 + .3 * size), life: .22 + .78 * r() * r(), h: .75 + .4 * r(), g: 1 + r(), j: r() < .12 ? (r() - .5) * 2.2 : 0, o: r() < .5 ? 0 : r() * .12 }; });
+  const L = Array.from({ length: N }, (_, i) => { const z = r() * 2 - 1, a = r() * PI2, q = Math.sqrt(1 - z * z), d = V(Math.cos(a) * q, z, Math.sin(a) * q); d.multiplyScalar(i % 3 ? .42 : 1).addScaledVector(lobes[i % 5], i % 3 ? .8 : .1); if (D) d.addScaledVector(D, .25 + r() * .5); d.normalize(); const slow = r(); return { d, v: (.5 + 8.5 * slow * slow * r() + 1.6 * r()) * size, w: (.0011 + .0026 * r() * r()) * (.7 + .3 * size), life: .3 + .7 * r(), h: .75 + .4 * r(), g: 1 + r(), j: r() < .12 ? (r() - .5) * 2.2 : 0, o: r() < .5 ? 0 : r() * .12 }; });
   const p = (l, k) => { const e = (1 - Math.exp(-3.4 * k)) / 3.4, o = c.clone().addScaledVector(l.d, l.v * e); o.y -= 1.35 * l.g * k * k * size; if (l.j && k > .15) { o.x += l.j * (k - .15) * .5; o.y += Math.abs(l.j) * (k - .15) * .3; } return o; };
   return live(group, (k, t) => {
     T.begin(t); L.forEach((l, i) => { const kk = k - l.o; if (kk <= 0) return; const q = kk / l.life; if (q >= 1) return; const dt = .038 * (1 - .4 * q), pts = [0, .35, .7, 1].map(u => p(l, Math.max(0, kk - dt * (1 - u)))), w = l.w * (1 - q * q * .6); T.add(pts, [w * .4, w * .8, w, w * .7], { seed: i, heat: l.h * (1.12 - .75 * q), a: (1 - q * q) * (.75 + .25 * Math.sin(i * 7 + t * 60)) }); }); T.end();
@@ -145,7 +145,7 @@ const rockGeo = r => { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attr
 // ---------- ground shockwave: a low rolling ring of dust, grit and broken stone ----------
 export function shockwave({ pos, radius = 2.2, color = '#ffd9a0', dark = false, seed = 1, rock = '#6b6480' } = {}) {
   const c = v3(pos), R = radius, group = new THREE.Group(); group.position.copy(c); const r = rng(seed * 17 + 3), tint = new THREE.Color(color);
-  const base = dark ? [C('#040207'), C('#0d070d'), C('#3a1216')] : smokeCols(tint.clone().lerp(new THREE.Color('#8d8078'), .75)), N = 76, dust = new Puffs(N, base, 0, 0, dark ? .5 : .34); group.add(dust.group);
+  const base = dark ? [C('#040207'), C('#0d070d'), C('#3a1216')] : smokeCols(tint.clone().lerp(new THREE.Color('#8d8078'), .75)), N = 76, dust = new Puffs(N, base, 0, 0, dark ? .5 : .22); group.add(dust.group);
   const du = Array.from({ length: N }, (_, i) => ({ a: (i + r()) / N * PI2, u: r(), h: r(), g: r(), r: r(), s: .5 + r() * r() * 1.3, sp: .72 + .36 * r() }));
   // thin flash of light running over the floor
   const ring = sheet(gridGeo(120, 3, (u, h) => [Math.cos(u * PI2), h, Math.sin(u * PI2)]), `vec4 n=texture2D(nz,vec2(v.x*3.,v.y*.12+k*.3+seed*.1)); float e=smoothstep(0.,.75,v.y)*(1.-smoothstep(.8,1.,v.y)); float a=e*pow(n.b,2.2)*(1.-smoothstep(.05,.6,k)); gl_FragColor=vec4(col*a*1.3,a*op);`, { col: dark ? C('#ff2418', .8) : tint.clone().lerp(WHITE, .3), op: dark ? .7 : .2, k: 0, seed, r: 1, w: 1 }, 'uniform float r,w; varying vec2 v; void main(){ v=uv; float q=max(.0,r-w*(1.-position.y)); gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x*q,.012,position.z*q,1.); }'); group.add(ring);
@@ -157,7 +157,7 @@ export function shockwave({ pos, radius = 2.2, color = '#ffd9a0', dark = false, 
   const chips = [], mat = toon({ color: dark ? '#29232a' : new THREE.Color(rock).lerp(new THREE.Color('#77706c'), .7), shade: '#8a7f8c', rim: .15, rough: .93 });
   for (let i = 0; i < 34; i++) { const m = mesh(rockGeo(r), mat, 0, group); chips.push({ m, a: (i + r()) / 34 * PI2, d: R * (.2 + r() * .75), h: (.15 + r() * r() * 1.0) * Math.sqrt(R / 2), s: (.010 + r() ** 4 * .062) * Math.sqrt(R / 2), sp: 3 + r() * 9, l: .6 + r() * .4 }); }
   const G = new Cards(260, STREAK, { order: 5, minPx: .6 }); group.add(G.group); const gr = Array.from({ length: 260 }, () => ({ a: r() * PI2, v: .4 + r() * .8, h: r() * r(), s: .0018 + r() * r() * .005, l: .35 + r() * .6, c: r() })), gc = dark ? C('#120a0c') : base[2].clone().multiplyScalar(.8), ge = C('#ff5a1c', 2);
-  let th, tl; if (dark) { th = new Strips(4000, 'vec4 n=texture2D(nz,vec2(x*w*1.6+vS.x,s*.55-uT*.5)), m=texture2D(nz,vec2(x*w*3.+(n.r-.5)*.3,s*1.3-uT*1.1)+vS.x); float d=(1.-x*x)*1.15*(1.-.5*tt)-(n.r*.6+m.a*.5)*(.6+.8*tt)-vS.z; float a=smoothstep(0.,.5,d)*vS.w; float e=smoothstep(0.,.10,d)*smoothstep(.34,.08,d); o=vec4(vec3(.006,.004,.007)*a+bb(.42)*e*.35*vS.w*(1.-tt),a*.92);', { order: 6 }); group.add(th.group); tl = Array.from({ length: 46 }, (_, i) => ({ a: (i + (r() - .5) * .8) / 46 * PI2, d: .3 + r() * .68, h: (.25 + r() * r() * .75) * R * .5, j: r() * 9, w: .7 + r() })); }
+  let th, tl; if (dark) { th = new Strips(4000, 'vec4 n=texture2D(nz,vec2(x*w*1.6+vS.x,s*.55-uT*.5)), m=texture2D(nz,vec2(x*w*3.+(n.r-.5)*.3,s*1.3-uT*1.1)+vS.x); float d=(1.-x*x)*1.15*(1.-.5*tt)-(n.r*.6+m.a*.5)*(.6+.8*tt)-vS.z; float a=smoothstep(0.,.5,d)*vS.w; float e=smoothstep(0.,.10,d)*smoothstep(.34,.08,d); o=vec4(vec3(.006,.004,.007)*a+bb(.36)*e*.10*vS.w*(1.-tt),a*.92);', { order: 6 }); group.add(th.group); tl = Array.from({ length: 46 }, (_, i) => ({ a: (i + (r() - .5) * .8) / 46 * PI2, d: .3 + r() * .68, h: (.25 + r() * r() * .75) * R * .5, j: r() * 9, w: .7 + r() })); }
   return live(group, (k, t) => {
     const e = out(k / .8, 2.8), rr = R * (.12 + .88 * e), u = ring.material.uniforms; u.k.value = k; u.r.value = rr; u.w.value = R * (.35 - .15 * k);
     const cg = out(k / .25, 2), cw = 1 - smooth(.7, 1, k); cr.begin(t); crack.forEach((q, i) => { const g = clamp((cg - q.d * .7) * 2); if (g < .05) return; const m = Math.max(2, Math.ceil(q.p.length * g)); cr.add(q.p.slice(0, m), q.w.slice(0, m), { seed: i, a: cw, heat: 1 - k }); }); cr.end();

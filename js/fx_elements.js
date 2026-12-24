@@ -72,10 +72,11 @@ function waterMat(seed) {
       vN=mat3(modelMatrix)*normal; vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
     s.fragmentShader = `uniform sampler2D transmissionSamplerMap; uniform vec2 transmissionSamplerSize; uniform float uT,uSeed; varying vec3 vN,vW; varying vec4 vD; ${NX} ${UV}
       vec3 env(vec3 n){ vec3 c=mix(vec3(.13,.12,.17),vec3(.045,.065,.125),smoothstep(-.05,.7,n.y)); c=mix(c,vec3(.032,.030,.034),smoothstep(.02,-.2,n.y)); float m=max(0.,dot(n,normalize(vec3(-.45,.45,-.78)))); return c*1.5+vec3(3.,1.0,.75)*pow(m,20.)+vec3(.42,.16,.13)*pow(m,3.)+vec3(.8,.9,1.2)*pow(max(0.,dot(n,normalize(vec3(.5,.55,.8)))),6.); }
-      vec3 bend(vec3 P,vec3 N,float h){ vec3 X=dFdx(P),Y=dFdy(P),a=cross(Y,N),b=cross(N,X); float d=dot(X,a); vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b); return normalize(abs(d)*N-g); }
+      float hgt(vec2 f){ vec4 a=textureLod(nz,f,1.); return a.r*.55+textureLod(nz,f*vec2(2.6,2.1)+(a.rg-.5)*.16,1.).r*.34+textureLod(nz,f*vec2(7.,5.5),1.).r*.10; }
+      vec3 bend(vec3 P,vec3 N,vec2 f,float k){ vec3 X=dFdx(P),Y=dFdy(P),a=cross(Y,N),b=cross(N,X); float d=dot(X,a),h=hgt(f); vec2 e=vec2(.004,0.),gh=vec2(hgt(f+e)-h,hgt(f+e.yx)-h)/.004*k; vec3 g=sign(d)*(dot(gh,dFdx(f))*a+dot(gh,dFdy(f))*b); return normalize(abs(d)*N-g); }
       void main(){ bool wall=vD.w>3.5; float v=vD.y, dis=vD.z; vec2 f=fuv(vD); vec4 a=texture2D(nz,f); vec4 b=texture2D(nz,f*vec2(2.6,2.1)+(a.rg-.5)*.16); vec4 c=texture2D(nz,f*vec2(7.,5.5)+(b.rg-.5)*.12);
-        float body=a.r*.46+b.b*.32+c.g*.22; float th=(wall?.17:.24)+(wall?.34:.36)*pow(v,wall?3.2:1.7)+.42*(1.-smoothstep(0.,wall?.02:.22,v))*(wall?0.:1.)+max(0.,dis)*.62; float q=body-th; float cov=smoothstep(0.,.035,q); if(cov<.03) discard; float T=smoothstep(0.,.30,q);
-        vec3 V0=normalize(cameraPosition-vW), N=normalize(vN); float hs=wall?.26:.15; N=bend(vW,N,hs*(a.r*.55+b.r*.34+c.r*.13)); float nv=dot(N,V0); if(nv<.02){ N=normalize(N+V0*(.06-nv)); nv=max(.02,dot(N,V0)); }
+        float body=a.r*.46+b.b*.32+c.g*.22; float th=(wall?.20:.31)+(wall?.34:.32)*pow(v,wall?3.2:1.5)+.42*(1.-smoothstep(0.,wall?.02:.22,v))*(wall?0.:1.)+max(0.,dis)*.62; float q=body-th; float cov=smoothstep(0.,.035,q); if(cov<.03) discard; float T=smoothstep(0.,.30,q);
+        vec3 V0=normalize(cameraPosition-vW), N=normalize(vN); float hs=wall?.26:.15; N=bend(vW,N,f,hs); float nv=dot(N,V0); if(nv<.02){ N=normalize(N+V0*(.06-nv)); nv=max(.02,dot(N,V0)); }
         vec2 uv=gl_FragCoord.xy/transmissionSamplerSize; vec3 back=texture2D(transmissionSamplerMap,uv).rgb; vec2 nxy=(viewMatrix*vec4(N,0.)).xy; vec2 of=-nxy*(.018+.055*T)/max(.6,length(cameraPosition-vW)*.45); vec3 thru=vec3(textureLod(transmissionSamplerMap,uv+of*.93,T*1.6).r,textureLod(transmissionSamplerMap,uv+of,T*1.6).g,textureLod(transmissionSamplerMap,uv+of*1.07,T*1.6).b);
         thru*=mix(vec3(1.),wall?vec3(.34,.56,.66):vec3(.52,.74,.82),T); float fr=.025+.975*pow(1.-nv,5.); vec3 R=reflect(-V0,N); float ml=max(0.,dot(R,moonD));
         vec3 col=thru*(1.-fr)+env(R)*fr+vec3(5.,2.9,2.4)*pow(ml,240.)+vec3(2.6,2.7,3.)*pow(max(0.,dot(R,normalize(vec3(.35,.6,.72)))),150.);
@@ -115,7 +116,7 @@ export function waterSlash(o = {}) {
   const light = { pos: C.clone(), color: '#4fb4ff', power: 0 }, rad = V(), tan = V(), H = V(), F = V(), P = V(), tp = V(), td = V(), tn = V();
   const frame = a => { rad.copy(X).multiplyScalar(cos(a)).addScaledVector(Y, sin(a)); tan.copy(X).multiplyScalar(-sin(a)).addScaledVector(Y, cos(a)); if (flat) { H.copy(N).multiplyScalar(sgn * .82).addScaledVector(rad, .57); F.copy(rad).multiplyScalar(.82).addScaledVector(N, -sgn * .57); } else { H.copy(rad).multiplyScalar(cos(tilt)).addScaledVector(N, -sin(tilt)); F.copy(N).multiplyScalar(cos(tilt)).addScaledVector(rad, sin(tilt)); } };
   // light through and off a drop: mostly dim water, some catch the moon, a few glint
-  const DC = [rgb(.17, .21, .25), rgb(.26, .31, .36), rgb(.40, .44, .48), rgb(.95, .55, .45), rgb(1.7, 1.7, 1.8)], dcol = q => DC[q < .42 ? 0 : q < .74 ? 1 : q < .90 ? 2 : q < .965 ? 3 : 4], size = (q, m) => m * (.0016 + .0032 * q * q + .009 * pow(q, 14));
+  const DC = [rgb(.17, .21, .25), rgb(.26, .31, .36), rgb(.40, .44, .48), rgb(.70, .46, .40), rgb(1.05, 1.05, 1.1)], dcol = q => DC[q < .42 ? 0 : q < .74 ? 1 : q < .90 ? 2 : q < .985 ? 3 : 4], size = (q, m) => m * (.0016 + .0032 * q * q + .009 * pow(q, 14));
   const ax = V(), pt = V(), SH = 1 / 60;
 
   // generic curled sheet. sp(u) must fill P,H,F and return { S, curl, dis, su } ; W = d/du. flip when W x H != F.
@@ -153,7 +154,7 @@ export function waterSlash(o = {}) {
         P.copy(C).addScaledVector(rad, R * (1 + .10 * end + .025 * sin(p * 23 + seed)) - (flat ? .1 : .55) * S).addScaledVector(N, lift * p + .05 * R * sin(p * 13 + seed * 2)); return { S, curl: curlK * (.7 + .3 * u), dis: dsl * (1.2 - .35 * u) + .34 * pow(1 - u, 2.) + .30 * smooth(.9, 1, u), su: p * abs(sweep) * R };
       }, 0);
       for (let c = 0; c < 2; c++) { const rr = [.72, 1.17][c], off = [-.10, .16][c] * R, lag = [.10, .05][c], h2 = max(0, hd - lag), l2 = min(h2, tl * 1.1 + .04 * c); if (h2 - l2 > .04) sheet(90, u => { // thinner torn streams beside it
-        const p = l2 + (h2 - l2) * u; frame(p * sweep); const S = S0 * sw * [.30, .24][c] * pow(sin(PI * clamp(.03 + u * .97)), .6) * (.7 + .4 * sin(p * 13 + c * 2 - t * 8)) + .002; P.copy(C).addScaledVector(rad, R * (rr + .06 * sin(p * 9 + c * 2 - t * 5))).addScaledVector(N, lift * p + off * (.4 + .8 * u) + R * .07 * cos(p * 11 + c)); return { S, curl: .7, dis: dsl * 1.1 + .16, su: p * abs(sweep) * R * 1.3 + c * 7 }; }, 0); }
+        const p = l2 + (h2 - l2) * u; frame(p * sweep); const S = S0 * sw * [.30, .24][c] * pow(sin(PI * clamp(.03 + u * .97)), .6) * (.7 + .4 * sin(p * 13 + c * 2 - t * 8)) + .002; P.copy(C).addScaledVector(rad, R * (rr + .06 * sin(p * 9 + c * 2 - t * 5))).addScaledVector(N, lift * p + off * (.4 + .8 * u) + R * .07 * cos(p * 11 + c)); return { S, curl: .7, dis: dsl * 1.1 + .20 + .12 * sin(p * 21 + c), su: p * abs(sweep) * R * 1.3 + c * 7 }; }, 0); }
       frame(hd * sweep); spray(rows, 1300, .55, 1, end, 1, tan, t); const hr = rows.filter(r => r.u > .72); if (hr.length && sp > .05) spray(hr, 500, .8, 1.1, end, 2, tan, t);
       for (let i = 0; i < 900; i++) { // thrown off along the tangent, falling
         const q = rng(seed * 311 + i + 9); q(); q(); const p = floor(q() * 26) / 26 + q() * .05, born = .42 * (1 - pow(1 - min(1, p), .45)), age = kr - born; if (age <= 0) continue; const lf = .25 + .7 * q(); if (age > lf) continue; frame(p * sweep); const T = age * (o.life || .8), s2 = .6 + 3.8 * q() * q();
@@ -185,8 +186,8 @@ export function waterSlash(o = {}) {
 // Blade mode: attach = Object3D whose local +Z is the blade (rig.sword), bladeLen = length; or wrap:true to coil round from -> to.
 export function lightningArc(o = {}) {
   const from = vec(o.from, V(0, 3, 0)), to = vec(o.to, V(0, 0, 0)), seed = o.seed || 1, branches = o.branches ?? 7, wrap = !!(o.wrap || o.attach), th = (o.thickness || .085) / .085 * (wrap ? 1 : 1), amp = (o.amp ?? .085) / .085, group = new THREE.Group();
-  const core = new Strips(14000, 'float a=exp(-x*x*4.)*(1.-x*x)*vS.w; o=vec4(mix(vec3(1.5,.9,3.4),vec3(6.,5.6,7.2),vS.y*exp(-x*x*3.))*a,a*.7);', { order: 10, depth: .3, minPx: .72 });
-  const halo = new Strips(3000, 'float a=pow(1.-x*x,2.)*exp(-x*x*5.)*smoothstep(0.,.08,tt)*smoothstep(1.,.9,tt); float n=texture2D(nz,vec2(s*.5+vS.x,x*.1)).r; o=vec4(vec3(.30,.17,.80)*a*vS.w*(.6+.8*n),0.);', { order: 9 });
+  const core = new Strips(14000, 'float a=exp(-x*x*4.)*(1.-x*x)*vS.w; o=vec4(mix(vec3(1.5,.9,3.4),vec3(6.,5.6,7.2),vS.y*exp(-x*x*3.))*a,a*.7);', { order: 10, depth: .08, minPx: .72 });
+  const halo = new Strips(3000, 'float a=pow(1.-x*x,2.)*exp(-x*x*5.)*smoothstep(0.,.08,tt)*smoothstep(1.,.9,tt); float n=texture2D(nz,vec2(s*.5+vS.x,x*.1)).r; o=vec4(vec3(.30,.17,.80)*a*vS.w*(.6+.8*n),0.);', { order: 9, depth: .05 });
   const puff = new Cards(10, 'float r=length(q); if(r>1.) discard; float a=pow(1.-r,3.); o=vec4(vC.rgb*a*vC.a,0.);', { order: 9 }); group.add(core.group, halo.group, puff.group);
   const light = { pos: from.clone(), color: '#b18cff', power: 0 }, A = V(), VI = rgb(.55, .35, 1.3), WH = rgb(2.6, 2.3, 3.6);
   // midpoint displacement: the same roughness at every scale, like a real discharge
@@ -224,17 +225,17 @@ export function lightningArc(o = {}) {
 // =====================================================================================================
 // flame ribbon. seed > 99 = long body stream (no taper toward the tip)
 const FLAME = `float tp=step(vS.x,99.), sd=fract(vS.x*.0737)*7.; vec2 p=vec2(x*w,s)*uF; vec4 a0=texture2D(nz,p*vec2(.50,.20)+vec2(sd,sd*1.7-uT*.62)); vec4 b0=texture2D(nz,p*vec2(1.35,.46)+(a0.rg-.5)*.30+vec2(sd*2.3,-uT*1.55)); vec4 c0=texture2D(nz,p*vec2(3.4,1.25)+(b0.rg-.5)*.20+vec2(sd,-uT*3.1));
-  float d=(1.-x*x)*1.22-((1.-b0.b)*.52+a0.r*.42+c0.a*.22)*(.78+.65*tt*tp)-vS.z-tt*tt*.30*tp; float a=smoothstep(0.,.30,d)*vS.w; float T=vS.y*(.26+.95*d)*(.62+.42*b0.b+.32*c0.b); o=vec4(bb(T)*a,a*(.62+.25*smoothstep(.5,.2,T)));`;
-const FPUFF = `float r=length(q); if(r>1.) discard; float c=cos(vS.w),s=sin(vS.w); vec2 p=mat2(c,s,-s,c)*q; vec4 n=texture2D(nz,p*.13+vS.xx*vec2(1.,1.7)+vec2(0.,-uT*.25)); vec4 m=texture2D(nz,p*.34+(n.rg-.5)*.30+vS.xx*3.1+vec2(0.,-uT*.6)); float d=(1.-r*r)*1.15-(n.r*.5+(1.-m.b)*.6)*(.65+.5*r)-vS.y; float a=smoothstep(0.,.45,d)*vC.a; float T=vS.z*(.30+.9*d)*(.6+.75*m.b); o=vec4(bb(T)*a,a*.6);`;
+  float d=(1.-x*x)*1.22-((1.-b0.b)*.52+a0.r*.42+c0.a*.22)*(.78+.65*tt*tp)-vS.z-tt*tt*.30*tp; float a=smoothstep(0.,.30,d)*vS.w; float T=vS.y*(.20+.66*d)*(.34+.72*b0.b+.55*c0.b); o=vec4(bb(T)*a,a*(.62+.25*smoothstep(.5,.2,T)));`;
+const FPUFF = `float r=length(q); if(r>1.) discard; float c=cos(vS.w),s=sin(vS.w); vec2 p=mat2(c,s,-s,c)*q; vec4 n=texture2D(nz,p*.13+vS.xx*vec2(1.,1.7)+vec2(0.,-uT*.25)); vec4 m=texture2D(nz,p*.34+(n.rg-.5)*.30+vS.xx*3.1+vec2(0.,-uT*.6)); float d=(1.-r*r)*1.15-(n.r*.5+(1.-m.b)*.6)*(.65+.5*r)-vS.y; float a=smoothstep(0.,.45,d)*vC.a; float T=vS.z*(.18+.55*d)*(.4+1.05*m.b); o=vec4(bb(T)*a,a*.6);`;
 // burning head: ember-dark hollows, hot ridges, edges eaten by flame. kinds: 2 sculpted head, 3 ivory, 4 horn, 5 eye, 6 inner mouth
 function headMats() {
   const u = { nz: { value: NOISE_TEX }, uT: { value: 0 }, uDis: { value: 0 }, uHot: { value: 0 } }, vs = `attribute vec4 aD; uniform sampler2D nz; uniform float uT; varying vec3 vN,vW,vL,vM; varying vec4 vD; void main(){ vD=aD; vL=position; vM=normal; float k=floor(aD.w+.001); vec4 n=textureLod(nz,position.zy*.55+vec2(uT*.55,position.x*.4),1.); float sf=k<2.5?1.:.25; vec3 p=position+normal*((n.r-.5)*.050+pow(n.b,4.)*.05)*sf+vec3(0.,.25,-1.)*pow(n.g,3.)*.10*sf; vN=mat3(modelMatrix)*normal; vec4 w=modelMatrix*vec4(p,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
   const fs = z => `${NX} uniform float uT,uDis,uHot; varying vec3 vN,vW,vL,vM; varying vec4 vD; void main(){ int kind=int(floor(vD.w+.001)); float heat=vD.w-float(kind); vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 view=normalize(cameraPosition-vW); float nv=abs(dot(n,view)); vec3 W=abs(normalize(vM)); W=pow(W,vec3(3.)); W/=W.x+W.y+W.z;
     vec2 fl=vec2(uT*.8,-uT*.15); vec4 n1=texture2D(nz,vL.zy*.55+fl)*W.x+texture2D(nz,vL.zx*.55+fl+.3)*W.y+texture2D(nz,vL.yx*.55+vec2(-uT*.4,.2))*W.z; vec4 n2=texture2D(nz,vL.zy*1.7+fl*1.8+(n1.rg-.5)*.25)*W.x+texture2D(nz,vL.zx*1.7+fl*1.8+(n1.rg-.5)*.25)*W.y+texture2D(nz,vL.yx*1.7+(n1.rg-.5)*.25-vec2(uT*.9,0.))*W.z;
     float a=smoothstep(.02,.42,nv*1.15+(n1.r-.55)*1.1); float T; float L=dot(n,normalize(vec3(.2,.75,.55)))*.5+.5;
-    if(kind==2){ T=.13+heat*.62+(n2.b-.5)*.62+(n1.r-.5)*.45+(L-.5)*.34; T=max(T,.09)+uHot; T+=.22*pow(1.-nv,2.); }
-    else if(kind==3){ T=.72+.40*vD.x+(n1.r-.5)*.3; a=1.; } else if(kind==4){ T=.30+.55*vD.x+(n2.b-.5)*.8; a=smoothstep(.0,.3,nv+(n1.r-.5)*.8+.15*(1.-vD.x)); }
-    else if(kind==5){ T=vD.x<.42?1.30:.10; T*=1.-.88*smoothstep(1.2,.7,length(vec2(vD.y/.16,vD.x/.42))); a=1.; } else { T=.62+(n2.b-.4)*.9+uHot; a=1.; }
+    if(kind==2){ T=.02+heat*.62+(n2.b-.5)*.75+(n1.r-.5)*.5+(L-.5)*.42; T=max(T,.09)+uHot; T+=.22*pow(1.-nv,2.); }
+    else if(kind==3){ T=.50+.38*vD.x+(n1.r-.5)*.4; a=1.; } else if(kind==4){ T=.20+.40*vD.x+(n2.b-.5)*.9; a=smoothstep(.0,.3,nv+(n1.r-.5)*.8+.15*(1.-vD.x)); }
+    else if(kind==5){ T=vD.x<.42?1.30:.10; T*=1.-.88*smoothstep(1.2,.7,length(vec2(vD.y/.16,vD.x/.42))); a=1.; } else { T=.55+(n2.b-.4)*.9+uHot; a=1.; }
     float dd=clamp(uDis,0.,1.3); a*=smoothstep(0.,.2,n1.r*.6+n2.g*.4+.25-dd*1.0); ${z ? 'if(a<.35) discard; gl_FragColor=vec4(0.);' : 'if(a<.01) discard; gl_FragColor=vec4(bb(T)*a,a*.93);'} }`;
   const mk = z => new THREE.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: fs(z), side: THREE.DoubleSide, transparent: true, colorWrite: !z, depthWrite: !!z, ...(z ? {} : { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }) });
   return { u, pre: mk(1), main: mk(0) };
