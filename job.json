@@ -1,8 +1,8 @@
 { "scene": "arena", "sheets": [
  { "name": "a", "cols": 4, "w": 540, "h": 960, "views": [
-  { "label": "side", "t": 1 },
+  { "label": "side", "t": 1, "cam": [0, 1.5, 8.5], "look": [0, 1.15, 0] },
   { "label": "side wide", "t": 1, "cam": [0, 2.2, 13], "look": [0, 1.8, 0] },
-  { "label": "low hero", "t": 1, "cam": [-1.6, 0.35, 3.2], "look": [-0.6, 1.7, 0], "fov": 46 },
+  { "label": "low hero", "t": 1, "cam": [-0.7, 0.3, 3.6], "look": [-0.6, 1.75, 0], "fov": 44 },
   { "label": "high to village", "t": 1, "cam": [0.5, 7.5, 5.5], "look": [0, -4, -5], "fov": 44 },
   { "label": "down bridge +X", "t": 1, "cam": [-6, 1.7, 0.9], "look": [6, 2.0, 0], "fov": 40 },
   { "label": "down bridge -X", "t": 1, "cam": [6, 1.7, 0.9], "look": [-6, 2.0, 0], "fov": 40 },
