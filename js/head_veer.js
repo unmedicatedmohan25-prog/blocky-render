@@ -16,7 +16,7 @@ const EYE = { x: 35.5, y: 101.5, a: 31, b: 30, c: 13 }; // eyeball ellipsoid beh
 
 // ---------- the skull: one set of planes for both ages, the old one has lost its flesh ----------
 function makeSkull(old) {
-  const W = curve(old ? [[-4, 28], [10, 39], [18, 47], [30, 57], [45, 64], [60, 67], [80, 73], [100, 75], [120, 76], [150, 79]] : [[-4, 37], [10, 48], [18, 57], [30, 65], [40, 69], [50, 71], [64, 73], [80, 75], [100, 76], [120, 77], [150, 79]]);
+  const W = curve(old ? [[-4, 28], [10, 39], [18, 47], [30, 57], [45, 64], [60, 67], [80, 73], [100, 75], [120, 76], [150, 79]] : [[-4, 37], [10, 45], [18, 54], [30, 63], [40, 68], [50, 71], [64, 73], [80, 75], [100, 76], [120, 77], [150, 79]]);
   const F = curve([[10, 86], [17, 86.5], [25, 85], [33, 86], [42, 87.5], [55, 87], [70, 87.5], [90, 88], [105, 89], [118, 92], [130, 95], [142, 95.5], [150, 94]]);
   const Bk = curve([[-4, 56], [10, 32], [18, 16], [30, -6], [42, -28], [55, -56], [75, -79], [100, -90], [130, -96], [150, -95]]);
   const Cz = curve([[-4, 70], [10, 54], [18, 40], [30, 18], [45, -2], [60, -9], [100, -9], [150, -10]]);
@@ -44,10 +44,10 @@ function makeSkull(old) {
     z += .8 * G(X - 48, 16) * G(y - 72, 16) - .7 * G(X + 24, 12) * G(y - 30, 12);              // nobody is symmetrical
     const e = (a - 34) / 1.6, yy = y - (a - 34) ** 2 * .012;
     if (old) { z += 2.4 * G(e, 11) * G(yy - 77.5, 4) - 1.7 * G(e, 11) * G(yy - 70.5, 2.6); z += 2.8 * G(a - 45, 10) * G(y - 20, 11) - 1.6 * G(a - 28, 3) * G(y - 22, 10); z += .5 * Math.sin((y - 138 + 1.5 * Math.sin(X * .05)) * .82) * smooth(132, 140, y) * smooth(172, 164, y) * smooth(52, 30, a); }
-    else z += .8 * G(e, 11) * G(yy - 79.5, 3) - .4 * G(e, 10) * G(yy - 74, 2.6);
+    else z += .5 * G(e, 11) * G(yy - 79.5, 4);
     return z; };
   const E = { ...EYE, z: 0 }; let ready = false;
-  const ell = (x, y, g = 0) => { const q = 1 - ((Math.abs(x) - E.x) / (E.a + g)) ** 2 - ((y - E.y) / (E.b + g)) ** 2; const wrap = Math.max(0, Math.abs(x) - E.x - 6) ** 2 * WRAP; return (q > 0 ? E.z + (E.c + g) * Math.sqrt(q) : E.z - 40 * Math.min(1, -q)) - wrap; };
+  const ell = (x, y, g = 0) => { const dx = Math.abs(x) - E.x, q = 1 - (dx / ((dx < 0 ? 44 : E.a) + g)) ** 2 - ((y - E.y) / (E.b + g)) ** 2; const wrap = Math.max(0, Math.abs(x) - E.x - 6) ** 2 * WRAP; return (q > 0 ? E.z + (E.c + g) * Math.sqrt(q) : E.z - 40 * Math.min(1, -q)) - wrap; };
   const at = (th, y) => { const p = prof(y), s = Math.sin(th), c = Math.cos(th), d = c >= 0 ? p.f : p.b, n = c >= 0 ? p.n : 2.1, r = Math.pow(Math.pow(Math.abs(s) / p.w, n) + Math.pow(Math.abs(c) / d, n), -1 / n), x = r * s; let z = p.c + r * c; if (c > 0) z += form(x, y) * smooth(0, .4, c); if (ready && c > .3 && Math.abs(Math.abs(x) - E.x) < 38 && Math.abs(y - E.y) < 35) z = smax(z, ell(x, y, 2.4), 3); return [x, y, z]; };
   const theta = (x, y) => { const p = prof(y), a = Math.min(Math.abs(x), p.w * .985), z = p.f * Math.pow(1 - Math.pow(a / p.w, p.n), 1 / p.n); return Math.sign(x) * Math.atan2(a, z); };
   const geoN = (th, y) => { const e = .005, h = .5, a = at(th + e, y), b = at(th - e, y), c = at(th, Math.min(225.5, y + h)), d = at(th, Math.max(-3.9, y - h)); return nrm(cross(add(a, b, -1), add(c, d, -1))); };
@@ -93,7 +93,7 @@ float skinH(vec3 p){ float a=abs(p.x), y=p.y, fr=smoothstep(0.,40.,p.z), h=0.;
   h-=gW*fr*uAng*(.75*ln(a-5.6-(y-120.)*.06,1.3)*smoothstep(109.,115.,y)*smoothstep(137.,127.,y)+.45*ln(y-111.-a*.3,1.1)*smoothstep(9.,4.,a));  // frown
   if(y>134.&&p.z>20.) for(int i=0;i<4;i++){ float f=float(i), yy=y+2.*sin(p.x*.05+f*1.9)+3.5*(n3(vec3(p.x*.07,f*7.,1.))-.5)-(147.+f*6.8); float A=${old ? '.62' : '.10+.30*uSad'}; h-=gW*fr*A*ln(yy,${old ? '1.25' : '1.'})*smoothstep(50.,26.,a)*smoothstep(.22,.5,n3(vec3(p.x*.06,f*3.,9.))); } // forehead
   if(a>50.&&p.z>10.&&abs(y-101.)<26.){ vec2 q=vec2(a-61.,y-101.); float r=length(q), t=atan(q.y,q.x)+(n3(vec3(q*.12,4.))-.5)*.5; h-=gW*fr*${old ? '.55' : '.07'}*pow(.5+.5*cos(t*10.),7.)*smoothstep(2.,6.,r)*smoothstep(24.,12.,r)*smoothstep(1.25,.7,abs(t)); } // crow's feet
-  if(a>6.&&y<96.&&y>66.&&p.z>10.){ vec2 q=(vec2(a,y)-vec2(35.,103.5))*vec2(.72,1.); float r=length(q)+(n3(vec3(q*.15,1.))-.5)*1.6, lo=smoothstep(-3.,-9.,q.y); h-=gW*fr*lo*${old ? '(.40*ln(r-20.,.9)+.45*ln(r-23.5,1.1)+.35*ln(r-27.5,1.))' : '(.12*ln(r-19.5,.8)+.09*ln(r-23.,1.))'}; } // under the eyes
+  if(a>6.&&y<96.&&y>66.&&p.z>10.){ vec2 q=(vec2(a,y)-vec2(35.,103.5))*vec2(.72,1.); float r=length(q)+(n3(vec3(q*.15,1.))-.5)*1.6, lo=smoothstep(-3.,-9.,q.y); h-=gW*fr*lo*${old ? '(.40*ln(r-20.,.9)+.45*ln(r-23.5,1.1)+.35*ln(r-27.5,1.))' : '(.04*ln(r-21.,1.2))'}; } // under the eyes
   if(y>24.&&y<72.&&a<40.&&p.z>20.){ float d=a-(15.5+(67.-y)*.47)+(n3(vec3(y*.12,5.,1.))-.5)*1.5; h-=gW*fr*${old ? '.28' : '.06'}*ln(d,1.7)*smoothstep(27.,38.,y)*smoothstep(70.,63.,y); }
   #ifdef OLD
   h-=gW*fr*.55*ln(a-27.+(n3(vec3(y*.15,2.,1.))-.5)*2.,1.2)*smoothstep(8.,14.,y)*smoothstep(36.,29.,y);
@@ -130,14 +130,14 @@ const eyeMat = o => { const u = { uIr: { value: o.ir }, uGlow: { value: 0 }, uRe
   return extendMat(m, 'eye' + (o.old ? 1 : 0), u, { vert: 'varying vec2 vE;', vmain: 'vE = uv;', head: 'varying vec2 vE; uniform float uIr,uGlow,uRed; vec3 gIris;', color: `float eR=length(vE)/uIr;
     { vec3 vo=normalize(vViewPosition)*vNM; vec2 q=vE-vo.xy/max(vo.z,.35)*1.7*smoothstep(1.05,.5,eR); float r=length(q)/uIr; vec2 d=q/max(length(q),1e-3);
       float f=n3(vec3(d*7.,r*1.6))*.55+n3(vec3(d*19.,r*2.6+5.))*.45, cr=n3(vec3(d*4.,r*7.+9.));
-      vec3 ir=mix(${C(o.iris[0])},${C(o.iris[1])},smoothstep(.30,.62,r)); ir=mix(ir,${C(o.iris[2])},smoothstep(.45,.8,f)*.75); ir*=.45+1.15*f; ir*=1.-.45*smoothstep(.55,.75,cr)*smoothstep(.45,.6,r); ir+=${C(o.iris[2])}*.35*ln(r-.47-.03*(cr-.5),.05);
+      vec3 ir=mix(${C(o.iris[0])},${C(o.iris[1])},smoothstep(.30,.62,r)); ir=mix(ir,${C(o.iris[2])},smoothstep(.4,.85,f)*.6); ir*=.72+.56*f; ir*=1.-.45*smoothstep(.55,.75,cr)*smoothstep(.45,.6,r); ir+=${C(o.iris[2])}*.35*ln(r-.47-.03*(cr-.5),.05);
       #if NUM_DIR_LIGHTS > 1
       { vec3 l=directionalLights[1].direction*vNM; ir*=.72+.75*smoothstep(-.6,1.,dot(d,-normalize(l.xy+1e-4)))*r; }
       #endif
       ir=mix(ir,${C(o.iris[0])}*.18,smoothstep(.76,.92,r)); ir=mix(ir,vec3(.004),1.-smoothstep(${(o.pupil - .03).toFixed(3)},${(o.pupil + .025).toFixed(3)},r)); gIris=ir;
       vec3 p=vH; float v=smoothstep(.055,.0,abs(n3(vec3(p.xy*.42,3.))-.5))*.6+smoothstep(.04,.0,abs(n3(vec3(p.xy*.9,8.))-.5))*.4; float far=smoothstep(1.05,2.3,eR); vec3 sc=${o.old ? 'vec3(.50,.42,.34)' : 'vec3(.70,.63,.58)'}; sc=mix(sc,vec3(.50,.17,.13),far*(.30+.35*uRed)); sc=mix(sc,vec3(.42,.06,.045),v*far*(.35+.5*uRed)); sc*=mix(vec3(.55,.52,.55),vec3(1.),smoothstep(.98,1.22,eR));
       diffuseColor.rgb=mix(ir,sc,smoothstep(.95,1.05,eR))*vColor; ${o.old ? 'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.31,.33)*vColor,.45*ln(eR-.96,.09));' : ''} }`,
-    rough: 'roughnessFactor = mix(.13, .24, smoothstep(.9, 1.15, eR));', normal: '{ float k = smoothstep(1.12, .9, eR); normal = normalize(normal + vNM * vec3(vE / uIr * .42 * k, 0.)); }', emissive: 'totalEmissiveRadiance += gIris * uGlow * 3. * smoothstep(1., .9, eR) * vColor;',
+    rough: 'roughnessFactor = mix(.30, .30, smoothstep(.9, 1.15, eR));', normal: '{ float k = smoothstep(1.12, .9, eR); normal = normalize(normal + vNM * vec3(vE / uIr * .42 * k, 0.)); }', emissive: 'totalEmissiveRadiance += gIris * uGlow * 3. * smoothstep(1., .9, eR) * vColor;',
     last: `{ vec3 V0=normalize(vViewPosition), R=reflect(-V0,normal), L=normalize(vec3(-.42,.62,.75)); vec3 X=normalize(cross(L,vec3(0.,1.,0.))), Y=cross(X,L); vec2 b=vec2(dot(R,X),dot(R,Y)); float s=smoothstep(.17,.11,abs(b.x+.12*b.y))*smoothstep(.22,.15,abs(b.y))*step(0.,dot(R,L)); outgoingLight += vec3(1.05,.95,.88)*s*.7*vColor.r; }` }); };
 
 // ---------- water on the skin: only its reflections and a slight darkening are seen ----------
@@ -161,6 +161,7 @@ export function hairMat({ spec = .3, second = .2, warm = [1, .72, .52], bounce =
         outgoingLight+=lc*vis*vD.w*(s1*${F(spec)}*(.4+1.2*vD.y)*vec3(1.,.97,.94)+s2*${F(second)}*(.25*vec3(${warm.map(F)})+tint*diffuseColor.rgb*1.4)*(.5+vD.y));
         outgoingLight+=lc*diffuseColor.rgb*${F(back)}*pow(max(0.,dot(-L,V0)),3.)*vD.x*smoothstep(-.6,.3,nl); }
       #endif
+      ${cool ? `outgoingLight=mix(outgoingLight,vec3(.88,.94,1.06)*dot(outgoingLight,vec3(.34,.46,.20)),${F(cool)});` : ''}
     }` });
 }
 
@@ -216,27 +217,27 @@ function buildFace(o) {
   function setExpr(e = {}) {
     e = { brow: 0, eye: 1, mouth: 'closed', gaze: [0, 0], glow: 0, tears: 0, ...e }; const key = JSON.stringify(e, (k, v) => typeof v === 'number' ? Math.round(v * 250) / 250 : v); if (key === last) return; last = key;
     const wts = typeof e.mouth === 'string' ? { [e.mouth]: 1 } : e.mouth, m = {}; let sum = 0; for (const k in wts) sum += wts[k]; for (const f of Object.keys(MOUTH.closed)) { m[f] = 0; for (const k in wts) m[f] += (MOUTH[k] || MOUTH.closed)[f] * wts[k] / (sum || 1); }
-    const sad = clamp(e.brow), ang = clamp(-e.brow), cry = clamp(e.tears * 1.4), smile = (wts.smile || 0) / (sum || 1), ey = clamp(e.eye, 0, 1.3), open = (ey > 1 ? 1 + (ey - 1) * .3 : old ? ey : Math.pow(ey, .55)) * (old ? .86 : 1), wide = smooth(.12, .5, open); if (cry && !m.teeth && m.j < .4 && !smile) { m.c = lerp(m.c, -3.6, cry); m.hw = lerp(m.hw, 22, cry); }
+    const sad = clamp(e.brow), ang = clamp(-e.brow), cry = clamp(e.tears * 1.4), smile = (wts.smile || 0) / (sum || 1), ey = clamp(e.eye, 0, 1.3), open = (ey > 1 ? 1 + (ey - 1) * .3 * (1 - ang) : old ? ey : Math.pow(ey, .55)) * (old ? .86 : 1), wide = smooth(.12, .5, open); if (cry && !m.teeth && m.j < .4 && !smile) { m.c = lerp(m.c, -3.6, cry); m.hw = lerp(m.hw, 22, cry); }
     if (m.j !== jaw) { jaw = m.j; const a = hg.attributes.position.array; for (let i = 0; i < nSkull; i++) { const w = jawW(rest[i * 3 + 1] * 1000, rest[i * 3 + 2] * 1000) * jaw * MM; a[i * 3 + 1] = rest[i * 3 + 1] - 11 * w; a[i * 3 + 2] = rest[i * 3 + 2] - 4 * w; } hg.attributes.position.needsUpdate = true; }
     const B = new Buf(), D = new Buf(), I = new Buf(), T = new Buf(), Hr = new Strands(), N = 44, shock = smooth(1.02, 1.3, ey) * (1 - .8 * ang), jj = r => (r() - .5) * 2, U0 = mySkin.userData.U;
     U0.uAng.value = ang; U0.uSad.value = sad; U0.uCry.value = cry; eMat.userData.U.uRed.value = Math.max(cry, old ? .35 : .1); eMat.userData.U.uGlow.value = e.glow;
     for (const s of [1, -1]) {
       // ----- lid curves in (|x|, y) -----
       const as = s > 0 ? .35 : -.35, a = [12.6, 95.4 - ang * .8], b = [60.4, (old ? 97.4 : 102.6) - sad * 1.6 + ang * 1.2 + as], X = t => lerp(a[0], b[0], t), base = t => lerp(a[1], b[1], t);
-      const low = t => base(t) - (14.6 - smile * 5 - ang * 1.6 - cry * .8) * sp(Math.pow(t, 1.18), .68), top1 = t => base(t) + (24.5 - ang * 2.6 + as) * sp(Math.pow(t, .84), .58) - ang * 5 * (1 - t) * sp(t, .5) - (sad * 2.4 + (old ? 3 : 0)) * t * sp(t, .5), shut = t => lerp(low(t), base(t), .10 + smile * .35), up = t => shut(t) + (top1(t) - shut(t)) * open;
+      const low = t => base(t) - (14.6 - smile * 5 - ang * 1.6 - cry * .8) * sp(Math.pow(t, 1.18), .68), top1 = t => base(t) + (24.5 - ang * 5.5 + as) * sp(Math.pow(t, .84), .58) - ang * 9 * (1 - t) * sp(t, .5) - (sad * 2.4 + (old ? 3 : 0)) * t * sp(t, .5), shut = t => lerp(low(t), base(t), .10 + smile * .35), up = t => shut(t) + (top1(t) - shut(t)) * open;
       const loop = []; for (let i = 0; i <= N; i++) { const t = i / N; loop.push([s * X(t), Math.max(up(t), low(t) + .02), s > 0 ? PI * (1 - t) : PI * t, 1, t]); } for (let i = N - 1; i > 0; i--) { const t = i / N; loop.push([s * X(t), low(t), s > 0 ? -PI * (1 - t) : -PI * t, 0, t]); }
       const dc = lerp(10, old ? 3 : 4.2, clamp(open)), G0 = patch(B, loop, [s * E.x, E.y], eyeR, 28, 1.35, (d, t, k, top, x, y, p) => { const f = 1 - smooth(.55, 1, k), w = sp(t, .45); let c = tone(x, y, p[2]), h = 0;
-        if (top) { h = f * w * wide * (-1.0 * G(d - dc, 1.15) + (old ? 2.2 : 1.35) * G(d - dc - 3.2, 2.6)); c = ao(c, f * w * .55 * G(d - dc, 1.3) * wide + .5 * G(d, .9)); if (!old) c = mixc(c, [.010, .006, .006], .95 * smooth(lerp(1.2, 3.1 * lerp(.6, 1.15, t), wide), .5, d) * smooth(.02, .22, t)); c = mixc(c, mul(c, [.86, .72, .70]), f * .5 * smooth(dc, 0, d)); } else { h = f * w * wide * (.75 * G(d - 2.4, 1.8) - .5 * G(d - 5.8, 1.5)); c = ao(c, f * w * wide * .16 * G(d - 5.8, 1.8)); c = mixc(c, red, (1 - k) * .3 * wide + .3 * cry * G(d, 5)); }
+        if (top) { h = f * w * wide * (-1.0 * G(d - dc, 1.15) + (old ? 2.2 : 1.35) * G(d - dc - 3.2, 2.6)); c = ao(c, f * w * .55 * G(d - dc, 1.3) * wide + .5 * G(d, .9)); if (!old) c = mixc(c, [.010, .006, .006], .95 * smooth(lerp(1.2, 3.1 * lerp(.6, 1.15, t), wide), .5, d) * smooth(.02, .22, t)); c = mixc(c, mul(c, [.86, .72, .70]), f * .5 * smooth(dc, 0, d)); } else { h = f * w * wide * ((old ? .75 : .6) * G(d - 2.4, 1.8) - (old ? .5 : .12) * G(d - 5.8, 1.5)); c = ao(c, f * w * wide * (old ? .16 : .05) * G(d - 5.8, 1.8)); c = mixc(c, red, (1 - k) * .3 * wide + .3 * cry * G(d, 5)); }
         c = ao(c, .25 * (G(t, .07) + G(t - 1, .05)) * G(d, 2.4)); return { h, c, x: [0, .55 * G(d, .55) + (top ? 0 : .30 * cry * G(d, 7)), 0, .25] }; });
       // lid margin: a wet pink rim that turns in to the eyeball
-      { const edge = G0[0], ball = loop.map(q => { const y = q[1] + (q[3] ? .25 : -.25); return [q[0], y, S.ell(q[0], y, 0) - .15]; }), md = edge.map((p, i) => { const q = add(mul(p, .45), ball[i], .55); q[1] += loop[i][3] ? .5 : -.35; return q; }), dp = ball.map((p, i) => [p[0], p[1] + (loop[i][3] ? 3 : -3), p[2] - 9]); const dq = ball.map(p => [lerp(p[0], s * E.x, .15), lerp(p[1], E.y, .1), p[2] - 34]); B.grid([edge, md, ball, dp, dq], true, (j, i) => [0, loop[i][3] ? -.8 : .8, .7], (j, i) => j > 2 ? [.010, .002, .002] : ao(mixc(mul(skin, j > 1 ? .25 : 1), col(old ? '#8a4a44' : '#b8584c'), j > 1 ? .12 : .72), (loop[i][3] ? .75 : .22) + (j > 1 ? .5 : 0) + (j > 2 ? 1 : 0)), null, j => [0, j < 2 ? 1 : 0, 0, 0]);
+      { const edge = G0[0], ball = loop.map(q => { const y = q[1] + (q[3] ? .25 : -.25); return [q[0], y, S.ell(q[0], y, 0) - .15]; }), md = edge.map((p, i) => { const q = add(mul(p, .45), ball[i], .55); q[1] += loop[i][3] ? .5 : -.35; return q; }), dp = ball.map((p, i) => [p[0], p[1] + (loop[i][3] ? 3 : -3), p[2] - 9]); const dq = ball.map(p => [lerp(p[0], s * E.x, .15), lerp(p[1], E.y, .1), p[2] - 34]); B.grid([edge, md, ball, dp, dq], true, (j, i) => [0, loop[i][3] ? -.8 : .8, .7], (j, i) => j > 2 ? [.010, .002, .002] : ao(mixc(mul(skin, j > 1 ? .25 : 1), col(old ? '#8a4a44' : '#b8584c'), (j > 1 ? .12 : .72) * wide), (loop[i][3] ? .75 : .22) + (j > 1 ? .5 : 0) + (j > 2 ? 1 : 0)), null, j => [0, j < 2 ? 1 : 0, 0, 0]);
         { const cx = 13.9, cy = (low(.07) + up(.07)) / 2, cz = S.ell(cx, cy, 0) + .2, h = Math.min(2, (up(.07) - low(.07)) * .55 + .3), g = []; for (let j = 0; j <= 8; j++) { const v = j / 8 * PI; g.push(Array.from({ length: 14 }, (_, i) => { const u = i / 14 * PI * 2; return [s * (cx + Math.cos(v) * 3.4), cy + Math.sin(v) * Math.cos(u) * h, cz - .5 + Math.sin(v) * Math.sin(u) * 1.2]; })); } B.grid(g, true, (j, i, p) => [p[0] - s * cx, p[1] - cy, p[2] - cz], () => ao(mixc(skin, col('#b0605a'), .6), .3), null, () => [0, .5, 0, 0]); } }
       // eyeball
-      const ic = [E.x + s * clamp(e.gaze[0], -1, 1) * 8.5 - 2.4, 102.4 + clamp(e.gaze[1], -1, 1) * 5.5 + shock * .6 - ang];
-      { const g = [], Uv = []; for (let j = 0; j <= 30; j++) { const r = [], ur = []; for (let i = 0; i <= 40; i++) { let x = lerp(5, 66, i / 40), y = lerp(72, 131, j / 30); const q = Math.hypot((x - E.x) / E.a, (y - E.y) / E.b); if (q > .97) { x = E.x + (x - E.x) * .97 / q; y = E.y + (y - E.y) * .97 / q; } const cr = Math.hypot(x - ic[0], y - ic[1]) / (o.ir * 1.05); r.push([s * x, y, S.ell(x, y, 0) + 1.2 * Math.sqrt(Math.max(0, 1 - cr * cr))]); ur.push([s * (x - ic[0]), y - ic[1]]); } g.push(r); Uv.push(ur); }
+      const ic = [E.x + s * clamp(e.gaze[0], -1, 1) * 8.5 - 3.4, 102.2 + clamp(e.gaze[1], -1, 1) * 5.5 + shock * .6 - ang];
+      { const g = [], Uv = []; for (let j = 0; j <= 30; j++) { const r = [], ur = []; for (let i = 0; i <= 40; i++) { let x = lerp(5, 66, i / 40), y = lerp(72, 131, j / 30); const q = Math.hypot((x - E.x) / (x < E.x ? 44 : E.a), (y - E.y) / E.b); if (q > .97) { x = E.x + (x - E.x) * .97 / q; y = E.y + (y - E.y) * .97 / q; } const cr = Math.hypot(x - ic[0], y - ic[1]) / (o.ir * 1.05); r.push([s * x, y, S.ell(x, y, 0) + 1.2 * Math.sqrt(Math.max(0, 1 - cr * cr))]); ur.push([s * (x - ic[0]), y - ic[1]]); } g.push(r); Uv.push(ur); }
         I.grid(g, false, [0, 0, 1], (j, i, p) => { const ax = Math.abs(p[0]), t = clamp((ax - a[0]) / (b[0] - a[0])), y = p[1], k = lerp(.16, 1, smooth(-.3, 8.5, up(t) - y)) * lerp(.5, 1, smooth(-.2, 3.6, y - low(t))) * lerp(.45, 1, sp(t, .55)); return mixc([k, k, k], [.62, .22, .18], .8 * G(ax - a[0] - 1.4, 2.8)); }, (j, i) => Uv[j][i]); }
       // moist line resting on the lower lid; it swells into a pool when he cries
-      { const n = 30, w = lerp(.5, 1.4, cry), g = [0, 1, 2, 3, 4].map(j => Array.from({ length: n + 1 }, (_, i) => { const t = lerp(.05, .97, i / n), f = j / 4, y = low(t) - .35 + f * w * 1.5 * sp(t, .4), x = X(t); return [s * x, y, lerp(S.ell(x, low(t), 2.2), S.ell(x, y, 0), f) + .3 + .55 * w * Math.sin(PI * f)]; })); T.grid(g, false, [0, .4, 1], () => [.75, 1, 1]); }
+      if (open > .25) { const n = 30, w = lerp(.5, 1.4, cry), g = [0, 1, 2, 3, 4].map(j => Array.from({ length: n + 1 }, (_, i) => { const t = lerp(.05, .97, i / n), f = j / 4, y = low(t) - .35 + f * w * 1.5 * sp(t, .4), x = X(t); return [s * x, y, lerp(S.ell(x, low(t), 2.2), S.ell(x, y, 0), f) + .3 + .55 * w * Math.sin(PI * f)]; })); T.grid(g, false, [0, .4, 1], () => [.75, 1, 1]); }
       // ----- lashes: rooted on the lid edge, fanned and curved, clumped in twos and threes -----
       { const r = rng(s > 0 ? 311 : 313), lc = old ? col('#4a4442') : col('#0d0807'), nU = old ? 70 : 170, nL = open < .25 ? 0 : old ? 30 : 60;
         for (let i = 0; i < nU + nL; i++) { const top = i < nU, t = top ? lerp(.05, .985, (i + r() * .8) / nU) : lerp(.16, .95, (i - nU + r()) / nL), cl = Math.round(t * 26) / 26, x = X(t), y = top ? Math.max(up(t), low(t) + .1) : low(t), z = S.ell(x, y, 2.2) + .1, fan = (cl - .42) * 1.5 + jj(r) * .10, L = (top ? lerp(4, 8.5, smooth(0, .75, t)) * lerp(.6, 1, wide) * (t > .96 ? .8 : 1) : 3.2) * (.72 + .45 * r()) * (old ? .7 : 1), dy = top ? lerp(-.5, -.02, clamp(open)) : -.62, pts = []; for (let k = 0; k <= 5; k++) { const q = k / 5; pts.push([s * (x + fan * L * q * (.7 + .3 * q)), y + L * (dy * q + (top ? .55 : -.05) * q * q), z + L * (top ? 1.05 * q - .25 * q * q : .86 * q - .30 * q * q)]); } Hr.add(pts, [0, .5, .86], top ? .27 : .13, lc, { rand: r() * .6, tip: .08 }); } }
@@ -271,10 +272,11 @@ function buildFace(o) {
 }
 
 // ---------- head hair ----------
+const NEUT = 'outgoingLight=vec3(.88,.94,1.06)*dot(outgoingLight,vec3(.34,.46,.20))*.7;';
 function hairCap(S, thick, c, line, seed, bounce) { // hugging shell from the hairline back; its front edge breaks up into single hairs
   const B = new Buf(), R = [], NA = 220; for (let j = 0; j <= 40; j++) { const r = []; for (let i = 0; i <= NA; i++) { const th = lerp(-PI, PI, i / NA), l = line(Math.abs(th)), y = Math.min(225.9, lerp(l, 226, Math.sin(j / 40 * PI / 2))), p = S.at(th, y), n = S.geoN(th, y), d = y - l; r.push(B.v(add(p, n, thick * smooth(-2, 20, d) + .35), n, c, [th * 60, d])); } R.push(r); } B.rows(R);
   const m = toon({ color: '#ffffff', vertexColors: true, rough: .9, rim: .02 }); m.userData.uShade.value.setRGB(...bounce);
-  m.userData.cap = 1; extendMat(m, 'cap' + seed, {}, { vert: 'varying vec2 vC;', vmain: 'vC = uv;', head: 'varying vec2 vC;', color: `{ float u=vC.x+sin(vC.y*.09+vC.x*.05)*3.+vC.y*.12, w=fwidth(u); float k=n3(vec3(u*3.2,vC.y*.05,${seed}.)), b=n3(vec3(u*.35,vC.y*.03,3.)); if(vC.y<k*17.+b*9.+4.) discard; float f=clamp(1.6-w*1.2,0.,1.); diffuseColor.rgb*=mix(.8,.35+1.1*k,f)*(.6+.6*b); }` });
+  m.userData.cap = 1; extendMat(m, 'cap' + seed, {}, { last: seed === 4 ? NEUT : '', vert: 'varying vec2 vC;', vmain: 'vC = uv;', head: 'varying vec2 vC;', color: `{ float u=vC.x+sin(vC.y*.09+vC.x*.05)*3.+vC.y*.12, w=fwidth(u); float k=n3(vec3(u*3.2,vC.y*.05,${seed}.)), b=n3(vec3(u*.35,vC.y*.03,3.)); if(vC.y<k*17.+b*9.+4.) discard; float f=clamp(1.6-w*1.2,0.,1.); diffuseColor.rgb*=mix(.8,.35+1.1*k,f)*(.6+.6*b); }` });
   const q = new THREE.Mesh(B.geo(), m); q.castShadow = true; return q;
 }
 function hairlineFuzz(St, S, line, n, seed, c0, c1, len, wd) { // fine new growth along the hairline, lying back over the cap
@@ -301,19 +303,19 @@ function veerLocks() { // every lock runs over the scalp from the crown (az,el) 
   const row = (azs, el, e1, out, up, w, gap, lift, th = .4) => azs.forEach((az, i) => { const a1 = az + j(7), dr = j(14), a = (a1 + dr) * D, e = e1 * D, R = 90 + gap, k = .8 + j(.25), v = up + j(10); L.push({ az, el: el + j(4), a1, e1, w: w * (1 + j(.15)), gap, lift, th, tw: j(.3), tip: [Math.sin(a) * (Math.cos(e) * R + out * k), 118 + Math.sin(e) * R + v, -8 + Math.cos(a) * (Math.cos(e) * R + out * k)] }); });
   const T = (az, el, a1, e1, tip, w, gap = 6, lift = 22, o = {}) => L.push({ az, el, a1, e1, tip, w, gap, lift, th: .38, ...o });
   row([122, 146, 168, 191, 214, 238], 14, -24, 16, -30, 46, 3, 11);
-  row([98, 122, 147, 172, 196, 221, 246, 262], 42, -4, 32, -34, 58, 6, 18);
-  row([84, 110, 136, 162, 188, 214, 240, 276], 62, 20, 36, -18, 62, 9, 24);
-  row([70, 98, 127, 156, 186, 216, 246, 290], 78, 44, 36, 4, 62, 13, 29);
-  row([62, 105, 150, 195, 240, 285], 84, 62, 32, 30, 54, 15, 32); T(180, 84, 180, 66, [6, 258, -104], 64, 14, 30, { base: 1.05 });
+  row([98, 122, 147, 172, 196, 221, 246, 262], 42, -4, 38, -34, 60, 8, 23);
+  row([84, 110, 136, 162, 188, 214, 240, 276], 62, 20, 44, -16, 64, 13, 32);
+  row([70, 98, 127, 156, 186, 216, 246, 290], 78, 44, 44, 10, 64, 19, 40);
+  row([62, 105, 150, 195, 240, 285], 84, 62, 38, 40, 58, 22, 46); T(180, 84, 180, 66, [6, 258, -104], 64, 14, 30, { base: 1.05 });
   // top front: swept up and back, uneven heights
-  T(8, 72, 10, 76, [30, 292, 14], 62, 14, 34, { base: 1.1 }); T(-30, 68, -40, 66, [-62, 284, 14], 62, 14, 34, { base: 1.1 }); T(44, 66, 54, 62, [88, 274, 8], 62, 14, 33, { base: 1.1 }); T(-60, 62, -72, 54, [-116, 246, -6], 58, 13, 30, { base: 1.1 }); T(72, 62, 82, 52, [120, 238, -8], 58, 13, 30, { base: 1.1 });
+  T(8, 72, 10, 76, [33, 308, 20], 66, 21, 48, { base: 1.1 }); T(-30, 68, -40, 66, [-68, 300, 20], 66, 21, 48, { base: 1.1 }); T(44, 66, 54, 62, [97, 290, 14], 66, 21, 48, { base: 1.1 }); T(-60, 62, -72, 54, [-126, 254, -6], 60, 19, 40, { base: 1.1 }); T(72, 62, 82, 52, [130, 246, -8], 60, 19, 40, { base: 1.1 });
   // hairline: a quiff rising off the forehead and falling back to both sides, so no bare edge shows
   for (const [az, el, a1, e1, tip, w] of [[-60, 15, -68, 44, [-99, 188, 14], 30], [-49, 22, -58, 52, [-90, 219, 30], 32], [-38, 27, -48, 58, [-74, 243, 40], 32], [-27, 30, -38, 62, [-57, 258, 46], 32], [-17, 32, -28, 64, [-36, 268, 54], 30], [-7, 33, -16, 66, [-14, 272, 60], 30], [3, 33, 8, 66, [10, 268, 66], 30], [13, 32, 22, 65, [33, 264, 60], 30], [23, 31, 34, 63, [54, 254, 52], 32], [34, 28, 45, 59, [70, 240, 44], 32], [46, 23, 56, 53, [87, 219, 32], 32], [58, 16, 66, 45, [99, 190, 16], 30]]) T(az, el, a1, e1, tip, w, 5, 20, { base: .9, th: .6, root: .34 });
   // sides: over the temples and the top of the ears, then sideburns lying flat
   T(72, 62, 78, 14, [106, 92, 26], 50, 8, 20, { min: .78 }); T(-72, 62, -78, 14, [-107, 88, 24], 50, 8, 20, { min: .78 }); T(88, 58, 94, 4, [110, 84, -22], 52, 8, 20); T(-88, 58, -94, 4, [-109, 80, -24], 52, 8, 20);
   T(70, 30, 72, -4, [80, 74, 16], 20, 1.2, 5); T(-70, 30, -72, -4, [-80, 77, 16], 20, 1.2, 5);
   // fringe: long locks swept out from a parting on his left, over the forehead and past the outer brows
-  for (const [az, el, a1, e1, tip, w, lift] of [[6, 68, -8, 44, [-19, 141, 113], 30, 32], [-6, 68, -20, 42, [-45, 129, 107], 40, 35], [-18, 67, -34, 40, [-69, 117, 90], 44, 33], [-32, 65, -48, 36, [-88, 106, 64], 44, 29], [-48, 63, -62, 32, [-99, 96, 40], 40, 25], [-2, 72, -14, 48, [-33, 148, 118], 24, 41], [-24, 72, -40, 44, [-80, 132, 88], 32, 40], [20, 68, 28, 44, [37, 146, 109], 28, 33], [30, 67, 42, 40, [64, 129, 93], 38, 32], [44, 65, 56, 35, [87, 112, 64], 42, 28], [56, 63, 66, 30, [100, 98, 38], 38, 24], [36, 72, 48, 46, [84, 142, 78], 30, 38]]) T(az, el, a1, e1, tip, w, 10, lift, { th: .4, min: .8 });
+  for (const [az, el, a1, e1, tip, w, lift, l2] of [[6, 66, -10, 30, [-24, 136, 112], 32, 36, 14], [-6, 66, -24, 25, [-50, 123, 104], 42, 38, 15], [-18, 65, -38, 20, [-74, 110, 86], 46, 36, 14], [-32, 63, -52, 14, [-92, 98, 58], 46, 32, 12], [-48, 60, -66, 8, [-101, 88, 34], 42, 28, 10], [-2, 72, -17, 36, [-40, 144, 116], 26, 44, 21], [-24, 72, -44, 26, [-86, 124, 82], 36, 43, 20], [18, 66, 30, 30, [43, 140, 108], 32, 36, 14], [30, 65, 45, 22, [71, 122, 90], 42, 34, 14], [44, 63, 58, 14, [92, 104, 58], 44, 30, 12], [56, 60, 68, 8, [101, 90, 32], 40, 26, 10], [36, 72, 50, 28, [88, 132, 74], 34, 42, 20]]) T(az, el, a1, e1, tip, w, 6, lift, { l2, th: .42, min: .84 });
   return L;
 }
 function veerHair(S) {
@@ -321,8 +323,8 @@ function veerHair(S) {
   const uSt = { value: new THREE.Vector3(), glsl: 'vec3' }, mat = hairMat({ spec: .07, second: .07, warm: [.8, .88, 1], cool: .85, rim: .02, back: .03, bounce, uniforms: { uSt }, colorCode: 'if (vD.z > .5) { float f = vD.z < 1.5 ? uSt.x : vD.z < 2.5 ? uSt.y : uSt.z; float k = smoothstep(.0, -.10, vD.x - f + (vD.y - .5) * .30) * step(.001, f) * smoothstep(.04, .14, fract(vD.y * 13.)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.72, .71, .72) * (.75 + .4 * fract(vD.y * 7.)), k); }' });
   const St = new Strands(), core = new Buf(); veerLocks().forEach((l, i) => lockStrands(S, St, core, l, i, Math.round(l.w * 6.6), c0, c1)); hairlineFuzz(St, S, hairLine, 3000, 91, c0, c1, 34, .13);
   // the white streak: three locks laid over the fringe; the white front moves from root to tip
-  const st = [{ az: 16, el: 78, a1: 22, e1: 40, min: .84, tip: [50, 131, 107], w: 27, gap: 17, lift: 42, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [92, 272, 36], w: 32, gap: 19, lift: 44, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 48, e1: 34, min: .8, tip: [82, 118, 74], w: 22, gap: 16, lift: 38, th: .4, from: .6, to: 1 }]; st.forEach((l, i) => lockStrands(S, St, null, l, 200 + i, 420, c0, c1, i + 1));
-  const cm = new THREE.Mesh(core.geo(), toon({ color: '#040405', rough: .95, rim: 0 })), m = new THREE.Mesh(St.geo(), mat); cm.castShadow = true; for (const q of [cm, m]) { q.frustumCulled = false; root.add(q); }
+  const st = [{ az: 16, el: 78, a1: 26, e1: 30, l2: 22, min: .84, tip: [54, 128, 106], w: 30, gap: 14, lift: 46, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [100, 288, 40], w: 32, gap: 19, lift: 58, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 50, e1: 22, l2: 22, min: .8, tip: [82, 118, 74], w: 22, gap: 16, lift: 38, th: .4, from: .6, to: 1 }]; st.forEach((l, i) => lockStrands(S, St, null, l, 200 + i, 420, c0, c1, i + 1));
+  const cm = new THREE.Mesh(core.geo(), extendMat(toon({ color: '#040405', rough: .95, rim: 0 }), 'hcore', {}, { last: NEUT })), m = new THREE.Mesh(St.geo(), mat); cm.castShadow = true; for (const q of [cm, m]) { q.frustumCulled = false; root.add(q); }
   const setStreak = k => uSt.value.set(...st.map(l => clamp((k - l.from) / (l.to - l.from)) * 1.25)); setStreak(.5); return { root, setStreak };
 }
 
