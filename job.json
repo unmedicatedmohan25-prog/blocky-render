@@ -1,5 +1,19 @@
-{ "scene": "rigtest", "sheets": [ { "name": "rigtest", "cols": 4, "w": 540, "h": 960, "views": [
-  { "label": "neutral" },
-  { "label": "two hand guard", "a": { "handR": [-0.08, 1.05, 0.42], "blade": [0.15, 0.8, 0.6], "twoHand": 1, "hip": [0, -0.12, 0], "footL": [0.16, 0, 0.35], "footR": [-0.16, 0, -0.35] }, "b": { "handR": [-0.42, 1.0, 0.2], "blade": [-0.5, -0.5, 0.7] } },
-  { "label": "overhead", "a": { "handR": [-0.12, 1.75, 0.1], "blade": [0, 0.7, -0.7], "twoHand": 1, "hip": [0, -0.2, 0.1], "footL": [0.16, 0, 0.5], "footR": [-0.16, 0, -0.45] }, "post": { "lines": 0.9 } },
-  { "label": "impact", "post": { "impact": 1 } } ] } ] }
+{ "scene": "arena", "sheets": [
+ { "name": "a", "cols": 4, "w": 540, "h": 960, "views": [
+  { "label": "side", "t": 1 },
+  { "label": "side wide", "t": 1, "cam": [0, 2.2, 13], "look": [0, 1.8, 0] },
+  { "label": "low hero", "t": 1, "cam": [-1.6, 0.35, 3.2], "look": [-0.6, 1.7, 0], "fov": 46 },
+  { "label": "high to village", "t": 1, "cam": [0.5, 7.5, 5.5], "look": [0, -4, -5], "fov": 44 },
+  { "label": "down bridge +X", "t": 1, "cam": [-6, 1.7, 0.9], "look": [6, 2.0, 0], "fov": 40 },
+  { "label": "down bridge -X", "t": 1, "cam": [6, 1.7, 0.9], "look": [-6, 2.0, 0], "fov": 40 },
+  { "label": "close", "t": 1, "cam": [-0.6, 1.6, 1.6], "look": [-0.95, 1.5, 0], "fov": 34 },
+  { "label": "village only", "t": 1, "cam": [0, 3, -3.2], "look": [0, -24, -40], "fov": 44, "fighters": 0 } ] },
+ { "name": "b", "cols": 4, "w": 540, "h": 960, "views": [
+  { "label": "broken .12", "t": 1, "cam": [1.2, 3.2, 8], "look": [2.0, 0.2, 0], "fov": 42, "s": { "broken": 0.12 }, "b": { "pos": [4.5, 0, 0] } },
+  { "label": "broken .4", "t": 1, "cam": [1.2, 3.2, 8], "look": [2.0, 0.2, 0], "fov": 42, "s": { "broken": 0.4 }, "b": { "pos": [4.5, 0, 0] } },
+  { "label": "broken 1", "t": 1, "cam": [1.2, 3.2, 8], "look": [2.0, 0.2, 0], "fov": 42, "s": { "broken": 1 }, "b": { "pos": [4.5, 0, 0] } },
+  { "label": "stones 1", "t": 1, "cam": [2.6, 2.6, 12.5], "look": [3.0, 3.0, 0], "fov": 42, "s": { "broken": 1, "stones": 1 }, "onStone": 1, "onStoneB": 5, "focus": [3, 3, 0] },
+  { "label": "infinity", "t": 1, "cam": [0, 3, -3.2], "look": [0, -20, -46], "fov": 44, "fighters": 0, "s": { "village": "infinity" } },
+  { "label": "far exterior", "t": 1, "cam": [10, 10, 62], "look": [0, 0, 0], "fov": 40, "fighters": 0 },
+  { "label": "three quarter", "t": 1, "cam": [-4.2, 2.2, 5], "look": [0.6, 1.4, -0.4], "fov": 42 },
+  { "label": "dark", "t": 1, "s": { "dark": 0.8 } } ] } ] }
