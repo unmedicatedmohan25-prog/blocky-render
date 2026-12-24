@@ -79,14 +79,14 @@ function addPair(g, m, parent) { for (const mat of [m.main, m.hull]) { const o =
 // kinds: 0 slash ribbon, 1 slash ribbon back, 2 foam / drops, 3 spray claws, 4 breaking wave face, 5 breaking wave back
 const waterMat = () => pair(`float gone(int k,float h){ float d=vD.z+uDis; if(d<=0.) return 1.; if(k==2||k==3) return 1.; float w=k<2? vn(vec3(vD.x*2.2-uT*3.,vD.y*13.,uSeed))*.7+vn(vec3(vD.x*7.,vD.y*30.,uSeed+4.))*.3 : vn(vec3(vD.x*5.,vD.y*3.-uT*2.,uSeed))*.6+vn(vec3(vD.x*13.,vD.y*8.-uT*4.,uSeed+4.))*.4; return smoothstep(.2,.8,w)-(d*1.1-.08); }`, `
     vec3 deep=${hex('#0b1f7a')}, mid=${hex('#1450cf', 1.05)}, lit=${hex('#2f9df5', 1.1)}, pale=${hex('#8fdcff', 1.05)}, white=${hex('#eefbff', 1.04)}, inkc=${hex('#061048')};
-    if(kind==2){ c = L>.18? white : (L>-.35? ${hex('#8fd2ff')} : ${hex('#3f8be8')}); }
+    if(kind==2){ c = L>.38? white : (L>-.25? ${hex('#8fd2ff')} : ${hex('#3f8be8')}); }
     else if(kind==3){ float e=abs(vD.y); float q=vD.x+e*.18; c = q>.62? white : (q>.34? pale : lit); if(L<-.05) c*=vec3(.55,.75,.95); }
     else { bool wall=kind>3, back=(kind==1||kind==5); float u=vD.x, v=vD.y; float q, foam;
       float wp=fb(vec3(u*1.3-uT*1.2,v*3.,uSeed+1.));
-      if(wall){ q=u*6.5+(wp-.5)*2.6+(v-.4)*(vn(vec3(floor(u*2.),1.,uSeed))-.5)*2.; }
+      if(wall){ q=u*4.6+1.5*sin(u*2.1+uSeed)+(wp-.5)*3.2+v*1.7*sin(u*1.5+1.)+.35*sin(v*9.+u*3.-uT*5.); }
       else q=v*8.5+(wp-.5)*3.2+u*.55-uT*1.5;
       float id=floor(q), r=h3(vec3(mod(id,97.),3.,7.+uSeed)); int pal=int(mod(id,4.));
-      c = pal==0?deep: pal==1?mid: pal==2?(r>.45?lit:mid): (r>.6?pale:lit);
+      c = pal==0?deep: pal==1?(wall?mid:lit): pal==2?(wall&&r>.45?lit:mid): (r>.45?pale:lit);
       if(back) c = pal==0?deep: pal==1?mid*.8: pal==2?mid: (r>.5?lit*.85:deep);
       float f=fract(q); if(f>.72&&r>.35) c=mix(c,pal==0?mid:pale,.85);            // second brush stroke inside a band
       if(L<-.15) c*=vec3(.42,.52,.78);
@@ -159,7 +159,7 @@ export function waterSlash(o = {}) {
     if (kr < 1) { // ----- slash ribbon
       const hd = 1 - pow(1 - clamp(kr / .42), 2.2), tl = smooth(.3, 1.05, kr) * .7, sp = hd - tl, sw = .62 + .5 * smooth(.05, .5, kr), end = smooth(.48, .99, kr), curlK = .42 + .5 * smooth(.1, .6, kr);
       const rows = sheet(200, u => { // u 0 = tail, 1 = head
-        const p = tl + sp * u, a = p * sweep; frame(a); const cap = min(1, (1 - u) / .10), S = S0 * sw * (.12 + .98 * pow(u, 1.0)) * Math.sqrt(max(.0004, 1 - pow(1 - cap, 2))) * (.93 + .07 * sin(p * 17 - t * 9));
+        const p = tl + sp * u, a = p * sweep; frame(a); const cap = min(1, (1 - u) / .10), S = S0 * sw * (.14 + 1.12 * pow(u, 1.15)) * Math.sqrt(max(.0004, 1 - pow(1 - cap, 2))) * (.93 + .07 * sin(p * 17 - t * 9));
         P.copy(C).addScaledVector(rad, R * (1 + .10 * end) - (flat ? .1 : .55) * S).addScaledVector(N, lift * p); return { S, curl: curlK * (.7 + .3 * u), dis: end * (1.25 - .35 * u), su: p * abs(sweep) * R };
       }, 0, 3.4 / Math.sqrt(R), 0);
       for (let c = 0; c < 3; c++) { const rr = [.70, 1.16, .92][c], off = [-.10, .16, .30][c] * R, lag = [.10, .05, .17][c], h2 = max(0, hd - lag), l2 = min(h2, tl * 1.1 + .04 * c); if (h2 - l2 > .04) sheet(110, u => { // slim companion streams
@@ -197,9 +197,9 @@ const boltMat = (k, px, color, side) => new THREE.ShaderMaterial({ side, uniform
 // from -> to bolt. seed, branches (fork count), thickness (m), amp (jag, fraction of length), strands.
 // Blade mode: attach = Object3D whose local +Z is the blade (rig.sword), bladeLen = length; or wrap:true to coil round from -> to.
 export function lightningArc(o = {}) {
-  const from = vec(o.from, V(0, 3, 0)), to = vec(o.to, V(0, 0, 0)), seed = o.seed || 1, branches = o.branches ?? 7, th = o.thickness || .05, amp = o.amp ?? .085, wrap = !!(o.wrap || o.attach), group = new THREE.Group(), MAX = 26000;
+  const from = vec(o.from, V(0, 3, 0)), to = vec(o.to, V(0, 0, 0)), seed = o.seed || 1, branches = o.branches ?? 7, th = o.thickness || .085, amp = o.amp ?? .085, wrap = !!(o.wrap || o.attach), group = new THREE.Group(), MAX = 26000;
   const P = new Float32Array(MAX * 3), N = new Float32Array(MAX * 3), I = new Uint32Array(MAX * 6), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); let n = 0, m = 0;
-  for (const mat of [boltMat(.34, 0, hex('#f8f0ff', 1.45), THREE.FrontSide), boltMat(.56, 1.5, hex('#b98cff', 1.15), THREE.BackSide), boltMat(1, 3.5, hex('#6a1ff5', 1.2), THREE.BackSide), boltMat(1.08, 8, hex('#0b0228'), THREE.BackSide)]) { const s = new THREE.Mesh(g, mat); s.frustumCulled = false; group.add(s); }
+  for (const mat of [boltMat(.40, 0, hex('#f8f0ff', 1.45), THREE.FrontSide), boltMat(.60, 1.5, hex('#b98cff', 1.15), THREE.BackSide), boltMat(1, 3.5, hex('#6a1ff5', 1.2), THREE.BackSide), boltMat(1.08, 8, hex('#0b0228'), THREE.BackSide)]) { const s = new THREE.Mesh(g, mat); s.frustumCulled = false; group.add(s); }
   const light = { pos: from.clone(), color: '#b18cff', power: 0 }, A = V(), B = V(), T = V();
   function tube(pts, rad) { // 4-sided, sharp corners
     const c = pts.length; if (c < 2 || n + c * 4 > MAX) return; let up = null; const b = n;
@@ -211,8 +211,8 @@ export function lightningArc(o = {}) {
     const L = a.distanceTo(b); if (L < .02 || grow <= 0) return; const D = b.clone().sub(a).divideScalar(L), X = perp(D), Y = V().crossVectors(D, X), big = max(3, Math.round(2.5 + Math.sqrt(L) * 2.1)), pts = [], rad = [], tw = q() * TAU; let sg = 1;
     for (let i = 0; i <= big; i++) {
       const s = i && i < big ? (i + (q() - .5) * .7) / big : i / big, an = tw + (q() - .5) * 1.6, k = i && i < big ? sg * (.45 + .75 * q()) * jag * L * pow(sin(PI * clamp(s, .06, .94)), .5) : 0; sg = -sg; const p = a.clone().addScaledVector(D, s * L).addScaledVector(X, cos(an) * k).addScaledVector(Y, sin(an) * k);
-      if (i) { const l = pts.at(-1), seg = p.distanceTo(l), f = .35 + .3 * q(), e = (q() - .5) * .34 * seg; pts.push(l.clone().lerp(p, f).addScaledVector(X, e).addScaledVector(Y, (q() - .5) * .3 * seg)); rad.push(r0 * (.22 + .4 * q())); } // thin waist between two fat joints
-      pts.push(p); rad.push(r0 * (.75 + .85 * q()));
+      if (i) { const l = pts.at(-1), seg = p.distanceTo(l), f = .35 + .3 * q(), e = (q() - .5) * .34 * seg; pts.push(l.clone().lerp(p, f).addScaledVector(X, e).addScaledVector(Y, (q() - .5) * .3 * seg)); rad.push(r0 * (.14 + .34 * q())); } // thin waist between two fat joints
+      pts.push(p); rad.push(r0 * (.45 + 1.25 * q()));
     }
     const c = pts.length; for (let i = 0; i < c; i++) rad[i] *= lerp(1, endK, pow(i / (c - 1), 1.2)) * (1 - .75 * die); rad[c - 1] = 0; rad[0] *= depth ? 1 : .7;
     const vis = grow * (c - 1), last = min(c - 1, floor(vis)), pp = pts.slice(0, last + 1), rr = rad.slice(0, last + 1); if (last < c - 1) { pp.push(pts[last].clone().lerp(pts[last + 1], vis - last + .001)); rr.push(0); }
@@ -220,7 +220,7 @@ export function lightningArc(o = {}) {
     for (let f = 0; f < forks; f++) { const i = 1 + floor(q() * (c - 3)), s = i / c, gr = clamp((grow - s) / max(.05, 1 - s) * 1.6); const an = q() * TAU, sp = .45 + .75 * q(), d = pts[i + 1].clone().sub(pts[i]).normalize().addScaledVector(D, .6).addScaledVector(X, cos(an) * sp).addScaledVector(Y, sin(an) * sp).normalize(), l = L * (depth ? .3 + .3 * q() : .16 + .3 * q()) * (1 - s * .4); bolt(pts[i], pts[i].clone().addScaledVector(d, l), rad[i] * .75 + r0 * .08, q, { grow: gr, die, jag: .13, forks: depth < 1 ? floor(q() * 2.6) : 0, depth: depth + 1, endK: .1 }); }
   }
   const spike = (c, d, l, r) => tube([c.clone().addScaledVector(d, -l * .05), c.clone().addScaledVector(d, l * .16), c.clone().addScaledVector(d, l)], [0, r, 0]);
-  function burst(c, q, cnt, l, axis) { for (let i = 0; i < cnt; i++) { const d = V(q() - .5, q() - .5, q() - .5).normalize(); if (axis) { d.addScaledVector(axis, -d.dot(axis) + .25 + .4 * q()); d.normalize(); } const e = l * (.35 + .9 * q()); i % 3 ? spike(c, d, e, e * .035) : bolt(c, c.clone().addScaledVector(d, e * 1.5), th * .5, q, { jag: .16, depth: 1 }); } }
+  function burst(c, q, cnt, l, axis) { for (let i = 0; i < cnt; i++) { const d = V(q() - .5, q() - .5, q() - .5).normalize(); if (axis) { d.addScaledVector(axis, -d.dot(axis) + .25 + .4 * q()); d.normalize(); } const e = l * (.35 + .9 * q()); i % 3 ? spike(c, d, e, e * .035) : bolt(c, c.clone().addScaledVector(d, e * 1.5), min(th * .4, e * .06), q, { jag: .16, depth: 1 }); } }
   function update(k, t = 0) {
     n = m = 0; group.visible = k > 0 && k < 1; light.power = 0; if (!group.visible) return; const step = floor(t * 15 + 1e-3), q = rng(seed * 7919 + step * 104729 + 17); q(); q(); const die = smooth(.62, 1, k), a = from, b = to;
     if (o.attach) { o.attach.updateWorldMatrix(true, false); const l = o.bladeLen || .86; a.set(0, 0, .10).applyMatrix4(o.attach.matrixWorld); b.set(0, 0, l).applyMatrix4(o.attach.matrixWorld); }
@@ -229,12 +229,12 @@ export function lightningArc(o = {}) {
       const amt = smooth(0, .12, k) * (1 - die), X = perp(D), Y = V().crossVectors(D, X), R = o.coil || .085, r0 = (o.thickness || .013), on = (s, r, an) => a.clone().addScaledVector(D, s * L).addScaledVector(X, cos(an) * r).addScaledVector(Y, sin(an) * r);
       for (let c = 0; c < 3; c++) { const ph = q() * TAU, tr = (1.6 + 1.6 * q()) * (c % 2 ? -1 : 1), pts = [], rad = [], nn = 17, s0 = q() * .1; for (let i = 0; i < nn; i++) { const s = i / (nn - 1); pts.push(on(s0 + s * (1.06 - s0), R * (.45 + 1.1 * q()) * (1 - .6 * s), ph + s * tr * TAU + (q() - .5) * .9)); rad.push(i && i < nn - 1 ? r0 * (.35 + 1.1 * q()) * (.3 + .7 * amt) : 0); } if (q() < amt * 1.6) tube(pts, rad); }
       for (let i = 0; i < branches; i++) { const s = q(), an = q() * TAU, l = (.10 + .30 * q()) * (o.reach || 1) * amt; if (q() < .55) { const e = clamp(s + (q() - .3) * .5), c = on((s + e) / 2, l, an); if (l > .02) { const p1 = on(s, .01, an), p2 = on(e, .01, an); bolt(p1, c, r0 * .9, q, { jag: .14, depth: 1, endK: .6 }); bolt(p2, c, r0 * .9, q, { jag: .14, depth: 1, endK: .6 }); } } else if (l > .02) { const p = on(s, .01, an); bolt(p, p.clone().addScaledVector(X, cos(an) * l * 1.3).addScaledVector(Y, sin(an) * l * 1.3).addScaledVector(D, l * (q() + .3)), r0, q, { jag: .16, depth: 1, forks: q() < .5 ? 1 : 0 }); } }
-      if (amt > .3) burst(b, q, 5, .16 * amt); light.pos.copy(a).lerp(b, .6); light.power = 3 * amt * (.75 + .5 * q());
+      if (amt > .3) burst(b, q, 5, .16 * amt); light.pos.copy(a).lerp(b, .6); light.power = .8 * amt * (.75 + .5 * q());
     } else {
       const grow = clamp(k / .13), pulse = (1.25 - .35 * smooth(.12, .4, k)) * (.8 + .4 * q()); bolt(a, b, th * pulse, q, { grow, die, forks: branches });
-      for (let i = 1; i < (o.strands ?? 2) + 1; i++) { const f = V(q() - .5, q() - .5, q() - .5).multiplyScalar(L * .16); bolt(a.clone().addScaledVector(f, .4), b.clone().addScaledVector(f, 1), th * .34 * pulse, q, { grow, die, jag: amp * 1.25, forks: 1, depth: 1 }); }
+      for (let i = 1; i < (o.strands ?? 2) + 1; i++) { const f = V(q() - .5, q() - .5, q() - .5).multiplyScalar(L * .16); bolt(a.clone().addScaledVector(f, .4), b.clone().addScaledVector(f, 1), th * .22 * pulse, q, { grow, die, jag: amp * 1.25, forks: 1, depth: 1 }); }
       if (k < .5) burst(a, q, 7, L * .09 * (1 - k)); if (grow >= 1 && die < .8) burst(b, q, 12, min(1.0, L * .2) * (1 - die) * (.7 + .5 * q()), D.clone().negate());
-      light.pos.copy(b).lerp(a, .25); light.power = 9 * (1 - die) * (.7 + .6 * q());
+      light.pos.copy(b).lerp(a, .25); light.power = 6 * (1 - die) * (.7 + .6 * q());
     }
     g.setDrawRange(0, m); g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = g.index.needsUpdate = true;
   }
@@ -254,10 +254,10 @@ const fireMat = () => pair(`float gone(int k,float h){ float d=vD.z+uDis; if(d<=
         if(d>1.){ d=.2; } float fw=max(fwidth(p.y),.001); line=smoothstep(.90-fw*.5,.93,d)*step(fw,.6); q=.14+.42*d*d+(nz-.5)*.7+max(L,0.)*.22; if(abs(b1.x)<.05&&b1.y>.35&&b1.y<1.05) q-=.16; }
       else { float f=al*5.; line=ln(f,1.); q=.52+.22*fract(f)+(nz-.5)*.4+L*.12; }
       line=max(line,1.-step(.012,abs(abs(ar)-.62))); }
-    else if(kind==2){ float fl=fb(vW*3.+vec3(0.,-uT*1.6,0.)); q=heat*.95+L*.17+(fl-.5)*.20-.08; float fres=1.-abs(dot(n,view)); if(vD.y>.01) line=ln(vD.y,.9); if(fres>.75) q-=.10; }
+    else if(kind==2){ float fl=fb(vW*3.+vec3(0.,-uT*1.6,0.)); q=heat*.95+L*.20+(fl-.5)*.34-.10; if(L<-.35) q-=.08; float fres=1.-abs(dot(n,view)); if(vD.y>.01) line=ln(vD.y,.9); if(fres>.75) q-=.10; }
     else if(kind==3){ c=L>-.05?${hex('#fff3d2', 1.05)}:${hex('#d99a63')}; if(vD.x<.16) c=${hex('#a34818')}; }
     else if(kind==4){ float s=L*.5+.5+.12*sin(vD.x*90.); c=s>.78?${hex('#ffe59a', 1.25)}:(s>.42?${hex('#e2932a')}:${hex('#7a330c')}); }
-    else if(kind==5){ float a=vD.x; c=a<.17?${hex('#fffbe0', 3.)}:(a<.52?${hex('#ffd83a', 2.4)}:(a<.66?${hex('#ff5a10', 1.5)}:inkc)); if(abs(vD.y)<.10&&a<.5) c=inkc; }
+    else if(kind==5){ float a=vD.x; c=a<.30?${hex('#fff6c8', 1.15)}:(a<.50?${hex('#ffd02a', 1.08)}:(a<.60?${hex('#f03a08')}:inkc)); if(length(vec2(vD.y/.17,a/.46))<1.) c=inkc; if(length(vec2(vD.y+.24,a-.26))<.085) c=vec3(1.6); }
     else { q=.60+(vn(vW*7.-vec3(0.,uT*3.,0.))-.5)*.55; }
     if(kind<3||kind==6){ q+=uHot; c = q<.16?dk: q<.34?cr: q<.54?ro: q<.74?og: q<.93?ye: wh; float a=fwidth(q); if(kind==0&&abs(q-.34)<a*.8) c=dk; if(kind==2&&abs(q-.34)<a*.7) c=dk*1.4; c=mix(c,kind==1||kind==2?mix(inkc,cr,step(.8,q)*.6):inkc,line); }
     if(cut<.06&&vD.z+uDis>.09) c=wh;`, hex('#260209'), 4);
@@ -305,7 +305,7 @@ function buildHead() {
     [.135, .0, .08, .118, -.012, .42, .036, .036, .025, .6], [.118, -.012, .42, .078, -.004, .70, .036, .034, .02, .62], [.078, -.004, .70, .105, .055, .775, .034, .016, .015, .75], // lip with a curled front
     ...spiral(.215, .055, .04, .115, .02, -2.6, 5.2, .030, .020, 16, .72, .045),                                       // cheek scroll
     ...spiral(.17, .235, -.10, .10, .018, -1.2, 5.4, .026, .016, 14, .66, .05),
-  ], [[.168, .205, .345, .168, .205, .345, .072, .072, .012, 0], [.088, .175, .70, .07, .165, .655, .03, .02, .01, 0], [0, -.115, .05, 0, -.105, .80, .125, .10, .02, 1]], (x, y, z, R) => { if (!R.mouth && z > .24 && z < .64 && x < .15 && y > .06) R.q = (z - .2) * 15 + abs(x) * 5; const e = hypot(x - .168, y - .205, z - .335); if (e < .15) R.q = 0; if (e < .088) R.h = .04; if (R.mouth === false && R.h > .5) R.q = 0; if (z < .2 && y > .22) R.q = max(0, (y - .1) * 16 + z * 8); });
+  ], [[.168, .205, .345, .168, .205, .345, .072, .072, .012, 0], [.088, .175, .70, .07, .165, .655, .03, .02, .01, 0], [0, -.115, .05, 0, -.105, .80, .125, .10, .02, 1]], (x, y, z, R) => { if (!R.mouth && z > .24 && z < .64 && x < .15 && y > .06) R.q = (z - .2) * 15 + abs(x) * 5; const e = hypot(x - .168, y - .205, z - .335); if (e < .15) R.q = 0; if (e < .088) R.h = .04; if (!R.mouth && R.h > .57) R.q = 0; if (z < .2 && y > .22) R.q = max(0, (y - .1) * 16 + z * 8); });
   const jaw = sdf([
     [.135, -.045, .02, .115, -.115, .30, .062, .058, .04, .34], [.115, -.115, .30, .055, -.105, .62, .058, .050, .03, .42], [0, -.135, .20, 0, -.125, .60, .085, .062, .05, .40],
     [0, -.115, .62, 0, -.135, .70, .058, .046, .03, .5], [0, -.135, .70, 0, -.205, .76, .046, .026, .02, .66], [0, -.205, .76, 0, -.255, .715, .026, .012, .012, .8],
@@ -323,6 +323,8 @@ function buildHead() {
     const c = V(.163 * s, .205, .338), g = v(.62 * s, .10, .78), A = V(0, 1, 0).addScaledVector(g, -g.y).normalize(), B = V().crossVectors(A, g).negate(); G.grid(12, 17, true, (i, j, o) => { const a = i / 11 * PI, b = j / 16 * TAU, r = .066, S = sin(a) * r + .0002, C = cos(b), Q = sin(b); o.x = c.x + g.x * cos(a) * r + (A.x * C + B.x * Q) * S; o.y = c.y + g.y * cos(a) * r + (A.y * C + B.y * Q) * S; o.z = c.z + g.z * cos(a) * r + (A.z * C + B.z * Q) * S; o.a = a / 1.75; o.b = Q * sin(a); o.c = 0; o.d = 5.5; }); }
   for (let i = 0; i < 22; i++) { const a = i / 22 * TAU, c = V(sin(a) * .235, .07 + cos(a) * .235, -.17); G.blob(c, .030, V(0, 0, 1), 1, { kind: 4, nu: 7, nv: 9 }); if (cos(a) < .8) G.tongue(V(sin(a) * .245, .07 + cos(a) * .245, -.19), v(sin(a) * .75, cos(a) * .75, -.7), V(sin(a) * .7, cos(a) * .7, .75).normalize().addScaledVector(v(sin(a) * .75, cos(a) * .75, -.7), 0), { len: .16, w: .042, curl: 1.3, kind: 4, th: .4, rows: 7 }); } // bead garland + lotus petal collar
   for (let i = 0; i < 5; i++) G.blob(V(0, .335 - i * .008, .22 + i * .045), .021 - i * .002, V(0, 0, 1), 1, { kind: 4, nu: 6, nv: 8 });
+  for (const [cy, cz, r, ax] of [[.125, .755, .094, .35], [.265, .885, .075, 1.35]]) for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; G.blob(V(sin(a) * r, cy + cos(a) * r * cos(ax), cz - cos(a) * r * sin(ax)), .0165, V(0, 0, 1), 1, { kind: 4, nu: 6, nv: 8 }); } // gold rings on the trunk
+  for (const s of [1, -1]) for (let i = 0; i < 8; i++) { const u = i / 7; G.blob(V(s * lerp(.262, .105, pow(u, .8)), lerp(.10, .052, u) - .02 * sin(u * PI), lerp(.22, .60, u)), .0135 + .004 * (i % 2), V(0, 0, 1), 1, { kind: 4, nu: 6, nv: 8 }); } // cheek string
   G.blob(V(0, .325, .13), .042, V(0, .7, .7).normalize(), 1.35, { kind: 5, nu: 7, nv: 10 });
   const pack = (n, g) => { const c = n.pos.length / 3, P = new Float32Array(n.pos.length + g.n * 3), N = P.slice(), D = new Float32Array((c + g.n) * 4), I = new Uint32Array(n.idx.length + g.m); P.set(n.pos); P.set(g.P.subarray(0, g.n * 3), c * 3); N.set(n.nor); N.set(g.N.subarray(0, g.n * 3), c * 3); D.set(n.dat); D.set(g.D.subarray(0, g.n * 4), c * 4); I.set(n.idx); for (let i = 0; i < g.m; i++) I[n.idx.length + i] = g.I[i] + c; const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(P, 3)); b.setAttribute('normal', new THREE.BufferAttribute(N, 3)); b.setAttribute('aD', new THREE.BufferAttribute(D, 4)); b.setIndex(new THREE.BufferAttribute(I, 1)); return b; };
   return HEAD = { up: pack(nets(up, [-.42, -.12, -.42], [.42, .56, 1.0], .0125, 2), G), jaw: pack(nets(jaw, [-.28, -.30, -.10], [.28, .06, .84], .0125, 2), J) };
@@ -359,7 +361,7 @@ export function fireDragon(o = {}) {
     for (let L = 0; L < 3; L++) for (let i = 0, c = [22, 18, 14][L]; i < c; i++) { const q = rng(seed * 91 + L * 100 + i); q(); const a = (i + .5 * (L % 2) + (q() - .5) * .4) / c * TAU, s = sin(a), C = cos(a), low = C < -.5 ? .62 : 1, bk = [.62, .95, 1.5][L] + .3 * q(); // flame-scroll mane in three layers
       loc([s * .20, .08 + C * .20, [-.10, -.17, -.23][L]], [s, C * .95 + .08, -bk], [s * bk, C * bk, 1], { len: ([.46, .74, 1.0][L] + .22 * q()) * low, w: [.085, .105, .10][L], curl: i % 3 === 0 ? 3.6 : (i % 3 === 1 ? 1.1 : -.7), sway: .38, ph: q() * 9 - t * 10, rows: i % 3 === 0 ? 14 : 10, heat: [.72, .45, .2][L] + .12 * q() }); }
     for (const s of [1, -1]) { for (let i = 0; i < 4; i++) loc([.235 * s, .20 - i * .06, -.06], [s * (.95 - i * .1), .75 - i * .42, -.55], [0, .5, .8], { len: .42 - i * .05, w: .085, curl: 1.8 - i * .5, sway: .2, ph: i - t * 8, heat: .55, rows: 11 }); // fin ears
-      loc([.095 * s, .12, .66], [s * .95, .10, -.12], [0, .35, -1], { len: 1.25, w: .017, th: .9, curl: 1.0, sway: .8, ph: s - t * 6, heat: .8, rows: 26 }); // whiskers
+      loc([.095 * s, .12, .66], [s * .80, -.42, .10], [s * .2, .55, -1], { len: 1.35, w: .017, th: .9, curl: 1.5, sway: .7, ph: s - t * 6, heat: .8, rows: 26 }); // whiskers
       for (let i = 0; i < 4; i++) loc([.16 * s + .045 * i * s, .305 + i * .028, .33 - i * .07], [s * .25, .85, -.6], [s * .2, .5, .8], { len: .20 + .03 * i, w: .036, curl: .9, sway: .25, ph: i * 2 - t * 12, heat: .7, rows: 8 }); } // burning brows
     for (let i = 0; i < 7; i++) { const e = i - 3; loc([e * .035, .315 - abs(e) * .012, .10], [e * .17, 1, -.22], [0, .2, 1], { len: .46 - abs(e) * .075, w: .062, curl: e % 2 ? .5 : -.6, sway: .25, ph: i - t * 9, heat: .82 - abs(e) * .1, rows: 10 }); } // kirtimukha crest
     geo.mat = mJ; loc([0, -.075, .16], [0, .12, 1], [0, 1, 0], { len: .62, w: .062, th: .5, curl: -.9, sway: .55, ph: -t * 9, heat: .95, rows: 14, prof: s => pow(1 - s, .5) * (.8 + .4 * s) });
