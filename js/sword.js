@@ -2,7 +2,7 @@
 // Socket space: origin = middle of the grip, +Z = blade, -Y = cutting edge. Blade surface stays within 3.2 cm of the axis (capsule r 1.2 cm + 2 cm).
 import { THREE, V, mesh, rng, clamp, lerp, smooth, smoothNormals, U } from './core.js';
 import { surf } from './body_veer.js';
-import { Tubes, Puffs, GN } from './fx_hits.js';
+import { Tubes, GN } from './fx_hits.js';
 import { DIM } from './rig.js';
 const PI2 = Math.PI * 2, Z0 = .078, C = (c, k = 1) => new THREE.Color(c).multiplyScalar(k);
 const LEN = { veer: .86, kaal: .98 }, F = [0, .33, .43, .56, .69, .8, 1], XF = [0, 1, .96, .3, .96, 1, .4]; // cross-section from edge (0) to spine (1)
@@ -24,7 +24,7 @@ function bladePiece(L, zA, zB, seg) { // zA/zB: end positions per section point
 // real metal: polished steel with a hamon, grinding marks and smudges; aged brass; cord grip
 const POS = { attrs: '', vert: 'vR = position; vF = vec4(0.);' }, BL = { attrs: 'attribute vec3 aB;', vert: 'vR = position; vF = vec4(aB, 0.);' };
 const REFL = k => `{ vec3 wn = inverseTransformDirection(normal, viewMatrix), R = reflect(-inverseTransformDirection(normalize(vViewPosition), viewMatrix), wn); float sh = 1.-smoothstep(.15,.5,gR);
-  vec3 e = vec3(2.4,.85,.60)*smoothstep(.90,.975,dot(R,normalize(vec3(-.45,.45,-.78)))) + vec3(.75,.85,1.05)*smoothstep(.70,.88,dot(R,normalize(vec3(.5,.55,.8)))) + vec3(.55,.24,.16)*smoothstep(.16,.0,abs(R.y-.05)) + vec3(.16,.20,.30)*smoothstep(.0,.5,R.y);
+  vec3 e = vec3(2.4,.85,.60)*smoothstep(.90,.975,dot(R,normalize(vec3(-.45,.45,-.78)))) + vec3(.75,.85,1.05)*smoothstep(.70,.88,dot(R,normalize(vec3(.5,.55,.8)))) + vec3(.34,.25,.24)*smoothstep(.16,.0,abs(R.y-.05)) + vec3(.26,.31,.42)*smoothstep(-.1,.5,R.y);
   outgoingLight += e*diffuseColor.rgb*gM*uRefl*mix(.35,1.,sh); outgoingLight = mix(outgoingLight, uEl*(.75+.5*nz(vR*vec3(60.,60.,14.))), uElA*${k}); }`;
 const PARS = 'uniform vec3 uEl; uniform float uElA,uRefl;';
 const steelMat = (o, uni, rot) => surf({ rough: .2, metal: 1, ...o }, 'steel' + !!rot, { ...BL, uni, pars: PARS,
@@ -38,11 +38,19 @@ const steelMat = (o, uni, rot) => surf({ rough: .2, metal: 1, ...o }, 'steel' + 
     float zz = z-.12; if(id<6.5&&id>.5&&zz>0.&&zz<.055){ float w=abs(fract((zz-.008)/.0127)-.5)*2., yy=abs(fr-.56); float on = max(max(line(zz-.002,.0014),line(zz-.053,.0012)), (zz>.008&&zz<.046) ? 1.-st(.8,yy/.2+(1.-w)) : 0.); c = mix(c, vec3(.52,.34,.12)*${rot ? '.35' : '(.6+.6*m)'}, on*step(.25,m)); gR = mix(gR,.38,on); }`,
   out: REFL('(vF.z<.5?.8:vF.z>1.5&&vF.z<3.5?.25:.5)') });
 const brassMat = (o, uni, old) => surf({ rough: .38, metal: 1, ...o }, 'brass' + !!old, { ...POS, uni, pars: PARS,
-  hgt: 'return .0009*nz(p*85.) + .00022*nz(p*420.)*ft(.003);', code: `float n = nz(vR*70.), m = nz(vR*260.), pt = smoothstep(${old ? '.30,.55' : '.48,.72'}, n*.65+m*.35); c *= mix(.80,1.12,m); c = mix(c, vec3(.060,.050,.034), pt*.85); gM = mix(1.,.25,pt); gR = mix(.30,.78,pt)+m*.12;`, out: REFL('.10') });
+  hgt: 'return .0009*nz(p*85.) + .00022*nz(p*420.)*ft(.003);', code: `float n = nz(vR*70.), m = mix(.5,nz(vR*260.),ft(.004)), pt = smoothstep(${old ? '.30,.55' : '.48,.72'}, n*.65+m*.35); c *= mix(.80,1.12,m); c = mix(c, vec3(.060,.050,.034), pt*.85); gM = mix(1.,.25,pt); gR = mix(.30,.78,pt)+m*.12;`, out: REFL('.10') });
 
-// flat coloured hull around the blade with a ragged, crawling edge
+// soft smoke and embers: camera-facing sprites with a rolling noise density
+function smoke(n) {
+  const g = new THREE.InstancedBufferGeometry(), c = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3), d = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('ct', c); g.setAttribute('dt', d); g.instanceCount = n; // dt = size, alpha, seed, ember
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, premultipliedAlpha: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexShader: 'attribute vec3 ct; attribute vec4 dt; varying vec2 q; varying vec4 vD; void main(){ q=position.xy; vD=dt; vec4 mv=modelViewMatrix*vec4(ct,1.); mv.xy+=q*dt.x; mv.z+=dt.x*.4; gl_Position=projectionMatrix*mv; }',
+    fragmentShader: `varying vec2 q; varying vec4 vD; ${GN} void main(){ float r=length(q); if(vD.w>.5){ float e=pow(max(0.,1.-r),2.2)*(.5+.8*vn(q*2.5+vD.z*9.))*vD.y; gl_FragColor=vec4(vec3(2.4,.30,.08)*e,e*.3); return; }
+      vec2 w=q*1.6+vD.z*17.; w+=1.3*vec2(vn(w*1.3),vn(w*1.3+7.)); float n=vn(w)*.6+vn(w*2.3)*.28+vn(w*5.1)*.12; float a=smoothstep(1.,.25,r+(.5-n)*1.1)*smoothstep(.22,.62,n)*vD.y; gl_FragColor=vec4(mix(vec3(.012,.010,.014),vec3(.075,.060,.068),smoothstep(.4,.8,n)*(.5+.5*q.y))*a,a); }` }));
+  m.frustumCulled = false; m.renderOrder = 4; return { mesh: m, set(i, p, s, a, seed, em = 0) { c.setXYZ(i, p.x, p.y, p.z); d.setXYZW(i, s, a, seed, em); }, done() { c.needsUpdate = d.needsUpdate = true; } };
+}
+// glowing hull around the blade with a ragged, crawling edge
 function halo(g, color, uT, px, bias, freq) {
-  const m = new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { px, col: { value: color }, res: U.res, t: uT, bias: { value: bias }, fr: freq }, vertexShader: `attribute vec3 onormal; uniform float px,t,bias; uniform vec2 res,fr;\n${GN}void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*onormal); gl_Position=projectionMatrix*mv; float k=clamp(projectionMatrix[1][1]/max(.05,-mv.z)/.7,.3,1.7); float w=.45+1.1*pow(vn(vec2(position.z*fr.x-t*fr.y,sign(position.y)*3.+bias*9e3)),1.6); gl_Position.xy+=normalize(n.xy+1e-5)*min(1.,length(n.xy)*1.6)*px*w*k*2./1920.*vec2(res.y/res.x,1.)*gl_Position.w; gl_Position.z+=bias*gl_Position.w; }`, fragmentShader: 'uniform vec3 col; void main(){ gl_FragColor=vec4(col,1.); }' });
+  const m = new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { px, col: { value: color }, res: U.res, t: uT, bias: { value: bias }, fr: freq }, vertexShader: `attribute vec3 onormal; uniform float px,t,bias; uniform vec2 res,fr;\n${GN}void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*onormal); gl_Position=projectionMatrix*mv; float k=clamp(projectionMatrix[1][1]/max(.05,-mv.z)/.7,.3,1.7); float w=.45+1.1*pow(vn(vec2(position.z*fr.x-t*fr.y,sign(position.y)*3.+bias*9e3)),1.6); gl_Position.xy+=normalize(n.xy+1e-5)*min(1.,length(n.xy)*1.6)*px*w*k*2./1920.*vec2(res.y/res.x,1.)*gl_Position.w; gl_Position.z+=bias*gl_Position.w; }`, fragmentShader: 'uniform vec3 col; void main(){ gl_FragColor=vec4(col*.6,1.); }' });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; return o;
 }
 const EL = { water: { tint: C('#7fd8ff', 1.05), a: C('#0d49c9'), b: C('#58c9ff', 1.15), fr: [22, 9], px: [15, 7] }, lightning: { tint: C('#cdb4ff', 1.02), a: C('#5a18f0', .95), b: C('#a06bff', 1.05), fr: [60, 60], px: [13, 6] }, fire: { tint: C('#ffc24a', 1.5), a: C('#e2300a', 1.05), b: C('#ffa126', 1.4), fr: [26, 13], px: [20, 9] } };
@@ -76,8 +84,7 @@ export function buildSword(kind = 'veer') {
   mesh(merge(hilt), brass, 0, root);
 
   // broken blade: red ember core and curling black smoke in every gap
-  let core, curl, puffs; const cl = [];
-  if (K) { core = new Tubes(gaps.length * 2, 6, 4, [{ px: 2.4, color: C('#c4081c', 1.2) }, { color: C('#ff4a3a', 1.7), lit: C('#ffb09a', 2), front: 1 }]); puffs = new Puffs(gaps.length * 4, [C('#4a0a18'), C('#0f0a16'), C('#241a30')], 2.6, 4); root.add(puffs.group); curl = new Tubes(gaps.length * 5, 22, 7, [{ px: 4.2, color: C('#0b0714') }, { px: 2, color: C('#d3142a', 1.05) }, { color: '#08050d', lit: '#2b1f38', front: 1 }]); root.add(core.group, curl.group); gaps.forEach((z, g) => { for (let i = 0; i < 5; i++) cl.push({ z, g, a: i / 5 * PI2 + r(), s: r() < .5 ? 1 : -1, R: .02 + r() * .014, w: .005 + r() * .003, tr: i > 1, sp: 1.6 + r() * 1.6, l: r() }); }); }
+  const NS = 8, sm = K ? smoke(gaps.length * NS) : null; if (sm) root.add(sm.mesh);
   // elements
   const E = {}, fxG = new THREE.Group(); root.add(fxG); let el = null, amt = 0, T = 0; const axis = z => { const a = profile(z, L); return (a.top + a.bot) / 2; };
   const make = {
@@ -93,11 +100,9 @@ export function buildSword(kind = 'veer') {
 
   function update(t = T) {
     T = t; uT.value = t;
-    if (K) { gaps.forEach((z, g) => { for (let s = 0; s < 2; s++) { const q = rng(g * 7 + s * 3 + Math.floor(t * 12 + 1e-4) * 31 + 2), p = [], w = []; for (let j = 0; j < 6; j++) { const u = j / 5; p.push(V((q() - .5) * .005, axis(z) + (s ? .006 : -.007) + (q() - .5) * .012, z + (u - .5) * .062)); w.push(j % 5 ? .0032 + q() * .002 : 0); } core.set(g * 2 + s, p, w); } }); core.done();
-      gaps.forEach((z, g) => { for (let i = 0; i < 4; i++) { const h = i * .25 + g * .137, f = (h + t * .8) % 1, a = g * 2.1 + i * 1.7; puffs.set(g * 4 + i, V(Math.sin(a) * .006, axis(z) - .012 + f * .085, z + Math.cos(a) * .01 - f * f * .05), (.0105 + .010 * Math.sin(Math.PI * Math.min(1, f * 1.4))) * Math.min(1, f * 7), a, clamp((f - .35) / .65), a * 3); } }); puffs.done();
-      cl.forEach((c, i) => { const p = [], w = [], f = (c.l + t * .6) % 1, y0 = axis(c.z); for (let j = 0; j < 22; j++) { const s = j / 21;
-        if (c.tr) { const R = .017 + c.R * .5, an = -1.2 + s * 5.6, q = R * (1 - s * .72), g = .5 + .5 * f; p.push(V(Math.sin(c.a) * .012 * s, y0 + g * (s * .055 + R * .9 + Math.sin(an) * q), c.z - f * s * .04 + c.s * g * (Math.cos(an) * q - R * .3))); w.push(j % 21 ? c.w * 1.15 * Math.pow(1 - s, .6) * Math.sqrt(Math.min(1, s * 5)) * Math.sin(Math.PI * f) : 0); } // wisp that rises and rolls up into a curl
-        else { const an = c.a + c.s * (s * 5 + t * c.sp), R = c.R * .85; p.push(V(Math.cos(an) * R * .62, y0 + Math.sin(an) * R, c.z + (s - .5) * .045)); w.push(j % 21 ? c.w * Math.pow(Math.sin(Math.PI * s), .8) : 0); } } curl.set(i, p, w); }); curl.done(); }
+    if (K) { gaps.forEach((z, g) => { const y = axis(z), fl = .8 + .2 * Math.sin(t * 9 + g * 2.3) * Math.sin(t * 5.3 + g);
+      for (let i = 0; i < NS - 1; i++) { const f = (i / (NS - 1) + g * .137 + t * .55) % 1, a = g * 2.1 + i * 2.4; sm.set(g * NS + i, V(Math.sin(a) * .010 + Math.sin(f * 5 + a) * .010 * f, y - .006 + f * .085, z + Math.cos(a) * .012 - f * f * .055), .017 + .034 * f, .92 * Math.min(1, f * 6) * (1 - f) ** 1.1, (g * 7 + i) * .173 % 1); }
+      sm.set(g * NS + NS - 1, V(0, y, z), .030, fl, g * .31, 1); }); sm.done(); }
     if (el && amt > .01) need(el).up(t, amt);
   }
   function setElement(name, amount = 1, t = T) {

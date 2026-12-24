@@ -52,7 +52,9 @@ function kurtaF(X, y, z) {
   const x = abs(X), s = armS(x, y), u = armU(x, y); let tr = trunk(x, y, z); if (y > 1.0) tr = sm(tr, ell(x, y - 1.15, z - .002, .148, .24, .114), .07 * smooth(1.0, 1.06, y) + .001); // hangs from the chest instead of clinging to every muscle
   let ar = armF(s, u, z); if (s > -.05) ar = sm(ar, cap(s, u, z, .03, -.002, 0, .215, -.006, 0, .056, .062), .03); let d = sm(tr, ar, .055); if (y > 1.33) d = sm(d, neckF(x, y, z), .03); d -= .0078;
   if (y < 1.13 && x < .2) { const k = smooth(1.13, .99, y); d -= k * (.0040 * sin(y * 118 + 2.4 * sin(X * 13 + 1) + z * 14) + .0028 * sin(y * 61 - X * 31 + 2 * sin(z * 17))); } // bunched over the belt
-  if (y > 1.1 && x < .26 && x > .08) { const a = x - .185, b = y - 1.235, r = sqrt(a * a + b * b), t = atan2(b, a), k = smooth(.15, .06, r) * smooth(.012, .04, r); d -= k * .0042 * sin(t * 8 + (z > 0 ? 0 : 1.4) + (X > 0 ? .7 : 0)); } // pull lines from the armpit
+  if (y > 1.0 && y < 1.3 && x < .2) { const k = smooth(1.0, 1.08, y) * smooth(1.3, 1.2, y) * smooth(.2, .14, x), a = y * 38 + X * 26 * (z > 0 ? 1 : -1) + 1.8 * sin(X * 21 + y * 9); d -= k * .0048 * (sin(a) + .5 * sin(a * .47 + X * 31)); } // slack drapes across the belly
+  d -= .011 * smooth(.985, 1.012, y) * smooth(1.075, 1.03, y) * smooth(.2, .15, x); // spills over the belt
+  if (y > 1.1 && x < .26 && x > .08) { const a = x - .185, b = y - 1.235, r = sqrt(a * a + b * b), t = atan2(b, a), k = smooth(.15, .06, r) * smooth(.012, .04, r); d -= k * .0056 * sin(t * 8 + (z > 0 ? 0 : 1.4) + (X > 0 ? .7 : 0)); } // pull lines from the armpit
   if (s > .04 && s < .24) d -= .0038 * smooth(.05, .12, s) * sin(s * 88 + 2.2 * sin(atan2(z, u) * 2 + X * 3)); // sleeve
   return d;
 }
@@ -196,7 +198,7 @@ export function surf(o, key, { hgt = 'return 0.;', code = '', cut = false, spec 
 }
 export const SKIN = { color: '#d8ae90', shade: '#d6b2ba', muscle: '#b47a5a' }; // fair, warm, never near white; the head should use the same colour
 const ARMC = `float X=abs(p.x), s=(X-${SX})*${S40.toFixed(5)}-(p.y-${SY})*${C40.toFixed(5)}, u=(X-${SX})*${C40.toFixed(5)}+(p.y-${SY})*${S40.toFixed(5)};`;
-const DIRT = rgb('#4a3b2d'), INDIGO = rgb('#5b6478');
+const DIRT = rgb('#4a3b2d'), INDIGO = rgb('#7d8492');
 const CUTS = [['>', .205, .012, .240, .022], ['>', .222, -.004, .246, .003], ['<', .236, -.018, .268, .004], ['<', .188, .02, .204, .034]]; // small cuts on the upper arms: side, along / across the arm
 const VEIN = 'abs(nz(vec3(s*17.+3.,u*52.,p.z*52.)*step(.5,p.y)+p*vec3(48.,15.,48.)*step(p.y,.5))-.5)';
 const MATS = () => ({
@@ -209,13 +211,13 @@ const MATS = () => ({
       float d = smoothstep(.50,.86, nz(p*11.+7.)*.62+m*.30+cav*.22+low*.42+smoothstep(.45,.6,X)*.10); c = mix(c, c*vec3(.50,.42,.35)+vec3(.010,.007,.005), d*.72);
       ${CUTS.map(([a, s0, u0, s1, u1]) => `if (p.x ${a} 0. && p.z > 0. && X > .3) { float e = seg(vec2(s,u), vec2(${s0},${u0}), vec2(${s1},${u1}))+(nz(p*300.)-.5)*.0012; c = mix(c, c*vec3(.95,.55,.50), smoothstep(.007,.001,e)*.7); c = mix(c, vec3(.13,.012,.010), smoothstep(.0014,.0004,e)*.9); }`).join(' ')}
       float sw = smoothstep(.42,.72, nz(p*vec3(26.,13.,26.)+2.))*(1.-d); gR = mix(.62, .40, sw) + (m-.5)*.10 + d*.18; c = mix(c, vec3(.52,.30,.24), vF.w*.6); gR = mix(gR, .32, vF.w); gS *= 1.-cav*.6;` }),
-  kurta: surf({ color: '#30384c', shade: '#b4b2cc', rough: .93, rim: .4, side: THREE.DoubleSide }, 'kurta', { cut: true, spec: .35, trans: .05,
+  kurta: surf({ color: '#3d4457', shade: '#b4b2cc', rough: .93, rim: .4, side: THREE.DoubleSide }, 'kurta', { cut: true, spec: .35, trans: .05,
     hgt: `${ARMC} float arm = smoothstep(.02,.07,s)*step(.2,X), low = smoothstep(1.17,1.03,p.y), sg = sign(p.x); vec2 a = vec2(X-.185, p.y-1.255); float r = length(a), t = atan(a.y,-a.x);
       float h = mix(.0115*fd(vec3(p.x*8.+p.y*9.*sg, p.y*7., p.z*11.)), .0095*fd(vec3(p.x*11., p.y*34.+X*16., p.z*11.)), low); h = mix(h, .0090*fd(vec3(t*2.6+sg, r*7., p.z*7.)), smoothstep(.17,.07,r)*smoothstep(.0,.05,r)*.8);
       h = mix(h, .0085*fd(vec3(s*27.+u*9.*sg, u*13., p.z*13.)), arm); vec2 w = mix(vec2(atan(p.x,p.z)*.15, p.y), vec2(atan(p.z,u)*.06, s), arm);
       return h + .0011*nz(p*vec3(60.,95.,60.)) + .00034*wv(w,.0032) + .00035*nz(vec3(w.x*70.,w.y*520.,1.))*ft(.004);`,
     code: `vec3 p = vR; ${ARMC} float cr = smoothstep(.0028,.0098,H0), n = nz(p*7.), n1 = nz(p*24.+3.), n2 = nz(p*90.), cav = smoothstep(.0,.55,vF.y); vec3 fad = ${INDIGO};
-      c *= mix(.62, 1.30, n*.55+n1*.45); c = mix(c, fad*.62, smoothstep(.35,.95, cr*.62+n1*.42)*.62); c *= mix(.78, 1., cr); c *= mix(1.,.42,cav*.8); // uneven dye, rubbed pale on the crests
+      c *= mix(.55, 1.40, n*.55+n1*.45); c = mix(c, fad*.62, smoothstep(.35,.95, cr*.62+n1*.42)*.62); c *= mix(.62, 1.05, cr); c *= mix(1.,.42,cav*.8); // uneven dye, rubbed pale on the crests
       float slub = nz(vec3(p.x*34.,p.y*430.,p.z*34.)); c *= mix(1., .80+.42*slub, ft(.005)); c *= mix(1., .72+.5*wv(vec2(atan(p.x,p.z)*.15,p.y),.0032), .6);
       float wet = smoothstep(.55,.85, nz(p*13.+9.)*.5 + smoothstep(.12,.0,X)*smoothstep(1.02,1.2,p.y)*.35 + smoothstep(.09,.03,length(vec2(X-.185,p.y-1.24)))*.5); c *= mix(1.,.58,wet); gR = mix(.95,.74,wet); gS = mix(.30,.7,wet); // sweat
       float d = smoothstep(.50,.82, nz(p*9.+21.)*.55+n2*.22+smoothstep(1.12,.95,p.y)*.30); c = mix(c, ${DIRT}*.75, d*.55);
@@ -223,7 +225,7 @@ const MATS = () => ({
       for (int i=0;i<2;i++) { float b, ang, on = 1.; if (i==0) { b = vF.z; ang = p.y; } else { b = s-.112; ang = atan(p.z,u)*.062; on = step(.205, X); }
         vec3 q = mix(c, c*.55, st(0.,b)*(1.-st(.021,b))); float g = max(line(b-.004,.0011), line(b-.0175,.0010)); g = max(g, (1.-st(.0030, abs(b-.0108)+abs(fract(ang/.0125)-.5)*.0095))*st(.004,b)); q = mix(q, gold*(.6+.7*n2), g*(1.-worn*.75)); c = mix(c, q, on); }
       c = mix(c, fad*.75, (1.-smoothstep(.0,.007,cv))*.65);` }),
-  panel: surf({ color: '#30384c', shade: '#b4b2cc', rough: .93, rim: .3, side: THREE.DoubleSide }, 'panel', { cut: true, spec: .35, trans: .22,
+  panel: surf({ color: '#3d4457', shade: '#b4b2cc', rough: .93, rim: .3, side: THREE.DoubleSide }, 'panel', { cut: true, spec: .35, trans: .22,
     hgt: `return -.0035*smoothstep(0.,1.,f.y) + .0080*fd(vec3(p.x*15., p.y*4., p.z*15.)) + .0010*nz(p*vec3(80.,50.,80.)) + .00034*wv(vec2(p.x+p.z,p.y),.0032);`,
     code: `vec3 p = vR; float n = nz(p*8.+5.), n1 = nz(p*26.), n2 = nz(p*95.), low = smoothstep(.80,.60,p.y); vec3 fad = ${INDIGO}; c *= mix(.62,1.30,n*.5+n1*.5); c = mix(c, fad*.6, smoothstep(.4,.95,(1.-vF.y)*.35+n1*.5)*.42); c *= mix(1.,.50,smoothstep(.25,1.1,vF.y)*.8);
       c *= mix(1., .80+.42*nz(vec3(p.x*34.,p.y*430.,p.z*34.)), ft(.005)); float b = vF.z, worn = smoothstep(.28,.60,n1*.6+n2*.5); vec3 gold = ${rgb('#7d6238')}; c = mix(c, c*.55, 1.-st(.026,b)); float g = max(line(b-.0045,.0011), line(b-.0215,.0010)); g = max(g, 1.-st(.0036, abs(b-.0130)+abs(fract(vF.w/.0145)-.5)*.011)); c = mix(c, gold*(.6+.7*n2), g*(1.-worn*.75));
@@ -237,8 +239,8 @@ const MATS = () => ({
       float b = vF.z, worn = smoothstep(.35,.7,n1*.6+n2*.45); c = mix(c, ${rgb('#6b2a1c')}*(.7+.6*n2), line(b,.0046)*(1.-worn*.45)); c = mix(c, ${rgb('#80642f')}, line(abs(b)-.0068,.0010)*(1.-worn*.7)); c *= 1.-.45*smoothstep(.012,.0,-(b+.0075))*step(b,-.0075);
       float d = smoothstep(.40,.86, nz(p*9.+13.)*.50+n2*.20+low*.42); c = mix(c, c*vec3(.44,.37,.30)+vec3(.006,.004,.003), d*.85);
       float k = p.y-.207; c = mix(c, ${rgb('#4a2018')}*(.6+.8*n2), line(k,.0115)); c *= 1.-.5*smoothstep(.007,.0,abs(abs(k)-.0125)); gR = .94;` }),
-  fan: surf({ color: '#c4baa4', shade: '#b9b0c4', rough: .92, rim: .35, side: THREE.DoubleSide }, 'fan', { cut: true, spec: .35, trans: .25, hgt: 'return -.0030*f.y + .0035*fd(vec3(p.x*30.,p.y*5.,1.)) + .0009*nz(p*vec3(85.,40.,85.)) + .00032*wv(p.xy,.0028);',
-    code: `vec3 p = vR; float n = nz(p*8.), n1 = nz(p*27.), n2 = nz(p*100.); c *= mix(vec3(.80,.77,.72), vec3(1.10,1.08,1.05), n*.5+n1*.5); c *= mix(vec3(1.), vec3(.40,.34,.31), smoothstep(.2,1.,vF.y)*.85); c = mix(c, ${rgb('#6b2a1c')}*(.7+.6*n2), line(vF.z,.0062)*.85); c = mix(c, ${rgb('#80642f')}, line(abs(vF.z)-.0085,.0009)*.6); c = mix(c, c*vec3(.44,.37,.30), smoothstep(.45,.85,n*.5+n2*.2+smoothstep(.75,.5,p.y)*.3)*.7); gR = .94;` }),
+  fan: surf({ color: '#c4baa4', shade: '#b9b0c4', rough: .92, rim: .35, side: THREE.DoubleSide }, 'fan', { cut: true, spec: .3, trans: .10, hgt: 'return -.0050*f.y + .0055*fd(vec3(p.x*34.,p.y*6.,1.)) + .0009*nz(p*vec3(85.,40.,85.)) + .00032*wv(p.xy,.0028);',
+    code: `vec3 p = vR; float n = nz(p*8.), n1 = nz(p*27.), n2 = nz(p*100.); c *= mix(vec3(.80,.77,.72), vec3(1.10,1.08,1.05), n*.5+n1*.5); c *= mix(vec3(1.), vec3(.40,.34,.31), smoothstep(.1,.95,vF.y)*.95); c = mix(c, ${rgb('#6b2a1c')}*(.7+.6*n2), line(vF.z,.0062)*.85); c = mix(c, ${rgb('#80642f')}, line(abs(vF.z)-.0085,.0009)*.6); c = mix(c, c*vec3(.44,.37,.30), smoothstep(.45,.85,n*.5+n2*.2+smoothstep(.75,.5,p.y)*.3)*.7); gR = .94;` }),
   wrap: surf({ color: '#9b8c70', shade: '#b0a6bc', rough: .93, rim: .35, side: THREE.DoubleSide }, 'wrap', { cut: true, spec: .35,
     hgt: `${ARMC} float g=s-${UP}, a=atan(p.z,u), q=fract(g/.0265+a/6.2831853*sign(p.x)+40.); return .0016*smoothstep(0.,.07,q)*(1.-.5*q) + .0016*fd(vec3(g*95.+a*.8,a*2.6,sign(p.x)*3.)) + .0004*wv(vec2(a*.042,g),.0021) + .0005*nz(p*230.)*ft(.005);`,
     code: `vec3 p = vR; ${ARMC} float g=s-${UP}, a=atan(p.z,u), q=fract(g/.0265+a/6.2831853*sign(p.x)+40.), n = nz(p*30.), n2 = nz(p*110.); c *= mix(.72,1.12,n*.6+n2*.4); c *= mix(.34,1.,smoothstep(0.,.10,q))*mix(.80,1.,smoothstep(1.,.80,q)); c *= mix(1.,.5,smoothstep(.05,.6,vF.y)*.7); c *= mix(1.,.62+.7*wv(vec2(a*.042,g),.0021),.7);
@@ -246,7 +248,7 @@ const MATS = () => ({
   belt: surf({ color: '#4b271c', shade: '#b0a0b8', rough: .92, rim: .35, side: THREE.DoubleSide }, 'belt', { spec: .35, trans: .10,
     hgt: `return -.0030*f.y + .0034*fd(vec3(p.x*8.,p.y*62.,p.z*8.)) + .0004*wv(vec2(p.x+p.z,p.y),.0030) + .0006*nz(p*150.)*ft(.007);`,
     code: `vec3 p = vR; float n = nz(p*28.), n2 = nz(p*105.); c *= mix(.55,1.35,n*.6+n2*.4); c *= mix(1.,.45,smoothstep(.1,.8,vF.y)); c *= .72+.4*smoothstep(.0,.003,H0+.0006); c = mix(c, ${rgb('#7d6238')}, line(vF.z,.0013)*.55*step(.45,n2)); c = mix(c, ${DIRT}*.8, smoothstep(.5,.8,nz(p*16.+3.)*.75+n2*.2)*.5); gR = .94;` }),
-  scarf: surf({ color: '#805040', shade: '#b8a6b4', rough: .96, rim: .45, side: THREE.DoubleSide }, 'scarf', { cut: true, spec: .22, trans: .30,
+  scarf: surf({ color: '#875a48', shade: '#b8a6b4', rough: .96, rim: .45, side: THREE.DoubleSide }, 'scarf', { cut: true, spec: .22, trans: .30,
     hgt: `float lo = step(20.,f.w), loop = step(5.,f.w), a = atan(p.x,p.z+.012), th = f.w-10.-20.*lo; vec2 w = mix(vec2(p.x,p.y), vec2(a*.10, th*.022), loop);
       float h = mix(.0040*fd(vec3(p.x*30.,p.y*7.,1.)), .0095*fd(vec3(p.x*11.+lo*7., p.y*30., p.z*11.)), loop); return h - .0075*(1.-loop)*f.y + .00055*wv(w,.0036) + .0009*nz(p*260.)*ft(.0045) + .0008*nz(p*90.);`,
     code: `vec3 p = vR; float lo = step(20.,vF.w), loop = step(5.,vF.w), a = atan(p.x,p.z+.012), th = vF.w-10.-20.*lo; vec2 w = mix(vec2(p.x,p.y), vec2(a*.10, th*.022), loop); float cr = smoothstep(.0020,.0092,H0), n = nz(p*12.), n1 = nz(p*40.), n2 = nz(p*240.);

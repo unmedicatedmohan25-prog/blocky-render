@@ -4,7 +4,7 @@
 import { THREE, V, clamp, lerp, smooth, rng, smoothNormals } from './core.js';
 import { surf } from './body_veer.js';
 const PI = Math.PI, TAU = PI * 2, Q = () => new THREE.Quaternion(), M4 = () => new THREE.Matrix4();
-const COL = { skin: '#86807a', skinD: '#544d4a', vein: '#3a3038', black: '#2b2627', kurta: '#262b3b', kurtaD: '#11121a', rot: '#0f0d0d', band: '#14141c', stitch: '#5f4d31', dhoti: '#6d6456', dhotiD: '#352f2a', scarf: '#5f3021', scarfD: '#2c1510', belt: '#402619', wrap: '#776d5c' };
+const COL = { skin: '#7c8080', skinD: '#4b4d50', vein: '#33303a', black: '#292a2e', kurta: '#343b4c', kurtaD: '#161922', rot: '#101114', band: '#181a22', stitch: '#59503a', dhoti: '#77736a', dhotiD: '#3a3836', scarf: '#6a3a2c', scarfD: '#331a15', belt: '#463028', wrap: '#7c766a' };
 
 // ---------- small maths ----------
 function curve(keys) { // monotone cubic through [x, y] keys, x ascending
@@ -24,7 +24,7 @@ const basis = (y, z) => { y = y.clone().normalize(); const x = V().crossVectors(
 
 // ---------- texture painting ----------
 const tex = (w, h, draw, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.userData = { c }; return t; };
-const brush = (g, pts, w, col, a = 1) => { g.save(); g.filter = `blur(${(w * .55).toFixed(1)}px)`; stroke(g, pts, w * 1.5, col, a * .5); g.restore(); }; // soft stain
+const brush = (g, pts, w, col, a = 1) => { for (const k of [2.6, 2, 1.45, .95]) stroke(g, pts, w * k, col, a * .15); }; // soft stain
 function stroke(g, pts, w, col, a = 1) { // tapered thread through points
   const n = 10, last = pts.length - 1, P = k => { const f = clamp(k) * last, i = Math.min(last - 1, Math.floor(f)), s = f - i, p = pts[Math.max(0, i - 1)], q = pts[i], r = pts[i + 1], u = pts[Math.min(last, i + 2)]; return [0, 1].map(c => .5 * (2 * q[c] + (r[c] - p[c]) * s + (2 * p[c] - 5 * q[c] + 4 * r[c] - u[c]) * s * s + (3 * q[c] - p[c] - 3 * r[c] + u[c]) * s * s * s)); };
   const m = n * last, L = [], R = [];
@@ -39,17 +39,17 @@ function rag(pts, r, j, n = 5) { const o = []; pts.forEach((p, i) => { const q =
 function path(g, P, close = true) { g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (close) g.closePath(); }
 const erase = (g, P) => { g.save(); path(g, P); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 1; g.fillStyle = '#000'; g.fill(); g.restore(); };
 function hole(g, r, pts, j = 14, k = 1) { // burnt-edged tear with threads
-  const P = rag(pts, r, j), c = [0, 1].map(i => pts.reduce((a, q) => a + q[i] / pts.length, 0)); g.save(); g.lineJoin = 'round'; path(g, P); g.filter = `blur(${7 * k}px)`; g.strokeStyle = COL.rot; g.globalAlpha = .55; g.lineWidth = 22 * k; g.stroke(); g.restore(); erase(g, P);
+  const P = rag(pts, r, j), c = [0, 1].map(i => pts.reduce((a, q) => a + q[i] / pts.length, 0)); g.save(); g.lineJoin = 'round'; path(g, P); g.strokeStyle = COL.rot; g.globalAlpha = .2; for (const q of [34, 24, 14, 6]) { g.lineWidth = q * k; g.stroke(); } g.restore(); erase(g, P);
   for (let i = 0; i < P.length; i += 4) { const p = P[i], f = .3 + r() * .25; stroke(g, [p, [lerp(p[0], c[0], .22), lerp(p[1], c[1], .22) + 10], [lerp(p[0], c[0], f), lerp(p[1], c[1], f) + 24]], 3 * k, COL.kurtaD); }
 }
-function hem(g, w, h, r, y0, y1, step = 24, lw = 20) { const e = [[-20, h + 20]]; for (let x = -20; x < w + 40; x += step) e.push([x, lerp(y0, y1, r())]); e.push([w + 40, h + 20]); g.save(); path(g, e); g.filter = 'blur(8px)'; g.globalAlpha = .7; g.strokeStyle = COL.rot; g.lineWidth = lw; g.stroke(); g.restore(); erase(g, e); }
+function hem(g, w, h, r, y0, y1, step = 24, lw = 20) { const e = [[-20, h + 20]]; for (let x = -20; x < w + 40; x += step) e.push([x, lerp(y0, y1, r())]); e.push([w + 40, h + 20]); g.save(); path(g, e); g.globalAlpha = .22; g.strokeStyle = COL.rot; for (const q of [2, 1.4, .9, .4]) { g.lineWidth = lw * q; g.stroke(); } g.restore(); erase(g, e); }
 function border(g, P, w) { g.save(); g.lineJoin = 'round'; path(g, P, false); for (const [c, k] of [[COL.rot, 1.4], [COL.stitch, 1.12], [COL.band, .84]]) { g.strokeStyle = c; g.lineWidth = w * k; g.stroke(); } g.strokeStyle = COL.stitch; g.lineWidth = w * .34; g.setLineDash([w * .3, w * .42]); g.stroke(); g.restore(); }
 function fade(g, w, h, y0, y1, rgb, a) { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(1, `rgba(${rgb},${a})`); g.fillStyle = gr; g.fillRect(0, Math.min(y0, y1), w, h * 2); }
 function cloth(g, w, h, r, base, dark, folds) {
   g.fillStyle = base; g.fillRect(0, 0, w, h); blots(g, w, h, r, 26, dark, .4, 1.5);
   for (let i = 0; i < folds; i++) { const x = r() * w, y = r() * h * .7, l = h * (.2 + r() * .35), d = (r() - .5) * w * .05; brush(g, [[x, y], [x + d, y + l * .5], [x + d * .4, y + l]], 5 + r() * 12, dark, .75); }
 }
-const RIB = '46,40,40', ROT = '15,13,13';
+const RIB = '42,42,46', ROT = '16,17,21';
 const texSkinTorso = () => tex(1024, 1024, (g, w, h) => { // y 1.77 (top) .. 1.18
   const r = rng(11), Y = y => (1.77 - y) / .59 * h, X = th => (th / TAU + .5) * w; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); blots(g, w, h, r, 30, COL.skinD, .28, 1.4);
   for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { const p = []; for (let a = .28; a < 2; a += .28) p.push([X(s * a), Y(1.286 + k * .027 - .03 * Math.sin(a * .9) - .0135)]); brush(g, p, 17, COL.skinD, .95); }
@@ -71,17 +71,17 @@ const texArm = () => tex(512, 2048, (g, w, h) => { // arm-local y 0 .. -.768, u 
 });
 const texLeg = () => tex(512, 1024, (g, w, h) => {
   const r = rng(31); g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); blots(g, w, h, r, 22, COL.skinD, .35, 1.8); for (const u of [.42, .58]) brush(g, [[w * u, h * .5], [w * u, h * .7], [w * (.5 + (u - .5) * .6), h * .95]], 12, COL.skinD, .9);
-  brush(g, [[w * .4, h * .3], [w * .5, h * .36], [w * .6, h * .3]], 14, COL.skinD, .9); for (const u of [.3, .56, .72]) vein(g, r, w * u, h * .6, 1.55, 260, 6, COL.vein, 1); fade(g, w, h, h * .8, h * .97, '98,91,86', 1);
+  brush(g, [[w * .4, h * .3], [w * .5, h * .36], [w * .6, h * .3]], 14, COL.skinD, .9); for (const u of [.3, .56, .72]) vein(g, r, w * u, h * .6, 1.55, 260, 6, COL.vein, 1); fade(g, w, h, h * .8, h * .97, '92,94,94', 1);
 });
 const texFoot = () => tex(512, 512, (g, w, h) => {
-  const r = rng(37); g.fillStyle = '#625b56'; g.fillRect(0, 0, w, h); fade(g, w, h, h * .4, h, RIB, 1); for (const u of [.4, .455, .51, .56, .61]) brush(g, [[w * .5, h * .25], [w * lerp(.5, u, .6), h * .6], [w * u, h * .97]], 9, '#766e68', .8); for (let i = 0; i < 3; i++) vein(g, r, w * (.4 + i * .1), h * .4, 1.5, 200, 5, COL.vein, 1);
+  const r = rng(37); g.fillStyle = '#5c5e60'; g.fillRect(0, 0, w, h); fade(g, w, h, h * .4, h, RIB, 1); for (const u of [.4, .455, .51, .56, .61]) brush(g, [[w * .5, h * .25], [w * lerp(.5, u, .6), h * .6], [w * u, h * .97]], 9, '#707274', .8); for (let i = 0; i < 3; i++) vein(g, r, w * (.4 + i * .1), h * .4, 1.5, 200, 5, COL.vein, 1);
 });
 const texFinger = () => tex(128, 256, (g, w, h) => { g.fillStyle = COL.black; g.fillRect(0, 0, w, h); for (const y of [.42, .74]) for (let i = -1; i < 2; i++) brush(g, [[w * .55, h * y + i * 8], [w * .75, h * y + i * 8 + 2], [w * .95, h * y + i * 8]], 4, i ? '#5a5350' : '#141019', .9); brush(g, [[w * .75, h * .06], [w * .75, h * .2], [w * .75, h * .37]], 9, '#5a5350', .7); });
 const texKurta = () => tex(1024, 1024, (g, w, h) => { // y 1.635 (top) .. 1.14
   const r = rng(41), Y = y => (1.635 - y) / .495 * h, X = th => (th / TAU + .5) * w, P = a => a.map(p => [X(p[0]), Y(p[1])]); cloth(g, w, h, r, COL.kurta, COL.kurtaD, 26);
   for (const s of [-1, 1]) { for (let i = 0; i < 6; i++) brush(g, P([[s * 1.5, 1.53 - i * .015], [s * (1.1 - i * .05), 1.47 - i * .035], [s * (.5 - i * .06), 1.42 - i * .045]]), 13, COL.kurtaD, .85); for (let i = 0; i < 9; i++) brush(g, P([[s * (.2 + i * .33), 1.17], [s * (.24 + i * .32), 1.23], [s * (.18 + i * .33), 1.29 + r() * .05]]), 14, COL.kurtaD, .9); }
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) brush(g, P([[s * (3.05 - i * .1), 1.55 - i * .05], [s * (2.6 - i * .08), 1.5 - i * .055], [s * (2.1 - i * .05), 1.49 - i * .06]]), 15, COL.kurtaD, .85);
-  fade(g, w, h, Y(1.42), Y(1.15), ROT, .85); blots(g, w, h, r, 26, COL.rot, .7, 1.5); for (let i = 0; i < 16; i++) { const x = r() * w; brush(g, [[x, Y(1.14)], [x + 6, Y(1.2)], [x + (r() - .5) * 40, Y(1.24 + r() * .1)]], 14 + r() * 22, COL.rot, .9); }
+  fade(g, w, h, Y(1.42), Y(1.15), ROT, .4); blots(g, w, h, r, 26, COL.rot, .7, 1.5); for (let i = 0; i < 16; i++) { const x = r() * w; brush(g, [[x, Y(1.14)], [x + 6, Y(1.2)], [x + (r() - .5) * 40, Y(1.24 + r() * .1)]], 14 + r() * 22, COL.rot, .9); }
   for (let i = 0; i < 3; i++) for (const e of [0, w]) { const x = e + (i - 1) * 4, y = Y(1.245 + i * .03), d = i === 1 ? 24 : 18; g.save(); g.globalAlpha = .9; path(g, [[x, y - d * 1.5], [x + d, y], [x, y + d * 1.5], [x - d, y]]); g.strokeStyle = COL.stitch; g.lineWidth = 7; g.stroke(); g.restore(); }
   const neck = P([[-3.3, 1.607], [-1.5, 1.607], [-.72, 1.6], [-.4, 1.52], [-.1, 1.405], [0, 1.385], [.1, 1.405], [.4, 1.52], [.72, 1.6], [1.5, 1.607], [3.3, 1.607]]); border(g, neck, 30); erase(g, [[-40, -40], ...neck, [w + 40, -40]]);
   hole(g, r, P([[.32, 1.53], [.62, 1.545], [.55, 1.47], [.22, 1.43]]), 16); // torn collar
@@ -93,14 +93,14 @@ const texKurta = () => tex(1024, 1024, (g, w, h) => { // y 1.635 (top) .. 1.14
 const texSleeve = () => tex(1024, 512, (g, w, h) => { const r = rng(43); cloth(g, w, h, r, COL.kurta, COL.kurtaD, 12); for (let i = 0; i < 12; i++) { const x = w * (i + r()) / 12; brush(g, [[x, h * .3], [x + 20, h * .55], [x - 8, h * .85]], 16, COL.kurtaD, .8); } border(g, [[-9, h * .84], [w + 9, h * .84]], 30); blots(g, w, h, r, 10, COL.rot, .6); hem(g, w, h, r, h * .8, h * .985, 22); hole(g, r, [[w * .62, h * .5], [w * .74, h * .46], [w * .8, h * .66], [w * .66, h * .72]], 16); });
 const texSkirt = () => tex(2048, 1024, (g, w, h) => { const r = rng(47), W = 512; for (let k = 0; k < 4; k++) {
   g.save(); g.translate(k * W, 0); g.beginPath(); g.rect(0, 0, W, h); g.clip(); cloth(g, W, h, r, COL.kurta, COL.kurtaD, 6); for (let i = 0; i < 7; i++) { const x = W * (i + .3 + r() * .4) / 7; brush(g, [[x, -40], [x + 6, h * .4], [x + (r() - .5) * 40, h * .95]], 26, COL.kurtaD, .85); }
-  border(g, [[26, -40], [26, h * .84], [W - 26, h * .84], [W - 26, -40]], 34); fade(g, W, h, h * .15, h * .9, ROT, .85); blots(g, W, h, r, 14, COL.rot, .7, 1.6); for (let i = 0; i < 9; i++) { const x = r() * W; brush(g, [[x, h * 1.02], [x + 8, h * .85], [x + (r() - .5) * 40, h * (.45 + r() * .25)]], 20 + r() * 20, COL.rot, .95); }
+  border(g, [[26, -40], [26, h * .84], [W - 26, h * .84], [W - 26, -40]], 34); fade(g, W, h, h * .15, h * .9, ROT, .45); blots(g, W, h, r, 14, COL.rot, .7, 1.6); for (let i = 0; i < 9; i++) { const x = r() * W; brush(g, [[x, h * 1.02], [x + 8, h * .85], [x + (r() - .5) * 40, h * (.45 + r() * .25)]], 20 + r() * 20, COL.rot, .95); }
   const a = [[.3, .55], [.62, .4], [.45, .72], [.7, .6]][k]; hole(g, r, [[W * a[0], h * a[1]], [W * (a[0] + .16), h * (a[1] - .04)], [W * (a[0] + .13), h * (a[1] + .12)], [W * (a[0] + .03), h * (a[1] + .15)]], 16); for (let i = 0; i < 5; i++) { const x = W * (i + .25 + r() * .6) / 5, t = h * (.52 + r() * .34), q = 9 + r() * 20; hole(g, r, [[x, t], [x + q, h + 20], [x - q, h + 20]], 9, .8); } g.restore(); } });
 const texDhoti = () => tex(1024, 2048, (g, w, h) => { // leg-local y .088 .. -.85
   const r = rng(53), Y = y => (.088 - y) / .938 * h; cloth(g, w, h, r, COL.dhoti, COL.dhotiD, 10);
   for (let i = 0; i < 9; i++) { const x = w * (i + r() * .8) / 9, y = .02 - r() * .25, d = (r() - .3) * 150; brush(g, [[x, Y(y)], [x + d * .5, Y(y - .16)], [x + d, Y(y - .3 - r() * .12)]], 12 + r() * 26, COL.dhotiD, .75); } for (let i = 0; i < 22; i++) { const x = w * (i + r() * .8) / 22; brush(g, [[x + 10 * (r() - .5), Y(-.6 - r() * .1)], [x, Y(-.72)], [x, Y(-.785)]], 10 + r() * 14, COL.dhotiD, .9); }
   const edge = [[w * .66, Y(-.02)], [w * .72, Y(-.2)], [w * .8, Y(-.38)], [w * .87, Y(-.55)], [w * .9, Y(-.72)]]; g.save(); g.lineJoin = 'round'; path(g, edge, false); g.strokeStyle = '#4d1d1e'; g.lineWidth = 26; g.stroke(); g.strokeStyle = COL.dhotiD; g.lineWidth = 4; g.stroke(); g.restore();
   for (let i = 0; i < 7; i++) brush(g, [[w * (.3 + r() * .1), Y(-.45 - i * .025)], [w * .5, Y(-.47 - i * .027)], [w * (.62 + r() * .1), Y(-.45 - i * .025)]], 9, COL.dhotiD, .7);
-  blots(g, w, h, r, 30, '#3b3138', .5, 1.5); blots(g, w, h, r, 5, '#4a1f22', .35); fade(g, w, h, Y(-.55), Y(-.85), '26,21,18', .9); hem(g, w, h, r, Y(-.8), Y(-.848), 26, 16);
+  blots(g, w, h, r, 30, '#3b3138', .5, 1.5); blots(g, w, h, r, 5, '#4a1f22', .35); fade(g, w, h, Y(-.55), Y(-.85), '26,25,26', .9); hem(g, w, h, r, Y(-.8), Y(-.848), 26, 16);
   hole(g, r, [[w * .46, Y(-.455)], [w * .6, Y(-.44)], [w * .64, Y(-.5)], [w * .55, Y(-.555)], [w * .47, Y(-.53)]], 24); hole(g, r, [[w * .66, Y(-.3)], [w * .8, Y(-.285)], [w * .77, Y(-.325)]], 16); hole(g, r, [[w * .12, Y(-.6)], [w * .19, Y(-.59)], [w * .18, Y(-.68)], [w * .13, Y(-.69)]], 14);
 });
 const texBand = (seed, base, dark) => tex(512, 256, (g, w, h) => { const r = rng(seed); cloth(g, w, h, r, base, dark, 0); for (let i = 0; i < 9; i++) { const y = h * (i + .5) / 9; brush(g, [[r() * w * .4, y], [w * .5, y + (r() - .5) * 26], [w * (.6 + r() * .4), y]], 10, dark, .8); } blots(g, w, h, r, 14, COL.rot, .45); }, true);
@@ -198,14 +198,14 @@ const TOES = [[-.0265, .046, .0135], [-.0045, .049, .0102], [.0125, .045, .0095]
 // ---------- materials ----------
 const SK = { attrs: '', vert: 'vR = position; vF = vec4(uv, 0., 0.);' }, strip2 = (w, l) => ({ attrs: '', vert: `vR = vec3(uv.x * ${w.toFixed(3)}, uv.y * ${l.toFixed(3)}, .31); vF = vec4(uv, 0., 0.);` });
 const ash = (map, o = {}) => surf({ map, shade: '#aaa6b4', rough: .7, sss: .3, rim: .5, ...o }, 'kskin', { ...SK, spec: .7, // dry, cracked, sinews and dead veins under it
-  hgt: 'float v = abs(nz(p*vec3(27.,11.,27.)+5.)-.5), k = abs(nz(p*85.)-.5), k2 = abs(nz(p*190.+9.)-.5); return .0013*smoothstep(.055,.0,v) + .0022*fd(p*vec3(34.,9.,34.)) - .0005*smoothstep(.07,.0,k)*ft(.006) - .00022*smoothstep(.09,.0,k2)*ft(.003) + .0008*nz(p*70.);',
-  code: `vec3 p = vR; float v = abs(nz(p*vec3(27.,11.,27.)+5.)-.5), n = nz(p*14.), n1 = nz(p*52.), k = abs(nz(p*85.)-.5), cr = smoothstep(.0008,.0030,H0);
-    c *= mix(vec3(.62,.60,.60), vec3(1.16,1.13,1.10), n*.6+n1*.4); c *= mix(.62, 1.05, cr); c = mix(c, c*vec3(.42,.34,.40), smoothstep(.06,.0,v)*.75); c *= 1.-.45*smoothstep(.06,.0,k)*ft(.006); c = mix(c, c*vec3(.55,.40,.38), smoothstep(.55,.8,nz(p*9.+30.))*.6); gR = mix(.80,.55,n1) ;` });
+  hgt: 'float v = abs(nz(p*vec3(27.,11.,27.)+5.)-.5); return .0013*smoothstep(.055,.0,v) + .0022*fd(p*vec3(34.,9.,34.)) + .0006*fd(p*vec3(60.,170.,60.))*ft(.006) + .00028*fd(p*vec3(260.,330.,260.))*ft(.003) + .0008*nz(p*70.);',
+  code: `vec3 p = vR; float v = abs(nz(p*vec3(27.,11.,27.)+5.)-.5), n = nz(p*14.), n1 = nz(p*52.), cr = smoothstep(.0010,.0034,H0);
+    c *= mix(vec3(.62,.60,.60), vec3(1.16,1.13,1.10), n*.6+n1*.4); c *= mix(.62, 1.05, cr); c = mix(c, c*vec3(.42,.34,.40), smoothstep(.06,.0,v)*.75); c *= mix(1.,.70+.6*fd(p*vec3(60.,170.,60.)),ft(.006)); c = mix(c, c*vec3(.48,.44,.50), smoothstep(.50,.78,nz(p*9.+30.))*.7); gR = mix(.80,.55,n1) ;` });
 const rotten = (o, key, q, { f = [13, 9, 13], amp = .0055, weave = .0030, cut = true, trans = .12, dust = .4, damp = 1 } = {}) => { const m = surf({ shade: '#a8a6b6', rough: .94, rim: .3, ...(cut ? { alphaTest: .5, alphaToCoverage: true } : {}), ...o }, 'krot-' + key, { ...q, spec: .35, trans, // the same clothes, years dead
   hgt: `return ${amp.toFixed(5)}*fd(p*vec3(${f.map(x => x.toFixed(2)).join(',')})) + .0016*nz(p*vec3(75.,60.,75.)) + .0005*nz(p*330.)*ft(.0035) + .00036*wv(vec2(p.x+p.z,p.y),${weave.toFixed(4)});`,
-  code: `vec3 p = vR; float n = nz(p*8.+3.), n1 = nz(p*29.), n2 = nz(p*115.), cr = smoothstep(${(amp * .3).toFixed(5)},${(amp * 1.05).toFixed(5)},H0); c *= mix(.50,1.40,n*.5+n1*.5); c *= mix(.42,1.05,cr); c *= mix(1.,.65+.7*n2,ft(.009)); c = mix(c, vec3(.105,.092,.078)*(.5+n2), smoothstep(.50,.88,cr*.35+n1*.55)*${dust.toFixed(2)});
-    float w = smoothstep(.52,.70,nz(p*6.5+40.)*.75+n1*.25)*${damp.toFixed(2)}; c *= mix(1.,.42,w); gR = mix(.96,.42,w); gS = mix(.30,1.,w); c = mix(c, vec3(.045,.010,.007), smoothstep(.62,.78,nz(p*11.+70.))*.45);
-    ${cut ? 'float mh = nz(p*44.)*.45+nz(p*12.+90.)*.65; diffuseColor.a *= clamp((.83-mh)/max(fwidth(mh),1e-4)+.5,0.,1.);' : ''}` }); return m; };
+  code: `vec3 p = vR; float n = nz(p*8.+3.), n1 = nz(p*29.), n2 = nz(p*115.), cr = smoothstep(${(amp * .3).toFixed(5)},${(amp * 1.05).toFixed(5)},H0); c *= mix(.62,1.45,n*.5+n1*.5); c *= mix(.50,1.08,cr); c *= mix(1.,.65+.7*n2,ft(.009)); c = mix(c, vec3(.120,.118,.115)*(.5+n2), smoothstep(.50,.88,cr*.35+n1*.55)*${dust.toFixed(2)});
+    float w = smoothstep(.52,.70,nz(p*6.5+40.)*.75+n1*.25)*${damp.toFixed(2)}; c *= mix(1.,.50,w); gR = mix(.96,.60,w); gS = mix(.30,.75,w); c = mix(c, vec3(.040,.012,.010), smoothstep(.66,.80,nz(p*11.+70.))*.4);
+    ${cut ? 'float mh = nz(p*44.)*.45+nz(p*12.+90.)*.65; diffuseColor.a *= clamp((.90-mh)/max(fwidth(mh),1e-4)+.5,0.,1.);' : ''}` }); return m; };
 
 export function attachKaalBody(rig) {
   const { b, root } = rig, group = new THREE.Group(); group.name = 'kaalBody';
