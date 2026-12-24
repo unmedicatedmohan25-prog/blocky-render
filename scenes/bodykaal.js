@@ -1,6 +1,6 @@
 // Test bench for the demon body: pose + orbit camera + optional close-up target.
 import { THREE, V, toon, mesh, post } from '../js/core.js';
-import { buildRig, pose, clipReport } from '../js/rig.js';
+import { buildRig, pose, mix, clipReport } from '../js/rig.js';
 import { attachKaalBody } from '../js/body_kaal.js';
 export const POSES = {
   neutral: {},
@@ -19,8 +19,8 @@ export default async ({ scene, cam, focus }) => {
   mesh(new THREE.BoxGeometry(.012, .045, rig.bladeLen - .1), toon({ color: '#dfe6f5' }), 3, rig.sword).position.z = (rig.bladeLen + .1) / 2; mesh(new THREE.CylinderGeometry(.016, .016, .24, 12), toon({ color: '#6b2a1c' }), 3, rig.sword).rotation.x = Math.PI / 2;
   window.REPORT = {}; const BN = { chest: ['chest', 0, .1, 0], neck: ['neck', 0, 0, 0], handR: ['handR', 0, -.05, 0], handL: ['handL', 0, -.05, 0], hips: ['hips', 0, -.05, 0], footL: ['footL', 0, 0, .05], foreR: ['foreR', 0, -.2, 0], kneeL: ['shinL', 0, -.1, 0], body: ['hips', 0, .02, 0], mid: ['chest', 0, 0, 0] };
   return { view(v) {
-    rig.setPose(pose({ ...POSES[v.p || 'neutral'], ...(v.o || {}) })); body.update(v.t || 0, V(...(v.vel || [0, 0, 0])));
-    const c = rig.at(...BN[v.at || 'body']), a = (v.az || 0) * Math.PI / 180, e = (v.el ?? 4) * Math.PI / 180, d = v.d || 4.1; if (!v.at) c.y = rig.root.position.y + 1.0;
+    const P = pose({ ...POSES[v.p || 'neutral'], ...(v.o || {}) }); rig.setPose(v.to ? mix(P, pose(POSES[v.to]), v.k) : P); body.update(v.t || 0, V(...(v.vel || [0, 0, 0])));
+    const c = rig.at(...BN[v.at || 'body']), a = ((v.az || 0) + (v.o?.yaw || 0)) * Math.PI / 180, e = (v.el ?? 4) * Math.PI / 180, d = v.d || 4.1; if (!v.at) c.y = rig.root.position.y + 1.0;
     cam.fov = v.fov || 32; cam.position.set(c.x + Math.sin(a) * Math.cos(e) * d, Math.max(.05, c.y + Math.sin(e) * d), c.z + Math.cos(a) * Math.cos(e) * d); cam.lookAt(c); focus(V(0, 1, 0)); Object.assign(post, v.post || {}); window.REPORT[v.label] = clipReport(rig, null, () => 0);
   } };
 };

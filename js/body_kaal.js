@@ -3,7 +3,7 @@
 // Loose cloth (skirt, belt ends, scarf tails, wrap strips) = thin slabs marched on the CPU each frame and pushed out of the body: a pure function of pose, t and vel.
 import { THREE, V, clamp, lerp, smooth, rng, toon, outline } from './core.js';
 const PI = Math.PI, TAU = PI * 2, Q = () => new THREE.Quaternion(), M4 = () => new THREE.Matrix4();
-const COL = { skin: '#7e8093', skinD: '#575870', vein: '#4d4666', black: '#302c3c', kurta: '#2b3164', kurtaD: '#17152f', rot: '#110e19', band: '#171a3a', stitch: '#a5823f', dhoti: '#827a6c', dhotiD: '#4c4550', scarf: '#6e2620', scarfD: '#35121a', belt: '#5b3b2c', wrap: '#8a8175' };
+const COL = { skin: '#6f7186', skinD: '#4a4b62', vein: '#40395c', black: '#302c3c', kurta: '#2b3164', kurtaD: '#17152f', rot: '#110e19', band: '#171a3a', stitch: '#a5823f', dhoti: '#746d65', dhotiD: '#4c4550', scarf: '#6e2620', scarfD: '#35121a', belt: '#4c2a24', wrap: '#8a8175' };
 
 // ---------- small maths ----------
 function curve(keys) { // monotone cubic through [x, y] keys, x ascending
@@ -51,10 +51,10 @@ const RIB = '48,44,60', ROT = '17,14,25';
 const texSkinTorso = () => tex(1024, 1024, (g, w, h) => { // y 1.77 (top) .. 1.18
   const r = rng(11), Y = y => (1.77 - y) / .59 * h, X = th => (th / TAU + .5) * w; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); blots(g, w, h, r, 30, COL.skinD, .28, 1.4);
   for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { const p = []; for (let a = .28; a < 2; a += .28) p.push([X(s * a), Y(1.286 + k * .027 - .03 * Math.sin(a * .9) - .0135)]); brush(g, p, 17, COL.skinD, .95); }
-  brush(g, [[X(0), Y(1.55)], [X(.01), Y(1.45)], [X(-.01), Y(1.34)]], 14, COL.skinD, .9); brush(g, [[X(0), Y(1.33)], [X(.01), Y(1.26)], [X(0), Y(1.19)]], 9, COL.skinD, .8);
+  brush(g, [[X(0), Y(1.51)], [X(.01), Y(1.43)], [X(-.01), Y(1.34)]], 10, COL.skinD, .8); brush(g, [[X(0), Y(1.33)], [X(.01), Y(1.26)], [X(0), Y(1.19)]], 9, COL.skinD, .8);
   for (const s of [-1, 1]) {
-    brush(g, [[X(s * .1), Y(1.53)], [X(s * .5), Y(1.545)], [X(s * 1.05), Y(1.556)]], 26, COL.skinD, .95); brush(g, [[X(s * .12), Y(1.468)], [X(s * .5), Y(1.452)], [X(s * .95), Y(1.478)]], 14, COL.skinD, .8);
-    brush(g, [[X(s * .2), Y(1.6)], [X(s * .75), Y(1.66)], [X(s * 1.5), Y(1.75)]], 18, COL.skinD, .8); brush(g, [[X(s * .06), Y(1.61)], [X(s * .12), Y(1.67)], [X(s * .3), Y(1.75)]], 15, COL.skinD, .8);
+    brush(g, [[X(s * .13), Y(1.541)], [X(s * .5), Y(1.549)], [X(s * 1.1), Y(1.572)]], 17, COL.skinD, .95); for (let i = 0; i < 3; i++) brush(g, [[X(s * .12), Y(1.522 - i * .022)], [X(s * .26), Y(1.517 - i * .023)], [X(s * (.42 + i * .05)), Y(1.518 - i * .02)]], 9, COL.skinD, .7); brush(g, [[X(s * .12), Y(1.468)], [X(s * .5), Y(1.452)], [X(s * .95), Y(1.478)]], 14, COL.skinD, .8);
+    brush(g, [[X(s * .2), Y(1.6)], [X(s * .75), Y(1.66)], [X(s * 1.5), Y(1.75)]], 24, '#3c3d54', .9); brush(g, [[X(s * .08), Y(1.61)], [X(s * .16), Y(1.67)], [X(s * .42), Y(1.75)]], 20, '#3c3d54', .85); brush(g, [[X(s * 2.5), Y(1.6)], [X(s * 2.6), Y(1.67)], [X(s * 2.5), Y(1.75)]], 22, COL.skinD, .9);
   }
   for (const [a, y] of [[-.45, 1.56], [.3, 1.55], [.62, 1.54], [.95, 1.42], [-1.1, 1.4], [2.3, 1.5]]) vein(g, r, X(a), Y(y), 1.57 + (r() - .5) * .6, 190, 6, COL.vein, 1); for (const a of [-.8, .75, 2.4]) vein(g, r, X(a), Y(1.62), -1.5, 200, 9, COL.vein, 1);
 });
@@ -79,8 +79,8 @@ const texKurta = () => tex(1024, 1024, (g, w, h) => { // y 1.635 (top) .. 1.14
   const r = rng(41), Y = y => (1.635 - y) / .495 * h, X = th => (th / TAU + .5) * w, P = a => a.map(p => [X(p[0]), Y(p[1])]); cloth(g, w, h, r, COL.kurta, COL.kurtaD, 26);
   for (const s of [-1, 1]) { for (let i = 0; i < 6; i++) brush(g, P([[s * 1.5, 1.53 - i * .015], [s * (1.1 - i * .05), 1.47 - i * .035], [s * (.5 - i * .06), 1.42 - i * .045]]), 13, COL.kurtaD, .85); for (let i = 0; i < 9; i++) brush(g, P([[s * (.2 + i * .33), 1.17], [s * (.24 + i * .32), 1.23], [s * (.18 + i * .33), 1.29 + r() * .05]]), 14, COL.kurtaD, .9); }
   for (const s of [-1, 1]) for (let i = 0; i < 5; i++) brush(g, P([[s * (3.05 - i * .1), 1.55 - i * .05], [s * (2.6 - i * .08), 1.5 - i * .055], [s * (2.1 - i * .05), 1.49 - i * .06]]), 15, COL.kurtaD, .85);
-  for (let i = 0; i < 3; i++) for (const e of [0, w]) { const x = e + (i - 1) * 4, y = Y(1.225 + i * .026), d = i === 1 ? 24 : 18; g.save(); g.globalAlpha = .75; path(g, [[x, y - d * 1.5], [x + d, y], [x, y + d * 1.5], [x - d, y]]); g.strokeStyle = COL.stitch; g.lineWidth = 6; g.stroke(); g.restore(); }
   fade(g, w, h, Y(1.42), Y(1.15), ROT, .85); blots(g, w, h, r, 26, COL.rot, .7, 1.5); for (let i = 0; i < 16; i++) { const x = r() * w; brush(g, [[x, Y(1.14)], [x + 6, Y(1.2)], [x + (r() - .5) * 40, Y(1.24 + r() * .1)]], 14 + r() * 22, COL.rot, .9); }
+  for (let i = 0; i < 3; i++) for (const e of [0, w]) { const x = e + (i - 1) * 4, y = Y(1.245 + i * .03), d = i === 1 ? 24 : 18; g.save(); g.globalAlpha = .9; path(g, [[x, y - d * 1.5], [x + d, y], [x, y + d * 1.5], [x - d, y]]); g.strokeStyle = '#c2994c'; g.lineWidth = 7; g.stroke(); g.restore(); }
   const neck = P([[-3.3, 1.607], [-1.5, 1.607], [-.72, 1.6], [-.4, 1.52], [-.1, 1.405], [0, 1.385], [.1, 1.405], [.4, 1.52], [.72, 1.6], [1.5, 1.607], [3.3, 1.607]]); border(g, neck, 30); erase(g, [[-40, -40], ...neck, [w + 40, -40]]);
   hole(g, r, P([[.32, 1.53], [.62, 1.545], [.55, 1.47], [.22, 1.43]]), 16); // torn collar
   hole(g, r, P([[.02, 1.41], [.1, 1.37], [-.16, 1.3], [-.34, 1.255], [-.2, 1.33]]), 12); // gash down the belly
@@ -106,7 +106,7 @@ const texTail = () => tex(256, 1024, (g, w, h) => { const r = rng(61); cloth(g, 
 const texWrap = () => tex(512, 512, (g, w, h) => { const r = rng(67); cloth(g, w, h, r, COL.wrap, '#4a4148', 0); for (let i = -2; i < 9; i++) { const y = h * i / 7.5; brush(g, [[-20, y], [w * .5, y + h * .066], [w + 20, y + h * .133]], 12, '#2a222b'); brush(g, [[-20, y + 24], [w * .5, y + h * .066 + 24], [w + 20, y + h * .133 + 24]], 5, '#5a5056', .8); }
   blots(g, w, h, r, 16, '#33232b', .7, 1.4); hole(g, r, [[w * .3, h * .36], [w * .5, h * .4], [w * .47, h * .49], [w * .28, h * .45]], 10, .7); hole(g, r, [[w * .74, h * .7], [w * .95, h * .73], [w * .92, h * .82], [w * .76, h * .79]], 10, .7); hem(g, w, h, r, h * .92, h * .99, 20, 9); g.save(); g.translate(0, h); g.scale(1, -1); hem(g, w, h, r, h * .92, h * .99, 20, 9); g.restore(); });
 const texStrip = () => tex(64, 256, (g, w, h) => { cloth(g, w, h, rng(5), COL.wrap, '#4a4148', 0); blots(g, w, h, rng(6), 8, '#33232b', .7, 3); fade(g, w, h, h * .4, h, ROT, .8); });
-function drawDigits(g, w, h, s) { const r = rng(71); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; for (let i = 0; i < 45; i++) { const x = (i % 5 + .5) * w / 5, y = (Math.floor(i / 5) + .5 + (i % 2) * .4) * h / 9, d = s && r() < .4 ? s : String(Math.floor(r() * 90) + 1); g.save(); g.font = `900 ${20 + r() * 16}px Ink`; g.globalAlpha = .35 + r() * .65; g.translate(x, y); g.rotate((r() - .5) * .6); g.fillText(d, 0, 0); g.restore(); } }
+function drawDigits(g, w, h, s) { const r = rng(71); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; for (let i = 0; i < 45; i++) { const x = (i % 5 + .3 + r() * .4) * w / 5, y = (Math.floor(i / 5) + .2 + r() * .7) * h / 9, d = s && r() < .4 ? s : String(Math.floor(r() * 90) + 1); g.save(); g.font = `900 ${20 + r() * 16}px Ink`; g.globalAlpha = .35 + r() * .65; g.translate(x, y); g.rotate((r() - .5) * .6); g.fillText(d, 0, 0); g.restore(); } }
 
 // ---------- body profiles (bind pose, metres) ----------
 const pHW = curve([[.96, .03], [.985, .09], [1.03, .138], [1.10, .150], [1.17, .128], [1.22, .114], [1.28, .117], [1.36, .140], [1.44, .163], [1.50, .176], [1.555, .183], [1.585, .170], [1.605, .118], [1.625, .066], [1.65, .052], [1.70, .047], [1.77, .049]]);
@@ -133,12 +133,13 @@ function arm(th, y, off = 0) { // arm-local (left): +X outer / back of the hand,
   d += .008 * G(.1, .75) * bump(y, -.175, .065) + .007 * G(2.7, .6) * bump(y, -.15, .07) - .003 * (G(1.35, .25) + G(-1.3, .25)) * bump(y, -.18, .08) + .009 * G(PI, .4) * bump(y, -.345, .018) - .003 * G(0, .5) * bump(y, -.335, .02); // biceps, triceps, elbow point
   d += .006 * G(.9, .5) * bump(y, -.40, .05) + .005 * G(-1.0, .5) * bump(y, -.42, .06) + .005 * G(2.2, .35) * bump(y, -.648, .012); // forearm bellies, ulna
   d += .0032 * smooth(-.68, -.64, y) * (1 - smooth(-.5, -.43, y)) * (G(-1.42, .13) + G(-1.85, .12) + G(1.25, .13) + G(1.75, .13) + .8 * G(2.3, .13)); // tendons
+  d += .009 * G(0, .55) * bump(y, -.708, .024); // web of the thumb
   d += hd * G(PI / 2, .9) * (.0024 * Math.cos((z - .2) * PI * 4) * smooth(-.758, -.72, y) + .004 * bump(y, -.752, .012)); // back of the hand
   const s = pw(Math.sin(th), e), c = pw(z, e); return [aC(y) + (aX(y) + off + d) * s, y, (aZ(y) + off + d) * c];
 }
 const armChain = chain([[.055, 'clav'], [0, 'sh0'], [-.055, 'up0'], [-.17, 'up1'], [-.29, 'upper'], [-.345, 'el'], [-.40, 'fore'], [-.50, 'fw1'], [-.63, 'fw2'], [-.67, 'wr'], [-.695, 'hd'], [-.725, 'hd'], [-.757, 'gp']]);
 
-const lR = curve([[-1.075, .024], [-1.03, .028], [-.98, .0285], [-.90, .029], [-.80, .035], [-.70, .043], [-.60, .047], [-.515, .049], [-.44, .053], [-.3, .062], [-.2, .066]]);
+const lR = curve([[-1.075, .024], [-1.03, .028], [-.98, .0285], [-.90, .029], [-.80, .035], [-.70, .043], [-.60, .051], [-.515, .058], [-.44, .062], [-.3, .071], [-.2, .074]]);
 function leg(th, y) {
   const G = (c, w) => Math.exp(-((wrapA(th - c) / w) ** 2)); let d = .012 * G(PI, .8) * bump(y, -.67, .07) - .003 * (G(.5, .2) + G(-.5, .2)) * bump(y, -.75, .1) + .003 * G(0, .16) * bump(y, -.78, .12) + .008 * G(0, .5) * bump(y, -.515, .022) - .004 * G(0, .4) * bump(y, -.555, .012); // calf, shin ridge, kneecap
   d += .005 * G(PI, .2) * bump(y, -.95, .05) - .006 * (G(PI - .7, .3) + G(PI + .7, .3)) * bump(y, -.96, .05) + .009 * (G(PI / 2, .4) * bump(y, -1.012, .013) + G(-PI / 2, .4) * bump(y, -1.004, .013)); const r = lR(y) + d; return [r * Math.sin(th), y, r * Math.cos(th)]; // achilles, ankle bones
@@ -242,7 +243,7 @@ export function attachKaalBody(rig) {
   const armY = v => -v * .768;
   skinned('arms', both(mir => grid(26, 78, (u, v) => { const y = armY(v), k = v === 1 ? .05 : v > .985 ? .8 : 1, p = arm(A(u), y); return [aC(y) + (p[0] - aC(y)) * k, y, p[2] * k]; }, (u, v) => armChain(armY(v)), { m: mArm, mir, sfx: 1 })), toon({ map: texArm(), ...SH }), 4);
   skinned('fingers', both(mir => [0, 1, 2, 3, 4].map(f => {
-    const F = FING[f] || TH, L = F.L, T = L[0] + L[1] + L[2], r = curve(f < 4 ? [[-.012, F.r], [0, F.r * 1.12], [L[0] * .5, F.r * .86], [L[0], F.r * 1.02], [L[0] + L[1] * .5, F.r * .78], [L[0] + L[1], F.r * .9], [T - .006, F.r * .72], [T, F.r * .5]] : [[-.012, .013], [.006, .0165], [L[0] * .6, .0145], [L[0], .0118], [L[0] + L[1] * .5, .0098], [L[0] + L[1], .0112], [T - .006, .0085], [T, .005]]);
+    const F = FING[f] || TH, L = F.L, T = L[0] + L[1] + L[2], r = curve(f < 4 ? [[-.012, F.r], [0, F.r * 1.12], [L[0] * .5, F.r * .86], [L[0], F.r * 1.02], [L[0] + L[1] * .5, F.r * .78], [L[0] + L[1], F.r * .9], [T - .006, F.r * .72], [T, F.r * .5]] : [[-.012, .015], [.006, .0185], [L[0] * .6, .0155], [L[0], .0118], [L[0] + L[1] * .5, .0098], [L[0] + L[1], .0112], [T - .006, .0085], [T, .005]]);
     const W = chain([[.006, f < 4 ? 'gp' : 'hd'], [-.004, `f${f}0`], [-L[0] + .008, `f${f}0`], [-L[0] - .008, `f${f}1`], [-L[0] - L[1] + .007, `f${f}1`], [-L[0] - L[1] - .007, `f${f}2`]]);
     return grid(10, 20, (u, v) => { const y = -.012 + v * (T + .012), th = A(u), q = r(y) * (v === 1 ? .05 : 1); return [F.b[0] + q * Math.sin(th), F.b[1] - y, F.b[2] + q * Math.cos(th) * .95]; }, (u, v) => W(.012 - v * (T + .012)), { m: mHand, mir, sfx: 1 });
   })), toon({ map: texFinger(), ...SH }), 3);
@@ -276,7 +277,7 @@ export function attachKaalBody(rig) {
   const setNumber = n => { digits.forEach(d => { d.visible = n !== null; }); const s = n === null || n === undefined ? '' : n === Infinity ? '∞' : String(n); if (s === num) return; num = s; const c = tDg.userData.c; drawDigits(c.getContext('2d'), c.width, c.height, s); tDg.needsUpdate = true; };
 
   // ---------- loose cloth ----------
-  const NU = 14, NV = 16, mSk = cut(texSkirt(), { rim: .35 }), rj = rng(83), panels = [[.06, 1.47], [1.67, 3.06], [-3.06, -1.67], [-1.47, -.06]].map(([p0, p1], k) => { const s = new Slab(NU, NV, mSk, (u, v) => [(k + .004 + u * .992) / 4, 1 - v], 4.5); s.phi = i => lerp(p0, p1, i / NU); s.len = Array.from({ length: NU + 1 }, (_, i) => .345 + .025 * Math.sin(i * 1.7 + k * 2) + (i % 2 ? .035 : -.03) * (.4 + rj()) - (rj() < .2 ? .07 : 0)); s.sd = p0 >= 0 ? 'L' : 'R'; group.add(s.mesh); return s; });
+  const NU = 14, NV = 16, mSk = cut(texSkirt(), { rim: .22 }), rj = rng(83), panels = [[.06, 1.47], [1.67, 3.06], [-3.06, -1.67], [-1.47, -.06]].map(([p0, p1], k) => { const s = new Slab(NU, NV, mSk, (u, v) => [(k + .004 + u * .992) / 4, 1 - v], 4.5); s.phi = i => lerp(p0, p1, i / NU); s.len = Array.from({ length: NU + 1 }, (_, i) => .345 + .025 * Math.sin(i * 1.7 + k * 2) + (i % 2 ? .035 : -.03) * (.4 + rj()) - (rj() < .2 ? .07 : 0)); s.sd = p0 >= 0 ? 'L' : 'R'; group.add(s.mesh); return s; });
   const cap = (n, m, r, r2) => ({ a: wp(b[n]), b: wp(b[m]), r, r2 }), L4 = (n, x, y, z) => V(x, y, z).applyMatrix4(b[n].matrixWorld);
   function skirt(vel) {
     const hq = wq(b.hips), hd = down.clone().applyQuaternion(hq), legs = [{ a: L4('hips', -.05, .01, 0), b: L4('hips', .05, .01, 0), r: .112 }]; for (const s of 'LR') legs.push(cap('shin' + s, 'foot' + s, .083, .06), cap('thigh' + s, 'shin' + s, .102, .082));
@@ -288,7 +289,7 @@ export function attachKaalBody(rig) {
       for (let i = 0; i <= NU; i++) {
         const ph = pn.phi(i), sp = Math.sin(ph), cp = Math.cos(ph), r0 = torso(ph, 1.158, .011); let q = pn.at(i, 0).copy(L4('hips', r0[0], r0[1] - rig.d.hipY, r0[2]));
         d0.set(sp * .27, -1, cp * .22).normalize().applyQuaternion(hq); df.copy(d0).applyQuaternion(rot); n.set(sp, 0, cp).applyQuaternion(hq); out.push(n.clone()); const k = smooth(-.04, .16, df.dot(n) - d0.dot(n)); // k = the leg pushes this column outward: it rides on the leg, otherwise it hangs
-        tgt.copy(hd).multiplyScalar(.75).addScaledVector(down, .5).addScaledVector(n, .04).add(drag).normalize().lerp(df.addScaledVector(down, .5).addScaledVector(drag, .25), k).normalize(); const L = pn.len[i] / NV;
+        tgt.copy(hd).multiplyScalar(.6).addScaledVector(down, .55).addScaledVector(n, .04).add(drag).normalize().lerp(df.addScaledVector(down, .5).addScaledVector(drag, .25), k).normalize(); const L = pn.len[i] / NV;
         for (let j = 1; j <= NV; j++) { d.copy(d0).lerp(tgt, smooth(0, .5, j / NV)).normalize(); const e = pn.at(i, j).copy(q).addScaledVector(d, L); clear(e); d.subVectors(e, q).setLength(L); e.copy(q).add(d); push(e, legs, .011); q = e; }
       }
       for (let it = 0; it < 5; it++) {
@@ -307,7 +308,7 @@ export function attachKaalBody(rig) {
   }
   const strip = (nv, mat, uvOf, o) => { const s = new Slab(o.nu, nv, mat, uvOf, o.ink); group.add(s.mesh); return { s, ...o }; }, mTail = cut(texTail(), { rim: .45 }), mStr = toon({ map: texStrip() });
   const tails = [strip(34, mTail, (u, v) => [u, 1 - v], { nu: 6, len: 1.12, w: .062, side: .42, ph: 0, ink: 4.5 }), strip(24, mTail, (u, v) => [1 - u, 1 - v * .9], { nu: 5, len: .74, w: .042, side: .75, ph: 2.1, ink: 4 })];
-  const strips = ['L', 'R'].flatMap(s => [[-.235, .19, .011], [-.1, .12, .009]].map(([y, len, w], k) => strip(12, mStr, (u, v) => [u, 1 - v], { nu: 2, arm: s, y, len, w, ph: k * 2 + (s === 'L' ? 0 : 1), ink: 3 })));
+  const strips = ['L', 'R'].flatMap(s => [[-.235, .155, .011], [-.1, .12, .009]].map(([y, len, w], k) => strip(12, mStr, (u, v) => [u, 1 - v], { nu: 2, arm: s, y, len, w, ph: k * 2 + (s === 'L' ? 0 : 1), ink: 3 })));
   function ribbon(R, p0, d0, wdir, field, caps, mr, m0) { // march, slide round the body, then relax
     const { s, len, w } = R, nv = s.nv, L = len / nv, pts = [p0.clone()], d = V(), dir = d0.clone().normalize(), mg = k => lerp(m0, mr, smooth(0, .22, k));
     for (let j = 1; j <= nv; j++) { const k = j / nv, m = mg(k), o = pts[j - 1]; field(k, d); dir.lerp(d.normalize(), .42).normalize(); const p = o.clone().addScaledVector(dir, L); for (let i = 0; i < 2; i++) { push(p, caps, m); p.sub(o).setLength(L).add(o); } push(p, caps, m); if (p.y < .03) p.y = .03; dir.subVectors(p, o).normalize(); pts.push(p); }
@@ -320,8 +321,8 @@ export function attachKaalBody(rig) {
   }
   function loose(t, vel) {
     const cq = wq(b.chest), back = V(0, 0, -1).applyQuaternion(cq), left = V(1, 0, 0).applyQuaternion(cq), sp = vel.length(), drag = vel.clone().multiplyScalar(-.32); if (drag.length() > 2.4) drag.setLength(2.4);
-    const caps = rig.capsules(); caps.push({ n: 'sw', a: wp(rig.sword), b: rig.blade().b, r: .02 }); for (const s of 'LR') caps.push({ n: 'sk', a: L4('hips', s === 'L' ? .06 : -.06, .03, 0), b: L4('thigh' + s, 0, -.3, 0), r: .150 }); const p0 = L4('chest', .055, .26, -.122);
-    for (const R of tails) ribbon(R, p0.clone().addScaledVector(left, R.ph * .008), back.clone().addScaledVector(left, R.side * .6), left.clone().addScaledVector(down, -.25), (k, d) => { const f = Math.sin(TAU * (k * 1.35 - t * .9 + R.ph)), a = (.22 + .28 * k) * (1 + Math.min(1, sp * .15)); d.copy(down).multiplyScalar(.62 + .25 * k).addScaledVector(back, .95 * (1 - k) ** 2 + .3).addScaledVector(left, R.side * (1 - .5 * k) + f * a * .7).add(drag); d.y += .4 * f * a; }, caps, R.w + .035, -.075);
+    const caps = rig.capsules(); caps.push({ n: 'sw', a: wp(rig.sword), b: rig.blade().b, r: .02 }); for (const s of 'LR') caps.push({ n: 'sk', a: L4('hips', s === 'L' ? .06 : -.06, .03, 0), b: L4('thigh' + s, 0, -.3, 0), r: .150 }, { n: 'hand' + s, a: L4('hand' + s, 0, -.09, 0), b: L4('hand' + s, 0, -.17, 0), r: .045 }); const p0 = L4('chest', .055, .26, -.122), ci = b.chest.matrixWorld.clone().invert(), al = [b.foreL, b.handL].map(o => wp(o).applyMatrix4(ci)), aw = Math.max(...al.map(q => smooth(-.02, -.28, q.z) * smooth(.55, .25, q.y))), ax = lerp(-.8, -.15, smooth(.05, .35, Math.min(al[0].x, al[1].x))), sideOf = R => lerp(R.side, ax, aw); // left arm swings back: the tails move to the middle of the back
+    for (const R of tails) ribbon(R, p0.clone().addScaledVector(left, R.ph * .008), back.clone().addScaledVector(left, sideOf(R) * .6), left.clone().addScaledVector(down, -.25), (k, d) => { const f = Math.sin(TAU * (k * 1.35 - t * .9 + R.ph)), a = (.22 + .28 * k) * (1 + Math.min(1, sp * .15)); d.copy(down).multiplyScalar(.62 + .25 * k).addScaledVector(back, .95 * (1 - k) ** 2 + .3).addScaledVector(left, sideOf(R) * (1 - .5 * k) + f * a * .7).add(drag); d.y += .4 * f * a; }, caps, R.w + .035, -.075);
     for (const R of strips) {
       const k = R.arm === 'L' ? 1 : -1, q = wq(b['fore' + R.arm]), ax = down.clone().applyQuaternion(q), o = down.clone().addScaledVector(ax, -down.dot(ax)); if (o.lengthSq() < .01) o.set(0, 0, -1).applyQuaternion(q); o.normalize();
       ribbon(R, L4('fore' + R.arm, 0, R.y, 0).addScaledVector(o, .034), o, ax, (v, d) => { d.copy(down).add(drag).addScaledVector(left, .22 * k * Math.sin(TAU * (v * .8 - t * 1.1) + R.ph)); }, caps.filter(c => c.n !== 'upper' + R.arm), .010, -.022);
