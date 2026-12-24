@@ -34,9 +34,21 @@
 "az": 5
 },
 {
-"label": "guard L",
+"label": "guard red",
 "pose": "guard",
-"az": 75
+"az": -55,
+"post": {
+"tint": [
+1.15,
+0.82,
+0.9
+]
+},
+"key": [
+-5,
+6,
+-2
+]
 },
 {
 "label": "guard back",
@@ -63,15 +75,11 @@
 "y": 0.75
 },
 {
-"label": "lunge b",
-"pose": "lunge",
-"az": 140,
-"vel": [
-0,
-0,
-4
-],
-"y": 0.75
+"label": "kick",
+"pose": "kick",
+"az": -60,
+"y": 1.0,
+"dist": 3.4
 },
 {
 "label": "overhead",
@@ -81,11 +89,11 @@
 "dist": 3.7
 },
 {
-"label": "overhead b",
-"pose": "overhead",
-"az": 160,
-"y": 1.1,
-"dist": 3.7
+"label": "kick b",
+"pose": "kick",
+"az": 60,
+"y": 1.0,
+"dist": 3.4
 },
 {
 "label": "spin",
@@ -93,13 +101,15 @@
 "az": -20
 },
 {
-"label": "spin b",
-"pose": "spin",
-"az": 170,
+"label": "flip",
+"pose": "flip",
+"az": -60,
+"y": 1.1,
+"dist": 3.6,
 "vel": [
--2,
 0,
-0
+3,
+2
 ]
 },
 {
@@ -212,11 +222,17 @@
 "dist": 1.1
 },
 {
-"label": "grip out",
-"pose": "guard",
-"az": -80,
-"on": "handR",
-"dist": 0.55
+"label": "crouch hip",
+"pose": "crouch",
+"az": 20,
+"el": 15,
+"on": [
+"hips",
+0,
+0,
+0.1
+],
+"dist": 1.4
 },
 {
 "label": "grip front",
@@ -263,14 +279,13 @@
 "dist": 1.4
 },
 {
-"label": "feet",
-"az": -30,
-"el": 20,
+"label": "arm R",
+"az": -10,
 "on": [
-"footR",
+"foreR",
 0,
-0,
-0.05
+0.05,
+0
 ],
 "dist": 0.8
 },

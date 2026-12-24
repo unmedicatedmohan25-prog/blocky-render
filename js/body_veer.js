@@ -111,7 +111,7 @@ function scarfF(X, y, z) {
   const zz = z + .012, a = atan2(X, zz), r = sqrt((X / 1.12) ** 2 + zz * zz), c = cos(a); let d = 1;
   for (let i = 0; i < 2; i++) {
     const R = i ? .102 + .012 * c : .09 + .004 * c, H = i ? .026 : .021, T = i ? .0245 : .021, rest = restY(i, a), Y = max(i ? 1.394 - .028 * c + .006 * sin(a) : 1.42 - .016 * c - .005 * sin(a + .8), rest + H * .4);
-    const p = r - R, q = y - Y + p * .35, th = atan2(q, p), w = .0032 * sin(th * 4 + a * (i ? 2 : -3) + i) + .0018 * sin(th * 3 - a * 5); d = sm(d, ell(p, q, 0, T, H, 1) * .9 - w, .006);
+    const p = r - R, q = y - Y + p * .35, th = atan2(q, p), w = .0042 * sin(th * 3 + a * (i ? 2 : -3) + i) + .0024 * sin(th * 5 - a * 5 + 2 * i), e = ell(p, q, 0, T, H, 1) * .9 - w; if (e < d) scarfF.th = th + 10 + i * 20; d = sm(d, e, .004);
   }
   return d;
 }
@@ -147,7 +147,7 @@ function prune({ P, N, I }, keep) { // drop triangles whose three corners are al
 const hollow = (f, x, y, z, nx, ny, nz, a = .012, b = .03) => 1 - .5 * (f(x + nx * a, y + ny * a, z + nz * a) / a + f(x + nx * b, y + ny * b, z + nz * b) / b); // 0 = open, > 0.2 = crease
 
 // ---------- skeleton of delta frames ----------
-const SIDE = ['clav', 'shA', 'shB', 'shC', 'upper', 'elH', 'fore', 'foT', 'wr', 'hand', 'hipH', 'hipS', 'thigh', 'knH', 'shin', 'foot', 'toe', 'pfH', 'pf', 'pfT', 'pbH', 'pb', 'pbT'];
+const SIDE = ['clav', 'shA', 'shB', 'shC', 'upper', 'elH', 'fore', 'foT', 'wr', 'hand', 'hipH', 'hipS', 'thigh', 'knH', 'shin', 'foot', 'toe', 'pfH', 'pf', 'pfT', 'pfI', 'pfJ', 'pbH', 'pb', 'pbT'];
 const TAIL = 8, NAMES = ['hips', 'spine', 'chest', 'neckH', 'neck', 'headH', 'head', ...SIDE.map(n => n + 'L'), ...SIDE.map(n => n + 'R'), ...Array.from({ length: TAIL }, (_, i) => 'tail' + i)];
 const IX = Object.fromEntries(NAMES.map((n, i) => [n, i])), W = new Float32Array(NAMES.length);
 const chain = (names, stops, s, side, w) => { if (w <= 0) return; let i = 0; while (i < stops.length && s > stops[i]) i++; if (i === 0) W[IX[names[0] + side]] += w; else if (i === stops.length) W[IX[names[i - 1] + side]] += w; else { const k = smooth(stops[i - 1], stops[i], s); W[IX[names[i - 1] + side]] += w * (1 - k); W[IX[names[i] + side]] += w * k; } };
@@ -163,7 +163,7 @@ function weigh(X, y, z) {
   const c = .8 * smooth(.05, .16, x) * smooth(1.25, 1.37, y); W[IX['clav' + side]] += B * c; const T = B * (1 - c);
   if (y > 1.38 && x < .11) chain(['chest', 'neckH', 'neck', 'headH', 'head'], [1.385, 1.415, 1.45, 1.5, 1.545], y, '', T); else chain(['hips', 'spine', 'spine', 'chest'], [.955, 1.045, 1.09, 1.19], y, '', T);
 }
-function panelW(x, y, front, side) { W.fill(0); const p = front ? 'pf' : 'pb', k = smooth(.965, .88, y); W[IX.hips] += 1 - k; chain([p + 'H', p, p, p + 'T'], [-.88, -.8, -.78, -.66], -y, side, k); }
+function panelW(x, y, front, side) { W.fill(0); const p = front ? 'pf' : 'pb', k = smooth(.965, .88, y); W[IX.hips] += 1 - k; chain([p + 'H', p, p, p + 'T'], [-.88, -.8, -.78, -.66], -y, side, k); if (front) { const g = smooth(.085, .045, x) * smooth(.865, .77, y), a = IX['pf' + side], b = IX['pfT' + side]; W[IX['pfI' + side]] = g * W[a]; W[IX['pfJ' + side]] = g * W[b]; W[a] *= 1 - g; W[b] *= 1 - g; } }
 
 // ---------- materials ----------
 const rgb = h => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`; };
@@ -183,11 +183,11 @@ function paint(o, key, code, cut) {
 const hollows = (t1, c1, t2, c2) => `c *= mix(vec3(1.), ${c1}, st(${t1}, vF.y)); c *= mix(vec3(1.), ${c2}, st(${t2}, vF.y));`;
 export const SKIN = { color: '#fbe4d4', shade: '#d3b2c8', muscle: '#e3ab98' }; // fair; the head must use the same colour + shade
 const MATS = () => ({
-  skin: paint({ color: SKIN.color, shade: SKIN.shade }, 'skin', `c *= mix(vec3(1.), vec3(1.,.86,.84), smoothstep(.2,.8,vF.z)); c = mix(c, ${rgb(SKIN.muscle)}, st(.105, vF.y)); c *= mix(vec3(1.), vec3(.70,.50,.54), st(.32, vF.y)); c = mix(c, vec3(.96,.74,.70), st(.5, vF.w)*.85);`),
+  skin: paint({ color: SKIN.color, shade: SKIN.shade }, 'skin', `c *= mix(vec3(1.), vec3(1.,.86,.84), smoothstep(.2,.8,vF.z)); c = mix(c, ${rgb(SKIN.muscle)}, st(.09, vF.y)); c *= mix(vec3(1.), vec3(.70,.50,.54), st(.32, vF.y)); c = mix(c, vec3(.96,.74,.70), st(.5, vF.w)*.85);`),
   kurta: paint({ color: '#2b3785', shade: '#8f86d8', side: THREE.DoubleSide }, 'kurta', `float n = nz(vR*vec3(17.,9.,17.)); c = mix(c, c*vec3(1.22,1.18,1.08), st(.62, n)*.55); ${hollows('.15', 'vec3(.62,.60,.74)', '.36', 'vec3(.42,.40,.60)')}
       float X = abs(vR.x), Y = vR.y, tw = .55+.9*n; vec3 deep = vec3(.62,.60,.76); // body under the cloth: abs, side line, spine
-      if (vR.z > .03 && X < .1) { float a = line(vR.x, .0024*tw*smoothstep(1.0,1.05,Y)*smoothstep(1.215,1.16,Y)); for (int i=0;i<3;i++) a = max(a, line(Y-(1.129-float(i)*.055)-.22*X+2.2*X*X, .0024*tw*smoothstep(.006,.016,X)*smoothstep(.068,.045,X))*step(.006,X)*step(X,.068)); a = max(a, line(X-.068-.12*(Y-1.1), .0026*tw*smoothstep(1.0,1.05,Y)*smoothstep(1.17,1.12,Y))*step(Y,1.17)); c = mix(c, c*deep, a*step(1.0,Y)*step(Y,1.215)); }
-      if (vR.z < -.03 && X < .03) c = mix(c, c*deep, line(vR.x, .0034*tw*smoothstep(1.0,1.08,Y)*smoothstep(1.34,1.26,Y))*step(1.0,Y)*step(Y,1.34));
+      if (vR.z > .03 && X < .1) { float a = line(vR.x, .0042*tw*smoothstep(1.0,1.05,Y)*smoothstep(1.215,1.16,Y)); for (int i=0;i<3;i++) a = max(a, line(Y-(1.129-float(i)*.055)-.22*X+2.2*X*X, .0044*tw*smoothstep(.006,.016,X)*smoothstep(.068,.045,X))*step(.006,X)*step(X,.068)); a = max(a, line(X-.068-.12*(Y-1.1), .0046*tw*smoothstep(1.0,1.05,Y)*smoothstep(1.17,1.12,Y))*step(Y,1.17)); c = mix(c, c*deep, a*step(1.0,Y)*step(Y,1.215)); }
+      if (vR.z < -.03 && X < .03) c = mix(c, c*deep, line(vR.x, .0052*tw*smoothstep(1.0,1.08,Y)*smoothstep(1.34,1.26,Y))*step(1.0,Y)*step(Y,1.34));
       vec3 gold = ${rgb('#c99a4a')}, dk = ${rgb('#141a48')};
       for (int i=0;i<2;i++) { float b, ang, on = 1.; if (i==0) { b = vF.z; ang = Y; } else { float s = (X-.215)*.64279-(Y-1.328)*.76604, u = (X-.215)*.76604+(Y-1.328)*.64279; b = s-.104; ang = atan(vR.z,u)*.062; on = step(.205, X); }
         vec3 q = mix(c, dk, st(0.,b)*(1.-st(.023,b))); q = mix(q, gold, line(b-.004,.0013)); q = mix(q, gold, line(b-.0195,.0012)); q = mix(q, gold, (1.-st(.0038, abs(b-.0118)+abs(fract(ang/.0125)-.5)*.0095))*st(.004,b)); c = mix(c, q, on); }
@@ -206,7 +206,9 @@ const MATS = () => ({
   wrap: paint({ color: '#cbb994', shade: '#9a8cc0', side: THREE.DoubleSide }, 'wrap', `${hollows('.2', 'vec3(.76,.68,.70)', '.5', 'vec3(.6,.5,.54)')} float sx = abs(vR.x)-${SX}, sy = vR.y-${SY}; float f = sx*${S40.toFixed(5)}-sy*${C40.toFixed(5)}-${UP}, u = sx*${C40.toFixed(5)}+sy*${S40.toFixed(5)};
       float q = fract(f/.0265 + atan(vR.z,u)/6.2831853*sign(vR.x) + 40.); float e = min(q,1.-q)*.0265; c = mix(c, vec3(.16,.11,.12), 1.-st(.0011+.0009*nz(vR*90.), e)); c *= mix(1.,.80, 1.-st(.17,q)); c = mix(c, c*vec3(.62,.50,.44), st(.63, nz(vR*vec3(34.)))*.7); c = mix(c, ${rgb('#3a2a28')}, 1.-st(.0028, cv));`, true),
   belt: paint({ color: '#6a2f22', shade: '#9080c0', rim: .4, side: THREE.DoubleSide }, 'belt', `c *= mix(vec3(1.), vec3(.6,.5,.6), st(.5, vF.y)); c = mix(c, ${rgb('#c99a4a')}, line(vF.z,.0016)); c = mix(c, vec3(.05,.015,.02), line(vF.w,.0012)); c *= mix(1.,.8,st(.62,nz(vR*vec3(40.,14.,40.)))*.7);`),
-  scarf: paint({ color: '#a33320', shade: '#9d7ac0', side: THREE.DoubleSide }, 'scarf', `${hollows('.17', 'vec3(.62,.46,.56)', '.4', 'vec3(.4,.26,.4)')} c = mix(c, c*vec3(1.18,1.12,1.0), st(.6,nz(vR*vec3(22.,40.,22.)))*.5); c = mix(c, ${rgb('#d9a85a')}, line(vF.z,.0022)); c = mix(c, vec3(.07,.012,.02), 1.-st(.003, cv));`, true),
+  scarf: paint({ color: '#93301f', shade: '#9d7ac0', rim: .6, side: THREE.DoubleSide }, 'scarf', `if (vF.w > 5.) { float a = atan(vR.x, vR.z+.012), lo = step(20., vF.w), th = vF.w-10.-20.*lo, n = nz(vec3(vR.x*26., vR.z*26., th*.8+lo*7.)), ph = th*1.05+.34*sin(a*3.+lo*2.)+.16*sin(a*7.-lo)+a*.32*(1.-2.*lo); // folds run along the loop
+        float w = max(0., n*1.7-.45), q = fract(ph), e = min(q,1.-q); c *= mix(vec3(1.), vec3(.66,.52,.60), (1.-st(.36*w, q))*step(.03,w)); c *= mix(vec3(1.), vec3(.42,.28,.40), (1.-st(.07*w, e))*step(.06,w)); }
+${hollows('.17', 'vec3(.62,.46,.56)', '.4', 'vec3(.4,.26,.4)')} c = mix(c, c*vec3(1.18,1.12,1.0), st(.6,nz(vR*vec3(22.,40.,22.)))*.5); c = mix(c, ${rgb('#d9a85a')}, line(vF.z,.0022)); c = mix(c, vec3(.07,.012,.02), 1.-st(.003, cv));`, true),
 });
 
 export function attachVeerBody(rig) {
@@ -214,7 +216,7 @@ export function attachVeerBody(rig) {
   const wq = o => o.getWorldQuaternion(new THREE.Quaternion()), wp = o => o.getWorldPosition(V()), BQ = {}, BP = {}; for (const n in rig.b) { BQ[n] = wq(rig.b[n]).invert(); BP[n] = wp(rig.b[n]); }
   // pivots of every frame in the bind pose
   const PV = { hips: BP.hips, spine: BP.spine, chest: BP.chest, neckH: BP.neck, neck: BP.neck, headH: BP.head, head: BP.head }, from = { clav: 'clav', shA: 'upper', shB: 'upper', shC: 'upper', upper: 'upper', elH: 'fore', fore: 'fore', foT: 'fore', wr: 'hand', hand: 'hand', hipH: 'thigh', hipS: 'thigh', thigh: 'thigh', knH: 'shin', shin: 'shin', foot: 'foot', toe: 'toe', pfH: 'thigh', pf: 'thigh', pbH: 'thigh', pb: 'thigh' };
-  for (const s of 'LR') { for (const n in from) PV[n + s] = BP[from[n] + s]; const k = s === 'L' ? 1 : -1; PV['pfT' + s] = V(k * .1, .76, .125); PV['pbT' + s] = V(k * .1, .76, -.125); PV['toe' + s] = V(k * .105, .05 - .062, .118); }
+  for (const s of 'LR') { for (const n in from) PV[n + s] = BP[from[n] + s]; const k = s === 'L' ? 1 : -1; PV['pfT' + s] = V(k * .1, .76, .125); PV['pfI' + s] = PV['pfJ' + s] = V(k * .062, .8, .132); PV['pbT' + s] = V(k * .1, .76, -.125); PV['toe' + s] = V(k * .105, .05 - .062, .118); }
   const TA = V(.035, 1.408, -.128), TL = .34; for (let i = 0; i < TAIL; i++) PV['tail' + i] = V(TA.x, TA.y - TL * i / TAIL, TA.z);
   const bones = NAMES.map(n => { const b = new THREE.Bone(); b.name = 'v_' + n; b.matrixAutoUpdate = false; b.matrix.makeTranslation(PV[n].x, PV[n].y, PV[n].z); group.add(b); return b; }), skel = new THREE.Skeleton(bones, NAMES.map(n => new THREE.Matrix4().makeTranslation(-PV[n].x, -PV[n].y, -PV[n].z)));
   group.updateMatrixWorld(true);
@@ -254,7 +256,7 @@ export function attachVeerBody(rig) {
   const toes = [[-.0285, -.057, .181, .0085], [-.0045, -.063, .184, .006], [.0135, -.064, .172, .0055], [.0295, -.065, .159, .005], [.043, -.066, .144, .0045]];
   skinned(nets(footF, [-.17, -.035, -.09], [.17, .26, .2], .009, (x, y) => y < .215), M.skin, 4, (x, y, z, a, b, c) => { let nail = 0; for (const t of toes) nail = max(nail, smooth(t[3] * 1.3, t[3] * .8, sqrt((abs(x) - .105 - t[0]) ** 2 + (y - .05 - t[1]) ** 2 + (z - t[2]) ** 2))); return [1, hollow(footF, x, y, z, a, b, c, .006, .014) * .72, z > .14 && y < .02 ? .6 : 0, nail]; });
   // ---- scarf loops ----
-  skinned(nets(scarfF, [-.16, 1.31, -.16], [.16, 1.5, .16], .0092), M.scarf, 4.5, (x, y, z, a, b, c) => [1, hollow(scarfF, x, y, z, a, b, c, .007, .016), 1, 0], (x, y, z) => { W.fill(0); const k = smooth(1.42, 1.47, y) * .4, c = .8 * smooth(.05, .16, abs(x)); W[IX.neckH] = k; W[IX.chest] = (1 - k) * (1 - c); W[IX[x > 0 ? 'clavL' : 'clavR']] = (1 - k) * c; });
+  skinned(nets(scarfF, [-.16, 1.31, -.16], [.16, 1.5, .16], .0092), M.scarf, 4.5, (x, y, z, a, b, c) => { const o = hollow(scarfF, x, y, z, a, b, c, .007, .016); scarfF(x, y, z); return [1, o, 1, scarfF.th]; }, (x, y, z) => { W.fill(0); const k = smooth(1.42, 1.47, y) * .4, c = .8 * smooth(.05, .16, abs(x)); W[IX.neckH] = k; W[IX.chest] = (1 - k) * (1 - c); W[IX[x > 0 ? 'clavL' : 'clavR']] = (1 - k) * c; });
 
   // ---- grids: belt, skirt panels, sash tails, scarf tail. closed thin shells; out(p) = rough outward direction ----
   function shell(nu, nv, at, thick, out, loop) {
@@ -316,7 +318,8 @@ export function attachVeerBody(rig) {
       const d = DN.clone().applyQuaternion(hs), sd = DN.clone().applyQuaternion(hi.clone().multiply(D['shin' + s])), open = smooth(.35, .95, d.dot(sd) * .5 + .5), wob = .5 + .5 * sin(t * 5.2 + k * 1.3);
       const f = V(d.x, d.y, max(d.z, -.06)).normalize(), b = d.clone().lerp(V(d.x, d.y, min(d.z, .1)).normalize(), open).normalize(); if (d.y > -.2) b.copy(d);
       for (const [p, dir, sg] of [['pf', f, 1], ['pb', b, -1]]) { const q = Q().setFromUnitVectors(DN, dir), w = D.hips.clone().multiply(q), fl = smooth(.25, .95, dir.z * sg), sc = V(1 - .06 * fl, 1, 1 - .2 * fl); put(p + 'H' + s, th, D.hips.clone().multiply(half(I0, q)), V(1, 1, 1 - .1 * fl)); put(p + s, th, w, sc); // a raised thigh pulls its cloth snug
-        const push = (1 - .88 * fl) * (clamp(-lv.z * sg * .13 - lv.y * .1 + abs(lv.x) * .04, 0, .85) + .05 + wob * (.03 + min(.1, vel.length() * .02))), side = clamp(-lv.x * k * .1, 0, .5); const a = PV[p + 'T' + s].clone().sub(PV[p + s]).multiply(sc).applyQuaternion(w).add(th); put(p + 'T' + s, a, w.clone().multiply(Q().setFromEuler(new THREE.Euler(-sg * push, 0, k * side))), sc); }
+        const push = (1 - .88 * fl) * (clamp(-lv.z * sg * .13 - lv.y * .1 + abs(lv.x) * .04, 0, .85) + .05 + wob * (.03 + min(.1, vel.length() * .02))), side = clamp(-lv.x * k * .1, 0, .5); const a = PV[p + 'T' + s].clone().sub(PV[p + s]).multiply(sc).applyQuaternion(w).add(th); put(p + 'T' + s, a, w.clone().multiply(Q().setFromEuler(new THREE.Euler(-sg * push, 0, k * side))), sc);
+        if (sg > 0) for (const [n, m] of [['pfI', p + s], ['pfJ', p + 'T' + s]]) { const g = bones[IX[m]].matrix, e = PV[n + s].clone().sub(PV[m]).applyMatrix4(g); put(n + s, e, Q().setFromRotationMatrix(new THREE.Matrix4().extractRotation(g)).multiply(Q().setFromAxisAngle(V(0, 1, 0), -k * .95 * smooth(.35, .95, dir.z))), sc); } } // inner edge drops beside a raised thigh
     }
     tailChain(t, vel, D, P); const two = (rig.pose?.twoHand || 0) > .5; handGrip.visible = two; handRest.visible = !two; group.updateMatrixWorld(true);
   }
