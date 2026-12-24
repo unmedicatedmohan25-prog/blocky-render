@@ -205,7 +205,7 @@ export function buildMask() {
   const iu = { uT: { value: 0 }, uE: { value: 1 } }, fxm = fs => new THREE.ShaderMaterial({ uniforms: iu, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: fs, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   const iris = new THREE.Mesh(new THREE.PlaneGeometry(.044, .044), fxm(IRIS)); iris.position.set(cen.x - .001, cen.y - .001, cen.z + .0045); iris.rotation.y = .30; iris.renderOrder = 3; eye.add(iris);
   const N = 14, fg = new THREE.BufferGeometry(), fp = new Float32Array(4 * N * 6), fu = [], fi = []; for (let f = 0; f < 4; f++) for (let i = 0; i < N; i++) { fu.push(0, i / (N - 1), 1, i / (N - 1)); if (i < N - 1) { const a = (f * N + i) * 2; fi.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } } fg.setAttribute('position', new THREE.BufferAttribute(fp, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(fu, 2)); fg.setIndex(fi);
-  const flame = new THREE.Mesh(fg, fxm(FLAME)); flame.material.blending = THREE.NormalBlending; flame.material.premultipliedAlpha = true; // stays red over white hair flame.frustumCulled = iris.frustumCulled = false; flame.renderOrder = 4; eye.add(flame);
+  const flame = new THREE.Mesh(fg, fxm(FLAME)); flame.material.blending = THREE.NormalBlending; flame.material.premultipliedAlpha = true; flame.frustumCulled = iris.frustumCulled = false; flame.renderOrder = 4; eye.add(flame);
   let crack = 0, shat = 0, eyeK = 1, T = 0; const M = new THREE.Matrix4();
   function apply() {
     u.uCrack.value = Math.max(crack, shat > 0 ? 1 : 0) * (1 - .75 * smooth(.25, .8, shat)); u.uHeat.value = shat > 0 ? 1.3 * (1 - smooth(.15, .7, shat)) : 0; const ek = eyeK * (1 - smooth(.02, .30, shat)); u.uEye.value = ek; iu.uE.value = ek * (.94 + .06 * Math.sin(T * 13)); iris.scale.setScalar(.92 + .10 * Math.min(2, ek));
@@ -249,7 +249,7 @@ function lockSpecs() {
     // sides: over the ears into the mass
     for (let i = 0; i < 3; i++) L('side', [[s * (.070 + i * .003), .190 - i * .036, .022 - i * .014], [s * (.098 + i * .002), .165 - i * .04, -.022 - i * .01], [s * (.112 + i * .006), .095 - i * .042, -.092 - i * .02], [s * (.128 + i * .008), -.02 - i * .03, -.205 - i * .02], [s * (.172 + j(.02)), -.20 - i * .05, -.285 - i * .01], [s * (.225 + j(.06)), -.40 - i * .06 + j(.06), -.335]], .050, .024, { layer: 1 });
     // short wild tufts kicking out at the temples
-    for (let i = 0; i < 3; i++) L('tuft', [[s * .070, .212 - i * .026, .018 - i * .02], [s * (.101 + i * .003), .222 - i * .034, -.014 - i * .02], [s * (.136 + i * .004), .222 - i * .052, -.060 - i * .022], [s * (.178 + i * .012), .238 - i * .075 + j(.02), -.120 - i * .028]], .036, .017, { stiff: .35 });
+    for (let i = 0; i < 3; i++) L('tuft', [[s * .070, .212 - i * .026, .018 - i * .02], [s * (.101 + i * .003), .222 - i * .034, -.014 - i * .02], [s * [.112, .138, .144][i], [.248, .176, .120][i], -.066 - i * .020], [s * [.134, .182, .196][i], [.272, .174, .082][i] + j(.012), -.140 - i * .022]], .036, .017, { stiff: .35 });
     // framing locks: down beside the stone, behind its rim, ending above the shoulder
     L('frame', [[s * .074, .196, .022], [s * .101, .165, .008], [s * .119, .095, 0], [s * .121, .020, -.004], [s * .108, -.045, -.010], [s * .118, -.088, -.024]], .030, .017, { stiff: .3 });
     L('frame', [[s * .076, .165, .0], [s * .104, .120, -.030], [s * .122, .045, -.050], [s * .124, -.030, -.066], [s * .136, -.082, -.088]], .040, .019, { stiff: .4 });
@@ -273,7 +273,7 @@ export function buildKaalHair() {
       .replace('#include <map_fragment>', `{ float a=abs(vU.x-.5)*2.; float l1=abs(a-.30-.25*vS-.10*sin(vU.y*5.+vS*20.)), l2=abs(a-.72+.18*vS+.06*sin(vU.y*7.+vS*9.)); float ww=.045*(1.-vU.y*.6);
           float ln=max(1.-smoothstep(ww*.5,ww,l1), (1.-smoothstep(ww*.35,ww*.8,l2))*step(.35,fract(vS*7.))); ln*=smoothstep(.06,.2,vU.y)*(1.-smoothstep(.82,.95,vU.y)); diffuseColor.rgb*=mix(vec3(1.),vec3(.50,.50,.66),ln*.8);
           diffuseColor.rgb*=mix(vec3(.62,.60,.76),vec3(1.),smoothstep(0.,.22,vU.y)); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.66,.80),smoothstep(.72,1.,vU.y)); }`)
-      .replace('#include <opaque_fragment>', `{ vec3 Ld=directionalLights[0].direction, H=normalize(Ld+normalize(vViewPosition)); float zz=abs(fract(vU.x*4.+vS)-.5)*.34; float th=dot(normalize(vT+normal*(zz-.12)),H); outgoingLight+=vec3(.30,.31,.38)*smoothstep(.9875,.990,sqrt(max(0.,1.-th*th)))*smoothstep(.30,.36,dot(normal,Ld)); }
+      .replace('#include <opaque_fragment>', `{ vec3 Ld=directionalLights[0].direction, H=normalize(Ld+normalize(vViewPosition)); float zz=abs(fract(vU.x*4.+vS)-.5)*.34; float th=dot(normalize(vT+normal*(zz-.12)),H); outgoingLight+=vec3(.30,.31,.38)*smoothstep(.9875,.990,sqrt(max(0.,1.-th*th)))*smoothstep(.30,.36,dot(normal,Ld))*smoothstep(.16,.24,vU.y); }
         #include <opaque_fragment>`);
   });
   const pale = m => { m.userData.uShade.value.setRGB(2.3, 2.3, .95); return m; }; // cancels the violet sky light: shadowed white hair stays silver, not blue
@@ -298,7 +298,7 @@ export function buildKaalHair() {
         dh.copy(s).applyQuaternion(inv).normalize().lerp(d.copy(s).normalize(), free ? smooth(.1, .5, k) : 0).addScaledVector(vc, f).addScaledVector(gc, f);
         dh.x += Math.sin(a) * calm * f; dh.y += Math.sin(a * 1.7 + 1.1) * calm * f * .6; dh.z += Math.sin(a * 1.3 + 2) * calm * f * .3; T.copy(dh.normalize());
         W.applyQuaternion(tq.setFromUnitVectors(Tp, T)); Tp.copy(T); Nr.crossVectors(W, T).normalize(); // Nr = outer face
-        const tip = 1 - (k - .3) / .7, hw = l.w * .5 * (k < .3 ? lerp(.55, 1, smooth(0, .3, k)) : tip ** .72), hh = l.h * .5 * (k < .3 ? lerp(.7, 1, k / .3) : tip ** .6) + .0004;
+        const tip = 1 - (k - .3) / .7, hw = l.w * .5 * (k < .3 ? lerp(line ? 1 : .55, 1, smooth(0, .3, k)) : tip ** .72), hh = l.h * .5 * (k < .3 ? lerp(.7, 1, k / .3) : tip ** .6) + .0004;
         if (i) {
           h.copy(p).applyQuaternion(rel); const R = SK.r, ex = h.x / (R[0] + hh), ey = (h.y - SK.c[1]) / (R[1] + hh), ez = h.z / (R[2] + hh), er = Math.sqrt(ex * ex + ey * ey + ez * ez); if (er < 1 && k > .12) h.set(ex / er * (R[0] + hh), SK.c[1] + ey / er * (R[1] + hh), ez / er * (R[2] + hh));
           const zf = (line ? lerp(.090, .012, smooth(.1, .5, k)) : lerp(.075, .012, smooth(0, .25, k))) - Math.abs(W.z) * hw; if (h.z > zf) h.z = zf; // never forward of the mask's rim

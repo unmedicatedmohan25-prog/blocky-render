@@ -2,7 +2,7 @@
  "scene": "headkaal",
  "sheets": [
   {
-   "name": "hk_d",
+   "name": "hk_a",
    "views": [
     {
      "label": "front"
@@ -13,47 +13,45 @@
      "t": 6
     },
     {
-     "label": "no mask front",
-     "shatter": 1,
-     "t": 0.2
+     "label": "low angle",
+     "az": 22,
+     "el": -25,
+     "t": 2
     },
     {
-     "label": "no mask 3/4",
-     "shatter": 1,
-     "az": 40,
-     "t": 0.2
+     "label": "shut side",
+     "d": 0.75,
+     "az": -32,
+     "t": 1
     },
     {
-     "label": "far front",
-     "d": 7,
+     "label": "eye close",
+     "d": 0.55,
      "at": [
-      0,
-      -0.3,
+      0.03,
+      0.02,
       0
      ],
-     "eye": 1.3
+     "az": 12,
+     "t": 3
     },
     {
-     "label": "eye 0, t 12",
-     "eye": 0,
-     "t": 12,
+     "label": "eye 2",
      "d": 0.95,
-     "az": -15
+     "az": 25,
+     "eye": 2
     },
     {
-     "label": "shatter .03",
-     "shatter": 0.03,
-     "d": 1.1,
-     "az": 25
+     "label": "profile",
+     "az": 90
     },
     {
-     "label": "high back",
-     "az": 140,
-     "el": 30,
-     "d": 2,
+     "label": "back full",
+     "az": 180,
+     "d": 2.6,
      "at": [
       0,
-      -0.1,
+      -0.2,
       -0.1
      ]
     }
@@ -63,149 +61,71 @@
    "h": 720
   },
   {
-   "name": "hk_c",
+   "name": "hk_b",
    "views": [
     {
-     "label": "vel fwd 4",
-     "az": 65,
-     "vel": [
-      0,
-      0,
-      4
-     ],
-     "t": 0.5,
-     "d": 2.6,
+     "label": "crack .3",
+     "d": 0.95,
+     "crack": 0.3,
+     "t": 0.2
+    },
+    {
+     "label": "crack .7",
+     "d": 0.95,
+     "crack": 0.7,
+     "t": 0.5
+    },
+    {
+     "label": "crack 1",
+     "d": 0.95,
+     "az": 20,
+     "crack": 1,
+     "t": 0.9
+    },
+    {
+     "label": "no mask front",
+     "shatter": 1,
+     "t": 0.2
+    },
+    {
+     "label": "shatter .1",
+     "shatter": 0.1,
+     "az": -20,
+     "d": 1.7,
      "at": [
       0,
-      -0.2,
-      -0.1
+      0,
+      0.08
      ]
     },
     {
-     "label": "vel fwd 10",
-     "az": 65,
-     "vel": [
-      0,
-      0,
-      10
-     ],
-     "t": 0.5,
+     "label": "shatter .3",
+     "shatter": 0.3,
+     "az": 35,
+     "el": 12,
      "d": 2.6,
      "at": [
       0,
-      -0.2,
-      -0.1
+      -0.02,
+      0.15
      ]
     },
     {
-     "label": "vel diag 10",
-     "az": 150,
-     "vel": [
-      7,
-      0,
-      7
-     ],
-     "t": 0.5,
-     "d": 2.6,
+     "label": "shatter .6",
+     "shatter": 0.6,
+     "az": 20,
+     "d": 3.6,
      "at": [
       0,
-      -0.2,
-      -0.1
+      -0.08,
+      0.2
      ]
     },
     {
-     "label": "vel side 10",
-     "az": 0,
-     "vel": [
-      10,
-      0,
-      0
-     ],
-     "t": 0.5,
-     "d": 2.6,
-     "at": [
-      0,
-      -0.2,
-      -0.1
-     ]
-    },
-    {
-     "label": "fall 10",
-     "az": 60,
-     "vel": [
-      0,
-      -10,
-      0
-     ],
-     "t": 0.5,
-     "d": 2.6,
-     "at": [
-      0,
-      -0.2,
-      -0.1
-     ]
-    },
-    {
-     "label": "rise 10",
-     "az": 60,
-     "vel": [
-      0,
-      10,
-      0
-     ],
-     "t": 0.5,
-     "d": 2.6,
-     "at": [
-      0,
-      -0.2,
-      -0.1
-     ]
-    },
-    {
-     "label": "look up",
-     "az": 75,
-     "pose": {
-      "head": [
-       -30,
-       0,
-       0
-      ]
-     },
-     "t": 0.5,
-     "d": 2.6,
-     "at": [
-      0,
-      -0.2,
-      -0.1
-     ]
-    },
-    {
-     "label": "lean back, 4",
-     "az": 75,
-     "vel": [
-      0,
-      0,
-      -4
-     ],
-     "pose": {
-      "spine": [
-       -20,
-       0,
-       0
-      ],
-      "chest": [
-       -10,
-       0,
-       0
-      ]
-     },
-     "t": 0.5,
-     "d": 2.6,
-     "at": [
-      0,
-      -0.2,
-      -0.1
-     ]
+     "label": "no mask 3/4",
+     "shatter": 1,
+     "az": 40,
+     "t": 0.2
     }
    ],
    "cols": 4,
