@@ -1,11 +1,3 @@
 { "scene": "bodykaal", "sheets": [
- { "name": "k1", "cols": 4, "w": 540, "h": 960, "views": [
-  {"label":"neutral front","az":-15},{"label":"still 3q","p":"still","az":35},{"label":"back","az":165},{"label":"guard","p":"guard","az":30},
-  {"label":"sweep back","p":"sweep","az":150},{"label":"lunge","p":"lunge","az":60,"vel":[0,0,5]},{"label":"tuck side","p":"tuck","at":"mid","az":80,"d":3.6,"vel":[0,1,-3]},{"label":"tuck back","p":"tuck","at":"mid","az":200,"d":3.6,"vel":[0,1,-3]}] },
- { "name": "k2", "cols": 4, "w": 540, "h": 960, "views": [
-  {"label":"guard>overhead .5","p":"guard","to":"overhead","k":0.5,"az":30},{"label":"overhead>sweep .5","p":"overhead","to":"sweep","k":0.5,"az":-30},{"label":"overhead>sweep .7 back","p":"overhead","to":"sweep","k":0.7,"az":160},{"label":"sweep>lunge .5","p":"sweep","to":"lunge","k":0.5,"az":-60},
-  {"label":"open>tuck .5","p":"open","to":"tuck","k":0.5,"at":"mid","az":70,"d":3.8},{"label":"tuck>neutral .5","p":"tuck","to":"neutral","k":0.5,"at":"mid","az":70,"d":3.8},{"label":"dash back","p":"guard","az":90,"vel":[0,0,-7]},{"label":"leap","p":"open","az":-40,"vel":[3,5,0],"o":{"pos":[0,0.6,0],"footL":[0.13,0.4,0.3],"footR":[-0.13,0.05,-0.4],"handL":[0.45,1.2,0.35],"handR":[-0.45,1.1,0.3]}}] },
- { "name": "k3", "cols": 4, "w": 540, "h": 720, "views": [
-  {"label":"torso front","at":"chest","az":10,"d":1.35},{"label":"torso left","at":"chest","az":65,"d":1.35},{"label":"back lit","at":"chest","az":180,"d":1.5,"o":{"yaw":180}},{"label":"neck","at":"neck","az":-30,"d":0.8},
-  {"label":"hand R","at":"handR","az":-60,"d":0.6},{"label":"hand L free","at":"handL","az":40,"d":0.7},{"label":"guard hands","p":"guard","at":"handR","az":-20,"d":0.75},{"label":"guard hands other side","p":"guard","at":"handR","az":110,"d":0.8},
-  {"label":"tuck hips","p":"tuck","at":"hips","az":60,"d":1.8},{"label":"lunge hips","p":"lunge","at":"hips","az":40,"d":1.6},{"label":"overhead hands","p":"overhead","at":"handR","az":20,"d":0.8},{"label":"knee bent","p":"lunge","at":"kneeL","az":50,"d":1.2}] } ] }
+ { "name": "k1", "cols": 2, "w": 1080, "h": 1920, "views": [ {"label":"still hero","p":"still","az":28,"d":3.7},{"label":"guard close","p":"guard","at":"chest","az":-25,"d":2.2} ] },
+ { "name": "k2", "cols": 4, "w": 540, "h": 960, "views": [ {"label":"back lit","az":180,"o":{"yaw":180}},{"label":"dash back","p":"guard","az":60,"vel":[0,0,-7]},{"label":"dash back rear","p":"guard","az":140,"vel":[0,0,-7]},{"label":"dash side","p":"lunge","az":-60,"vel":[6,0,2]} ] } ] }
