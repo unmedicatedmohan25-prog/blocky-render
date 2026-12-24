@@ -177,7 +177,7 @@ const IRIS = `uniform float uT,uE; varying vec2 v; float h(float n){return fract
     float disc=1.-smoothstep(.80,.86,r+fl*.10); float ring=smoothstep(.60,.70,r)*disc; float rays=step(.52,ns(vec2(a*9.,r*2.)))*.35;
     vec3 c=mix(vec3(1.9,.03,.02),vec3(2.7,.16,.04),clamp(1.15-r*1.3+rays,0.,1.)); c=mix(c,vec3(1.1,.02,.02),ring); c=mix(c,vec3(3.4,.95,.35),(1.-smoothstep(.0,.10,abs(hg)))*step(abs(p.y),.66)*.8); c=mix(c,vec3(.05,0.,.0),pupil);
     float halo=exp(-max(0.,r-.8)*5.)*(1.-disc); vec3 o=c*disc*uE+vec3(.75,.03,.02)*halo*uE*(1.-smoothstep(.75,1.,r)); gl_FragColor=vec4(o,1.); }`;
-const FLAME = 'uniform float uE; varying vec2 v; void main(){ float x=abs(v.x-.5)*2.; float k=(1.-smoothstep(.55,1.,x))*smoothstep(0.,.12,v.y)*(1.-v.y); gl_FragColor=vec4(mix(vec3(1.5,.02,.02),vec3(2.2,.17,.05),(1.-x)*(1.-v.y))*k*min(uE,1.4)*.8,1.); }';
+const FLAME = 'uniform float uE; varying vec2 v; void main(){ float x=abs(v.x-.5)*2.; float k=(1.-smoothstep(.55,1.,x))*smoothstep(0.,.12,v.y)*(1.-v.y); gl_FragColor=vec4(mix(vec3(1.5,.02,.02),vec3(2.2,.17,.05),(1.-x)*(1.-v.y))*k*min(uE,1.4)*.8,min(1.,k*1.6*uE)); }';
 
 export function buildMask() {
   const { whole, pieces, cm } = maskGeometry(), root = new THREE.Group(); root.name = 'kaalMask';
@@ -205,7 +205,7 @@ export function buildMask() {
   const iu = { uT: { value: 0 }, uE: { value: 1 } }, fxm = fs => new THREE.ShaderMaterial({ uniforms: iu, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: fs, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   const iris = new THREE.Mesh(new THREE.PlaneGeometry(.044, .044), fxm(IRIS)); iris.position.set(cen.x - .001, cen.y - .001, cen.z + .0045); iris.rotation.y = .30; iris.renderOrder = 3; eye.add(iris);
   const N = 14, fg = new THREE.BufferGeometry(), fp = new Float32Array(4 * N * 6), fu = [], fi = []; for (let f = 0; f < 4; f++) for (let i = 0; i < N; i++) { fu.push(0, i / (N - 1), 1, i / (N - 1)); if (i < N - 1) { const a = (f * N + i) * 2; fi.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } } fg.setAttribute('position', new THREE.BufferAttribute(fp, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(fu, 2)); fg.setIndex(fi);
-  const flame = new THREE.Mesh(fg, fxm(FLAME)); flame.frustumCulled = iris.frustumCulled = false; flame.renderOrder = 4; eye.add(flame);
+  const flame = new THREE.Mesh(fg, fxm(FLAME)); flame.material.blending = THREE.NormalBlending; flame.material.premultipliedAlpha = true; // stays red over white hair flame.frustumCulled = iris.frustumCulled = false; flame.renderOrder = 4; eye.add(flame);
   let crack = 0, shat = 0, eyeK = 1, T = 0; const M = new THREE.Matrix4();
   function apply() {
     u.uCrack.value = Math.max(crack, shat > 0 ? 1 : 0) * (1 - .75 * smooth(.25, .8, shat)); u.uHeat.value = shat > 0 ? 1.3 * (1 - smooth(.15, .7, shat)) : 0; const ek = eyeK * (1 - smooth(.02, .30, shat)); u.uEye.value = ek; iu.uE.value = ek * (.94 + .06 * Math.sin(T * 13)); iris.scale.setScalar(.92 + .10 * Math.min(2, ek));
@@ -243,6 +243,8 @@ function lockSpecs() {
     const a = (i / (n - 1) * 2 - 1) * (l ? .8 : 1), x = a * .066, top = .247 + l * .014 - Math.abs(a) * .042, up = l ? .012 + r() * .035 : 0;
     L('crown', [[x, .204 - Math.abs(a) * .022, .062 - Math.abs(a) * .030], [x * 1.15, top + .002, .018 - l * .02], [x * 1.32 + j(.01), top - .004 + up * .4, -.062], [x * 1.6 + j(.02), .190 + l * .022 + up, -.150], [x * 2.0 + j(.05), .07 + l * .08 + up * 1.2, -.235 - l * .02], [x * 2.5 + j(.08), -.10 + l * .17 + up * 1.6 + j(.06), -.315 - l * .05]], .046 + r() * .010, .022, { layer: l, stiff: .55 });
   } }
+  // hairline: combed straight back off the forehead, hiding the scalp once the mask is gone
+  for (let i = 0; i < 11; i++) { const a = i / 5 - 1, b = a * a, x = a * .068; L('line', [[x * .98, .194 - b * .020, .078 - b * .046], [x * 1.08, .228 - b * .032, .056 - b * .046], [x * 1.18, .254 - b * .044, .004 - b * .030], [x * 1.28 + j(.008), .250 - b * .046, -.062 - b * .01], [x * 1.45 + j(.02), .215 - b * .04 + j(.02), -.135]], .030 + r() * .006, .012, { stiff: .3 }); }
   for (const s of [-1, 1]) {
     // sides: over the ears into the mass
     for (let i = 0; i < 3; i++) L('side', [[s * (.070 + i * .003), .190 - i * .036, .022 - i * .014], [s * (.098 + i * .002), .165 - i * .04, -.022 - i * .01], [s * (.112 + i * .006), .095 - i * .042, -.092 - i * .02], [s * (.128 + i * .008), -.02 - i * .03, -.205 - i * .02], [s * (.172 + j(.02)), -.20 - i * .05, -.285 - i * .01], [s * (.225 + j(.06)), -.40 - i * .06 + j(.06), -.335]], .050, .024, { layer: 1 });
@@ -286,11 +288,11 @@ export function buildKaalHair() {
     let chest = root.parent; while (chest && chest.name !== 'chest') chest = chest.parent;
     root.updateWorldMatrix(true, false); root.getWorldQuaternion(q1); if (chest) chest.getWorldQuaternion(q2); else q2.copy(q1); // the mane hangs from the head but rests in the chest's frame
     rel.copy(q1).invert().multiply(q2); inv.copy(rel).invert(); c2.copy(q2).invert();
-    vc.set(0, 0, 0); if (vel) vc.copy(vel).applyQuaternion(c2); const sp = vc.length(); if (sp > 1e-5) vc.multiplyScalar(-1.75 * Math.tanh(sp / 8) / sp); if (vc.z > 0) vc.z *= .12; vc.y *= vc.y < 0 ? .5 : .62;
+    vc.set(0, 0, 0); if (vel) vc.copy(vel).applyQuaternion(c2); const sp = vc.length(); if (sp > 1e-5) vc.multiplyScalar(-2.4 * Math.tanh((sp / 9) ** 1.3) / sp); if (vc.z > 0) vc.z *= .12; vc.y *= vc.y < 0 ? .5 : .55; if (vc.y > 0) vc.z -= vc.y * .5;
     gc.set(0, -1, 0).applyQuaternion(c2).add(h.set(0, 1, 0)).multiplyScalar(.7); if (gc.z > 0) gc.z *= .15; const calm = .05 + .10 * Math.min(1, sp / 8);
     let v = 0;
     for (const l of locks) {
-      p.copy(l.root).applyQuaternion(inv); W.copy(l.W0).applyQuaternion(inv); Tp.copy(l.seg[0]).applyQuaternion(inv).normalize(); const free = l.kind !== 'tuft' && l.kind !== 'frame';
+      p.copy(l.root).applyQuaternion(inv); W.copy(l.W0).applyQuaternion(inv); Tp.copy(l.seg[0]).applyQuaternion(inv).normalize(); const free = l.kind !== 'tuft' && l.kind !== 'frame' && l.kind !== 'line', line = l.kind === 'line';
       for (let i = 0; i < RINGS; i++) {
         const k = i / (RINGS - 1), f = smooth(.05, .75, k) * l.stiff, s = l.seg[Math.min(i, RINGS - 2)], a = t * 3.1 - k * 3.4 + l.seed * .5;
         dh.copy(s).applyQuaternion(inv).normalize().lerp(d.copy(s).normalize(), free ? smooth(.1, .5, k) : 0).addScaledVector(vc, f).addScaledVector(gc, f);
@@ -299,7 +301,7 @@ export function buildKaalHair() {
         const tip = 1 - (k - .3) / .7, hw = l.w * .5 * (k < .3 ? lerp(.55, 1, smooth(0, .3, k)) : tip ** .72), hh = l.h * .5 * (k < .3 ? lerp(.7, 1, k / .3) : tip ** .6) + .0004;
         if (i) {
           h.copy(p).applyQuaternion(rel); const R = SK.r, ex = h.x / (R[0] + hh), ey = (h.y - SK.c[1]) / (R[1] + hh), ez = h.z / (R[2] + hh), er = Math.sqrt(ex * ex + ey * ey + ez * ez); if (er < 1 && k > .12) h.set(ex / er * (R[0] + hh), SK.c[1] + ey / er * (R[1] + hh), ez / er * (R[2] + hh));
-          const zf = lerp(.075, .012, smooth(0, .25, k)) - Math.abs(W.z) * hw; if (h.z > zf) h.z = zf; // never forward of the mask's rim
+          const zf = (line ? lerp(.090, .012, smooth(.1, .5, k)) : lerp(.075, .012, smooth(0, .25, k))) - Math.abs(W.z) * hw; if (h.z > zf) h.z = zf; // never forward of the mask's rim
           p.copy(h).applyQuaternion(inv);
           if (p.y < .045) { const e = .098 + Math.hypot(W.x, W.z) * hw + hh, r = Math.hypot(p.x, p.z + .012) || 1e-5, q = lerp(r, Math.max(r, e), smooth(.045, .0, p.y)); p.x *= q / r; p.z = (p.z + .012) * q / r - .012; } // round the neck
           if (free) { const e = Math.abs(W.z) * hw + Math.abs(Nr.z) * hh, ye = p.y - Math.abs(W.y) * hw - Math.abs(Nr.y) * hh, lim = lerp(BACK.z, .02, smooth(BACK.y + .05, .17, ye)) - e - l.layer * .012 * smooth(.3, .6, k); if (p.z > lim) p.z = lim; }
