@@ -35,7 +35,7 @@ fs.mkdirSync('out', { recursive: true });
 const say = m => { console.log(m); fs.appendFileSync(`out/log-${part}.txt`, m + '\n'); };
 try {
   if (job.frames) {
-    const [a, b] = job.frames, n = Math.min(20, job.chunks || 20), mine = []; for (let i = a + part; i < b; i += n) mine.push(i); // interleaved = even load
+    const [a, b] = job.frames, n = Math.min(20, job.chunks || 20), mine = []; for (let i = a + part; i < b; i += n) if (!(job.skip && i >= job.skip[0] && i < job.skip[1])) mine.push(i); // interleaved = even load
     await Promise.all([0, 1].map(async w => {
       let B = await open();
       for (let k = w; k < mine.length; k += 2) {
