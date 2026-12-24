@@ -104,7 +104,7 @@ const FOG = `vec3 moonDir(){ vec2 r=radians(uM.xy); return vec3(sin(r.x)*cos(r.y
 // weathered stone and metal. scale = texture repeats per metre; kind = 'stone' | 'cliff' | 'land' | 'metal'
 function stone(o = {}) {
   const { scale = .42, kind = 'stone', bump = 1, ...p } = o, metal = kind === 'metal', m = toon({ color: '#ffffff', rim: 0, vertexColors: true, rough: metal ? .4 : .86, metal: metal ? 1 : 0, ...p }), base = m.onBeforeCompile, uS = { value: scale }, uB = { value: bump };
-  m.userData.uShade.value.setRGB(.9, 1.04, .95); m.defines = { ...m.defines, ['K_' + kind.toUpperCase()]: 1 };
+  m.userData.uShade.value.setRGB(1.0, .98, .78); m.defines = { ...m.defines, ['K_' + kind.toUpperCase()]: 1 };
   m.onBeforeCompile = s => { base(s); Object.assign(s.uniforms, uni, { uS, uB });
     s.vertexShader = 'attribute float ed; varying vec3 vWP, vLP, vLN; varying float vE;\n' + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       { vec4 w=vec4(transformed,1.);
@@ -129,11 +129,11 @@ function stone(o = {}) {
           #if defined(K_STONE)
           q+=vColor.xy*23.;
           #endif
-          vec4 a=texture2D(tD,q*uS), b=texture2D(tD,q.yx*uS*3.3+.37); vec3 big=texture2D(tN,q*uS*.16+.21).rgb; vec2 g=(a.rg-.5)*.95+(b.gr-.5)*.55;
+          vec4 a=texture2D(tD,q*uS), b=texture2D(tD,q.yx*uS*3.3+.37); vec3 big=texture2D(tN,q*uS*.16+.21).rgb; vec2 g=(a.rg-.5)*1.35+(b.gr-.5)*1.0;
           #if defined(K_CLIFF)
           vec4 c4=texture2D(tD,q*uS*.23+.61); g+=(c4.rg-.5)*2.2; float strat=texture2D(tN,vec2(q.x*.012,vLP.y*.16+big.r*.10)).r; diffuseColor.rgb*=(.45+.95*strat)*(.62+.75*c4.b); g*=1.35;
           #endif
-          float t=a.b*.6+b.b*.4; diffuseColor.rgb*=.30+1.38*t; diffuseColor.rgb*=mix(vec3(.80,.90,1.05),vec3(1.10,1.0,.86),smoothstep(.3,.7,big.g)); diffuseColor.rgb*=.66+.62*big.r;
+          float t=a.b*.6+b.b*.4; diffuseColor.rgb*=.30+1.38*t; diffuseColor.rgb*=mix(vec3(.88,.94,1.0),vec3(1.12,1.0,.84),smoothstep(.3,.7,big.g)); diffuseColor.rgb*=.66+.62*big.r;
           float side=1.-smoothstep(.3,.7,n.y); float run=texture2D(tN,vec2(q.x*.55,q.y*.045+.3)).g; diffuseColor.rgb*=1.-side*.50*smoothstep(.48,.72,run);
           float rim=pow(clamp(vE,0.,1.),9.); float low=1.-a.a;
           #if defined(K_LAND)
@@ -147,9 +147,9 @@ function stone(o = {}) {
           #if defined(K_LAND)
           mossy=0.;
           #endif
-          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.026,.036,.015)*(.5+1.1*b.b),mossy*.80); g*=1.-.35*mossy; gR=.92-.22*a.a;
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.026,.036,.015)*(.25+1.6*b.b),mossy*.80); g+=(texture2D(tD,q*uS*7.3).rg-.5)*1.3*mossy; gR=.92-.22*a.a;
           #if defined(K_STONE)
-          diffuseColor.rgb*=vec3(.74,.98,1.06);
+          diffuseColor.rgb*=vec3(.80,.97,.96);
           { float fl=smoothstep(.80,.95,n0.y)*smoothstep(-.09,-.05,vWP.y)*(1.-smoothstep(.02,.05,vWP.y))*(1.-smoothstep(2.62,2.72,abs(vWP.z))); float wn=textureLod(tN,vWP.xz*.115+vec2(.13,.52),0.).r*.62+textureLod(tN,vWP.xz*.36+.4,0.).g*.38;
             float lvl=wn+(.5-a.a)*.36+rim*.05; gP=fl*smoothstep(.565,.600,lvl); gW=fl*smoothstep(.34,.58,lvl);
             float damp=max(gW,side*.6*smoothstep(.50,.72,run)); diffuseColor.rgb*=mix(1.,.50,damp)*mix(1.,.55,gP); gR=mix(gR,.34,damp*.85); gR=mix(gR,.24,gP); g*=1.-.45*gW; g*=1.-gP; if(gP>0.) g+=(texture2D(tN,vWP.xz*.9+uT*.012).rg-.5)*.012*gP; }
@@ -164,7 +164,7 @@ function stone(o = {}) {
         #endif`)
       .replace('#include <opaque_fragment>', `{ vec3 wn=normalize((vec4(normal,0.)*viewMatrix).xyz), v=normalize(cameraPosition-vWP); float w=0.; for(int i=0;i<${LAMPS.length};i++){ vec3 L=uLamp[i].xyz-vWP; float D=length(L), r=uLamp[i].w; if(D<r){ float e=1.-D/r; w+=e*e*(.18+.82*max(0.,dot(wn,L/D)))/(.10+D*D*.55)*(r*r*.075); } }
         #ifndef K_METAL
-          { vec3 ds=reflectedLight.directSpecular; outgoingLight+=ds/(1.+ds*2.6)*.8-ds; }
+          { vec3 ds=reflectedLight.directSpecular; outgoingLight+=ds/(1.+ds*4.)*.7-ds; }
         #endif
           outgoingLight+=diffuseColor.rgb*vec3(2.9,1.18,.36)*min(w,3.2)*uFl;
         #if defined(K_METAL)
@@ -187,7 +187,7 @@ function skyMat() {
     fragmentShader: `varying vec3 vD; uniform sampler2D tM,tN; uniform vec3 uM; uniform float uT,uDark; ${FOG}
       float h2(vec2 p){ p=fract(p*vec2(.1031,.1030)+vec2(.11,.37)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13); }
       vec3 N(vec2 u){ return textureLod(tN,u,0.).rgb; }
-      float dn(vec2 p){ vec2 w=N(p*.45+.1).rg-.5; return N(p+w*.20).r*.60+N(p*2.6+w*.5).g*.27+N(p*7.3-w*.4).r*.13; }
+      float dn(vec2 p){ vec2 w=N(p*.45+.1).rg-.5; return N(p+w*.24).r*.54+N(p*2.6+w*.6).g*.29+N(p*7.3-w*.9).r*.17; }
       float dl(vec2 p){ return N(p).r*.68+N(p*2.6+.07).g*.32; }
       vec3 stars(vec2 u, float n, float th, float sz, float amp){ vec2 g=u*n, id=floor(g); float r=h2(id); if(r<th) return vec3(0.); vec2 o=vec2(h2(id+17.3),h2(id+41.7))*.8+.1; float d=length(fract(g)-o)/n; float b=pow(h2(id+73.1),5.)+.10; float tw=.82+.18*sin(uT*(2.+4.*r)+r*90.); return mix(vec3(1.,.80,.62),vec3(.72,.84,1.),h2(id+9.4))*exp(-d*d/(sz*sz))*b*tw*amp; }
       void main(){ vec3 d=normalize(vD); float az=atan(d.x,-d.z), el=asin(clamp(d.y,-1.,1.)), A=az/6.28318;
@@ -196,13 +196,13 @@ function skyMat() {
         float disc=1.-smoothstep(.994,1.004,a);
         if(disc<1.){ vec2 u=vec2(az*cos(el),el); vec3 s=stars(u,150.,.80,.00052,.55)+stars(u+3.7,52.,.80,.00072,1.7); s+=vec3(.010,.012,.017)*smoothstep(.45,.9,N(vec2(az*.35+el*.5,el*.3)).r); c+=s*smoothstep(.03,.40,el)*smoothstep(1.1,3.2,a)*(1.-disc); }
         c+=(vec3(.20,.024,.014)*exp(-max(a-1.,0.)*3.6)+vec3(.050,.010,.008)*exp(-max(a-1.,0.)*.8))*(1.-disc);
-        if(a<1.01){ float t=textureLod(tM,p*.5+.5,0.).r; float mu=sqrt(max(0.,1.-a*a)); t=pow(t,1.75)*1.25; float lim=mix(.40,1.,pow(mu,.55)); float um=.62+.50*smoothstep(-.9,1.,dot(p,normalize(vec2(-.55,.83)))); // limb darkening and the edge of the earth shadow
-          vec3 m=mix(vec3(.075,.006,.005),vec3(.86,.088,.036),t)*lim*um; m+=vec3(.34,.085,.034)*smoothstep(.50,1.05,um*lim*t); m=mix(m,hz*1.2,.16*smoothstep(.2,-1.,p.y)+.07); c=mix(c,m,disc); }
+        if(a<1.01){ float t=textureLod(tM,p*.5+.5,0.).r; float mu=sqrt(max(0.,1.-a*a)); t=pow(t,1.75)*1.25; float lim=mix(.28,1.,pow(mu,.6)); float um=.62+.50*smoothstep(-.9,1.,dot(p,normalize(vec2(-.55,.83)))); // limb darkening and the edge of the earth shadow
+          vec3 m=mix(vec3(.075,.006,.005),vec3(.70,.060,.026),t)*lim*um; m+=vec3(.26,.060,.024)*smoothstep(.50,1.05,um*lim*t); m=mix(m,hz*1.2,.16*smoothstep(.2,-1.,p.y)+.07); c=mix(c,m,disc); }
         // cloud deck: two sheets seen in perspective, lit from behind by the moon through their thin edges
         float up=d.y+.10; if(d.y>.005){ vec2 q=d.xz/up*.30+vec2(uT*.0011,uT*.0004), pm=md.xz/(md.y+.10)*.30+vec2(uT*.0011,uT*.0004), dir=pm-q; float L=length(dir); dir/=max(L,1e-3); dir*=min(L,1.);
-          float cov=N(q*.21+.33).g, n=dn(q), th=mix(.57,.40,smoothstep(.30,.70,cov))+.05*disc; float den=smoothstep(th,th+.34,n), e=smoothstep(.015,.10,d.y);
+          float cov=N(q*.21+.33).g, n=dn(q), th=mix(.60,.42,smoothstep(.30,.70,cov))+.05*disc; float den=smoothstep(th,th+.25,n), e=smoothstep(.015,.10,d.y);
           float l1=smoothstep(th,th+.34,dl(q+dir*.035)), l2=smoothstep(th,th+.34,dl(q+dir*.095)); float T=exp(-(l1*1.5+l2*1.2)*1.25-den*1.9), al=(1.-exp(-den*4.6))*e; al*=mix(1.,.62,disc);
-          float ph=.85*exp(-an*7.)+.07*exp(-an*1.7); vec3 cc=mix(vec3(.020,.027,.040),hz*.62,exp(-d.y*7.)); cc+=vec3(1.10,.21,.13)*T*ph+vec3(.060,.076,.102)*T*(.30+.70*smoothstep(.0,.7,d.y)); cc+=disc*c*.25*T; c=mix(c,cc,al);
+          float ph=.85*exp(-an*7.)+.07*exp(-an*1.7); vec3 cc=mix(vec3(.020,.027,.040),hz*.62,exp(-d.y*7.)); cc+=vec3(.90,.15,.10)*T*ph+vec3(.060,.076,.102)*T*(.30+.70*smoothstep(.0,.7,d.y)); cc+=disc*c*.25*T; c=mix(c,cc,al);
           vec2 q2=d.xz/(d.y+.16)*vec2(.16,.52)+vec2(uT*.0007,.4); float ci=smoothstep(.50,.95,N(q2+(N(q2*.5).rg-.5)*.25).g*.7+N(q2*3.7).r*.3); c+=(vec3(.030,.038,.052)+vec3(.42,.085,.055)*ph)*ci*e*(1.-al)*(1.-.75*disc); }
         // mountain ranges: each nearer one darker, with mist lying between them
         if(el<.22){ float mz=exp(-pow(acos(clamp(dot(normalize(d.xz),normalize(md.xz)),-1.,1.)),2.)*9.); for(int i=0;i<4;i++){ float f=float(i); float r=N(vec2(A*(2.+f*2.)+f*.31,.13+f*.27)).b*.105+N(vec2(A*(8.+f*5.)+.2,.6+f*.1)).r*.040+N(vec2(A*(37.+f*17.),.21+f*.2)).b*.011+N(vec2(A*(121.+f*40.),.4)).r*.004; float H=(.040-f*.036+r*(1.-f*.10)-.028)*mix(1.,.50,mz)-.014; float dd=H-el; if(dd>-.004){ float sh=N(vec2(A*(31.+f*12.)+el*3.,el*9.+f*.3)).b*.6+N(vec2(A*90.-el*8.,el*21.)).g*.4; vec3 mc=mix(hz*.86,vec3(.017,.023,.033),.20+f*.20); mc*=.80+.42*sh*(.4+f*.2); float ms=smoothstep(.0,.085-.008*f,dd+.03*(N(vec2(A*7.+uT*.0009*(1.+f),el*2.+f*.4)).r-.5)); mc=mix(mc,hz*(1.02-.05*f),ms*.90); c=mix(c,mc,smoothstep(-.0004,.0006,dd)); } } }
@@ -263,10 +263,11 @@ function temple(dir, B, G, F, R, ruined) { // local +x = away from the bridge, x
   shikhara(B, 8.5, 0, -8, 1.3, 4.6, R, { ...o, tiers: 7 }); shikhara(B, 8.5, 0, 8, 1.3, 4.6, R, { ...o, tiers: 7, cut: ruined ? .6 : 1 });
   // old tree
   const tz = dir > 0 ? -7 : 7; B.at(3.6, -.2, tz).lathe([[.5, 0], [.36, .8], [.3, 1.8], [.42, 2.6]], 7, C('#4a3560'), .12); for (let i = 0; i < 5; i++) { const a = i * 1.26; B.at(3.6, 2.1, tz, Math.sin(a) * .9, 0, Math.cos(a) * .9).lathe([[.17, 0], [.1, 1.3], [.04, 2.1]], 5, C('#4a3560')); }
-  for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 1.9 * Math.sqrt(i / 16), s = .75 + R() * .5, k = vary(i % 3 ? '#2a3322' : '#38402a', R, .15); B.at(3.6 + Math.cos(a) * r, 3.9 - r * .35 + R() * .5, tz + Math.sin(a) * r, R(), R(), R()); lump(B, s, k, R); }
+  for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 1.9 * Math.sqrt(i / 16), s = .75 + R() * .5, k = vary(i % 3 ? '#2a3322' : '#38402a', R, .15); B.at(3.6 + Math.cos(a) * r, 3.9 - r * .35 + R() * .5, tz + Math.sin(a) * r, R(), R(), R()); lump(B, s * .62, k, R); leaves(B, s * 1.12, k, 170, a * 7 + i); }
   B.base = G.base = F.base = null;
 }
 function lump(B, r, col, R, fl = .8) { const n = 7, rg = [[.45, -.8], [.92, -.35], [1, .15], [.72, .65], [.25, .93]].map(([q, y]) => Array.from({ length: n }, (_, i) => { const a = i / n * 6.283, k = r * q * (.86 + R() * .28); return [Math.cos(a) * k, y * r * fl, Math.sin(a) * k]; })); B.loft(rg, col, true, true); }
+function leaves(B, r, col, n, seed) { const q = rng(Math.floor(seed * 100) + 3); for (let i = 0; i < n; i++) { const a = q() * 6.283, c = q() * 2 - 1, s = Math.sqrt(1 - c * c), k = r * (.62 + .5 * q()), x = Math.cos(a) * s * k, y = c * k * .8, z = Math.sin(a) * s * k, l = .10 + .10 * q(), b = q() * 6.283, t = q() * 1.6 - .8, dx = Math.cos(b) * l, dz = Math.sin(b) * l, dy = t * l, w = .34, m = col.clone().multiplyScalar(.6 + q() * .9), e = [x + dx, y + dy, z + dz], f = [x + dx * .5 - dz * w, y + dy * .5 + .02, z + dz * .5 + dx * w], g = [x + dx * .5 + dz * w, y + dy * .5 - .02, z + dz * .5 - dx * w]; B.tri([x, y, z], f, e, m); B.tri([x, y, z], e, g, m); B.tri([x, y, z], e, f, m); B.tri([x, y, z], g, e, m); } }
 function cliff(B, dir, R) { // layered strata, undercut below the lip
   const n = 116, cx = dir * 31.2, f = fbm(dir > 0 ? 201 : 301, 6, 4), rings = [], lv = []; let y = -.24; while (y > -62) { const th = .9 + R() * 2.5, led = (R() - .5) * .075, dep = -y / 60, k = 1.0 - .16 * Math.sin(Math.min(1, dep * 2.2) * 2.6) + dep * dep * .5; lv.push([y, k + led + .02], [y - th * .82, k + led]); y -= th; }
   for (const [yy, kk] of lv) rings.push(Array.from({ length: n }, (_, j) => { const a = j / n * 6.28318, c = Math.cos(a), s = Math.sin(a), e = .5, w = f(j / n, -yy / 40), w2 = f(j / n * 3, -yy / 14 + .3), q = kk + (w - .5) * .22 * Math.min(1, -yy / 5) + (w2 - .5) * .10 * Math.min(1, .15 - yy / 4); return [cx + Math.sign(c) * Math.abs(c) ** e * 17.2 * q, yy + (w - .5) * .5 * Math.min(1, -yy / 3), Math.sign(s) * Math.abs(s) ** e * 13.5 * q]; }));
@@ -311,7 +312,11 @@ const SLAB = ['#857ba4', '#726893', '#978ba8', '#665d8c', '#86739a', '#a08fa2', 
 function parapet(B, x0, x1, z, full, R, stub) { // one bay: post at x0, carved panel to x1. full 0..1 = how much is left standing
   const w = x1 - x0, sd = Math.sign(-z), hx = '#8f7898', cx = (x0 + x1) / 2, ph = stub ? .12 + R() * .1 : full > .35 ? 1 : .3 + R() * .35;
   B.at(x0, ph / 2, z).box(.27, ph, .32, vary(hx, R), .03, .008, R); if (full > .35 && !stub) { B.at(x0, 1.04, z).box(.36, .1, .4, vary('#a0859c', R), .03); B.at(x0, 1.09, z).lathe([[.13, 0], [.16, .06], [.07, .15], [.02, .2]], 8, vary('#a0859c', R)); for (const y of [.3, .68]) B.at(x0, y, z + sd * .165).box(.17, .22, .04, vary('#77659a', R), .02); }
-  const n = 9, top = i => { const u = i / n; if (stub) return .07 + .13 * hash(x0 * 3 + i); if (full >= 1) return .74; const cut = full + .5 * (hash(x0 * 7 + Math.floor(i * .7) * 1.7) - .5) + (u - .5) * .5 * Math.sign(hash(x0) - .5); return clamp(cut * .74, .08, .74); }, poly = []; for (let i = 0; i <= n; i++) poly.push([x0 + .13 + (w - .26) * i / n, top(i)]); const pc = vary(hx, R, .06), e = .09, bk = pc.clone().multiplyScalar(1.12); B.at(0, 0, z); for (let i = 0; i < n; i++) { const [a, p] = poly[i], [b, q] = poly[i + 1]; B.quad([a, 0, e], [b, 0, e], [b, q, e], [a, p, e], pc); B.quad([b, 0, -e], [a, 0, -e], [a, p, -e], [b, q, -e], pc); B.quad([a, p, e], [b, q, e], [b, q, -e], [a, p, -e], bk); } { const [a, p] = poly[0], [b, q] = poly[n]; B.quad([a, 0, -e], [a, 0, e], [a, p, e], [a, p, -e], pc); B.quad([b, 0, e], [b, 0, -e], [b, q, -e], [b, q, e], pc); }
+  const n = 9, top = i => { const u = i / n; if (stub) return .07 + .13 * hash(x0 * 3 + i); if (full >= 1) return .74; const cut = full + .5 * (hash(x0 * 7 + Math.floor(i * .7) * 1.7) - .5) + (u - .5) * .5 * Math.sign(hash(x0) - .5); return clamp(cut * .74, .08, .74); }, poly = []; for (let i = 0; i <= n; i++) poly.push([x0 + .13 + (w - .26) * i / n, top(i)]); const pc = vary(hx, R, .06), e = .09, bk = pc.clone().multiplyScalar(1.12); B.at(0, 0, z);
+  const whole = full >= 1, m = whole ? 6 : 44, K = whole ? 1 : 5, wv = (a, f) => { const x = a * f, k = Math.floor(x), t = x - k; return lerp(hash(k + z), hash(k + 1 + z), t * t * (3 - 2 * t)) - .5; }; // height of the fracture at (along, across)
+  const yt = (i, k) => { const u = i / m, x = lerp(poly[0][0], poly[n][0], u); if (whole) return .74; const g = u * n, a = Math.min(n - 1, Math.floor(g)), v = k / K - .5; return Math.max(.04, lerp(poly[a][1], poly[a + 1][1], g - a) + .085 * wv(x * 1.3 + v * .35, 11) + .05 * wv(x + v * .7 + 9, 31) + .022 * (hash(x * 91 + k * 7.3) - .5) - (k === 0 || k === K ? .028 + .03 * hash(x * 37 + k) : 0) + v * .10 * Math.sign(hash(x0 + 2) - .5)); }, px = i => lerp(poly[0][0], poly[n][0], i / m), zk = k => lerp(e, -e, k / K);
+  for (let i = 0; i < m; i++) { const a = px(i), b = px(i + 1); B.quad([a, 0, e], [b, 0, e], [b, yt(i + 1, 0), e], [a, yt(i, 0), e], pc); B.quad([b, 0, -e], [a, 0, -e], [a, yt(i, K), -e], [b, yt(i + 1, K), -e], pc); for (let k = 0; k < K; k++) B.quad([a, yt(i, k), zk(k)], [b, yt(i + 1, k), zk(k)], [b, yt(i + 1, k + 1), zk(k + 1)], [a, yt(i, k + 1), zk(k + 1)], bk); }
+  { const a = px(0), b = px(m); B.quad([a, 0, -e], [a, 0, e], [a, yt(0, 0), e], [a, yt(0, K), -e], pc); B.quad([b, 0, e], [b, 0, -e], [b, yt(m, K), -e], [b, yt(m, 0), e], pc); }
   if (stub) return; const okAt = x => { const i = clamp(Math.round((x - x0 - .13) / (w - .26) * n), 0, n); return Math.min(top(i), top(Math.max(0, i - 1)), top(Math.min(n, i + 1))); };
   if (full >= 1) { B.at(cx, .77, z).box(w - .24, .13, .3, vary('#a0859c', R), .035, .006, R); B.at(cx, .09, z).box(w - .24, .16, .27, vary('#77659a', R), .03); }
   for (const f of [.2, .5, .8]) { const x = lerp(x0 + .13, x1 - .13, f), y = .42; if (okAt(x) < .66) continue; const c = vary('#a58aa2', R), d = C('#6a588c'); B.at(x, y, z + sd * .09, sd * Math.PI / 2, 0, 0).lathe([[.185, 0], [.185, .03], [.16, .035]], 12, d); B.at(x, y, z + sd * .115, sd * Math.PI / 2, 0, 0).lathe([[.15, 0], [.13, .03], [.06, .032]], 12, c, .13); B.at(x, y, z + sd * .14, sd * Math.PI / 2, 0, 0).lathe([[.05, 0], [.035, .03]], 5, c); }
