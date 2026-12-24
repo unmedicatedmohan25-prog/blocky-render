@@ -4,7 +4,7 @@
 import { THREE, V, clamp, lerp, smooth, rng, smoothNormals } from './core.js';
 import { surf } from './body_veer.js';
 const PI = Math.PI, TAU = PI * 2, Q = () => new THREE.Quaternion(), M4 = () => new THREE.Matrix4();
-const COL = { skin: '#7c8080', skinD: '#4b4d50', vein: '#33303a', black: '#292a2e', kurta: '#343b4c', kurtaD: '#161922', rot: '#101114', band: '#181a22', stitch: '#59503a', dhoti: '#77736a', dhotiD: '#3a3836', scarf: '#6a3a2c', scarfD: '#331a15', belt: '#463028', wrap: '#7c766a' };
+const COL = { skin: '#8c9599', skinD: '#5a6066', vein: '#343442', black: '#2d3036', kurta: '#3a4664', kurtaD: '#1b2030', rot: '#14161d', band: '#1a1d29', stitch: '#5c5648', dhoti: '#8a8c8c', dhotiD: '#45474b', scarf: '#754738', scarfD: '#3a211c', belt: '#4a3a36', wrap: '#878680' };
 
 // ---------- small maths ----------
 function curve(keys) { // monotone cubic through [x, y] keys, x ascending
@@ -197,13 +197,13 @@ const TOES = [[-.0265, .046, .0135], [-.0045, .049, .0102], [.0125, .045, .0095]
 
 // ---------- materials ----------
 const SK = { attrs: '', vert: 'vR = position; vF = vec4(uv, 0., 0.);' }, strip2 = (w, l) => ({ attrs: '', vert: `vR = vec3(uv.x * ${w.toFixed(3)}, uv.y * ${l.toFixed(3)}, .31); vF = vec4(uv, 0., 0.);` });
-const ash = (map, o = {}) => surf({ map, shade: '#aaa6b4', rough: .7, sss: .3, rim: .5, ...o }, 'kskin', { ...SK, spec: .7, // dry, cracked, sinews and dead veins under it
+const ash = (map, o = {}) => surf({ map, shade: '#aaa6b4', rough: .7, sss: .15, rim: .3, ...o }, 'kskin', { ...SK, spec: .7, // dry, cracked, sinews and dead veins under it
   hgt: 'float v = abs(nz(p*vec3(27.,11.,27.)+5.)-.5); return .0013*smoothstep(.055,.0,v) + .0022*fd(p*vec3(34.,9.,34.)) + .0006*fd(p*vec3(60.,170.,60.))*ft(.006) + .00028*fd(p*vec3(260.,330.,260.))*ft(.003) + .0008*nz(p*70.);',
   code: `vec3 p = vR; float v = abs(nz(p*vec3(27.,11.,27.)+5.)-.5), n = nz(p*14.), n1 = nz(p*52.), cr = smoothstep(.0010,.0034,H0);
     c *= mix(vec3(.62,.60,.60), vec3(1.16,1.13,1.10), n*.6+n1*.4); c *= mix(.62, 1.05, cr); c = mix(c, c*vec3(.42,.34,.40), smoothstep(.06,.0,v)*.75); c *= mix(1.,.70+.6*fd(p*vec3(60.,170.,60.)),ft(.006)); c = mix(c, c*vec3(.48,.44,.50), smoothstep(.50,.78,nz(p*9.+30.))*.7); gR = mix(.80,.55,n1) ;` });
-const rotten = (o, key, q, { f = [13, 9, 13], amp = .0055, weave = .0030, cut = true, trans = .12, dust = .4, damp = 1 } = {}) => { const m = surf({ shade: '#a8a6b6', rough: .94, rim: .3, ...(cut ? { alphaTest: .5, alphaToCoverage: true } : {}), ...o }, 'krot-' + key, { ...q, spec: .35, trans, // the same clothes, years dead
+const rotten = (o, key, q, { f = [13, 9, 13], amp = .0055, weave = .0030, cut = true, trans = .12, dust = .4, damp = 1 } = {}) => { const m = surf({ shade: '#a8a6b6', rough: .94, rim: .18, ...(cut ? { alphaTest: .5, alphaToCoverage: true } : {}), ...o }, 'krot-' + key, { ...q, spec: .35, trans, // the same clothes, years dead
   hgt: `return ${amp.toFixed(5)}*fd(p*vec3(${f.map(x => x.toFixed(2)).join(',')})) + .0016*nz(p*vec3(75.,60.,75.)) + .0005*nz(p*330.)*ft(.0035) + .00036*wv(vec2(p.x+p.z,p.y),${weave.toFixed(4)});`,
-  code: `vec3 p = vR; float n = nz(p*8.+3.), n1 = nz(p*29.), n2 = nz(p*115.), cr = smoothstep(${(amp * .3).toFixed(5)},${(amp * 1.05).toFixed(5)},H0); c *= mix(.62,1.45,n*.5+n1*.5); c *= mix(.50,1.08,cr); c *= mix(1.,.65+.7*n2,ft(.009)); c = mix(c, vec3(.120,.118,.115)*(.5+n2), smoothstep(.50,.88,cr*.35+n1*.55)*${dust.toFixed(2)});
+  code: `vec3 p = vR; float n = nz(p*8.+3.), n1 = nz(p*29.), n2 = nz(p*115.), cr = smoothstep(${(amp * .3).toFixed(5)},${(amp * 1.05).toFixed(5)},H0); c *= mix(.62,1.45,n*.5+n1*.5); c *= mix(.50,1.08,cr); c *= mix(1.,.65+.7*n2,ft(.009)); c = mix(c, vec3(.105,.115,.130)*(.5+n2), smoothstep(.50,.88,cr*.35+n1*.55)*${dust.toFixed(2)});
     float w = smoothstep(.52,.70,nz(p*6.5+40.)*.75+n1*.25)*${damp.toFixed(2)}; c *= mix(1.,.50,w); gR = mix(.96,.60,w); gS = mix(.30,.75,w); c = mix(c, vec3(.040,.012,.010), smoothstep(.66,.80,nz(p*11.+70.))*.4);
     ${cut ? 'float mh = nz(p*44.)*.45+nz(p*12.+90.)*.65; diffuseColor.a *= clamp((.90-mh)/max(fwidth(mh),1e-4)+.5,0.,1.);' : ''}` }); return m; };
 
@@ -258,7 +258,7 @@ export function attachKaalBody(rig) {
     return grid(10, 20, (u, v) => { const y = -.012 + v * (T + .012), th = A(u), q = r(y) * (v === 1 ? .05 : 1); return [F.b[0] + q * Math.sin(th), F.b[1] - y, F.b[2] + q * Math.cos(th) * .95]; }, (u, v) => W(.012 - v * (T + .012)), { m: mHand, mir, sfx: 1 });
   })), ash(texFinger()), 3);
   const claw = (m, B, dir, up, L, r, bone, mir, bend) => grid(7, 5, (u, v) => { const q = r * (1 - v ** 1.6) + .0002, th = A(u), sd = V().crossVectors(up, dir); return V(...B).addScaledVector(dir, v * L).addScaledVector(up, -bend * v * v + q * Math.cos(th) * 1.05).addScaledVector(sd, q * Math.sin(th) * .8).toArray(); }, () => [[bone, 1]], { m, mir, sfx: 1 });
-  skinned('claws', both(mir => [[0, 1, 2, 3, 4].map(f => { const F = FING[f] || TH, T = F.L[0] + F.L[1] + F.L[2]; return claw(mHand, [F.b[0] + .001, F.b[1] - T + .009, F.b[2]], V(0, -1, 0), V(1, 0, 0), [.036, .038, .038, .032, .027][f], F.r * .78, `f${f}2`, mir, .009); }),
+  skinned('claws', both(mir => [[0, 1, 2, 3, 4].map(f => { const F = FING[f] || TH, T = F.L[0] + F.L[1] + F.L[2]; return claw(mHand, [F.b[0] + .001, F.b[1] - T + .009, F.b[2]], V(0, -1, 0), V(1, 0, 0), [.044, .047, .046, .040, .033][f], F.r * .78, `f${f}2`, mir, .009); }),
     TOES.map(([x, l, r]) => claw(mFoot, [x * (1 + (l - .004) * 1.9), -.068 + r * .35, .148 + l - .004], V(x * 2.2, -.05, 1).normalize(), V(0, 1, 0), .032, r * .72, 'foot', mir, .007))]), surf({ color: '#1c1715', rough: .34, rim: .6 }, 'kclaw', { ...SK, hgt: 'return .0006*nz(p*vec3(420.,60.,420.));', code: 'c *= .6+.9*nz(vR*160.); gR = .28+.3*nz(vR*240.);' }), 3);
   skinned('legs', both(mir => grid(26, 52, (u, v) => leg(A(u), -.24 - v * .82), (u, v) => legChain(-.24 - v * .82), { m: mLeg, mir, sfx: 1 })), ash(texLeg()), 4);
   const fW = curve([[-.06, .004], [-.052, .019], [-.03, .029], [0, .0305], [.04, .031], [.085, .037], [.125, .0435], [.155, .043], [.168, .036]]), fT = curve([[-.06, -.058], [-.052, -.038], [-.03, 0], [0, .012], [.03, -.006], [.07, -.028], [.11, -.043], [.15, -.0535], [.168, -.062]]), fX = curve([[-.06, 0], [.04, .001], [.12, .005], [.17, .006]]);

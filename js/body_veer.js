@@ -22,7 +22,7 @@ function trunk(x, y, z) { // x >= 0
   d = sm(d, ell(x - .088, y - 1.315, z + .07, .088, .078, .055), .025);   // shoulder blade mass
   d = sm(d, cap(x, y, z, .036, 1.0, -.072, .04, 1.3, -.085, .03, .036), .022); // spinal erectors
   d = sm(d, cap(x, y, z, .018, 1.462, -.036, .175, 1.364, -.022, .044, .034), .04); // traps
-  const a = x - .083, b = y - 1.262, r = a * .97 + b * .24, q = b * .97 - a * .24; d = sm(d, ell(r, q * (q < 0 ? 1.1 : 1), z - .064, .102, .064, .05), .016); // pecs
+  const a = x - .083, b = y - 1.262, r = a * .97 + b * .24, q = b * .97 - a * .24; d = sm(d, ell(r, q * (q < 0 ? 1.1 : 1), z - .066, .104, .066, .053), .016); // pecs
   if (y < 1.2 && z > 0) for (let i = 0; i < 3; i++) d = sm(d, ell(x - .034, y - (1.156 - i * .055), z - .0815, .0335, .0285, .0225), .009); // abs
   if (z > 0) d = sm(d, cap(x, y, z, .014, 1.386, .072, .17, 1.392, .024, .0125, .0115), .013); // collarbone
   return d;
@@ -34,13 +34,13 @@ function neckF(x, y, z) {
 }
 function armF(s, u, z) {
   const f = s - UP; let d = cap(s, u, z, 0, 0, 0, UP, 0, 0, .044, .035);
-  d = sm(d, ell(s - .042, u - .010, z - .002, .096, .058, .061), .02);         // deltoid
-  d = sm(d, ell(s - .172, u + .004, z - .029, .086, .036, .037), .011);        // biceps
-  d = sm(d, ell(s - .15, u - .012, z + .028, .1, .035, .04), .012);            // triceps, outer head
+  d = sm(d, ell(s - .043, u - .012, z - .002, .098, .061, .064), .02);         // deltoid
+  d = sm(d, ell(s - .172, u + .004, z - .029, .086, .040, .041), .012);        // biceps
+  d = sm(d, ell(s - .15, u - .012, z + .028, .1, .038, .043), .012);            // triceps, outer head
   d = sm(d, ell(s - .16, u + .02, z + .024, .1, .03, .036), .012);             // triceps, long head
   d = sm(d, cap(s, u, z, UP, 0, 0, UP + FO, 0, 0, .034, .0245), .02);
-  d = sm(d, ell(f - .062, u - .017, z - .012, .092, .031, .035), .014);        // brachioradialis
-  d = sm(d, ell(f - .078, u + .015, z - .002, .092, .032, .036), .014);        // flexors
+  d = sm(d, ell(f - .062, u - .017, z - .012, .092, .033, .037), .014);        // brachioradialis
+  d = sm(d, ell(f - .078, u + .015, z - .002, .092, .034, .038), .014);        // flexors
   d = sm(d, ell(f - .07, u - .004, z + .02, .1, .03, .026), .014);
   d = sm(d, ell(f + .004, u, z + .026, .024, .021, .018), .014);               // elbow point
   return sm(d, ell(f - FO, u, z, .05, .021, .029), .02);
@@ -196,7 +196,7 @@ export function surf(o, key, { hgt = 'return 0.;', code = '', cut = false, spec 
         #include <opaque_fragment>`); };
   m.customProgramCacheKey = () => 'surf-' + key; m.userData.cut = cut; return m;
 }
-export const SKIN = { color: '#d8ae90', shade: '#d6b2ba', muscle: '#b47a5a' }; // fair, warm, never near white; the head should use the same colour
+export const SKIN = { color: '#dfb594', shade: '#d6b2ba', muscle: '#b47a5a' }; // fair, warm, never near white; the head should use the same colour
 const ARMC = `float X=abs(p.x), s=(X-${SX})*${S40.toFixed(5)}-(p.y-${SY})*${C40.toFixed(5)}, u=(X-${SX})*${C40.toFixed(5)}+(p.y-${SY})*${S40.toFixed(5)};`;
 const DIRT = rgb('#4a3b2d'), INDIGO = rgb('#7d8492');
 const CUTS = [['>', .205, .012, .240, .022], ['>', .222, -.004, .246, .003], ['<', .236, -.018, .268, .004], ['<', .188, .02, .204, .034]]; // small cuts on the upper arms: side, along / across the arm
@@ -206,36 +206,36 @@ const MATS = () => ({
     hgt: `${ARMC} float limb = smoothstep(.27,.33,X)+smoothstep(.30,.16,p.y), v = ${VEIN};
       return .00045*limb*smoothstep(.09,.0,v)*ft(.006) + .0007*nz(p*48.) + .00013*nz(p*380.)*ft(.0032) + .00005*nz(p*1050.)*ft(.0014);`,
     code: `vec3 p = vR; ${ARMC} float n = nz(p*21.), q = nz(p*8.+4.), m = nz(p*74.), cav = smoothstep(.03,.6,vF.y), low = smoothstep(.15,.015,p.y), limb = smoothstep(.27,.33,X)+smoothstep(.30,.16,p.y);
-      c *= mix(vec3(.90,.84,.82), vec3(1.06,1.04,1.02), n*.65+m*.35); c *= mix(vec3(1.), vec3(1.0,.84,.79), clamp(vF.z*.75+smoothstep(.45,.8,q)*.4,0.,1.));
+      c *= mix(vec3(.94,.90,.88), vec3(1.05,1.04,1.03), n*.65+m*.35); c *= mix(vec3(1.), vec3(1.0,.84,.79), clamp(vF.z*.75+smoothstep(.45,.8,q)*.4,0.,1.));
       c *= mix(vec3(1.), vec3(.50,.34,.30), cav*.85); float v = ${VEIN}; c *= mix(vec3(1.), vec3(.86,.94,.96), limb*smoothstep(.09,.0,v)*.45);
-      float d = smoothstep(.50,.86, nz(p*11.+7.)*.62+m*.30+cav*.22+low*.42+smoothstep(.45,.6,X)*.10); c = mix(c, c*vec3(.50,.42,.35)+vec3(.010,.007,.005), d*.72);
+      float d = smoothstep(.50,.86, nz(p*11.+7.)*.62+m*.30+cav*.22+low*.42+smoothstep(.45,.6,X)*.10); c = mix(c, c*vec3(.66,.57,.50)+vec3(.010,.007,.005), d*.5);
       ${CUTS.map(([a, s0, u0, s1, u1]) => `if (p.x ${a} 0. && p.z > 0. && X > .3) { float e = seg(vec2(s,u), vec2(${s0},${u0}), vec2(${s1},${u1}))+(nz(p*300.)-.5)*.0012; c = mix(c, c*vec3(.95,.55,.50), smoothstep(.007,.001,e)*.7); c = mix(c, vec3(.13,.012,.010), smoothstep(.0014,.0004,e)*.9); }`).join(' ')}
       float sw = smoothstep(.42,.72, nz(p*vec3(26.,13.,26.)+2.))*(1.-d); gR = mix(.62, .40, sw) + (m-.5)*.10 + d*.18; c = mix(c, vec3(.52,.30,.24), vF.w*.6); gR = mix(gR, .32, vF.w); gS *= 1.-cav*.6;` }),
-  kurta: surf({ color: '#3d4457', shade: '#b4b2cc', rough: .93, rim: .4, side: THREE.DoubleSide }, 'kurta', { cut: true, spec: .35, trans: .05,
+  kurta: surf({ color: '#434b60', shade: '#b4b2cc', rough: .93, rim: .4, side: THREE.DoubleSide }, 'kurta', { cut: true, spec: .35, trans: .05,
     hgt: `${ARMC} float arm = smoothstep(.02,.07,s)*step(.2,X), low = smoothstep(1.17,1.03,p.y), sg = sign(p.x); vec2 a = vec2(X-.185, p.y-1.255); float r = length(a), t = atan(a.y,-a.x);
       float h = mix(.0115*fd(vec3(p.x*8.+p.y*9.*sg, p.y*7., p.z*11.)), .0095*fd(vec3(p.x*11., p.y*34.+X*16., p.z*11.)), low); h = mix(h, .0090*fd(vec3(t*2.6+sg, r*7., p.z*7.)), smoothstep(.17,.07,r)*smoothstep(.0,.05,r)*.8);
       h = mix(h, .0085*fd(vec3(s*27.+u*9.*sg, u*13., p.z*13.)), arm); vec2 w = mix(vec2(atan(p.x,p.z)*.15, p.y), vec2(atan(p.z,u)*.06, s), arm);
       return h + .0011*nz(p*vec3(60.,95.,60.)) + .00034*wv(w,.0032) + .00035*nz(vec3(w.x*70.,w.y*520.,1.))*ft(.004);`,
     code: `vec3 p = vR; ${ARMC} float cr = smoothstep(.0028,.0098,H0), n = nz(p*7.), n1 = nz(p*24.+3.), n2 = nz(p*90.), cav = smoothstep(.0,.55,vF.y); vec3 fad = ${INDIGO};
       c *= mix(.55, 1.40, n*.55+n1*.45); c = mix(c, fad*.62, smoothstep(.35,.95, cr*.62+n1*.42)*.62); c *= mix(.62, 1.05, cr); c *= mix(1.,.42,cav*.8); // uneven dye, rubbed pale on the crests
-      float slub = nz(vec3(p.x*34.,p.y*430.,p.z*34.)); c *= mix(1., .80+.42*slub, ft(.005)); c *= mix(1., .72+.5*wv(vec2(atan(p.x,p.z)*.15,p.y),.0032), .6);
+      float slub = nz(vec3(p.x*34.,p.y*430.,p.z*34.)); c *= mix(1., .90+.20*slub, ft(.005)); c *= mix(1., .72+.5*wv(vec2(atan(p.x,p.z)*.15,p.y),.0032), .6);
       float wet = smoothstep(.55,.85, nz(p*13.+9.)*.5 + smoothstep(.12,.0,X)*smoothstep(1.02,1.2,p.y)*.35 + smoothstep(.09,.03,length(vec2(X-.185,p.y-1.24)))*.5); c *= mix(1.,.58,wet); gR = mix(.95,.74,wet); gS = mix(.30,.7,wet); // sweat
       float d = smoothstep(.50,.82, nz(p*9.+21.)*.55+n2*.22+smoothstep(1.12,.95,p.y)*.30); c = mix(c, ${DIRT}*.75, d*.55);
       vec3 gold = ${rgb('#7d6238')}; float worn = smoothstep(.30,.62,n1*.6+n2*.5);
       for (int i=0;i<2;i++) { float b, ang, on = 1.; if (i==0) { b = vF.z; ang = p.y; } else { b = s-.112; ang = atan(p.z,u)*.062; on = step(.205, X); }
         vec3 q = mix(c, c*.55, st(0.,b)*(1.-st(.021,b))); float g = max(line(b-.004,.0011), line(b-.0175,.0010)); g = max(g, (1.-st(.0030, abs(b-.0108)+abs(fract(ang/.0125)-.5)*.0095))*st(.004,b)); q = mix(q, gold*(.6+.7*n2), g*(1.-worn*.75)); c = mix(c, q, on); }
       c = mix(c, fad*.75, (1.-smoothstep(.0,.007,cv))*.65);` }),
-  panel: surf({ color: '#3d4457', shade: '#b4b2cc', rough: .93, rim: .3, side: THREE.DoubleSide }, 'panel', { cut: true, spec: .35, trans: .22,
+  panel: surf({ color: '#434b60', shade: '#b4b2cc', rough: .93, rim: .3, side: THREE.DoubleSide }, 'panel', { cut: true, spec: .35, trans: .22,
     hgt: `return -.0035*smoothstep(0.,1.,f.y) + .0080*fd(vec3(p.x*15., p.y*4., p.z*15.)) + .0010*nz(p*vec3(80.,50.,80.)) + .00034*wv(vec2(p.x+p.z,p.y),.0032);`,
     code: `vec3 p = vR; float n = nz(p*8.+5.), n1 = nz(p*26.), n2 = nz(p*95.), low = smoothstep(.80,.60,p.y); vec3 fad = ${INDIGO}; c *= mix(.62,1.30,n*.5+n1*.5); c = mix(c, fad*.6, smoothstep(.4,.95,(1.-vF.y)*.35+n1*.5)*.42); c *= mix(1.,.50,smoothstep(.25,1.1,vF.y)*.8);
-      c *= mix(1., .80+.42*nz(vec3(p.x*34.,p.y*430.,p.z*34.)), ft(.005)); float b = vF.z, worn = smoothstep(.28,.60,n1*.6+n2*.5); vec3 gold = ${rgb('#7d6238')}; c = mix(c, c*.55, 1.-st(.026,b)); float g = max(line(b-.0045,.0011), line(b-.0215,.0010)); g = max(g, 1.-st(.0036, abs(b-.0130)+abs(fract(vF.w/.0145)-.5)*.011)); c = mix(c, gold*(.6+.7*n2), g*(1.-worn*.75));
+      c *= mix(1., .90+.20*nz(vec3(p.x*34.,p.y*430.,p.z*34.)), ft(.005)); float b = vF.z, worn = smoothstep(.28,.60,n1*.6+n2*.5); vec3 gold = ${rgb('#7d6238')}; c = mix(c, c*.55, 1.-st(.026,b)); float g = max(line(b-.0045,.0011), line(b-.0215,.0010)); g = max(g, 1.-st(.0036, abs(b-.0130)+abs(fract(vF.w/.0145)-.5)*.011)); c = mix(c, gold*(.6+.7*n2), g*(1.-worn*.75));
       float d = smoothstep(.44,.80, nz(p*10.+31.)*.45+n2*.22+low*.42); c = mix(c, ${DIRT}*.85, d*.70); c = mix(c, fad*.7, (1.-smoothstep(.0,.007,cv))*.6); gR = .95;` }),
   dhoti: surf({ color: '#c4baa4', shade: '#b9b0c4', rough: .92, rim: .35, side: THREE.DoubleSide }, 'dhoti', { cut: true, spec: .35, trans: .10,
     hgt: `float X=abs(p.x), th=atan(p.z,X-.109), knee = smoothstep(.40,.46,p.y)*smoothstep(.62,.54,p.y); float h = .0095*fd(vec3(p.x*15.,p.y*5.,p.z*15.)); h = mix(h, .0105*fd(vec3(p.x*8.,p.y*32.+X*14.,p.z*8.)), knee*.75);
       h += .0030*smoothstep(-.0015,.0015,f.z+.0075); // the free edge of the cloth lies on top
       return h + .0009*nz(p*vec3(85.,40.,85.)) + .00032*wv(vec2(th*.09,p.y),.0028) + .00030*nz(vec3(th*7.,p.y*560.,X*40.))*ft(.0035);`,
     code: `vec3 p = vR; float X=abs(p.x), th=atan(p.z,X-.109), cr = smoothstep(.0026,.0098,H0), n = nz(p*8.), n1 = nz(p*27.), n2 = nz(p*100.), cav = smoothstep(.0,.62,vF.y), low = smoothstep(.55,.16,p.y);
-      c *= mix(vec3(.80,.77,.72), vec3(1.10,1.08,1.05), n*.5+n1*.5); c *= mix(vec3(.60,.55,.51), vec3(1.), cr); c *= mix(vec3(1.), vec3(.36,.29,.26), cav*.9); c *= mix(1., .80+.40*nz(vec3(th*7.,p.y*560.,X*40.)), ft(.0045)*.8);
+      c *= mix(vec3(.80,.77,.72), vec3(1.10,1.08,1.05), n*.5+n1*.5); c *= mix(vec3(.60,.55,.51), vec3(1.), cr); c *= mix(vec3(1.), vec3(.36,.29,.26), cav*.9); c *= mix(1., .88+.24*nz(vec3(th*7.,p.y*560.,X*40.)), ft(.0045)*.8);
       float b = vF.z, worn = smoothstep(.35,.7,n1*.6+n2*.45); c = mix(c, ${rgb('#6b2a1c')}*(.7+.6*n2), line(b,.0046)*(1.-worn*.45)); c = mix(c, ${rgb('#80642f')}, line(abs(b)-.0068,.0010)*(1.-worn*.7)); c *= 1.-.45*smoothstep(.012,.0,-(b+.0075))*step(b,-.0075);
       float d = smoothstep(.40,.86, nz(p*9.+13.)*.50+n2*.20+low*.42); c = mix(c, c*vec3(.44,.37,.30)+vec3(.006,.004,.003), d*.85);
       float k = p.y-.207; c = mix(c, ${rgb('#4a2018')}*(.6+.8*n2), line(k,.0115)); c *= 1.-.5*smoothstep(.007,.0,abs(abs(k)-.0125)); gR = .94;` }),
@@ -310,6 +310,30 @@ export function attachVeerBody(rig) {
     const f = flip > P.length / 6; for (let s = 0; s < 2; s++) for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = s * row * (nv + 1) + j * row + i, b = a + 1, c = a + row, d = c + 1; (s === 1) !== f ? I.push(a, b, c, b, d, c) : I.push(a, c, b, b, c, d); }
     return { P, N, I, uv };
   }
+  // hanging sheets: skinned on the CPU, then lifted off both legs along the outside so no thigh or shin can ever come through
+  const sheets = [];
+  function drape(o, nu, nv, thick, mat, fields, weight) {
+    const src = skinned(o, mat, 0, fields, weight), g = src.geometry, n = (nu + 1) * (nv + 1), P = g.attributes.position, S = { nu, nv, n, thick, src, g, c: [], w: [], out: [], sg: [] }; group.remove(src);
+    for (let i = 0; i < n; i++) { const c = V().fromBufferAttribute(P, i).add(V().fromBufferAttribute(P, i + n)).multiplyScalar(.5); S.c.push(c); S.out.push(V(c.x, 0, c.z).normalize()); S.w.push([0, 1, 2, 3].map(q => [g.attributes.skinIndex.array[i * 4 + q], g.attributes.skinWeight.array[i * 4 + q]]).filter(q => q[1] > 0)); }
+    const at = (i, j) => S.c[clamp(j, 0, nv) * (nu + 1) + clamp(i, 0, nu)]; let v = 0; for (let j = 1; j < nv; j++) for (let i = 1; i < nu; i++) v += at(i + 1, j).clone().sub(at(i - 1, j)).cross(at(i, j + 1).clone().sub(at(i, j - 1))).dot(V().fromBufferAttribute(g.attributes.normal, j * (nu + 1) + i)); S.sg = v < 0 ? -1 : 1;
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 6), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 6), 3)); g.deleteAttribute('onormal'); g.deleteAttribute('skinIndex'); g.deleteAttribute('skinWeight');
+    const m = S.mesh = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; group.add(m); sheets.push(S); return m;
+  }
+  function hang(D, P) {
+    const legs = []; for (const s of 'LR') { const h = P['thigh' + s], k = P['shin' + s], a = P['foot' + s]; legs.push([h, k, .108, .099], [k, a, .099, .062]); }
+    const mats = bones.map((b, i) => new THREE.Matrix4().multiplyMatrices(b.matrix, skel.boneInverses[i])), q = V(), u = V(), r = V(), nn = V(), up = V(0, 1, 0).applyQuaternion(D.hips);
+    const lift = (p, N, ex) => { for (let it = 0; it < 2; it++) for (const [a, b, r1, r2] of legs) { u.subVectors(b, a); const L2 = u.lengthSq(), t = clamp(r.subVectors(p, a).dot(u) / L2), R = lerp(r1, r2, t) + ex; q.copy(a).addScaledVector(u, t); r.subVectors(p, q); const l2 = r.lengthSq(); if (l2 >= R * R) continue; nn.copy(N).addScaledVector(up, .7); nn.addScaledVector(u, -nn.dot(u) / L2); if (nn.lengthSq() < .02) nn.copy(r); nn.normalize(); const d = r.dot(nn); p.addScaledVector(nn, -d + sqrt(max(0, d * d + R * R - l2)) + 1e-4); } };
+    for (const S of sheets) {
+      const { nu, nv, n } = S, ex = nu > 40 ? -.002 : .008, p0 = [], p = [], N = S.out.map(o => o.clone().applyQuaternion(D.hips)); let d = [];
+      for (let i = 0; i < n; i++) { const a = V(); for (const [b, w] of S.w[i]) a.addScaledVector(q.copy(S.c[i]).applyMatrix4(mats[b]), w); p0.push(a); const b = a.clone(); lift(b, N[i], ex); d.push(b.sub(a)); }
+      const K = nu > 40 ? 4 : 1; for (let it = 0; it < 6; it++) d = d.map((x, i) => { const c = i % (nu + 1), j = (i - c) / (nu + 1), o = x.clone().multiplyScalar(2); for (const [a, b] of [[c - K, j], [c + K, j], [c, j - 1], [c, j + 1]]) o.add(d[clamp(b, 0, nv) * (nu + 1) + clamp(a, 0, nu)]); return o.divideScalar(6); });
+      for (let i = 0; i < n; i++) { const a = p0[i].clone().addScaledVector(d[i], smooth(0, .12, ((i / (nu + 1)) | 0) / nv)); lift(a, N[i], ex); p.push(a); }
+      const A = S.g.attributes.position.array, B = S.g.attributes.normal.array, at = (i, j) => p[clamp(j, 0, nv) * (nu + 1) + clamp(i, 0, nu)];
+      for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const k = j * (nu + 1) + i, m = V().subVectors(at(i + 1, j), at(i - 1, j)).cross(q.subVectors(at(i, j + 1), at(i, j - 1))).normalize().multiplyScalar(S.sg), h = i === 0 || i === nu || j === 0 || j === nv ? 0 : S.thick / 2;
+        for (let s = 0; s < 2; s++) { const e = (k + s * n) * 3, z = s ? -1 : 1; A[e] = p[k].x + m.x * h * z; A[e + 1] = p[k].y + m.y * h * z; A[e + 2] = p[k].z + m.z * h * z; B[e] = m.x * z; B[e + 1] = m.y * z; B[e + 2] = m.z * z; } }
+      S.g.attributes.position.needsUpdate = S.g.attributes.normal.needsUpdate = true;
+    }
+  }
   const radial = p => V(p.x, 0, p.z), ray = (f, x, y, z, dx, dz, off) => { let a = 0, b = .35; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; f(x + dx * m, y, z + dz * m) < off ? a = m : b = m; } return a; };
   const hipF = (x, y, z) => min(kurtaF(x, y, z), y < .99 ? dhotiF(x, y, z) : 1);
   
@@ -321,10 +345,10 @@ export function attachVeerBody(rig) {
     const k = s === 'L' ? 1 : -1, hem = u => .615 + (front ? .02 : -.005) + .02 * sin(u * 9 + k + front * 2) * sin(u * 23 + k * 2) + (front ? .03 * (1 - u) : 0), fold = (u, v) => .5 + .5 * sin(u * 17 + (front ? 0 : 1.6) + k + .8 * sin(v * 3));
     const A = (u, v) => front ? lerp(.02 + .07 * v, 1.62 - .16 * v, u) : lerp(3.12 - .05 * v, 1.54 + .1 * v, u);
     const o = shell(20, 20, (u, v) => skirt(k * A(u, v), lerp(.975, hem(u), v), .013 * v * fold(u, v) + (front ? .004 * smooth(.6, 1, u) : 0)), .0035, radial);
-    skinned(o, M.panel, 4.5, (x, y, z, a, b, c, i) => { const [u, v] = o.uv[i], dy = y - hem(u), du = u * .27; return [min(dy + .004, 1), 1 - fold(u, v) + (v < .2 ? -.6 + v * 3 : 0), min(dy - .012, front ? du : 1), du < dy - .012 && front ? y : du]; }, (x, y) => panelW(abs(x), y, front, s));
+    drape(o, 20, 20, .0035, M.panel, (x, y, z, a, b, c, i) => { const [u, v] = o.uv[i], dy = y - hem(u), du = u * .27; return [min(dy + .004, 1), 1 - fold(u, v) + (v < .2 ? -.6 + v * 3 : 0), min(dy - .012, front ? du : 1), du < dy - .012 && front ? y : du]; }, (x, y) => panelW(abs(x), y, front, s));
   }
   { const FA = .62, wv2 = (u, v) => sin(u * PI * 13 + .5 * sin(v * 3 + u * 4)), o = shell(84, 18, (u, v) => { const y = lerp(.955, .50 + .022 * abs(u - .5) + .008 * wv2(u, 1), v), a = lerp(-1, 1, u) * FA * lerp(.62, 1, v); return skirt(a, y, -.0135 - .0065 * smooth(0, .3, v) * (.5 + .5 * wv2(u, v)) + .006 * v); }, .003, radial);
-    const A = new Float32Array(W.length); skinned(o, M.fan, 0, (x, y, z, a, b, c, i) => { const [u, v] = o.uv[i]; return [y - .507, (.5 + .5 * wv2(u, v)) * smooth(0, .3, v), y - .519, u]; }, (x, y) => { const k = smooth(-.05, .05, x); panelW(max(abs(x), .0), y, 1, 'L'); A.set(W); panelW(abs(x), y, 1, 'R'); for (let i = 0; i < W.length; i++) W[i] = A[i] * k + W[i] * (1 - k); }); }
+    const A = new Float32Array(W.length); drape(o, 84, 18, .003, M.fan, (x, y, z, a, b, c, i) => { const [u, v] = o.uv[i]; return [y - .507, (.5 + .5 * wv2(u, v)) * smooth(0, .3, v), y - .519, u]; }, (x, y) => { const k = smooth(-.05, .05, x); panelW(max(abs(x), .0), y, 1, 'L'); A.set(W); panelW(abs(x), y, 1, 'R'); for (let i = 0; i < W.length; i++) W[i] = A[i] * k + W[i] * (1 - k); }); }
   // knot + two sash tails, riding outside the front-left panel
   const KX = .52, kp = skirt(KX, .962, .016), knotF = (x, y, z) => { const a = x - kp.x, b = y - kp.y, c = z - kp.z; return sm(ell(a, b, c, .024, .02, .015), min(ell(a + .021, b - .004, c, .017, .013, .011), ell(a - .021, b + .003, c, .017, .013, .011)), .006) - .0012 * sin(a * 300 + b * 120); };
   skinned(nets(knotF, [kp.x - .05, kp.y - .035, kp.z - .035], [kp.x + .05, kp.y + .035, kp.z + .035], .0052), M.belt, 4, (x, y, z, a, b, c) => [1, hollow(knotF, x, y, z, a, b, c, .005, .01) * 2.2, 1, 1], () => { W.fill(0); W[IX.hips] = 1; });
@@ -367,7 +391,7 @@ export function attachVeerBody(rig) {
         const push = (1 - .88 * fl) * (clamp(-lv.z * sg * .13 - lv.y * .1 + abs(lv.x) * .04, 0, .85) + .05 + wob * (.03 + min(.1, vel.length() * .02))), side = clamp(-lv.x * k * .1, 0, .5); const a = PV[p + 'T' + s].clone().sub(PV[p + s]).multiply(sc).applyQuaternion(w).add(th); put(p + 'T' + s, a, w.clone().multiply(Q().setFromEuler(new THREE.Euler(-sg * push, 0, k * side))), sc);
         if (sg > 0) for (const [n, m] of [['pfI', p + s], ['pfJ', p + 'T' + s]]) { const g = bones[IX[m]].matrix, e = PV[n + s].clone().sub(PV[m]).applyMatrix4(g); put(n + s, e, Q().setFromRotationMatrix(new THREE.Matrix4().extractRotation(g)).multiply(Q().setFromAxisAngle(V(0, 1, 0), -k * .95 * smooth(.35, .95, dir.z))), sc); } } // inner edge drops beside a raised thigh
     }
-    tailChain(t, vel, D, P); const two = (rig.pose?.twoHand || 0) > .5; handGrip.visible = two; handRest.visible = !two; group.updateMatrixWorld(true);
+    hang(D, P); tailChain(t, vel, D, P); const two = (rig.pose?.twoHand || 0) > .5; handGrip.visible = two; handRest.visible = !two; group.updateMatrixWorld(true);
   }
   function tailChain(t, vel, D, P) { // ribbon behind the shoulders: gravity + drag, always on the outside of the back, pushed off arms, head and blade
     const cq = D.chest, ci = cq.clone().invert(), p = TA.clone().sub(BP.chest).applyQuaternion(cq).add(P.chest), L = TL / TAIL, caps = rig.capsules().filter(c => !/thigh|shin|foot|neck/.test(c.n)); caps.push(rig.blade()); const right = V(1, 0, 0).applyQuaternion(cq);
