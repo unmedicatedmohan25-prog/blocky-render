@@ -50,11 +50,56 @@ class Buf {
 }
 const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 
+// ---------- painted skin detail, worked out per pixel in head space (mm) so it stays sharp in close-ups ----------
+const DETAIL = `varying vec3 vH; uniform vec3 uPaint,uDeep,uBlush;
+float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+float el(vec2 p,vec2 c,vec2 r,float a){ p-=c; float s=sin(a),k=cos(a); p=vec2(k*p.x+s*p.y,-s*p.x+k*p.y)/r; return (length(p)-1.)*min(r.x,r.y); }
+float cel(float d,float w){ w=max(w,fwidth(d)); return 1.-smoothstep(-w,w,d); }
+float hatch(vec2 p,float ang,float gap,float thick){ float v=p.x*cos(ang)+p.y*sin(ang)+(ns(p*.25)-.5)*1.2, w=fwidth(v); float q=abs(fract(v/gap)-.5)*gap; return (1.-smoothstep(thick,thick+max(w,.12),q))*clamp(1.6-w*1.4,0.,1.); }
+vec3 faceDetail(vec3 c){ vec3 p=vH; float f=smoothstep(8.,34.,p.z)*smoothstep(-3.,3.,p.y); vec2 q=vec2(abs(p.x),p.y); float br=(ns(p.xy*.35)-.5)*2.2; vec3 b=c;
+  #ifdef OLD
+  c=mix(c,b*vec3(.70,.64,.74),f*.75*cel(el(q,vec2(53.,50.),vec2(11.,27.),-.42)+br,1.1));       // sunken cheeks
+  c=mix(c,b*vec3(.60,.50,.62),f*.60*cel(el(q,vec2(36.,82.),vec2(21.,7.5),.05)+br*.5,.9));      // bags under the eyes
+  c=mix(c,b*vec3(.72,.66,.78),f*.65*cel(el(q,vec2(15.,117.),vec2(8.,13.),.35)+br*.5,.9));      // deep inner sockets
+  c=mix(c,b*vec3(.74,.68,.80),f*.60*cel(el(q,vec2(66.,132.),vec2(9.,17.),.2)+br,1.2));         // hollow temples
+  c=mix(c,uDeep,f*.40*hatch(p.xy*vec2(sign(p.x),1.),.75,3.1,.22)*cel(el(q,vec2(51.,52.),vec2(12.,24.),-.42),3.));
+  c=mix(c,uDeep,f*.34*hatch(p.xy*vec2(sign(p.x),1.),1.35,2.6,.18)*cel(el(q,vec2(37.,80.),vec2(17.,5.),.05),2.));
+  c=mix(c,uDeep,f*.42*hatch(vec2(p.x*.12,p.y+3.*sin(p.x*.06)),1.5708,5.2,.16)*cel(el(q,vec2(0.,152.),vec2(44.,13.),0.),4.)); // fine forehead lines
+  float ag=smoothstep(.73,.78,ns(p.xy*.16+7.))*smoothstep(26.,50.,q.x+abs(p.y-120.)*.35); c=mix(c,b*vec3(.76,.68,.70),f*.55*ag);
+  c=mix(c,b*1.22,f*.55*cel(el(q,vec2(45.,71.),vec2(11.,3.),-.28)+br*.4,.8));                    // light on the cheekbones
+  c=mix(c,b*1.25,f*.55*cel(el(p.xy,vec2(1.2,84.),vec2(1.5,13.),0.),.6));
+  c*=1.+(ns(p.xy*1.1)-.5)*.11*f;
+  #else
+  vec3 sh=mix(c,uPaint,.62);
+  c=mix(c,sh,f*.62*cel(el(q,vec2(13.5,117.),vec2(6.5,11.),.42)+br*.4,.7));                      // socket beside the nose bridge
+  c=mix(c,sh,f*.42*cel(el(q,vec2(38.,125.5),vec2(23.,3.2),-.05)+br*.3,.7));                     // under the brow
+  c=mix(c,sh,f*.60*cel(el(q,vec2(60.5,47.),vec2(9.,27.),-.40)+br,.9));                          // cheek plane: a strong jaw
+  c=mix(c,sh,f*.45*cel(el(q,vec2(69.,128.),vec2(7.,19.),.18)+br,1.));                           // temple
+  c=mix(c,sh,f*.50*cel(el(p.xy,vec2(0.,22.5),vec2(9.,2.2),0.)+br*.3,.6));                       // crease above the chin
+  c=mix(c,sh,f*.34*cel(el(p.xy,vec2(0.,50.),vec2(1.7,4.6),0.),.6));                             // philtrum
+  c=mix(c,uDeep,f*.30*hatch(p.xy*vec2(sign(p.x),1.),.70,3.0,.17)*cel(el(q,vec2(60.,48.),vec2(8.,20.),-.40),2.5));
+  c=mix(c,uBlush,f*.62*hatch(p.xy,.42,3.6,.30)*cel(el(q,vec2(46.,73.5),vec2(10.5,4.2),.1),1.4)); // drawn blush strokes
+  vec3 hi=min(b*vec3(1.10,1.13,1.17),vec3(1.06));
+  c=mix(c,hi,f*.9*cel(el(p.xy,vec2(1.6,71.5),vec2(1.9,2.8),.2),.45));                           // nose tip
+  c=mix(c,hi,f*.7*cel(el(p.xy,vec2(1.3,92.),vec2(1.1,11.),0.),.45));                            // nose bridge
+  c=mix(c,hi,f*.6*cel(el(q,vec2(49.,80.),vec2(8.5,1.3),-.22)+br*.2,.5));                        // cheekbone
+  c=mix(c,hi,f*.5*cel(el(p.xy,vec2(1.5,14.),vec2(5.,2.4),0.),.6));                              // chin
+  float g=smoothstep(.60,.66,ns(p.xy*.11+vec2(3.,9.))*.7+ns(p.xy*.5)*.3)*cel(el(p.xy,vec2(50.,56.),vec2(17.,17.),0.)+br*3.,5.); c=mix(c,b*vec3(.80,.72,.72),f*.5*g); // battle dust on one cheek
+  c*=1.+(ns(p.xy*1.3)-.5)*.035*f;
+  #endif
+  return c; }`;
+const paintSkin = (m, o) => { const base = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { base(s, r); Object.assign(s.uniforms, { uPaint: { value: new THREE.Color(o.paint) }, uDeep: { value: new THREE.Color(o.deep) }, uBlush: { value: new THREE.Color(o.blush) } });
+  s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vH;\nvoid main() {').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position * 1000.;');
+  s.fragmentShader = s.fragmentShader.replace('void main() {', (o.old ? '#define OLD\n' : '') + DETAIL + '\nvoid main() {').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = faceDetail(diffuseColor.rgb);'); }; m.customProgramCacheKey = () => 'skin' + (o.old ? 'old' : 'young'); return m; };
+
 function irisTexture(o) {
   return canvas(1024, 1024, (g, w) => {
     const c = w / 2, R = w * .5; g.save(); g.beginPath(); g.arc(c, c, R, 0, 7); g.clip();
     let l = g.createLinearGradient(0, 0, 0, w); l.addColorStop(0, o.top); l.addColorStop(.42, o.mid); l.addColorStop(.8, o.low); l.addColorStop(1, o.rimlow); g.fillStyle = l; g.fillRect(0, 0, w, w);
     const r = rng(5); g.lineCap = 'round'; for (let i = 0; i < 64; i++) { const a = i / 64 * PI * 2 + r() * .06, a0 = R * (.46 + r() * .08), a1 = R * (.68 + r() * .2); g.strokeStyle = i % 2 ? o.rayD : o.rayL; g.globalAlpha = .28 + r() * .25; g.lineWidth = 6 + r() * 9; g.beginPath(); g.moveTo(c + Math.cos(a) * a0, c + Math.sin(a) * a0); g.lineTo(c + Math.cos(a) * a1, c + Math.sin(a) * a1); g.stroke(); }
+    for (let i = 0; i < 170; i++) { const a = r() * PI * 2, a0 = R * (.42 + r() * .12), a1 = a0 + R * (.12 + r() * .34), k = (r() - .5) * .07; g.strokeStyle = r() < .5 ? o.rayD : o.rayL; g.globalAlpha = .25 + r() * .4; g.lineWidth = 1.5 + r() * 3.5; g.beginPath(); g.moveTo(c + Math.cos(a) * a0, c + Math.sin(a) * a0); g.quadraticCurveTo(c + Math.cos(a + k) * (a0 + a1) / 2, c + Math.sin(a + k) * (a0 + a1) / 2, c + Math.cos(a) * a1, c + Math.sin(a) * a1); g.stroke(); }
+    g.globalAlpha = .55; g.strokeStyle = o.rayL; g.lineWidth = 7; g.setLineDash([26, 15, 9, 19]); g.beginPath(); g.arc(c, c, R * .62, 0, 7); g.stroke(); g.setLineDash([]);
     g.globalAlpha = .95; g.fillStyle = o.cres; g.beginPath(); g.arc(c, c, R * .8, PI * .14, PI * .86); g.arc(c, c - R * .2, R * .8, PI * .78, PI * .22, true); g.fill();
     g.globalAlpha = 1; g.fillStyle = o.pupil; g.beginPath(); g.ellipse(c, c - R * .02, R * .36, R * .42, 0, 0, 7); g.fill(); g.strokeStyle = o.rayL; g.globalAlpha = .55; g.lineWidth = 9; g.beginPath(); g.ellipse(c, c - R * .02, R * .41, R * .47, 0, .15 * PI, .85 * PI); g.stroke();
     g.globalAlpha = 1; g.strokeStyle = o.ring; g.lineWidth = R * .17; g.beginPath(); g.arc(c, c, R * .95, 0, 7); g.stroke(); g.restore();
@@ -67,7 +112,7 @@ function buildFace(o) {
   const S = makeSkull(o.old), root = new THREE.Group(), skin = col(o.skin), deep = col(o.deep), paint = col(o.paint), blush = col(o.blush), line = col(o.line);
   // painted skin tone, the same function for the skull and the lids / lips so no seam can show
   const tone = (x, y, z) => { const a = Math.abs(x); let c = mixc(skin, blush, z > 20 ? .42 * clamp(G(a - 45, 17) * G(y - 73, 9) + .7 * G(a, 9) * G(y - 70, 8)) : 0); if (o.old) { c = mixc(c, mul(skin, [.62, .6, .68]), z > 0 ? .55 * smooth(60, 44, y + a * .12) * (1 - G(a, 12) * G(y - 37, 7)) : 0); c = mixc(c, mul(skin, [.68, .5, .6]), z > 20 ? .6 * G(a - 36, 18) * G(y - 82, 7) : 0); } return c; };
-  const skinMat = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: .5 }), dec = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: 0 });
+  const skinMat = paintSkin(toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: .5 }), o), dec = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: 0 });
   // ----- skull -----
   const eyeC = [35.8, 103.5], eyeR = [29.5, 31], mC = [0, 37.5], mR = [35, 20.5];
   const inHole = (x, y, z) => z > 20 && (((Math.abs(x) - eyeC[0]) / eyeR[0]) ** 2 + ((y - eyeC[1]) / eyeR[1]) ** 2 < .8 || ((x - mC[0]) / mR[0]) ** 2 + ((y - mC[1]) / mR[1]) ** 2 < .8);
@@ -126,6 +171,13 @@ function buildFace(o) {
       // ----- brow: thick, angular, notched by an old cut (the same notch on both heads) -----
       const dy = (o.old ? -1.2 : 0) + shock * 3, bp = path([[11 - ang * 2, 130.5 - ang * 8 + sad * 8 + dy], [25.5, 134 - ang * 4 + sad * 3.4 + dy], [45.5, 137.5 + ang * .8 - sad * 4 + dy], [63.5, 128.5 + ang * 3 - sad * 8 + dy]], 34).map(q => [s * q[0], q[1]]), bw = t => (o.old ? .86 : 1) * lerp(4.7, 3.9, t) * smooth(-.05, .11, t) * Math.pow(1 - smooth(.42, 1, t) * .999, .85);
       const cut = s > 0 ? [18, 20] : null; if (cut) { ribbon(D, bp.slice(0, cut[0] + 1), t => bw(t * cut[0] / 34), o.brow, .5, .9); ribbon(D, bp.slice(cut[1]), t => bw((cut[1] + t * (34 - cut[1])) / 34), o.brow, .5, .9); } else ribbon(D, bp, bw, o.brow, .5, .9);
+      { const q = rng(s > 0 ? 41 : 43), hc = o.old ? col('#8f8a9e') : col('#4b4570'); for (let i = 1; i < 15; i++) { const j = 1 + Math.round(i * 2.1); if (cut && j >= cut[0] - 1 && j <= cut[1] + 1) continue; const c = bp[Math.min(33, j)], w = bw(j / 34), l = 3.2 + q() * 2.4; if (w < .8) continue; ribbon(D, [[c[0] - s * l * .4, c[1] - w * .75], [c[0] + s * l * .1, c[1] - w * .05], [c[0] + s * l * .75, c[1] + w * .7]], t => .34 * sp(t, .6), hc, 1.5); } }
+      if (!o.old) {
+        if (open > .25) for (const [t0, L, d] of [[.30, 3.4, 1.9], [.44, 4, 1.6], [.58, 4.6, 1.3], [.71, 5.2, 1]]) { const x = X(t0), y = up(t0) + 2.2; ribbon(D, [[s * (x - .8), y], [s * (x + L * .35), y + d * L * .42], [s * (x + L * .8), y + d * L * .7]], t => 1.05 * (1 - t), line, .6); }
+        for (const [t0, L] of [[.66, 2.6], [.78, 3.2], [.89, 3.4]]) { const x = X(t0), y = low(t0); ribbon(D, [[s * x, y], [s * (x + L * .45), y - L * .5], [s * (x + L), y - L * .8]], t => .62 * (1 - t), mixc(deep, line, .75), .5); }
+        ribbon(D, path([[s * 20, low(.15) - 5.4], [s * 32, low(.42) - 5.2], [s * 44, low(.68) - 5]], 14), t => .42 * sp(t, .7), mixc(paint, deep, .45)); // fold under the lower lid
+        ribbon(D, path([[s * 14.5, 109 + ang], [s * 10.8, 104], [s * 12, 97.5]], 10), t => .5 * sp(t, .7), mixc(deep, line, .3)); // inner corner
+      }
       if (ang > .25) ribbon(D, path([[s * 5, 125], [s * 6, 130], [s * 4.6, 136]], 10), t => .75 * ang * sp(t, .7), deep);
       ribbon(D, path([[s * 2.8, 61.6], [s * 5.4, 62.4], [s * 7.4, 61.8]], 10), t => .7 * sp(t, .6), mixc(deep, line, .5)); // nostril
       if ((m.teeth + m.j) * ang > .3 || o.old) ribbon(D, path([[s * 13, 65], [s * 21, 54], [s * (24.5 + m.j * 3), 40]], 16), t => (o.old ? .75 : .5) * sp(t, .6), deep);
@@ -152,6 +204,8 @@ function buildFace(o) {
         else { strip(t => mu(t) + 1.5, t => Math.min(mu(t) + 1, y0 + m.u * .36 - 2.5 * (1 - sp(t, .5))), 2.4, th); if (m.l > 6) strip(t => ml(t) - 1.5, t => ml(t) + 2.2 * sp(t, .4), 3.4, mul(th, .9)); const ty = ml(.5) + 3.2, tr = []; for (let j = 0; j <= 4; j++) tr.push(Array.from({ length: 28 }, (_, i) => { const q = i / 28 * PI * 2, [p] = P(Math.cos(q) * m.hw * .6 * j / 4, ty + Math.sin(q) * (m.u + m.l) * .24 * j / 4, 0, 8); return D.v(p, fw, col('#c4525c')); })); D.rows(tr, true); }
       }
       const top = Array.from({ length: N + 1 }, (_, i) => [mx(i / N), mu(i / N)]); ribbon(D, top, t => (gap ? 1.05 : .8) * lerp(.45, 1, sp(t, .5)) + (Math.abs(t - .5) > .44 ? .25 : 0), line, .35); if (gap) ribbon(D, Array.from({ length: N + 1 }, (_, i) => [mx(i / N), ml(i / N)]), t => .3 + .3 * sp(t, .6), line, .35);
+      { const lip = mixc(skin, o.old ? col('#7a5a6a') : col('#d9776e'), o.old ? .5 : .42), n = 24, at2 = (f, d) => Array.from({ length: n + 1 }, (_, i) => { const t = lerp(.1, .9, i / n); return [mx(t), f(t) + d(t)]; });
+        ribbon(D, at2(mu, t => 1.7 - .5 * G(t - .5, .07)), t => 1.35 * sp(t, .7), mul(lip, .9), .2); ribbon(D, at2(ml, () => -2.4), t => 1.9 * sp(t, .8), lip, .2); ribbon(D, at2(ml, () => -1.9).slice(9, 15), t => .5 * sp(t, .7), mul(lip, 1.28), .5); }
       const yl = ml(.5) - 6; ribbon(D, path([[-6.5, yl + .8], [0, yl], [6.5, yl + .8]], 12), t => .75 * sp(t, .6), mixc(paint, deep, .3)); if (smile > .5) for (const s of [1, -1]) ribbon(D, path([[s * (m.hw + .8), mid(1) + 1.6], [s * (m.hw + 1.6), mid(1) + .2], [s * (m.hw + 1), mid(1) - 1.2]], 8), t => .5 * sp(t, .6), deep);
     }
     ribbon(D, path([[-3.6, 90], [-5.2, 78], [-7.4, 69], [-8.6, 62.5]], 18), t => { const w = 2.3 * Math.pow(t, 1.3) * smooth(1.02, .9, t); return [w * .55, w]; }, paint, .22);
@@ -184,8 +238,9 @@ function lockGeo(S, B, L, idx) { // one closed, tapered, slightly ridged lock
 }
 const HAIR = '#211f33', BAND = '#525f92';
 function hairTexture() { // u wraps per lock, v = elevation on the head; the flat band is the anime highlight
-  const t = canvas(512, 512, (g, w) => { g.fillStyle = HAIR; g.fillRect(0, 0, w, w); const y = el => w * (1 - (el + 20) / 110); g.fillStyle = '#181626'; g.fillRect(0, y(8), w, w);
-    for (const [c, a, b] of [['#30355a', 42, 56], [BAND, 46, 52]]) { g.fillStyle = c; g.beginPath(); const n = 14, r = rng(9); g.moveTo(0, y(b)); for (let i = 0; i <= n * 2; i++) g.lineTo(i / (n * 2) * w, y(i % 2 ? b + 1 + r() * 3 : b - 2)); for (let i = n * 2; i >= 0; i--) g.lineTo(i / (n * 2) * w, y(i % 2 ? a - 2 - r() * 6 : a + 3)); g.fill(); } });
+  const t = canvas(1024, 1024, (g, w) => { g.fillStyle = HAIR; g.fillRect(0, 0, w, w); const y = el => w * (1 - (el + 20) / 110); g.fillStyle = '#181626'; g.fillRect(0, y(8), w, w);
+    for (const [c, a, b] of [['#30355a', 42, 56], [BAND, 46, 52]]) { g.fillStyle = c; g.beginPath(); const n = 14, r = rng(9); g.moveTo(0, y(b)); for (let i = 0; i <= n * 2; i++) g.lineTo(i / (n * 2) * w, y(i % 2 ? b + 1 + r() * 3 : b - 2)); for (let i = n * 2; i >= 0; i--) g.lineTo(i / (n * 2) * w, y(i % 2 ? a - 2 - r() * 6 : a + 3)); g.fill(); }
+    const q = rng(31); g.lineCap = 'round'; for (let i = 0; i < 190; i++) { const x = q() * w, dark = q() < .55, y0 = q() * w * .7, l = w * (.15 + q() * .5); g.strokeStyle = dark ? '#0b0916' : '#59619a'; g.globalAlpha = dark ? .75 : .42; g.lineWidth = dark ? 1.5 + q() * 3 : 1 + q() * 2; g.beginPath(); g.moveTo(x, y0); g.lineTo(x + (q() - .5) * 8, y0 + l); g.stroke(); } g.globalAlpha = 1; });
   t.wrapS = THREE.RepeatWrapping; return t;
 }
 function veerLocks() { // every lock runs over the scalp from the crown (az,el) to where it leaves the head (a1,e1), then flares to its tip: big overlapping layers
@@ -217,7 +272,7 @@ function veerHair(S) {
   const st = [{ az: 16, el: 78, a1: 22, e1: 40, tip: [46, 129, 97], w: 27, gap: 15, lift: 30, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [86, 262, 42], w: 34, gap: 19, lift: 38, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 48, e1: 34, tip: [73, 119, 68], w: 22, gap: 14, lift: 28, th: .4, from: .6, to: 1 }].map(l => {
     const c = document.createElement('canvas'); c.width = 128; c.height = 512; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; const b = new Buf(); lockGeo(S, b, { ...l, streak: 1 }, 0); const q = new THREE.Mesh(b.geo(), toon({ color: '#ffffff', map: t, shade: '#a9a4e6', rim: .6 })); q.castShadow = true; outline(q, 3.6, '#07050f'); root.add(q); return { l, c, t, g: c.getContext('2d') };
   });
-  let was = -1; const setStreak = k => { if (k === was) return; was = k; st.forEach(({ l, t, g }) => { const f = clamp((k - l.from) / (l.to - l.from)) * 1.25, Y = v => 512 * (1 - v); g.fillStyle = HAIR; g.fillRect(0, 0, 128, 512); if (f > 0) { g.fillStyle = '#eef0ff'; g.beginPath(); g.moveTo(0, 512); for (let i = 0; i <= 8; i++) g.lineTo(i * 16, Y(f - (i % 2 ? .16 : 0))); g.lineTo(128, 512); g.fill(); } t.needsUpdate = true; }); };
+  let was = -1; const setStreak = k => { if (k === was) return; was = k; st.forEach(({ l, t, g }) => { const f = clamp((k - l.from) / (l.to - l.from)) * 1.25, Y = v => 512 * (1 - v); g.fillStyle = HAIR; g.fillRect(0, 0, 128, 512); if (f > 0) { g.fillStyle = '#eef0ff'; g.beginPath(); g.moveTo(0, 512); for (let i = 0; i <= 8; i++) g.lineTo(i * 16, Y(f - (i % 2 ? .16 : 0))); g.lineTo(128, 512); g.fill(); const q = rng(8); for (let i = 0; i < 16; i++) { g.strokeStyle = q() < .7 ? 'rgba(134,138,190,.6)' : 'rgba(255,255,255,.9)'; g.lineWidth = .8 + q() * 1.4; const x = q() * 128; g.beginPath(); g.moveTo(x, 512); g.lineTo(x, Y(f * (.55 + q() * .4))); g.stroke(); } } t.needsUpdate = true; }); };
   setStreak(.5); return { root, setStreak };
 }
 
@@ -229,10 +284,16 @@ export function buildVeerHead(o = {}) {
     extra({ D, ribbon, path, P, skin, paint }) { // hair shadow lying on the forehead, and a small fresh cut on the cheek
       const X = Array.from({ length: 49 }, (_, i) => lerp(-73, 73, i / 48)), z = [154, 149, 156, 147, 154, 144, 155, 148, 156, 146, 154, 145, 154], lo = x => { const t = (x + 73) / 146 * 12, i = Math.min(11, Math.floor(t)); return lerp(z[i], z[i + 1], t - i) - 10 * smooth(52, 73, Math.abs(x)); };
       D.rows([0, 1, 2, 3, 4, 5].map(j => X.map(x => { const [p, n] = P(x, lerp(lo(x), 176, j / 5), .22); return D.v(p, n, paint); })));
-      ribbon(D, path([[-59, 71], [-51, 68], [-43, 67]], 12), t => .8 * sp(t, .7), col('#b5382f'));
+      ribbon(D, path([[-59, 71], [-51, 68], [-43, 67]], 12), t => .8 * sp(t, .7), col('#b5382f')); ribbon(D, path([[-57, 66], [-51, 64], [-47, 63.6]], 10), t => .4 * sp(t, .7), col('#c9584a'));
+      for (const [x, y, l] of [[54, 52, 7], [58, 55, 5], [-24, 24, 5]]) ribbon(D, [[x, y], [x + l * .55, y + l * .3], [x + l, y + l * .75]], t => .34 * sp(t, .7), col('#c9584a'), .4);
+      for (const [x, y, w] of [[66, 118, 1.7], [-67, 104, 1.5], [62, 88, 1.2]]) { ribbon(D, [[x, y + w * 3.2], [x, y + w], [x, y - w * .6], [x, y - w * 1.5]], t => w * (t < .7 ? .2 + t * 1.1 : 1 - (t - .7) * 2.6), [.86, .93, 1], .5, .9); ribbon(D, [[x - w * .35, y + w * .5], [x - w * .35, y - w * .3]], () => w * .18, [1.3, 1.3, 1.3], 1.6); }
     } });
   const h = veerHair(f.S); f.root.add(h.root); f.setExpr({}); return { root: f.root, setExpr: f.setExpr, setStreak: h.setStreak };
 }
+const strandHair = m => { const base = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { base(s, r);
+  s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vH;\nvoid main() {').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position * 1000.;');
+  s.fragmentShader = s.fragmentShader.replace('void main() {', `varying vec3 vH; float hs(float n){ return fract(sin(n*91.7)*43758.5); }\nvoid main() {`).replace('#include <color_fragment>', `#include <color_fragment>
+    { float a = atan(vH.x, vH.y - 105.) * 34. + sin(vH.z * .045) * .5, w = fwidth(a); for (int k = 0; k < 2; k++) { float v = a * (k == 0 ? 1. : 2.7) + float(k) * 3.1, i = floor(v), q = abs(fract(v) - .5), h = hs(i + float(k) * 50.); float l = (1. - smoothstep(.05 + h * .09, .12 + h * .09 + w * 1.5, q)) * smoothstep(.15, .45, h) * clamp(1.5 - w * 2., 0., 1.); diffuseColor.rgb *= mix(vec3(1.), k == 0 ? vec3(.52, .50, .68) : vec3(.76, .74, .88), l); } }`); }; m.customProgramCacheKey = () => 'oldhair'; return m; };
 export function buildOldHead() {
   const f = buildFace({ old: true, skin: OLD_SKIN, paint: '#6f6478', deep: '#54475c', blush: '#a88492', shade: '#9a90cf', line: '#1c1420', inkCol: '#140e1a', brow: col('#c4c1cf'), sclera: col('#efe3e4'), neck: 52, glow: '#ff9a3c',
     iris: { top: '#241512', mid: '#5f3a24', low: '#b07c46', rimlow: '#d8ac74', rayD: '#3a2014', rayL: '#d9a868', cres: '#e0b478', pupil: '#140a0c', ring: '#1e1012' },
@@ -241,5 +302,5 @@ export function buildOldHead() {
       ribbon(D, path([[-59, 71], [-51, 68], [-43, 67]], 12), t => .6 * sp(t, .7), mul(skin, 1.25)); // Veer's cut, long healed
       const r = rng(77), g = col('#6d6878'), w = col('#d9d6de'); for (let i = 0; i < 520; i++) { const x = (r() * 2 - 1) * 60, y = 2 + r() * 58, a = Math.abs(x), lip = Math.abs(y - 37) < 6.5 && a < 21, top = y > 43 && a < 20 && y < 56, side = y < 24 + a * .55 && y > -4 + a * a * .011; if (lip || !(top || side) || a > 57) continue; const q = P(x, y); if (q[0][2] < 5) continue; const dx = (x > 0 ? 1 : -1) * (.3 + r() * .6), len = 1.5 + r() * 1.3; ribbon(D, [[x, y], [x + dx, y - len]], t => .3 * (1 - t * .6), r() < .4 ? w : g, .3); }
     } });
-  f.root.add(hairCap(f.S, 3, [1, 1, 1], a => hairLine(a) + 5 * smooth(.7, 0, a), toon({ color: '#dcdae8', shade: '#8f8ad0', rim: .6 }), 3)); f.setExpr({ brow: .5, eye: .8 }); return { root: f.root, setExpr: f.setExpr };
+  f.root.add(hairCap(f.S, 3, [1, 1, 1], a => hairLine(a) + 5 * smooth(.7, 0, a), strandHair(toon({ color: '#dcdae8', shade: '#8f8ad0', rim: .6 })), 3)); f.setExpr({ brow: .5, eye: .8 }); return { root: f.root, setExpr: f.setExpr };
 }
