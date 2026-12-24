@@ -1,6 +1,7 @@
 // Talwars. buildSword('veer' | 'kaal') -> { root, setElement(name|null, amount, t?), update(t) }
 // Socket space: origin = middle of the grip, +Z = blade, -Y = cutting edge. Blade surface stays within 3.2 cm of the axis (capsule r 1.2 cm + 2 cm).
-import { THREE, V, toon, mesh, rng, clamp, lerp, smooth, U } from './core.js';
+import { THREE, V, mesh, rng, clamp, lerp, smooth, smoothNormals, U } from './core.js';
+import { surf } from './body_veer.js';
 import { Tubes, Puffs, GN } from './fx_hits.js';
 import { DIM } from './rig.js';
 const PI2 = Math.PI * 2, Z0 = .078, C = (c, k = 1) => new THREE.Color(c).multiplyScalar(k);
@@ -20,24 +21,24 @@ function bladePiece(L, zA, zB, seg) { // zA/zB: end positions per section point
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(b, 3)); g.setIndex(ix); g.computeVertexNormals(); return g;
 }
 
-// polished metal on top of the shared toon shading: hard-edged reflections that slide with the view; blade = painted steel pattern
-function polish(o, uni, blade, rot) {
-  const m = toon(o), old = m.onBeforeCompile;
-  m.onBeforeCompile = s => {
-    old(s); Object.assign(s.uniforms, uni);
-    s.vertexShader = s.vertexShader.replace('void main() {', `${blade ? 'attribute vec3 aB; varying vec3 vB;' : ''} varying vec3 vWP,vOP,vNX;\nvoid main() { vNX=normalize(cameraPosition-(modelMatrix*vec4(0.,0.,.45,1.)).xyz)*mat3(modelMatrix); vWP=(modelMatrix*vec4(position,1.)).xyz; vOP=position; ${blade ? 'vB=aB;' : ''}`);
-    s.fragmentShader = s.fragmentShader.replace('void main() {', `${blade ? 'varying vec3 vB;' : ''} varying vec3 vWP,vOP,vNX; uniform vec3 uEl; uniform float uElA,uRefl;\n${GN}void main() {`)
-      .replace('#include <color_fragment>', blade ? `float id=floor(vB.z+.5); float wav=.20+.045*sin(vB.x*95.)+.05*vn(vec2(vB.x*70.,1.)); vec3 pc=vec3(1.);
-        if(id<.5) pc=vB.y<wav?vec3(1.3,1.3,1.27):vec3(.80,.86,1.); else if(id<1.5) pc=vec3(.62,.70,.92); else if(id<2.5) pc=vec3(.30,.35,.58); else if(id<3.5) pc=vec3(.44,.50,.78); else if(id<4.5) pc=vec3(.66,.74,.95); else if(id<5.5) pc=vec3(.9,.95,1.05); else if(id<6.5) pc=vec3(.5,.56,.75); else pc=vec3(.12,.1,.16);
-        ${rot ? 'float ru=vn(vec2(vB.x*38.,vB.y*5.))*.65+vn(vec2(vB.x*120.,vB.y*14.))*.35; pc*=.8; if(id<6.5){ if(ru>.56) pc=mix(pc,vec3(.42,.17,.14),.85); if(ru>.68) pc=vec3(.13,.07,.09); if(id<.5&&vB.y<.09) pc=vec3(1.2,1.15,1.15); }' : ''}
-        float zz=vB.x-.12; if(id<6.5&&id>.5&&zz>0.&&zz<.055){ float w=abs(fract((zz-.008)/.0127)-.5)*2.; float yy=abs(vB.y-.56); if(zz<.004||(zz>.046&&zz<.050)||(zz>.053)||(zz>.008&&zz<.046&&yy/.2+(1.-w)<.8)) pc=${rot ? 'vec3(.45,.27,.13)' : 'vec3(1.35,.82,.26)'}; }
-        diffuseColor.rgb*=pc;` : '')
-      .replace('#include <opaque_fragment>', `{ vec3 wn=inverseTransformDirection(normal,viewMatrix), Vv=normalize(cameraPosition-vWP), R=reflect(-Vv,wn); float ph=${blade ? 'vB.x*3.4+vB.y*.2+vNX.z*1.7+vNX.y*1.3' : 'R.y*1.3+R.x*.8'}; float b=fract(ph); float g=step(.60,b)*step(b,.83)+step(.90,b)*step(b,.94); ${blade ? 'if(id>1.5&&id<3.5) g*=.5;' : ''} outgoingLight+=diffuseColor.rgb*g*uRefl; float dk=step(.18,b)*step(b,.33); outgoingLight*=1.-${blade ? '.3' : '.2'}*dk*min(1.,uRefl);
-        outgoingLight=mix(outgoingLight,uEl*(1.+.5*g),uElA*${blade ? '(vB.z<.5?.8:id>1.5&&id<3.5?.2:.45)' : '.12'}); }
-        #include <opaque_fragment>`);
-  };
-  m.customProgramCacheKey = () => 'polish' + !!blade + !!rot; return m;
-}
+// real metal: polished steel with a hamon, grinding marks and smudges; aged brass; cord grip
+const POS = { attrs: '', vert: 'vR = position; vF = vec4(0.);' }, BL = { attrs: 'attribute vec3 aB;', vert: 'vR = position; vF = vec4(aB, 0.);' };
+const REFL = k => `{ vec3 wn = inverseTransformDirection(normal, viewMatrix), R = reflect(-inverseTransformDirection(normalize(vViewPosition), viewMatrix), wn); float sh = 1.-smoothstep(.15,.5,gR);
+  vec3 e = vec3(2.4,.85,.60)*smoothstep(.90,.975,dot(R,normalize(vec3(-.45,.45,-.78)))) + vec3(.75,.85,1.05)*smoothstep(.70,.88,dot(R,normalize(vec3(.5,.55,.8)))) + vec3(.55,.24,.16)*smoothstep(.16,.0,abs(R.y-.05)) + vec3(.16,.20,.30)*smoothstep(.0,.5,R.y);
+  outgoingLight += e*diffuseColor.rgb*gM*uRefl*mix(.35,1.,sh); outgoingLight = mix(outgoingLight, uEl*(.75+.5*nz(vR*vec3(60.,60.,14.))), uElA*${k}); }`;
+const PARS = 'uniform vec3 uEl; uniform float uElA,uRefl;';
+const steelMat = (o, uni, rot) => surf({ rough: .2, metal: 1, ...o }, 'steel' + !!rot, { ...BL, uni, pars: PARS,
+  hgt: `return .00004*nz(vec3(p.z*9.,f.y*300.,f.z*7.))*ft(.0006) + .00012*nz(vec3(p.z*30.,f.y*9.,f.z))${rot ? ' - .0011*smoothstep(.50,.72,nz(p*150.)*.55+nz(p*42.)*.5)*step(f.z,6.5)' : ''};`,
+  code: `float id = floor(vF.z+.5), fr = vF.y, z = vF.x, n = nz(vec3(z*16.,fr*3.,id)), m = nz(vec3(z*90.,fr*14.,id*5.)), g = nz(vec3(z*7.,fr*230.,id*9.));
+    float wav = .30+.10*(nz(vec3(z*42.,1.,1.))-.5)+.07*(nz(vec3(z*150.,2.,3.))-.5), ham = (1.-smoothstep(wav-.05,wav+.035,fr))*step(id,1.5); // hamon: frosted, hard edge steel
+    c = mix(c, vec3(.74,.755,.77), ham*.75); gR = mix(.15,.36,ham) + n*.10; c *= mix(.86,1.08,g); if (id>1.5&&id<3.5) c *= .72; if (fr<.035) { c = vec3(.78); gR = .12; }
+    float sc = smoothstep(.030,.0,abs(nz(vec3(z*26.+fr*9.,fr*44.-z*30.,id))-.5))*ft(.0009); gR += .22*sc; c *= 1.-.12*sc; gR += .22*smoothstep(.55,.8,nz(vec3(z*24.,fr*2.5,id*3.+9.))); // hairline scratches, finger smudges
+    c *= mix(.45,1.,smoothstep(.078,.100,z)); // old grease where the blade meets the guard
+    ${rot ? 'float ru = nz(vR*42.)*.5+nz(vR*150.)*.35+n*.25; float k = smoothstep(.48,.62,ru); c = mix(c*vec3(.60,.58,.58), mix(vec3(.115,.045,.022),vec3(.030,.020,.018),smoothstep(.6,.78,ru)), k); gM = mix(1.,.0,k); gR = mix(gR+.20,.92,k);' : ''} if (id>6.5) { c = vec3(.10,.09,.09); gM = .4; gR = .7; }
+    float zz = z-.12; if(id<6.5&&id>.5&&zz>0.&&zz<.055){ float w=abs(fract((zz-.008)/.0127)-.5)*2., yy=abs(fr-.56); float on = max(max(line(zz-.002,.0014),line(zz-.053,.0012)), (zz>.008&&zz<.046) ? 1.-st(.8,yy/.2+(1.-w)) : 0.); c = mix(c, vec3(.52,.34,.12)*${rot ? '.35' : '(.6+.6*m)'}, on*step(.25,m)); gR = mix(gR,.38,on); }`,
+  out: REFL('(vF.z<.5?.8:vF.z>1.5&&vF.z<3.5?.25:.5)') });
+const brassMat = (o, uni, old) => surf({ rough: .38, metal: 1, ...o }, 'brass' + !!old, { ...POS, uni, pars: PARS,
+  hgt: 'return .0009*nz(p*85.) + .00022*nz(p*420.)*ft(.003);', code: `float n = nz(vR*70.), m = nz(vR*260.), pt = smoothstep(${old ? '.30,.55' : '.48,.72'}, n*.65+m*.35); c *= mix(.80,1.12,m); c = mix(c, vec3(.060,.050,.034), pt*.85); gM = mix(1.,.25,pt); gR = mix(.30,.78,pt)+m*.12;`, out: REFL('.10') });
 
 // flat coloured hull around the blade with a ragged, crawling edge
 function halo(g, color, uT, px, bias, freq) {
@@ -49,7 +50,7 @@ const EL = { water: { tint: C('#7fd8ff', 1.05), a: C('#0d49c9'), b: C('#58c9ff',
 export function buildSword(kind = 'veer') {
   const K = kind === 'kaal', L = LEN[K ? 'kaal' : 'veer'], S = DIM[K ? 'kaal' : 'veer'].hipY / .93, root = new THREE.Group(), r = rng(K ? 77 : 3);
   const uni = { uEl: { value: C('#fff') }, uElA: { value: 0 }, uRefl: { value: K ? .45 : .75 } }, uH = { ...uni, uRefl: { value: K ? .35 : .9 } };
-  const steel = polish({ color: K ? '#8b8fa8' : '#b9c6e6', shade: K ? '#7268a6' : '#a3aaf0', rim: .7 }, uni, 1, K), brass = polish({ color: K ? '#5d4a3c' : '#d99a36', shade: K ? '#4a3a70' : '#a0557a', rim: .8 }, uH, 0, 0);
+  const steel = steelMat({ color: K ? '#9b9a9c' : '#c3c6ca', shade: '#c8c8d4', rim: .5 }, uni, K), brass = brassMat({ color: K ? '#6b5636' : '#b08542', shade: '#c0b0b0', rim: .5 }, uH, K);
   // blade
   const pieces = [], gaps = []; let blades;
   if (!K) blades = [bladePiece(L, F.map(() => Z0), F.map(() => L), 64)];
@@ -58,20 +59,21 @@ export function buildSword(kind = 'veer') {
     for (let i = 0; i <= cuts.length; i++) { const a = i ? zig[i - 1].map(z => cuts[i - 1] + gw + z) : F.map(() => Z0), b = i < cuts.length ? zig[i].map(z => cuts[i] - gw + z * .8) : F.map(() => L); blades.push(bladePiece(L, a, b, i === 5 ? 26 : 12)); } gaps.push(...cuts);
   }
   const uT = { value: 0 }, uP1 = { value: 0 }, uP2 = { value: 0 }, uF = { value: new THREE.Vector2(20, 10) }, hA = C('#fff'), hB = C('#fff'), halos = [];
-  blades.forEach((g, i) => { const m = mesh(g, steel, K ? 3.4 : 3.2, root); if (K && i) { m.position.set((r() - .5) * .0035, (r() - .5) * .003, 0); m.rotation.set((r() - .5) * .004, 0, (r() - .5) * .09); } for (const [c, px, bi] of [[hA, uP1, 1.2e-4], [hB, uP2, 6e-5]]) { const h = halo(g, c, uT, px, bi, uF); m.add(h); halos.push(h); } pieces.push(m); });
+  blades.forEach((g, i) => { const m = mesh(smoothNormals(g), steel, 0, root); if (K && i) { m.position.set((r() - .5) * .0035, (r() - .5) * .003, 0); m.rotation.set((r() - .5) * .004, 0, (r() - .5) * .09); } for (const [c, px, bi] of [[hA, uP1, 1.2e-4], [hB, uP2, 6e-5]]) { const h = halo(g, c, uT, px, bi, uF); m.add(h); halos.push(h); } pieces.push(m); });
   // hilt: grip (fits a 5 cm fist, long enough for the second hand), quillons, langets, disc pommel
   const zb = -.115 * S - .056, gz = .062;
   { const n = 150, sd = 16, p = [], uv = [], ix = [], turns = Math.round((gz - zb) / .0155); for (let i = 0; i <= n; i++) for (let j = 0; j <= sd; j++) { const z = lerp(zb, gz, i / n), a = j / sd * PI2, w = Math.abs(Math.sin(Math.PI * (i / n * turns + j / sd))), sw = 1 + .1 * Math.sin((i / n) * Math.PI), q = .0014 * Math.sqrt(w); p.push(Math.cos(a) * (.0132 * sw + q), Math.sin(a) * (.0165 * sw + q), z); uv.push(j / sd, i / n * turns); }
     for (let i = 0; i < n; i++) for (let j = 0; j < sd; j++) { const a = i * (sd + 1) + j, b = a + sd + 1; ix.push(a, a + 1, b, a + 1, b + 1, b); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals();
-    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), col = K ? ['#3a2430', '#1a1018', '#6b4a35', '#54323c'] : ['#a8321f', '#5c1420', '#f0b64a', '#d2553a']; x.fillStyle = col[0]; x.fillRect(0, 0, 64, 64); // diagonal cord, tiles both ways
-    for (const [o, w, k] of [[0, 15, 1], [32, 9, 3], [0, 5, 2]]) { x.strokeStyle = col[k]; x.lineWidth = w * .75; for (let d = -128; d <= 128; d += 64) { x.beginPath(); x.moveTo(-32, d - 32 + o); x.lineTo(96, d + 96 + o); x.stroke(); } }
-    const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; mesh(g, toon({ map: tx, shade: '#7a5aa8', rim: .6 }), 3, root); }
+    // cord wound round a leather core: twisted strands, dark with sweat where the hand sits
+    mesh(g, surf({ color: K ? '#33241f' : '#6a2c1c', shade: '#b0a0b0', rough: .82, rim: .35 }, 'grip', { attrs: '', vert: 'vR = position; vF = vec4(uv, 0., 0.);', spec: .5,
+      hgt: 'float w = f.y+f.x, e = fract(w), s = sin((f.x*15.+e*2.2)*6.28318); return .0006*s*ft(.0035)*smoothstep(0.,.2,e)*smoothstep(1.,.8,e) + .0004*nz(p*300.);',
+      code: 'float w = vF.y+vF.x, e = fract(w), s = sin((vF.x*15.+e*2.2)*6.28318), n = nz(vR*60.), m = nz(vR*300.); c *= mix(.30,1.,smoothstep(0.,.22,min(e,1.-e)*2.)); c *= mix(1.,.80+.25*s,ft(.0035)); c *= mix(.62,1.3,n*.6+m*.4); float h = smoothstep(.45,.7,n); c = mix(c, c*vec3(.45,.42,.42), h*.7); gR = mix(.88,.52,h);' }), 0, root); }
   const hilt = [], q = lathe([[-.062, 0], [-.0605, .0055], [-.056, .0088], [-.0505, .0088], [-.046, .0055], [-.038, .0048], [-.018, .0072], [-.010, .0115], [.010, .0115], [.018, .0072], [.038, .0048], [.046, .0055], [.0505, .0088], [.056, .0088], [.0605, .0055], [.062, 0]], 14); q.rotateX(Math.PI / 2).translate(0, 0, gz + .009); hilt.push(q);
   const sh = new THREE.Shape(); sh.moveTo(.0135, 0); sh.lineTo(.0135, .016); sh.quadraticCurveTo(.0125, .034, 0, .054); sh.quadraticCurveTo(-.0125, .034, -.0135, .016); sh.lineTo(-.0135, 0); // langets: shape x -> Y, y -> Z, depth -> X
   for (const x of [.0055, -.0077]) hilt.push(new THREE.ExtrudeGeometry(sh, { depth: .0022, bevelEnabled: true, bevelSize: .0012, bevelThickness: .0012, bevelSegments: 1, curveSegments: 6 }).applyMatrix4(new THREE.Matrix4().makeBasis(V(0, 1, 0), V(0, 0, 1), V(1, 0, 0))).translate(x, 0, gz + .008));
   hilt.push(lathe([[gz - .009, 0], [gz - .009, .0175], [gz - .006, .0195], [gz - .002, .0195], [gz + .002, .0165], [gz + .002, 0]], 18), lathe([[zb - .001, 0], [zb - .001, .0165], [zb + .003, .019], [zb + .006, .019], [zb + .009, .0165], [zb + .009, 0]], 18));
   hilt.push(lathe([[-.043, 0], [-.041, .0035], [-.034, .0055], [-.031, .0045], [-.028, .010], [-.022, .0155], [-.0165, .018], [-.0155, .031], [-.0135, .0365], [-.0095, .0385], [-.0065, .0365], [-.0055, .031], [-.002, .018], [.003, .0145], [.003, 0]], 28).rotateX(-.12).translate(0, 0, zb));
-  mesh(merge(hilt), brass, 3.2, root);
+  mesh(merge(hilt), brass, 0, root);
 
   // broken blade: red ember core and curling black smoke in every gap
   let core, curl, puffs; const cl = [];
@@ -100,7 +102,7 @@ export function buildSword(kind = 'veer') {
   }
   function setElement(name, amount = 1, t = T) {
     el = EL[name] ? name : null; amt = el ? clamp(amount) : 0; const on = amt > .01, d = EL[el] || EL.water; if (on) need(el); for (const n in E) E[n].group.visible = on && n === el;
-    halos.forEach(h => { h.visible = on; }); pieces.forEach(m => { m.children[0].visible = amt < .25; }); hA.copy(d.a); hB.copy(d.b); uF.value.fromArray(d.fr); uP1.value = d.px[0] * amt; uP2.value = d.px[1] * amt; uni.uEl.value.copy(d.tint); uni.uElA.value = amt; update(t);
+    halos.forEach(h => { h.visible = on; }); hA.copy(d.a); hB.copy(d.b); uF.value.fromArray(d.fr); uP1.value = d.px[0] * amt; uP2.value = d.px[1] * amt; uni.uEl.value.copy(d.tint); uni.uElA.value = amt; update(t);
   }
   root.traverse(o => { o.receiveShadow = false; }); // the shadow map is far too coarse for a 4 cm blade
   setElement(null, 0, 0); return { root, setElement, update };
