@@ -114,7 +114,7 @@
       1.0
      ],
      "face": -50,
-     "expr": "angry",
+     "expr": "angry2",
      "do": [
       {
        "do": "wag",
@@ -200,7 +200,7 @@
       1.0
      ],
      "face": -50,
-     "expr": "angry"
+     "expr": "angry2"
     }
    },
    "camera": {
@@ -367,7 +367,7 @@
       1.0
      ],
      "face": -50,
-     "expr": "angry",
+     "expr": "angry2",
      "do": [
       {
        "do": "wag",
@@ -571,7 +571,7 @@
       -1.8
      ],
      "face": -55,
-     "expr": "angry",
+     "expr": "angry2",
      "do": [
       {
        "do": "point",
@@ -722,7 +722,7 @@
       -1.8
      ],
      "face": -55,
-     "expr": "angry",
+     "expr": "angry2",
      "do": [
       {
        "do": "point",
@@ -2138,7 +2138,7 @@
       1.0
      ],
      "face": -50,
-     "expr": "angry",
+     "expr": "angry2",
      "do": [
       {
        "do": "wag",
