@@ -2,133 +2,6 @@
  "scene": "arena",
  "sheets": [
   {
-   "name": "a",
-   "cols": 4,
-   "w": 540,
-   "h": 960,
-   "views": [
-    {
-     "label": "side",
-     "t": 1,
-     "cam": [
-      0,
-      1.5,
-      8.5
-     ],
-     "look": [
-      0,
-      1.15,
-      0
-     ]
-    },
-    {
-     "label": "side wide",
-     "t": 1,
-     "cam": [
-      0,
-      2.2,
-      13
-     ],
-     "look": [
-      0,
-      1.8,
-      0
-     ]
-    },
-    {
-     "label": "low hero",
-     "t": 1,
-     "cam": [
-      -0.1,
-      0.3,
-      4.4
-     ],
-     "look": [
-      -0.75,
-      1.55,
-      0
-     ],
-     "fov": 40
-    },
-    {
-     "label": "high to village",
-     "t": 1,
-     "cam": [
-      0.5,
-      7.5,
-      5.5
-     ],
-     "look": [
-      0,
-      -4,
-      -5
-     ],
-     "fov": 44
-    },
-    {
-     "label": "down bridge +X",
-     "t": 1,
-     "cam": [
-      -6,
-      1.7,
-      0.9
-     ],
-     "look": [
-      6,
-      2.0,
-      0
-     ],
-     "fov": 40
-    },
-    {
-     "label": "down bridge -X",
-     "t": 1,
-     "cam": [
-      6,
-      1.7,
-      0.9
-     ],
-     "look": [
-      -6,
-      2.0,
-      0
-     ],
-     "fov": 40
-    },
-    {
-     "label": "close",
-     "t": 1,
-     "cam": [
-      -0.6,
-      1.6,
-      1.6
-     ],
-     "look": [
-      -0.95,
-      1.5,
-      0
-     ],
-     "fov": 34
-    },
-    {
-     "label": "village only",
-     "t": 1,
-     "cam": [
-      0,
-      3,
-      -3.2
-     ],
-     "look": [
-      0,
-      -24,
-      -40
-     ],
-     "fov": 44,
-     "fighters": 0
-    }
-   ]
-  },
-  {
    "name": "b",
    "cols": 4,
    "w": 540,
@@ -236,7 +109,7 @@
      ]
     },
     {
-     "label": "infinity",
+     "label": "infinity wave .5",
      "t": 1,
      "cam": [
       0,
@@ -251,40 +124,50 @@
      "fov": 44,
      "fighters": 0,
      "s": {
-      "village": "infinity"
+      "villageK": 0.5
      }
     },
     {
-     "label": "far exterior",
+     "label": "dark .8",
      "t": 1,
      "cam": [
-      10,
-      10,
-      62
+      0,
+      1.5,
+      8.5
      ],
      "look": [
       0,
-      0,
+      1.15,
       0
      ],
-     "fov": 40,
-     "fighters": 0
+     "s": {
+      "dark": 0.8
+     }
     },
     {
-     "label": "bridge edge down",
+     "label": "broken .7",
      "t": 1,
      "cam": [
-      -1.5,
-      4.2,
-      1.2
+      1.2,
+      3.2,
+      8
      ],
      "look": [
-      -1.5,
-      -4.5,
-      -5.5
+      2,
+      0.2,
+      0
      ],
-     "fov": 48,
-     "fighters": 0
+     "fov": 42,
+     "s": {
+      "broken": 0.7
+     },
+     "b": {
+      "pos": [
+       4.5,
+       0,
+       0
+      ]
+     }
     },
     {
      "label": "chasm down",
@@ -320,16 +203,28 @@
    "h": 1920,
    "views": [
     {
-     "label": "side full",
-     "t": 2,
+     "label": "stones full",
+     "t": 3,
      "cam": [
-      0,
-      1.5,
-      8.5
+      1.6,
+      1.2,
+      11
      ],
      "look": [
-      0,
-      1.15,
+      2.6,
+      2.4,
+      0
+     ],
+     "fov": 42,
+     "s": {
+      "broken": 1,
+      "stones": 1
+     },
+     "onStone": 2,
+     "onStoneB": 5,
+     "focus": [
+      3,
+      3,
       0
      ]
     },
