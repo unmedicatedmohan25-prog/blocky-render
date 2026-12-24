@@ -99,7 +99,7 @@ export class Tubes {
 
 // ---------- Puffs: soft lit smoke volumes. bite 0..1 erodes them away ----------
 export class Puffs {
-  constructor(n, cols, px = 4, det = 7, alpha = .5) { this.c = new Cards(n, PUFF, { u: { uA: C(cols[0]), uB: C(cols[1]), uC: C(cols[2]) }, order: 3, near: [.35, 1.6] }); this.group = this.c.group; this.L = Array.from({ length: n }, () => ({ p: V(), s: 0, r: 0, b: 0 })); this.al = alpha; }
+  constructor(n, cols, px = 4, det = 7, alpha = .5) { this.c = new Cards(n, PUFF, { u: { uA: C(cols[0]), uB: C(cols[1]), uC: C(cols[2]) }, order: 3, near: [.8, 2.8] }); this.group = this.c.group; this.L = Array.from({ length: n }, () => ({ p: V(), s: 0, r: 0, b: 0 })); this.al = alpha; }
   set(i, pos, s, rot = 0, bite = 0, ang = 0) { const l = this.L[i]; l.p.copy(pos); l.s = s; l.r = rot; l.b = clamp(bite); l.g = ang; }
   done(t = 0) { this.c.begin(t); this.L.forEach((l, i) => { if (l.s > 1e-4 && l.b < 1) this.c.add(l.p, l.s * 1.7, null, WHITE, this.al * Math.pow(1 - l.b, 1.2), i * .137 + (l.g || 0) * .05, l.b * .55, 0, l.r); }); this.c.end(); }
 }
