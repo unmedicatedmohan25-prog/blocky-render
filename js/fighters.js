@@ -6,7 +6,7 @@ import { buildSword } from './sword.js';
 export async function buildVeer() {
   const { attachVeerBody } = await import('./body_veer.js'), { buildVeerHead } = await import('./head_veer.js');
   const rig = buildRig('veer'), group = new THREE.Group(), body = attachVeerBody(rig), head = buildVeerHead(), sword = buildSword('veer');
-  body.headMount.add(head.root); rig.sword.add(sword.root); group.add(rig.root, body.group); rig.setPose(pose());
+  head.root.scale.setScalar(1.1); body.headMount.add(head.root); rig.sword.add(sword.root); group.add(rig.root, body.group); rig.setPose(pose());
   return Object.assign(rig, { group, head, body, swordFx: sword, setExpr: e => head.setExpr(e), setStreak: k => head.setStreak(k), setNumber: (n, s) => body.setNumber(n, s), setMask() { },
     update(t, vel, el = null, amt = 0) { body.update(t, vel); sword.setElement(el, amt, t); sword.update(t); } });
 }
