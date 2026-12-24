@@ -5,7 +5,7 @@ const v3 = (a, d = [0, 0, 0]) => a?.isVector3 ? a.clone() : V(...(a || d));
 const C = (c, k = 1) => new THREE.Color(c).multiplyScalar(k), INK = '#0b0714', WHITE = new THREE.Color('#ffffff');
 const out = (x, p = 3) => 1 - Math.pow(1 - clamp(x), p), PI2 = Math.PI * 2;
 // one colour -> painted palette (linear, slightly HDR at the hot end)
-export const palette = c => { const a = new THREE.Color(c), h = {}; a.getHSL(h); const deep = new THREE.Color().setHSL((h.h + (h.h > .08 && h.h < .5 ? -.05 : .05) + 1) % 1, Math.min(1, h.s * 1.1), h.l * .42); return { ink: C(INK), deep, mid: a.clone(), light: a.clone().lerp(WHITE, .3).multiplyScalar(1.02), hot: a.clone().lerp(WHITE, .82).multiplyScalar(1.3) }; };
+export const palette = c => { const a = new THREE.Color(c), h = {}; a.getHSL(h); const deep = new THREE.Color().setHSL((h.h + (h.h < .5 ? -.05 : .05) + 1) % 1, Math.min(1, h.s * 1.1), h.l * .42); return { ink: C(INK), deep, mid: a.clone(), light: a.clone().lerp(WHITE, .3).multiplyScalar(1.02), hot: a.clone().lerp(WHITE, .82).multiplyScalar(1.3) }; };
 export const GN = `float h1(float n){return fract(sin(n*127.1)*43758.5453);} float h2(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.55);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}\n`;
 const AA = 'float aa(float d){return clamp(d/max(fwidth(d),1e-5)+.5,0.,1.);}\n';
@@ -101,7 +101,7 @@ function star(seed, points, cols) { // cols: [[growth, scale, Color]...] outermo
 }
 
 // ---------- blade clash ----------
-export function sparks({ pos, dir, n = 26, seed = 1, color = '#ffb02e', size = 1 } = {}) {
+export function sparks({ pos, dir, n = 34, seed = 1, color = '#ffb02e', size = 1 } = {}) {
   const c = v3(pos), group = new THREE.Group(), P = palette(color), r = rng(seed * 31 + 7), D = dir ? v3(dir).normalize() : null;
   const T = new Tubes(n, 4, 4, [{ px: 3.2, color: INK }, { px: 0, color: P.mid }, { px: 0, mul: .55, color: P.light, lit: P.hot, front: 1 }]); group.add(T.group);
   const L = Array.from({ length: n }, () => { const z = r() * 2 - 1, a = r() * PI2, q = Math.sqrt(1 - z * z), d = V(Math.cos(a) * q, z, Math.sin(a) * q); if (D) d.multiplyScalar(.75).addScaledVector(D, .35 + r()).normalize(); return { d, v: (2.2 + 5.5 * r() * r()) * size, w: (.014 + r() * .021) * size, life: .45 + r() * .5 }; });

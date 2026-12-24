@@ -6,7 +6,7 @@ const ST = { // brush strokes per digit: [x, y, pressure] in a unit box (aspect 
   1: [[[.22, .30, .35], [.42, .18, .8], [.56, .04, 1.1], [.57, .35, 1.15], [.55, .7, 1.05], [.52, 1, .7]]],
   2: [[[.14, .32, .7], [.28, .08, 1], [.62, .05, 1.1], [.80, .27, 1.2], [.60, .56, 1], [.32, .80, .85], [.12, .94, .9]], [[.10, .93, .9], [.40, .87, 1.15], [.68, .96, 1.2], [.98, .85, .35]]],
   3: [[[.16, .13, .7], [.46, .03, 1.05], [.76, .16, 1.15], [.66, .38, .95], [.38, .47, .7]], [[.40, .46, .7], [.74, .52, 1.1], [.85, .74, 1.25], [.60, .96, 1.1], [.28, .97, .85], [.08, .82, .3]]],
-  4: [[[.58, .02, .9], [.38, .34, 1], [.06, .66, 1.05]], [[.04, .66, .9], [.46, .65, 1.05], [1, .59, .35]], [[.70, .30, .7], [.68, .62, 1.2], [.65, 1.02, .6]]],
+  4: [[[.58, .02, .9], [.38, .34, 1], [.06, .66, 1.05]], [[.04, .66, .9], [.52, .64, 1.1], [.92, .60, 1], [1.14, .56, .7]], [[.70, .30, .7], [.68, .62, 1.2], [.65, 1.02, .6]]],
   5: [[[.30, .06, 1], [.25, .26, 1], [.20, .47, .85]], [[.20, .46, .8], [.50, .36, 1.05], [.84, .54, 1.25], [.76, .85, 1.15], [.42, .98, .9], [.08, .86, .3]], [[.27, .08, .9], [.55, .10, 1.1], [.94, .03, .35]]],
   6: [[[.76, .03, .5], [.42, .17, 1], [.17, .52, 1.2], [.22, .86, 1.15], [.52, .98, 1.05], [.83, .79, 1.15], [.73, .55, 1], [.45, .51, .8], [.22, .68, .35]]],
   7: [[[.08, .15, .8], [.42, .12, 1.15], [.88, .09, 1.1]], [[.88, .09, 1], [.64, .42, 1.15], [.42, 1.01, .7]]],
@@ -39,8 +39,8 @@ function art(n, inf, H, color) { // digit drawn once, reused for every frame
   g.fillStyle = '#0a0610'; for (let i = 0; i < 46; i++) { const a = r() * 6.283, d = H * (.42 + r() * .5) * (inf ? 1.15 : 1), z = H * (.004 + .024 * r() ** 4), x = cx + Math.cos(a) * d * (wid * .8 + .1), y = cy + Math.sin(a) * d * .8; g.beginPath(); g.ellipse(x, y, z * (1 + r() * 1.6), z, a, 0, 6.3); g.fill(); }
   all.forEach(([p, i]) => brush(g, p, W * 1.32, { color: '#0a0610', seed: seed + i, dry: .45, n: 40 }));
   const top = document.createElement('canvas'); top.width = c.width; top.height = c.height; const q = top.getContext('2d');
-  const col = inf ? (u, z) => z > .8 ? '#fff6cf' : z > .5 ? '#ffd75e' : z > .22 ? '#f5ad2a' : '#c9741a' : (u, z) => z > .84 ? mix(color, '#ffffff', .75) : z > .55 ? mix(color, '#ffffff', .28) : z > .2 ? color : mix(color, '#2a0418', .38);
-  all.forEach(([p, i]) => { brush(q, p, W, { color: inf ? '#e89a22' : color, seed: seed + 9 + i, dry: .75, n: 34, lines: 1.7 }); brush(q, p, W * .96, { color: col, seed: seed + 21 + i, dry: .8, n: 30, lines: 1.25 }); brush(q, p.map(v => [v[0] - W * .16, v[1] - W * .13, v[2] * .3]), W, { color: inf ? '#fffbe6' : mix(color, '#ffffff', .9), seed: seed + 5 + i, dry: 1.5, n: 6, lines: .42 }); });
+  const col = inf ? (u, z) => z > .88 ? '#fff6cf' : z > .6 ? '#ffd75e' : z > .3 ? '#f5a81f' : '#a8520e' : (u, z) => z > .84 ? mix(color, '#ffffff', .75) : z > .55 ? mix(color, '#ffffff', .28) : z > .2 ? color : mix(color, '#2a0418', .38);
+  all.forEach(([p, i]) => { brush(q, p, W, { color: inf ? '#e89a22' : color, seed: seed + 9 + i, dry: .75, n: 34, lines: 1.7 }); brush(q, p, W * .96, { color: col, seed: seed + 21 + i, dry: .8, n: 30, lines: 1.25 }); brush(q, p.map(v => [v[0] - W * .16, v[1] - W * .13, v[2] * .2]), W, { color: inf ? '#fffbe6' : mix(color, '#ffffff', .9), seed: seed + 5 + i, dry: 1.9, n: 6, lines: .36 }); });
   q.fillStyle = inf ? '#ffd75e' : color; for (let i = 0; i < 16; i++) { const a = r() * 6.283, d = H * (.45 + r() * .32), z = H * (.005 + .02 * r() ** 3); q.beginPath(); q.ellipse(cx + Math.cos(a) * d * (wid * .8 + .1), cy + Math.sin(a) * d * .8, z * 1.5, z, a, 0, 6.3); q.fill(); }
   const wh = document.createElement('canvas'); wh.width = c.width; wh.height = c.height; const e = wh.getContext('2d'); e.drawImage(top, 0, 0); e.globalCompositeOperation = 'source-in'; e.fillStyle = '#fff'; e.fillRect(0, 0, c.width, c.height);
   const o = { back: c, top, wh }; cache.set(key, o); return o;
