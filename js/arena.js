@@ -118,7 +118,7 @@ function stone(o = {}) {
       vWP=(modelMatrix*w).xyz; vLP=position; vLN=normal; vE=ed; }`);
     s.fragmentShader = `varying vec3 vWP, vLP, vLN; varying float vE; uniform sampler2D tD,tN,tH; uniform vec4 uLamp[${LAMPS.length}]; uniform float uS,uB,uDark,uFl,uT; uniform vec3 uM; uniform mat3 normalMatrix;
       #if defined(K_LAND)
-      #define HZ .25
+      #define HZ mix(.25,2.2,smoothstep(120.,150.,D))
       #endif
       vec3 gN; float gW=0., gP=0., gR=1.;\n` + FOG + `
       // what a wet floor mirrors: sky, moon, broken parapet, bell posts, lamp flames
