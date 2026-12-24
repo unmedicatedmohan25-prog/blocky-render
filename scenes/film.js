@@ -74,7 +74,7 @@ export default async (stage) => {
   function motion(i, sh) {
     const h = FIGHT.shots.find(q => i >= q.from && i < q.to), fs = [-.5, .5].map(k => Math.min(h.to - 1, Math.max(h.from, i + k * sh))), W = []; let fx = 0;
     const P = fs.map((f, j) => { show(f); scene.updateMatrixWorld(true); const s = stateAt(f), o = []; fx = Math.max(fx, s.fx.length); if (!j) { const d = V(...s.cam.look).sub(V(...s.cam.pos)); for (const m of [.8, 1, 2.5]) W.push(V(...s.cam.pos).addScaledVector(d, m)); }
-      for (const p of W) o.push([p.clone(), 1]); for (const [k, v] of [['veer', s.visV], ['kaal', s.visK]]) for (const n of ['head', 'hips', 'handL', 'handR', 'footL', 'footR', 'tip']) o.push([v ? n === 'tip' ? R[k].sword.localToWorld(V(0, 0, R[k].bladeLen || .9)) : R[k].at(n) : null, n === 'tip' ? .5 : 1]);
+      for (const p of W) o.push([p.clone(), 1]); for (const [k, v] of [['veer', s.visV], ['kaal', s.visK]]) for (const n of ['head', 'hips', 'handL', 'handR', 'footL', 'footR', 'tip']) o.push([v ? n === 'tip' ? R[k].sword.localToWorld(V(0, 0, R[k].bladeLen || .9)) : R[k].at(n) : null, n === 'tip' ? .8 : 1]);
       cam.aspect = 9 / 16; cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); return o.map(([p, w]) => { if (!p) return null; const z = -p.clone().applyMatrix4(cam.matrixWorldInverse).z; if (z < .1) return null; p.project(cam); return Math.abs(p.x) > 1.3 || Math.abs(p.y) > 1.3 ? null : [p.x * 540 * w, p.y * 960 * w]; }); });
     let m = fx ? 60 : 0; P[0].forEach((a, j) => { const b = P[1][j]; if (a && b) m = Math.max(m, Math.hypot(a[0] - b[0], a[1] - b[1])); }); return m;
   }
