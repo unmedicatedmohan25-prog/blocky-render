@@ -233,9 +233,9 @@ function headMats() {
   const fs = z => `${NX} uniform float uT,uDis,uHot; varying vec3 vN,vW,vL,vM; varying vec4 vD; void main(){ int kind=int(floor(vD.w+.001)); float heat=vD.w-float(kind); vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 view=normalize(cameraPosition-vW); float nv=abs(dot(n,view)); vec3 W=abs(normalize(vM)); W=pow(W,vec3(3.)); W/=W.x+W.y+W.z;
     vec2 fl=vec2(uT*.8,-uT*.15); vec4 n1=texture2D(nz,vL.zy*.55+fl)*W.x+texture2D(nz,vL.zx*.55+fl+.3)*W.y+texture2D(nz,vL.yx*.55+vec2(-uT*.4,.2))*W.z; vec4 n2=texture2D(nz,vL.zy*1.7+fl*1.8+(n1.rg-.5)*.25)*W.x+texture2D(nz,vL.zx*1.7+fl*1.8+(n1.rg-.5)*.25)*W.y+texture2D(nz,vL.yx*1.7+(n1.rg-.5)*.25-vec2(uT*.9,0.))*W.z; vec4 n3=texture2D(nz,vec2(vL.z*2.2,(abs(vL.x)+vL.y)*6.)+fl*3.+(n2.rg-.5)*.35);
     float a=smoothstep(.02,.42,nv*1.15+(n1.r-.55)*1.1); float T; float L=dot(n,normalize(vec3(.2,.75,.55)))*.5+.5;
-    if(kind==2){ T=-.09+heat*.33+(n3.b-.45)*.75+(n2.b-.5)*.85+(n1.r-.5)*.5+(L-.5)*.50; T=max(T,.09)+uHot; T+=.22*pow(1.-nv,2.); }
-    else if(kind==3){ T=.40+.36*vD.x+(n1.r-.5)*.4; a=1.; } else if(kind==4){ T=.06+.24*vD.x+(n2.b-.5)*1.1+(n1.b-.5)*.5; a=smoothstep(.0,.3,nv+(n1.r-.5)*.8+.15*(1.-vD.x)); }
-    else if(kind==5){ T=mix(.98,.22,smoothstep(.04,.52,vD.x))+(n2.b-.5)*.35; T*=1.-.62*smoothstep(1.3,.5,length(vec2(vD.y/.12,vD.x/.40))); a=1.; } else { T=.42+(n2.b-.4)*.9+(n3.b-.5)*.5+uHot; a=1.; }
+    if(kind==2){ T=-.27+heat*.27+(n3.b-.45)*.75+(n2.b-.5)*.85+(n1.r-.5)*.5+(L-.5)*.50; T=max(T,.09)+uHot; T+=.22*pow(1.-nv,2.); }
+    else if(kind==3){ T=.22+.30*vD.x+(n1.r-.5)*.4; a=1.; } else if(kind==4){ T=.06+.24*vD.x+(n2.b-.5)*1.1+(n1.b-.5)*.5; a=smoothstep(.0,.3,nv+(n1.r-.5)*.8+.15*(1.-vD.x)); }
+    else if(kind==5){ T=mix(.66,.10,smoothstep(.04,.52,vD.x))+(n2.b-.5)*.35; T*=1.-.62*smoothstep(1.3,.5,length(vec2(vD.y/.12,vD.x/.40))); a=1.; } else { T=.20+(n2.b-.4)*.9+(n3.b-.5)*.5+uHot; a=1.; }
     float dd=clamp(uDis,0.,1.3); a*=smoothstep(0.,.2,n1.r*.6+n2.g*.4+.25-dd*1.0); ${z ? 'if(a<.35) discard; gl_FragColor=vec4(0.);' : 'if(a<.01) discard; gl_FragColor=vec4(bb(T)*a,a*.93);'} }`;
   const mk = z => new THREE.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: fs(z), side: THREE.DoubleSide, transparent: true, colorWrite: !z, depthWrite: !!z, ...(z ? {} : { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }) });
   return { u, pre: mk(1), main: mk(0) };
