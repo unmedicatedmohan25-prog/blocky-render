@@ -6,12 +6,12 @@ const extend = (m, key, uniforms, fn) => { const base = m.onBeforeCompile; m.onB
 
 // ============================================================ MASK GEOMETRY
 // Hand-placed stone planes, mm. SIDE = wearer's left (+x, the open eye); FIX_R = changes for the side whose eye was carved shut.
-const MID = { C0: [0, 218, 107], C1: [0, 178, 122], C2: [0, 138, 134], C3: [0, 108, 132], C4: [0, 56, 142], C5: [0, 42, 126], C6: [0, 6, 127], C7: [0, -36, 112] };
-const SIDE = { T1: [17, 246, 99], T2: [55, 309, 66], T3: [83, 236, 50], T4: [46, 230, 99], F1: [40, 186, 117], F2: [89, 198, 58], B1: [17, 137, 138], B2: [55, 160, 128], B3: [116, 193, 46], N1: [94, 146, 46],
+const MID = { C0: [0, 236, 101], C1: [0, 178, 122], C2: [0, 138, 134], C3: [0, 108, 132], C4: [0, 62, 141], C5: [0, 32, 136], C6: [0, -4, 127], C7: [0, -42, 110] };
+const SIDE = { T1: [20, 312, 80], T5: [45, 247, 86], T2: [70, 286, 60], T3: [86, 232, 48], T4: [44, 218, 105], F1: [40, 186, 117], F2: [89, 198, 58], B1: [17, 137, 138], B2: [55, 160, 128], B3: [116, 193, 46], N1: [94, 146, 46],
   E1: [16, 104, 121], E2: [40, 123, 115], E3: [78, 141, 86], E4: [63, 106, 104], E5: [38, 95, 111], K1: [28, 78, 121], K2: [68, 84, 111], K3: [119, 94, 34], K4: [90, 56, 46], K5: [48, 48, 105], J1: [79, 20, 54], J2: [43, 2, 94], J3: [40, -14, 84], J4: [17, -30, 102] };
 // older damage: the crest snapped off low, the brow sagging, the lid line dropping to the outside
-const FIX_R = { T1: [22, 240, 99], T2: [43, 252, 86], T3: [76, 226, 53], T4: [44, 226, 100], B2: [54, 153, 127], B3: [107, 170, 48], F2: [89, 196, 58], E2: [36, 121, 119], E3: [74, 111, 92], N1: [98, 141, 46], E4: [59, 91, 106], E5: [34, 92, 114], K2: [67, 77, 112], K1: [27, 77, 121], G1: [34, 104, 107], G2: [60, 101, 98] };
-const HALF = 'T1 T4 T2,T2 T4 T3,C0 T4 T1,C0 F1 T4,C0 C1 F1,T4 F2 T3,T4 F1 F2,F1 B2 F2,F2 B2 B3,C1 B1 F1,C1 C2 B1,F1 B1 B2,C2 C3 B1,C3 E1 B1,B1 E1 E2,B1 E2 B2,B2 E2 E3,B2 E3 B3,B3 E3 N1,N1 E3 K3,E3 E4 K2,E3 K2 K3,C3 K1 E1,E1 K1 E5,E5 K1 K2,E5 K2 E4,C3 C4 K1,C4 K5 K1,C4 C5 K5,K1 K5 K2,K2 K5 K4,K2 K4 K3,C5 C6 J2,C5 J2 K5,K5 J2 J1,K5 J1 K4,C6 C7 J4,C6 J4 J2,J2 J4 J3,J2 J3 J1'.split(',').map(s => s.split(' '));
+const FIX_R = { T1: [19, 268, 92], T5: [37, 238, 95], T2: [60, 249, 76], T3: [80, 224, 52], T4: [44, 214, 106], B2: [54, 153, 127], B3: [107, 170, 48], F2: [89, 196, 58], E2: [36, 121, 119], E3: [74, 111, 92], N1: [98, 141, 46], E4: [59, 91, 106], E5: [34, 92, 114], K2: [67, 77, 112], K1: [27, 77, 121], G1: [34, 104, 107], G2: [60, 101, 98] };
+const HALF = 'C0 T4 T1,T1 T4 T5,T5 T4 T2,T2 T4 T3,C0 F1 T4,C0 C1 F1,T4 F2 T3,T4 F1 F2,F1 B2 F2,F2 B2 B3,C1 B1 F1,C1 C2 B1,F1 B1 B2,C2 C3 B1,C3 E1 B1,B1 E1 E2,B1 E2 B2,B2 E2 E3,B2 E3 B3,B3 E3 N1,N1 E3 K3,E3 E4 K2,E3 K2 K3,C3 K1 E1,E1 K1 E5,E5 K1 K2,E5 K2 E4,C3 C4 K1,C4 K5 K1,C4 C5 K5,K1 K5 K2,K2 K5 K4,K2 K4 K3,C5 C6 J2,C5 J2 K5,K5 J2 J1,K5 J1 K4,C6 C7 J4,C6 J4 J2,J2 J4 J3,J2 J3 J1'.split(',').map(s => s.split(' '));
 const SHUT = 'E1 G1 E2,E2 G1 G2,E2 G2 E3,E3 G2 E4,E4 G2 G1,E4 G1 E5,E5 G1 E1'.split(',').map(s => s.split(' '));
 const EYE = V(.050, .116, .099); // centre of the open socket
 const ekey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
@@ -53,6 +53,12 @@ function clipHalf(poly, nx, ny, c) { // keep nx*x+ny*y <= c
   return out;
 }
 // closed solid from polygons {o,i}[]: front, back and the walls along every edge used once
+// planes that meet at a shallow angle are shaded as one curved plane, real ridges stay sharp
+function soften(g, cos = .87) {
+  const p = g.attributes.position, n = g.attributes.normal, t = g.attributes.tone, at = new Map(), key = i => qk({ x: p.getX(i), y: p.getY(i) }), src = n.array.slice(), ar = i => { const a = V().fromBufferAttribute(p, i), b = V().fromBufferAttribute(p, i + 1), c = V().fromBufferAttribute(p, i + 2); return b.sub(a).cross(c.sub(a)).length(); };
+  for (let i = 0; i < p.count; i += 3) if (t.getX(i) === 1) { const w = ar(i); if (w > 1e-10) for (let j = i; j < i + 3; j++) { const k = key(j); (at.get(k) || at.set(k, []).get(k)).push([i, w]); } }
+  for (let i = 0; i < p.count; i++) if (t.getX(i) === 1) { const x = src[i * 3], y = src[i * 3 + 1], z = src[i * 3 + 2], s = [0, 0, 0]; for (const [q, w] of at.get(key(i)) || []) { const a = src[q * 3], b = src[q * 3 + 1], c = src[q * 3 + 2]; if (a * x + b * y + c * z > cos) { s[0] += a * w; s[1] += b * w; s[2] += c * w; } } const l = Math.hypot(...s); if (l > 1e-12) n.setXYZ(i, s[0] / l, s[1] / l, s[2] / l); }
+}
 const UV = { x: -.13, y: -.05, w: .26, h: .39 }, qk = p => Math.round(p.x * 5e4) + ',' + Math.round(p.y * 5e4);
 function solid(polys, rim) {
   const pos = [], wall = [], tone = [], edges = new Map(), push = (a, b, c, w, t) => { for (const p of [a, b, c]) { pos.push(p.x, p.y, p.z); wall.push(w); tone.push(t); } };
@@ -62,7 +68,7 @@ function solid(polys, rim) {
     for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], ka = qk(a.o), kb = qk(b.o); if (ka === kb) continue; if (!edges.delete(kb + '>' + ka)) edges.set(ka + '>' + kb, [a, b]); }
   }
   for (const [a, b] of edges.values()) { const w = onRim(a.o.clone().add(b.o).multiplyScalar(.5)) ? 0 : 1; push(a.o, a.i, b.o, w, .8); push(b.o, a.i, b.i, w, .8); }
-  const g = new THREE.BufferGeometry(), F = (n, a, k) => g.setAttribute(n, new THREE.Float32BufferAttribute(a, k)); F('position', pos, 3); F('wall', wall, 1); F('tone', tone, 1); g.computeVertexNormals();
+  const g = new THREE.BufferGeometry(), F = (n, a, k) => g.setAttribute(n, new THREE.Float32BufferAttribute(a, k)); F('position', pos, 3); F('wall', wall, 1); F('tone', tone, 1); g.computeVertexNormals(); soften(g);
   const uv = []; for (let i = 0; i < pos.length; i += 3) uv.push((pos[i] - UV.x) / UV.w, (pos[i + 1] - UV.y) / UV.h); F('uv', uv, 2); return g;
 }
 
@@ -73,17 +79,20 @@ const fissD = (x, y) => Math.min(...FISSURE.slice(1).map((b, i) => segD(x, y, FI
 const sideOf = (x, y) => { for (let i = 1; i < FISSURE.length; i++) if (y >= FISSURE[i][1]) { const a = FISSURE[i - 1], b = FISSURE[i]; return x < lerp(a[0], b[0], (a[1] - y) / (a[1] - b[1])) ? 'A' : 'B'; } return 'A'; };
 function fracture(tris) {
   const r = rng(431), seeds = [];
-  for (let gy = 0; gy < 15; gy++) for (let gx = 0; gx < 10; gx++) seeds.push([UV.x + (gx + .5 + (r() - .5) * .95) * UV.w / 10, UV.y + (gy + .5 + (r() - .5) * .95) * UV.h / 15]);
+  for (let gy = 0; gy < 30; gy++) for (let gx = 0; gx < 20; gx++) seeds.push([UV.x + (gx + .5 + (r() - .5) * .95) * UV.w / 20, UV.y + (gy + .5 + (r() - .5) * .95) * UV.h / 30]);
+  const box = tris.map(t => [Math.min(...t.map(p => p.o.x)), Math.max(...t.map(p => p.o.x)), Math.min(...t.map(p => p.o.y)), Math.max(...t.map(p => p.o.y))]);
   const cells = seeds.map(s => {
-    const far = q => Math.hypot(q[0] - s[0], q[1] - s[1]), near = seeds.filter(q => q !== s).sort((a, b) => far(a) - far(b)).slice(0, 26), polys = [];
-    for (const t of tris) { let p = [...t]; for (const q of near) { p = clipHalf(p, q[0] - s[0], q[1] - s[1], (q[0] ** 2 + q[1] ** 2 - s[0] ** 2 - s[1] ** 2) / 2); if (p.length < 3) break; } if (p.length > 2) polys.push(p); }
+    const far = q => Math.hypot(q[0] - s[0], q[1] - s[1]), near = seeds.filter(q => q !== s).sort((a, b) => far(a) - far(b)).slice(0, 24), polys = [], R = .024;
+    for (let i = 0; i < tris.length; i++) { const b = box[i]; if (s[0] < b[0] - R || s[0] > b[1] + R || s[1] < b[2] - R || s[1] > b[3] + R) continue; let p = [...tris[i]]; for (const q of near) { p = clipHalf(p, q[0] - s[0], q[1] - s[1], (q[0] ** 2 + q[1] ** 2 - s[0] ** 2 - s[1] ** 2) / 2); if (p.length < 3) break; } if (p.length > 2) polys.push(p); }
     return { s, polys };
   }).filter(c => c.polys.length);
-  // cells touching the fissure become shards (some fused in pairs), the rest are the halves
-  const groups = new Map(), add = (k, c) => { c.g = k; (groups.get(k) || groups.set(k, []).get(k)).push(c); }; let n = 0, last = null;
-  for (const c of cells.sort((a, b) => b.s[1] - a.s[1])) {
-    if (fissD(...c.s) < .0125) { if (last && Math.hypot(last.s[0] - c.s[0], last.s[1] - c.s[1]) < .032) { add(last.g, c); last = null; } else { add('S' + n++, c); last = c; } }
-    else add(sideOf(...c.s), c);
+  // the strip along the fissure swells and pinches: where it is wide it breaks into long shards, where it pinches the halves meet in one crack
+  const groups = new Map(), add = (k, c) => { c.g = k; (groups.get(k) || groups.set(k, []).get(k)).push(c); }, chips = []; let n = 0;
+  for (let i = 0; i < 13; i++) { const k = (i + .3 + r() * .5) / 13 * (FISSURE.length - 1), j = Math.min(FISSURE.length - 2, Math.floor(k)), a = FISSURE[j], b = FISSURE[j + 1]; chips.push({ x: lerp(a[0], b[0], k - j) + (r() - .5) * .02, y: lerp(a[1], b[1], k - j), a: Math.atan2(b[1] - a[1], b[0] - a[0]) + (r() - .5) * 1.3, q: 'S' + n++ }); }
+  for (const c of cells) {
+    const [x, y] = c.s, wide = .003 + .017 * Math.max(0, Math.sin(y * 62 + 1.2)) + .003 * (r() - .5);
+    if (fissD(x, y) < wide) { const d = h => { const dx = x - h.x, dy = y - h.y; return Math.hypot(dx * Math.cos(h.a) + dy * Math.sin(h.a), (dy * Math.cos(h.a) - dx * Math.sin(h.a)) * 2.4); }; add(chips.reduce((m, h) => d(h) < d(m) ? h : m).q, c); }
+    else add(sideOf(x, y), c);
   }
   // islands cut off from a half become shards of their own
   const keys = c => new Set(c.polys.flatMap(p => p.map(v => qk(v.o))));
@@ -101,9 +110,9 @@ export function maskGeometry() {
   const cm = controlMesh(), ch = chip(cm), whole = solid(ch.tris, ch.rim), fr = fracture(ch.tris), pieces = [], r = rng(9);
   for (const [k, cs] of fr.groups) {
     const g = solid(cs.flatMap(c => c.polys), ch.rim); g.computeBoundingBox(); const c = g.boundingBox.getCenter(V()), size = g.boundingBox.getSize(V()).length(), big = k.length === 1, A = k === 'A'; g.translate(-c.x, -c.y, -c.z);
-    let dx = c.x - .03, dy = c.y - .10; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; if (big) { dx = A ? -1 : 1; dy = A ? .30 : -.12; }
+    let dx = c.x - .03, dy = c.y - .10; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; if (big) { dx = A ? -1 : 1; dy = A ? .22 : -.10; }
     const axis = big ? (A ? V(.35, .8, .55) : V(-.5, .7, -.6)).normalize() : V(r() - .5, r() - .5, (r() - .5) * .6).normalize();
-    pieces.push({ k, g, c, size, big, dir: [dx, dy], axis, out: big ? .62 : .35 + r() * .75, fwd: big ? (A ? 1.0 : 1.15) : 1.3 + r() * 1.5, spin: big ? (A ? 2.3 : -2.7) : 5 + r() * 7 });
+    pieces.push({ k, g, c, size, big, dir: [dx, dy], axis, out: big ? .46 : .25 + r() * .6, fwd: big ? (A ? .62 : .74) : .8 + r() * 1.1, spin: big ? (A ? 1.7 : -2.0) : 4 + r() * 6 });
   }
   return GEO = { cm, ch, whole, pieces, lines: fr.lines };
 }
@@ -124,14 +133,14 @@ function paintStone() {
   const [c, g] = canvas(TW, TH), { cm, ch } = maskGeometry(), r = rng(5150), ex = EYE.x, ey = EYE.y;
   g.fillStyle = '#4a4757'; g.fillRect(0, 0, TW, TH); g.lineCap = g.lineJoin = 'round';
   // each plane of the carving has its own value: up-facing lighter, under planes darker
-  for (const t of cm.tris) { const n = t.n, v = clamp(.40 + n.y * .30 + n.z * .10 + (r() - .5) * .07, .12, .8); g.fillStyle = g.strokeStyle = `rgb(${Math.round(30 + v * 72)},${Math.round(28 + v * 68)},${Math.round(38 + v * 82)})`; g.lineWidth = 2; path(g, t.map(k => [cm.P[k].x, cm.P[k].y])); g.closePath(); g.fill(); g.stroke(); }
+  for (const t of cm.tris) { const n = t.n, v = clamp(.30 + n.y * .34 + n.z * .06, .06, .8); g.fillStyle = g.strokeStyle = `rgb(${Math.round(20 + v * 62)},${Math.round(18 + v * 58)},${Math.round(27 + v * 74)})`; g.lineWidth = 2; path(g, t.map(k => [cm.P[k].x, cm.P[k].y])); g.closePath(); g.fill(); g.stroke(); }
   for (let i = 0; i < 150; i++) { const x = r() * TW, y = r() * TH, q = 8 + r() * 46; g.fillStyle = r() < .55 ? 'rgba(12,8,24,.10)' : 'rgba(150,145,180,.05)'; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k * 1.05 + r() * .6; g.lineTo(x + Math.cos(a) * q * (.5 + r()), y + Math.sin(a) * q * (.5 + r())); } g.fill(); }
   // chisel strokes
-  for (const t of cm.tris) { const [p, q, s] = t.map(k => cm.P[k]), a = Math.atan2(t.n.y, t.n.x) + 1.57 + (r() - .5) * .5; for (let i = 0; i < 9; i++) { let u = r(), v = r(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const x = p.x + (q.x - p.x) * u + (s.x - p.x) * v, y = p.y + (q.y - p.y) * u + (s.y - p.y) * v, l = .002 + r() * .005; g.strokeStyle = r() < .6 ? 'rgba(10,6,20,.30)' : 'rgba(170,165,200,.13)'; g.lineWidth = 1 + r() * 1.6; path(g, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]]); g.stroke(); } }
+  for (const t of cm.tris) { const [p, q, s] = t.map(k => cm.P[k]), a = Math.atan2(t.n.y, t.n.x) + 1.57 + (r() - .5) * .5; for (let i = 0; i < 9; i++) { let u = r(), v = r(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const x = p.x + (q.x - p.x) * u + (s.x - p.x) * v, y = p.y + (q.y - p.y) * u + (s.y - p.y) * v, l = .002 + r() * .005; g.strokeStyle = r() < .6 ? 'rgba(8,5,16,.34)' : 'rgba(150,145,184,.13)'; g.lineWidth = 1 + r() * 1.6; path(g, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]]); g.stroke(); } }
   // ridges worn pale, valleys dark
   const em = new Map(); for (const t of cm.tris) for (let i = 0; i < 3; i++) { const k = ekey(t[i], t[(i + 1) % 3]); (em.get(k) || em.set(k, []).get(k)).push([t, t[(i + 2) % 3], t[i], t[(i + 1) % 3]]); }
-  for (const e of em.values()) { if (e.length < 2) continue; const [t, , A, B] = e[0], a = cm.P[A], b = cm.P[B], bend = cm.P[e[1][1]].clone().sub(a).dot(t.n), n = Math.max(3, Math.round(a.distanceTo(b) / .004)); if (Math.abs(bend) < .0012) continue;
-    for (let i = 0; i < n; i++) { if (bend < 0 && r() < .16) continue; const p = a.clone().lerp(b, i / n), q = a.clone().lerp(b, (i + .95) / n), j = () => (r() - .5) * .0006; g.lineWidth = bend < 0 ? 2 + r() * 3.2 : 3 + r() * 3; g.strokeStyle = bend < 0 ? `rgba(196,190,222,${clamp(-bend * 34, .12, .62)})` : 'rgba(8,5,18,.55)'; path(g, [[p.x + j(), p.y + j()], [q.x + j(), q.y + j()]]); g.stroke(); } }
+  for (const e of em.values()) { if (e.length < 2) continue; const [t, , A, B] = e[0], a = cm.P[A], b = cm.P[B], sharp = smooth(.93, .72, t.n.dot(e[1][0].n)); if (sharp < .05) continue;
+    const up = cm.P[e[1][1]].clone().sub(a).dot(t.n) < 0, n = Math.max(6, Math.round(a.distanceTo(b) / .0022)), w0 = r() * 6; for (let i = 0; i < n; i++) { const w = up ? sharp * (1.2 + 4.2 * Math.max(0, Math.sin(w0 + i * .21 * (1 + w0 * .1))) + r() * 1.4) : 5 * sharp + r() * 2; const p = a.clone().lerp(b, i / n), q = a.clone().lerp(b, (i + 1.05) / n), j = () => (r() - .5) * .0005; g.lineWidth = w; g.strokeStyle = up ? `rgba(176,168,208,${.25 + .5 * sharp})` : 'rgba(6,4,14,.6)'; path(g, [[p.x + j(), p.y + j()], [q.x + j(), q.y + j()]]); g.stroke(); } }
   g.strokeStyle = 'rgba(200,194,226,.55)'; for (const [a, b] of ch.rim) { if (r() < .35) continue; g.lineWidth = 3 + r() * 3; path(g, [[a.x, a.y], [b.x, b.y]]); g.stroke(); }
   // engraving: a broken clock dial centred on the living eye
   const cut = draw => { g.save(); g.translate(1.6, 1.8); g.strokeStyle = 'rgba(178,172,206,.34)'; draw(); g.restore(); g.strokeStyle = 'rgba(7,4,16,.80)'; draw(); };
@@ -140,7 +149,7 @@ function paintStone() {
   for (let i = 0; i < 60; i++) { const a = i / 60 * 6.2832, long = i % 5 === 0; if (a < 1.75 || a > 4.45) continue; const r0 = .082, r1 = r0 + (long ? .013 : .006); cut(() => { g.lineWidth = long ? 4 : 2; path(g, [[ex + Math.cos(a) * r0, ey + Math.sin(a) * r0], [ex + Math.cos(a) * r1, ey + Math.sin(a) * r1]]); g.stroke(); }); }
   // the shut eye: a deep closing cut, three gouges across it, and a worn channel running down the cheek
   g.strokeStyle = '#06030d'; taper(g, [[-.014, .1035], [-.034, .1035], [-.060, .1005], [-.080, .110]], 9, 7);
-  for (const [x, l] of [[-.028, .020], [-.045, .027], [-.062, .021]]) { const p = [[x + .004, .103 + l], [x + .001, .104], [x - .003, .103 - l]]; g.strokeStyle = 'rgba(190,184,216,.5)'; g.save(); g.translate(3, 1); taper(g, p, 5, 3); g.restore(); g.strokeStyle = '#06030d'; taper(g, p, 7, 3); }
+  for (const [x, l] of [[-.027, .023], [-.045, .032], [-.063, .025]]) { const p = [[x + .004, .103 + l], [x + .001, .104], [x - .003, .103 - l]]; g.strokeStyle = 'rgba(190,184,216,.5)'; g.save(); g.translate(3, 1); taper(g, p, 8, 3); g.restore(); g.strokeStyle = '#040209'; taper(g, p, 11, 3); }
   cut(() => taper(g, [[-.047, .078], [-.050, .055], [-.046, .030], [-.048, .008]], 5, 1.5));
   // old hairline cracks
   for (const [x, y, a, l] of [[-.043, .25, -1.7, .07], [-.075, .17, -.4, .045], [.10, .10, 3.6, .05], [-.03, -.012, 1.2, .05], [.07, .30, -2.0, .06], [0, .22, -1.4, .05], [-.085, .06, .2, .04], [.075, .02, 2.4, .04]]) { const p = wander(r, x, y, a, l); g.strokeStyle = 'rgba(180,174,208,.22)'; g.save(); g.translate(1.5, 1.5); taper(g, p, 3, 1); g.restore(); g.strokeStyle = 'rgba(5,3,12,.9)'; taper(g, p, 3.4, 1); if (r() < .8) { const q = p[Math.floor(p.length / 2)]; taper(g, wander(r, q[0], q[1], a + (r() < .5 ? 1 : -1), l * .4), 2.2, .8); } }
@@ -166,9 +175,9 @@ const IRIS = `uniform float uT,uE; varying vec2 v; float h(float n){return fract
   void main(){ vec2 p=v*2.-1.; float r=length(p), a=atan(p.y,p.x); float fl=ns(vec2(a*3.,r*4.-uT*2.2));
     float hg=abs(p.x)-(.07+.30*p.y*p.y); float pupil=(1.-smoothstep(.0,.05,hg))*step(abs(p.y),.62); // hourglass pupil
     float disc=1.-smoothstep(.80,.86,r+fl*.10); float ring=smoothstep(.60,.70,r)*disc; float rays=step(.52,ns(vec2(a*9.,r*2.)))*.35;
-    vec3 c=mix(vec3(2.6,.10,.03),vec3(3.6,.55,.10),clamp(1.15-r*1.3+rays,0.,1.)); c=mix(c,vec3(1.1,.02,.02),ring); c=mix(c,vec3(5.,2.4,.9),(1.-smoothstep(.0,.10,abs(hg)))*step(abs(p.y),.66)*.8); c=mix(c,vec3(.05,0.,.0),pupil);
+    vec3 c=mix(vec3(1.9,.03,.02),vec3(2.7,.16,.04),clamp(1.15-r*1.3+rays,0.,1.)); c=mix(c,vec3(1.1,.02,.02),ring); c=mix(c,vec3(3.4,.95,.35),(1.-smoothstep(.0,.10,abs(hg)))*step(abs(p.y),.66)*.8); c=mix(c,vec3(.05,0.,.0),pupil);
     float halo=exp(-max(0.,r-.8)*5.)*(1.-disc); vec3 o=c*disc*uE+vec3(.75,.03,.02)*halo*uE*(1.-smoothstep(.75,1.,r)); gl_FragColor=vec4(o,1.); }`;
-const FLAME = 'uniform float uE; varying vec2 v; void main(){ float x=abs(v.x-.5)*2.; float k=(1.-smoothstep(.55,1.,x))*smoothstep(0.,.12,v.y)*(1.-v.y); gl_FragColor=vec4(mix(vec3(1.7,.05,.03),vec3(2.6,.5,.12),(1.-x)*(1.-v.y))*k*min(uE,1.4)*.8,1.); }';
+const FLAME = 'uniform float uE; varying vec2 v; void main(){ float x=abs(v.x-.5)*2.; float k=(1.-smoothstep(.55,1.,x))*smoothstep(0.,.12,v.y)*(1.-v.y); gl_FragColor=vec4(mix(vec3(1.5,.02,.02),vec3(2.2,.17,.05),(1.-x)*(1.-v.y))*k*min(uE,1.4)*.8,1.); }';
 
 export function buildMask() {
   const { whole, pieces, cm } = maskGeometry(), root = new THREE.Group(); root.name = 'kaalMask';
@@ -182,9 +191,9 @@ export function buildMask() {
       .replace('#include <emissivemap_fragment>', `
         { vec4 cr=texture2D(uCr,vMapUv); float front=step(.9,vTn); float age=uCrack*1.12-(1.-cr.g); float open=smoothstep(0.,.05,age)*step(.02,cr.g)*front; float w=mix(.10,.44,clamp(age*1.5,0.,1.));
           float core=smoothstep(1.-w,1.-w+.07,cr.r)*open, heart=smoothstep(1.-w*.45,1.-w*.45+.08,cr.r)*open, burn=smoothstep(1.-w-.42,1.-w,cr.r)*open; float fl=.88+.12*sin(uTm*9.+vMapUv.y*35.);
-          diffuseColor.rgb*=(1.-.75*burn*(1.-core))*(1.-core); totalEmissiveRadiance+=vec3(.25,.012,.01)*burn*(1.-core)+mix(vec3(2.1,.16,.05),vec3(3.6,1.55,.55),heart)*core*fl+vW*vec3(2.0,.22,.06)*uHeat;
-          float d=texture2D(uDg,vMapUv).r*front*(1.-burn); totalEmissiveRadiance+=vec3(.30,.78,1.05)*d;
-          float e=length((vMapUv*vec2(${UV.w},${UV.h})+vec2(${UV.x},${UV.y}))-vec2(${EYE.x},${EYE.y})); totalEmissiveRadiance+=vec3(1.,.05,.03)*front*uEye*(.34*smoothstep(.052,.022,e)+.10*smoothstep(.085,.03,e)); }`);
+          diffuseColor.rgb*=(1.-.75*burn*(1.-core))*(1.-core); totalEmissiveRadiance+=vec3(.25,.012,.01)*burn*(1.-core)+mix(vec3(1.9,.07,.03),vec3(3.0,.72,.22),heart)*core*fl+vW*vec3(1.7,.10,.035)*uHeat;
+          float d=texture2D(uDg,vMapUv).r*front*(1.-burn); totalEmissiveRadiance+=vec3(.20,.62,.85)*d;
+          float e=length((vMapUv*vec2(${UV.w},${UV.h})+vec2(${UV.x},${UV.y}))-vec2(${EYE.x},${EYE.y})); totalEmissiveRadiance+=vec3(1.,.05,.03)*front*uEye*(.24*smoothstep(.050,.020,e)+.07*smoothstep(.085,.03,e)); }`);
   });
   const intact = mesh(whole, mat, 4, root), flying = new THREE.Group(); root.add(flying);
   const pm = pieces.map(p => { const m = mesh(p.g, mat, p.big ? 4 : 2.5, flying); m.matrixAutoUpdate = false; m.userData.p = p; return m; }), holder = pm.find(m => m.userData.p.k === 'B');
@@ -206,7 +215,7 @@ export function buildMask() {
   }
   function drawDigits(t) { // stolen breaths creep round the dial and are swallowed by the eye
     dg.fillStyle = '#000'; dg.fillRect(0, 0, DW, DH); dg.textAlign = 'center'; dg.textBaseline = 'middle'; const r = rng(2024), sc = DW / TW;
-    for (let i = 0; i < 40; i++) { const life = 16 + r() * 12, k = (t / life + r()) % 1, a0 = 1.5 + r() * 3.6, r0 = .10 + r() * .13, n = String(Math.floor(r() * 90) + 1), rad = lerp(r0, .026, k ** 1.25), a = a0 + k * 1.1 + Math.sin(t * .7 + i) * .03, x = EYE.x + Math.cos(a) * rad, y = EYE.y + Math.sin(a) * rad * 1.1, al = smooth(0, .12, k) * (1 - smooth(.90, 1, k)) * (.30 + .45 * k) * (.8 + .2 * Math.sin(t * 2 + i * 2.1)), q = Math.round(255 * al);
+    for (let i = 0; i < 26; i++) { const life = 20 + r() * 4, k = (t / life + i * .618) % 1, a0 = 1.2 + (i * .381966 % 1) * 3.9, r0 = .13 + r() * .10, n = String(Math.floor(r() * 90) + 1), rad = lerp(r0, .026, k ** 1.25), a = a0 + k * 1.1 + Math.sin(t * .7 + i) * .03, x = EYE.x + Math.cos(a) * rad, y = EYE.y + Math.sin(a) * rad * 1.1, al = smooth(0, .12, k) * (1 - smooth(.90, 1, k)) * (.20 + .42 * k) * (.8 + .2 * Math.sin(t * 2 + i * 2.1)), q = Math.round(255 * al);
       dg.save(); dg.translate(tx(x) * sc, ty(y) * sc); dg.rotate(Math.sin(i * 3.3) * .35); dg.font = `900 ${Math.round(lerp(25, 12, k))}px Ink, sans-serif`; dg.fillStyle = `rgb(${q},${q},${q})`; dg.fillText(n, 0, 0); dg.restore(); }
     digits.needsUpdate = true;
   }
@@ -226,8 +235,8 @@ function lockSpecs() {
   const out = [], r = rng(60), j = a => (r() - .5) * a, L = (kind, p, w, h, o = {}) => out.push({ kind, p, w, h, seed: r(), stiff: 1, layer: 0, ...o });
   // back mass: three layers, inner first
   for (let l = 0; l < 3; l++) { const n = [7, 8, 7][l]; for (let i = 0; i < n; i++) {
-    const a = (i / (n - 1) * 2 - 1) + (l === 1 ? 0 : j(.08)), ph = a * 1.25, y0 = .07 + .055 * l + j(.01), x0 = Math.sin(ph) * .083, z0 = -Math.cos(ph) * .101, len = [.50, .60, .54][l] - Math.abs(a) * .13 + j(.07);
-    L('back', [[x0, y0, z0], [x0 * 1.18, y0 - .015, z0 - .028 - l * .012], [a * .125, -.055 + l * .012, -.236 - l * .026 - (1 - Math.abs(a)) * .02], [a * .150, -.215, -.292 - l * .032], [a * .165 + j(.03), -.215 - len * .45, -.318 - l * .036 + j(.012)], [a * .20 + j(.07), -.10 - len, -.345 - l * .045 - r() * .05]], .058 + r() * .018, .026, { layer: l });
+    const a = (i / (n - 1) * 2 - 1) + (l === 1 ? 0 : j(.08)), ph = a * 1.25, y0 = .07 + .055 * l + j(.01), x0 = Math.sin(ph) * .083, z0 = -Math.cos(ph) * .101, len = [.52, .60, .50][l] - Math.abs(a) * .12 + j(.14);
+    L('back', [[x0, y0, z0], [x0 * 1.18, y0 - .015, z0 - .028 - l * .012], [a * .125, -.055 + l * .012, -.238 - l * .036 - (1 - Math.abs(a)) * .02], [a * .150, -.215, -.292 - l * .046], [a * .165 + j(.03), -.215 - len * .45, -.318 - l * .052 + j(.03)], [a * .20 + j(.07), -.10 - len, -.345 - l * .058 - r() * .09]], .058 + r() * .018, .026, { layer: l });
   } }
   // crown: swept back off the forehead, over the top, some tips thrown up wild
   for (let l = 0; l < 2; l++) { const n = 8 - l; for (let i = 0; i < n; i++) {
@@ -253,7 +262,7 @@ export function buildKaalHair() {
     const o = V(pts[0].x / .086 ** 2, (pts[0].y - .118) / .124 ** 2, pts[0].z / .104 ** 2).normalize(), W0 = seg[0].clone().normalize().cross(o).normalize(); return { ...s, root: pts[0], seg, W0 };
   });
   const VL = RINGS * SIDES + 1, nv = locks.length * VL, P = new Float32Array(nv * 3), Nn = new Float32Array(nv * 3), Tn = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), sd = new Float32Array(nv), idx = [];
-  locks.forEach((l, q) => { const b = q * VL, e = b + VL - 1; for (let i = 0; i < RINGS; i++) for (let s = 0; s < SIDES; s++) { const v = b + i * SIDES + s, n = b + i * SIDES + (s + 1) % SIDES; uv[v * 2] = s / SIDES; uv[v * 2 + 1] = i / (RINGS - 1); if (i < RINGS - 1) idx.push(v, n, v + SIDES, n, n + SIDES, v + SIDES); else idx.push(v, n, e); } for (let s = 1; s < SIDES - 1; s++) idx.push(b, b + s + 1, b + s); uv[e * 2 + 1] = 1; sd.fill(l.seed, b, b + VL); });
+  locks.forEach((l, q) => { const b = q * VL, e = b + VL - 1; for (let i = 0; i < RINGS; i++) for (let s = 0; s < SIDES; s++) { const v = b + i * SIDES + s, n = b + i * SIDES + (s + 1) % SIDES; uv[v * 2] = s / SIDES; uv[v * 2 + 1] = i / (RINGS - 1); if (i < RINGS - 1) idx.push(v, v + SIDES, n, n, v + SIDES, n + SIDES); else idx.push(v, e, n); } for (let s = 1; s < SIDES - 1; s++) idx.push(b, b + s, b + s + 1); uv[e * 2 + 1] = 1; sd.fill(l.seed, b, b + VL); });
   const g = new THREE.BufferGeometry(), A = (n, a, k) => { const x = new THREE.BufferAttribute(a, k); g.setAttribute(n, x); return x; }, aP = A('position', P, 3), aN = A('normal', Nn, 3), aT = A('tang', Tn, 3); g.setAttribute('onormal', aN); A('uv', uv, 2); A('seed', sd, 1); g.setIndex(idx);
   const mat = extend(toon({ color: '#c4c6d8', shade: '#8f8ad6', rim: .9 }), 'khair', {}, s => {
     s.vertexShader = s.vertexShader.replace('void main() {', 'attribute vec3 tang; attribute float seed; varying vec3 vT; varying vec2 vU; varying float vS;\nvoid main() { vT=normalMatrix*tang; vU=uv; vS=seed;');
@@ -275,7 +284,7 @@ export function buildKaalHair() {
     let chest = root.parent; while (chest && chest.name !== 'chest') chest = chest.parent;
     root.updateWorldMatrix(true, false); root.getWorldQuaternion(q1); if (chest) chest.getWorldQuaternion(q2); else q2.copy(q1); // the mane hangs from the head but rests in the chest's frame
     rel.copy(q1).invert().multiply(q2); inv.copy(rel).invert(); c2.copy(q2).invert();
-    vc.set(0, 0, 0); if (vel) vc.copy(vel).applyQuaternion(c2); const sp = vc.length(); if (sp > 1e-5) vc.multiplyScalar(-1.75 * Math.tanh(sp / 5.5) / sp); if (vc.z > 0) vc.z *= .12; if (vc.y < 0) vc.y *= .5;
+    vc.set(0, 0, 0); if (vel) vc.copy(vel).applyQuaternion(c2); const sp = vc.length(); if (sp > 1e-5) vc.multiplyScalar(-1.75 * Math.tanh(sp / 8) / sp); if (vc.z > 0) vc.z *= .12; if (vc.y < 0) vc.y *= .5;
     gc.set(0, -1, 0).applyQuaternion(c2).add(h.set(0, 1, 0)).multiplyScalar(.7); if (gc.z > 0) gc.z *= .15; const calm = .05 + .10 * Math.min(1, sp / 8);
     let v = 0;
     for (const l of locks) {
