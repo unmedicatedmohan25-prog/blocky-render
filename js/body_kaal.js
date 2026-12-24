@@ -249,7 +249,7 @@ export function attachKaalBody(rig) {
   const mArm = b.upperL.matrixWorld.clone(), mLeg = b.thighL.matrixWorld.clone(), mFoot = b.footL.matrixWorld.clone(), mHand = b.handL.matrixWorld.clone(), A = u => (u - .5) * TAU;
 
   // ---------- skin ----------
-  skinned('torso', grid(44, 104, (u, v) => { const y = 1.85 - v * .67, th = A(u), k = v === 0 ? .02 : 1, p = torso(th, y, torsoSkinDisp(th, y)); return [p[0] * k, y, p[2] * k]; }, (u, v, p) => torsoW(p[0], p[1]), { uv: [0, -.08 / .59, 1, .67 / .59] }), ash(texSkinTorso()), 4);
+  skinned('torso', grid(44, 104, (u, v) => { const y = 1.85 - v * .67, th = A(u), k = v === 0 ? .02 : 1, p = torso(th, y, torsoSkinDisp(th, y)); return [p[0] * k, y, p[2] * k]; }, (u, v, p) => torsoW(p[0], p[1]), { uv: [0, -.08 / .59, 1, 1] }), ash(texSkinTorso()), 4);
   const armY = v => -v * .768;
   skinned('arms', both(mir => grid(26, 78, (u, v) => { const y = armY(v), k = v === 1 ? .05 : v > .985 ? .8 : 1, p = arm(A(u), y); return [aC(y) + (p[0] - aC(y)) * k, y, p[2] * k]; }, (u, v) => armChain(armY(v)), { m: mArm, mir, sfx: 1 })), ash(texArm()), 4);
   skinned('fingers', both(mir => [0, 1, 2, 3, 4].map(f => {

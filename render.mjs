@@ -42,7 +42,7 @@ try {
       for (let k = w; k < mine.length; k += 2) {
         const i = mine[k]; const go = () => B.ev(`API.frame(${i},${JSON.stringify(job)})`); let u;
         try { u = await go(); } catch (e) { say('retry ' + i + ' ' + e.message); B.close(); B = await open(); u = await go(); }
-        save(`out/f${String(i).padStart(5, '0')}.jpg`, u); if (job.time) say(`f${i} w${w} at ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+        save(`out/f${String(i).padStart(5, '0')}.jpg`, u); if (job.time) say(`f${i} w${w} at ${((Date.now() - t0) / 1000).toFixed(0)}s blur ${await B.ev(`(window.BLUR||{})[${i}]||0`)}`);
       }
       const l = await B.ev('LOG.join("\\n")'); if (l) say(l); B.close();
     }));

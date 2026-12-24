@@ -21,7 +21,7 @@ window.API = {
   frame(i, job) {
     const w = job.w || 1080, h = job.h || 1920; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     // motion blur: n moments across a half-open shutter, never across a cut (scene.range tells the shot limits)
-    const n = job.blur || 1; let r;
+    const n = job.blur === 'auto' ? Math.min(16, Math.max(4, Math.ceil(scene.motion(i, job.shutter ?? .55) / 10))) : job.blur || 1; let r; if (job.time) (window.BLUR ||= {})[i] = n;
     if (n > 1) { P.size(w, h); const [lo, hi] = scene.range?.(i) || [i, i + 1]; let img, over; for (let k = 0; k < n; k++) { core.resetPost(); const f = i + ((k + .5) / n - .5) * (job.shutter ?? .55); scene.frame(Math.min(hi - 1, Math.max(lo, f)), job); stage.scene.updateMatrixWorld(true); img = P.step(stage.scene, stage.cam, k, n); } core.resetPost(); over = scene.frame(i, job); stage.scene.updateMatrixWorld(true); r = { el: P.render(stage.scene, stage.cam, i / (job.fps || 30), img), over }; }
     else r = shoot(() => scene.frame(i, job), w, h, i / (job.fps || 30));
     const { el, over } = r; g.save(); g.drawImage(el, 0, 0); if (typeof over === 'function') over(g, w, h); g.restore(); return cv.toDataURL('image/jpeg', .94);
