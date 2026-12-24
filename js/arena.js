@@ -122,7 +122,7 @@ function stone(o = {}) {
       #endif
       vec3 gN; float gW=0., gP=0., gR=1.;\n` + FOG + `
       // what a wet floor mirrors: sky, moon, broken parapet, bell posts, lamp flames
-      vec3 mirror(vec3 wp, vec3 r){ r.y=abs(r.y); vec3 md=moonDir(); float an=acos(clamp(dot(r,md),-1.,1.)), R=radians(uM.z); vec3 c=mix(hazeCol(r)*1.1,vec3(.018,.026,.044),smoothstep(0.,.55,r.y)); c+=vec3(.20,.030,.018)*exp(-max(an-R,0.)*6.);
+      vec3 mirror(vec3 wp, vec3 r){ r.y=abs(r.y); vec3 md=moonDir(); float an=acos(clamp(dot(r,md),-1.,1.)), R=radians(uM.z); vec3 c=mix(hazeCol(r)*vec3(.75,.68,.60),vec3(.018,.026,.040),smoothstep(0.,.55,r.y)); c+=vec3(.15,.020,.010)*exp(-max(an-R,0.)*8.);
         c=mix(c,vec3(.90,.115,.050),smoothstep(R*1.12,R*.80,an));
         if(r.z<-.02){ float t=(-2.78-wp.z)/r.z; vec2 h=vec2(wp.x+r.x*t,r.y*t); float top=.34+.4*textureLod(tN,vec2(h.x*.19,.4),0.).r; float o=1.-smoothstep(top,top+.10,h.y); for(int i=0;i<4;i++){ float px=i==0?-8.4:i==1?-3.6:i==2?5.8:10.6; o=max(o,(1.-smoothstep(.13,.24,abs(h.x-px)))*(1.-smoothstep(3.8,4.1,h.y))); } c=mix(c,vec3(.016,.018,.022),o*.92); }
         for(int i=0;i<4;i++){ vec3 L=uLamp[i].xyz-wp; float t=dot(L,r); if(t>0.){ float q=length((L-r*t)*vec3(1.,.45,1.)); c+=vec3(2.6,1.0,.26)*uFl*exp(-q*q*70.)+vec3(.20,.075,.018)*exp(-q*3.4); } } return c; }\n` + s.fragmentShader
@@ -152,7 +152,7 @@ function stone(o = {}) {
           mossy=max(mossy*.6,smoothstep(.45,.8,n0.y)*smoothstep(.3,.55,big.g));
           #endif
           #if defined(K_LAND)
-          mossy=0.;
+          mossy=0.; diffuseColor.rgb*=vec3(1.10,1.,.74);
           #endif
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.026,.036,.015)*(.25+1.6*b.b),mossy*.80); g+=(texture2D(tD,q*uS*7.3).rg-.5)*1.3*mossy; gR=.92-.22*a.a;
           #if defined(K_STONE)
@@ -178,7 +178,7 @@ function stone(o = {}) {
           outgoingLight+=diffuseColor.rgb*vec3(2.6,1.,.34)*pow(max(0.,1.-abs(wn.y+.35)),6.)*.25*uFl;
         #endif
         #if defined(K_STONE)
-          if(gW>.01){ float F=.03+.97*pow(1.-clamp(dot(wn,v),0.,1.),5.); outgoingLight+=mirror(vWP,reflect(-v,wn))*F*mix(gW*.30,1.,gP); }
+          outgoingLight-=reflectedLight.indirectSpecular*(.45*gW+.45*gP); if(gW>.01){ float F=.03+.97*pow(1.-clamp(dot(wn,v),0.,1.),5.); outgoingLight+=mirror(vWP,reflect(-v,wn))*F*mix(gW*.30,1.,gP); }
         #endif
         #if defined(K_LAND)
           outgoingLight+=(diffuseColor.rgb*5.5+.030)*vec3(1.6,.62,.16)*vE*vE;
@@ -209,8 +209,9 @@ function skyMat() {
         float up=d.y+.10; if(d.y>.005){ vec2 q=d.xz/up*.30+vec2(uT*.0011,uT*.0004), pm=md.xz/(md.y+.10)*.30+vec2(uT*.0011,uT*.0004), dir=pm-q; float L=length(dir); dir/=max(L,1e-3); dir*=min(L,1.);
           float cov=N(q*.21+.33).g, n=dn(q), th=mix(.60,.42,smoothstep(.30,.70,cov))+.05*disc; float den=smoothstep(th,th+.25,n), e=smoothstep(.015,.10,d.y);
           float l1=smoothstep(th,th+.34,dl(q+dir*.035)), l2=smoothstep(th,th+.34,dl(q+dir*.095)); float T=exp(-(l1*1.5+l2*1.2)*1.25-den*1.9), al=(1.-exp(-den*4.6))*e; al*=mix(1.,.62,disc);
-          float ph=.85*exp(-an*7.)+.07*exp(-an*1.7); vec3 cc=mix(vec3(.020,.027,.040),hz*.62,exp(-d.y*7.)); cc+=vec3(.80,.145,.070)*T*ph+vec3(.060,.076,.102)*T*(.30+.70*smoothstep(.0,.7,d.y)); cc+=disc*c*.25*T; c=mix(c,cc,al);
+          float ph=.85*exp(-an*7.)+.07*exp(-an*1.7); vec3 cc=mix(vec3(.020,.027,.040),hz*.62,exp(-d.y*7.)); cc*=mix(vec3(1.),vec3(.62,.50,.42),min(1.,ph*1.3)); cc+=vec3(.66,.115,.048)*T*ph+vec3(.060,.076,.102)*T*(.30+.70*smoothstep(.0,.7,d.y)); cc+=disc*c*.25*T; c=mix(c,cc,al);
           vec2 q2=d.xz/(d.y+.16)*vec2(.16,.52)+vec2(uT*.0007,.4); float ci=smoothstep(.50,.95,N(q2+(N(q2*.5).rg-.5)*.25).g*.7+N(q2*3.7).r*.3); c+=(vec3(.030,.038,.052)+vec3(.42,.085,.055)*ph)*ci*e*(1.-al)*(1.-.75*disc); }
+        c*=mix(vec3(1.),vec3(1.,.82,.62),exp(-max(a-1.,0.)*1.1)*(1.-disc));
         // mountain ranges: each nearer one darker, with mist lying between them
         if(el<.22){ float mz=exp(-pow(acos(clamp(dot(normalize(d.xz),normalize(md.xz)),-1.,1.)),2.)*9.); for(int i=0;i<4;i++){ float f=float(i); float r=N(vec2(A*(2.+f*2.)+f*.31,.13+f*.27)).b*.105+N(vec2(A*(8.+f*5.)+.2,.6+f*.1)).r*.040+N(vec2(A*(37.+f*17.),.21+f*.2)).b*.011+N(vec2(A*(121.+f*40.),.4)).r*.004; float H=(.040-f*.036+r*(1.-f*.10)-.028)*mix(1.,.50,mz)-.014; float dd=H-el; if(dd>-.004){ float sh=N(vec2(A*(31.+f*12.)+el*3.,el*9.+f*.3)).b*.6+N(vec2(A*90.-el*8.,el*21.)).g*.4; vec3 mc=mix(hz*.86,vec3(.017,.023,.033),.20+f*.20); mc*=.80+.42*sh*(.4+f*.2); float ms=smoothstep(.0,.085-.008*f,dd+.03*(N(vec2(A*7.+uT*.0009*(1.+f),el*2.+f*.4)).r-.5)); mc=mix(mc,hz*(1.02-.05*f),ms*.90); c=mix(c,mc,smoothstep(-.0004,.0006,dd)); } } }
         c=mix(c,hz*.85,smoothstep(-.04,-.25,el));
@@ -289,7 +290,7 @@ function valley(B, W, R) {
   const nx = 92, nz = 74, X = i => (i / nx - .5) * 2, px = i => Math.sign(X(i)) * Math.abs(X(i)) ** 1.35 * 125, pz = j => 48 - Math.pow(j / nz, 1.25) * 255, pal = ['#23291f', '#2b2f24', '#262a26', '#312f25'].map(h => C(h)); B.at();
   const spots = [], tryAdd = (z0, z1, d0, d1, gap, n) => { for (let t = 0, c = 0; t < 4000 && c < n; t++) { const z = lerp(z0, z1, R()), x = riv(z) + (R() < .5 ? -1 : 1) * lerp(d0, d1, R() ** 1.3); if (spots.some(s => Math.hypot(s[0] - x, s[2] - z) < gap)) continue; spots.push([x, H(x, z), z, R()]); c++; } };
   tryAdd(-22, -92, 6.5, 27, 5.2, 92); tryAdd(-92, -185, 7, 48, 7.5, 96);
-  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = [px(i), 0, pz(j)], b = [px(i + 1), 0, pz(j)], c = [px(i + 1), 0, pz(j + 1)], d = [px(i), 0, pz(j + 1)]; for (const q of [a, b, c, d]) q[1] = H(q[0], q[2]); const k = pal[Math.floor(Math.abs(a[1] + 47) / 1.7) % 4]; const E = q => clamp(spots.reduce((m, o) => { const e = (q[0] - o[0]) ** 2 + (q[2] - o[2] - 1.5) ** 2; return e < 90 ? m + Math.exp(-e / 11) : m; }, 0)), ea = E(a), eb = E(b), ec = E(c), ed = E(d); B.tri(a, b, c, k); B.tri(a, c, d, k); B.e.splice(-6, 6, ea, eb, ec, ea, ec, ed); }
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const a = [px(i), 0, pz(j)], b = [px(i + 1), 0, pz(j)], c = [px(i + 1), 0, pz(j + 1)], d = [px(i), 0, pz(j + 1)]; for (const q of [a, b, c, d]) q[1] = H(q[0], q[2]); const k = pal[Math.floor(Math.abs(a[1] + 47) / 1.7) % 4]; const E = q => clamp(spots.reduce((m, o) => { const e = (q[0] - o[0]) ** 2 + (q[2] - o[2] - 1.5) ** 2; return e < 90 ? m + Math.exp(-e / 11) : m; }, 0), 0, .8) * lerp(1, .45, smooth(-70, -120, q[2])), ea = E(a), eb = E(b), ec = E(c), ed = E(d); B.tri(a, b, c, k); B.tri(a, c, d, k); B.e.splice(-6, 6, ea, eb, ec, ea, ec, ed); }
   for (const s of spots) { B.ev = .32; const [x, y, z, q] = s, far = z < -92, k = (far ? 1.35 : 1) * (.85 + q * .4), w = 3 * k, d = 2.6 * k, h = (q > .7 ? 3.4 : 2) * k, rot = (R() - .5) * .9; B.at(x, y - .8, z, 0, rot, 0); const wall = vary(['#6b6459', '#5d5a55', '#776a58'][Math.floor(q * 3)], R, .1), roof = vary(q > .5 ? '#4a2f27' : '#33302e', R, .12), hh = h + .8, a = w / 2, b = d / 2;
     B.loft([[[-a, 0, -b], [a, 0, -b], [a, 0, b], [-a, 0, b]], [[-a, hh, -b], [a, hh, -b], [a, hh, b], [-a, hh, b]]], wall); const e = .35 * k, rh = 1.25 * k; B.loft([[[-a - e, hh - .1, -b - e], [a + e, hh - .1, -b - e], [a + e, hh - .1, b + e], [-a - e, hh - .1, b + e]], [[-a - e * .4, hh + rh, -.06], [a + e * .4, hh + rh, -.06], [a + e * .4, hh + rh, .06], [-a - e * .4, hh + rh, .06]]], roof, true, true); B.ev = 0;
     W.at(x, y - .8, z, 0, rot, 0); const win = (cx, cy, ww, wh, side) => { const c = vary('#ff8a30', R, .45), o = .03; if (side) { const X = side * (a + o); W.quad([X, cy - wh, side * ww + cx], [X, cy - wh, -side * ww + cx], [X, cy + wh, -side * ww + cx], [X, cy + wh, side * ww + cx], c); } else W.quad([cx - ww, cy - wh, b + o], [cx + ww, cy - wh, b + o], [cx + ww, cy + wh, b + o], [cx - ww, cy + wh, b + o], c); };
@@ -321,7 +322,7 @@ function parapet(B, x0, x1, z, full, R, stub) { // one bay: post at x0, carved p
   B.at(x0, ph / 2, z).box(.27, ph, .32, vary(hx, R), .03, .008, R); if (full > .35 && !stub) { B.at(x0, 1.04, z).box(.36, .1, .4, vary('#a0859c', R), .03); B.at(x0, 1.09, z).lathe([[.13, 0], [.16, .06], [.07, .15], [.02, .2]], 8, vary('#a0859c', R)); for (const y of [.3, .68]) B.at(x0, y, z + sd * .165).box(.17, .22, .04, vary('#77659a', R), .02); }
   const n = 9, top = i => { const u = i / n; if (stub) return .07 + .13 * hash(x0 * 3 + i); if (full >= 1) return .74; const cut = full + .5 * (hash(x0 * 7 + Math.floor(i * .7) * 1.7) - .5) + (u - .5) * .5 * Math.sign(hash(x0) - .5); return clamp(cut * .74, .08, .74); }, poly = []; for (let i = 0; i <= n; i++) poly.push([x0 + .13 + (w - .26) * i / n, top(i)]); const pc = vary(hx, R, .06), e = .09, bk = pc.clone().multiplyScalar(1.12); B.at(0, 0, z);
   const whole = full >= 1, m = whole ? 6 : 44, K = whole ? 1 : 5, wv = (a, f) => { const x = a * f, k = Math.floor(x), t = x - k; return lerp(hash(k + z), hash(k + 1 + z), t * t * (3 - 2 * t)) - .5; }; // height of the fracture at (along, across)
-  const yt = (i, k) => { const u = i / m, x = lerp(poly[0][0], poly[n][0], u); if (whole) return .74; const g = u * n, a = Math.min(n - 1, Math.floor(g)), v = k / K - .5; return Math.max(.04, lerp(poly[a][1], poly[a + 1][1], g - a) + .085 * wv(x * 1.3 + v * .35, 11) + .05 * wv(x + v * .7 + 9, 31) + .022 * (hash(x * 91 + k * 7.3) - .5) - (k === 0 || k === K ? .028 + .03 * hash(x * 37 + k) : 0) + v * .10 * Math.sign(hash(x0 + 2) - .5)); }, px = i => lerp(poly[0][0], poly[n][0], i / m), zk = k => lerp(e, -e, k / K);
+  const yt = (i, k) => { const u = i / m, x = lerp(poly[0][0], poly[n][0], u); if (whole) return .74; const g = u * n, a = Math.min(n - 1, Math.floor(g)), v = k / K - .5; return Math.max(.04, lerp(poly[a][1], poly[a + 1][1], g - a) + .085 * wv(x * 1.3 + v * .35, 11) + .04 * wv(x + v * .7 + 9, 19) + .010 * (hash(x * 91 + k * 7.3) - .5) - (k === 0 || k === K ? .022 + .014 * hash(x * 37 + k) : 0) + v * .10 * Math.sign(hash(x0 + 2) - .5)); }, px = i => lerp(poly[0][0], poly[n][0], i / m), zk = k => lerp(e, -e, k / K);
   for (let i = 0; i < m; i++) { const a = px(i), b = px(i + 1); B.quad([a, 0, e], [b, 0, e], [b, yt(i + 1, 0), e], [a, yt(i, 0), e], pc); B.quad([b, 0, -e], [a, 0, -e], [a, yt(i, K), -e], [b, yt(i + 1, K), -e], pc); for (let k = 0; k < K; k++) B.quad([a, yt(i, k), zk(k)], [b, yt(i + 1, k), zk(k)], [b, yt(i + 1, k + 1), zk(k + 1)], [a, yt(i, k + 1), zk(k + 1)], bk); }
   { const a = px(0), b = px(m); B.quad([a, 0, -e], [a, 0, e], [a, yt(0, 0), e], [a, yt(0, K), -e], pc); B.quad([b, 0, e], [b, 0, -e], [b, yt(m, K), -e], [b, yt(m, 0), e], pc); }
   if (stub) return; const okAt = x => { const i = clamp(Math.round((x - x0 - .13) / (w - .26) * n), 0, n); return Math.min(top(i), top(Math.max(0, i - 1)), top(Math.min(n, i + 1))); };
