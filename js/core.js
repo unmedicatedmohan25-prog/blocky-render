@@ -103,7 +103,7 @@ export const post = {}; export const resetPost = () => Object.assign(post, struc
 const FSQ = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy,0.,1.); }';
 export function makePost(renderer) {
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; const qs = new THREE.Scene(); qs.add(quad); const qc = new THREE.Camera();
-  let rt, r1, r2, r3, a1, a2, mips = [], W = 0, H = 0;
+  let rt, rtM, rtL, r1, r2, r3, a1, a2, mips = [], W = 0, H = 0;
   const mk = (fs, u) => new THREE.ShaderMaterial({ vertexShader: FSQ, fragmentShader: 'varying vec2 v;\n' + fs, uniforms: Object.fromEntries(Object.entries(u).map(([k, x]) => [k, { value: x }])), depthTest: false, depthWrite: false });
   const down = mk(`uniform sampler2D t; uniform vec2 px; uniform float first; void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++){ vec2 o=vec2(i%2==0?-1.:1., i<2?-1.:1.)*px; vec3 s=min(texture2D(t,v+o).rgb, 12.); if(first>.5) s*=smoothstep(.95,1.7,max(s.r,max(s.g,s.b))); c+=s; } gl_FragColor=vec4(c*.25,1.); }`, { t: null, px: new THREE.Vector2(), first: 0 });
   const up = mk(`uniform sampler2D t,b; uniform vec2 px; void main(){ vec3 c=vec3(0.); for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){ c+=texture2D(t,v+vec2(x,y)*px).rgb*float((2-abs(x))*(2-abs(y)))/16.; } gl_FragColor=vec4(c+texture2D(b,v).rgb,1.); }`, { t: null, b: null, px: new THREE.Vector2() });
@@ -138,14 +138,14 @@ export function makePost(renderer) {
   const pass = (m, target) => { quad.material = m; renderer.setRenderTarget(target); renderer.render(qs, qc); };
   const HF = () => ({ type: THREE.HalfFloatType, depthBuffer: false });
   function size(w, h) {
-    if (w === W && h === H) return; W = w; H = h; rt?.dispose(); mips.forEach(m => { m.a.dispose(); m.b.dispose(); });
-    rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }); rt.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
+    if (w === W && h === H) return; W = w; H = h; rtM?.dispose(); rtL?.dispose(); mips.forEach(m => { m.a.dispose(); m.b.dispose(); });
+    [rtM, rtL] = [4, 0].map(samples => { const q = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples }); q.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType); return q; }); rt = rtM; // rtL: many jittered shutter samples smooth the edges by themselves
     for (const x of [r1, r2, r3, a1, a2]) x?.dispose(); r1 = new THREE.WebGLRenderTarget(w, h, HF()); r2 = new THREE.WebGLRenderTarget(w, h, HF()); r3 = new THREE.WebGLRenderTarget(w, h, HF()); a1 = new THREE.WebGLRenderTarget(w >> 1, h >> 1, HF()); a2 = new THREE.WebGLRenderTarget(w >> 1, h >> 1, HF());
     mips = []; for (let i = 1; i < 7; i++) { const a = Math.max(2, w >> i), b = Math.max(2, h >> i); mips.push({ a: new THREE.WebGLRenderTarget(a, b, HF()), b: new THREE.WebGLRenderTarget(a, b, HF()), w: a, h: b }); }
     renderer.setPixelRatio(1); renderer.setSize(w, h, false); U.res.value.set(w, h);
   }
   // step(scene, cam, k, n): one of n shutter samples (true motion blur); render() finishes the picture from them
-  function step(scene, cam, k = 0, n = 1) {
+  function step(scene, cam, k = 0, n = 1) { rt = n >= 16 ? rtL : rtM;
     cam.aspect = W / H; if (n > 1) { const h2 = (i, b) => { let f = 1, r = 0; for (i++; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r - .5; }; cam.setViewOffset(W, H, h2(k, 2) * .7, h2(k, 3) * .7, W, H); } else cam.clearViewOffset(); cam.updateProjectionMatrix(); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, cam);
     const ty = Math.tan(cam.fov * Math.PI / 360), dep = m => { m.uniforms.d.value = rt.depthTexture; m.uniforms.near.value = cam.near; m.uniforms.far.value = cam.far; return m.uniforms; };
     let q = dep(aoM); q.tanF.value.set(ty * cam.aspect, ty); q.res.value.set(W >> 1, H >> 1); q.R.value = post.aoR; pass(aoM, a1); q = dep(aoB); q.t.value = a1.texture; q.px.value.set(2 / W, 2 / H); pass(aoB, a2);
