@@ -51,14 +51,14 @@ function cloth(g, w, h, r, base, dark, folds) {
 }
 const RIB = '42,42,46', ROT = '16,17,21';
 const texSkinTorso = () => tex(1024, 1024, (g, w, h) => { // y 1.77 (top) .. 1.18
-  const r = rng(11), Y = y => (1.77 - y) / .59 * h, X = th => (th / TAU + .5) * w; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); { const G = g.createLinearGradient(0, 0, 0, Y(1.5)); G.addColorStop(0, '#94877f'); G.addColorStop(.45, '#8f8681'); G.addColorStop(1, COL.skin); g.fillStyle = G; g.fillRect(0, 0, w, Y(1.5)); } // the neck carries the colour of his face blots(g, w, h, r, 30, COL.skinD, .28, 1.4);
+  const r = rng(11), Y = y => (1.77 - y) / .59 * h, X = th => (th / TAU + .5) * w; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); { const G = g.createLinearGradient(0, 0, 0, Y(1.5)); G.addColorStop(0, '#b9aaa1'); G.addColorStop(.45, '#aa9f99'); G.addColorStop(1, COL.skin); g.fillStyle = G; g.fillRect(0, 0, w, Y(1.5)); } /* the neck carries the colour of his face */ blots(g, w, h, r, 30, COL.skinD, .28, 1.4);
   for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { const p = []; for (let a = .28; a < 2; a += .28) p.push([X(s * a), Y(1.286 + k * .027 - .03 * Math.sin(a * .9) - .0135)]); brush(g, p, 17, COL.skinD, .95); }
   brush(g, [[X(0), Y(1.51)], [X(.01), Y(1.43)], [X(-.01), Y(1.34)]], 10, COL.skinD, .8); brush(g, [[X(0), Y(1.33)], [X(.01), Y(1.26)], [X(0), Y(1.19)]], 9, COL.skinD, .8);
   for (const s of [-1, 1]) {
     brush(g, [[X(s * .13), Y(1.541)], [X(s * .5), Y(1.549)], [X(s * 1.1), Y(1.572)]], 17, COL.skinD, .95); for (let i = 0; i < 3; i++) brush(g, [[X(s * .12), Y(1.522 - i * .022)], [X(s * .26), Y(1.517 - i * .023)], [X(s * (.42 + i * .05)), Y(1.518 - i * .02)]], 9, COL.skinD, .7); brush(g, [[X(s * .12), Y(1.468)], [X(s * .5), Y(1.452)], [X(s * .95), Y(1.478)]], 14, COL.skinD, .8);
-    brush(g, [[X(s * .2), Y(1.6)], [X(s * .75), Y(1.66)], [X(s * 1.5), Y(1.75)]], 14, '#6d625d', .5); brush(g, [[X(s * .08), Y(1.61)], [X(s * .16), Y(1.67)], [X(s * .42), Y(1.75)]], 10, '#6d625d', .45); brush(g, [[X(s * 2.5), Y(1.6)], [X(s * 2.6), Y(1.67)], [X(s * 2.5), Y(1.75)]], 22, COL.skinD, .9);
+    brush(g, [[X(s * .2), Y(1.6)], [X(s * .75), Y(1.66)], [X(s * 1.5), Y(1.75)]], 14, '#8a7d77', .5); brush(g, [[X(s * .08), Y(1.61)], [X(s * .16), Y(1.67)], [X(s * .42), Y(1.75)]], 10, '#8a7d77', .45); brush(g, [[X(s * 2.5), Y(1.6)], [X(s * 2.6), Y(1.67)], [X(s * 2.5), Y(1.75)]], 22, COL.skinD, .9);
   }
-  for (const [a, y] of [[-.45, 1.56], [.3, 1.55], [.62, 1.54], [.95, 1.42], [-1.1, 1.4], [2.3, 1.5]]) vein(g, r, X(a), Y(y), 1.57 + (r() - .5) * .6, 190, 4, COL.vein, 1, .45); for (const a of [-.8, .75, 2.4]) vein(g, r, X(a), Y(1.62), -1.5, 200, 4, '#5b5563', 1, .4);
+  for (const [a, y] of [[-.45, 1.56], [.3, 1.55], [.62, 1.54], [.95, 1.42], [-1.1, 1.4], [2.3, 1.5]]) vein(g, r, X(a), Y(y), 1.57 + (r() - .5) * .6, 190, 4, COL.vein, 1, .45); for (const a of [-.8, .75, 2.4]) vein(g, r, X(a), Y(1.62), -1.5, 200, 4, '#857b82', 1, .4);
 });
 const texArm = () => tex(512, 2048, (g, w, h) => { // arm-local y 0 .. -.768, u .5 = front (biceps), .75 = outer / back of the hand
   const r = rng(23), Y = y => -y / .768 * h; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); blots(g, w, h, r, 26, COL.skinD, .3, 1.6);
@@ -111,10 +111,10 @@ const texStrip = () => tex(64, 256, (g, w, h) => { cloth(g, w, h, rng(5), COL.wr
 function drawDigits(g, w, h, s) { const r = rng(71); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; for (let i = 0; i < 45; i++) { const x = (i % 5 + .3 + r() * .4) * w / 5, y = (Math.floor(i / 5) + .2 + r() * .7) * h / 9, d = s && r() < .4 ? s : String(Math.floor(r() * 90) + 1); g.save(); g.font = `900 ${20 + r() * 16}px Ink`; g.globalAlpha = .35 + r() * .65; g.translate(x, y); g.rotate((r() - .5) * .6); g.fillText(d, 0, 0); g.restore(); } }
 
 // ---------- body profiles (bind pose, metres) ----------
-const pHW = curve([[.96, .03], [.985, .09], [1.03, .138], [1.10, .150], [1.17, .128], [1.22, .114], [1.28, .117], [1.36, .140], [1.44, .163], [1.50, .176], [1.555, .183], [1.585, .170], [1.605, .118], [1.625, .066], [1.65, .052], [1.70, .047], [1.77, .049]]);
-const pDF = curve([[.96, .02], [.985, .05], [1.03, .085], [1.10, .092], [1.17, .076], [1.22, .070], [1.28, .078], [1.36, .106], [1.44, .118], [1.50, .112], [1.555, .090], [1.585, .074], [1.605, .064], [1.625, .056], [1.65, .052], [1.70, .050], [1.77, .050]]);
-const pDB = curve([[.96, .02], [.985, .07], [1.03, .112], [1.10, .108], [1.17, .084], [1.22, .080], [1.28, .086], [1.36, .102], [1.44, .114], [1.50, .114], [1.555, .098], [1.585, .084], [1.605, .070], [1.625, .058], [1.65, .053], [1.70, .050], [1.77, .050]]);
-const pCZ = curve([[1.5, 0], [1.60, -.010], [1.65, -.014], [1.72, -.008], [1.77, -.002]]);
+const pHW = curve([[.96, .03], [.985, .09], [1.03, .138], [1.10, .150], [1.17, .128], [1.22, .114], [1.28, .117], [1.36, .140], [1.44, .163], [1.50, .176], [1.555, .183], [1.585, .170], [1.605, .118], [1.625, .066], [1.65, .050], [1.70, .0455], [1.77, .049], [1.85, .054]]);
+const pDF = curve([[.96, .02], [.985, .05], [1.03, .085], [1.10, .092], [1.17, .076], [1.22, .070], [1.28, .078], [1.36, .106], [1.44, .118], [1.50, .112], [1.555, .090], [1.585, .074], [1.605, .064], [1.625, .056], [1.65, .051], [1.70, .048], [1.77, .047], [1.85, .040]]);
+const pDB = curve([[.96, .02], [.985, .07], [1.03, .112], [1.10, .108], [1.17, .084], [1.22, .080], [1.28, .086], [1.36, .102], [1.44, .114], [1.50, .114], [1.555, .098], [1.585, .084], [1.605, .070], [1.625, .058], [1.65, .052], [1.70, .050], [1.77, .054], [1.85, .062]]);
+const pCZ = curve([[1.5, 0], [1.60, -.010], [1.65, -.014], [1.72, -.009], [1.77, -.005], [1.85, -.006]]);
 function torso(th, y, off = 0) { const e = lerp(.86, 1, smooth(1.56, 1.62, y)), s = pw(Math.sin(th), e), c = pw(Math.cos(th), e); return [(pHW(y) + off) * s, y, pCZ(y) + ((c > 0 ? pDF(y) : pDB(y)) + off) * c]; }
 function torsoSkinDisp(th, y) {
   th = wrapA(th); const a = Math.abs(th), rib = Math.cos((y - 1.286 + .03 * Math.sin(Math.min(a, 2) * .9)) / .027 * TAU);
@@ -249,7 +249,7 @@ export function attachKaalBody(rig) {
   const mArm = b.upperL.matrixWorld.clone(), mLeg = b.thighL.matrixWorld.clone(), mFoot = b.footL.matrixWorld.clone(), mHand = b.handL.matrixWorld.clone(), A = u => (u - .5) * TAU;
 
   // ---------- skin ----------
-  skinned('torso', grid(44, 92, (u, v) => { const y = 1.77 - v * .59, th = A(u), k = v === 0 ? .02 : 1, p = torso(th, y, torsoSkinDisp(th, y)); return [p[0] * k, y, p[2] * k]; }, (u, v, p) => torsoW(p[0], p[1])), ash(texSkinTorso()), 4);
+  skinned('torso', grid(44, 104, (u, v) => { const y = 1.85 - v * .67, th = A(u), k = v === 0 ? .02 : 1, p = torso(th, y, torsoSkinDisp(th, y)); return [p[0] * k, y, p[2] * k]; }, (u, v, p) => torsoW(p[0], p[1]), { uv: [0, -.08 / .59, 1, .67 / .59] }), ash(texSkinTorso()), 4);
   const armY = v => -v * .768;
   skinned('arms', both(mir => grid(26, 78, (u, v) => { const y = armY(v), k = v === 1 ? .05 : v > .985 ? .8 : 1, p = arm(A(u), y); return [aC(y) + (p[0] - aC(y)) * k, y, p[2] * k]; }, (u, v) => armChain(armY(v)), { m: mArm, mir, sfx: 1 })), ash(texArm()), 4);
   skinned('fingers', both(mir => [0, 1, 2, 3, 4].map(f => {
