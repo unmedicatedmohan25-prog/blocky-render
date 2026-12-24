@@ -90,7 +90,7 @@ export function makeStage() {
   scene.add(key, key.target, hemi, flash);
   { // image-based light: night sky dome with a red moon glow, warm lamps low down and dark stone below, for real reflections and soft bounce
     const es = new THREE.Scene(), g = new THREE.SphereGeometry(10, 48, 32); es.add(new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 d; void main(){ d=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `varying vec3 d; void main(){ vec3 n=normalize(d); vec3 c=mix(vec3(.20,.13,.26),vec3(.055,.065,.20),smoothstep(-.05,.7,n.y)); c=mix(c,vec3(.040,.028,.040),smoothstep(.02,-.2,n.y)); float m=max(0.,dot(n,normalize(vec3(-.45,.45,-.78)))); c+=vec3(2.6,.62,.42)*pow(m,24.)+vec3(.40,.10,.12)*pow(m,3.); c+=vec3(1.3,.55,.18)*pow(max(0.,1.-abs(n.y+.02)*7.),2.)*smoothstep(.82,1.,sin(atan(n.x,n.z)*7.)); c+=vec3(.55,.60,.85)*pow(max(0.,dot(n,normalize(vec3(.5,.55,.8)))),5.); gl_FragColor=vec4(c,1.); }` })));
+      fragmentShader: `varying vec3 d; void main(){ vec3 n=normalize(d); vec3 c=mix(vec3(.13,.12,.17),vec3(.045,.065,.125),smoothstep(-.05,.7,n.y)); c=mix(c,vec3(.032,.030,.034),smoothstep(.02,-.2,n.y)); float m=max(0.,dot(n,normalize(vec3(-.45,.45,-.78)))); c+=vec3(2.6,.62,.42)*pow(m,24.)+vec3(.30,.07,.06)*pow(m,3.); c+=vec3(1.3,.55,.18)*pow(max(0.,1.-abs(n.y+.02)*7.),2.)*smoothstep(.82,1.,sin(atan(n.x,n.z)*7.)); c+=vec3(.55,.60,.85)*pow(max(0.,dot(n,normalize(vec3(.5,.55,.8)))),5.); gl_FragColor=vec4(c,1.); }` })));
     const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, .02).texture; scene.environmentIntensity = .8; }
   const keyDir = V(4, 9, 6), focus = p => { key.target.position.copy(p); key.position.copy(p).add(keyDir); }; focus(V(0, 1, 0)); // keep the shadow box on the action
   return { renderer, scene, cam, key, keyDir, hemi, flash, focus };
@@ -98,12 +98,12 @@ export function makeStage() {
 
 // ---------- post ----------
 // Per-frame look controls: reset automatically before every frame, then set what the shot needs.
-export const POST0 = { exposure: 1, bloom: .55, sat: 1.12, contrast: 1.06, tint: [1, 1, 1], vignette: .35, grain: .03, ca: 0, radial: 0, center: [.5, .5], lines: 0, lineColor: [1, 1, 1], lineSeed: 1, flash: 0, flashColor: [1, 1, 1], impact: 0, invert: 0, fade: 0, edge: 0, ao: 1, aoR: .32, dof: 1, focus: 0, haze: 1, hazeCol: [.105, .06, .17], shake: [0, 0, 0] };
+export const POST0 = { exposure: 1, bloom: .38, sat: .9, contrast: 1.1, tint: [1, 1, 1], vignette: .42, grain: .035, ca: 0, radial: 0, center: [.5, .5], lines: 0, lineColor: [1, 1, 1], lineSeed: 1, flash: 0, flashColor: [1, 1, 1], impact: 0, invert: 0, fade: 0, edge: 0, ao: 1, aoR: .32, dof: 1, focus: 0, haze: 1, hazeCol: [.055, .062, .095], shake: [0, 0, 0] };
 export const post = {}; export const resetPost = () => Object.assign(post, structuredClone(POST0)); resetPost();
 const FSQ = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy,0.,1.); }';
 export function makePost(renderer) {
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; const qs = new THREE.Scene(); qs.add(quad); const qc = new THREE.Camera();
-  let rt, r1, r2, a1, a2, mips = [], W = 0, H = 0;
+  let rt, r1, r2, r3, a1, a2, mips = [], W = 0, H = 0;
   const mk = (fs, u) => new THREE.ShaderMaterial({ vertexShader: FSQ, fragmentShader: 'varying vec2 v;\n' + fs, uniforms: Object.fromEntries(Object.entries(u).map(([k, x]) => [k, { value: x }])), depthTest: false, depthWrite: false });
   const down = mk(`uniform sampler2D t; uniform vec2 px; uniform float first; void main(){ vec3 c=vec3(0.); for(int i=0;i<4;i++){ vec2 o=vec2(i%2==0?-1.:1., i<2?-1.:1.)*px; vec3 s=min(texture2D(t,v+o).rgb, 12.); if(first>.5) s*=smoothstep(.95,1.7,max(s.r,max(s.g,s.b))); c+=s; } gl_FragColor=vec4(c*.25,1.); }`, { t: null, px: new THREE.Vector2(), first: 0 });
   const up = mk(`uniform sampler2D t,b; uniform vec2 px; void main(){ vec3 c=vec3(0.); for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){ c+=texture2D(t,v+vec2(x,y)*px).rgb*float((2-abs(x))*(2-abs(y)))/16.; } gl_FragColor=vec4(c+texture2D(b,v).rgb,1.); }`, { t: null, b: null, px: new THREE.Vector2() });
@@ -131,28 +131,35 @@ export function makePost(renderer) {
   const aoB = mk(ZF + `uniform sampler2D t; uniform vec2 px; void main(){ float z=Z(v),s=0.,w=0.; for(int x=-2;x<=1;x++)for(int y=-2;y<=1;y++){ vec2 u=v+(vec2(x,y)+.5)*px; float k=exp(-abs(Z(u)-z)/z*60.)+1e-4; s+=texture2D(t,u).r*k; w+=k; } gl_FragColor=vec4(vec3(s/w),1.); }`, { d: null, t: null, near: .05, far: 400, px: new THREE.Vector2() });
   const lit = mk(ZF + `uniform sampler2D t,ao; uniform vec3 hz; uniform float A,H; void main(){ vec3 c=texture2D(t,v).rgb; float z=Z(v); float o=mix(1.,texture2D(ao,v).r,A), b=max(c.r,max(c.g,c.b)); o=mix(o,1.,smoothstep(.9,1.8,b)); c*=mix(vec3(o),vec3(1.),vec3(.10,.03,.08)*(1.-o)); float f=H*(1.-exp(-max(z-3.5,0.)*.034))*step(z,150.); c=mix(c,hz,f*.62); gl_FragColor=vec4(min(c,vec3(20.)),1.); }`, { d: null, t: null, ao: null, near: .05, far: 400, hz: V(), A: 1, H: 1 });
   // lens blur: circle of confusion from depth, gathered on a golden spiral; sharp subjects never bleed into the blurred background
-  const dofM = mk(ZF + `uniform sampler2D t; uniform vec2 res; uniform float fz,K; float C(float z){ return clamp(K*(z-fz)/z,-1.,1.); }
-    void main(){ float z=Z(v),c0=C(z),mx=.0135; vec3 s=texture2D(t,v).rgb; float w=1.; float j=hn(gl_FragCoord.xy)*6.2832; for(int i=0;i<40;i++){ float k=(float(i)+.5)/40., r=sqrt(k); float an=j+float(i)*2.39996; vec2 u=v+vec2(cos(an)*res.y/res.x,sin(an))*r*mx; float zi=Z(u), ci=abs(C(zi)); if(zi>z) ci=min(ci,abs(c0)); float q=smoothstep(r-.12,r+.04,ci); vec3 x=min(texture2D(t,u).rgb,vec3(6.)); s+=x*q; w+=q; } gl_FragColor=vec4(s/w,1.); }`, { d: null, t: null, near: .05, far: 400, res: new THREE.Vector2(), fz: 3, K: 1 });
+  const dofM = mk(ZF + `uniform sampler2D t; uniform vec2 res; uniform float fz,K,N,sd; float C(float z){ return clamp(K*(z-fz)/z,-1.,1.); }
+    void main(){ float z=Z(v),c0=C(z),mx=.0135; vec3 s=texture2D(t,v).rgb; float w=1.; float j=hn(gl_FragCoord.xy+sd*vec2(5.588,3.217))*6.2832; for(int i=0;i<48;i++){ if(float(i)>=N) break; float k=(float(i)+.5)/N, r=sqrt(k); float an=j+float(i)*2.39996; vec2 u=v+vec2(cos(an)*res.y/res.x,sin(an))*r*mx; float zi=Z(u), ci=abs(C(zi)); if(zi>z) ci=min(ci,abs(c0)); float q=smoothstep(r-.12,r+.04,ci); vec3 x=min(texture2D(t,u).rgb,vec3(6.)); s+=x*q; w+=q; } gl_FragColor=vec4(s/w,1.); }`, { d: null, t: null, near: .05, far: 400, res: new THREE.Vector2(), fz: 3, K: 1, N: 48, sd: 0 });
+  const addM = mk('uniform sampler2D t; uniform float w; void main(){ gl_FragColor=vec4(texture2D(t,v).rgb*w,1.); }', { t: null, w: 1 }); addM.blending = THREE.CustomBlending; addM.blendSrc = addM.blendDst = THREE.OneFactor; addM.blendEquation = THREE.AddEquation; addM.transparent = true;
   const pass = (m, target) => { quad.material = m; renderer.setRenderTarget(target); renderer.render(qs, qc); };
   const HF = () => ({ type: THREE.HalfFloatType, depthBuffer: false });
   function size(w, h) {
     if (w === W && h === H) return; W = w; H = h; rt?.dispose(); mips.forEach(m => { m.a.dispose(); m.b.dispose(); });
     rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }); rt.depthTexture = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
-    for (const x of [r1, r2, a1, a2]) x?.dispose(); r1 = new THREE.WebGLRenderTarget(w, h, HF()); r2 = new THREE.WebGLRenderTarget(w, h, HF()); a1 = new THREE.WebGLRenderTarget(w >> 1, h >> 1, HF()); a2 = new THREE.WebGLRenderTarget(w >> 1, h >> 1, HF());
+    for (const x of [r1, r2, r3, a1, a2]) x?.dispose(); r1 = new THREE.WebGLRenderTarget(w, h, HF()); r2 = new THREE.WebGLRenderTarget(w, h, HF()); r3 = new THREE.WebGLRenderTarget(w, h, HF()); a1 = new THREE.WebGLRenderTarget(w >> 1, h >> 1, HF()); a2 = new THREE.WebGLRenderTarget(w >> 1, h >> 1, HF());
     mips = []; for (let i = 1; i < 7; i++) { const a = Math.max(2, w >> i), b = Math.max(2, h >> i); mips.push({ a: new THREE.WebGLRenderTarget(a, b, HF()), b: new THREE.WebGLRenderTarget(a, b, HF()), w: a, h: b }); }
     renderer.setPixelRatio(1); renderer.setSize(w, h, false); U.res.value.set(w, h);
   }
-  function render(scene, cam, time = 0) {
-    cam.aspect = W / H; cam.updateProjectionMatrix(); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, cam);
+  // step(scene, cam, k, n): one of n shutter samples (true motion blur); render() finishes the picture from them
+  function step(scene, cam, k = 0, n = 1) {
+    cam.aspect = W / H; if (n > 1) { const h2 = (i, b) => { let f = 1, r = 0; for (i++; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r - .5; }; cam.setViewOffset(W, H, h2(k, 2) * .7, h2(k, 3) * .7, W, H); } else cam.clearViewOffset(); cam.updateProjectionMatrix(); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, cam);
     const ty = Math.tan(cam.fov * Math.PI / 360), dep = m => { m.uniforms.d.value = rt.depthTexture; m.uniforms.near.value = cam.near; m.uniforms.far.value = cam.far; return m.uniforms; };
     let q = dep(aoM); q.tanF.value.set(ty * cam.aspect, ty); q.res.value.set(W >> 1, H >> 1); q.R.value = post.aoR; pass(aoM, a1); q = dep(aoB); q.t.value = a1.texture; q.px.value.set(2 / W, 2 / H); pass(aoB, a2);
     q = dep(lit); q.t.value = rt.texture; q.ao.value = a2.texture; q.A.value = post.ao; q.H.value = post.haze; q.hz.value.fromArray(post.hazeCol); pass(lit, r1); let img = r1.texture;
-    if (post.dof > 0 && post.focus > 0) { q = dep(dofM); q.t.value = img; q.res.value.set(W, H); q.fz.value = post.focus; q.K.value = post.dof * clamp(.62 / Math.sqrt(post.focus) / ty * .42, .15, 1.1); pass(dofM, r2); img = r2.texture; }
+    if (post.dof > 0 && post.focus > 0) { q = dep(dofM); q.t.value = img; q.res.value.set(W, H); q.fz.value = post.focus; q.N.value = n > 1 ? Math.max(14, Math.ceil(56 / n)) : 48; q.sd.value = k; q.K.value = post.dof * clamp(.62 / Math.sqrt(post.focus) / ty * .42, .15, 1.1); pass(dofM, r2); img = r2.texture; }
+    if (n > 1) { const ac = renderer.autoClear; renderer.autoClear = false; renderer.setRenderTarget(r3); if (!k) { const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(); renderer.setClearColor(0, 1); renderer.clear(); renderer.setClearColor(cc, ca); } addM.uniforms.t.value = img; addM.uniforms.w.value = 1 / n; pass(addM, r3); renderer.autoClear = ac; img = r3.texture; }
+    return img;
+  }
+  function render(scene, cam, time = 0, img = step(scene, cam)) {
+    cam.clearViewOffset();
     let src = img, sw = W, sh = H; mips.forEach((m, i) => { down.uniforms.t.value = src; down.uniforms.px.value.set(1 / sw, 1 / sh); down.uniforms.first.value = i ? 0 : 1; pass(down, m.a); src = m.a.texture; sw = m.w; sh = m.h; });
     let acc = mips.at(-1).a.texture; for (let i = mips.length - 2; i >= 0; i--) { up.uniforms.t.value = acc; up.uniforms.b.value = mips[i].a.texture; up.uniforms.px.value.set(1 / mips[i + 1].w, 1 / mips[i + 1].h); pass(up, mips[i].b); acc = mips[i].b.texture; }
     const f = fin.uniforms; f.t.value = img; f.b.value = acc; f.d.value = rt.depthTexture; f.res.value.set(W, H); f.near.value = cam.near; f.far.value = cam.far; f.time.value = time;
     for (const k in POST0) { if (!f[k]) continue; const x = post[k]; if (Array.isArray(x)) f[k].value.fromArray(x); else f[k].value = +x; }
     pass(fin, null); return renderer.domElement;
   }
-  return { size, render };
+  return { size, step, render };
 }
