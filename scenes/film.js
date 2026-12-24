@@ -16,19 +16,19 @@ export default async (stage) => {
   const { scene, cam, focus, flash, keyDir } = stage, A = buildArena(); scene.add(A.group); applyLight(stage, U);
   const R = { veer: await buildVeer(), kaal: await buildKaal() }; scene.add(R.veer.group, R.kaal.group);
   // soft fill on the fighters only: lift their shadow side, the bridge keeps its own light
-  for (const [f, g] of [[R.veer, 1.35], [R.kaal, 1.2]]) { const done = new Set(); f.group.traverse(o => { for (const m of [].concat(o.material || [])) if (m.userData?.uShade && !done.has(m)) { done.add(m); m.userData.uShade.value.multiplyScalar(g); } }); }
+  for (const [f, g] of [[R.veer, 1.95], [R.kaal, 1.7]]) { const done = new Set(); f.group.traverse(o => { for (const m of [].concat(o.material || [])) if (m.userData?.uShade && !done.has(m)) { done.add(m); m.userData.uShade.value.multiplyScalar(g); } }); }
   // one light story: the moon behind them casts the shadows, a soft sky bounce from the camera side shapes the faces
-  const { key } = stage; keyDir.set(-3.4, 6.2, -5.2); key.color.set('#ffc0b4'); key.intensity = 2.3; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); key.shadow.camera.updateProjectionMatrix();
-  const fill = new THREE.DirectionalLight('#f3e4ff', 1.35); scene.add(fill, fill.target);
+  const { key } = stage; keyDir.set(-3.4, 6.2, -5.2); key.color.set('#ffc0b4'); key.intensity = 2.8; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); key.shadow.camera.updateProjectionMatrix();
+  const fill = new THREE.DirectionalLight('#f3e4ff', .7); scene.add(fill, fill.target);
   // contact shadows: dark soft pools under each foot and under the body, fading as they leave the ground
-  const ct = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.62)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const ct = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(255,255,255,.96)'); r.addColorStop(.62, 'rgba(255,255,255,.6)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
   const pool = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#0d0620', map: ct, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.renderOrder = 1; m.frustumCulled = false; scene.add(m); return m; };
   const pools = { veer: [pool(), pool(), pool()], kaal: [pool(), pool(), pool()] };
   function contact(k, vis) {
     const f = R[k]; ['footL', 'footR', 'hips'].forEach((n, i) => {
-      const m = pools[k][i], q = i < 2 ? f.at(n, 0, 0, .06) : f.at(n), y = vis ? A.groundY(q.x, q.z, q.y) : -60, h = q.y - y - (i < 2 ? .06 : 0), a = i < 2 ? .85 * clamp(1 - h / .35) : .5 * clamp(1.25 - h / 2.2);
+      const m = pools[k][i], q = i < 2 ? f.at(n, 0, 0, .06) : f.at(n), y = vis ? A.groundY(q.x, q.z, q.y) : -60, h = q.y - y - (i < 2 ? .06 : 0), a = i < 2 ? .97 * clamp(1 - h / .35) : .72 * clamp(1.25 - h / 2.2);
       m.visible = y > -50 && a > .02; if (!m.visible) return; m.position.set(q.x, y + .014, q.z); m.material.opacity = a; const e = 1 + h * (i < 2 ? 1.5 : .25);
-      if (i < 2) { const d = f.at(n, 0, 0, 1).sub(f.at(n)); m.rotation.y = Math.atan2(d.x, d.z); m.scale.set(.24 * e, 1, .44 * e); } else m.scale.set(1.15 * e, 1, 1.15 * e);
+      if (i < 2) { const d = f.at(n, 0, 0, 1).sub(f.at(n)); m.rotation.y = Math.atan2(d.x, d.z); m.scale.set(.34 * e, 1, .56 * e); } else m.scale.set(1.4 * e, 1, 1.2 * e);
     });
   }
   const live = new Map(); window.REPORT = {};
@@ -48,7 +48,7 @@ export default async (stage) => {
     const d = V(...c.pos).sub(V(...c.look)); if (d.lengthSq() < .01) d.set(0, 0, 1); d.normalize().applyAxisAngle(V(0, 1, 0), .6); fill.target.position.set(...c.look); fill.position.set(...c.look).addScaledVector(d, 8).add(V(0, 3.5, 0));
     contact('veer', s.visV); contact('kaal', s.visK);
     const p = V(...(s.visV ? s.veer.pos : s.kaal.pos)); if (s.visV && s.visK) p.lerp(V(...s.kaal.pos), .5); if (s.visV || s.visK) focus(p.add(V(0, 1, 0)));
-    flash.intensity = 0; if (light) { flash.color.set(light.color); flash.position.copy(light.pos); flash.intensity = Math.min(2.4, 1.3 * light.power); } else if (s.element && s.visV) { flash.color.set(COL[s.element]); flash.position.copy(R.veer.sword.localToWorld(V(0, 0, .55))); flash.intensity = s.elementAmt * .7; }
+    flash.intensity = 0; if (light) { flash.color.set(light.color); flash.position.copy(light.pos); flash.intensity = Math.min(1.8, light.power); } else if (s.element && s.visV) { flash.color.set(COL[s.element]); flash.position.copy(R.veer.sword.localToWorld(V(0, 0, .55))); flash.intensity = s.elementAmt * .45; }
     Object.assign(post, s.post);
     if (tag) window.REPORT[tag] = s.visV || s.visK ? clipReport(s.visV ? R.veer : R.kaal, s.visV && s.visK ? R.kaal : null, groundY(s)) : [];
     return (g, w, h) => {
