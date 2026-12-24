@@ -2,85 +2,13 @@
  "scene": "headkaal",
  "sheets": [
   {
-   "name": "hk_a",
+   "name": "hk_final",
+   "cols": 4,
+   "w": 540,
+   "h": 720,
    "views": [
     {
      "label": "front"
-    },
-    {
-     "label": "three quarter",
-     "az": 38,
-     "t": 6
-    },
-    {
-     "label": "low angle",
-     "az": 22,
-     "el": -25,
-     "t": 2
-    },
-    {
-     "label": "shut side",
-     "d": 0.75,
-     "az": -32,
-     "t": 1
-    },
-    {
-     "label": "eye close",
-     "d": 0.55,
-     "at": [
-      0.03,
-      0.02,
-      0
-     ],
-     "az": 12,
-     "t": 3
-    },
-    {
-     "label": "eye 2",
-     "d": 0.95,
-     "az": 25,
-     "eye": 2
-    },
-    {
-     "label": "profile",
-     "az": 90
-    },
-    {
-     "label": "back full",
-     "az": 180,
-     "d": 2.6,
-     "at": [
-      0,
-      -0.2,
-      -0.1
-     ]
-    }
-   ],
-   "cols": 4,
-   "w": 540,
-   "h": 720
-  },
-  {
-   "name": "hk_b",
-   "views": [
-    {
-     "label": "crack .3",
-     "d": 0.95,
-     "crack": 0.3,
-     "t": 0.2
-    },
-    {
-     "label": "crack .7",
-     "d": 0.95,
-     "crack": 0.7,
-     "t": 0.5
-    },
-    {
-     "label": "crack 1",
-     "d": 0.95,
-     "az": 20,
-     "crack": 1,
-     "t": 0.9
     },
     {
      "label": "no mask front",
@@ -88,49 +16,28 @@
      "t": 0.2
     },
     {
-     "label": "shatter .1",
-     "shatter": 0.1,
-     "az": -20,
-     "d": 1.7,
-     "at": [
-      0,
-      0,
-      0.08
-     ]
-    },
-    {
-     "label": "shatter .3",
-     "shatter": 0.3,
-     "az": 35,
-     "el": 12,
-     "d": 2.6,
-     "at": [
-      0,
-      -0.02,
-      0.15
-     ]
-    },
-    {
-     "label": "shatter .6",
-     "shatter": 0.6,
-     "az": 20,
-     "d": 3.6,
-     "at": [
-      0,
-      -0.08,
-      0.2
-     ]
-    },
-    {
      "label": "no mask 3/4",
      "shatter": 1,
      "az": 40,
      "t": 0.2
+    },
+    {
+     "label": "vel fwd 10",
+     "az": 65,
+     "vel": [
+      0,
+      0,
+      10
+     ],
+     "t": 0.5,
+     "d": 2.6,
+     "at": [
+      0,
+      -0.2,
+      -0.1
+     ]
     }
-   ],
-   "cols": 4,
-   "w": 540,
-   "h": 720
+   ]
   }
  ]
 }
