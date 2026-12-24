@@ -1,1 +1,1 @@
-{"scene": "film", "sheets": [{"name": "check", "cols": 4, "w": 540, "h": 960, "views": [{"s": 2, "u": 0.5}, {"s": 13, "lf": 8}, {"s": 34, "u": 0.7}, {"s": 31, "u": 0.5}]}]}
+{"scene": "film", "frames": [0, 1198], "fps": 30, "w": 1080, "h": 1920, "chunks": 20}
