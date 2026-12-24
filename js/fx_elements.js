@@ -89,7 +89,7 @@ const waterMat = () => pair(`float gone(int k,float h){ float d=vD.z+uDis; if(d<
       c = pal==0?deep: pal==1?(wall?mid:lit): pal==2?(wall&&r>.45?lit:mid): (r>.45?pale:lit);
       if(back) c = pal==0?deep: pal==1?mid*.8: pal==2?mid: (r>.5?lit*.85:deep);
       float f=fract(q); if(f>.72&&r>.35) c=mix(c,pal==0?mid:pale,.85);            // second brush stroke inside a band
-      if(L<-.15) c*=vec3(.42,.52,.78);
+      if(L<-.15) c*=wall?vec3(.42,.52,.78):vec3(.62,.74,.92);
       c=mix(c,inkc,ln(q,1.2));
       float edge=(wall?.70:.66)+.05*sin(u*9.+wp*8.)+.13*(vn(vec3(u*6.,v*5.-uT*2.,uSeed+9.))-.5);
       foam=v-edge; float fr=max(fwidth(foam),1e-4);
