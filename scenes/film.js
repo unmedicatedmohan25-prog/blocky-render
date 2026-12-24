@@ -9,7 +9,7 @@ import * as EL from '../js/fx_elements.js';
 import * as HT from '../js/fx_hits.js';
 import { drawHud } from '../js/hud.js';
 const MAKE = { ...HT, waterSlash: EL.waterSlash, lightningArc: EL.lightningArc, fireDragon: EL.fireDragon, lightLine };
-const COL = { water: '#3aa0ff', lightning: '#b48cff', fire: '#ff7a2a' }, NOHUD = new Set([1, 2, 18, 30, 31, 32, 33, 34, 35]);
+const COL = { water: '#3aa0ff', lightning: '#b48cff', fire: '#ff7a2a' }, NOHUD = new Set([1, 2, 18, 26, 30, 31, 32, 33, 34, 35]);
 const v3 = a => Array.isArray(a) ? V(...a) : a;
 const conv = (o, R) => { const q = { ...o }; for (const k of ['from', 'to', 'center', 'normal', 'pos', 'dir']) if (Array.isArray(q[k])) q[k] = V(...q[k]); if (q.path) q.path = q.path.map(v3); if (q.attach) { const r = R[q.attach === 'kaal' ? 'kaal' : 'veer']; q.attach = r.sword; q.bladeLen = r.bladeLen; } return q; };
 // attack names: [shot label, first frame, name]; on screen for about half a second as the attack starts
@@ -32,12 +32,12 @@ export default async (stage) => {
   const fill = new THREE.DirectionalLight('#ffe6d2', 1.35); scene.add(fill, fill.target);
   // contact shadows: dark soft pools under each foot and under the body, fading as they leave the ground
   const ct = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(255,255,255,.96)'); r.addColorStop(.62, 'rgba(255,255,255,.6)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-  const pool = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#0d0620', map: ct, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.renderOrder = 1; m.frustumCulled = false; scene.add(m); return m; };
+  const pool = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#0d0620', map: ct, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })); m.renderOrder = 1; m.frustumCulled = false; scene.add(m); return m; };
   const pools = { veer: [pool(), pool(), pool()], kaal: [pool(), pool(), pool()] };
   function contact(k, vis) {
     const f = R[k]; ['footL', 'footR', 'hips'].forEach((n, i) => {
       const m = pools[k][i], q = i < 2 ? f.at(n, 0, 0, .06) : f.at(n), y = vis ? A.groundY(q.x, q.z, q.y) : -60, h = q.y - y - (i < 2 ? .06 : 0), a = i < 2 ? .97 * clamp(1 - h / .35) : .72 * clamp(1.25 - h / 2.2);
-      m.visible = y > -50 && a > .02; if (!m.visible) return; m.position.set(q.x, y + .014, q.z); m.material.opacity = a; const e = 1 + h * (i < 2 ? 1.5 : .25);
+      m.visible = y > -50 && a > .02; if (!m.visible) return; m.position.set(q.x, y + .006, q.z); m.material.opacity = a; const e = 1 + h * (i < 2 ? 1.5 : .25);
       if (i < 2) { const d = f.at(n, 0, 0, 1).sub(f.at(n)); m.rotation.y = Math.atan2(d.x, d.z); m.scale.set(.34 * e, 1, .56 * e); } else m.scale.set(1.4 * e, 1, 1.2 * e);
     });
   }
@@ -63,11 +63,11 @@ export default async (stage) => {
     flash.intensity = 0; if (light) { flash.color.set(light.color); flash.position.copy(light.pos); flash.intensity = Math.min(1.1, light.power * .7); } else if (s.element && s.visV) { flash.color.set(COL[s.element]); flash.position.copy(R.veer.sword.localToWorld(V(0, 0, .55))); flash.intensity = s.elementAmt * .25; }
     { const eye = V(...c.pos), a = s.visV ? R.veer.at('head') : null, b = s.visK ? R.kaal.at('head') : null, look = V(...c.look), z = p => p.clone().applyMatrix4(cam.matrixWorldInverse).z * -1; cam.updateMatrixWorld(); const zs = [a, b].filter(Boolean).map(z).filter(q => q > .15).sort((x, y) => x - y); const near = zs.length ? (zs.length > 1 && zs[1] - zs[0] < 1.6 ? (zs[0] + zs[1]) / 2 : a && z(a) > .15 && Math.abs(z(a) - z(look)) < 1.5 * Math.abs((b ? z(b) : 99) - z(look)) + .3 ? z(a) : b ? z(b) : zs[0]) : eye.distanceTo(look); post.focus = Math.max(.2, near); }
     Object.assign(post, s.post);
-    post.lines = 0; if (post.impact) { post.impact = 0; if (!s.white) { post.flash = Math.max(post.flash, post.invert ? .28 : .12); post.flashColor = [1, .93, .86]; } } // film version: no speed lines or black-and-white panels, just the light of the hit
+    post.lines = 0; if (post.impact) { post.impact = 0; if (!s.white) { post.exposure *= post.invert ? 1.45 : 1.2; post.bloom *= 1.5; } } // film version: no speed lines or black-and-white panels, just the light of the hit
     if (tag) window.REPORT[tag] = s.visV || s.visK ? clipReport(s.visV ? R.veer : R.kaal, s.visV && s.visK ? R.kaal : null, groundY(s)) : [];
     return (g, w, h) => { titles(g, w, h, fr);
       if (s.infinity > .01 && s.white) return drawHud(g, w, h, { infinity: true, k: s.infinity, x: .5, y: .45, size: .2, label: '', t });
-      if (s.infinity > .5 || NOHUD.has(s.shot)) return; drawHud(g, w, h, { n: s.breath, k: s.breathPop, x: .5, y: .125, t });
+      if (s.infinity > .5 || NOHUD.has(s.shot)) return; drawHud(g, w, h, { n: s.breath, k: s.breathPop, x: s.shot === 25 ? .84 : .5, y: s.shot === 25 ? .62 : .125, t });
     };
   }
   return { frame: i => show(i), range: i => { const h = FIGHT.shots.find(q => i >= q.from && i < q.to); return [h.from, h.to]; }, view(v) { const sh = v.s === undefined ? null : FIGHT.shots[v.s], n = sh && sh.to - sh.from, fr = sh ? sh.from + (v.lf ?? Math.min(n - 1, Math.round(v.u * (n - 1)))) : v.f; v.label ??= sh ? `${v.s}.${fr - sh.from} ${sh.label}` : 'f' + fr; return show(fr, v.label); } };
