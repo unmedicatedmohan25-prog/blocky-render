@@ -36,6 +36,7 @@ const say = m => { console.log(m); fs.appendFileSync(`out/log-${part}.txt`, m + 
 try {
   if (job.frames) {
     const [a, b] = job.frames, n = Math.min(20, job.chunks || 20), mine = []; for (let i = a + part; i < b; i += n) if (!(job.skip && i >= job.skip[0] && i < job.skip[1])) mine.push(i); // interleaved = even load
+    if (job.list) { mine.length = 0; job.list.forEach((f, k) => { if (k % n === part) mine.push(f); }); } const t0 = Date.now();
     await Promise.all([0, 1].map(async w => {
       let B = await open();
       for (let k = w; k < mine.length; k += 2) {
@@ -45,6 +46,7 @@ try {
       }
       const l = await B.ev('LOG.join("\\n")'); if (l) say(l); B.close();
     }));
+    say(`part ${part}: ${mine.length} frames ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   } else {
     const s = job.sheets[part], B = await open(), t = Date.now();
     save(`out/${s.name}.jpg`, await B.ev(`API.sheet(${JSON.stringify(s)})`));

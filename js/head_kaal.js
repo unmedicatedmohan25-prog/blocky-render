@@ -1,6 +1,7 @@
 // Kaalsaans above the neck: the black stone mask (cracks, shatters) and the white mane.
 // HEAD SPACE: origin = head bone, +Z forward, metres. Everything here is a pure function of its arguments.
 import { THREE, V, toon, mesh, clamp, lerp, smooth, rng } from './core.js';
+import { hairMat, NOISE } from './head_veer.js';
 const mm = 1e-3;
 const extend = (m, key, uniforms, fn) => { const base = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { base(s, r); Object.assign(s.uniforms, uniforms); fn(s); }; m.customProgramCacheKey = () => 'toon1' + key; return m; };
 
@@ -129,34 +130,28 @@ const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.anisotropy = 
 function wander(r, x, y, a, len, step = .006) { const p = [[x, y]]; for (let d = 0; d < len; d += step) { a += (r() - .5) * 1.1; const s = step * (.6 + r() * .8); x += Math.cos(a) * s; y += Math.sin(a) * s; p.push([x, y]); } return p; }
 const path = (g, p) => { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(tx(x), ty(y)) : g.moveTo(tx(x), ty(y))); };
 function taper(g, p, w0, w1) { for (let i = 1; i < p.length; i++) { g.lineWidth = lerp(w0, w1, i / p.length); path(g, [p[i - 1], p[i]]); g.stroke(); } }
-function paintStone() {
-  const [c, g] = canvas(TW, TH), { cm, ch } = maskGeometry(), r = rng(5150), ex = EYE.x, ey = EYE.y;
-  g.fillStyle = '#4a4757'; g.fillRect(0, 0, TW, TH); g.lineCap = g.lineJoin = 'round';
-  // each plane of the carving has its own value: up-facing lighter, under planes darker
-  for (const t of cm.tris) { const n = t.n, v = clamp(.27 + n.y * .55 + n.z * .08, .03, .9); g.fillStyle = g.strokeStyle = `rgb(${Math.round(20 + v * 62)},${Math.round(18 + v * 58)},${Math.round(27 + v * 74)})`; g.lineWidth = 2; path(g, t.map(k => [cm.P[k].x, cm.P[k].y])); g.closePath(); g.fill(); g.stroke(); }
-  for (let i = 0; i < 150; i++) { const x = r() * TW, y = r() * TH, q = 8 + r() * 46; g.fillStyle = r() < .55 ? 'rgba(12,8,24,.10)' : 'rgba(150,145,180,.05)'; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k * 1.05 + r() * .6; g.lineTo(x + Math.cos(a) * q * (.5 + r()), y + Math.sin(a) * q * (.5 + r())); } g.fill(); }
-  // chisel strokes
-  for (const t of cm.tris) { const [p, q, s] = t.map(k => cm.P[k]), a = Math.atan2(t.n.y, t.n.x) + 1.57 + (r() - .5) * .5; for (let i = 0; i < 9; i++) { let u = r(), v = r(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const x = p.x + (q.x - p.x) * u + (s.x - p.x) * v, y = p.y + (q.y - p.y) * u + (s.y - p.y) * v, l = .002 + r() * .005; g.strokeStyle = r() < .6 ? 'rgba(8,5,16,.34)' : 'rgba(150,145,184,.13)'; g.lineWidth = 1 + r() * 1.6; path(g, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]]); g.stroke(); } }
-  // ridges worn pale, valleys dark
+function paintStone() { // R = height (carving, chips, pits, cracks), G = dust in the recesses / wear on the edges
+  const [c, g] = canvas(TW, TH), { cm, ch } = maskGeometry(), r = rng(5150), ex = EYE.x, ey = EYE.y; g.fillStyle = 'rgb(150,90,0)'; g.fillRect(0, 0, TW, TH); g.lineCap = g.lineJoin = 'round';
+  const dent = (draw, d, w = 1) => { g.save(); g.filter = 'blur(1.6px)'; g.strokeStyle = `rgba(${Math.round(150 - 150 * d)},30,0,.9)`; draw(w * 1.7, .6); g.filter = 'blur(.5px)'; g.strokeStyle = `rgba(${Math.round(110 - 110 * d)},15,0,.95)`; draw(w, 1); g.restore(); };
+  // chisel facets left by the carver
+  for (const t of cm.tris) { const [p, q, s] = t.map(k => cm.P[k]), a = Math.atan2(t.n.y, t.n.x) + 1.57 + (r() - .5) * .5; for (let i = 0; i < 16; i++) { let u = r(), v = r(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const x = p.x + (q.x - p.x) * u + (s.x - p.x) * v, y = p.y + (q.y - p.y) * u + (s.y - p.y) * v, l = .003 + r() * .009, k = r() < .5 ? 128 + r() * 14 : 156 + r() * 16; g.strokeStyle = `rgba(${Math.round(k)},90,0,.5)`; g.lineWidth = 3 + r() * 9; path(g, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]]); g.stroke(); } }
+  // edges knocked off in flakes: worn rims are lower and lighter
   const em = new Map(); for (const t of cm.tris) for (let i = 0; i < 3; i++) { const k = ekey(t[i], t[(i + 1) % 3]); (em.get(k) || em.set(k, []).get(k)).push([t, t[(i + 2) % 3], t[i], t[(i + 1) % 3]]); }
-  for (const e of em.values()) { if (e.length < 2) continue; const [t, , A, B] = e[0], a = cm.P[A], b = cm.P[B], sharp = smooth(.90, .66, t.n.dot(e[1][0].n)); if (sharp < .05) continue;
-    const up = cm.P[e[1][1]].clone().sub(a).dot(t.n) < 0, n = Math.max(6, Math.round(a.distanceTo(b) / .0022)), w0 = r() * 6; for (let i = 0; i < n; i++) { const w = up ? sharp * (1.2 + 4.2 * Math.max(0, Math.sin(w0 + i * .21 * (1 + w0 * .1))) + r() * 1.4) : 5 * sharp + r() * 2; const p = a.clone().lerp(b, i / n), q = a.clone().lerp(b, (i + 1.05) / n), j = () => (r() - .5) * .0005; g.lineWidth = w; g.strokeStyle = up ? `rgba(176,168,208,${.25 + .5 * sharp})` : 'rgba(6,4,14,.6)'; path(g, [[p.x + j(), p.y + j()], [q.x + j(), q.y + j()]]); g.stroke(); } }
-  g.strokeStyle = 'rgba(200,194,226,.55)'; for (const [a, b] of ch.rim) { if (r() < .35) continue; g.lineWidth = 3 + r() * 3; path(g, [[a.x, a.y], [b.x, b.y]]); g.stroke(); }
-  // weathering: pits with a lit lip, long blade scratches, pale mineral veins
-  for (let i = 0; i < 1100; i++) { const x = r() * TW, y = r() * TH, q = .8 + r() * r() * 5; g.fillStyle = 'rgba(190,184,216,.22)'; g.beginPath(); g.arc(x + q * .4, y + q * .5, q, 0, 7); g.fill(); g.fillStyle = 'rgba(5,3,12,.55)'; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); }
-  for (let i = 0; i < 46; i++) { const x = r() * TW, y = r() * TH, a = -.9 + (r() - .5) * .9, l = 40 + r() * 190; g.lineWidth = .8 + r() * 1.8; g.strokeStyle = 'rgba(6,4,14,.6)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); g.strokeStyle = 'rgba(196,190,222,.30)'; g.beginPath(); g.moveTo(x + 2, y + 2); g.lineTo(x + 2 + Math.cos(a) * l * .8, y + 2 + Math.sin(a) * l * .8); g.stroke(); }
-  // engraving: a broken clock dial centred on the living eye
-  const cut = draw => { g.save(); g.translate(1.6, 1.8); g.strokeStyle = 'rgba(178,172,206,.34)'; draw(); g.restore(); g.strokeStyle = 'rgba(7,4,16,.80)'; draw(); };
-  const arc = (rad, a0, a1, w) => cut(() => { g.lineWidth = w; g.beginPath(); g.arc(tx(ex), ty(ey), rad * PX, -a1, -a0); g.stroke(); });
-  arc(.052, 2.35, 5.6, 3); arc(.058, 2.5, 4.9, 2); arc(.082, 1.7, 2.75, 3); arc(.082, 3.85, 4.7, 3); arc(.118, 1.55, 2.3, 2.5); arc(.118, 3.78, 4.3, 2.5); arc(.126, 3.8, 4.2, 1.8);
-  for (let i = 0; i < 60; i++) { const a = i / 60 * 6.2832, long = i % 5 === 0; if (a < 1.75 || a > 4.65 || (a > 2.75 && a < 3.85)) continue; const r0 = .082, r1 = r0 + (long ? .013 : .006); cut(() => { g.lineWidth = long ? 4 : 2; path(g, [[ex + Math.cos(a) * r0, ey + Math.sin(a) * r0], [ex + Math.cos(a) * r1, ey + Math.sin(a) * r1]]); g.stroke(); }); }
+  const flake = (x, y, q, h, w) => { g.fillStyle = `rgba(${h},${w},0,.8)`; g.beginPath(); for (let k = 0; k < 7; k++) { const a = k * .9 + r() * .5, d = q * (.5 + r() * .7); g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } g.fill(); };
+  for (const e of em.values()) { if (e.length < 2) continue; const [t, , A, B] = e[0], a = cm.P[A], b = cm.P[B], sharp = smooth(.90, .66, t.n.dot(e[1][0].n)), up = cm.P[e[1][1]].clone().sub(a).dot(t.n) < 0; if (sharp < .05) continue; const n = Math.round(a.distanceTo(b) / .0035); for (let i = 0; i < n; i++) { if (r() > .30 + .4 * sharp) continue; const p = a.clone().lerp(b, r()); up ? flake(tx(p.x) + (r() - .5) * 8, ty(p.y) + (r() - .5) * 8, 4 + r() * 11 * sharp, Math.round(118 + r() * 22), 200) : flake(tx(p.x), ty(p.y), 4 + r() * 8, 140, 20); } }
+  for (const [a, b] of ch.rim) for (let i = 0; i < 3; i++) if (r() < .7) flake(tx(lerp(a.x, b.x, r())), ty(lerp(a.y, b.y, r())), 5 + r() * 12, Math.round(100 + r() * 35), 210);
+  for (let i = 0; i < 1500; i++) { const x = r() * TW, y = r() * TH, q = .8 + r() * r() * 5; g.fillStyle = `rgba(${Math.round(60 + r() * 50)},30,0,.75)`; g.beginPath(); g.ellipse(x, y, q, q * (.6 + r() * .4), r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 30; i++) { const x = r() * TW, y = r() * TH, a = -.9 + (r() - .5) * .9, l = 40 + r() * 190; g.lineWidth = .8 + r() * 1.6; g.strokeStyle = 'rgba(95,150,0,.7)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  // engraving: a broken clock dial centred on the living eye, half worn away
+  const arc = (rad, a0, a1, w) => { for (let a = a0; a < a1; a += .09) if (r() < .86) dent(z => { g.lineWidth = w * z; g.beginPath(); g.arc(tx(ex), ty(ey), rad * PX, -Math.min(a1, a + .1), -a); g.stroke(); }, .55 + r() * .3); };
+  arc(.052, 2.35, 5.6, 3); arc(.082, 1.7, 2.75, 3); arc(.082, 3.85, 4.7, 3); arc(.118, 1.55, 2.3, 2.5); arc(.118, 3.78, 4.3, 2.5);
+  for (let i = 0; i < 60; i++) { const a = i / 60 * 6.2832, long = i % 5 === 0; if (a < 1.75 || a > 4.65 || (a > 2.75 && a < 3.85) || r() < .15) continue; const r0 = .082, r1 = r0 + (long ? .013 : .006); dent(z => { g.lineWidth = (long ? 3.6 : 2) * z; path(g, [[ex + Math.cos(a) * r0, ey + Math.sin(a) * r0], [ex + Math.cos(a) * r1, ey + Math.sin(a) * r1]]); g.stroke(); }, .7); }
   // the shut eye: a deep closing cut, three gouges across it, and a worn channel running down the cheek
-  g.strokeStyle = '#06030d'; taper(g, [[-.014, .1035], [-.034, .1035], [-.060, .1005], [-.080, .110]], 15, 10); cut(() => { taper(g, [[-.018, .114], [-.036, .1165], [-.058, .1125], [-.076, .117]], 5, 3); taper(g, [[-.020, .097], [-.036, .0945], [-.056, .0915], [-.070, .097]], 4, 2); });
-  for (const [x, l] of [[-.027, .023], [-.045, .032], [-.063, .025]]) { const p = [[x + .004, .103 + l], [x + .001, .104], [x - .003, .103 - l]]; g.strokeStyle = 'rgba(190,184,216,.5)'; g.save(); g.translate(3, 1); taper(g, [p[2], p[1], p[0]], 10, 4); g.restore(); g.strokeStyle = '#040209'; taper(g, [p[2], p[1], p[0]], 5, 14); }
-  cut(() => taper(g, [[-.047, .078], [-.050, .055], [-.046, .030], [-.048, .008]], 5, 1.5));
-  // old hairline cracks
-  for (const [x, y, a, l] of [[-.043, .25, -1.7, .07], [-.075, .17, -.4, .045], [.10, .10, 3.6, .05], [-.03, -.012, 1.2, .05], [.07, .30, -2.0, .06], [0, .22, -1.4, .05], [-.085, .06, .2, .04], [.075, .02, 2.4, .04]]) { const p = wander(r, x, y, a, l); g.strokeStyle = 'rgba(180,174,208,.22)'; g.save(); g.translate(1.5, 1.5); taper(g, p, 3, 1); g.restore(); g.strokeStyle = 'rgba(5,3,12,.9)'; taper(g, p, 3.4, 1); if (r() < .8) { const q = p[Math.floor(p.length / 2)]; taper(g, wander(r, q[0], q[1], a + (r() < .5 ? 1 : -1), l * .4), 2.2, .8); } }
-  return tex(c, true);
+  dent(z => taper(g, [[-.014, .1035], [-.034, .1035], [-.060, .1005], [-.080, .110]], 13 * z, 9 * z), 1); dent(z => taper(g, [[-.018, .114], [-.036, .1165], [-.058, .1125], [-.076, .117]], 5 * z, 3 * z), .6); dent(z => taper(g, [[-.020, .097], [-.036, .0945], [-.056, .0915], [-.070, .097]], 4 * z, 2 * z), .6);
+  for (const [x, l] of [[-.027, .023], [-.045, .032], [-.063, .025]]) dent(z => taper(g, [[x - .003, .103 - l], [x + .001, .104], [x + .004, .103 + l]], 5 * z, 13 * z), .95);
+  dent(z => taper(g, [[-.047, .078], [-.050, .055], [-.046, .030], [-.048, .008]], 5 * z, 1.5 * z), .6);
+  for (const [x, y, a, l] of [[-.043, .25, -1.7, .07], [-.075, .17, -.4, .045], [.10, .10, 3.6, .05], [-.03, -.012, 1.2, .05], [.07, .30, -2.0, .06], [0, .22, -1.4, .05], [-.085, .06, .2, .04], [.075, .02, 2.4, .04]]) { const p = wander(r, x, y, a, l), q = p[Math.floor(p.length / 2)], p2 = wander(r, q[0], q[1], a + (r() < .5 ? 1 : -1), l * .4); dent(z => { taper(g, p, 3.4 * z, 1 * z); taper(g, p2, 2.2 * z, .8 * z); }, .95); }
+  return tex(c);
 }
 // R = closeness to the crack centre line, G = 1 - arrival time (opens first at the eye)
 function paintCracks() {
@@ -186,17 +181,21 @@ export function buildMask() {
   const { whole, pieces, cm } = maskGeometry(), root = new THREE.Group(); root.name = 'kaalMask';
   const [dc, dg] = canvas(DW, DH), digits = tex(dc); digits.generateMipmaps = false; digits.minFilter = THREE.LinearFilter;
   const u = { uCr: { value: paintCracks() }, uDg: { value: digits }, uCrack: { value: 0 }, uHeat: { value: 0 }, uEye: { value: 1 }, uTm: { value: 0 } };
-  const mat = extend(toon({ color: '#ffffff', shade: '#8a7fd0', rim: .9, map: paintStone() }), 'kmask', u, s => {
-    s.vertexShader = s.vertexShader.replace('void main() {', 'attribute float wall,tone; varying float vW,vTn;\nvoid main() { vW=wall; vTn=tone;');
-    s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform sampler2D uCr,uDg; uniform float uCrack,uHeat,uEye,uTm; varying float vW,vTn;\nvoid main() {')
+  const mat = extend(toon({ color: '#ffffff', shade: '#f4ece4', rim: .35, rough: .6, map: paintStone() }), 'kmask', u, s => {
+    s.vertexShader = s.vertexShader.replace('void main() {', 'attribute float wall,tone; varying float vW,vTn; varying vec3 vH; varying mat3 vNM;\nvoid main() { vW=wall; vTn=tone; vH=position*1000.; vNM=normalMatrix;');
+    s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform sampler2D uCr,uDg; uniform float uCrack,uHeat,uEye,uTm; varying float vW,vTn; varying vec3 vH; varying mat3 vNM; vec3 gN; float gR;\n' + NOISE + 'float rk(vec3 p,float f){ float a=abs(n3(p*.16)-.5), b=n3(p*.55), c=n3(p*1.7+3.); return (b-.5)*.9+smoothstep(.10,.0,a)*-.5+f*((c-.5)*.35-.25*smoothstep(.62,.8,n3(p*2.6))); }\nvoid main() {')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = gR;').replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 q = vNM * gN; normal = normalize(normal - (q - normal * dot(q, normal))); }')
       .replace('#include <map_fragment>', `#include <map_fragment>
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.030,.026,.042), 1.-smoothstep(.7,.95,vTn)); if(vW>.5) diffuseColor.rgb=vec3(.075,.062,.10);`)
+        { vec3 st=diffuseColor.rgb; float fr=step(.9,vTn), fw=length(fwidth(vH)), fd=1.-smoothstep(.5,2.2,fw), fm=1.-smoothstep(2.,7.,fw); vec2 e=vec2(1.6/${TW}.,1.6/${TH}.); float h0=st.r; // painted height, slope per mm
+          vec2 g=vec2(texture2D(map,vMapUv+vec2(e.x,0.)).r-h0,texture2D(map,vMapUv+vec2(0.,e.y)).r-h0)/vec2(e.x*${UV.w}*1000.,e.y*${UV.h}*1000.)*2.4*fr; float r0=rk(vH,fd); vec3 gr=vec3(rk(vH+vec3(.5,0.,0.),fd)-r0,rk(vH+vec3(0.,.5,0.),fd)-r0,rk(vH+vec3(0.,0.,.5),fd)-r0)/.5; gN=vec3(clamp(g,-1.6,1.6),0.)*max(fm,.35)+gr*.62*fm;
+          float big=n3(vH*.045+3.), md=n3(vH*.22), fi=n3(vH*1.3), wear=smoothstep(.62,.80,st.g)*fr, dust=(1.-smoothstep(.10,.30,st.g))*fr; vec3 k=mix(vec3(.030,.028,.029),vec3(.066,.060,.057),big*.7+md*.45); k*=.72+.55*fi; k=mix(k,vec3(.135,.122,.110),wear*(.35+.5*md)); k=mix(k,vec3(.095,.072,.055),dust*.35*md); k*=mix(1.,.30,smoothstep(.50,.12,h0)*fr);
+          float vein=smoothstep(.030,.0,abs(n3(vH*vec3(.05,.035,.05)+9.)-.5)); k=mix(k,vec3(.16,.13,.12),vein*.35*md); k=mix(k*.55,k,smoothstep(.5,.95,vTn)); if(vW>.5) k=vec3(.055,.050,.050)*(.6+.8*fi); diffuseColor.rgb=k; gR=clamp(.44+.30*fi+.18*md-.12*wear+.25*dust,.25,1.); }`)
       .replace('#include <emissivemap_fragment>', `
         { vec4 cr=texture2D(uCr,vMapUv); float front=step(.9,vTn); float age=uCrack*1.12-(1.-cr.g); float open=smoothstep(0.,.05,age)*step(.02,cr.g)*front; float w=mix(.10,.44,clamp(age*1.5,0.,1.));
           float core=smoothstep(1.-w,1.-w+.07,cr.r)*open, heart=smoothstep(1.-w*.45,1.-w*.45+.08,cr.r)*open, burn=smoothstep(1.-w-.42,1.-w,cr.r)*open; float fl=.88+.12*sin(uTm*9.+vMapUv.y*35.);
           diffuseColor.rgb*=(1.-.75*burn*(1.-core))*(1.-core); totalEmissiveRadiance+=vec3(.25,.012,.01)*burn*(1.-core)+mix(vec3(1.9,.07,.03),vec3(3.0,.72,.22),heart)*core*fl+vW*vec3(1.7,.10,.035)*uHeat;
-          float d=texture2D(uDg,vMapUv).r*front*(1.-burn); totalEmissiveRadiance+=vec3(.20,.62,.85)*d;
-          float e=length((vMapUv*vec2(${UV.w},${UV.h})+vec2(${UV.x},${UV.y}))-vec2(${EYE.x},${EYE.y})); totalEmissiveRadiance+=vec3(1.,.05,.03)*front*uEye*(.24*smoothstep(.050,.020,e)+.07*smoothstep(.085,.03,e)); }`);
+          float d=texture2D(uDg,vMapUv).r*front*(1.-burn); totalEmissiveRadiance+=vec3(.42,.075,.035)*d*.55;
+          float e=length((vMapUv*vec2(${UV.w},${UV.h})+vec2(${UV.x},${UV.y}))-vec2(${EYE.x},${EYE.y})); totalEmissiveRadiance+=vec3(1.,.05,.03)*front*uEye*(.10*smoothstep(.046,.020,e)+.022*smoothstep(.085,.03,e)); }`);
   });
   const intact = mesh(whole, mat, 4, root), flying = new THREE.Group(); root.add(flying);
   const pm = pieces.map(p => { const m = mesh(p.g, mat, p.big ? 4 : 2.5, flying); m.matrixAutoUpdate = false; m.userData.p = p; return m; }), holder = pm.find(m => m.userData.p.k === 'B');
@@ -270,30 +269,32 @@ export function buildKaalHair() {
   const VL = RINGS * SIDES + 1, nv = locks.length * VL, P = new Float32Array(nv * 3), Nn = new Float32Array(nv * 3), Tn = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), sd = new Float32Array(nv), idx = [];
   locks.forEach((l, q) => { const b = q * VL, e = b + VL - 1; for (let i = 0; i < RINGS; i++) for (let s = 0; s < SIDES; s++) { const v = b + i * SIDES + s, n = b + i * SIDES + (s + 1) % SIDES; uv[v * 2] = s / SIDES; uv[v * 2 + 1] = i / (RINGS - 1); if (i < RINGS - 1) idx.push(v, v + SIDES, n, n, v + SIDES, n + SIDES); else idx.push(v, e, n); } for (let s = 1; s < SIDES - 1; s++) idx.push(b, b + s, b + s + 1); uv[e * 2 + 1] = 1; sd.fill(l.seed, b, b + VL); });
   const g = new THREE.BufferGeometry(), A = (n, a, k) => { const x = new THREE.BufferAttribute(a, k); g.setAttribute(n, x); return x; }, aP = A('position', P, 3), aN = A('normal', Nn, 3), aT = A('tang', Tn, 3); g.setAttribute('onormal', aN); A('uv', uv, 2); A('seed', sd, 1); g.setIndex(idx);
-  const mat = extend(toon({ color: '#babccd', rim: .4 }), 'khair', {}, s => {
-    s.vertexShader = s.vertexShader.replace('void main() {', 'attribute vec3 tang; attribute float seed; varying vec3 vT; varying vec2 vU; varying float vS;\nvoid main() { vT=normalMatrix*tang; vU=uv; vS=seed;');
-    s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec3 vT; varying vec2 vU; varying float vS;\nvoid main() {')
-      .replace('#include <map_fragment>', `{ float a=abs(vU.x-.5)*2.; float l1=abs(a-.30-.25*vS-.10*sin(vU.y*5.+vS*20.)), l2=abs(a-.72+.18*vS+.06*sin(vU.y*7.+vS*9.)); float ww=.045*(1.-vU.y*.6);
-          float ln=max(1.-smoothstep(ww*.5,ww,l1), (1.-smoothstep(ww*.35,ww*.8,l2))*step(.35,fract(vS*7.))); ln*=smoothstep(.06,.2,vU.y)*(1.-smoothstep(.82,.95,vU.y)); diffuseColor.rgb*=mix(vec3(1.),vec3(.50,.50,.66),ln*.8);
-          diffuseColor.rgb*=mix(vec3(.62,.60,.76),vec3(1.),smoothstep(0.,.22,vU.y)); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.66,.80),smoothstep(.72,1.,vU.y)); }`)
-      .replace('#include <opaque_fragment>', `{ vec3 Ld=directionalLights[0].direction, H=normalize(Ld+normalize(vViewPosition)); float zz=abs(fract(vU.x*4.+vS)-.5)*.34; float th=dot(normalize(vT+normal*(zz-.12)),H); outgoingLight+=vec3(.30,.31,.38)*smoothstep(.9875,.990,sqrt(max(0.,1.-th*th)))*smoothstep(.30,.36,dot(normal,Ld))*smoothstep(.16,.24,vU.y); }
-        #include <opaque_fragment>`);
-  });
-  const pale = m => { m.userData.uShade.value.setRGB(2.3, 2.3, .95); return m; }; // cancels the violet sky light: shadowed white hair stays silver, not blue
-  const m = mesh(g, pale(mat), 3.6, root);
+  const m = mesh(g, toon({ color: '#3a3634', rough: .95, rim: 0 }), 0, root); // dark heart of each lock; the fibres below are what is seen
+  // fibres: each lock is a loose bundle that gathers into several uneven points
+  const FM = 12, sr = rng(808), FS = locks.map(l => { const n = Math.round({ back: 210, crown: 190, side: 170, line: 130, tuft: 80, frame: 95 }[l.kind]), sub = Array.from({ length: Math.max(4, Math.round(l.w * 1000 / 5)) }, () => { const a = sr() * 6.283, q = Math.sqrt(sr()) * .95; return [Math.cos(a) * q, Math.sin(a) * q * .85, .74 + .26 * sr(), sr() * 6.28]; });
+    return Array.from({ length: n }, () => { const a = sr() * 6.283, q = Math.sqrt(sr()), u = Math.cos(a) * q, w = Math.sin(a) * q; let c = 0, bd = 9; sub.forEach((s, j) => { const d = Math.hypot(s[0] - u, (s[1] - w) * .7) + sr() * .25; if (d < bd) { bd = d; c = j; } }); const fly = sr() < .07; return { u, w, su: sub[c][0], sw: sub[c][1], len: Math.min(1, sub[c][2] * (.80 + .22 * sr())), ph: sub[c][3], q: sr() * 6.28, fly, r: sr(), g: sr(), wd: (fly ? .00020 : .00042) * (.7 + .6 * sr()) }; }); });
+  const nf = FS.reduce((a, b) => a + b.length, 0), FV = nf * (FM + 1) * 2, fP = new Float32Array(FV * 3), fN = new Float32Array(FV * 3), fT = new Float32Array(FV * 3), fC = new Float32Array(FV * 3), fD = new Float32Array(FV * 4), fI = [];
+  { let v = 0; const lo = new THREE.Color('#6f6963'), hi = new THREE.Color('#c6c0b8'); FS.forEach((F, q) => { for (const f of F) for (let j = 0; j <= FM; j++) for (let e = 0; e < 2; e++, v++) { const k = lerp(0, 1, f.g), t = j / FM; fC.set([lerp(lo.r, hi.r, k), lerp(lo.g, hi.g, k), lerp(lo.b, hi.b, k)], v * 3); fD.set([t, f.r, 0, lerp(.34, 1, smooth(-.8, .6, f.w)) * lerp(.5, 1, smooth(0, .25, t)) * lerp(.72, 1, locks[q].layer / 2 + (locks[q].kind === 'back' ? 0 : .5))], v * 4); if (j && !e) fI.push(v - 2, v - 1, v, v, v - 1, v + 1); } }); }
+  const fg = new THREE.BufferGeometry(), FA = (n, a, k) => { const x = new THREE.BufferAttribute(a, k); fg.setAttribute(n, x); return x; }, afP = FA('position', fP, 3), afN = FA('normal', fN, 3), afT = FA('tang', fT, 3); FA('color', fC, 3); FA('hd', fD, 4); fg.setIndex(fI);
+  const fibres = new THREE.Mesh(fg, hairMat({ spec: .13, second: .14, warm: [1, .9, .8], rim: .2, back: .25 })); fibres.castShadow = fibres.receiveShadow = true; fibres.frustumCulled = false; root.add(fibres);
   // scalp shell: dips under the skin at the hairline
   const cg = new THREE.SphereGeometry(1, 40, 28), cp = cg.attributes.position; for (let i = 0; i < cp.count; i++) { const x = cp.getX(i), y = cp.getY(i), z = cp.getZ(i), line = z > 0 ? lerp(.22, .66, smooth(0, .75, z)) : lerp(.22, -.62, smooth(0, .6, -z)), f = lerp(.90, 1.075, smooth(line - .02, line + .10, y)); cp.setXYZ(i, x * .080 * f, .118 + y * .118 * f, z * .098 * f); } cg.computeVertexNormals();
-  mesh(cg, pale(toon({ color: '#8f8ea6', rim: .3 })), 0, root);
+  mesh(cg, extend(toon({ color: '#8a847d', rim: .1, rough: .8 }), 'kscalp', {}, s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vH;\nvoid main() {').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position * 1000.;'); s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec3 vH;\n' + NOISE + '\nvoid main() {').replace('#include <color_fragment>', '#include <color_fragment>\n{ float u = vH.x * 1.1 + sin(vH.z * .05) * 4., k = n3(vec3(u, vH.z * .03, vH.y * .02)); diffuseColor.rgb *= mix(.75, .25 + 1.1 * k, clamp(1.6 - fwidth(u) * 1.2, 0., 1.)); }'); }), 0, root);
 
   // per-frame bend: every lock is walked root to tip with fixed segment lengths, so it never stretches
   const q1 = new THREE.Quaternion(), q2 = q1.clone(), rel = q1.clone(), inv = q1.clone(), c2 = q1.clone(), tq = q1.clone(), [vc, gc, p, d, dh, T, Tp, W, Nr, h] = Array.from({ length: 10 }, () => V());
+  const FR = Array.from({ length: RINGS }, () => ({ p: V(), W: V(), N: V(), T: V(), hw: 0, hh: 0 })), sideV = V(); let fv = 0;
+  function weave(q) { // lay this lock's fibres along the rings just computed
+    for (const f of FS[q]) { const b = fv; for (let j = 0; j <= FM; j++) { const t = j / FM, x = t * f.len * (RINGS - 1), i = Math.min(RINGS - 2, Math.floor(x)), k = x - i, A = FR[i], B = FR[i + 1], g = smooth(.2, 1, t) * (f.fly ? .4 : .88), wb = (f.fly ? .006 : .0012) * t, tp = 1 + .9 * t * t, u = (lerp(f.u, f.su, g) * lerp(A.hw, B.hw, k)) * tp * .92 + Math.sin(t * 8 + f.q) * wb + Math.sin(t * 5 + f.ph) * .0035 * t, w = (lerp(f.w, f.sw, g) * lerp(A.hh, B.hh, k)) * .95 + Math.cos(t * 7 + f.q * 2) * wb * .6;
+        const wx = lerp(A.W.x, B.W.x, k), wy = lerp(A.W.y, B.W.y, k), wz = lerp(A.W.z, B.W.z, k), nx = lerp(A.N.x, B.N.x, k), ny = lerp(A.N.y, B.N.y, k), nz = lerp(A.N.z, B.N.z, k), px = lerp(A.p.x, B.p.x, k) + wx * u + nx * w, py = lerp(A.p.y, B.p.y, k) + wy * u + ny * w, pz = lerp(A.p.z, B.p.z, k) + wz * u + nz * w, hw = f.wd * (1 - .8 * t * t), nu = f.u * .55, l = 1 / Math.hypot(nx * .9 + wx * nu, ny * .9 + wy * nu, nz * .9 + wz * nu);
+        for (let e = -1; e < 2; e += 2, fv++) { fP[fv * 3] = px + wx * hw * e; fP[fv * 3 + 1] = py + wy * hw * e; fP[fv * 3 + 2] = pz + wz * hw * e; fN[fv * 3] = (nx * .9 + wx * nu) * l; fN[fv * 3 + 1] = (ny * .9 + wy * nu) * l; fN[fv * 3 + 2] = (nz * .9 + wz * nu) * l; fT[fv * 3] = lerp(A.T.x, B.T.x, k); fT[fv * 3 + 1] = lerp(A.T.y, B.T.y, k); fT[fv * 3 + 2] = lerp(A.T.z, B.T.z, k); } } } }
   function update(t = 0, vel) {
-    let chest = root.parent; while (chest && chest.name !== 'chest') chest = chest.parent;
+    fv = 0; let chest = root.parent; while (chest && chest.name !== 'chest') chest = chest.parent;
     root.updateWorldMatrix(true, false); root.getWorldQuaternion(q1); if (chest) chest.getWorldQuaternion(q2); else q2.copy(q1); // the mane hangs from the head but rests in the chest's frame
     rel.copy(q1).invert().multiply(q2); inv.copy(rel).invert(); c2.copy(q2).invert();
     vc.set(0, 0, 0); if (vel) vc.copy(vel).applyQuaternion(c2); const sp = vc.length(); if (sp > 1e-5) vc.multiplyScalar(-2.4 * Math.tanh((sp / 9) ** 1.3) / sp); if (vc.z > 0) vc.z *= .12; vc.y *= vc.y < 0 ? .5 : .55; if (vc.y > 0) vc.z -= vc.y * .5;
     gc.set(0, -1, 0).applyQuaternion(c2).add(h.set(0, 1, 0)).multiplyScalar(.7); if (gc.z > 0) gc.z *= .15; const calm = .05 + .10 * Math.min(1, sp / 8);
-    let v = 0;
+    let v = 0, lq = 0;
     for (const l of locks) {
       p.copy(l.root).applyQuaternion(inv); W.copy(l.W0).applyQuaternion(inv); Tp.copy(l.seg[0]).applyQuaternion(inv).normalize(); const free = l.kind !== 'tuft' && l.kind !== 'frame' && l.kind !== 'line', line = l.kind === 'line';
       for (let i = 0; i < RINGS; i++) {
@@ -310,15 +311,16 @@ export function buildKaalHair() {
           if (free) { const e = Math.abs(W.z) * hw + Math.abs(Nr.z) * hh, ye = p.y - Math.abs(W.y) * hw - Math.abs(Nr.y) * hh, lim = lerp(BACK.z, .02, smooth(BACK.y + .05, .17, ye)) - e - l.layer * .012 * smooth(.3, .6, k); if (p.z > lim) p.z = lim; }
           else { const lo = -.088 + Math.abs(W.y) * hw + hh; if (p.y < lo) p.y = lo; }
         }
+        { const R = FR[i]; R.p.copy(p).applyQuaternion(rel); R.W.copy(W).applyQuaternion(rel); R.N.copy(Nr).applyQuaternion(rel); R.T.copy(T).applyQuaternion(rel); R.hw = hw; R.hh = hh; } const ck = .62 * smooth(0, .12, k) * smooth(1, .6, k) + .01;
         for (let q = 0; q < SIDES; q++, v++) { // lens section with a ridge down the outer face
-          const an = q / SIDES * 6.2832, cx = Math.cos(an), sy = Math.sin(an); h.copy(p).addScaledVector(W, cx * hw).addScaledVector(Nr, sy * hh * (q === 2 ? 1.25 : 1)).applyQuaternion(rel).toArray(P, v * 3);
+          const an = q / SIDES * 6.2832, cx = Math.cos(an), sy = Math.sin(an); h.copy(p).addScaledVector(W, cx * hw * ck).addScaledVector(Nr, sy * hh * ck).applyQuaternion(rel).toArray(P, v * 3);
           d.set(0, 0, 0).addScaledVector(W, cx * hh).addScaledVector(Nr, sy * hw).addScaledVector(T, (hw + hh) * .12 * k).normalize().applyQuaternion(rel).toArray(Nn, v * 3); d.copy(T).applyQuaternion(rel).toArray(Tn, v * 3);
         }
         if (i < RINGS - 1) p.addScaledVector(T, s.length());
       }
-      h.copy(p).addScaledVector(T, .003).applyQuaternion(rel).toArray(P, v * 3); d.copy(T).applyQuaternion(rel); d.toArray(Nn, v * 3); d.toArray(Tn, v * 3); v++;
+      h.copy(p).addScaledVector(T, .003).applyQuaternion(rel).toArray(P, v * 3); d.copy(T).applyQuaternion(rel); d.toArray(Nn, v * 3); d.toArray(Tn, v * 3); v++; weave(lq++);
     }
-    aP.needsUpdate = aN.needsUpdate = aT.needsUpdate = true;
+    afP.needsUpdate = afN.needsUpdate = afT.needsUpdate = true; aP.needsUpdate = aN.needsUpdate = aT.needsUpdate = true;
   }
   update(0); return { root, update, locks: m };
 }
