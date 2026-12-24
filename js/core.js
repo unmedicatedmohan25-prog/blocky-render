@@ -70,11 +70,10 @@ function inkMat(px, color) {
 // call after the mesh is final (and bound, if skinned). px = width at 1920 px height.
 export const INK = false; // realistic look: no drawn outlines
 export function outline(mesh, px = 5, color = '#0b0714') {
-  if (!INK) { mesh.frustumCulled = false; return mesh; }
   smoothNormals(mesh.geometry); let o;
   if (mesh.isSkinnedMesh) { o = new THREE.SkinnedMesh(mesh.geometry, inkMat(px, color)); o.bindMode = mesh.bindMode; o.bind(mesh.skeleton, mesh.bindMatrix); }
   else o = new THREE.Mesh(mesh.geometry, inkMat(px, color));
-  o.frustumCulled = mesh.frustumCulled = false; o.userData.ink = true; o.castShadow = false; mesh.add(o); return mesh;
+  o.frustumCulled = mesh.frustumCulled = false; o.userData.ink = true; if (!INK) o.layers.disableAll(); o.castShadow = false; mesh.add(o); return mesh;
 }
 export function mesh(geo, mat, ink = 5, parent) { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; if (ink) outline(m, ink); if (parent) parent.add(m); return m; }
 
