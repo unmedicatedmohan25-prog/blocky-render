@@ -61,18 +61,18 @@ function irisTexture(o) {
   });
 }
 
-const MOUTH = { closed: { hw: 15.5, u: 0, l: 0, c: -1.2, p: .5, j: 0, teeth: 0 }, smile: { hw: 18, u: 0, l: 0, c: 4, p: .5, j: 0, teeth: 0 }, grit: { hw: 23, u: 4.6, l: 5.6, c: -2.4, p: .26, j: .28, teeth: 1 }, open: { hw: 22, u: 7.5, l: 13.5, c: -1.5, p: .4, j: 1, teeth: 0 } };
+const MOUTH = { closed: { hw: 15.5, u: 0, l: 0, c: -1.2, p: .5, j: 0, teeth: 0 }, smile: { hw: 18, u: 0, l: 0, c: 4, p: .5, j: 0, teeth: 0 }, grit: { hw: 23, u: 4.6, l: 5.6, c: -2.4, p: .26, j: .28, teeth: 1 }, open: { hw: 22.5, u: 8, l: 14, c: -3, p: .3, j: 1, teeth: 0 } };
 
 function buildFace(o) {
   const S = makeSkull(o.old), root = new THREE.Group(), skin = col(o.skin), deep = col(o.deep), paint = col(o.paint), blush = col(o.blush), line = col(o.line);
   // painted skin tone, the same function for the skull and the lids / lips so no seam can show
   const tone = (x, y, z) => { const a = Math.abs(x); let c = mixc(skin, blush, z > 20 ? .42 * clamp(G(a - 45, 17) * G(y - 73, 9) + .7 * G(a, 9) * G(y - 70, 8)) : 0); if (o.old) { c = mixc(c, mul(skin, [.62, .6, .68]), z > 0 ? .55 * smooth(60, 44, y + a * .12) * (1 - G(a, 12) * G(y - 37, 7)) : 0); c = mixc(c, mul(skin, [.68, .5, .6]), z > 20 ? .6 * G(a - 36, 18) * G(y - 82, 7) : 0); } return c; };
-  const skinMat = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: .8 }), dec = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: 0 });
+  const skinMat = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: .5 }), dec = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: 0 });
   // ----- skull -----
   const eyeC = [37.5, 103.5], eyeR = [29.5, 31], mC = [0, 37.5], mR = [35, 20.5];
   const inHole = (x, y, z) => z > 20 && (((Math.abs(x) - eyeC[0]) / eyeR[0]) ** 2 + ((y - eyeC[1]) / eyeR[1]) ** 2 < .8 || ((x - mC[0]) / mR[0]) ** 2 + ((y - mC[1]) / mR[1]) ** 2 < .8);
   const H = new Buf(), on = [], NT = 100, NY = 76, R = [], hole = [];
-  for (let j = 0; j <= NY; j++) { const u = j / NY, y = clamp(-1 + 227 * lerp(u, (1 - Math.cos(PI * u)) / 2, .55), -.98, 225.98), r = [];
+  for (let j = 0; j <= NY; j++) { const u = j / NY, y = clamp(-1 + 227 * lerp(u, (1 - Math.cos(PI * u)) / 2, .55), -.99999, 225.99), r = [];
     for (let i = 0; i <= NT; i++) { const q = i / NT * 2 - 1, th = PI * Math.sign(q) * Math.pow(Math.abs(q), 1.25), p = S.at(th, y); r.push(H.v(p, S.nor(th, y), tone(...p))); on.push(...S.geoN(th, y, 1)); hole.push(inHole(...p)); } R.push(r); }
   for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const a = R[j][i], b = R[j][i + 1], c = R[j + 1][i + 1], d = R[j + 1][i]; if (hole[a] && hole[b] && hole[c] && hole[d]) continue; H.i.push(a, b, c, a, c, d); }
   const nSkull = H.p.length / 3, neck = [];
@@ -128,7 +128,7 @@ function buildFace(o) {
       const cut = s > 0 ? [18, 20] : null; if (cut) { ribbon(D, bp.slice(0, cut[0] + 1), t => bw(t * cut[0] / 34), o.brow, .5, .9); ribbon(D, bp.slice(cut[1]), t => bw((cut[1] + t * (34 - cut[1])) / 34), o.brow, .5, .9); } else ribbon(D, bp, bw, o.brow, .5, .9);
       if (ang > .25) ribbon(D, path([[s * 5, 125], [s * 6, 130], [s * 4.6, 136]], 10), t => .75 * ang * sp(t, .7), deep);
       ribbon(D, path([[s * 2.8, 61.6], [s * 5.4, 62.4], [s * 7.4, 61.8]], 10), t => .7 * sp(t, .6), mixc(deep, line, .5)); // nostril
-      if (m.teeth * ang > .3 || o.old) ribbon(D, path([[s * 13, 65], [s * 21, 54], [s * (24.5 + m.j * 3), 40]], 16), t => (o.old ? .75 : .5) * sp(t, .6), deep);
+      if ((m.teeth + m.j) * ang > .3 || o.old) ribbon(D, path([[s * 13, 65], [s * 21, 54], [s * (24.5 + m.j * 3), 40]], 16), t => (o.old ? .75 : .5) * sp(t, .6), deep);
       if (o.old) {
         ribbon(D, path([[s * 18, 86], [s * 32, 77.5], [s * 48, 80], [s * 57, 87]], 18), t => .8 * sp(t, .6), deep); ribbon(D, path([[s * 23, 78.5], [s * 35, 72.5], [s * 47, 75]], 14), t => .55 * sp(t, .6), deep);
         for (const [y0, y1] of [[106, 112], [101, 101], [96, 91]]) ribbon(D, path([[s * 62, y0], [s * 66.5, (y0 + y1) / 2], [s * 70, y1]], 8), t => .6 * sp(t, .6), deep);
@@ -136,20 +136,20 @@ function buildFace(o) {
         ribbon(D, path([[s * 4.2, 121], [s * 5, 128], [s * 3.6, 136]], 10), t => .7 * sp(t, .6), deep);
       }
       // ----- tears: a pool on the lower lid, then beads running down the cheek -----
-      if (e.tears > .02) { const k = e.tears, tc = [.42, .66, .9], hi = [.95, 1.12, 1.25];
+      if (e.tears > .02) { const k = e.tears, tc = [.6, .76, .95], hi = [1.05, 1.15, 1.25];
         ribbon(T, Array.from({ length: 21 }, (_, i) => { const t = lerp(.1, .92, i / 20); return [s * X(t), low(t) + .7]; }), t => 1.6 * Math.min(1, k * 2) * sp(t, .5), hi, .5, .7);
-        for (const [x0, x1, y1, w, d] of [[33, 41, 24, 3.3, 0], [50, 56, 46, 2.3, .25], [21, 24, 58, 1.8, .45]]) { const q = clamp((k - d) / (1 - d)); if (q <= 0) continue; const yt = low((x0 - a[0]) / (b[0] - a[0])), ye = lerp(yt, y1, q); ribbon(T, Array.from({ length: 27 }, (_, i) => { const u = i / 26, y = lerp(yt, ye, u), v = (yt - y) / (yt - y1); return [s * (lerp(x0, x1, v) + Math.sin(v * 5) * .8), y]; }), t => w * (t < .85 ? lerp(.5, .8, t) : lerp(.8, 1.35, sp((t - .85) / .15, .6)) * Math.sqrt(Math.max(0, 1 - Math.max(0, t - .93) / .07))), t => mixc(tc, hi, t > .82 ? .9 : .15), .45, .9); }
+        for (const [x0, x1, y1, w, d] of [[33, 41, 24, 3.3, 0], [50, 56, 46, 2.3, .25], [21, 24, 58, 1.8, .45]]) { const q = clamp((k - d) / (1 - d)); if (q <= 0) continue; const yt = low((x0 - a[0]) / (b[0] - a[0])), ye = lerp(yt, y1, q); const rb = Math.min(w * 1.2, (yt - ye) * .45), n = 34, ys = Array.from({ length: n + 1 }, (_, i) => lerp(yt, ye, 1 - Math.pow(1 - i / n, 1.9))); ribbon(T, ys.map(y => { const v = (yt - y) / (yt - y1); return [s * (lerp(x0, x1, v) + Math.sin(v * 5) * .8), y]; }), t => { const d = ys[Math.round(t * n)] - ye; return d < rb ? Math.sqrt(Math.max(0, rb * rb - (d - rb) ** 2)) : lerp(rb, w * .5, smooth(rb, rb * 4, d)); }, t => mixc(tc, hi, t > .6 ? .9 : .15), .45, .9); }
       }
     }
     // ----- mouth -----
-    const y0 = 37, mx = t => lerp(-m.hw, m.hw, t), mid = t => { const q = 2 * t - 1; return y0 + m.c * q * q - .35 * m.c + (m.u + m.l < 1 ? (.5 + cry * .35) * Math.cos(q * PI * 2) * (1 - q * q) : 0); }, mu = t => mid(t) + (m.u - .2 * m.u * G(t - .5, .09)) * sp(t, m.p), ml = t => mid(t) - m.l * sp(t, m.p + .08), gap = m.u + m.l > .6;
+    const y0 = 37, mx = t => lerp(-m.hw, m.hw, t), mid = t => { const q = 2 * t - 1; return y0 + m.c * q * q - .35 * m.c + (m.u + m.l < 1 ? (.5 + cry * .35) * Math.cos(q * PI * 2) * (1 - q * q) : 0); }, mu = t => mid(t) + (m.u - .06 * m.u * G(t - .5, .09)) * sp(t, m.p), ml = t => mid(t) - m.l * sp(t, m.p + .08), gap = m.u + m.l > .6;
     { const L = []; for (let i = 0; i <= N; i++) { const t = i / N; L.push([mx(t), mu(t) + .01, PI * (1 - t), 1]); } for (let i = N - 1; i > 0; i--) { const t = i / N; L.push([mx(t), ml(t), -PI * (1 - t), 0]); }
       patch(B, D, L, mC, mR, gap ? { d: 2.6, top: mixc(deep, line, .5), bot: deep } : null);
       if (gap) {
         const cy = (mu(.5) + ml(.5)) / 2, rows = [[1.04, 2.4], [.9, 13], [.6, 20], [0, 22]].map(([k, d]) => L.map(q => { const [p] = P(q[0] * k, lerp(cy, q[1], k), 0, d); return D.v(p, fw, d < 5 ? col('#5a1420') : col('#33070f')); })); D.rows(rows, true);
         const strip = (f0, f1, d, c) => D.rows([f0, f1].map(f => Array.from({ length: N + 1 }, (_, i) => { const t = lerp(.03, .97, i / N), [p] = P(mx(t), f(t), 0, d); return D.v(p, fw, c); }))), th = col(o.old ? '#d8cfc4' : '#fbf6f2');
         if (m.teeth > .5) { const c = t => lerp(mu(t), ml(t), .5); strip(t => mu(t) + 1.5, t => c(t) + .28, 2.2, th); strip(t => c(t) - .28, t => ml(t) - 1.5, 2.6, mul(th, .93)); for (let i = 1; i < 10; i++) { const t = lerp(.06, .94, i / 10), w = .22 / (2 * m.hw); D.rows([t - w, t + w].map(q => [0, 1, 2, 3].map(j => { const [p] = P(mx(q), lerp(mu(t) + .5, ml(t) - .5, j / 3), 0, 2); return D.v(p, fw, col('#a08c94')); }))); } }
-        else { strip(t => mu(t) + 1.5, t => Math.min(mu(t) + 1, y0 + m.u * .42 - 1.5 * (1 - sp(t, .5))), 2.4, th); if (m.l > 6) strip(t => ml(t) - 1.5, t => ml(t) + 2.2 * sp(t, .4), 3.4, mul(th, .9)); const ty = ml(.5) + 3.2, tr = []; for (let j = 0; j <= 4; j++) tr.push(Array.from({ length: 28 }, (_, i) => { const q = i / 28 * PI * 2, [p] = P(Math.cos(q) * m.hw * .6 * j / 4, ty + Math.sin(q) * (m.u + m.l) * .24 * j / 4, 0, 8); return D.v(p, fw, col('#c4525c')); })); D.rows(tr, true); }
+        else { strip(t => mu(t) + 1.5, t => Math.min(mu(t) + 1, y0 + m.u * .36 - 2.5 * (1 - sp(t, .5))), 2.4, th); if (m.l > 6) strip(t => ml(t) - 1.5, t => ml(t) + 2.2 * sp(t, .4), 3.4, mul(th, .9)); const ty = ml(.5) + 3.2, tr = []; for (let j = 0; j <= 4; j++) tr.push(Array.from({ length: 28 }, (_, i) => { const q = i / 28 * PI * 2, [p] = P(Math.cos(q) * m.hw * .6 * j / 4, ty + Math.sin(q) * (m.u + m.l) * .24 * j / 4, 0, 8); return D.v(p, fw, col('#c4525c')); })); D.rows(tr, true); }
       }
       const top = Array.from({ length: N + 1 }, (_, i) => [mx(i / N), mu(i / N)]); ribbon(D, top, t => (gap ? 1.05 : .8) * lerp(.45, 1, sp(t, .5)) + (Math.abs(t - .5) > .44 ? .25 : 0), line, .35); if (gap) ribbon(D, Array.from({ length: N + 1 }, (_, i) => [mx(i / N), ml(i / N)]), t => .3 + .3 * sp(t, .6), line, .35);
       const yl = ml(.5) - 6; ribbon(D, path([[-6.5, yl + .8], [0, yl], [6.5, yl + .8]], 12), t => .75 * sp(t, .6), mixc(paint, deep, .3)); if (smile > .5) for (const s of [1, -1]) ribbon(D, path([[s * (m.hw + .8), mid(1) + 1.6], [s * (m.hw + 1.6), mid(1) + .2], [s * (m.hw + 1), mid(1) - 1.2]], 8), t => .5 * sp(t, .6), deep);
@@ -181,38 +181,39 @@ function lockGeo(S, B, L, idx) { // one closed, tapered, slightly ridged lock
   });
   for (let j = 0; j < K; j++) for (let i = 0; i < M; i++) B.q(rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i], 'tn');
 }
-const HAIR = '#26244a', BAND = '#6678bd';
+const HAIR = '#211f33', BAND = '#525f92';
 function hairTexture() { // u wraps per lock, v = elevation on the head; the flat band is the anime highlight
-  const t = canvas(512, 512, (g, w) => { g.fillStyle = HAIR; g.fillRect(0, 0, w, w); const y = el => w * (1 - (el + 20) / 110); g.fillStyle = '#1b1938'; g.fillRect(0, y(8), w, w);
-    for (const [c, a, b] of [['#3a4178', 39, 59], [BAND, 44, 54]]) { g.fillStyle = c; g.beginPath(); const n = 14, r = rng(9); g.moveTo(0, y(b)); for (let i = 0; i <= n * 2; i++) g.lineTo(i / (n * 2) * w, y(i % 2 ? b + 2 + r() * 4 : b - 3)); for (let i = n * 2; i >= 0; i--) g.lineTo(i / (n * 2) * w, y(i % 2 ? a - 3 - r() * 7 : a + 4)); g.fill(); } });
+  const t = canvas(512, 512, (g, w) => { g.fillStyle = HAIR; g.fillRect(0, 0, w, w); const y = el => w * (1 - (el + 20) / 110); g.fillStyle = '#181626'; g.fillRect(0, y(8), w, w);
+    for (const [c, a, b] of [['#30355a', 42, 56], [BAND, 46, 52]]) { g.fillStyle = c; g.beginPath(); const n = 14, r = rng(9); g.moveTo(0, y(b)); for (let i = 0; i <= n * 2; i++) g.lineTo(i / (n * 2) * w, y(i % 2 ? b + 1 + r() * 3 : b - 2)); for (let i = n * 2; i >= 0; i--) g.lineTo(i / (n * 2) * w, y(i % 2 ? a - 2 - r() * 6 : a + 3)); g.fill(); } });
   t.wrapS = THREE.RepeatWrapping; return t;
 }
 function veerLocks() { // every lock runs over the scalp from the crown (az,el) to where it leaves the head (a1,e1), then flares to its tip: big overlapping layers
   const r = rng(21), L = [], j = k => (r() - .5) * 2 * k, D = PI / 180;
   const row = (azs, el, e1, out, up, w, gap, lift, th = .4) => azs.forEach((az, i) => { const a1 = az + j(7), dr = j(12), a = (a1 + dr) * D, e = e1 * D, R = 90 + gap, k = 1 + j(.2), v = up + j(9); L.push({ az, el: el + j(4), a1, e1, w: w * (1 + j(.15)), gap, lift, th, tw: j(.3), tip: [Math.sin(a) * (Math.cos(e) * R + out * k), 118 + Math.sin(e) * R + v, -8 + Math.cos(a) * (Math.cos(e) * R + out * k)] }); });
+  const T = (az, el, a1, e1, tip, w, gap = 6, lift = 22, o = {}) => L.push({ az, el, a1, e1, tip, w, gap, lift, th: .38, ...o });
   row([122, 146, 168, 191, 214, 238], 14, -24, 12, -26, 40, 2, 10);
   row([98, 122, 147, 172, 196, 221, 246, 262], 42, -2, 30, -30, 50, 4, 18);
   row([84, 110, 136, 162, 188, 214, 240, 276], 62, 22, 40, -14, 54, 8, 24);
   row([70, 98, 127, 156, 186, 216, 246, 290], 78, 46, 40, 6, 54, 12, 30);
-  row([20, 62, 105, 150, 195, 240, 285, 330], 84, 66, 30, 34, 50, 15, 36);
-  const T = (az, el, a1, e1, tip, w, gap = 6, lift = 22, o = {}) => L.push({ az, el, a1, e1, tip, w, gap, lift, th: .38, ...o });
+  row([62, 105, 150, 195, 240, 285], 84, 64, 34, 46, 48, 14, 36); T(0, 88, 0, 80, [6, 288, -6], 46, 14, 40); T(150, 86, 150, 74, [34, 276, -66], 46, 14, 38); T(212, 86, 212, 74, [-40, 280, -62], 46, 14, 38);
   // top front: swept up and back
-  T(30, 78, 34, 62, [52, 250, 66], 48, 14, 34); T(-20, 80, -22, 66, [-30, 262, 62], 50, 14, 36); T(-55, 74, -58, 52, [-98, 226, 34], 50, 12, 30); T(62, 74, 64, 50, [104, 220, 30], 48, 12, 30);
+  T(30, 78, 34, 62, [50, 281, 46], 46, 14, 40); T(-20, 80, -22, 66, [-36, 290, 40], 48, 14, 42); T(-55, 74, -58, 52, [-97, 256, 18], 48, 12, 34); T(62, 74, 64, 50, [102, 246, 14], 46, 12, 34);
   // sides: over the temples and the top of the ears, then sideburns lying flat
   T(72, 62, 78, 14, [116, 104, 20], 46, 6, 20); T(-72, 62, -78, 14, [-118, 100, 18], 46, 6, 20); T(88, 58, 94, 4, [116, 84, -22], 48, 5, 18); T(-88, 58, -94, 4, [-114, 80, -24], 48, 5, 18);
   T(70, 30, 72, -4, [79, 60, 14], 24, 1.6, 7); T(-70, 30, -72, -4, [-79, 64, 14], 24, 1.6, 7);
   // fringe: parted a little to his left, swooping both ways, tips uneven and curved
-  T(48, 72, 60, 24, [87, 106, 40], 40, 5, 20); T(-46, 72, -58, 24, [-88, 109, 40], 42, 5, 20);
-  T(34, 74, 46, 30, [70, 130, 74], 38, 7, 22); T(-28, 76, -44, 30, [-71, 124, 70], 42, 7, 22);
-  T(20, 76, 26, 36, [44, 143, 100], 34, 9, 24); T(-14, 78, -24, 34, [-42, 136, 98], 40, 9, 24);
-  T(0, 78, -6, 36, [-12, 124, 109], 32, 11, 26); T(-34, 70, -36, 30, [-52, 144, 92], 15, 13, 26); T(10, 72, 12, 38, [14, 141, 109], 17, 13, 27);
+  for (const [az, tip, w] of [[-46, [-62, 146, 76], 30], [-26, [-40, 152, 97], 30], [-8, [-16, 151, 106], 28], [8, [6, 155, 107], 28], [24, [30, 153, 102], 28], [42, [55, 149, 84], 30]]) T(az, 70, az, 38, tip, w, 3, 12);
+  T(44, 72, 54, 26, [89, 104, 38], 40, 5, 20); T(-42, 72, -50, 28, [-91, 107, 36], 42, 5, 20);
+  T(32, 74, 38, 34, [73, 128, 70], 38, 7, 22); T(-24, 76, -32, 36, [-78, 124, 60], 42, 7, 24);
+  T(20, 76, 20, 40, [50, 139, 96], 34, 9, 24); T(-10, 78, -10, 40, [-51, 131, 90], 40, 9, 26);
+  T(2, 78, 6, 42, [-20, 125, 107], 32, 11, 28); T(-30, 70, -22, 34, [-60, 146, 86], 14, 13, 27); T(12, 72, 14, 40, [5, 139, 111], 16, 13, 28);
   return L;
 }
 function veerHair(S) {
-  const root = new THREE.Group(), tex = hairTexture(), mat = toon({ color: '#ffffff', map: tex, shade: '#a79cf0', rim: .55 }), flat = toon({ color: '#1b1938', shade: '#a79cf0', rim: 0 });
+  const root = new THREE.Group(), tex = hairTexture(), mat = toon({ color: '#ffffff', map: tex, shade: '#a79cf0', rim: .55 }), flat = toon({ color: '#181626', shade: '#a79cf0', rim: 0 });
   root.add(hairCap(S, 6, [1, 1, 1], hairLine, flat, 0)); const B = new Buf(); veerLocks().forEach((l, i) => lockGeo(S, B, l, i)); const m = new THREE.Mesh(B.geo(), mat); m.castShadow = true; outline(m, 3.6, '#07050f'); root.add(m);
   // the white streak: three locks laid over the fringe; the paint front moves from root to tip
-  const st = [{ az: 16, el: 78, a1: 22, e1: 40, tip: [39, 131, 102], w: 27, gap: 15, lift: 30, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [74, 250, 66], w: 32, gap: 19, lift: 38, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 48, e1: 34, tip: [73, 119, 68], w: 22, gap: 14, lift: 28, th: .4, from: .6, to: 1 }].map(l => {
+  const st = [{ az: 16, el: 78, a1: 22, e1: 40, tip: [46, 129, 97], w: 27, gap: 15, lift: 30, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [82, 268, 40], w: 32, gap: 19, lift: 38, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 48, e1: 34, tip: [73, 119, 68], w: 22, gap: 14, lift: 28, th: .4, from: .6, to: 1 }].map(l => {
     const c = document.createElement('canvas'); c.width = 128; c.height = 512; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; const b = new Buf(); lockGeo(S, b, { ...l, streak: 1 }, 0); const q = new THREE.Mesh(b.geo(), toon({ color: '#ffffff', map: t, shade: '#a9a4e6', rim: .6 })); q.castShadow = true; outline(q, 3.6, '#07050f'); root.add(q); return { l, c, t, g: c.getContext('2d') };
   });
   let was = -1; const setStreak = k => { if (k === was) return; was = k; st.forEach(({ l, t, g }) => { const f = clamp((k - l.from) / (l.to - l.from)) * 1.25, Y = v => 512 * (1 - v); g.fillStyle = HAIR; g.fillRect(0, 0, 128, 512); if (f > 0) { g.fillStyle = '#eef0ff'; g.beginPath(); g.moveTo(0, 512); for (let i = 0; i <= 8; i++) g.lineTo(i * 16, Y(f - (i % 2 ? .16 : 0))); g.lineTo(128, 512); g.fill(); } t.needsUpdate = true; }); };
