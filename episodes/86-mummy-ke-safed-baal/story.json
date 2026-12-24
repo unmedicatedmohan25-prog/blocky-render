@@ -1,0 +1,4906 @@
+{
+ "title": "Mummy ke safed baal",
+ "logline": "Hair whitens from worry: every white hair on mummy carries my name, and my first one carries hers.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 86,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#1f8a5a",
+   "pants": "#1f8a5a",
+   "odhni": "#ffd21f",
+   "odhniAccent": "#1f8a5a",
+   "hair": "bald"
+  },
+  "amma": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": null,
+   "hair": "bald"
+  },
+  "sharma": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#7a4fd6",
+   "pants": "#7a4fd6",
+   "odhni": "#ffb3d1",
+   "odhniAccent": "#7a4fd6",
+   "hair": "bald",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "padosan": {
+   "preset": "aunty",
+   "skin": "#b97a4a",
+   "shirt": "#ff8a1a",
+   "pants": "#ff8a1a",
+   "odhni": null,
+   "hair": "bun"
+  },
+  "uncle": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#3a2a1a"
+  },
+  "chintu": {
+   "preset": "desi_kid"
+  },
+  "d1": {
+   "preset": "boy",
+   "shirt": "#8e44d6",
+   "shirtDesign": "star"
+  },
+  "d2": {
+   "preset": "girl",
+   "skin": "#d9a072",
+   "shirt": "#16a3a3"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "amma",
+     "v": 0,
+     "anim": [
+      {
+       "do": "set",
+       "at": "kisi",
+       "v": 0.5,
+       "dur": 1.3
+      }
+     ],
+     "color": "#241409"
+    },
+    {
+     "type": "table",
+     "at": [
+      2.5,
+      0,
+      0
+     ],
+     "color": "#a0623a"
+    }
+   ],
+   "cast": {
+    "amma": {
+     "at": [
+      -1.7,
+      0,
+      1.2
+     ],
+     "face": 18,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "scared2",
+       "at": "umar"
+      },
+      {
+       "do": "pose",
+       "at": "umar",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.9,
+         -0.1,
+         0
+        ],
+        "aR": [
+         -1.7,
+         0.1,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "chintu": {
+     "at": [
+      2.5,
+      2.7,
+      0
+     ],
+     "face": -12,
+     "size": 0.55,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0.1,
+       "dur": 0.5,
+       "sfx": false
+      },
+      {
+       "do": "jump",
+       "at": "umar",
+       "dur": 0.5,
+       "sfx": false
+      },
+      {
+       "do": "cheer",
+       "at": "umar+.6",
+       "dur": 60,
+       "hold": true
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.04,
+       15.4
+      ],
+      "look": [
+       0.2,
+       3.6,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.2,
+       4.92,
+       14.2
+      ],
+      "look": [
+       0.2,
+       3.6,
+       1
+      ],
+      "fov": 48
+     }
+    },
+    "cuts": [
+     {
+      "at": "kisi",
+      "raw": {
+       "from": {
+        "pos": [
+         -1.7,
+         5.44,
+         8.6
+        ],
+        "look": [
+         -1.7,
+         4.7,
+         1.2
+        ],
+        "fov": 48
+       },
+       "to": {
+        "pos": [
+         -1.7,
+         5.26,
+         6.8
+        ],
+        "look": [
+         -1.7,
+         4.7,
+         1.2
+        ],
+        "fov": 48
+       }
+      }
+     }
+    ]
+   },
+   "lines": [
+    "Is mohalle mein,",
+    "baal *umar* se nahi…",
+    "kisi ki *chinta* se",
+    "*safed* hote hain."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "cycle86",
+     "at": [
+      -5.0,
+      0,
+      1
+     ],
+     "s": 0.8,
+     "move": {
+      "to": [
+       0.2,
+       0,
+       1
+      ],
+      "at": 0,
+      "dur": 0.8
+     },
+     "anim": [
+      {
+       "do": "tip",
+       "at": 0.8,
+       "dur": 0.32
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -5.35,
+      0.5,
+      1
+     ],
+     "face": 90,
+     "size": 0.62,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "move",
+       "at": 0,
+       "dur": 0.8,
+       "to": [
+        -0.15,
+        0.5,
+        1
+       ],
+       "keepYaw": true,
+       "still": true,
+       "sfx": false
+      },
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 0.8,
+       "pose": {
+        "aL": [
+         -1.15,
+         0,
+         0
+        ],
+        "aR": [
+         -1.15,
+         0,
+         0
+        ],
+        "lL": -0.75,
+        "lR": -0.1
+       }
+      },
+      {
+       "expr": "shock",
+       "at": 0.62
+      },
+      {
+       "do": "move",
+       "at": 0.84,
+       "dur": 0.25,
+       "to": [
+        0.5,
+        0,
+        2.6
+       ],
+       "keepYaw": true,
+       "still": true,
+       "sfx": false
+      },
+      {
+       "do": "fall",
+       "at": 0.82,
+       "dur": 0.5,
+       "hold": true,
+       "dir": "forward",
+       "face": "cry2",
+       "sfx": false
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.4,
+       13.0
+      ],
+      "look": [
+       0,
+       1.7,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.2,
+       3.0,
+       11.0
+      ],
+      "look": [
+       0.2,
+       1.3,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Main pehli baar *cycle* se gira…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0,
+     "anim": [
+      {
+       "do": "set",
+       "at": "ek baal",
+       "v": 0.036,
+       "dur": 0.1
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      2.4,
+      0,
+      -4.6
+     ],
+     "face": -8,
+     "expr": "scared2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -2.35,
+         -0.55,
+         0
+        ],
+        "aR": [
+         -2.35,
+         0.55,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "sad2",
+       "at": "ek baal+.3"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.4,
+       6.0,
+       1.6
+      ],
+      "look": [
+       2.4,
+       4.9,
+       -4.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       2.55,
+       5.9,
+       -0.3
+      ],
+      "look": [
+       2.5,
+       5.2,
+       -4.5
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "aur mummy ka",
+    "*ek baal safed.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "sharma",
+     "v": 0,
+     "anim": [],
+     "color": "#0d0a10"
+    },
+    {
+     "type": "chair",
+     "at": [
+      -1.9,
+      0,
+      2
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "chair",
+     "at": [
+      2.0,
+      0,
+      2
+     ],
+     "color": "#3f7ad0"
+    },
+    {
+     "type": "thali82",
+     "at": [
+      -1.8,
+      2.3,
+      4.3
+     ],
+     "tilt": [
+      18,
+      0,
+      0
+     ],
+     "s": 0.55
+    },
+    {
+     "type": "table",
+     "at": [
+      0,
+      -0.5,
+      4.2
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      -1.9,
+      0,
+      2
+     ],
+     "face": 8,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "nod",
+       "at": "Ek bhi",
+       "dur": 0.6
+      },
+      {
+       "expr": "sad2",
+       "at": "Unka"
+      },
+      {
+       "do": "look",
+       "at": "Unka",
+       "dur": 60,
+       "hold": true,
+       "yaw": 0.75
+      }
+     ],
+     "base": "sit",
+     "seat": 1.4
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.9,
+       5.0600000000000005,
+       10.6
+      ],
+      "look": [
+       -1.9,
+       4.2,
+       2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -1.9,
+       4.96,
+       9.6
+      ],
+      "look": [
+       -1.9,
+       4.2,
+       2
+      ],
+      "fov": 48
+     }
+    },
+    "cuts": [
+     {
+      "at": "Unka",
+      "raw": {
+       "from": {
+        "pos": [
+         0,
+         4.6,
+         14.0
+        ],
+        "look": [
+         0,
+         3.4,
+         2
+        ],
+        "fov": 48
+       },
+       "to": {
+        "pos": [
+         0,
+         4.74,
+         15.4
+        ],
+        "look": [
+         0,
+         3.4,
+         2
+        ],
+        "fov": 48
+       }
+      }
+     }
+    ]
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "SHARMA AUNTY, 60",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.1,
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Sharma aunty* saath ki thi.",
+    "Ek bhi *safed baal nahi.*",
+    "Unka *koi tha hi nahi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.16,
+     "anim": [
+      {
+       "do": "set",
+       "at": "chaalis",
+       "v": 0.55,
+       "dur": 1.25
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      1
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "turn",
+       "at": "chaalis",
+       "dur": 0.6,
+       "to": -22
+      },
+      {
+       "do": "turn",
+       "at": "aadhi",
+       "dur": 0.6,
+       "to": 14
+      },
+      {
+       "expr": "softsmile",
+       "at": "aadhi"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.42,
+       10.2
+      ],
+      "look": [
+       0,
+       4.5,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.140000000000001,
+       7.4
+      ],
+      "look": [
+       0,
+       4.5,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "MUMMY, 40",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.1,
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Aur *meri mummy…*",
+    "*chaalis* ki umar mein",
+    "*aadhi safed.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.55,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "face": 0,
+     "expr": "softsmile",
+     "do": [
+      {
+       "expr": "sad2",
+       "at": "Main bhi"
+      },
+      {
+       "do": "look",
+       "at": "Main bhi",
+       "dur": 60,
+       "hold": true,
+       "yaw": 0,
+       "down": 0.22
+      }
+     ]
+    },
+    "uncle": {
+     "at": [
+      -4.0,
+      0,
+      -1.6
+     ],
+     "face": 40,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    },
+    "padosan": {
+     "at": [
+      4.0,
+      0,
+      -1.6
+     ],
+     "face": -40,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "laugh",
+       "at": 0,
+       "dur": 3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.380000000000001,
+       17.8
+      ],
+      "look": [
+       0,
+       3.7,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.220000000000001,
+       16.2
+      ],
+      "look": [
+       0,
+       3.7,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Sab *hanste* the.",
+    "*Main bhi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.55,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.0,
+      0,
+      1
+     ],
+     "face": 28,
+     "expr": "softsmile",
+     "do": [
+      {
+       "expr": "sad2",
+       "at": "Mummy+.75"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.1,
+      0,
+      1
+     ],
+     "face": -28,
+     "size": 0.8,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "point",
+       "at": 0,
+       "dur": 0.8,
+       "arm": "R"
+      },
+      {
+       "do": "talk",
+       "at": "Mummy",
+       "dur": 1.2
+      },
+      {
+       "expr": "laugh",
+       "at": "Mummy+.75"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.14,
+       14.4
+      ],
+      "look": [
+       0,
+       3.8,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.02,
+       13.2
+      ],
+      "look": [
+       0,
+       3.8,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Mummy, aap toh *dadi* lagti ho."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.55,
+     "anim": [
+      {
+       "do": "henna",
+       "at": "mehndi",
+       "h": 1,
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "type": "mehndi86",
+     "at": [
+      1.0,
+      2.55,
+      5.3
+     ],
+     "s": 0.85,
+     "tilt": [
+      18,
+      0,
+      0
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      3.4
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 2.0,
+       "pose": {
+        "aL": [
+         -1.15,
+         -0.1,
+         0
+        ],
+        "aR": [
+         -2.75,
+         0.32,
+         0
+        ],
+        "neck": [
+         0.08,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 1.95,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.15,
+         -0.1,
+         0
+        ],
+        "aR": [
+         -0.5,
+         0.1,
+         -0.05
+        ]
+       }
+      },
+      {
+       "expr": "tearsmile2",
+       "at": "Bas"
+      },
+      {
+       "do": "hum",
+       "at": "Bas",
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.28,
+       13.200000000000001
+      ],
+      "look": [
+       0,
+       4.3,
+       3.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.18,
+       12.200000000000001
+      ],
+      "look": [
+       0,
+       4.3,
+       3.4
+      ],
+      "fov": 48
+     }
+    },
+    "cuts": [
+     {
+      "at": "Bas",
+      "raw": {
+       "from": {
+        "pos": [
+         0,
+         5.4799999999999995,
+         10.2
+        ],
+        "look": [
+         0,
+         4.8,
+         3.4
+        ],
+        "fov": 48
+       },
+       "to": {
+        "pos": [
+         0,
+         5.359999999999999,
+         9.0
+        ],
+        "look": [
+         0,
+         4.8,
+         3.4
+        ],
+        "fov": 48
+       }
+      }
+     }
+    ]
+   },
+   "lines": [
+    "Woh hans ke",
+    "*mehndi* laga leti…",
+    "Bas, *garmi* se hue hain."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "clock86",
+     "h": 9,
+     "at": [
+      -1.7,
+      6.35,
+      -7.4
+     ],
+     "s": 0.95,
+     "anim": [
+      {
+       "do": "to",
+       "at": 0,
+       "h": 12,
+       "dur": 2.1
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.6,
+      0,
+      3.4
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0,
+       "dur": 0.9
+      },
+      {
+       "do": "turn",
+       "at": 0.95,
+       "dur": 0.25,
+       "to": 180
+      },
+      {
+       "do": "walk",
+       "at": 1.2,
+       "dur": 1.5,
+       "to": [
+        2.3,
+        0,
+        -3.4
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       5.2,
+       13.2
+      ],
+      "look": [
+       0.4,
+       3.7,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.4,
+       5.0,
+       12.2
+      ],
+      "look": [
+       0.4,
+       3.9,
+       -2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "RAAT KE 12",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Raat",
+     "dur": 1.1,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Phir main *bada* hua.",
+    "Raat ko *der se* aane laga."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.6,
+     "anim": [
+      {
+       "do": "set",
+       "at": "har raat",
+       "v": 0.72,
+       "dur": 1.6
+      }
+     ],
+     "henna": 0.75
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0.2,
+      0,
+      3.4
+     ],
+     "face": -10,
+     "expr": "nervous2",
+     "hold": {
+      "type": "phone",
+      "color": "#4a8cff",
+      "pose": false
+     },
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -2.5,
+         0.35,
+         0
+        ],
+        "aL": [
+         -0.7,
+         -0.5,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "sad2",
+       "at": "Pahunch"
+      },
+      {
+       "do": "hum",
+       "at": "Pahunch",
+       "dur": 0.7
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.28,
+       12.200000000000001
+      ],
+      "look": [
+       0.2,
+       4.4,
+       3.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.1000000000000005,
+       10.4
+      ],
+      "look": [
+       0.2,
+       4.4,
+       3.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Mummy *har raat* phone karti…",
+    "*Pahunch gaya?*"
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "lights86"
+    }
+   ],
+   "cast": {
+    "d1": {
+     "at": [
+      -4.3,
+      0,
+      -1.8
+     ],
+     "face": 20,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "d2": {
+     "at": [
+      4.4,
+      0,
+      -1.8
+     ],
+     "face": -20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      0,
+      0,
+      2.2
+     ],
+     "face": 0,
+     "expr": "sleepy",
+     "hold": {
+      "type": "phone",
+      "color": "#4a8cff",
+      "pose": false
+     },
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -2.5,
+         0.35,
+         0
+        ],
+        "aL": [
+         0,
+         0,
+         0.1
+        ]
+       }
+      },
+      {
+       "expr": "angry2",
+       "at": "Mummy"
+      },
+      {
+       "do": "headshake",
+       "at": "Mummy+.1",
+       "dur": 0.9
+      },
+      {
+       "do": "hum",
+       "at": "Mummy",
+       "dur": 1.3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.34,
+       12.600000000000001
+      ],
+      "look": [
+       0,
+       4.3,
+       2.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.22,
+       11.399999999999999
+      ],
+      "look": [
+       0,
+       4.3,
+       2.2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Main bolta…",
+    "Mummy, *bachcha nahi* hoon main."
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "screen86",
+     "at": [
+      0,
+      5.0,
+      0
+     ],
+     "n": 1,
+     "sub": "0% battery",
+     "anim": [
+      {
+       "do": "count",
+       "at": 0,
+       "n": 23,
+       "dur": 0.75
+      },
+      {
+       "do": "die",
+       "at": "mera",
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       9.8
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       9.0
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*Ek raat…*",
+    "mera *phone band* tha."
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "lights86"
+    }
+   ],
+   "cast": {
+    "d1": {
+     "at": [
+      -4.3,
+      0,
+      -1.8
+     ],
+     "face": 20,
+     "expr": "grin",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "d2": {
+     "at": [
+      4.4,
+      0,
+      -1.8
+     ],
+     "face": -20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "dance",
+       "at": 0,
+       "dur": 9
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0,
+       "dur": 5
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.4,
+       16.0
+      ],
+      "look": [
+       0,
+       3.9,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.26,
+       14.6
+      ],
+      "look": [
+       0,
+       3.9,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Main *party* mein tha."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "morning",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "cast": {
+    "me": {
+     "at": [
+      0.5,
+      0,
+      -1.5
+     ],
+     "face": 20,
+     "expr": "sleepy",
+     "do": [
+      {
+       "do": "walk",
+       "at": 0,
+       "dur": 0.85,
+       "to": [
+        1.6,
+        0,
+        1.0
+       ],
+       "face": 10
+      },
+      {
+       "expr": "shock",
+       "at": 0.72
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.3,
+       5.36,
+       12.6
+      ],
+      "look": [
+       1.3,
+       4.2,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.3,
+       5.16,
+       10.6
+      ],
+      "look": [
+       1.3,
+       4.2,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Subah ghar pahuncha…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "morning",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.72,
+     "anim": [
+      {
+       "do": "set",
+       "at": "Unke",
+       "v": 1,
+       "dur": 1.15
+      }
+     ],
+     "henna": 0.5,
+     "keep": true
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.2,
+         0,
+         0
+        ],
+        "aL": [
+         -0.75,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.32,
+         0
+        ],
+        "up": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "cry2",
+       "at": "safed"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.26,
+       4.6,
+       8.4
+      ],
+      "look": [
+       2.26,
+       3.1,
+       -5.35
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2.26,
+       4.5,
+       7.4
+      ],
+      "look": [
+       2.26,
+       3.1,
+       -5.35
+      ],
+      "fov": 46
+     }
+    },
+    "cuts": [
+     {
+      "at": "Unke",
+      "raw": {
+       "from": {
+        "pos": [
+         2.26,
+         4.7,
+         4.9
+        ],
+        "look": [
+         2.26,
+         3.5,
+         -5.35
+        ],
+        "fov": 46
+       },
+       "to": {
+        "pos": [
+         2.26,
+         4.75,
+         3.2
+        ],
+        "look": [
+         2.26,
+         3.75,
+         -5.35
+        ],
+        "fov": 46
+       }
+      }
+     }
+    ]
+   },
+   "lines": [
+    "mummy *darwaze pe* baithi thi.",
+    "Unke *saare baal*",
+    "*safed* the."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "morning",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [],
+     "keep": true
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": -14,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "sad2"
+    },
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      -4.6
+     ],
+     "face": 58,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "talk",
+       "at": "itna",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.1,
+       4.9,
+       9.0
+      ],
+      "look": [
+       -0.1,
+       3.3,
+       -5.35
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.1,
+       4.8,
+       8.2
+      ],
+      "look": [
+       -0.1,
+       3.3,
+       -5.35
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Maine bola,",
+    "itna *kya ho gaya* mummy?"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "morning",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [],
+     "keep": true
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "headshake",
+       "at": 0.05,
+       "dur": 0.55
+      },
+      {
+       "do": "hum",
+       "at": 0.1,
+       "dur": 1.7
+      },
+      {
+       "expr": "softsmile",
+       "at": "Kuch+.95"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.26,
+       5.4,
+       1.6
+      ],
+      "look": [
+       2.26,
+       4.45,
+       -5.35
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2.26,
+       5.2,
+       0.5
+      ],
+      "look": [
+       2.26,
+       4.5,
+       -5.35
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "Kuch nahi. *Haath dho le.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [
+      {
+       "do": "glow",
+       "at": "ek baal",
+       "dur": 0.6
+      }
+     ],
+     "keep": true
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      2.4,
+      0,
+      4.4
+     ],
+     "face": 90,
+     "base": "lie",
+     "bed": 1.55,
+     "expr": "sleepshut"
+    },
+    "me": {
+     "at": [
+      -1.2,
+      0,
+      1.2
+     ],
+     "face": 0,
+     "expr": "softsmile",
+     "do": [
+      {
+       "expr": "surprised",
+       "at": "ek baal"
+      },
+      {
+       "do": "look",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "yaw": 0,
+       "down": 0.35
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       7.2,
+       16.4
+      ],
+      "look": [
+       0,
+       2.5,
+       3.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       6.6,
+       14.6
+      ],
+      "look": [
+       -0.2,
+       2.7,
+       3.6
+      ],
+      "fov": 48
+     }
+    },
+    "cuts": [
+     {
+      "at": "ek baal",
+      "raw": {
+       "from": {
+        "pos": [
+         -1.8,
+         5.4,
+         11.0
+        ],
+        "look": [
+         -1.6,
+         3.2,
+         3.8
+        ],
+        "fov": 46
+       },
+       "to": {
+        "pos": [
+         -2.0,
+         4.6,
+         9.2
+        ],
+        "look": [
+         -1.9,
+         3.0,
+         4.0
+        ],
+        "fov": 46
+       }
+      }
+     }
+    ]
+   },
+   "lines": [
+    "Phir ek din",
+    "mummy *so rahi* thi.",
+    "Maine unka *ek baal* dekha…"
+   ]
+  },
+  {
+   "set": "studio",
+   "mood": "vivid",
+   "setOpts": {
+    "color": "#2340a8"
+   },
+   "props": [
+    {
+     "type": "void86",
+     "theme": "blue"
+    },
+    {
+     "type": "strand86",
+     "black": false,
+     "top": "~ ~  ~ ~~  ~",
+     "bottom": "~~  ~ ~  ~~",
+     "y": 0.3,
+     "anim": [
+      {
+       "do": "draw",
+       "at": 0,
+       "dur": 0.55
+      },
+      {
+       "do": "top",
+       "at": 0.35,
+       "dur": 0.45
+      },
+      {
+       "do": "bottom",
+       "at": 0.55,
+       "dur": 0.55
+      }
+     ],
+     "s": 1.25,
+     "topSize": 0.07,
+     "botSize": 0.07
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "look": [
+       0,
+       5,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "look": [
+       0,
+       5,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "us pe kuch *likha tha.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.1,
+     "anim": [
+      {
+       "do": "set",
+       "at": "mera",
+       "v": 0.16,
+       "dur": 0.2
+      }
+     ]
+    },
+    {
+     "type": "patti86",
+     "follow": "me"
+    },
+    {
+     "type": "strand86",
+     "black": false,
+     "top": "4 JULY",
+     "bottom": "BUKHAAR",
+     "y": 0.36,
+     "anim": [
+      {
+       "do": "draw",
+       "at": 0,
+       "dur": 0.3
+      },
+      {
+       "do": "top",
+       "at": 0.02,
+       "dur": 0.45
+      },
+      {
+       "do": "bottom",
+       "at": "mera",
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      1.7,
+      0,
+      4.4
+     ],
+     "face": 90,
+     "base": "lie",
+     "bed": 1.55,
+     "expr": "sad2",
+     "size": 0.7
+    },
+    "mummy": {
+     "at": [
+      -1.0,
+      0,
+      1.6
+     ],
+     "face": 0,
+     "expr": "nervous2",
+     "do": [
+      {
+       "do": "look",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "yaw": 0,
+       "down": 0.3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       5.784,
+       17.2
+      ],
+      "look": [
+       -0.2,
+       4.2,
+       4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       5.464,
+       16.2
+      ],
+      "look": [
+       -0.2,
+       4.0,
+       4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*Chaar July…*",
+    "mera *bukhaar.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.3,
+     "anim": [
+      {
+       "do": "set",
+       "at": "mera",
+       "v": 0.36,
+       "dur": 0.3
+      }
+     ]
+    },
+    {
+     "type": "sign",
+     "at": [
+      3.3,
+      0,
+      -0.6
+     ],
+     "text": "BOARD EXAM",
+     "scale": 1.0
+    },
+    {
+     "type": "strand86",
+     "black": false,
+     "top": "12 MARCH",
+     "bottom": "BOARD KA PAPER",
+     "y": 0.36,
+     "anim": [
+      {
+       "do": "draw",
+       "at": 0,
+       "dur": 0.3
+      },
+      {
+       "do": "top",
+       "at": 0.02,
+       "dur": 0.45
+      },
+      {
+       "do": "bottom",
+       "at": "mera",
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -1.0,
+      0,
+      0.6
+     ],
+     "face": 12,
+     "expr": "nervous2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.95,
+         -0.5,
+         0
+        ],
+        "aR": [
+         -1.95,
+         0.5,
+         0
+        ],
+        "neck": [
+         0.12,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "sleepshut",
+       "at": "mera"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       6.132,
+       13.6
+      ],
+      "look": [
+       0.5,
+       4.5,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.5,
+       5.811999999999999,
+       12.6
+      ],
+      "look": [
+       0.5,
+       4.3,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*Baarah March…*",
+    "mera *board ka paper.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0.5,
+     "anim": [
+      {
+       "do": "set",
+       "at": "jab",
+       "v": 0.62,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "type": "thali82",
+     "at": [
+      -1.0,
+      2.75,
+      4.0
+     ],
+     "tilt": [
+      24,
+      0,
+      0
+     ],
+     "s": 0.62
+    },
+    {
+     "type": "strand86",
+     "black": false,
+     "top": "9 AUGUST",
+     "bottom": "JAB WO CHILLAYA",
+     "y": 0.36,
+     "anim": [
+      {
+       "do": "draw",
+       "at": 0,
+       "dur": 0.3
+      },
+      {
+       "do": "top",
+       "at": 0.02,
+       "dur": 0.45
+      },
+      {
+       "do": "bottom",
+       "at": "jab",
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.4,
+      0,
+      2.6
+     ],
+     "face": 45,
+     "expr": "softsmile",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -0.95,
+         -0.1,
+         0
+        ],
+        "aR": [
+         -0.95,
+         0.1,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "scared2",
+       "at": "jab"
+      },
+      {
+       "expr": "cry2",
+       "at": "aap+.4"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.3,
+      0,
+      2.6
+     ],
+     "face": -45,
+     "size": 0.9,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": "jab",
+       "dur": 2.6,
+       "pose": {
+        "aL": [
+         -1.2,
+         0,
+         0.9
+        ],
+        "aR": [
+         -1.2,
+         0,
+         -0.9
+        ],
+        "up": [
+         0.12,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "furious2",
+       "at": "jab"
+      },
+      {
+       "do": "talk",
+       "at": "aap",
+       "dur": 1.1
+      },
+      {
+       "expr": "angry2",
+       "at": "aap+1.0"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.88,
+       16.6
+      ],
+      "look": [
+       0,
+       4.2,
+       2.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.584,
+       15.799999999999999
+      ],
+      "look": [
+       0,
+       4.0,
+       2.6
+      ],
+      "fov": 48
+     }
+    },
+    "cuts": [
+     {
+      "at": "aap",
+      "raw": {
+       "from": {
+        "pos": [
+         -0.5,
+         5.812000000000001,
+         15.2
+        ],
+        "look": [
+         -0.5,
+         4.300000000000001,
+         2.6
+        ],
+        "fov": 48
+       },
+       "to": {
+        "pos": [
+         -0.5,
+         5.468,
+         14.0
+        ],
+        "look": [
+         -0.5,
+         4.1,
+         2.6
+        ],
+        "fov": 48
+       }
+      }
+     }
+    ]
+   },
+   "lines": [
+    "*Nau August…*",
+    "jab main *chillaya* tha,",
+    "aap mere liye *karti kya ho?*"
+   ]
+  },
+  {
+   "set": "studio",
+   "mood": "vivid",
+   "setOpts": {
+    "color": "#2340a8"
+   },
+   "props": [
+    {
+     "type": "void86",
+     "theme": "blue"
+    },
+    {
+     "type": "field86",
+     "rows": [
+      "*RAJU* KA BUKHAAR",
+      "*RAJU* CYCLE SE GIRA",
+      "*RAJU* KI FEES",
+      "*RAJU* KA EXAM",
+      "*RAJU* BHOOKHA HAI",
+      "*RAJU* LATE HAI",
+      "*RAJU* KA PHONE BAND",
+      "*RAJU* THEEK HAI NA?"
+     ],
+     "anim": [
+      {
+       "do": "in",
+       "at": 0,
+       "dur": 1.35
+      },
+      {
+       "do": "name",
+       "at": "mera naam",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "look": [
+       0,
+       5,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "look": [
+       0,
+       5,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*Har safed baal* pe…",
+    "*mera naam* tha."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [
+      {
+       "do": "glow",
+       "at": "Bas",
+       "dur": 0.7
+      }
+     ],
+     "keep": true
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      2.4,
+      0,
+      4.4
+     ],
+     "face": 90,
+     "base": "lie",
+     "bed": 1.55,
+     "expr": "sleepshut"
+    },
+    "me": {
+     "at": [
+      -1.2,
+      0,
+      1.2
+     ],
+     "face": 0,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "look",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "yaw": 0,
+       "down": 0.35
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -2.0,
+       4.8,
+       9.6
+      ],
+      "look": [
+       -1.9,
+       2.9,
+       4.0
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       -2.3,
+       4.0,
+       7.9
+      ],
+      "look": [
+       -2.3,
+       2.6,
+       4.2
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "Bas *ek baal kaala* bacha tha."
+   ]
+  },
+  {
+   "set": "studio",
+   "mood": "vivid",
+   "setOpts": {
+    "color": "#2340a8"
+   },
+   "props": [
+    {
+     "type": "void86",
+     "theme": "gold"
+    },
+    {
+     "type": "strand86",
+     "black": true,
+     "y": 0.3,
+     "s": 1.3,
+     "anim": [
+      {
+       "do": "draw",
+       "at": 0,
+       "dur": 1.1
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "look": [
+       0,
+       5,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "look": [
+       0,
+       5,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Us pe *likha tha…*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#ffd98a",
+    "ceil": "#e0b260"
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 0,
+     "anim": []
+    },
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      3
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "baby86",
+     "at": [
+      0.1,
+      3.2,
+      4.45
+     ],
+     "s": 0.85
+    },
+    {
+     "type": "strand86",
+     "black": true,
+     "top": "JIS DIN",
+     "bottom": "YE PAIDA HUA",
+     "y": 0.36,
+     "anim": [
+      {
+       "do": "draw",
+       "at": 0,
+       "dur": 0.01
+      },
+      {
+       "do": "top",
+       "at": 0.05,
+       "dur": 0.45
+      },
+      {
+       "do": "bottom",
+       "at": 0.55,
+       "dur": 0.55
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      0,
+      0,
+      3
+     ],
+     "face": 0,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.15,
+         -0.55,
+         0
+        ],
+        "aR": [
+         -1.2,
+         0.55,
+         0
+        ],
+        "neck": [
+         0.22,
+         0,
+         0.08
+        ]
+       }
+      }
+     ],
+     "base": "sit",
+     "seat": 1.4
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.868,
+       14.8
+      ],
+      "look": [
+       0,
+       4.5,
+       3.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.5,
+       13.4
+      ],
+      "look": [
+       0,
+       4.3,
+       3.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*Jis din ye paida hua.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [],
+     "keep": true
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      1.6,
+      0,
+      -2.2
+     ],
+     "face": 0,
+     "expr": "smile",
+     "hold": {
+      "type": "bag86",
+      "arm": "L",
+      "pose": false
+     },
+     "do": [
+      {
+       "do": "wave",
+       "at": 0,
+       "dur": 0.75,
+       "arm": "R"
+      },
+      {
+       "do": "walk",
+       "at": 0.5,
+       "dur": 1.0,
+       "to": [
+        -1.6,
+        0,
+        2.6
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.16,
+       14.6
+      ],
+      "look": [
+       0.2,
+       3.7,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.04,
+       13.4
+      ],
+      "look": [
+       0.2,
+       3.7,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Us shaam mummy *bazaar* gayi."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      2.26,
+      0,
+      -3.4
+     ],
+     "face": 0,
+     "expr": "nervous2",
+     "hold": {
+      "type": "phone",
+      "color": "#4a8cff",
+      "pose": false
+     },
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.75,
+         0.4,
+         0
+        ],
+        "neck": [
+         0.18,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "scared2",
+       "at": "Phone"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.26,
+       5.2,
+       6.4
+      ],
+      "look": [
+       2.26,
+       3.9,
+       -3.4
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2.26,
+       5.1,
+       5.4
+      ],
+      "look": [
+       2.26,
+       4.0,
+       -3.4
+      ],
+      "fov": 46
+     }
+    },
+    "cuts": [
+     {
+      "at": "Phone",
+      "raw": {
+       "from": {
+        "pos": [
+         2.26,
+         5.4,
+         2.2
+        ],
+        "look": [
+         2.26,
+         4.8,
+         -3.4
+        ],
+        "fov": 46
+       },
+       "to": {
+        "pos": [
+         2.26,
+         5.3,
+         1.6
+        ],
+        "look": [
+         2.26,
+         4.8,
+         -3.4
+        ],
+        "fov": 46
+       }
+      }
+     }
+    ]
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "MUMMY: SWITCHED OFF",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "Phone",
+     "dur": 0.55,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Raat* ho gayi.",
+    "*Phone band.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "clock86",
+     "h": 8,
+     "at": [
+      -0.95,
+      5.5,
+      -7.5
+     ],
+     "s": 0.8,
+     "anim": [
+      {
+       "do": "to",
+       "at": 0,
+       "h": 8.15,
+       "dur": 1
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "nervous2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.2,
+         0,
+         0
+        ],
+        "aL": [
+         -0.75,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.32,
+         0
+        ],
+        "up": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.26,
+       4.6,
+       8.4
+      ],
+      "look": [
+       2.26,
+       3.1,
+       -5.35
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2.26,
+       4.5,
+       7.4
+      ],
+      "look": [
+       2.26,
+       3.1,
+       -5.35
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "Main *darwaze pe* baitha raha."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "clock86",
+     "h": 8.2,
+     "at": [
+      -0.95,
+      5.5,
+      -7.5
+     ],
+     "s": 0.8,
+     "anim": [
+      {
+       "do": "to",
+       "at": 0,
+       "h": 9.2,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.2,
+         0,
+         0
+        ],
+        "aL": [
+         -0.75,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.32,
+         0
+        ],
+        "up": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "look",
+       "at": 0.15,
+       "dur": 0.8,
+       "yaw": 0.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.26,
+       4.6,
+       6.6
+      ],
+      "look": [
+       2.26,
+       3.2,
+       -5.35
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2.26,
+       4.6,
+       6.0
+      ],
+      "look": [
+       2.26,
+       3.2,
+       -5.35
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "*Ek ghanta…*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "clock86",
+     "h": 9.2,
+     "at": [
+      -0.95,
+      5.5,
+      -7.5
+     ],
+     "s": 0.8,
+     "anim": [
+      {
+       "do": "to",
+       "at": 0,
+       "h": 10.2,
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "scared2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.2,
+         0,
+         0
+        ],
+        "aL": [
+         -0.75,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.32,
+         0
+        ],
+        "up": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "cry2",
+       "at": 0.55
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.26,
+       4.7,
+       4.9
+      ],
+      "look": [
+       2.26,
+       3.5,
+       -5.35
+      ],
+      "fov": 46
+     },
+     "to": {
+      "pos": [
+       2.26,
+       4.75,
+       3.2
+      ],
+      "look": [
+       2.26,
+       3.75,
+       -5.35
+      ],
+      "fov": 46
+     }
+    }
+   },
+   "lines": [
+    "*do ghante…*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [],
+     "keep": true
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -1.6,
+      0,
+      0.4
+     ],
+     "face": 14,
+     "expr": "smile",
+     "hold": {
+      "type": "bag86",
+      "arm": "L",
+      "pose": false
+     },
+     "do": [
+      {
+       "do": "walk",
+       "at": 0,
+       "dur": 0.85,
+       "to": [
+        0.1,
+        0,
+        3.0
+       ],
+       "face": 8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.1,
+       5.08,
+       14.4
+      ],
+      "look": [
+       0.1,
+       3.8,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.1,
+       4.92,
+       12.799999999999999
+      ],
+      "look": [
+       0.1,
+       3.8,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Phir *mummy aayi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [],
+     "keep": true
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.0,
+      0,
+      0.2
+     ],
+     "face": 34,
+     "expr": "surprised",
+     "hold": [
+      {
+       "type": "bag86",
+       "arm": "L",
+       "pose": false
+      },
+      {
+       "type": "phone",
+       "color": "#05060a",
+       "pose": false
+      }
+     ],
+     "do": [
+      {
+       "expr": "softsmile",
+       "at": "Arre"
+      },
+      {
+       "do": "pose",
+       "at": "Arre",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.55,
+         0.1,
+         0
+        ]
+       }
+      },
+      {
+       "do": "hum",
+       "at": "Arre",
+       "dur": 2.1
+      },
+      {
+       "expr": "happy",
+       "at": "Arre+1.1"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      3.4,
+      0,
+      -2.6
+     ],
+     "face": -34,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "run",
+       "at": 0,
+       "dur": 0.55,
+       "to": [
+        2.2,
+        0,
+        0.2
+       ],
+       "face": -34
+      },
+      {
+       "do": "cry",
+       "at": 0.65,
+       "dur": 1.5
+      },
+      {
+       "expr": "cry2",
+       "at": 0.1
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.1,
+       5.2,
+       14.0
+      ],
+      "look": [
+       0.1,
+       3.8,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.1,
+       5.1,
+       13.0
+      ],
+      "look": [
+       0.1,
+       3.8,
+       0
+      ],
+      "fov": 48
+     }
+    },
+    "cuts": [
+     {
+      "at": "Arre",
+      "raw": {
+       "from": {
+        "pos": [
+         -0.3,
+         5.3,
+         13.2
+        ],
+        "look": [
+         -0.3,
+         4.0,
+         0.2
+        ],
+        "fov": 48
+       },
+       "to": {
+        "pos": [
+         -0.3,
+         5.16,
+         11.799999999999999
+        ],
+        "look": [
+         -0.3,
+         4.0,
+         0.2
+        ],
+        "fov": 48
+       }
+      }
+     }
+    ]
+   },
+   "lines": [
+    "Main *ro pada.*",
+    "Arre, bas *battery khatam* ho gayi thi."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [],
+     "keep": true
+    },
+    {
+     "type": "onehair86",
+     "follow": "me"
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.12,
+         0,
+         0
+        ],
+        "aL": [
+         -0.75,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.32,
+         0
+        ],
+        "up": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "tearsmile2",
+       "at": 0.6
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -0.8900000000000001,
+      0,
+      -5.0
+     ],
+     "face": 0,
+     "expr": "softsmile",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0.3,
+       "dur": 60,
+       "hold": true,
+       "fade": 0.35,
+       "pose": {
+        "aL": [
+         0,
+         0,
+         2.2
+        ],
+        "neck": [
+         0.05,
+         0.35,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "surprised",
+       "at": "aur ruk"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.7,
+       5.3,
+       8.4
+      ],
+      "look": [
+       0.7,
+       3.7,
+       -5.35
+      ],
+      "fov": 47
+     },
+     "to": {
+      "pos": [
+       0.8,
+       5.2,
+       7.6
+      ],
+      "look": [
+       0.8,
+       3.8,
+       -5.35
+      ],
+      "fov": 47
+     }
+    },
+    "cuts": [
+     {
+      "at": "aur ruk",
+      "raw": {
+       "from": {
+        "pos": [
+         0.6,
+         5.7,
+         5.0
+        ],
+        "look": [
+         0.6,
+         4.5,
+         -5.35
+        ],
+        "fov": 46
+       },
+       "to": {
+        "pos": [
+         0.7,
+         5.7,
+         4.4
+        ],
+        "look": [
+         0.7,
+         4.5,
+         -5.35
+        ],
+        "fov": 46
+       }
+      }
+     }
+    ]
+   },
+   "lines": [
+    "Unhone mere *sir pe haath* rakha…",
+    "aur *ruk gayi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "onehair86",
+     "follow": "me",
+     "anim": [
+      {
+       "do": "turn",
+       "at": "safed baal",
+       "dur": 0.45
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.1,
+         0,
+         0
+        ],
+        "aL": [
+         -0.75,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.32,
+         0
+        ],
+        "up": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "surprised",
+       "at": "safed baal+.2"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       2.86,
+       6.6,
+       1.0
+      ],
+      "look": [
+       2.36,
+       5.0,
+       -5.35
+      ],
+      "fov": 44
+     },
+     "to": {
+      "pos": [
+       2.76,
+       6.4,
+       -0.9
+      ],
+      "look": [
+       2.4099999999999997,
+       5.3,
+       -5.1499999999999995
+      ],
+      "fov": 44
+     }
+    }
+   },
+   "lines": [
+    "Mera pehla",
+    "*safed baal.*"
+   ]
+  },
+  {
+   "set": "studio",
+   "mood": "vivid",
+   "setOpts": {
+    "color": "#2340a8"
+   },
+   "props": [
+    {
+     "type": "void86",
+     "theme": "blue"
+    },
+    {
+     "type": "strand86",
+     "y": 0.3,
+     "s": 1.35,
+     "top": "MUMMY",
+     "topSize": 0.15,
+     "anim": [
+      {
+       "do": "draw",
+       "at": 0,
+       "dur": 0.9
+      },
+      {
+       "do": "top",
+       "at": "Mummy",
+       "dur": 0.6
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "look": [
+       0,
+       5,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5,
+       10
+      ],
+      "look": [
+       0,
+       5,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Us pe *likha tha…*",
+    "*Mummy.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [],
+     "keep": true
+    },
+    {
+     "type": "onehair86",
+     "follow": "me",
+     "white": true
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": -8,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.05,
+         -0.3,
+         0
+        ],
+        "aL": [
+         -0.75,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.32,
+         0
+        ],
+        "up": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "nod",
+       "at": 0.75,
+       "dur": 0.6
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -0.8900000000000001,
+      0,
+      -5.0
+     ],
+     "face": 0,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         0,
+         0,
+         2.2
+        ],
+        "neck": [
+         0.05,
+         0.35,
+         0
+        ]
+       }
+      },
+      {
+       "do": "hum",
+       "at": 0,
+       "dur": 0.75
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.7,
+       5.6,
+       6.2
+      ],
+      "look": [
+       0.7,
+       4.1,
+       -5.35
+      ],
+      "fov": 47
+     },
+     "to": {
+      "pos": [
+       0.7,
+       5.6,
+       5.4
+      ],
+      "look": [
+       0.7,
+       4.2,
+       -5.35
+      ],
+      "fov": 47
+     }
+    }
+   },
+   "lines": [
+    "*Ab samjha?*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "step86",
+     "at": [
+      2.26,
+      0,
+      -5.35
+     ]
+    },
+    {
+     "type": "hair86",
+     "follow": "mummy",
+     "v": 1,
+     "anim": [],
+     "keep": true
+    },
+    {
+     "type": "onehair86",
+     "follow": "me",
+     "white": true
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.26,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "base": "sit",
+     "seat": 1.22,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         -0.02,
+         0,
+         0
+        ],
+        "aL": [
+         -0.75,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.32,
+         0
+        ],
+        "up": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "softsmile",
+       "at": "ghar"
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      -0.8900000000000001,
+      0,
+      -5.0
+     ],
+     "face": 0,
+     "expr": "softsmile",
+     "hold": {
+      "type": "phone",
+      "color": "#4a8cff",
+      "pose": false
+     },
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         0,
+         0,
+         2.2
+        ],
+        "neck": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": "ghar",
+       "dur": 60,
+       "hold": true,
+       "fade": 0.3,
+       "pose": {
+        "aL": [
+         0,
+         0,
+         2.2
+        ],
+        "neck": [
+         0,
+         0,
+         0
+        ],
+        "aR": [
+         -2.5,
+         0.35,
+         0
+        ]
+       }
+      },
+      {
+       "do": "hum",
+       "at": "ghar",
+       "dur": 2.0
+      },
+      {
+       "expr": "happy",
+       "at": "phone kar"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.7,
+       5.2,
+       8.0
+      ],
+      "look": [
+       0.7,
+       3.7,
+       -5.35
+      ],
+      "fov": 47
+     },
+     "to": {
+      "pos": [
+       0.7,
+       5.4,
+       5.8
+      ],
+      "look": [
+       0.7,
+       4.1,
+       -5.35
+      ],
+      "fov": 47
+     }
+    }
+   },
+   "lines": [
+    "Waise…",
+    "*ghar pahunch ke*",
+    "*phone kar dena.*"
+   ]
+  }
+ ]
+}

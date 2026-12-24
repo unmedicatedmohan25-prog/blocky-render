@@ -1,0 +1,356 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 84.837,
+ "lines": [
+  {
+   "text": "Is mohalle mein,",
+   "start": 0.0,
+   "end": 0.873
+  },
+  {
+   "text": "baal *umar* se nahi…",
+   "start": 0.873,
+   "end": 2.051
+  },
+  {
+   "text": "kisi ki *chinta* se",
+   "start": 2.051,
+   "end": 2.915
+  },
+  {
+   "text": "*safed* hote hain.",
+   "start": 2.915,
+   "end": 3.865
+  },
+  {
+   "text": "Main pehli baar *cycle* se gira…",
+   "start": 3.865,
+   "end": 5.413
+  },
+  {
+   "text": "aur mummy ka",
+   "start": 5.413,
+   "end": 5.997
+  },
+  {
+   "text": "*ek baal safed.*",
+   "start": 5.997,
+   "end": 7.138
+  },
+  {
+   "text": "*Sharma aunty* saath ki thi.",
+   "start": 7.138,
+   "end": 8.49
+  },
+  {
+   "text": "Ek bhi *safed baal nahi.*",
+   "start": 8.49,
+   "end": 9.776
+  },
+  {
+   "text": "Unka *koi tha hi nahi.*",
+   "start": 9.776,
+   "end": 11.212
+  },
+  {
+   "text": "Aur *meri mummy…*",
+   "start": 11.212,
+   "end": 12.053
+  },
+  {
+   "text": "*chaalis* ki umar mein",
+   "start": 12.053,
+   "end": 12.83
+  },
+  {
+   "text": "*aadhi safed.*",
+   "start": 12.83,
+   "end": 13.942
+  },
+  {
+   "text": "Sab *hanste* the.",
+   "start": 13.942,
+   "end": 14.798
+  },
+  {
+   "text": "*Main bhi.*",
+   "start": 14.798,
+   "end": 15.379
+  },
+  {
+   "text": "Mummy, aap toh *dadi* lagti ho.",
+   "start": 15.379,
+   "end": 16.891
+  },
+  {
+   "text": "Woh hans ke",
+   "start": 16.891,
+   "end": 17.627
+  },
+  {
+   "text": "*mehndi* laga leti…",
+   "start": 17.627,
+   "end": 18.785
+  },
+  {
+   "text": "Bas, *garmi* se hue hain.",
+   "start": 18.785,
+   "end": 20.675
+  },
+  {
+   "text": "Phir main *bada* hua.",
+   "start": 20.675,
+   "end": 21.634
+  },
+  {
+   "text": "Raat ko *der se* aane laga.",
+   "start": 21.634,
+   "end": 23.085
+  },
+  {
+   "text": "Mummy *har raat* phone karti…",
+   "start": 23.085,
+   "end": 24.714
+  },
+  {
+   "text": "*Pahunch gaya?*",
+   "start": 24.714,
+   "end": 25.62
+  },
+  {
+   "text": "Main bolta…",
+   "start": 25.62,
+   "end": 26.343
+  },
+  {
+   "text": "Mummy, *bachcha nahi* hoon main.",
+   "start": 26.343,
+   "end": 28.224
+  },
+  {
+   "text": "*Ek raat…*",
+   "start": 28.224,
+   "end": 29.025
+  },
+  {
+   "text": "mera *phone band* tha.",
+   "start": 29.025,
+   "end": 30.1
+  },
+  {
+   "text": "Main *party* mein tha.",
+   "start": 30.1,
+   "end": 31.411
+  },
+  {
+   "text": "Subah ghar pahuncha…",
+   "start": 31.411,
+   "end": 32.394
+  },
+  {
+   "text": "mummy *darwaze pe* baithi thi.",
+   "start": 32.394,
+   "end": 34.024
+  },
+  {
+   "text": "Unke *saare baal*",
+   "start": 34.024,
+   "end": 35.167
+  },
+  {
+   "text": "*safed* the.",
+   "start": 35.167,
+   "end": 36.589
+  },
+  {
+   "text": "Maine bola,",
+   "start": 36.589,
+   "end": 37.249
+  },
+  {
+   "text": "itna *kya ho gaya* mummy?",
+   "start": 37.249,
+   "end": 38.377
+  },
+  {
+   "text": "Kuch nahi. *Haath dho le.*",
+   "start": 38.377,
+   "end": 41.042
+  },
+  {
+   "text": "Phir ek din",
+   "start": 41.042,
+   "end": 41.422
+  },
+  {
+   "text": "mummy *so rahi* thi.",
+   "start": 41.422,
+   "end": 42.383
+  },
+  {
+   "text": "Maine unka *ek baal* dekha…",
+   "start": 42.383,
+   "end": 43.862
+  },
+  {
+   "text": "us pe kuch *likha tha.*",
+   "start": 43.862,
+   "end": 45.286
+  },
+  {
+   "text": "*Chaar July…*",
+   "start": 45.286,
+   "end": 46.17
+  },
+  {
+   "text": "mera *bukhaar.*",
+   "start": 46.17,
+   "end": 47.249
+  },
+  {
+   "text": "*Baarah March…*",
+   "start": 47.249,
+   "end": 48.177
+  },
+  {
+   "text": "mera *board ka paper.*",
+   "start": 48.177,
+   "end": 49.548
+  },
+  {
+   "text": "*Nau August…*",
+   "start": 49.548,
+   "end": 50.485
+  },
+  {
+   "text": "jab main *chillaya* tha,",
+   "start": 50.485,
+   "end": 51.581
+  },
+  {
+   "text": "aap mere liye *karti kya ho?*",
+   "start": 51.581,
+   "end": 53.38
+  },
+  {
+   "text": "*Har safed baal* pe…",
+   "start": 53.38,
+   "end": 54.821
+  },
+  {
+   "text": "*mera naam* tha.",
+   "start": 54.821,
+   "end": 56.184
+  },
+  {
+   "text": "Bas *ek baal kaala* bacha tha.",
+   "start": 56.184,
+   "end": 57.922
+  },
+  {
+   "text": "Us pe *likha tha…*",
+   "start": 57.922,
+   "end": 59.379
+  },
+  {
+   "text": "*Jis din ye paida hua.*",
+   "start": 59.379,
+   "end": 61.799
+  },
+  {
+   "text": "Us shaam mummy *bazaar* gayi.",
+   "start": 61.799,
+   "end": 63.152
+  },
+  {
+   "text": "*Raat* ho gayi.",
+   "start": 63.152,
+   "end": 63.848
+  },
+  {
+   "text": "*Phone band.*",
+   "start": 63.848,
+   "end": 64.743
+  },
+  {
+   "text": "Main *darwaze pe* baitha raha.",
+   "start": 64.743,
+   "end": 65.941
+  },
+  {
+   "text": "*Ek ghanta…*",
+   "start": 65.941,
+   "end": 67.194
+  },
+  {
+   "text": "*do ghante…*",
+   "start": 67.194,
+   "end": 68.281
+  },
+  {
+   "text": "Phir *mummy aayi.*",
+   "start": 68.281,
+   "end": 69.212
+  },
+  {
+   "text": "Main *ro pada.*",
+   "start": 69.212,
+   "end": 70.222
+  },
+  {
+   "text": "Arre, bas *battery khatam* ho gayi thi.",
+   "start": 70.222,
+   "end": 73.087
+  },
+  {
+   "text": "Unhone mere *sir pe haath* rakha…",
+   "start": 73.087,
+   "end": 74.929
+  },
+  {
+   "text": "aur *ruk gayi.*",
+   "start": 74.929,
+   "end": 76.004
+  },
+  {
+   "text": "Mera pehla",
+   "start": 76.004,
+   "end": 76.676
+  },
+  {
+   "text": "*safed baal.*",
+   "start": 76.676,
+   "end": 77.651
+  },
+  {
+   "text": "Us pe *likha tha…*",
+   "start": 77.651,
+   "end": 79.096
+  },
+  {
+   "text": "*Mummy.*",
+   "start": 79.096,
+   "end": 80.326
+  },
+  {
+   "text": "*Ab samjha?*",
+   "start": 80.326,
+   "end": 81.748
+  },
+  {
+   "text": "Waise…",
+   "start": 81.748,
+   "end": 82.525
+  },
+  {
+   "text": "*ghar pahunch ke*",
+   "start": 82.525,
+   "end": 83.584
+  },
+  {
+   "text": "*phone kar dena.*",
+   "start": 83.584,
+   "end": 84.487
+  }
+ ]
+}
