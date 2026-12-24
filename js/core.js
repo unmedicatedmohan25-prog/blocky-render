@@ -90,7 +90,7 @@ export function makeStage() {
   scene.add(key, key.target, hemi, flash);
   { // image-based light: night sky dome with a red moon glow, warm lamps low down and dark stone below, for real reflections and soft bounce
     const es = new THREE.Scene(), g = new THREE.SphereGeometry(10, 48, 32); es.add(new THREE.Mesh(g, new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 d; void main(){ d=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `varying vec3 d; void main(){ vec3 n=normalize(d); vec3 c=mix(vec3(.20,.13,.26),vec3(.055,.065,.20),smoothstep(-.05,.7,n.y)); c=mix(c,vec3(.040,.028,.040),smoothstep(.02,-.2,n.y)); float m=max(0.,dot(n,normalize(vec3(-.45,.45,-.78)))); c+=vec3(2.6,.62,.42)*pow(m,24.)+vec3(.40,.10,.12)*pow(m,3.); c+=vec3(1.3,.55,.18)*pow(max(0.,1.-abs(n.y+.02)*7.),2.)*smoothstep(.82,1.,sin(atan(n.x,n.z)*7.)); c+=vec3(.55,.60,.85)*pow(max(0.,dot(n,normalize(vec3(.5,.55,.8)))),5.); gl_FragColor=vec4(c,1.); }` })));
+      fragmentShader: `varying vec3 d; void main(){ vec3 n=normalize(d); vec3 c=mix(vec3(.13,.12,.17),vec3(.045,.065,.125),smoothstep(-.05,.7,n.y)); c=mix(c,vec3(.032,.030,.034),smoothstep(.02,-.2,n.y)); float m=max(0.,dot(n,normalize(vec3(-.45,.45,-.78)))); c+=vec3(2.6,.62,.42)*pow(m,24.)+vec3(.30,.07,.06)*pow(m,3.); c+=vec3(1.3,.55,.18)*pow(max(0.,1.-abs(n.y+.02)*7.),2.)*smoothstep(.82,1.,sin(atan(n.x,n.z)*7.)); c+=vec3(.55,.60,.85)*pow(max(0.,dot(n,normalize(vec3(.5,.55,.8)))),5.); gl_FragColor=vec4(c,1.); }` })));
     const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, .02).texture; scene.environmentIntensity = .8; }
   const keyDir = V(4, 9, 6), focus = p => { key.target.position.copy(p); key.position.copy(p).add(keyDir); }; focus(V(0, 1, 0)); // keep the shadow box on the action
   return { renderer, scene, cam, key, keyDir, hemi, flash, focus };
@@ -98,7 +98,7 @@ export function makeStage() {
 
 // ---------- post ----------
 // Per-frame look controls: reset automatically before every frame, then set what the shot needs.
-export const POST0 = { exposure: 1, bloom: .55, sat: 1.12, contrast: 1.06, tint: [1, 1, 1], vignette: .35, grain: .03, ca: 0, radial: 0, center: [.5, .5], lines: 0, lineColor: [1, 1, 1], lineSeed: 1, flash: 0, flashColor: [1, 1, 1], impact: 0, invert: 0, fade: 0, edge: 0, ao: 1, aoR: .32, dof: 1, focus: 0, haze: 1, hazeCol: [.105, .06, .17], shake: [0, 0, 0] };
+export const POST0 = { exposure: 1, bloom: .38, sat: .9, contrast: 1.1, tint: [1, 1, 1], vignette: .42, grain: .035, ca: 0, radial: 0, center: [.5, .5], lines: 0, lineColor: [1, 1, 1], lineSeed: 1, flash: 0, flashColor: [1, 1, 1], impact: 0, invert: 0, fade: 0, edge: 0, ao: 1, aoR: .32, dof: 1, focus: 0, haze: 1, hazeCol: [.055, .062, .095], shake: [0, 0, 0] };
 export const post = {}; export const resetPost = () => Object.assign(post, structuredClone(POST0)); resetPost();
 const FSQ = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy,0.,1.); }';
 export function makePost(renderer) {

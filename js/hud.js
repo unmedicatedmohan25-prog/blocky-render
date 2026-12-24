@@ -45,7 +45,15 @@ function art(n, inf, H, color) { // digit drawn once, reused for every frame
   const wh = document.createElement('canvas'); wh.width = c.width; wh.height = c.height; const e = wh.getContext('2d'); e.drawImage(top, 0, 0); e.globalCompositeOperation = 'source-in'; e.fillStyle = '#fff'; e.fillRect(0, 0, c.width, c.height);
   const o = { back: c, top, wh }; cache.set(key, o); return o;
 }
+// film version: one quiet numeral that breathes, no badge
 export function drawHud(g, w, h, o = {}) {
+  if (o.infinity) return drawInk(g, w, h, o);
+  const { n = 9, k = 1 } = o, x = (o.x ?? .5) * w, y = (o.y ?? .13) * h, H = h * .062, p = 1 - smooth(0, .4, k), a = smooth(0, .05, k); if (a <= 0) return;
+  g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle'; g.translate(x, y); g.scale(1 + p * .35, 1 + p * .35);
+  g.font = `900 ${H}px Ink`; g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = H * .35; g.fillStyle = p > 0 ? mix('#f3ece2', '#ff4a34', p) : '#f3ece2'; g.fillText(String(Math.round(n)), 0, 0);
+  g.font = `900 ${h * .0115}px Ink`; g.letterSpacing = h * .0034 + 'px'; g.shadowBlur = h * .006; g.globalAlpha = a * .82; g.fillStyle = '#f3ece2'; g.fillText('SAANS', h * .0017, H * .74); g.restore();
+}
+function drawInk(g, w, h, o = {}) {
   const { n = 9, k = 1, infinity = false, t = 0, label = 'SAANS BAAKI' } = o; if (k <= 0) return; const px = (v, d, s) => { v = v ?? d; return Math.abs(v) > 1.5 ? v : v * s; };
   const color = o.color || (n >= 4 ? '#ff7a2e' : n >= 2 ? '#ff4a2a' : n >= 1 ? '#ff2440' : '#b9c6ea'), H = px(o.size, infinity ? .1 : .15, h), A = art(n, infinity, H, color), x = px(o.x, infinity ? .25 : .175, w), y = px(o.y, infinity ? .19 : .213, h);
   const q = k < .13 ? lerp(1.55, .84, smooth(0, .13, k)) : 1 - .2 * Math.exp(-(k - .13) * 8) * Math.cos((k - .13) * 30), sh = Math.exp(-k * 5.5) * (1 - smooth(.7, 1, k)), sx = Math.sin(k * 97) * sh * H * .11, sy = Math.sin(k * 131 + 1) * sh * H * .08, W = A.back.width, HH = A.back.height, gc = infinity ? '#ffc23a' : color;
