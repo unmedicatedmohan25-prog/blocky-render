@@ -4,7 +4,7 @@
 import { THREE, V, clamp, lerp, smooth, rng, smoothNormals } from './core.js';
 import { surf } from './body_veer.js';
 const PI = Math.PI, TAU = PI * 2, Q = () => new THREE.Quaternion(), M4 = () => new THREE.Matrix4();
-const COL = { skin: '#8c9599', skinD: '#5a6066', vein: '#343442', black: '#2d3036', kurta: '#465374', kurtaD: '#1b2030', rot: '#14161d', band: '#1a1d29', stitch: '#5c5648', dhoti: '#8a8c8c', dhotiD: '#45474b', scarf: '#754738', scarfD: '#3a211c', belt: '#4a3a36', wrap: '#878680' };
+const COL = { skin: '#8c9599', skinD: '#5a6066', vein: '#343442', black: '#2d3036', kurta: '#434a5c', kurtaD: '#1b2030', rot: '#14161d', band: '#1a1d29', stitch: '#5c5648', dhoti: '#8a8c8c', dhotiD: '#45474b', scarf: '#754738', scarfD: '#3a211c', belt: '#4a3a36', wrap: '#878680' };
 
 // ---------- small maths ----------
 function curve(keys) { // monotone cubic through [x, y] keys, x ascending

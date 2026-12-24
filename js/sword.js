@@ -27,7 +27,7 @@ const REFL = k => `{ vec3 wn = inverseTransformDirection(normal, viewMatrix), R 
   outgoingLight += e*diffuseColor.rgb*gM*uRefl*mix(.35,1.,sh); ${k} }`;
 const PARS = 'uniform float uElA,uRefl,uKind,uT;';
 const CHARGE = `float A = uElA, fr = vF.y, z = vF.x; if (A > .01) { float fz = 1.-clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
-    if (uKind < 1.5) { float g = nz(vec3(z*34.+uT*2.2,vR.y*90.,vR.x*90.+uT)); outgoingLight *= 1.-.25*A; outgoingLight += A*(vec3(.16,.34,.44)*pow(fz,2.5) + vec3(.008,.030,.042) + vec3(.55,.75,.85)*smoothstep(.70,.82,g)*.45); }
+    if (uKind < 1.5) { outgoingLight *= 1.-.18*A; outgoingLight += A*(vec3(.17,.26,.31)*pow(fz,2.5) + vec3(.004,.011,.015)); }
     else if (uKind < 2.5) { float sd = floor(uT*16.+.001)*3.7; vec3 q = vec3(vR.z*30.+sd, vR.y*46.+sd, vR.x*46.); q += .9*(vec3(nz(q*2.3),nz(q*2.3+9.),0.)-.5); float n = abs(nz(q)-.5), m = nz(vec3(vR.z*9.-uT*7.,sd,3.)); float on = smoothstep(.32,.62,m); outgoingLight += A*on*(vec3(3.2,2.8,4.2)*smoothstep(.026,.004,n) + vec3(.34,.17,.95)*pow(smoothstep(.20,.0,n),2.)*.8) + A*vec3(.05,.03,.13)*(.4+fz); }
     else { float h = A*smoothstep(.080,.20,z)*(smoothstep(.66,.0,fr)*.92+.10)*(.55+.75*nz(vec3(z*17.-uT*1.4,fr*3.,uT*1.8))); outgoingLight += mix(vec3(.75,.045,.006), vec3(3.4,1.25,.30), clamp(h*h*1.25,0.,1.))*h*1.35; } }`;
 const steelMat = (o, uni, rot) => surf({ rough: .2, metal: 1, ...o }, 'steel' + !!rot, { ...BL, uni, pars: PARS,
@@ -53,7 +53,7 @@ function sprites(n, uT) {
       if(vD.w>2.5){ if(r>1.) discard; float nz=sqrt(1.-r*r), f=pow(1.-nz,2.); vec3 c=vec3(.015,.035,.045)+vec3(.30,.44,.54)*f+vec3(.55,.24,.18)*smoothstep(.55,.95,dot(q,vec2(-.5,-.6))+.3)*.5+vec3(2.2,2.3,2.4)*smoothstep(.24,.08,length(q-vec2(-.32,.38))); float a=smoothstep(1.,.88,r)*vD.y; gl_FragColor=vec4(c*a,a*(.22+.5*f)); return; }
       if(vD.w>1.5){ float y=q.y*.5+.5; vec2 p=vec2(q.x*(1.05+1.5*y*y),q.y); p.x+=(vn(vec2(q.y*1.6-uT*3.4,vD.z*31.))-.5)*1.1*y; vec2 w=vec2(p.x*1.7+vD.z*23.,q.y*1.15-uT*3.6+vD.z*11.); w+=(vec2(vn(w*1.7),vn(w*1.7+5.))-.5)*.9; float n=vn(w)*.55+vn(w*2.2)*.29+vn(w*4.7)*.16, d=1.-length(vec2(p.x*1.15,p.y))-n*(.30+.75*y)+.10; float e=smoothstep(.0,.62,d); vec3 c=mix(vec3(.85,.07,.008),vec3(2.0,.52,.06),smoothstep(.08,.45,e)); c=mix(c,vec3(2.7,1.45,.42),smoothstep(.45,.95,e)*(1.-.6*y)); e*=vD.y; gl_FragColor=vec4(c*e,e*.32); return; }
       if(vD.w>.5){ float e=pow(max(0.,1.-r),2.2)*(.5+.8*vn(q*2.5+vD.z*9.))*vD.y; gl_FragColor=vec4(vec3(2.4,.30,.08)*e,e*.3); return; }
-      vec2 w=q*1.6+vD.z*17.; w+=1.3*vec2(vn(w*1.3),vn(w*1.3+7.)); float n=vn(w)*.6+vn(w*2.3)*.28+vn(w*5.1)*.12; float a=smoothstep(1.,.25,r+(.5-n)*1.1)*smoothstep(.22,.62,n)*vD.y; gl_FragColor=vec4(mix(vec3(.012,.010,.014),vec3(.075,.060,.068),smoothstep(.4,.8,n)*(.5+.5*q.y))*a,a); }` }));
+      vec2 w=q*1.6+vD.z*17.; w+=1.3*vec2(vn(w*1.3),vn(w*1.3+7.)); float n=vn(w)*.6+vn(w*2.3)*.28+vn(w*5.1)*.12; float a=smoothstep(1.,.25,r+(.5-n)*1.1)*smoothstep(.22,.62,n)*vD.y; gl_FragColor=vec4(mix(vec3(.016,.013,.017),vec3(.115,.092,.100),smoothstep(.4,.8,n)*(.5+.5*q.y))*a,a); }` }));
   m.frustumCulled = false; m.renderOrder = 4; return { mesh: m, n, dir: dir.value, set(i, p, s, a, seed, kind = 0, len = 1) { c.setXYZ(i, p.x, p.y, p.z); d.setXYZW(i, s, a, seed, kind); l.setX(i, len); }, done() { c.needsUpdate = d.needsUpdate = l.needsUpdate = true; } };
 }
 // hair-thin electric filaments: camera-facing ribbons with a hot core and a soft violet skirt
@@ -66,7 +66,7 @@ function hairs(n, m) {
 // thin film of running water over the steel, thicker where it gathers
 function film(g, uT, uA) {
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uT, uA }, vertexShader: `attribute vec3 onormal; uniform float uT,uA; varying vec3 vN,vP; varying float vH; ${GN} void main(){ float h=vn(vec2(position.z*30.-uT*3.2,sign(onormal.x)*4.+position.y*30.)); h=h*h*(.6+.8*vn(vec2(position.z*9.-uT*1.3,7.))); vH=h; vec4 mv=modelViewMatrix*vec4(position+onormal*(.0008+.0062*h)*uA,1.); vN=normalMatrix*onormal; vP=mv.xyz; gl_Position=projectionMatrix*mv; }`,
-    fragmentShader: `varying vec3 vN,vP; varying float vH; uniform float uT,uA; void main(){ vec3 X=dFdx(vP),Y=dFdy(vP); vec3 n=normalize(normalize(vN)+.55*normalize(cross(X,Y))), v=normalize(-vP); float f=pow(1.-clamp(dot(n,v),0.,1.),2.6); vec3 r=(vec4(reflect(-v,n),0.)*viewMatrix).xyz; vec3 e=vec3(.10,.15,.22)+vec3(1.5,.75,.60)*smoothstep(.88,.98,dot(r,normalize(vec3(-.45,.45,-.78))))+vec3(.75,.88,1.05)*smoothstep(.62,.92,dot(r,normalize(vec3(.5,.55,.8)))); float a=(.06+.62*f+.30*smoothstep(.45,.8,vH))*uA; gl_FragColor=vec4(e*(.35+.9*f)+vec3(.010,.035,.045),a); }` });
+    fragmentShader: `varying vec3 vN,vP; varying float vH; uniform float uT,uA; void main(){ vec3 X=dFdx(vP),Y=dFdy(vP); vec3 n=normalize(normalize(vN)+.55*normalize(cross(X,Y))), v=normalize(-vP); float f=pow(1.-clamp(dot(n,v),0.,1.),2.6); vec3 r=(vec4(reflect(-v,n),0.)*viewMatrix).xyz; vec3 e=vec3(.11,.14,.18)+vec3(1.5,.75,.60)*smoothstep(.88,.98,dot(r,normalize(vec3(-.45,.45,-.78))))+vec3(.75,.88,1.05)*smoothstep(.62,.92,dot(r,normalize(vec3(.5,.55,.8)))); float a=(.06+.62*f+.30*smoothstep(.45,.8,vH))*uA; gl_FragColor=vec4(e*(.35+.9*f)+vec3(.006,.016,.020),a*.8); }` });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 3; return o;
 }
 const KIND = { water: 1, lightning: 2, fire: 3 };
@@ -107,7 +107,7 @@ export function buildSword(kind = 'veer') {
   const fx = {
     water(t, k) { for (let i = 0; i < SP.n; i++) { const d = S0[i], per = .5 + d[1] * .5, f = ((d[0] * 9 + t) / per) % 1, on = i < 42, z = lerp(.16, L, d[2]), hang = .35, fall = Math.max(0, f - hang) * per, p = V(0, profile(z, L).bot, z).addScaledVector(up, -.004 - 4.2 * fall * fall).add(V((d[3] - .5) * .007, 0, 0)); if (on) SP.set(i, p, (.0022 + .0030 * d[3]) * Math.min(1, f / hang) * k, .95 * smooth(1, .8, f), d[3], 3, 1.15 + 3.2 * fall); else SP.set(i, OFF, 0, 0, 0); } },
     fire(t, k) { for (let i = 0; i < SP.n; i++) { const d = S0[i]; if (i >= 60) { const f = (d[0] + t * (1 + d[1])) % 1, z = lerp(.2, L, d[2]); SP.set(i, V((d[3] - .5) * .05 * f, axis(z), z - .1 * f).addScaledVector(up, f * .20), .0045, k * (1 - f), d[3], 1); continue; }
-      const f = (d[0] + t * (1.5 + d[1] * .9)) % 1, z = lerp(.13, L - .015, (i + d[2]) / 60), b = Math.sin(Math.PI * Math.min(1, f * 1.15) ** .6), s = (.017 + .020 * d[3]) * (.7 + .5 * f) * (.6 + .4 * k); SP.set(i, V((d[2] - .5) * .008, lerp(profile(z, L).bot, profile(z, L).top, .35 + .5 * d[1]), z - .035 * f * f).addScaledVector(up, .008 + f * .055), s, .62 * Math.max(0, b) * k, d[3], 2, 2.1); } },
+      const f = (d[0] + t * (1.5 + d[1] * .9)) % 1, z = lerp(.13, L - .015, clamp((i + d[2]) / 60 + (d[3] - .5) * .09 + .02 * Math.sin(i * 1.7 + t * 5))), b = Math.sin(Math.PI * Math.min(1, f * 1.15) ** .6), s = (.020 + .030 * d[3] * d[1]) * (.7 + .5 * f) * (.6 + .4 * k); SP.set(i, V((d[2] - .5) * .008, lerp(profile(z, L).bot, profile(z, L).top, .35 + .5 * d[1]), z - .035 * f * f).addScaledVector(up, .008 + f * .055), s, .46 * Math.max(0, b) * k, d[3], 2, 1.45 + .8 * d[2]); } },
     lightning(t, k) { const q = rng(Math.floor(t * 16 + 1e-3) * 13 + 5); for (let i = 0; i < 11; i++) { const hop = i > 6, z0 = lerp(.10, L - .12, q()), ln = hop ? .05 + q() * .09 : .16 + q() * .26, a0 = q() * PI2, tw = (q() - .5) * 5, p = []; let jx = 0, jy = 0; for (let j = 0; j < 18; j++) { const s = j / 17, z = Math.min(L + .02, z0 + ln * s), a = a0 + tw * s, b = profile(Math.min(z, L - .002), L), H = (b.top - b.bot) / 2; jx = jx * .6 + (q() - .5) * .006; jy = jy * .6 + (q() - .5) * .009; const o = hop ? .050 * Math.sin(Math.PI * s) * (i % 2 ? 1 : .6) : .002 + .006 * Math.sin(Math.PI * s); p.push(V(Math.cos(a) * (.0045 + o * .7) + jx, axis(z) + Math.sin(a) * (H + o) + jy, z)); } HR.set(i, p, hop ? .0042 : .0052, k * (.35 + .65 * q())); } HR.done(); },
   };
 
@@ -115,7 +115,7 @@ export function buildSword(kind = 'veer') {
     T = t; uT.value = t; root.updateWorldMatrix(true, false); up.set(0, 1, 0).applyQuaternion(root.getWorldQuaternion(wq).invert());
     if (K) { gaps.forEach((z, g) => { const y = axis(z), fl = .8 + .2 * Math.sin(t * 9 + g * 2.3) * Math.sin(t * 5.3 + g);
       for (let i = 0; i < NS - 1; i++) { const f = (i / (NS - 1) + g * .137 + t * .55) % 1, a = g * 2.1 + i * 2.4; sm.set(g * NS + i, V(Math.sin(a) * .010 + Math.sin(f * 5 + a) * .010 * f, y - .004, z + Math.cos(a) * .012).addScaledVector(up, f * .095), .017 + .034 * f, .92 * Math.min(1, f * 6) * (1 - f) ** 1.1, (g * 7 + i) * .173 % 1); }
-      sm.set(g * NS + NS - 1, V(0, y, z), .030, fl, g * .31, 1); }); sm.done(); }
+      sm.set(g * NS + NS - 1, V(0, y, z), .024, fl * .5, g * .31, 1); }); sm.done(); }
     if (SP) { const on = el && amt > .01; SP.mesh.visible = !!on && el !== 'lightning'; HR.mesh.visible = !!on && el === 'lightning'; if (on) { fx[el](t, amt); SP.done(); } }
   }
   function setElement(name, amount = 1, t = T) {
