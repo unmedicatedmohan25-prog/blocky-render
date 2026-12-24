@@ -19,7 +19,7 @@ const sm = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * 
 function text(g, str, x, y, px, track, fill, a, line) { g.save(); g.globalAlpha = a; g.font = `900 ${px}px Ink`; g.letterSpacing = track * px + 'px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; if (line) { g.lineWidth = px * line; g.strokeStyle = 'rgba(14,5,14,.85)'; g.strokeText(str, x + track * px / 2, y); } g.fillStyle = fill; g.fillText(str, x + track * px / 2, y); g.restore(); }
 function titles(g, w, h, fr) {
   for (const q of ATTACKS) { const f = fr - q.a; if (f < 0 || f >= 15) continue; const a = sm(-1, 2, f) * (1 - sm(11, 15, f)); text(g, q.name, w / 2, h * .25, h * .021, lerp(.42, .26, sm(0, 6, f)), '#ffd52e', a, .28); }
-  const f = fr - END.from; if (f < 50) return; const v = sm(50, 72, f), G = g.createLinearGradient(0, h * .10, 0, h * .42); G.addColorStop(0, 'rgba(10,5,24,0)'); G.addColorStop(.5, `rgba(10,5,24,${.82 * v})`); G.addColorStop(1, 'rgba(10,5,24,0)'); g.fillStyle = G; g.fillRect(0, h * .10, w, h * .32);
+  const f = fr - END.from; if (f < 50) return; const v = sm(50, 72, f), G = g.createLinearGradient(0, h * .10, 0, h * .42); G.addColorStop(0, 'rgba(6,8,13,0)'); G.addColorStop(.5, `rgba(6,8,13,${.82 * v})`); G.addColorStop(1, 'rgba(6,8,13,0)'); g.fillStyle = G; g.fillRect(0, h * .10, w, h * .32);
   LINES.forEach(([s, a, b], i) => { const c = i ? '#ffe08a' : '#f6efe2', y = h * (.185 + i * .092); text(g, a, w / 2, y, h * .0245, .03, c, sm(s, s + 14, f), .16); text(g, b, w / 2, y + h * .035, h * .0245, .03, c, sm(s + 9, s + 23, f), .16); });
 }
 export default async (stage) => {
