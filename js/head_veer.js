@@ -35,7 +35,7 @@ function makeSkull(old) {
     z += 5.8 * Math.pow(G(an - 13.8, 6) * G(y - 66.5, 6.4), 1.2) - 1.8 * G(Math.hypot(an - 13, (y - 66) / 1.12) - 7.6, 1.5) * smooth(8, 14, an) * smooth(58, 64, y); // wings and the groove behind them
     z -= 6.5 * G(an - 6.6, 3.5) * G(y - 60.2, 2.3);                                         // nostrils
     y = y0; z += 4.4 * G(y - 127 - a * .03, 8) * G(a - 28, 24) - 1.2 * G(a, 6) * G(y - 117, 8);         // brow ridge
-    z -= (old ? 8 : 6.5) * G(a - 35, 23) * G(y - 104, 18) + (old ? 5.4 : 4) * G(a - 14, 7) * G(y - 110, 11);   // sockets
+    z -= (old ? 8 : 6.5) * G(a - 35, 23) * G(y - 104, 18) + (old ? 5.4 : 4) * G(a - 14, 7) * G(y - 110, 11) + 5 * G(a - 18, 9) * G(y - 101, 17);   // sockets
     z += (old ? 9 : 10.5) * G(a - 54 + (y - 74) * .35, 17) * G(y - 70, y > 70 ? 14 : 19) - (old ? 6 : 1.5) * G(a - 51 + (y - 46) * .2, 13) * G(y - 46, 13); // cheekbone and hollow, outer rim of the socket
     z += 3.6 * G(a, 24) * G(y - 42, 17) - 4 * G(a, 18) * G(y - 23.5, 4.6) + 5 * G(a, 15) * G(y - 9, 9) - .9 * G(a, 2.4) * G(y - 10, 6); // tooth arch, chin fold, chin
     z -= .85 * G(X, 2.6) * G(y - 52, 5.5); z += .55 * G(a - 4.2, 1.8) * G(y - 51, 5);         // philtrum
@@ -47,7 +47,7 @@ function makeSkull(old) {
     else z += .5 * G(e, 11) * G(yy - 79.5, 4);
     return z; };
   const E = { ...EYE, z: 0 }; let ready = false;
-  const ell = (x, y, g = 0) => { const dx = Math.abs(x) - E.x, q = 1 - (dx / ((dx < 0 ? 44 : E.a) + g)) ** 2 - ((y - E.y) / (E.b + g)) ** 2; const wrap = Math.max(0, Math.abs(x) - E.x - 6) ** 2 * WRAP; return (q > 0 ? E.z + (E.c + g) * Math.sqrt(q) : E.z - 40 * Math.min(1, -q)) - wrap; };
+  const ell = (x, y, g = 0) => { const dx = Math.abs(x) - E.x, q = 1 - (dx / ((dx < 0 ? 44 : E.a) + g)) ** 2 - ((y - E.y) / (E.b + g)) ** 2; const wrap = Math.max(0, Math.abs(x) - E.x - 6) ** 2 * WRAP; return (q > 0 ? E.z + (E.c + g) * Math.sqrt(q) : E.z - 40 * Math.min(1, -q)) - wrap + .27 * Math.max(0, -dx); };
   const at = (th, y) => { const p = prof(y), s = Math.sin(th), c = Math.cos(th), d = c >= 0 ? p.f : p.b, n = c >= 0 ? p.n : 2.1, r = Math.pow(Math.pow(Math.abs(s) / p.w, n) + Math.pow(Math.abs(c) / d, n), -1 / n), x = r * s; let z = p.c + r * c; if (c > 0) z += form(x, y) * smooth(0, .4, c); if (ready && c > .3 && Math.abs(Math.abs(x) - E.x) < 38 && Math.abs(y - E.y) < 35) z = smax(z, ell(x, y, 2.4), 3); return [x, y, z]; };
   const theta = (x, y) => { const p = prof(y), a = Math.min(Math.abs(x), p.w * .985), z = p.f * Math.pow(1 - Math.pow(a / p.w, p.n), 1 / p.n); return Math.sign(x) * Math.atan2(a, z); };
   const geoN = (th, y) => { const e = .005, h = .5, a = at(th + e, y), b = at(th - e, y), c = at(th, Math.min(225.5, y + h)), d = at(th, Math.max(-3.9, y - h)); return nrm(cross(add(a, b, -1), add(c, d, -1))); };
@@ -91,7 +91,7 @@ float skinH(vec3 p){ float a=abs(p.x), y=p.y, fr=smoothstep(0.,40.,p.z), h=0.;
   h+=gF*.10*(n3(p*.62+3.)-.5)*(1.-vX.y); }
   if(vX.x>.01) h-=gF*vX.x*.20*smoothstep(.45,.95,n3(vec3(p.x*1.25,p.y*.16,2.)));                                     // lip creases
   h-=gW*fr*uAng*(.75*ln(a-5.6-(y-120.)*.06,1.3)*smoothstep(109.,115.,y)*smoothstep(137.,127.,y)+.45*ln(y-111.-a*.3,1.1)*smoothstep(9.,4.,a));  // frown
-  if(y>134.&&p.z>20.) for(int i=0;i<4;i++){ float f=float(i), yy=y+2.*sin(p.x*.05+f*1.9)+3.5*(n3(vec3(p.x*.07,f*7.,1.))-.5)-(147.+f*6.8); float A=${old ? '.62' : '.10+.30*uSad'}; h-=gW*fr*A*ln(yy,${old ? '1.25' : '1.'})*smoothstep(50.,26.,a)*smoothstep(.22,.5,n3(vec3(p.x*.06,f*3.,9.))); } // forehead
+  if(y>134.&&p.z>20.) for(int i=0;i<4;i++){ float f=float(i), yy=y+2.*sin(p.x*.05+f*1.9)+3.5*(n3(vec3(p.x*.07,f*7.,1.))-.5)-(147.+f*6.8); float A=${old ? '.62' : '.03+.30*uSad'}; h-=gW*fr*A*ln(yy,${old ? '1.25' : '1.'})*smoothstep(50.,26.,a)*smoothstep(.22,.5,n3(vec3(p.x*.06,f*3.,9.))); } // forehead
   if(a>50.&&p.z>10.&&abs(y-101.)<26.){ vec2 q=vec2(a-61.,y-101.); float r=length(q), t=atan(q.y,q.x)+(n3(vec3(q*.12,4.))-.5)*.5; h-=gW*fr*${old ? '.55' : '.07'}*pow(.5+.5*cos(t*10.),7.)*smoothstep(2.,6.,r)*smoothstep(24.,12.,r)*smoothstep(1.25,.7,abs(t)); } // crow's feet
   if(a>6.&&y<96.&&y>66.&&p.z>10.){ vec2 q=(vec2(a,y)-vec2(35.,103.5))*vec2(.72,1.); float r=length(q)+(n3(vec3(q*.15,1.))-.5)*1.6, lo=smoothstep(-3.,-9.,q.y); h-=gW*fr*lo*${old ? '(.40*ln(r-20.,.9)+.45*ln(r-23.5,1.1)+.35*ln(r-27.5,1.))' : '(.04*ln(r-21.,1.2))'}; } // under the eyes
   if(y>24.&&y<72.&&a<40.&&p.z>20.){ float d=a-(15.5+(67.-y)*.47)+(n3(vec3(y*.12,5.,1.))-.5)*1.5; h-=gW*fr*${old ? '.28' : '.06'}*ln(d,1.7)*smoothstep(27.,38.,y)*smoothstep(70.,63.,y); }
@@ -128,7 +128,7 @@ const skinMat = o => { const u = { uAng: { value: 0 }, uSad: { value: 0 }, uCry:
 // ---------- eye: iris fibres seen through a cornea, limbus, veins, one soft catch light ----------
 const eyeMat = o => { const u = { uIr: { value: o.ir }, uGlow: { value: 0 }, uRed: { value: 0 } }, C = h => `vec3(${col(h).map(v => v.toFixed(4)).join()})`, m = toon({ color: '#ffffff', vertexColors: true, rim: 0, rough: .1 }); m.userData.uShade.value.setRGB(...o.bounce); m.userData.U = u;
   return extendMat(m, 'eye' + (o.old ? 1 : 0), u, { vert: 'varying vec2 vE;', vmain: 'vE = uv;', head: 'varying vec2 vE; uniform float uIr,uGlow,uRed; vec3 gIris;', color: `float eR=length(vE)/uIr;
-    { vec3 vo=normalize(vViewPosition)*vNM; vec2 q=vE-vo.xy/max(vo.z,.35)*1.7*smoothstep(1.05,.5,eR); float r=length(q)/uIr; vec2 d=q/max(length(q),1e-3);
+    { vec3 vo=normalize(vViewPosition)*vNM; vec2 q=vE-vo.xy/max(vo.z,.35)*.7*smoothstep(1.05,.5,eR); float r=length(q)/uIr; vec2 d=q/max(length(q),1e-3);
       float f=n3(vec3(d*7.,r*1.6))*.55+n3(vec3(d*19.,r*2.6+5.))*.45, cr=n3(vec3(d*4.,r*7.+9.));
       vec3 ir=mix(${C(o.iris[0])},${C(o.iris[1])},smoothstep(.30,.62,r)); ir=mix(ir,${C(o.iris[2])},smoothstep(.4,.85,f)*.6); ir*=.72+.56*f; ir*=1.-.45*smoothstep(.55,.75,cr)*smoothstep(.45,.6,r); ir+=${C(o.iris[2])}*.35*ln(r-.47-.03*(cr-.5),.05);
       #if NUM_DIR_LIGHTS > 1
@@ -161,7 +161,7 @@ export function hairMat({ spec = .3, second = .2, warm = [1, .72, .52], bounce =
         outgoingLight+=lc*vis*vD.w*(s1*${F(spec)}*(.4+1.2*vD.y)*vec3(1.,.97,.94)+s2*${F(second)}*(.25*vec3(${warm.map(F)})+tint*diffuseColor.rgb*1.4)*(.5+vD.y));
         outgoingLight+=lc*diffuseColor.rgb*${F(back)}*pow(max(0.,dot(-L,V0)),3.)*vD.x*smoothstep(-.6,.3,nl); }
       #endif
-      ${cool ? `outgoingLight=mix(outgoingLight,vec3(.88,.94,1.06)*dot(outgoingLight,vec3(.34,.46,.20)),${F(cool)});` : ''}
+      ${cool ? `outgoingLight=mix(outgoingLight,vec3(.88,.94,1.06)*.66*dot(outgoingLight,vec3(.34,.46,.20)),${F(cool)});` : ''}
     }` });
 }
 
@@ -178,7 +178,7 @@ function buildFace(o) {
     c = mixc(c, red, f * (old ? .34 : .5) * clamp(.95 * G(a, 13) * G(y - 69, 9) + .75 * G(a - 46, 15) * G(y - 69, 10) + .3 * G(a, 12) * G(y - 10, 9) + .35 * G(a - 35, 22) * G(y - 82, 8)));
     c = mixc(c, mul(skin, [.97, 1.0, .86]), f * .5 * smooth(125, 150, y)); c = old ? mixc(c, mul(skin, [.60, .47, .52]), f * .75 * G(a - 34, 20) * G(y - 78, 9)) : mixc(c, mul(skin, [.78, .64, .66]), f * .25 * G(a - 27, 15) * G(y - 78, 6));
     let k = 1.35 * G(a - 6.8, 3.5) * G(y - 60, 2.3) + .30 * G(a, 15) * G(y - 57, 3.4) + .42 * G(a - 13, 7) * G(y - 110, 11) + .3 * G(a - 34, 22) * G(y - 122, 4) + .22 * G(a, 14) * G(y - 23.5, 3.5) + (old ? .12 : .07) * G(a - 15.5 - (67 - y) * .47, 2) * smooth(34, 42, y) * smooth(70, 64, y); k *= f;
-    k += .4 * smooth(6, -4, y); if (z > 0) k += .45 * smooth(-26, 4, y - hairY(x)) * smooth(60, 90, y); k += .4 * smooth(66, 75, a) * smooth(30, -5, z) * smooth(140, 100, y); return ao(c, k); };
+    k += .4 * smooth(6, -4, y); if (z > 0) k += .45 * smooth(-26, 4, y - hairY(x)) * smooth(60, 90, y) * (old ? 1 : .5); k += .4 * smooth(66, 75, a) * smooth(30, -5, z) * smooth(140, 100, y); c = ao(c, k); return old || z < 0 ? c : mixc(c, [.016, .014, .015], .9 * smooth(-1, 9, y1 - hairY(x)) * smooth(120, 150, y1)); };
   // ----- skull -----
   const E = S.E, eyeR = [31.5, 34], mC = [0, 39.5], mR = [37, 22];
   const inHole = (x, y, z) => z > 20 && (((Math.abs(x) - E.x) / eyeR[0]) ** 2 + ((y - E.y) / eyeR[1]) ** 2 < .86 || ((x - mC[0]) / mR[0]) ** 2 + ((y - mC[1]) / mR[1]) ** 2 < .86);
@@ -231,9 +231,9 @@ function buildFace(o) {
         c = ao(c, .25 * (G(t, .07) + G(t - 1, .05)) * G(d, 2.4)); return { h, c, x: [0, .55 * G(d, .55) + (top ? 0 : .30 * cry * G(d, 7)), 0, .25] }; });
       // lid margin: a wet pink rim that turns in to the eyeball
       { const edge = G0[0], ball = loop.map(q => { const y = q[1] + (q[3] ? .25 : -.25); return [q[0], y, S.ell(q[0], y, 0) - .15]; }), md = edge.map((p, i) => { const q = add(mul(p, .45), ball[i], .55); q[1] += loop[i][3] ? .5 : -.35; return q; }), dp = ball.map((p, i) => [p[0], p[1] + (loop[i][3] ? 3 : -3), p[2] - 9]); const dq = ball.map(p => [lerp(p[0], s * E.x, .15), lerp(p[1], E.y, .1), p[2] - 34]); B.grid([edge, md, ball, dp, dq], true, (j, i) => [0, loop[i][3] ? -.8 : .8, .7], (j, i) => j > 2 ? [.010, .002, .002] : ao(mixc(mul(skin, j > 1 ? .25 : 1), col(old ? '#8a4a44' : '#b8584c'), (j > 1 ? .12 : .72) * wide), (loop[i][3] ? .75 : .22) + (j > 1 ? .5 : 0) + (j > 2 ? 1 : 0)), null, j => [0, j < 2 ? 1 : 0, 0, 0]);
-        { const cx = 13.9, cy = (low(.07) + up(.07)) / 2, cz = S.ell(cx, cy, 0) + .2, h = Math.min(2, (up(.07) - low(.07)) * .55 + .3), g = []; for (let j = 0; j <= 8; j++) { const v = j / 8 * PI; g.push(Array.from({ length: 14 }, (_, i) => { const u = i / 14 * PI * 2; return [s * (cx + Math.cos(v) * 3.4), cy + Math.sin(v) * Math.cos(u) * h, cz - .5 + Math.sin(v) * Math.sin(u) * 1.2]; })); } B.grid(g, true, (j, i, p) => [p[0] - s * cx, p[1] - cy, p[2] - cz], () => ao(mixc(skin, col('#b0605a'), .6), .3), null, () => [0, .5, 0, 0]); } }
+        if (open > .25) { const cx = 13.9, cy = (low(.07) + up(.07)) / 2, cz = S.ell(cx, cy, 0) + .2, h = Math.min(2, (up(.07) - low(.07)) * .55 + .3), g = []; for (let j = 0; j <= 8; j++) { const v = j / 8 * PI; g.push(Array.from({ length: 14 }, (_, i) => { const u = i / 14 * PI * 2; return [s * (cx + Math.cos(v) * 3.4), cy + Math.sin(v) * Math.cos(u) * h, cz - .5 + Math.sin(v) * Math.sin(u) * 1.2]; })); } B.grid(g, true, (j, i, p) => [p[0] - s * cx, p[1] - cy, p[2] - cz], () => ao(mixc(skin, col('#b0605a'), .6), .3), null, () => [0, .5, 0, 0]); } }
       // eyeball
-      const ic = [E.x + s * clamp(e.gaze[0], -1, 1) * 8.5 - 3.4, 102.2 + clamp(e.gaze[1], -1, 1) * 5.5 + shock * .6 - ang];
+      const ic = [E.x + s * clamp(e.gaze[0], -1, 1) * 8.5 - 4.2, 102 + clamp(e.gaze[1], -1, 1) * 5.5 + shock * .6 - ang];
       { const g = [], Uv = []; for (let j = 0; j <= 30; j++) { const r = [], ur = []; for (let i = 0; i <= 40; i++) { let x = lerp(5, 66, i / 40), y = lerp(72, 131, j / 30); const q = Math.hypot((x - E.x) / (x < E.x ? 44 : E.a), (y - E.y) / E.b); if (q > .97) { x = E.x + (x - E.x) * .97 / q; y = E.y + (y - E.y) * .97 / q; } const cr = Math.hypot(x - ic[0], y - ic[1]) / (o.ir * 1.05); r.push([s * x, y, S.ell(x, y, 0) + 1.2 * Math.sqrt(Math.max(0, 1 - cr * cr))]); ur.push([s * (x - ic[0]), y - ic[1]]); } g.push(r); Uv.push(ur); }
         I.grid(g, false, [0, 0, 1], (j, i, p) => { const ax = Math.abs(p[0]), t = clamp((ax - a[0]) / (b[0] - a[0])), y = p[1], k = lerp(.16, 1, smooth(-.3, 8.5, up(t) - y)) * lerp(.5, 1, smooth(-.2, 3.6, y - low(t))) * lerp(.45, 1, sp(t, .55)); return mixc([k, k, k], [.62, .22, .18], .8 * G(ax - a[0] - 1.4, 2.8)); }, (j, i) => Uv[j][i]); }
       // moist line resting on the lower lid; it swells into a pool when he cries
@@ -320,10 +320,10 @@ function veerLocks() { // every lock runs over the scalp from the crown (az,el) 
 }
 function veerHair(S) {
   const root = new THREE.Group(), c0 = col('#050507'), c1 = col('#0d0d12'), bounce = [.95, .97, 1.04]; root.add(hairCap(S, 6, col('#060608'), hairLine, 4, bounce));
-  const uSt = { value: new THREE.Vector3(), glsl: 'vec3' }, mat = hairMat({ spec: .07, second: .07, warm: [.8, .88, 1], cool: .85, rim: .02, back: .03, bounce, uniforms: { uSt }, colorCode: 'if (vD.z > .5) { float f = vD.z < 1.5 ? uSt.x : vD.z < 2.5 ? uSt.y : uSt.z; float k = smoothstep(.0, -.10, vD.x - f + (vD.y - .5) * .30) * step(.001, f) * smoothstep(.04, .14, fract(vD.y * 13.)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.72, .71, .72) * (.75 + .4 * fract(vD.y * 7.)), k); }' });
+  const uSt = { value: new THREE.Vector3(), glsl: 'vec3' }, mat = hairMat({ spec: .07, second: .07, warm: [.8, .88, 1], cool: .85, rim: .02, back: .03, bounce, uniforms: { uSt }, colorCode: 'if (vD.z > .5) { float f = vD.z < 1.5 ? uSt.x : vD.z < 2.5 ? uSt.y : uSt.z; float k = smoothstep(.0, -.10, vD.x - f + (vD.y - .5) * .30) * step(.001, f) * smoothstep(.04, .30, vD.x + (vD.y - .5) * .22) * smoothstep(.04, .14, fract(vD.y * 13.)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.05, 1.04, 1.05) * (.75 + .4 * fract(vD.y * 7.)), k); }' });
   const St = new Strands(), core = new Buf(); veerLocks().forEach((l, i) => lockStrands(S, St, core, l, i, Math.round(l.w * 6.6), c0, c1)); hairlineFuzz(St, S, hairLine, 3000, 91, c0, c1, 34, .13);
   // the white streak: three locks laid over the fringe; the white front moves from root to tip
-  const st = [{ az: 16, el: 78, a1: 26, e1: 30, l2: 22, min: .84, tip: [54, 128, 106], w: 30, gap: 14, lift: 46, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [100, 288, 40], w: 32, gap: 19, lift: 58, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 50, e1: 22, l2: 22, min: .8, tip: [82, 118, 74], w: 22, gap: 16, lift: 38, th: .4, from: .6, to: 1 }]; st.forEach((l, i) => lockStrands(S, St, null, l, 200 + i, 420, c0, c1, i + 1));
+  const st = [{ az: 16, el: 78, a1: 26, e1: 30, l2: 22, min: .84, tip: [54, 128, 106], w: 25, gap: 14, lift: 46, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [100, 288, 40], w: 32, gap: 19, lift: 58, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 50, e1: 22, l2: 22, min: .8, tip: [82, 118, 74], w: 22, gap: 16, lift: 38, th: .4, from: .6, to: 1 }]; st.forEach((l, i) => lockStrands(S, St, null, l, 200 + i, 420, c0, c1, i + 1));
   const cm = new THREE.Mesh(core.geo(), extendMat(toon({ color: '#040405', rough: .95, rim: 0 }), 'hcore', {}, { last: NEUT })), m = new THREE.Mesh(St.geo(), mat); cm.castShadow = true; for (const q of [cm, m]) { q.frustumCulled = false; root.add(q); }
   const setStreak = k => uSt.value.set(...st.map(l => clamp((k - l.from) / (l.to - l.from)) * 1.25)); setStreak(.5); return { root, setStreak };
 }
