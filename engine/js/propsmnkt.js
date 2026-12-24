@@ -592,7 +592,7 @@ SETS.mnkt_rasoi = function (opts = {}) {
   for (const x of [-.8, .8]) { const rg = mesh(new THREE.TorusGeometry(.34, .06, 6, 16), M('#444', { metalness: .6 })); rg.rotation.x = Math.PI / 2; rg.position.set(x, .3, 0); sv.add(rg); const fl = mesh(new THREE.ConeGeometry(.3, .2, 12, 1, true), EM('#3d8bff', 1.6), false, false); fl.position.set(x, .38, 0); sv.add(fl); }
   const ck = new THREE.Group(); ck.position.set(-.8, .4, 0); sv.add(ck); cyl(.55, .5, .9, M('#cfd6dd', { metalness: .8, roughness: .2 }), 0, .45, 0, ck, 20); cyl(.5, .5, .12, M('#b9c2cc', { metalness: .8 }), 0, .95, 0, ck, 20);
   box(1.2, .12, .16, M('#111'), .85, .95, 0, ck); cyl(.07, .09, .25, M('#222'), 0, 1.12, 0, ck, 8);
-  const kd = PROPS.kadhai67 ? PROPS.kadhai67({}) : null; if (kd) { kd.obj.position.set(.8, .35, 0); kd.obj.scale.setScalar(.6); sv.add(kd.obj); }
+  const kd = PROPS.kadhai67 ? PROPS.kadhai67({}) : null; if (kd) { kd.obj.position.set(.8, .35, 0); kd.obj.scale.setScalar(opts.kadhaiS ?? .6); sv.add(kd.obj); }
   const steam = []; for (let i = 0; i < 6; i++) { const s = sph(.16, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .6, depthWrite: false }), 0, 0, 0, ck, 8); steam.push(s); }
   const rack = new THREE.Group(); rack.position.set(5, 6.4, -5.85); g.add(rack); box(4.4, .12, .12, M('#cfd6dd', { metalness: .8 }), 0, 0, 0, rack);
   for (let i = 0; i < 5; i++) { const u = cyl(.28, .3, .5, M('#d9dee5', { metalness: .85, roughness: .2 }), -1.8 + i * .9, -.5, .1, rack, 14); u.rotation.x = .2; box(.04, .3, .04, M('#999'), -1.8 + i * .9, -.15, .05, rack); }

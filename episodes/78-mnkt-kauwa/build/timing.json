@@ -1,166 +1,166 @@
 {
  "source": "whisper word timestamps + pause detection (hand-mapped)",
- "total": 30.394,
+ "total": 23.31,
  "lines": [
   {
    "text": "*Mummy ne kaha tha*",
    "start": 0.0,
-   "end": 0.774
+   "end": 0.67
   },
   {
    "text": "jhooth bologe toh",
-   "start": 0.774,
-   "end": 1.603
+   "start": 0.67,
+   "end": 1.388
   },
   {
    "text": "*kauwa* kaatega…",
-   "start": 1.603,
-   "end": 2.267
+   "start": 1.388,
+   "end": 1.962
   },
   {
    "text": "maine bola",
-   "start": 2.267,
-   "end": 2.765
+   "start": 1.962,
+   "end": 2.393
   },
   {
    "text": "*homework* ho gaya.",
-   "start": 2.765,
-   "end": 4.194
+   "start": 2.393,
+   "end": 3.211
   },
   {
    "text": "Tabhi *khidki* se",
-   "start": 4.194,
-   "end": 4.987
+   "start": 3.211,
+   "end": 3.897
   },
   {
    "text": "ek *kauwa* aaya…",
-   "start": 4.987,
-   "end": 5.658
+   "start": 3.897,
+   "end": 4.477
   },
   {
    "text": "aur seedha meri",
-   "start": 5.658,
-   "end": 6.45
+   "start": 4.477,
+   "end": 5.163
   },
   {
    "text": "*naak* pe kaata.",
-   "start": 6.45,
-   "end": 7.782
+   "start": 5.163,
+   "end": 6.246
   },
   {
    "text": "*Class* mein Bittu bola",
-   "start": 7.782,
-   "end": 8.792
+   "start": 6.246,
+   "end": 7.114
   },
   {
    "text": "usne *nakal* nahi ki…",
-   "start": 8.792,
-   "end": 9.633
+   "start": 7.114,
+   "end": 7.837
   },
   {
    "text": "uske sir pe",
-   "start": 9.633,
-   "end": 10.138
+   "start": 7.837,
+   "end": 8.271
   },
   {
    "text": "*paanch kauwe* baith gaye.",
-   "start": 10.138,
-   "end": 11.916
+   "start": 8.271,
+   "end": 9.383
   },
   {
    "text": "*Doodhwala* bola",
-   "start": 11.916,
-   "end": 12.671
+   "start": 9.383,
+   "end": 10.026
   },
   {
    "text": "doodh ekdam *shuddh* hai…",
-   "start": 12.671,
-   "end": 13.776
+   "start": 10.026,
+   "end": 10.965
   },
   {
    "text": "kauwe uski *baalti*",
-   "start": 13.776,
-   "end": 14.647
+   "start": 10.965,
+   "end": 11.706
   },
   {
    "text": "le ude.",
-   "start": 14.647,
-   "end": 15.596
+   "start": 11.706,
+   "end": 12.103
   },
   {
    "text": "Papa ne *kauwa-proof* helmet",
-   "start": 15.596,
-   "end": 16.936
+   "start": 12.103,
+   "end": 13.267
   },
   {
    "text": "bechna shuru kar diya…",
-   "start": 16.936,
-   "end": 18.032
+   "start": 13.267,
+   "end": 14.22
   },
   {
    "text": "*500 rupaye* ka.",
-   "start": 18.032,
-   "end": 19.363
+   "start": 14.22,
+   "end": 14.955
   },
   {
    "text": "*Neta ji* ne bola",
-   "start": 19.363,
-   "end": 20.077
+   "start": 14.955,
+   "end": 15.573
   },
   {
    "text": "*sadak* ban gayi…",
-   "start": 20.077,
-   "end": 20.791
+   "start": 15.573,
+   "end": 16.192
   },
   {
    "text": "poora *aasmaan*",
-   "start": 20.791,
-   "end": 21.504
+   "start": 16.192,
+   "end": 16.811
   },
   {
    "text": "*kaala* ho gaya.",
-   "start": 21.504,
-   "end": 23.018
+   "start": 16.811,
+   "end": 17.529
   },
   {
    "text": "Phir *mummy* ne bola…",
-   "start": 23.018,
-   "end": 23.718
+   "start": 17.529,
+   "end": 18.127
   },
   {
    "text": "bas *paanch minute* mein",
-   "start": 23.718,
-   "end": 24.604
+   "start": 18.127,
+   "end": 18.884
   },
   {
    "text": "khaana laga rahi hoon.",
-   "start": 24.604,
-   "end": 25.89
+   "start": 18.884,
+   "end": 19.741
   },
   {
    "text": "Duniya ke saare *kauwe*",
-   "start": 25.89,
-   "end": 26.801
+   "start": 19.741,
+   "end": 20.544
   },
   {
    "text": "hamari *rasoi* mein",
-   "start": 26.801,
-   "end": 27.56
+   "start": 20.544,
+   "end": 21.213
   },
   {
    "text": "*ghus* aaye.",
-   "start": 27.56,
-   "end": 28.616
+   "start": 21.213,
+   "end": 21.714
   },
   {
    "text": "Aur yeh sab",
-   "start": 28.616,
-   "end": 29.13
+   "start": 21.714,
+   "end": 22.163
   },
   {
    "text": "isliye hua kyunki—",
-   "start": 29.13,
-   "end": 30.044
+   "start": 22.163,
+   "end": 22.96
   }
  ]
 }
