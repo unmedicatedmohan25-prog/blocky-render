@@ -24,7 +24,7 @@ function bladePiece(L, zA, zB, seg) { // zA/zB: end positions per section point
 // real metal: polished steel with a hamon, grinding marks and smudges; aged brass; cord grip
 const POS = { attrs: '', vert: 'vR = position; vF = vec4(0.);' }, BL = { attrs: 'attribute vec3 aB;', vert: 'vR = position; vF = vec4(aB, 0.);' };
 const REFL = k => `{ vec3 wn = inverseTransformDirection(normal, viewMatrix), R = reflect(-inverseTransformDirection(normalize(vViewPosition), viewMatrix), wn); float sh = 1.-smoothstep(.15,.5,gR);
-  vec3 e = vec3(2.4,.85,.60)*smoothstep(.90,.975,dot(R,normalize(vec3(-.45,.45,-.78)))) + vec3(.75,.85,1.05)*smoothstep(.70,.88,dot(R,normalize(vec3(.5,.55,.8)))) + vec3(.34,.25,.24)*smoothstep(.16,.0,abs(R.y-.05)) + vec3(.26,.31,.42)*smoothstep(-.1,.5,R.y);
+  vec3 e = vec3(1.6,1.0,.85)*smoothstep(.90,.975,dot(R,normalize(vec3(-.45,.45,-.78)))) + vec3(.75,.85,1.05)*smoothstep(.70,.88,dot(R,normalize(vec3(.5,.55,.8)))) + vec3(.34,.25,.24)*smoothstep(.16,.0,abs(R.y-.05)) + vec3(.26,.31,.42)*smoothstep(-.1,.5,R.y);
   outgoingLight += e*diffuseColor.rgb*gM*uRefl*mix(.35,1.,sh); outgoingLight = mix(outgoingLight, uEl*(.75+.5*nz(vR*vec3(60.,60.,14.))), uElA*${k}); }`;
 const PARS = 'uniform vec3 uEl; uniform float uElA,uRefl;';
 const steelMat = (o, uni, rot) => surf({ rough: .2, metal: 1, ...o }, 'steel' + !!rot, { ...BL, uni, pars: PARS,
