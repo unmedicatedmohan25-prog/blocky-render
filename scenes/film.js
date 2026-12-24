@@ -28,8 +28,8 @@ export default async (stage) => {
   // soft fill on the fighters only: lift their shadow side, the bridge keeps its own light
   for (const [f, g] of [[R.veer, 1.4], [R.kaal, 1.7]]) { const done = new Set(); f.group.traverse(o => { for (const m of [].concat(o.material || [])) if (m.userData?.uShade && !done.has(m)) { done.add(m); m.userData.uShade.value.multiplyScalar(g); } }); }
   // one light story: the moon behind them casts the shadows, a soft sky bounce from the camera side shapes the faces
-  const { key } = stage; keyDir.set(-3.4, 6.2, -5.2); key.color.set('#ffc0b4'); key.intensity = 2.8; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); key.shadow.camera.updateProjectionMatrix();
-  const fill = new THREE.DirectionalLight('#f3e4ff', .7); scene.add(fill, fill.target);
+  const { key } = stage; keyDir.set(-3.4, 6.2, -5.2); key.color.set('#ffc0b4'); key.intensity = 5.2; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); key.shadow.camera.updateProjectionMatrix();
+  const fill = new THREE.DirectionalLight('#ffe6d2', 2.1); scene.add(fill, fill.target);
   // contact shadows: dark soft pools under each foot and under the body, fading as they leave the ground
   const ct = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 4, 64, 64, 62); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(255,255,255,.96)'); r.addColorStop(.62, 'rgba(255,255,255,.6)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
   const pool = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#0d0620', map: ct, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.renderOrder = 1; m.frustumCulled = false; scene.add(m); return m; };
@@ -57,10 +57,11 @@ export default async (stage) => {
     let light = null;
     for (const e of s.fx) { let l = live.get(e.id); if (!l) { if (live.size > 40) { const [k0, l0] = live.entries().next().value; scene.remove(l0.group); l0.group.traverse(o => o.geometry?.dispose()); live.delete(k0); } l = MAKE[e.type](conv(e.opts, R)); scene.add(l.group); live.set(e.id, l); } l.group.visible = true; l.update(e.k, t); if (l.light?.power > (light?.power || 0)) light = l.light; }
     const c = s.cam; cam.fov = c.fov; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll * Math.PI / 180);
-    const d = V(...c.pos).sub(V(...c.look)); if (d.lengthSq() < .01) d.set(0, 0, 1); d.normalize().applyAxisAngle(V(0, 1, 0), .6); fill.target.position.set(...c.look); fill.position.set(...c.look).addScaledVector(d, 8).add(V(0, 3.5, 0));
+    const d = V(...c.pos).sub(V(...c.look)); if (d.lengthSq() < .01) d.set(0, 0, 1); d.normalize().applyAxisAngle(V(0, 1, 0), .95); fill.target.position.set(...c.look); fill.position.set(...c.look).addScaledVector(d, 8).add(V(0, 3.5, 0));
     contact('veer', s.visV); contact('kaal', s.visK);
     const p = V(...(s.visV ? s.veer.pos : s.kaal.pos)); if (s.visV && s.visK) p.lerp(V(...s.kaal.pos), .5); if (s.visV || s.visK) focus(p.add(V(0, 1, 0)));
     flash.intensity = 0; if (light) { flash.color.set(light.color); flash.position.copy(light.pos); flash.intensity = Math.min(1.1, light.power * .7); } else if (s.element && s.visV) { flash.color.set(COL[s.element]); flash.position.copy(R.veer.sword.localToWorld(V(0, 0, .55))); flash.intensity = s.elementAmt * .25; }
+    { const eye = V(...c.pos), a = s.visV ? R.veer.at('head') : null, b = s.visK ? R.kaal.at('head') : null, look = V(...c.look), z = p => p.clone().applyMatrix4(cam.matrixWorldInverse).z * -1; cam.updateMatrixWorld(); const zs = [a, b].filter(Boolean).map(z).filter(q => q > .15).sort((x, y) => x - y); const near = zs.length ? (zs.length > 1 && zs[1] - zs[0] < 1.6 ? (zs[0] + zs[1]) / 2 : a && z(a) > .15 && Math.abs(z(a) - z(look)) < 1.5 * Math.abs((b ? z(b) : 99) - z(look)) + .3 ? z(a) : b ? z(b) : zs[0]) : eye.distanceTo(look); post.focus = Math.max(.2, near); }
     Object.assign(post, s.post);
     if (tag) window.REPORT[tag] = s.visV || s.visK ? clipReport(s.visV ? R.veer : R.kaal, s.visV && s.visK ? R.kaal : null, groundY(s)) : [];
     return (g, w, h) => { titles(g, w, h, fr);
