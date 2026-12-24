@@ -1,0 +1,5 @@
+import { registerHooks } from 'node:module'; import { pathToFileURL } from 'node:url';
+const S = process.cwd().replace(/\\/g, '/') + '/';
+registerHooks({ resolve(s, c, n) { return s === 'three' ? { url: pathToFileURL(S + 'vendor/three.module.js').href, shortCircuit: true } : n(s, c); }, load(u, c, n) { return n(u, { ...c, format: u.endsWith('.js') ? 'module' : c.format }); } });
+const { FIGHT, stateAt } = await import(pathToFileURL(S + 'js/fight.js').href), { buildRig } = await import(pathToFileURL(S + 'js/rig.js').href), R = { veer: buildRig('veer'), kaal: buildRig('kaal') };
+for (const i of [1, 2, 18, 23, 30, 31, 32, 35]) { const h = FIGHT.shots[i]; for (const f of [h.from, h.to - 1]) { const s = stateAt(f), o = {}; for (const k of ['veer', 'kaal']) { R[k].setPose(s[k]); o[k] = R[k].at('head', 0, .09, .05).toArray().map(x => +x.toFixed(2)); } console.log(i, h.label, JSON.stringify(o), 'look', s.cam.look.map(x => +x.toFixed(2)).join(), 'cam', s.cam.pos.map(x => +x.toFixed(2)).join()); } }

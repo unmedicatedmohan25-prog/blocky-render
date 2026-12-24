@@ -46,6 +46,7 @@ export function buildRig(kind) {
   function setPose(P) {
     rig.pose = P; root.position.set(...P.pos); root.quaternion.copy(eul([0, P.yaw, 0])).multiply(eul(P.tilt)); // tilt = whole-body flips, about the root
     b.hips.position.set(P.hip[0] * S, d.hipY + P.hip[1] * S, P.hip[2] * S); for (const n of ['spine', 'chest', 'neck', 'head']) b[n].quaternion.copy(eul(P[n])); b.hips.quaternion.copy(eul(P.hipRot));
+    b.neck.position.set(0, d.neck, -.004); b.head.position.set(0, d.head, .008); // head sits low and slightly forward of the shoulders, not on a tall straight neck
     for (const s of 'LR') b['clav' + s].rotation.set(0, 0, 0); root.updateMatrixWorld(true);
     const R = wq(root), W = a => V(...a).multiplyScalar(S).applyMatrix4(root.matrixWorld), WD = a => V(...a).applyQuaternion(R).normalize();
     for (const s of 'LR') { // legs
