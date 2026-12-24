@@ -10,7 +10,7 @@ run('git', ['add', '-A']);
 run('git', ['commit', '-q', '--allow-empty', '-m', (process.argv[2] || 'anime preview') + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>']);
 run('git', ['push', '-q', '-u', 'origin', br]);
 const sha = run('git', ['rev-parse', 'HEAD']); let r;
-for (let i = 0; i < 200; i++) {
+for (let i = 0; i < (+process.env.WAIT_MIN || 60) * 10; i++) {
   await sleep(6);
   try { r = JSON.parse(run(GH, ['run', 'list', '-R', REPO, '--commit', sha, '--json', 'databaseId,status,conclusion']))[0]; } catch { continue; }
   if (r?.status === 'completed') break;

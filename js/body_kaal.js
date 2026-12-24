@@ -34,7 +34,7 @@ function stroke(g, pts, w, col, a = 1) { // tapered thread through points
 function blots(g, w, h, r, n, col, a, s = 1) {
   for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h, q = (.02 + r() * .07) * w * s, gr = g.createRadialGradient(0, 0, 0, 0, 0, q); gr.addColorStop(0, col); gr.addColorStop(.6, col); gr.addColorStop(1, col + '00'); const al = a * (.4 + r() * .6), sy = .5 + r(); for (const o of x < q ? [0, w] : x > w - q ? [0, -w] : [0]) { g.save(); g.globalAlpha *= al; g.fillStyle = gr; g.translate(x + o, y); g.scale(1, sy); g.fillRect(-q, -q, 2 * q, 2 * q); g.restore(); } }
 }
-function vein(g, r, x, y, a, len, w, col, depth = 2) { const p = [[x, y]]; for (let i = 0; i < 4; i++) { a += (r() - .5) * .9; x += Math.cos(a) * len / 4; y += Math.sin(a) * len / 4; p.push([x, y]); if (depth && r() < .55) vein(g, r, x, y, a + (r() < .5 ? -.8 : .8), len * .55, w * .65, col, depth - 1); } brush(g, p, w, col, .8); }
+function vein(g, r, x, y, a, len, w, col, depth = 2, al = .8) { const p = [[x, y]]; for (let i = 0; i < 4; i++) { a += (r() - .5) * .9; x += Math.cos(a) * len / 4; y += Math.sin(a) * len / 4; p.push([x, y]); if (depth && r() < .55) vein(g, r, x, y, a + (r() < .5 ? -.8 : .8), len * .55, w * .65, col, depth - 1, al); } brush(g, p, w, col, al); }
 function rag(pts, r, j, n = 5) { const o = []; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; for (let k = 0; k < n; k++) o.push([lerp(p[0], q[0], k / n) + (r() - .5) * j, lerp(p[1], q[1], k / n) + (r() - .5) * j * 1.6]); }); return o; }
 function path(g, P, close = true) { g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (close) g.closePath(); }
 const erase = (g, P) => { g.save(); path(g, P); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 1; g.fillStyle = '#000'; g.fill(); g.restore(); };
@@ -58,7 +58,7 @@ const texSkinTorso = () => tex(1024, 1024, (g, w, h) => { // y 1.77 (top) .. 1.1
     brush(g, [[X(s * .13), Y(1.541)], [X(s * .5), Y(1.549)], [X(s * 1.1), Y(1.572)]], 17, COL.skinD, .95); for (let i = 0; i < 3; i++) brush(g, [[X(s * .12), Y(1.522 - i * .022)], [X(s * .26), Y(1.517 - i * .023)], [X(s * (.42 + i * .05)), Y(1.518 - i * .02)]], 9, COL.skinD, .7); brush(g, [[X(s * .12), Y(1.468)], [X(s * .5), Y(1.452)], [X(s * .95), Y(1.478)]], 14, COL.skinD, .8);
     brush(g, [[X(s * .2), Y(1.6)], [X(s * .75), Y(1.66)], [X(s * 1.5), Y(1.75)]], 14, '#6d625d', .5); brush(g, [[X(s * .08), Y(1.61)], [X(s * .16), Y(1.67)], [X(s * .42), Y(1.75)]], 10, '#6d625d', .45); brush(g, [[X(s * 2.5), Y(1.6)], [X(s * 2.6), Y(1.67)], [X(s * 2.5), Y(1.75)]], 22, COL.skinD, .9);
   }
-  for (const [a, y] of [[-.45, 1.56], [.3, 1.55], [.62, 1.54], [.95, 1.42], [-1.1, 1.4], [2.3, 1.5]]) vein(g, r, X(a), Y(y), 1.57 + (r() - .5) * .6, 190, 4, COL.vein, .55); for (const a of [-.8, .75, 2.4]) vein(g, r, X(a), Y(1.62), -1.5, 200, 4, '#5b5563', .5);
+  for (const [a, y] of [[-.45, 1.56], [.3, 1.55], [.62, 1.54], [.95, 1.42], [-1.1, 1.4], [2.3, 1.5]]) vein(g, r, X(a), Y(y), 1.57 + (r() - .5) * .6, 190, 4, COL.vein, 1, .45); for (const a of [-.8, .75, 2.4]) vein(g, r, X(a), Y(1.62), -1.5, 200, 4, '#5b5563', 1, .4);
 });
 const texArm = () => tex(512, 2048, (g, w, h) => { // arm-local y 0 .. -.768, u .5 = front (biceps), .75 = outer / back of the hand
   const r = rng(23), Y = y => -y / .768 * h; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); blots(g, w, h, r, 26, COL.skinD, .3, 1.6);
