@@ -1,11 +1,11 @@
 { "scene": "bodykaal", "sheets": [
  { "name": "k1", "cols": 4, "w": 540, "h": 960, "views": [
-  {"label":"neutral front"},{"label":"neutral 3q","az":45},{"label":"neutral side","az":90},{"label":"neutral back","az":180},
-  {"label":"still 3q","p":"still","az":-35},{"label":"guard front","p":"guard","az":10},{"label":"guard side","p":"guard","az":80},{"label":"guard 3q back","p":"guard","az":215}] },
+  {"label":"neutral front"},{"label":"neutral 3q","az":45},{"label":"neutral back","az":180},{"label":"still 3q","p":"still","az":-35},
+  {"label":"guard front","p":"guard","az":10},{"label":"guard side","p":"guard","az":80},{"label":"overhead front","p":"overhead","az":20},{"label":"overhead back","p":"overhead","az":150}] },
  { "name": "k2", "cols": 4, "w": 540, "h": 960, "views": [
   {"label":"sweep 3q","p":"sweep","az":-30},{"label":"sweep back","p":"sweep","az":150},{"label":"lunge side","p":"lunge","az":85,"vel":[0,0,5]},{"label":"lunge front","p":"lunge","az":-25,"vel":[0,0,5]},
-  {"label":"overhead front","p":"overhead","az":20},{"label":"overhead back","p":"overhead","az":150},{"label":"tuck side","p":"tuck","az":80,"vel":[0,1,-3]},{"label":"tuck other","p":"tuck","az":-40,"vel":[0,1,-3]}] },
+  {"label":"tuck side","p":"tuck","at":"mid","az":80,"d":3.6,"vel":[0,1,-3]},{"label":"tuck front","p":"tuck","at":"mid","az":-30,"d":3.6,"vel":[0,1,-3]},{"label":"tuck back","p":"tuck","at":"mid","az":200,"d":3.6,"vel":[0,1,-3]},{"label":"open","p":"open","az":25,"vel":[-4,0,0]}] },
  { "name": "k3", "cols": 4, "w": 540, "h": 720, "views": [
-  {"label":"torso front","at":"chest","az":10,"d":1.35},{"label":"torso left","at":"chest","az":65,"d":1.35},{"label":"torso back","at":"chest","az":170,"d":1.5},{"label":"hips","at":"hips","az":20,"d":1.35},
-  {"label":"hand R","at":"handR","az":-60,"d":0.6},{"label":"hand R palm","at":"handR","az":60,"d":0.6},{"label":"hand L free","at":"handL","az":70,"d":0.7},{"label":"guard hands","p":"guard","at":"handR","az":-20,"d":0.75},
-  {"label":"guard hands L","p":"guard","at":"handR","az":70,"d":0.75},{"label":"forearm","at":"foreR","az":-80,"d":0.9},{"label":"foot","at":"footL","az":40,"d":0.8,"el":18},{"label":"knee","at":"kneeL","az":30,"d":1.0}] } ] }
+  {"label":"torso front","at":"chest","az":10,"d":1.35},{"label":"torso left","at":"chest","az":65,"d":1.35},{"label":"torso back","at":"chest","az":190,"d":1.5},{"label":"hips","at":"hips","az":20,"d":1.35},
+  {"label":"hand R","at":"handR","az":-60,"d":0.6},{"label":"hand R thumb","at":"handR","az":10,"d":0.6},{"label":"hand L open","p":"open","at":"handL","az":-60,"d":0.8},{"label":"guard hands","p":"guard","at":"handR","az":-20,"d":0.75},
+  {"label":"overhead shoulders","p":"overhead","at":"chest","az":20,"d":1.6},{"label":"tuck legs","p":"tuck","at":"hips","az":60,"d":1.8},{"label":"foot","at":"footL","az":40,"d":0.8,"el":18},{"label":"knee","at":"kneeL","az":60,"d":1.2}] } ] }
