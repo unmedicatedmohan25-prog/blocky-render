@@ -10,6 +10,8 @@ import * as HT from '../js/fx_hits.js';
 import { drawHud } from '../js/hud.js';
 const MAKE = { ...HT, waterSlash: EL.waterSlash, lightningArc: EL.lightningArc, fireDragon: EL.fireDragon, lightLine };
 const COL = { water: '#3aa0ff', lightning: '#b48cff', fire: '#ff7a2a' }, NOHUD = new Set([1, 2, 18, 26, 30, 31, 32, 33, 34, 35]);
+// v3 touch-ups, whole shots only: demon's head set lower on the neck (m) with the camera following (m); fuller moustache where the camera is low
+const NECK = { 1: [.025, .018], 10: [.025, 0], 30: [.028, .022], 31: [.042, .034], 35: [.036, 0] }, MO = new Set([7, 13, 18, 22, 23]);
 const v3 = a => Array.isArray(a) ? V(...a) : a;
 const conv = (o, R) => { const q = { ...o }; for (const k of ['from', 'to', 'center', 'normal', 'pos', 'dir']) if (Array.isArray(q[k])) q[k] = V(...q[k]); if (q.path) q.path = q.path.map(v3); if (q.attach) { const r = R[q.attach === 'kaal' ? 'kaal' : 'veer']; q.attach = r.sword; q.bladeLen = r.bladeLen; } return q; };
 // attack names: [shot label, first frame, name]; on screen for about half a second as the attack starts
@@ -48,7 +50,7 @@ export default async (stage) => {
     const s = stateAt(fr), t = fr / FIGHT.fps;
     A.update(t, s.arena);
     for (const [k, vis, ex, vel] of [['veer', s.visV, s.exprV, s.velV], ['kaal', s.visK, s.exprK, s.velK]]) {
-      const f = R[k]; f.group.visible = vis; f.setPose(s[k]); if (!vis) continue; f.setExpr(ex);
+      const f = R[k]; f.group.visible = vis; if (k === 'kaal') f.drop = NECK[s.shot]?.[0] || 0; f.setPose(s[k]); if (!vis) continue; f.setExpr(k === 'veer' && MO.has(s.shot) ? { ...ex, mo: 1 } : ex);
       if (k === 'veer') { f.setNumber(s.infinity > .5 ? '\u221e' : s.breath, sideOf(s.shot)); f.setStreak(clamp(.35 + (9 - s.breath) * .075)); f.update(t, V(...vel), s.element, s.elementAmt); }
       else { f.setNumber(9); f.setMask(s.mask.shatter >= 1 ? null : s.mask); f.update(t, V(...vel)); }
     }
@@ -56,7 +58,7 @@ export default async (stage) => {
     for (const l of live.values()) l.group.visible = false;
     let light = null;
     for (const e of s.fx) { let l = live.get(e.id); if (!l) { if (live.size > 40) { const [k0, l0] = live.entries().next().value; scene.remove(l0.group); l0.group.traverse(o => o.geometry?.dispose()); live.delete(k0); } l = MAKE[e.type](conv(e.opts, R)); scene.add(l.group); live.set(e.id, l); } l.group.visible = true; l.update(e.k, t); if (l.light?.power > (light?.power || 0)) light = l.light; }
-    const c = s.cam; cam.fov = c.fov; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll * Math.PI / 180);
+    const dn = NECK[s.shot]?.[1] || 0, c = dn ? { ...s.cam, pos: [s.cam.pos[0], s.cam.pos[1] - dn, s.cam.pos[2]], look: [s.cam.look[0], s.cam.look[1] - dn, s.cam.look[2]] } : s.cam; cam.fov = c.fov; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll * Math.PI / 180);
     const d = V(...c.pos).sub(V(...c.look)); if (d.lengthSq() < .01) d.set(0, 0, 1); d.normalize().applyAxisAngle(V(0, 1, 0), .95); fill.target.position.set(...c.look); fill.position.set(...c.look).addScaledVector(d, 8).add(V(0, 3.5, 0));
     contact('veer', s.visV); contact('kaal', s.visK);
     const p = V(...(s.visV ? s.veer.pos : s.kaal.pos)); if (s.visV && s.visK) p.lerp(V(...s.kaal.pos), .5); if (s.visV || s.visK) focus(p.add(V(0, 1, 0)));

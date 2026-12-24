@@ -39,14 +39,13 @@ try {
     if (job.list) { mine.length = 0; job.list.forEach((f, k) => { if (k % n === part) mine.push(f); }); } const t0 = Date.now();
     await Promise.all([0, 1].map(async w => {
       let B = await open();
-      for (let k = w; k < mine.length; k += 2) {
-        const i = mine[k]; const go = () => B.ev(`API.frame(${i},${JSON.stringify(job)})`); let u;
+      for (let i; (i = mine.shift()) !== undefined;) { const go = () => B.ev(`API.frame(${i},${JSON.stringify(job)})`); let u;
         try { u = await go(); } catch (e) { say('retry ' + i + ' ' + e.message); B.close(); B = await open(); u = await go(); }
         save(`out/f${String(i).padStart(5, '0')}.jpg`, u); if (job.time) say(`f${i} w${w} at ${((Date.now() - t0) / 1000).toFixed(0)}s blur ${await B.ev(`(window.BLUR||{})[${i}]||0`)}`);
       }
       const l = await B.ev('LOG.join("\\n")'); if (l) say(l); B.close();
     }));
-    say(`part ${part}: ${mine.length} frames ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    say(`part ${part}: done ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   } else {
     const s = job.sheets[part], B = await open(), t = Date.now();
     save(`out/${s.name}.jpg`, await B.ev(`API.sheet(${JSON.stringify(s)})`));
