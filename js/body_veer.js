@@ -181,7 +181,7 @@ function paint(o, key, code, cut) {
   m.customProgramCacheKey = () => 'veer-' + key; m.userData.cut = cut; return m;
 }
 const hollows = (t1, c1, t2, c2) => `c *= mix(vec3(1.), ${c1}, st(${t1}, vF.y)); c *= mix(vec3(1.), ${c2}, st(${t2}, vF.y));`;
-export const SKIN = { color: '#fbe4d4', shade: '#d3b2c8', muscle: '#e3ab98' }; // fair; the head must use the same colour + shade
+export const SKIN = { color: '#fbe0c2', shade: '#d6b2ba', muscle: '#dba27e' }; // fair; the head must use the same colour + shade
 const MATS = () => ({
   skin: paint({ color: SKIN.color, shade: SKIN.shade }, 'skin', `c *= mix(vec3(1.), vec3(1.,.86,.84), smoothstep(.2,.8,vF.z)); c = mix(c, ${rgb(SKIN.muscle)}, st(.09, vF.y)); c *= mix(vec3(1.), vec3(.70,.50,.54), st(.32, vF.y)); c = mix(c, vec3(.96,.74,.70), st(.5, vF.w)*.85);`),
   kurta: paint({ color: '#2b3785', shade: '#8f86d8', side: THREE.DoubleSide }, 'kurta', `float n = nz(vR*vec3(17.,9.,17.)); c = mix(c, c*vec3(1.22,1.18,1.08), st(.62, n)*.55); ${hollows('.15', 'vec3(.62,.60,.74)', '.36', 'vec3(.42,.40,.60)')}

@@ -1,6 +1,6 @@
 // The finished film: real fighters, arena, effects and countdown driven by fight.js stateAt(frame).
 // view: { f } absolute frame, or { s: shot, u: 0..1 }, or { s, lf: local frame }
-import { THREE, V, post, U, clamp } from '../js/core.js';
+import { THREE, V, post, U, clamp, lerp } from '../js/core.js';
 import { clipReport } from '../js/rig.js';
 import { buildVeer, buildKaal } from '../js/fighters.js';
 import { buildArena, applyLight } from '../js/arena.js';
@@ -9,9 +9,19 @@ import * as EL from '../js/fx_elements.js';
 import * as HT from '../js/fx_hits.js';
 import { drawHud } from '../js/hud.js';
 const MAKE = { ...HT, waterSlash: EL.waterSlash, lightningArc: EL.lightningArc, fireDragon: EL.fireDragon, lightLine };
-const COL = { water: '#3aa0ff', lightning: '#b48cff', fire: '#ff7a2a' }, NOHUD = new Set([1, 2, 18, 30, 31, 32, 33]);
+const COL = { water: '#3aa0ff', lightning: '#b48cff', fire: '#ff7a2a' }, NOHUD = new Set([1, 2, 18, 30, 31, 32, 33, 34, 35]);
 const v3 = a => Array.isArray(a) ? V(...a) : a;
 const conv = (o, R) => { const q = { ...o }; for (const k of ['from', 'to', 'center', 'normal', 'pos', 'dir']) if (Array.isArray(q[k])) q[k] = V(...q[k]); if (q.path) q.path = q.path.map(v3); if (q.attach) { const r = R[q.attach === 'kaal' ? 'kaal' : 'veer']; q.attach = r.sword; q.bladeLen = r.bladeLen; } return q; };
+// attack names: [shot label, first frame, name]; on screen for about half a second as the attack starts
+const ATTACKS = [['9 one line', 1, 'EK REKHA'], ['8 spinning slash', 1, 'JAL CHAKRA'], ['7 low rush', 2, 'UTHTI LEHAR'], ['6 lightning step', 3, 'BIJLI KADAM'], ['4 demon gathers', 11, 'KAAL GARJAN'], ['2 against the moon', 6, 'AGNI MAKARA'], ['0 the last strike', 24, 'AAKHRI SAANS']].map(([l, a, name]) => { const h = FIGHT.shots.find(x => x.label === l); if (!h) throw new Error('no shot ' + l); return { a: h.from + a, name }; });
+const END = FIGHT.shots.at(-1), LINES = [[62, 'Jo aakhri saans bachata hai,', 'wo Kaal ban jaata hai.'], [104, 'Jo baant deta hai,', 'wo sab mein zinda rehta hai.']];
+const sm = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+function text(g, str, x, y, px, track, fill, a, line) { g.save(); g.globalAlpha = a; g.font = `900 ${px}px Ink`; g.letterSpacing = track * px + 'px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; if (line) { g.lineWidth = px * line; g.strokeStyle = 'rgba(14,5,14,.85)'; g.strokeText(str, x + track * px / 2, y); } g.fillStyle = fill; g.fillText(str, x + track * px / 2, y); g.restore(); }
+function titles(g, w, h, fr) {
+  for (const q of ATTACKS) { const f = fr - q.a; if (f < 0 || f >= 15) continue; const a = sm(-1, 2, f) * (1 - sm(11, 15, f)); text(g, q.name, w / 2, h * .25, h * .021, lerp(.42, .26, sm(0, 6, f)), '#ffd52e', a, .28); }
+  const f = fr - END.from; if (f < 50) return; const v = sm(50, 72, f), G = g.createLinearGradient(0, h * .10, 0, h * .42); G.addColorStop(0, 'rgba(10,5,24,0)'); G.addColorStop(.5, `rgba(10,5,24,${.62 * v})`); G.addColorStop(1, 'rgba(10,5,24,0)'); g.fillStyle = G; g.fillRect(0, h * .10, w, h * .32);
+  LINES.forEach(([s, a, b], i) => { const c = i ? '#ffe08a' : '#f6efe2', y = h * (.215 + i * .078); text(g, a, w / 2, y, h * .0185, .03, c, sm(s, s + 14, f), .16); text(g, b, w / 2, y + h * .028, h * .0185, .03, c, sm(s + 9, s + 23, f), .16); });
+}
 export default async (stage) => {
   const { scene, cam, focus, flash, keyDir } = stage, A = buildArena(); scene.add(A.group); applyLight(stage, U);
   const R = { veer: await buildVeer(), kaal: await buildKaal() }; scene.add(R.veer.group, R.kaal.group);
@@ -53,7 +63,7 @@ export default async (stage) => {
     flash.intensity = 0; if (light) { flash.color.set(light.color); flash.position.copy(light.pos); flash.intensity = Math.min(1.1, light.power * .7); } else if (s.element && s.visV) { flash.color.set(COL[s.element]); flash.position.copy(R.veer.sword.localToWorld(V(0, 0, .55))); flash.intensity = s.elementAmt * .25; }
     Object.assign(post, s.post);
     if (tag) window.REPORT[tag] = s.visV || s.visK ? clipReport(s.visV ? R.veer : R.kaal, s.visV && s.visK ? R.kaal : null, groundY(s)) : [];
-    return (g, w, h) => {
+    return (g, w, h) => { titles(g, w, h, fr);
       if (s.infinity > .01 && s.white) return drawHud(g, w, h, { infinity: true, k: s.infinity, x: .5, y: .45, size: .2, label: '', t });
       if (s.infinity > .5 || NOHUD.has(s.shot)) return; drawHud(g, w, h, { n: s.breath, k: s.breathPop, x: .17, y: .135, size: .085, t });
     };
