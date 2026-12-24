@@ -2,7 +2,7 @@
 // is an iso-surface of that field, meshed once, and all layers share ONE skin-weight field, so cloth and body bend together
 // and keep their order. Extra helper bones (half bends, swing/twist split) keep the volume at shoulders, elbows, hips, knees.
 // attachVeerBody(rig) -> { group, update(t, vel), setNumber(n, side), headMount }. Call while the rig is in the BIND pose.
-import { THREE, V, clamp, lerp, smooth, toon, outline } from './core.js';
+import { THREE, V, clamp, lerp, smooth, toon } from './core.js';
 
 // ---------- distance field helpers (no allocations: these run millions of times) ----------
 const { sqrt, abs, min, max, sin, cos, atan2, PI } = Math;
@@ -34,7 +34,7 @@ function neckF(x, y, z) {
 }
 function armF(s, u, z) {
   const f = s - UP; let d = cap(s, u, z, 0, 0, 0, UP, 0, 0, .044, .035);
-  d = sm(d, ell(s - .045, u - .012, z - .002, .098, .064, .066), .02);         // deltoid
+  d = sm(d, ell(s - .042, u - .010, z - .002, .096, .058, .061), .02);         // deltoid
   d = sm(d, ell(s - .172, u + .004, z - .029, .086, .036, .037), .011);        // biceps
   d = sm(d, ell(s - .15, u - .012, z + .028, .1, .035, .04), .012);            // triceps, outer head
   d = sm(d, ell(s - .16, u + .02, z + .024, .1, .03, .036), .012);             // triceps, long head
@@ -49,13 +49,14 @@ const upperF = (X, y, z) => { const x = abs(X); return sm(sm(trunk(x, y, z), arm
 
 // kurta: the same body, 7 mm out, valleys softened, plus wrinkles
 function kurtaF(X, y, z) {
-  const x = abs(X), s = armS(x, y), u = armU(x, y); let d = sm(trunk(x, y, z), armF(s, u, z), .05); if (y > 1.33) d = sm(d, neckF(x, y, z), .03); d -= .0075;
-  if (y < 1.13 && x < .2) { const k = smooth(1.13, .99, y); d -= k * .0042 * sin(y * 175 + 2.4 * sin(X * 13 + 1) + z * 14); } // bunched over the belt
-  if (y > 1.1 && x < .26 && x > .08) { const a = x - .185, b = y - 1.235, r = sqrt(a * a + b * b), t = atan2(b, a), k = smooth(.15, .06, r) * smooth(.012, .04, r); d -= k * .0035 * sin(t * 9 + (z > 0 ? 0 : 1.4) + (X > 0 ? .7 : 0)); } // pull lines from the armpit
-  if (s > .06 && s < .22) d -= .0028 * smooth(.07, .13, s) * sin(s * 150 + 2 * sin(atan2(z, u) * 2 + X * 3)); // sleeve
+  const x = abs(X), s = armS(x, y), u = armU(x, y); let tr = trunk(x, y, z); if (y > 1.0) tr = sm(tr, ell(x, y - 1.15, z - .002, .148, .24, .114), .07 * smooth(1.0, 1.06, y) + .001); // hangs from the chest instead of clinging to every muscle
+  let ar = armF(s, u, z); if (s > -.05) ar = sm(ar, cap(s, u, z, .03, -.002, 0, .215, -.006, 0, .056, .062), .03); let d = sm(tr, ar, .055); if (y > 1.33) d = sm(d, neckF(x, y, z), .03); d -= .0078;
+  if (y < 1.13 && x < .2) { const k = smooth(1.13, .99, y); d -= k * (.0040 * sin(y * 118 + 2.4 * sin(X * 13 + 1) + z * 14) + .0028 * sin(y * 61 - X * 31 + 2 * sin(z * 17))); } // bunched over the belt
+  if (y > 1.1 && x < .26 && x > .08) { const a = x - .185, b = y - 1.235, r = sqrt(a * a + b * b), t = atan2(b, a), k = smooth(.15, .06, r) * smooth(.012, .04, r); d -= k * .0042 * sin(t * 8 + (z > 0 ? 0 : 1.4) + (X > 0 ? .7 : 0)); } // pull lines from the armpit
+  if (s > .04 && s < .24) d -= .0038 * smooth(.05, .12, s) * sin(s * 88 + 2.2 * sin(atan2(z, u) * 2 + X * 3)); // sleeve
   return d;
 }
-const SLEEVE = .172, RIPS = [[-.115, 1.17, .1, -.165, 1.095, .05, .017], [.12, 1.3, -.12, .05, 1.215, -.125, .0135], [-.05, 1.115, -.1, -.1, 1.06, -.085, .009], [.262, 1.335, .045, .283, 1.285, .035, .009], [.06, 1.09, .1, .1, 1.05, .085, .008]];
+const SLEEVE = .186, RIPS = [[-.115, 1.17, .1, -.165, 1.095, .05, .017], [.12, 1.3, -.12, .05, 1.215, -.125, .0135]];
 // signed distance to the kurta's edges: > 0 cloth, < 0 open. Second value = distance to a sewn edge (for the border)
 function kurtaCover(X, y, z, armed) {
   const x = abs(X), rho = sqrt(x * x / 1.3 + (z + .012) ** 2); let hem = rho - .082 + .14 * smooth(1.36, 1.24, y); if (z > 0 && y > 1.15) hem = min(hem, y < 1.268 ? sqrt(x * x + (1.268 - y) ** 2) : (x - (y - 1.268) * .4) * .93);
@@ -67,13 +68,13 @@ function kurtaCover(X, y, z, armed) {
 // forearm wraps
 const WR0 = .058, wrapF = (X, y, z) => { const x = abs(X), s = armS(x, y), u = armU(x, y), f = s - UP, q = (f / .0265 + atan2(z, u) / (2 * PI) * (X > 0 ? 1 : -1) + 40) % 1; return armF(s, u, z) - .0045 - .0032 * smooth(0, .18, q) * (1 - .55 * q); };
 // dhoti
-const LX = .109, legR = curve([[.13, .058], [.165, .060], [.186, .054], [.207, .0465], [.232, .064], [.28, .078], [.36, .083], [.47, .085], [.6, .090], [.76, .0935], [.9, .092]]);
+const LX = .109, legR = curve([[.13, .059], [.165, .061], [.186, .055], [.207, .0465], [.228, .061], [.262, .080], [.31, .086], [.39, .084], [.47, .0865], [.6, .094], [.76, .098], [.9, .094]]);
 const legZ = curve([[.1, -.012], [.25, -.014], [.42, -.004], [.47, .004], [.6, .004], [.9, 0]]);
 function dhotiF(X, y, z) {
   const x = abs(X), px = x - LX, pz = z - legZ(y), th = atan2(pz, px), sd = X > 0 ? 0 : 1.7; let R = legR(y) - .075 * smooth(.87, 1.0, y);
-  const g = smooth(.205, .235, y) * smooth(.46, .25, y); R += g * .0058 * sin(th * 9 + sd + 1.3 * sin(y * 14)) + smooth(.2, .185, y) * .005 * sin(th * 7 + sd);
-  const m = smooth(.3, .42, y) * smooth(.93, .8, y), w = abs(sin(y * 33 + 1.5 * th + sd + .5 * sin(y * 21))); R += m * (.0075 * sqrt(w) - .0045);
-  let d = (sqrt(px * px + pz * pz) - R) * .85;
+  const m = lerp(.55, 1, smooth(.24, .32, y)) * smooth(.97, .80, y) * (.35 + .65 * smooth(.004, .03, abs(y - .207))), ph = th * 11 + sd * 2 + 1.7 * sin(y * 6.5 + sd) + 1.1 * sin(th * 2 + y * 9), am = .62 + .38 * sin(th * 3 + 2 * sd + 1 + y * 4); // real pleats: a steep and a soft side
+  R += m * (.0125 * am * (.5 + .5 * sin(ph + .75 * sin(ph))) - .0065);
+  let d = (sqrt(px * px + pz * pz) - R) * .72;
   if (y > .7) { let p = ell(x, y - .93, z + .002, .158, .105, .114); p = sm(p, ell(x - .072, y - .895, z + .05, .078, .08, .066), .03); d = sm(d, p, .05); }
   return d;
 }
@@ -165,50 +166,90 @@ function weigh(X, y, z) {
 }
 function panelW(x, y, front, side) { W.fill(0); const p = front ? 'pf' : 'pb', k = smooth(.965, .88, y); W[IX.hips] += 1 - k; chain([p + 'H', p, p, p + 'T'], [-.88, -.8, -.78, -.66], -y, side, k); if (front) { const g = smooth(.085, .045, x) * smooth(.865, .77, y), a = IX['pf' + side], b = IX['pfT' + side]; W[IX['pfI' + side]] = g * W[a]; W[IX['pfJ' + side]] = g * W[b]; W[a] *= 1 - g; W[b] *= 1 - g; } }
 
-// ---------- materials ----------
+// ---------- materials: physically based, all detail worked out per pixel in the bind pose (metres), so it never swims ----------
 const rgb = h => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`; };
-const GL = `varying vec3 vR; varying vec4 vF;
-  float h2(vec3 p){ p=fract(p*.3183099+vec3(.1,.23,.37)); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-  float nz(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(h2(i),h2(i+vec3(1,0,0)),f.x),mix(h2(i+vec3(0,1,0)),h2(i+vec3(1,1,0)),f.x),f.y),mix(mix(h2(i+vec3(0,0,1)),h2(i+vec3(1,0,1)),f.x),mix(h2(i+vec3(0,1,1)),h2(i+vec3(1,1,1)),f.x),f.y),f.z); }
+export const SURF = `varying vec3 vR; varying vec4 vF; float gPx = 1e-3, gR = .8, gM = 0., gS = 1.; vec2 gD = vec2(0.);
+  float h3(vec3 p){ p=fract(p*.3183099+vec3(.1,.23,.37)); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+  float nz(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+  float ft(float wl){ return 1.-smoothstep(.22,.55,gPx/wl); } // fades a detail of this wavelength before it can shimmer
+  float fd(vec3 q){ vec3 w=vec3(nz(q*.55+11.),nz(q*.55+27.),nz(q*.55+43.))-.5; q+=w*1.9; float a=2.*nz(q)-1., b=2.*nz(q*2.03+7.)-1.; return sqrt(a*a+.012)*.74+sqrt(b*b+.02)*.26; } // cloth: round crests, soft narrow valleys
+  float wv(vec2 q, float l){ float k=ft(l); if(k<=0.) return .5; q*=6.28318/l; return .5+.5*sin(q.x)*sin(q.y)*k; }
   float st(float e, float x){ float w=max(fwidth(x),1e-5); return clamp((x-e)/w+.5,0.,1.); }
   float line(float x, float w){ return 1.-st(w, abs(x)); }
-  float fray(){ return vF.x + (nz(vR*150.)-.5)*.009 + (nz(vR*48.)-.5)*.008; }\n`;
-const VPARS = 'attribute vec3 rest; attribute vec4 fld; varying vec3 vR; varying vec4 vF;\n';
-function paint(o, key, code, cut) {
-  const m = toon(o), base = m.onBeforeCompile; m.onBeforeCompile = s => { base(s);
-    s.vertexShader = VPARS + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vR = rest; vF = fld;');
-    s.fragmentShader = GL + s.fragmentShader.replace('#include <map_fragment>', `{ vec3 c = diffuseColor.rgb; ${cut ? 'float cv = fray(); if (cv < 0.) discard;' : ''} ${code} diffuseColor.rgb = c; }`); };
-  m.customProgramCacheKey = () => 'veer-' + key; m.userData.cut = cut; return m;
+  float seg(vec2 p, vec2 a, vec2 b){ p-=a; b-=a; return length(p-b*clamp(dot(p,b)/dot(b,b),0.,1.)); }
+  float fray(){ return vF.x + (nz(vR*vec3(420.,55.,420.))-.5)*.010*ft(.004) + (nz(vR*70.)-.5)*.010 + (nz(vR*26.)-.5)*.010; }
+  vec3 bmp(vec3 N, float face){ vec3 X=dFdx(-vViewPosition),Y=dFdy(-vViewPosition),a=cross(Y,N),b=cross(N,X); float d=dot(X,a)*face; vec3 g=sign(d)*(gD.x*a+gD.y*b); d=abs(d)+1e-12; float l=length(g)/d; g*=min(1.,1.1/max(l,1e-4)); return normalize(d*N-g); }\n`;
+// surf(toon options, cache key, { hgt: height in metres at (p, f), code: edits c, gR, gM, gS (H0 = height), cut, spec, trans: light through thin cloth, vert, attrs, uni, out })
+export function surf(o, key, { hgt = 'return 0.;', code = '', cut = false, spec = 1, trans = 0, vert = 'vR = rest; vF = fld;', attrs = 'attribute vec3 rest; attribute vec4 fld;', uni = {}, pars = '', out = '' }) {
+  const m = toon(o), base = m.onBeforeCompile; m.onBeforeCompile = s => { base(s); Object.assign(s.uniforms, uni);
+    s.vertexShader = attrs + ' varying vec3 vR; varying vec4 vF;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n ' + vert);
+    s.fragmentShader = s.fragmentShader.replace('void main() {', `${SURF}${pars}\nfloat HGT(vec3 p, vec4 f){ ${hgt} }\nvoid main() {`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+      gPx = max(length(dFdx(vR)), length(dFdy(vR))); gR = roughness; gM = metalness; gS = ${spec.toFixed(3)}; ${cut ? 'float cv = fray(); if (cv < 0.) discard;' : 'float cv = 1.;'}
+      float H0 = HGT(vR, vF); gD = vec2(HGT(vR+dFdx(vR), vF+dFdx(vF)), HGT(vR+dFdy(vR), vF+dFdy(vF)))-H0; { vec3 c = diffuseColor.rgb; ${code} diffuseColor.rgb = clamp(c, 0., .78); }`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(gR, .05, 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gM;')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n normal = bmp(normal, faceDirection);')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularColor *= gS; material.specularF90 *= gS;')
+      .replace('#include <opaque_fragment>', `${trans ? `{ vec3 tr = vec3(0.); \n#if NUM_DIR_LIGHTS > 0\n for (int i = 0; i < NUM_DIR_LIGHTS; i++) tr += directionalLights[i].color * max(-dot(normal, directionalLights[i].direction), 0.); \n#endif\n outgoingLight += tr * diffuseColor.rgb * ${(trans * .3183).toFixed(4)}; }` : ''} ${out}
+        #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'surf-' + key; m.userData.cut = cut; return m;
 }
-const hollows = (t1, c1, t2, c2) => `c *= mix(vec3(1.), ${c1}, st(${t1}, vF.y)); c *= mix(vec3(1.), ${c2}, st(${t2}, vF.y));`;
-export const SKIN = { color: '#fbe0c2', shade: '#d6b2ba', muscle: '#dba27e' }; // fair; the head must use the same colour + shade
+export const SKIN = { color: '#d6a684', shade: '#d6b2ba', muscle: '#b47a5a' }; // fair, warm, never near white; the head should use the same colour
+const ARMC = `float X=abs(p.x), s=(X-${SX})*${S40.toFixed(5)}-(p.y-${SY})*${C40.toFixed(5)}, u=(X-${SX})*${C40.toFixed(5)}+(p.y-${SY})*${S40.toFixed(5)};`;
+const DIRT = rgb('#4a3b2d'), INDIGO = rgb('#5b6478');
+const CUTS = [['>', .205, .012, .240, .022], ['>', .222, -.004, .246, .003], ['<', .236, -.018, .268, .004], ['<', .188, .02, .204, .034]]; // small cuts on the upper arms: side, along / across the arm
+const VEIN = 'abs(nz(vec3(s*17.+3.,u*52.,p.z*52.)*step(.5,p.y)+p*vec3(48.,15.,48.)*step(p.y,.5))-.5)';
 const MATS = () => ({
-  skin: paint({ color: SKIN.color, shade: SKIN.shade }, 'skin', `c *= mix(vec3(1.), vec3(1.,.86,.84), smoothstep(.2,.8,vF.z)); c = mix(c, ${rgb(SKIN.muscle)}, st(.09, vF.y)); c *= mix(vec3(1.), vec3(.70,.50,.54), st(.32, vF.y)); c = mix(c, vec3(.96,.74,.70), st(.5, vF.w)*.85);`),
-  kurta: paint({ color: '#2b3785', shade: '#8f86d8', side: THREE.DoubleSide }, 'kurta', `float n = nz(vR*vec3(17.,9.,17.)); c = mix(c, c*vec3(1.22,1.18,1.08), st(.62, n)*.55); ${hollows('.15', 'vec3(.62,.60,.74)', '.36', 'vec3(.42,.40,.60)')}
-      float X = abs(vR.x), Y = vR.y, tw = .55+.9*n; vec3 deep = vec3(.62,.60,.76); // body under the cloth: abs, side line, spine
-      if (vR.z > .03 && X < .1) { float a = line(vR.x, .0042*tw*smoothstep(1.0,1.05,Y)*smoothstep(1.215,1.16,Y)); for (int i=0;i<3;i++) a = max(a, line(Y-(1.129-float(i)*.055)-.22*X+2.2*X*X, .0044*tw*smoothstep(.006,.016,X)*smoothstep(.068,.045,X))*step(.006,X)*step(X,.068)); a = max(a, line(X-.068-.12*(Y-1.1), .0046*tw*smoothstep(1.0,1.05,Y)*smoothstep(1.17,1.12,Y))*step(Y,1.17)); c = mix(c, c*deep, a*step(1.0,Y)*step(Y,1.215)); }
-      if (vR.z < -.03 && X < .03) c = mix(c, c*deep, line(vR.x, .0052*tw*smoothstep(1.0,1.08,Y)*smoothstep(1.34,1.26,Y))*step(1.0,Y)*step(Y,1.34));
-      vec3 gold = ${rgb('#c99a4a')}, dk = ${rgb('#141a48')};
-      for (int i=0;i<2;i++) { float b, ang, on = 1.; if (i==0) { b = vF.z; ang = Y; } else { float s = (X-.215)*.64279-(Y-1.328)*.76604, u = (X-.215)*.76604+(Y-1.328)*.64279; b = s-.104; ang = atan(vR.z,u)*.062; on = step(.205, X); }
-        vec3 q = mix(c, dk, st(0.,b)*(1.-st(.023,b))); q = mix(q, gold, line(b-.004,.0013)); q = mix(q, gold, line(b-.0195,.0012)); q = mix(q, gold, (1.-st(.0038, abs(b-.0118)+abs(fract(ang/.0125)-.5)*.0095))*st(.004,b)); c = mix(c, q, on); }
-      c = mix(c, ${rgb('#131636')}, 1.-st(.0032, cv));`, true),
-  panel: paint({ color: '#2b3785', shade: '#8f86d8', rim: .45, side: THREE.DoubleSide }, 'panel', `float n = nz(vR*vec3(17.,7.,17.)); c = mix(c, c*vec3(1.22,1.18,1.08), st(.62, n)*.55); ${hollows('.5', 'vec3(.62,.60,.74)', '.86', 'vec3(.45,.43,.62)')}
-      float b = vF.z; vec3 gold = ${rgb('#c99a4a')}, dk = ${rgb('#1a2154')}; float ang = vF.w;
-      c = mix(c, dk, 1.-st(.026,b)); c = mix(c, gold, line(b-.0045,.0013)); c = mix(c, gold, line(b-.0225,.0012)); c = mix(c, gold, 1.-st(.0045, abs(b-.0135)+abs(fract(ang/.0145)-.5)*.011));
-      c = mix(c, ${rgb('#4a4358')}, st(.5, nz(vR*vec3(30.,22.,30.)) + (.70-vR.y)*3.2)*.45); c = mix(c, ${rgb('#131636')}, 1.-st(.0032, cv));`, true),
-  dhoti: paint({ color: '#d8c49c', shade: '#a090c4', side: THREE.DoubleSide }, 'dhoti', `{ float sd = vR.x>0.?0.:1.7, th = atan(vR.z, abs(vR.x)-.109), y = vR.y, n = nz(vR*vec3(15.,11.,15.));
-        float q = fract((y*33.+1.5*th+sd+.5*sin(y*21.))/3.14159265), m = smoothstep(.30,.40,y)*smoothstep(.95,.84,y), w = max(0., n*1.5-.42)*m; // drape folds: shadow under each fold + tapering crease
-        c = mix(c, c*vec3(.76,.68,.72), (1.-st(.30*w, q))*step(.04,w)); c = mix(c, c*vec3(.52,.42,.48), (1.-st(.075*w, min(q,1.-q)))*step(.08,w));
-        float g = fract((th*9.+sd+1.3*sin(y*14.))/6.2831853+.25), k = smoothstep(.21,.23,y)*smoothstep(.44,.26,y+(n-.5)*.2); // gathers above the calf tie
-        c = mix(c, c*vec3(.76,.68,.72), (1.-st(.17*k, abs(g-step(.5,g))))*step(.05,k)); c = mix(c, c*vec3(.55,.45,.5), (1.-st(.045*k, abs(g-step(.5,g))))*step(.1,k)); }
-      c = mix(c, c*vec3(.84,.76,.70), st(.62, nz(vR*vec3(30.,14.,30.)) + (.30-vR.y)*1.6)*.7); float b = vF.z; c = mix(c, ${rgb('#8c2f22')}, line(b,.0055)); c = mix(c, ${rgb('#b98a3c')}, line(abs(b)-.0095,.0012));
-      float k = vR.y - .207; c = mix(c, ${rgb('#6d2a20')}, line(k,.0125)); c = mix(c, ${rgb('#2c1014')}, max(line(k,.0012), line(abs(k)-.0125,.0014))); c = mix(c, ${rgb('#5a4638')}, 1.-st(.003, cv));`, true),
-  wrap: paint({ color: '#cbb994', shade: '#9a8cc0', side: THREE.DoubleSide }, 'wrap', `${hollows('.2', 'vec3(.76,.68,.70)', '.5', 'vec3(.6,.5,.54)')} float sx = abs(vR.x)-${SX}, sy = vR.y-${SY}; float f = sx*${S40.toFixed(5)}-sy*${C40.toFixed(5)}-${UP}, u = sx*${C40.toFixed(5)}+sy*${S40.toFixed(5)};
-      float q = fract(f/.0265 + atan(vR.z,u)/6.2831853*sign(vR.x) + 40.); float e = min(q,1.-q)*.0265; c = mix(c, vec3(.16,.11,.12), 1.-st(.0011+.0009*nz(vR*90.), e)); c *= mix(1.,.80, 1.-st(.17,q)); c = mix(c, c*vec3(.62,.50,.44), st(.63, nz(vR*vec3(34.)))*.7); c = mix(c, ${rgb('#3a2a28')}, 1.-st(.0028, cv));`, true),
-  belt: paint({ color: '#6a2f22', shade: '#9080c0', rim: .4, side: THREE.DoubleSide }, 'belt', `c *= mix(vec3(1.), vec3(.6,.5,.6), st(.5, vF.y)); c = mix(c, ${rgb('#c99a4a')}, line(vF.z,.0016)); c = mix(c, vec3(.05,.015,.02), line(vF.w,.0012)); c *= mix(1.,.8,st(.62,nz(vR*vec3(40.,14.,40.)))*.7);`),
-  scarf: paint({ color: '#93301f', shade: '#9d7ac0', rim: .6, side: THREE.DoubleSide }, 'scarf', `if (vF.w > 5.) { float a = atan(vR.x, vR.z+.012), lo = step(20., vF.w), th = vF.w-10.-20.*lo, n = nz(vec3(vR.x*26., vR.z*26., th*.8+lo*7.)), ph = th*1.05+.34*sin(a*3.+lo*2.)+.16*sin(a*7.-lo)+a*.32*(1.-2.*lo); // folds run along the loop
-        float w = max(0., n*1.7-.45), q = fract(ph), e = min(q,1.-q); c *= mix(vec3(1.), vec3(.66,.52,.60), (1.-st(.36*w, q))*step(.03,w)); c *= mix(vec3(1.), vec3(.42,.28,.40), (1.-st(.07*w, e))*step(.06,w)); }
-${hollows('.17', 'vec3(.62,.46,.56)', '.4', 'vec3(.4,.26,.4)')} c = mix(c, c*vec3(1.18,1.12,1.0), st(.6,nz(vR*vec3(22.,40.,22.)))*.5); c = mix(c, ${rgb('#d9a85a')}, line(vF.z,.0022)); c = mix(c, vec3(.07,.012,.02), 1.-st(.003, cv));`, true),
+  skin: surf({ color: SKIN.color, shade: SKIN.shade, rough: .56, sss: .8, rim: .55 }, 'skin', { spec: .85,
+    hgt: `${ARMC} float limb = smoothstep(.27,.33,X)+smoothstep(.30,.16,p.y), v = ${VEIN};
+      return .0011*limb*smoothstep(.075,.0,v)*ft(.006) + .0009*nz(p*58.) + .00013*nz(p*380.)*ft(.0032) + .00005*nz(p*1050.)*ft(.0014);`,
+    code: `vec3 p = vR; ${ARMC} float n = nz(p*21.), q = nz(p*8.+4.), m = nz(p*74.), cav = smoothstep(.03,.6,vF.y), low = smoothstep(.15,.015,p.y), limb = smoothstep(.27,.33,X)+smoothstep(.30,.16,p.y);
+      c *= mix(vec3(.90,.84,.82), vec3(1.06,1.04,1.02), n*.65+m*.35); c *= mix(vec3(1.), vec3(1.02,.76,.70), clamp(vF.z*.75+smoothstep(.45,.8,q)*.4,0.,1.));
+      c *= mix(vec3(1.), vec3(.50,.34,.30), cav*.85); float v = ${VEIN}; c *= mix(vec3(1.), vec3(.86,.94,.96), limb*smoothstep(.07,.0,v)*.7);
+      float d = smoothstep(.50,.86, nz(p*11.+7.)*.62+m*.30+cav*.22+low*.42+smoothstep(.45,.6,X)*.10); c = mix(c, c*vec3(.50,.42,.35)+vec3(.010,.007,.005), d*.72);
+      ${CUTS.map(([a, s0, u0, s1, u1]) => `if (p.x ${a} 0. && p.z > 0. && X > .3) { float e = seg(vec2(s,u), vec2(${s0},${u0}), vec2(${s1},${u1}))+(nz(p*300.)-.5)*.0012; c = mix(c, c*vec3(.95,.55,.50), smoothstep(.007,.001,e)*.7); c = mix(c, vec3(.13,.012,.010), smoothstep(.0014,.0004,e)*.9); }`).join(' ')}
+      float sw = smoothstep(.42,.72, nz(p*vec3(26.,13.,26.)+2.))*(1.-d); gR = mix(.62, .40, sw) + (m-.5)*.10 + d*.18; c = mix(c, vec3(.52,.30,.24), vF.w*.6); gR = mix(gR, .32, vF.w); gS *= 1.-cav*.6;` }),
+  kurta: surf({ color: '#273049', shade: '#b4b2cc', rough: .93, rim: .4, side: THREE.DoubleSide }, 'kurta', { cut: true, spec: .35, trans: .05,
+    hgt: `${ARMC} float arm = smoothstep(.02,.07,s)*step(.2,X), low = smoothstep(1.17,1.03,p.y), sg = sign(p.x); vec2 a = vec2(X-.185, p.y-1.255); float r = length(a), t = atan(a.y,-a.x);
+      float h = mix(.0068*fd(vec3(p.x*9.+p.y*11.*sg, p.y*8., p.z*13.)), .0062*fd(vec3(p.x*11., p.y*34.+X*16., p.z*11.)), low); h = mix(h, .0062*fd(vec3(t*2.6+sg, r*7., p.z*7.)), smoothstep(.17,.07,r)*smoothstep(.0,.05,r)*.8);
+      h = mix(h, .0058*fd(vec3(s*30.+u*9.*sg, u*13., p.z*13.)), arm); vec2 w = mix(vec2(atan(p.x,p.z)*.15, p.y), vec2(atan(p.z,u)*.06, s), arm);
+      return h + .0011*nz(p*vec3(60.,95.,60.)) + .00034*wv(w,.0032) + .00035*nz(vec3(w.x*70.,w.y*520.,1.))*ft(.004);`,
+    code: `vec3 p = vR; ${ARMC} float cr = smoothstep(.0022,.0062,H0), n = nz(p*7.), n1 = nz(p*24.+3.), n2 = nz(p*90.), cav = smoothstep(.0,.55,vF.y); vec3 fad = ${INDIGO};
+      c *= mix(.62, 1.30, n*.55+n1*.45); c = mix(c, fad*.62, smoothstep(.35,.95, cr*.62+n1*.42)*.42); c *= mix(.78, 1., cr); c *= mix(1.,.42,cav*.8); // uneven dye, rubbed pale on the crests
+      float slub = nz(vec3(p.x*34.,p.y*430.,p.z*34.)); c *= mix(1., .80+.42*slub, ft(.005)); c *= mix(1., .72+.5*wv(vec2(atan(p.x,p.z)*.15,p.y),.0032), .6);
+      float wet = smoothstep(.55,.85, nz(p*13.+9.)*.5 + smoothstep(.12,.0,X)*smoothstep(1.02,1.2,p.y)*.35 + smoothstep(.09,.03,length(vec2(X-.185,p.y-1.24)))*.5); c *= mix(1.,.58,wet); gR = mix(.95,.74,wet); gS = mix(.30,.7,wet); // sweat
+      float d = smoothstep(.50,.82, nz(p*9.+21.)*.55+n2*.22+smoothstep(1.12,.95,p.y)*.30); c = mix(c, ${DIRT}*.75, d*.55);
+      vec3 gold = ${rgb('#7d6238')}; float worn = smoothstep(.30,.62,n1*.6+n2*.5);
+      for (int i=0;i<2;i++) { float b, ang, on = 1.; if (i==0) { b = vF.z; ang = p.y; } else { b = s-.112; ang = atan(p.z,u)*.062; on = step(.205, X); }
+        vec3 q = mix(c, c*.55, st(0.,b)*(1.-st(.021,b))); float g = max(line(b-.004,.0011), line(b-.0175,.0010)); g = max(g, (1.-st(.0030, abs(b-.0108)+abs(fract(ang/.0125)-.5)*.0095))*st(.004,b)); q = mix(q, gold*(.6+.7*n2), g*(1.-worn*.75)); c = mix(c, q, on); }
+      c = mix(c, fad*.75, (1.-smoothstep(.0,.007,cv))*.65);` }),
+  panel: surf({ color: '#273049', shade: '#b4b2cc', rough: .93, rim: .3, side: THREE.DoubleSide }, 'panel', { cut: true, spec: .35, trans: .22,
+    hgt: `return -.0035*smoothstep(0.,1.,f.y) + .0048*fd(vec3(p.x*17., p.y*5., p.z*17.)) + .0010*nz(p*vec3(80.,50.,80.)) + .00034*wv(vec2(p.x+p.z,p.y),.0032);`,
+    code: `vec3 p = vR; float n = nz(p*8.+5.), n1 = nz(p*26.), n2 = nz(p*95.), low = smoothstep(.80,.60,p.y); vec3 fad = ${INDIGO}; c *= mix(.62,1.30,n*.5+n1*.5); c = mix(c, fad*.6, smoothstep(.4,.95,(1.-vF.y)*.35+n1*.5)*.42); c *= mix(1.,.50,smoothstep(.25,1.1,vF.y)*.8);
+      c *= mix(1., .80+.42*nz(vec3(p.x*34.,p.y*430.,p.z*34.)), ft(.005)); float b = vF.z, worn = smoothstep(.28,.60,n1*.6+n2*.5); vec3 gold = ${rgb('#7d6238')}; c = mix(c, c*.55, 1.-st(.026,b)); float g = max(line(b-.0045,.0011), line(b-.0215,.0010)); g = max(g, 1.-st(.0036, abs(b-.0130)+abs(fract(vF.w/.0145)-.5)*.011)); c = mix(c, gold*(.6+.7*n2), g*(1.-worn*.75));
+      float d = smoothstep(.44,.80, nz(p*10.+31.)*.45+n2*.22+low*.42); c = mix(c, ${DIRT}*.85, d*.70); c = mix(c, fad*.7, (1.-smoothstep(.0,.007,cv))*.6); gR = .95;` }),
+  dhoti: surf({ color: '#b5a98f', shade: '#b9b0c4', rough: .92, rim: .35, side: THREE.DoubleSide }, 'dhoti', { cut: true, spec: .35, trans: .10,
+    hgt: `float X=abs(p.x), th=atan(p.z,X-.109), knee = smoothstep(.40,.46,p.y)*smoothstep(.62,.54,p.y); float h = .0060*fd(vec3(p.x*17.,p.y*5.,p.z*17.)); h = mix(h, .0060*fd(vec3(p.x*8.,p.y*32.+X*14.,p.z*8.)), knee*.6);
+      h += .0030*smoothstep(-.0015,.0015,f.z+.0075); // the free edge of the cloth lies on top
+      return h + .0009*nz(p*vec3(85.,40.,85.)) + .00032*wv(vec2(th*.09,p.y),.0028) + .00030*nz(vec3(th*7.,p.y*560.,X*40.))*ft(.0035);`,
+    code: `vec3 p = vR; float X=abs(p.x), th=atan(p.z,X-.109), cr = smoothstep(.0020,.0070,H0), n = nz(p*8.), n1 = nz(p*27.), n2 = nz(p*100.), cav = smoothstep(.0,.62,vF.y), low = smoothstep(.55,.16,p.y);
+      c *= mix(vec3(.80,.77,.72), vec3(1.10,1.08,1.05), n*.5+n1*.5); c *= mix(vec3(.74,.70,.66), vec3(1.), cr); c *= mix(vec3(1.), vec3(.36,.29,.26), cav*.9); c *= mix(1., .80+.40*nz(vec3(th*7.,p.y*560.,X*40.)), ft(.0045)*.8);
+      float b = vF.z, worn = smoothstep(.35,.7,n1*.6+n2*.45); c = mix(c, ${rgb('#6b2a1c')}*(.7+.6*n2), line(b,.0046)*(1.-worn*.45)); c = mix(c, ${rgb('#80642f')}, line(abs(b)-.0068,.0010)*(1.-worn*.7)); c *= 1.-.45*smoothstep(.012,.0,-(b+.0075))*step(b,-.0075);
+      float d = smoothstep(.40,.86, nz(p*9.+13.)*.50+n2*.20+low*.42); c = mix(c, c*vec3(.44,.37,.30)+vec3(.006,.004,.003), d*.85);
+      float k = p.y-.207; c = mix(c, ${rgb('#4a2018')}*(.6+.8*n2), line(k,.0115)); c *= 1.-.5*smoothstep(.007,.0,abs(abs(k)-.0125)); gR = .94;` }),
+  wrap: surf({ color: '#9b8c70', shade: '#b0a6bc', rough: .93, rim: .35, side: THREE.DoubleSide }, 'wrap', { cut: true, spec: .35,
+    hgt: `${ARMC} float g=s-${UP}, a=atan(p.z,u), q=fract(g/.0265+a/6.2831853*sign(p.x)+40.); return .0016*smoothstep(0.,.07,q)*(1.-.5*q) + .0016*fd(vec3(g*95.+a*.8,a*2.6,sign(p.x)*3.)) + .0004*wv(vec2(a*.042,g),.0021) + .0005*nz(p*230.)*ft(.005);`,
+    code: `vec3 p = vR; ${ARMC} float g=s-${UP}, a=atan(p.z,u), q=fract(g/.0265+a/6.2831853*sign(p.x)+40.), n = nz(p*30.), n2 = nz(p*110.); c *= mix(.72,1.12,n*.6+n2*.4); c *= mix(.34,1.,smoothstep(0.,.10,q))*mix(.80,1.,smoothstep(1.,.80,q)); c *= mix(1.,.5,smoothstep(.05,.6,vF.y)*.7); c *= mix(1.,.62+.7*wv(vec2(a*.042,g),.0021),.7);
+      c = mix(c, c*vec3(.42,.33,.26), smoothstep(.45,.80,nz(p*17.+3.)*.7+n2*.25+smoothstep(.17,.26,g)*.2)*.85); c = mix(c, vec3(.075,.016,.012), smoothstep(.66,.80,nz(p*24.+50.))*.6); gR = .95;` }),
+  belt: surf({ color: '#4b271c', shade: '#b0a0b8', rough: .92, rim: .35, side: THREE.DoubleSide }, 'belt', { spec: .35, trans: .10,
+    hgt: `return -.0030*f.y + .0034*fd(vec3(p.x*8.,p.y*62.,p.z*8.)) + .0004*wv(vec2(p.x+p.z,p.y),.0030) + .0006*nz(p*150.)*ft(.007);`,
+    code: `vec3 p = vR; float n = nz(p*28.), n2 = nz(p*105.); c *= mix(.55,1.35,n*.6+n2*.4); c *= mix(1.,.45,smoothstep(.1,.8,vF.y)); c *= .72+.4*smoothstep(.0,.003,H0+.0006); c = mix(c, ${rgb('#7d6238')}, line(vF.z,.0013)*.55*step(.45,n2)); c = mix(c, ${DIRT}*.8, smoothstep(.5,.8,nz(p*16.+3.)*.75+n2*.2)*.5); gR = .94;` }),
+  scarf: surf({ color: '#74402c', shade: '#b8a6b4', rough: .96, rim: .45, side: THREE.DoubleSide }, 'scarf', { cut: true, spec: .22, trans: .30,
+    hgt: `float lo = step(20.,f.w), loop = step(5.,f.w), a = atan(p.x,p.z+.012), th = f.w-10.-20.*lo; vec2 w = mix(vec2(p.x,p.y), vec2(a*.10, th*.022), loop);
+      float h = mix(.0040*fd(vec3(p.x*30.,p.y*7.,1.)), .0066*fd(vec3(p.x*13.+lo*7., p.y*38., p.z*13.)), loop); return h - .0075*(1.-loop)*f.y + .0011*wv(w,.0056) + .0009*nz(p*260.)*ft(.0045) + .0008*nz(p*90.);`,
+    code: `vec3 p = vR; float lo = step(20.,vF.w), loop = step(5.,vF.w), a = atan(p.x,p.z+.012), th = vF.w-10.-20.*lo; vec2 w = mix(vec2(p.x,p.y), vec2(a*.10, th*.022), loop); float cr = smoothstep(.0015,.0068,H0), n = nz(p*12.), n1 = nz(p*40.), n2 = nz(p*240.);
+      c *= mix(.66,1.24,n*.5+n1*.5); c *= mix(vec3(.50,.44,.42), vec3(1.05), cr); c *= mix(vec3(1.), vec3(.34,.27,.26), smoothstep(.02,.45,vF.y)*.9); c *= mix(1., .62+.76*wv(w,.0056), ft(.0056)*.6); c *= mix(1.,.72+.56*n2,ft(.0045)); c = mix(c, ${rgb('#8d7664')}, smoothstep(.52,.85,n1*.5+cr*.3+n*.2)*.35); // dust on the crests
+      c = mix(c, ${rgb('#80642f')}, line(vF.z,.0018)*.6); c = mix(c, c*vec3(.40,.34,.30), smoothstep(.55,.8,nz(p*15.+8.))*.55); gR = .97;` }),
 });
 
 export function attachVeerBody(rig) {
@@ -230,14 +271,13 @@ export function attachVeerBody(rig) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('rest', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('onormal', g.attributes.normal);
     g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); g.setAttribute('fld', new THREE.BufferAttribute(F, 4)); g.setIndex(I);
     const m = new THREE.SkinnedMesh(g, mat); m.bind(skel, new THREE.Matrix4()); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; group.add(m);
-    if (ink) { outline(m, ink); const o = m.children[0].material; if (mat.userData.cut) { o.vertexShader = VPARS + o.vertexShader.replace('vec4 mv =', 'vR = rest; vF = fld; vec4 mv ='); o.fragmentShader = GL + o.fragmentShader.replace('{', '{ if (fray() < 0.) discard; '); } }
     return m;
   }
   const crease = f => (x, y, z, a, b, c) => hollow(f, x, y, z, a, b, c);
 
   // ---- skin: neck, chest opening, arms ----
   const cover = (x, y, z) => kurtaCover(x, y, z, armness(abs(x), y, z)), blush = (x, y, z) => { const ax = abs(x), s = armS(ax, y) - UP; return smooth(.05, .01, sqrt(s * s + armU(ax, y) ** 2 + (z + .045) ** 2)); }, skC = crease(upperF);
-  skinned(nets(upperF, [-.62, .93, -.17], [.62, 1.55, .17], .0098, (x, y, z) => y < 1.546 && cover(x, y, z)[0] < .02 && y > .97 && !(armS(abs(x), y) > UP + WR0 + .02 && abs(x) > .3)), M.skin, 4.5, (x, y, z, a, b, c) => [1, skC(x, y, z, a, b, c), blush(x, y, z), 0]);
+  skinned(nets(upperF, [-.62, .93, -.17], [.62, 1.55, .17], .0098, (x, y, z) => y < 1.546 && cover(x, y, z)[0] < .05 && y > .97 && !(armS(abs(x), y) > UP + WR0 + .02 && abs(x) > .3)), M.skin, 4.5, (x, y, z, a, b, c) => [1, skC(x, y, z, a, b, c), blush(x, y, z), 0]);
   // ---- hands ----
   const hand = (path, k, tight) => { const f0 = handF(path, tight), o = nets(f0, [-.062, -.112, -.05], [.062, .034, .066], .0044, (x, y) => y < .024), b = BP['hand' + (k > 0 ? 'L' : 'R')], F = [];
     for (let i = 0; i < o.P.length; i += 3) { const [x, y, z] = o.P.slice(i, i + 3), [a, d, e] = o.N.slice(i, i + 3); F.push([1, hollow(f0, x, y, z, a, d, e, .004, .009), smooth(.016, .006, sqrt((x - .04) ** 2 + (y + .092) ** 2)) * .8, tight ? 0 : smooth(.0085, .0065, sqrt((x + .052) ** 2 + ((y + .062) * .8) ** 2 + ((z - .029) * 1.1) ** 2))]);
@@ -249,10 +289,10 @@ export function attachVeerBody(rig) {
   const wC = crease((x, y, z) => armF(armS(abs(x), y), armU(abs(x), y), z) - .006), fOf = (x, y) => armS(abs(x), y) - UP;
   skinned(nets(wrapF, [-.62, .85, -.08], [.62, 1.12, .08], .0096, (x, y) => abs(x) > .3 && fOf(x, y) > WR0 - .012 && fOf(x, y) < FO + .012), M.wrap, 4, (x, y, z, a, b, c) => { const f = fOf(x, y); return [min(f - WR0 + .004 * sin(atan2(z, armU(abs(x), y)) * 3), FO + .002 - f) + .003, wC(x, y, z, a, b, c), 0, 0]; });
   // ---- kurta ----
-  const kC = (x, y, z, a, b, c) => hollow(kurtaF, x, y, z, a, b, c, .009, .024); skinned(nets(kurtaF, [-.48, .92, -.17], [.48, 1.47, .17], .0145, (x, y, z) => cover(x, y, z)[0] > -.012), M.kurta, 5, (x, y, z, a, b, c) => {
+  const kC = (x, y, z, a, b, c) => hollow(kurtaF, x, y, z, a, b, c, .009, .024); skinned(nets(kurtaF, [-.48, .92, -.18], [.48, 1.47, .18], .0118, (x, y, z) => cover(x, y, z)[0] > -.012), M.kurta, 5, (x, y, z, a, b, c) => {
     const [q, hem] = cover(x, y, z); return [q, kC(x, y, z, a, b, c), hem, 0]; });
   // ---- dhoti, calves, feet ----
-  const dC = crease(dhotiF); skinned(nets(dhotiF, [-.24, .13, -.16], [.24, .99, .16], .0155, (x, y) => y > .16 && y < .972), M.dhoti, 5, (x, y, z, a, b, c) => { const th = atan2(z, abs(x) - LX); return [y - .172 - .007 * sin(th * 4 + (x > 0 ? 0 : 2)), dC(x, y, z, a, b, c), y > .26 ? (y - .56 - .13 * sin(th - .35)) * .72 : 1, 0]; });
+  const dC = crease(dhotiF); skinned(nets(dhotiF, [-.24, .13, -.16], [.24, .99, .16], .0104, (x, y) => y > .16 && y < .972), M.dhoti, 5, (x, y, z, a, b, c) => { const th = atan2(z, abs(x) - LX); return [y - .172 - .007 * sin(th * 4 + (x > 0 ? 0 : 2)), dC(x, y, z, a, b, c), y > .26 ? (y - .56 - .13 * sin(th - .35)) * .72 : 1, 0]; });
   const toes = [[-.0285, -.057, .181, .0085], [-.0045, -.063, .184, .006], [.0135, -.064, .172, .0055], [.0295, -.065, .159, .005], [.043, -.066, .144, .0045]];
   skinned(nets(footF, [-.17, -.035, -.09], [.17, .26, .2], .009, (x, y) => y < .215), M.skin, 4, (x, y, z, a, b, c) => { let nail = 0; for (const t of toes) nail = max(nail, smooth(t[3] * 1.3, t[3] * .8, sqrt((abs(x) - .105 - t[0]) ** 2 + (y - .05 - t[1]) ** 2 + (z - t[2]) ** 2))); return [1, hollow(footF, x, y, z, a, b, c, .006, .014) * .72, z > .14 && y < .02 ? .6 : 0, nail]; });
   // ---- scarf loops ----
@@ -269,7 +309,7 @@ export function attachVeerBody(rig) {
   const radial = p => V(p.x, 0, p.z), ray = (f, x, y, z, dx, dz, off) => { let a = 0, b = .35; for (let i = 0; i < 22; i++) { const m = (a + b) / 2; f(x + dx * m, y, z + dz * m) < off ? a = m : b = m; } return a; };
   const hipF = (x, y, z) => min(kurtaF(x, y, z), y < .99 ? dhotiF(x, y, z) : 1);
   
-  const hW = curve([[.6, .228], [.8, .214], [.9, .19], [.94, .168], [.975, .145], [.99, .14]]), hD = curve([[.6, .146], [.8, .139], [.9, .13], [.94, .119], [.975, .106], [.99, .1]]);
+  const hW = curve([[.6, .234], [.8, .222], [.9, .196], [.94, .170], [.975, .145], [.99, .14]]), hD = curve([[.6, .152], [.8, .144], [.9, .134], [.94, .120], [.975, .106], [.99, .1]]);
   const skirt = (a, y, off = 0) => { const c = abs(cos(a)), s = abs(sin(a)), e = 2.5; let r = ((s / (hW(y) + off)) ** e + (c / (hD(y) + off)) ** e) ** (-1 / e); if (y > .8) r = max(r, ray((X, Y, Z) => min(dhotiF(X, Y, Z), kurtaF(X, Y, Z)), 0, y, 0, sin(a), cos(a), .007) * smooth(.8, .85, y) + off); return V(sin(a) * r, y, cos(a) * r); };
   const beltAt = (u, v) => { const a = u * 2 * PI, y = .992 - .06 * v + .007 * cos(a - 1), b = max(0, sin(PI * v)), dx = sin(a), dz = cos(a), p = skirt(a, y), r = max(ray(hipF, 0, y, 0, dx, dz, 0), v > .35 ? sqrt(p.x * p.x + p.z * p.z) * smooth(.3, .6, v) : 0) + lerp(-.003, .0045, smooth(0, .3, v)) + .0085 * b ** .6 + .0018 * sin(v * PI * 3) ** 2 * b + .0016 * sin(a * 13 + v * 5) * b; return V(dx * r, y, dz * r); };
   const belt = shell(72, 9, beltAt, .004, radial, true); skinned(belt, M.belt, 4.5, (x, y, z, a, b, c, i) => { const [u, v] = belt.uv[i], w = (v - .5) * .058; return [1, abs(sin(u * PI * 13 + v * 2.5)) * (v > .3 && v < .7 ? .4 : .55), abs(w) - .0225, abs(w + .003 * sin(u * 12)) - .0095]; });
