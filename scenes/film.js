@@ -16,7 +16,7 @@ export default async (stage) => {
   const { scene, cam, focus, flash, keyDir } = stage, A = buildArena(); scene.add(A.group); applyLight(stage, U);
   const R = { veer: await buildVeer(), kaal: await buildKaal() }; scene.add(R.veer.group, R.kaal.group);
   // soft fill on the fighters only: lift their shadow side, the bridge keeps its own light
-  for (const [f, g] of [[R.veer, 1.95], [R.kaal, 1.7]]) { const done = new Set(); f.group.traverse(o => { for (const m of [].concat(o.material || [])) if (m.userData?.uShade && !done.has(m)) { done.add(m); m.userData.uShade.value.multiplyScalar(g); } }); }
+  for (const [f, g] of [[R.veer, 1.4], [R.kaal, 1.7]]) { const done = new Set(); f.group.traverse(o => { for (const m of [].concat(o.material || [])) if (m.userData?.uShade && !done.has(m)) { done.add(m); m.userData.uShade.value.multiplyScalar(g); } }); }
   // one light story: the moon behind them casts the shadows, a soft sky bounce from the camera side shapes the faces
   const { key } = stage; keyDir.set(-3.4, 6.2, -5.2); key.color.set('#ffc0b4'); key.intensity = 2.8; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); key.shadow.camera.updateProjectionMatrix();
   const fill = new THREE.DirectionalLight('#f3e4ff', .7); scene.add(fill, fill.target);
@@ -31,13 +31,15 @@ export default async (stage) => {
       if (i < 2) { const d = f.at(n, 0, 0, 1).sub(f.at(n)); m.rotation.y = Math.atan2(d.x, d.z); m.scale.set(.34 * e, 1, .56 * e); } else m.scale.set(1.4 * e, 1, 1.2 * e);
     });
   }
+  // the neck number sits on whichever side faces the camera, fixed for the whole shot
+  const sides = {}, sideOf = i => sides[i] ??= (() => { const h = FIGHT.shots[i], m = stateAt((h.from + h.to) >> 1), y = m.veer.yaw * Math.PI / 180, d = V(...m.cam.pos).sub(V(...m.veer.pos)); return d.x * Math.cos(y) - d.z * Math.sin(y) > 0 ? 'L' : 'R'; })();
   const live = new Map(); window.REPORT = {};
   function show(fr, tag) {
     const s = stateAt(fr), t = fr / FIGHT.fps;
     A.update(t, s.arena);
     for (const [k, vis, ex, vel] of [['veer', s.visV, s.exprV, s.velV], ['kaal', s.visK, s.exprK, s.velK]]) {
       const f = R[k]; f.group.visible = vis; f.setPose(s[k]); if (!vis) continue; f.setExpr(ex);
-      if (k === 'veer') { f.setNumber(s.infinity > .5 ? Infinity : s.breath); f.setStreak(clamp(.35 + (9 - s.breath) * .075)); f.update(t, V(...vel), s.element, s.elementAmt); }
+      if (k === 'veer') { f.setNumber(s.infinity > .5 ? '\u221e' : s.breath, sideOf(s.shot)); f.setStreak(clamp(.35 + (9 - s.breath) * .075)); f.update(t, V(...vel), s.element, s.elementAmt); }
       else { f.setNumber(9); f.setMask(s.mask.shatter >= 1 ? null : s.mask); f.update(t, V(...vel)); }
     }
     scene.updateMatrixWorld(true); // blade-attached effects read the sword
@@ -48,7 +50,7 @@ export default async (stage) => {
     const d = V(...c.pos).sub(V(...c.look)); if (d.lengthSq() < .01) d.set(0, 0, 1); d.normalize().applyAxisAngle(V(0, 1, 0), .6); fill.target.position.set(...c.look); fill.position.set(...c.look).addScaledVector(d, 8).add(V(0, 3.5, 0));
     contact('veer', s.visV); contact('kaal', s.visK);
     const p = V(...(s.visV ? s.veer.pos : s.kaal.pos)); if (s.visV && s.visK) p.lerp(V(...s.kaal.pos), .5); if (s.visV || s.visK) focus(p.add(V(0, 1, 0)));
-    flash.intensity = 0; if (light) { flash.color.set(light.color); flash.position.copy(light.pos); flash.intensity = Math.min(1.8, light.power); } else if (s.element && s.visV) { flash.color.set(COL[s.element]); flash.position.copy(R.veer.sword.localToWorld(V(0, 0, .55))); flash.intensity = s.elementAmt * .45; }
+    flash.intensity = 0; if (light) { flash.color.set(light.color); flash.position.copy(light.pos); flash.intensity = Math.min(1.1, light.power * .7); } else if (s.element && s.visV) { flash.color.set(COL[s.element]); flash.position.copy(R.veer.sword.localToWorld(V(0, 0, .55))); flash.intensity = s.elementAmt * .25; }
     Object.assign(post, s.post);
     if (tag) window.REPORT[tag] = s.visV || s.visK ? clipReport(s.visV ? R.veer : R.kaal, s.visV && s.visK ? R.kaal : null, groundY(s)) : [];
     return (g, w, h) => {

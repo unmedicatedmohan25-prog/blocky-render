@@ -88,7 +88,7 @@ vec3 faceDetail(vec3 c){ vec3 p=vH; float f=smoothstep(8.,34.,p.z)*smoothstep(-3
   float g=smoothstep(.60,.66,ns(p.xy*.11+vec2(3.,9.))*.7+ns(p.xy*.5)*.3)*cel(el(p.xy,vec2(50.,56.),vec2(17.,17.),0.)+br*3.,5.); c=mix(c,b*vec3(.80,.72,.72),f*.5*g); // battle dust on one cheek
   c*=1.+(ns(p.xy*1.3)-.5)*.035*f;
   #endif
-  return c; }`;
+  return min(c, vec3(1.02)); }`;
 const paintSkin = (m, o) => { const base = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { base(s, r); Object.assign(s.uniforms, { uPaint: { value: new THREE.Color(o.paint) }, uDeep: { value: new THREE.Color(o.deep) }, uBlush: { value: new THREE.Color(o.blush) } });
   s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vH;\nvoid main() {').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position * 1000.;');
   s.fragmentShader = s.fragmentShader.replace('void main() {', (o.old ? '#define OLD\n' : '') + DETAIL + '\nvoid main() {').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = faceDetail(diffuseColor.rgb);'); }; m.customProgramCacheKey = () => 'skin' + (o.old ? 'old' : 'young'); return m; };
@@ -190,7 +190,7 @@ function buildFace(o) {
       // ----- tears: a pool on the lower lid, then beads running down the cheek -----
       if (e.tears > .02) { const k = e.tears, tc = [.6, .76, .95], hi = [1.05, 1.15, 1.25];
         ribbon(T, Array.from({ length: 21 }, (_, i) => { const t = lerp(.1, .92, i / 20); return [s * X(t), low(t) + .7]; }), t => 1.6 * Math.min(1, k * 2) * sp(t, .5), hi, .5, .7);
-        for (const [x0, x1, y1, w, d] of [[33, 41, 24, 3.3, 0], [50, 56, 46, 2.3, .25], [21, 24, 58, 1.8, .45]]) { const q = clamp((k - d) / (1 - d)); if (q <= 0) continue; const yt = low((x0 - a[0]) / (b[0] - a[0])), ye = lerp(yt, y1, q); const rb = Math.min(w * 1.2, (yt - ye) * .45), n = 34, ys = Array.from({ length: n + 1 }, (_, i) => lerp(yt, ye, 1 - Math.pow(1 - i / n, 1.9))); ribbon(T, ys.map(y => { const v = (yt - y) / (yt - y1); return [s * (lerp(x0, x1, v) + Math.sin(v * 5) * .8), y]; }), t => { const d = ys[Math.round(t * n)] - ye; return d < rb ? Math.sqrt(Math.max(0, rb * rb - (d - rb) ** 2)) : lerp(rb, w * .5, smooth(rb, rb * 4, d)); }, t => mixc(tc, hi, t > .6 ? .9 : .15), .45, .9); }
+        for (const [x0, x1, y1, w, d] of [[33, 41, 24, 3.3, 0], [50, 56, 46, 2.3, .25], [21, 24, 58, 1.8, .45]]) { const q = clamp((k - d) / (1 - d)); if (q <= 0) continue; const yt = low((x0 - a[0]) / (b[0] - a[0])), ye = lerp(yt, y1, q); const rb = Math.min(w * .62, (yt - ye) * .45), n = 34, ys = Array.from({ length: n + 1 }, (_, i) => lerp(yt, ye, 1 - Math.pow(1 - i / n, 1.9))); ribbon(T, ys.map(y => { const v = (yt - y) / (yt - y1); return [s * (lerp(x0, x1, v) + Math.sin(v * 5) * .8), y]; }), t => { const d = ys[Math.round(t * n)] - ye; return d < rb ? Math.sqrt(Math.max(0, rb * rb - (d - rb) ** 2)) : lerp(rb, w * .3, smooth(rb, rb * 7, d)); }, t => mixc(tc, hi, t > .6 ? .9 : .15), .45, .9); }
       }
     }
     // ----- mouth -----
@@ -293,7 +293,7 @@ export function buildVeerHead(o = {}) {
 const strandHair = m => { const base = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { base(s, r);
   s.vertexShader = s.vertexShader.replace('void main() {', 'varying vec3 vH;\nvoid main() {').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position * 1000.;');
   s.fragmentShader = s.fragmentShader.replace('void main() {', `varying vec3 vH; float hs(float n){ return fract(sin(n*91.7)*43758.5); }\nvoid main() {`).replace('#include <color_fragment>', `#include <color_fragment>
-    { float a = atan(vH.x, vH.y - 105.) * 34. + sin(vH.z * .045) * .5, w = fwidth(a); for (int k = 0; k < 2; k++) { float v = a * (k == 0 ? 1. : 2.7) + float(k) * 3.1, i = floor(v), q = abs(fract(v) - .5), h = hs(i + float(k) * 50.); float l = (1. - smoothstep(.05 + h * .09, .12 + h * .09 + w * 1.5, q)) * smoothstep(.15, .45, h) * clamp(1.5 - w * 2., 0., 1.); diffuseColor.rgb *= mix(vec3(1.), k == 0 ? vec3(.52, .50, .68) : vec3(.76, .74, .88), l); } }`); }; m.customProgramCacheKey = () => 'oldhair'; return m; };
+    { float a = atan(vH.x, vH.y - 105.) * 34. + sin(vH.z * .045) * .5, w = fwidth(a); for (int k = 0; k < 2; k++) { float v = a * (k == 0 ? 1. : 2.7) + float(k) * 3.1, i = floor(v), q = abs(fract(v) - .5), h = hs(i + float(k) * 50.); float l = (1. - smoothstep(.05 + h * .09, .12 + h * .09 + w * 1.5, q)) * smoothstep(.15, .45, h) * clamp(1.5 - w * 2., 0., 1.); diffuseColor.rgb *= mix(vec3(1.), k == 0 ? vec3(.80, .78, .90) : vec3(.92, .91, .97), l); } }`); }; m.customProgramCacheKey = () => 'oldhair'; return m; };
 export function buildOldHead() {
   const f = buildFace({ old: true, skin: OLD_SKIN, paint: '#6f6478', deep: '#54475c', blush: '#a88492', shade: '#9a90cf', line: '#1c1420', inkCol: '#140e1a', brow: col('#c4c1cf'), sclera: col('#efe3e4'), neck: 52, glow: '#ff9a3c',
     iris: { top: '#241512', mid: '#5f3a24', low: '#b07c46', rimlow: '#d8ac74', rayD: '#3a2014', rayL: '#d9a868', cres: '#e0b478', pupil: '#140a0c', ring: '#1e1012' },
