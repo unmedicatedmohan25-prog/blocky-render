@@ -2,8 +2,8 @@
 import { THREE, V, toon, post } from '../js/core.js';
 import { buildVeerHead, buildOldHead } from '../js/head_veer.js';
 export default async ({ scene, cam, focus, keyDir }) => {
-  const H = { veer: buildVeerHead(), fair: buildVeerHead({ skin: '#fbe4d4', paint: '#e3ab98', shade: '#d3b2c8' }), old: buildOldHead() }; for (const k in H) scene.add(H[k].root); scene.background = new THREE.Color('#4a3f68');
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.062, .1, 6, 20), toon({ color: '#f3c9a8', shade: '#c9a0b4' })); body.position.set(0, -.09, -.012); scene.add(body);
+  const H = { veer: buildVeerHead(), old: buildOldHead() }; for (const k in H) scene.add(H[k].root); scene.background = new THREE.Color('#4a3f68');
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.067, .1, 6, 32), toon({ color: '#fbe4d4', shade: '#d3b2c8', rim: .5 })); body.position.set(0, -.09, -.012); scene.add(body);
   const tri = {}; for (const k in H) { tri[k] = 0; H[k].root.traverse(o => { if (o.isMesh) tri[k] += o.geometry.index.count / 3; }); } window.REPORT = { tris: tri };
   return { view(v) {
     const h = v.h || 'veer'; for (const k in H) H[k].root.visible = k === h; H[h].setExpr(v.e || {}); H.veer.setStreak(v.streak ?? .5); body.visible = h !== 'old'; keyDir.set(...(v.key || [4, 9, 6])); focus(V(0, 0, 0));

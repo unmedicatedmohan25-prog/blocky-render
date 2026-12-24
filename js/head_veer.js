@@ -13,7 +13,7 @@ function curve(k) {
 
 // ---------- the skull ----------
 function makeSkull(old) {
-  const W = curve(old ? [[10, 30], [18, 38], [30, 49], [45, 59.5], [60, 65], [80, 72], [100, 76], [120, 77], [150, 79]] : [[10, 31.5], [18, 40.5], [30, 53], [45, 63.5], [60, 69.5], [80, 74], [100, 76], [120, 77.5], [150, 79]]);
+  const W = curve(old ? [[10, 35], [18, 43], [30, 53], [45, 62], [60, 65], [80, 72], [100, 76], [120, 77], [150, 79]] : [[10, 37], [18, 46], [30, 57.5], [45, 67], [60, 71.5], [80, 74], [100, 76], [120, 77.5], [150, 79]]);
   const F = curve([[10, 87], [17, 87], [25, 83.5], [33, 86], [42, 88], [55, 87], [70, 88], [90, 89], [105, 90], [130, 94], [142, 94], [150, 92]]);
   const Bk = curve([[10, 32], [18, 16], [30, -6], [42, -28], [55, -56], [75, -79], [100, -90], [130, -96], [150, -95]]);
   const Cz = curve([[10, 54], [18, 40], [30, 18], [45, -2], [60, -9], [100, -9], [150, -10]]);
@@ -21,17 +21,17 @@ function makeSkull(old) {
   const noseH = curve([[54, 0], [59, 2], [63, 11], [67, 16.5], [71, 17.5], [76, 15.5], [86, 10.5], [98, 6], [112, 3], [126, 0]]), noseW = curve([[54, 8], [62, 8], [70, 7.2], [80, 5.8], [100, 5], [126, 5]]);
   const prof = y => {
     if (y > 150) { const q = clamp((y - 150) / 76), k = Math.pow(Math.max(0, 1 - Math.pow(q, 2.3)), 1 / 2.3); return { w: 79 * k + 1e-3, c: -10, f: 102 * k + 1e-3, b: 85 * k + 1e-3, n: lerp(2.25, 2, q) }; }
-    const q = y < 10 ? Math.sqrt(Math.max(0, 1 - ((10 - y) / 11) ** 2)) : 1, z = Cz(y), r = Math.sqrt(q); return { w: W(y) * q + 1e-3, c: z, f: (F(y) - z) * r + 1e-3, b: (z - Bk(y)) * r + 1e-3, n: Ex(y) };
+    const q = y < 10 ? Math.sqrt(Math.max(0, 1 - ((10 - y) / 14) ** 2)) : 1, z = Cz(y), r = Math.sqrt(q); return { w: W(y) * q + 1e-3, c: z, f: (F(y) - z) * r + 1e-3, b: (z - Bk(y)) * r + 1e-3, n: Ex(y) };
   };
   const bump = (x, y, k = 1) => { const a = Math.abs(x);
     let z = noseH(y) * Math.exp(-Math.pow(a / noseW(y), 2)) + k * (2.6 * G(y - 134, 8) * G(a - 28, 24) - 4 * G(a - 36, 21) * G(y - 104, 17) + 2.4 * G(a - 47, 15) * G(y - 75, 11) + 1.6 * G(a, 14) * G(y - 41, 4) + 1.8 * G(a, 12) * G(y - 31, 4));
     if (old) z -= k * (5.5 * G(a - 49, 13) * G(y - 48, 16) + 2.2 * G(a - 34, 15) * G(y - 80, 6) + 3 * G(a - 62, 12) * G(y - 140, 16)); return z; };
   const at = (th, y, kb = 1) => { const p = prof(y), s = Math.sin(th), c = Math.cos(th), d = c >= 0 ? p.f : p.b, n = c >= 0 ? p.n : 2.1, r = Math.pow(Math.pow(Math.abs(s) / p.w, n) + Math.pow(Math.abs(c) / d, n), -1 / n), x = r * s; return [x, y, p.c + r * c + (c > 0 ? kb * bump(x, y) * smooth(0, .35, c) : 0)]; };
   const theta = (x, y) => { const p = prof(y), a = Math.min(Math.abs(x), p.w * .985), z = p.f * Math.pow(1 - Math.pow(a / p.w, p.n), 1 / p.n); return Math.sign(x) * Math.atan2(a, z); };
-  const geoN = (th, y, kb) => { const e = .004, h = .6, a = at(th + e, y, kb), b = at(th - e, y, kb), c = at(th, Math.min(225.5, y + h), kb), d = at(th, Math.max(-.9, y - h), kb); return nrm(cross(add(a, b, -1), add(c, d, -1))); };
+  const geoN = (th, y, kb) => { const e = .004, h = .6, a = at(th + e, y, kb), b = at(th - e, y, kb), c = at(th, Math.min(225.5, y + h), kb), d = at(th, Math.max(-3.9, y - h), kb); return nrm(cross(add(a, b, -1), add(c, d, -1))); };
   // shading normal: a calm egg on the face (clean anime shadow shapes), true form on the jaw underside and skull
-  const nor = (th, y) => { const p = at(th, y), g = geoN(th, y, .4), c = Math.cos(th), k = lerp(.35, .82, smooth(-.1, .5, c)) * smooth(1, 13, y) * smooth(-40, 5, p[2] + (y - 40) * 2); const e = nrm([p[0] / 6800, (y - 108) / 15600 * lerp(1, .45, smooth(0, .5, c)), (p[2] + 8) / 9200]); const u = smooth(3, -.5, y); return nrm([lerp(lerp(g[0], e[0], k), 0, u), lerp(lerp(g[1], e[1], k), -1, u), lerp(lerp(g[2], e[2], k), .3, u)]); };
-  const inside = (x, y, z) => { if (y <= -1 || y >= 226) return false; const p = prof(y), dz = z - p.c, d = dz >= 0 ? p.f : p.b; return Math.pow(Math.abs(x) / p.w, 2.2) + Math.pow(Math.abs(dz) / d, 2.2) < 1; };
+  const nor = (th, y) => { const p = at(th, y), g = geoN(th, y, .4), c = Math.cos(th), k = lerp(.35, .82, smooth(-.1, .5, c)) * smooth(-2, 11, y) * smooth(-40, 5, p[2] + (y - 40) * 2); const e = nrm([p[0] / 6800, (y - 108) / 15600 * lerp(1, .45, smooth(0, .5, c)), (p[2] + 8) / 9200]); const u = smooth(0, -3.5, y); return nrm([lerp(lerp(g[0], e[0], k), 0, u), lerp(lerp(g[1], e[1], k), -1, u), lerp(lerp(g[2], e[2], k), .3, u)]); };
+  const inside = (x, y, z) => { if (y <= -4 || y >= 226) return false; const p = prof(y), dz = z - p.c, d = dz >= 0 ? p.f : p.b; return Math.pow(Math.abs(x) / p.w, 2.2) + Math.pow(Math.abs(dz) / d, 2.2) < 1; };
   const O = [0, 118, -8], radius = d => { let a = 10, b = 200; for (let i = 0; i < 16; i++) { const m = (a + b) / 2; inside(O[0] + d[0] * m, O[1] + d[1] * m, O[2] + d[2] * m) ? a = m : b = m; } return a; };
   return { at, theta, nor, geoN, radius, O, inside, front: (x, y) => at(theta(x, y), y), frontN: (x, y) => nor(theta(x, y), y), prof };
 }
@@ -69,14 +69,14 @@ function buildFace(o) {
   const tone = (x, y, z) => { const a = Math.abs(x); let c = mixc(skin, blush, z > 20 ? .42 * clamp(G(a - 45, 17) * G(y - 73, 9) + .7 * G(a, 9) * G(y - 70, 8)) : 0); if (o.old) { c = mixc(c, mul(skin, [.62, .6, .68]), z > 0 ? .55 * smooth(60, 44, y + a * .12) * (1 - G(a, 12) * G(y - 37, 7)) : 0); c = mixc(c, mul(skin, [.68, .5, .6]), z > 20 ? .6 * G(a - 36, 18) * G(y - 82, 7) : 0); } return c; };
   const skinMat = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: .5 }), dec = toon({ color: '#ffffff', vertexColors: true, shade: o.shade, rim: 0 });
   // ----- skull -----
-  const eyeC = [37.5, 103.5], eyeR = [29.5, 31], mC = [0, 37.5], mR = [35, 20.5];
+  const eyeC = [35.8, 103.5], eyeR = [29.5, 31], mC = [0, 37.5], mR = [35, 20.5];
   const inHole = (x, y, z) => z > 20 && (((Math.abs(x) - eyeC[0]) / eyeR[0]) ** 2 + ((y - eyeC[1]) / eyeR[1]) ** 2 < .8 || ((x - mC[0]) / mR[0]) ** 2 + ((y - mC[1]) / mR[1]) ** 2 < .8);
-  const H = new Buf(), on = [], NT = 100, NY = 76, R = [], hole = [];
-  for (let j = 0; j <= NY; j++) { const u = j / NY, y = clamp(-1 + 227 * lerp(u, (1 - Math.cos(PI * u)) / 2, .55), -.99999, 225.99), r = [];
-    for (let i = 0; i <= NT; i++) { const q = i / NT * 2 - 1, th = PI * Math.sign(q) * Math.pow(Math.abs(q), 1.25), p = S.at(th, y); r.push(H.v(p, S.nor(th, y), tone(...p))); on.push(...S.geoN(th, y, 1)); hole.push(inHole(...p)); } R.push(r); }
+  const H = new Buf(), on = [], NT = 116, NY = 76, R = [], hole = [];
+  for (let j = 0; j <= NY; j++) { const u = j / NY, y = clamp(-4 + 230 * lerp(u, (1 - Math.cos(PI * u)) / 2, .55), -3.99999, 225.99), r = [];
+    for (let i = 0; i <= NT; i++) { const q = i / NT * 2 - 1, th = PI * Math.sign(q) * Math.pow(Math.abs(q), 1.5), p = S.at(th, y); r.push(H.v(p, S.nor(th, y), tone(...p))); on.push(...S.geoN(th, y, 1)); hole.push(inHole(...p)); } R.push(r); }
   for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const a = R[j][i], b = R[j][i + 1], c = R[j + 1][i + 1], d = R[j + 1][i]; if (hole[a] && hole[b] && hole[c] && hole[d]) continue; H.i.push(a, b, c, a, c, d); }
   const nSkull = H.p.length / 3, neck = [];
-  for (let j = 0; j <= 6; j++) { const y = lerp(-34, 74, j / 6), r = []; for (let i = 0; i < 40; i++) { const a = i / 40 * PI * 2, k = o.neck * lerp(.95, 1, smooth(-34, -10, y)), n = [Math.sin(a), 0, Math.cos(a)]; r.push(H.v([n[0] * k, y, n[2] * k * .96 - 13], n, mixc(skin, paint, .85 * smooth(-36, -14, y)))); on.push(...n); } neck.push(r); } H.rows(neck, true, 'tn');
+  for (let j = 0; j <= 14; j++) { const y = lerp(-36, 74, j / 14), r = []; for (let i = 0; i < 40; i++) { const a = i / 40 * PI * 2, k = o.neck * lerp(.95, 1, smooth(-34, -10, y)), n = [Math.sin(a), 0, Math.cos(a)]; r.push(H.v([n[0] * k, y, n[2] * k * .96 - 13], n, mixc(skin, paint, .55 * smooth(-10, -2, y)))); on.push(...n); } neck.push(r); } H.rows(neck, true, 'tn');
   for (const s of [1, -1]) { // ears: a shallow cup with a rolled rim, front edge sunk into the skull
     const ax = nrm([s * .42, 0, -.9]), up = nrm([0, 1, -.16]), out = nrm([s * .9, 0, .42]), c0 = add(add(S.at(s * 1.72, 96), ax, 9), out, -1.5), rows = [];
     const L = [[0, 0, .55], [.4, 0, .55], [.62, 1.5, .62], [.74, 6.5, .85], [.86, 8.5, 1], [.97, 7.5, 1], [1, 4.5, 1], [.93, 1, .9], [.6, -6, .8]];
@@ -102,18 +102,18 @@ function buildFace(o) {
   function setExpr(e = {}) {
     e = { brow: 0, eye: 1, mouth: 'closed', gaze: [0, 0], glow: 0, tears: 0, ...e }; const key = JSON.stringify(e); if (key === last) return; last = key;
     const wts = typeof e.mouth === 'string' ? { [e.mouth]: 1 } : e.mouth, m = {}; let sum = 0; for (const k in wts) sum += wts[k]; for (const f of Object.keys(MOUTH.closed)) { m[f] = 0; for (const k in wts) m[f] += (MOUTH[k] || MOUTH.closed)[f] * wts[k] / (sum || 1); }
-    const sad = clamp(e.brow), ang = clamp(-e.brow), cry = clamp(e.tears * 1.4), smile = (wts.smile || 0) / (sum || 1), ey = clamp(e.eye, 0, 1.3), open = (ey > 1 ? 1 + (ey - 1) * .4 : ey) * (o.old ? .86 : 1); if (cry && !m.teeth && !m.j && !smile) { m.c = lerp(m.c, -4.2, cry); m.hw = lerp(m.hw, 14.5, cry); }
+    const sad = clamp(e.brow), ang = clamp(-e.brow), cry = clamp(e.tears * 1.4), smile = (wts.smile || 0) / (sum || 1), ey = clamp(e.eye, 0, 1.3), open = (ey > 1 ? 1 + (ey - 1) * .4 : ey) * (o.old ? .86 : 1); if (cry && !m.teeth && !m.j && !smile) { m.c = lerp(m.c, -5.5, cry); m.hw = lerp(m.hw, 14.5, cry); }
     if (m.j !== jaw) { jaw = m.j; const a = hg.attributes.position.array; for (let i = 0; i < nSkull; i++) { const w = jawW(rest[i * 3 + 1] * 1000, rest[i * 3 + 2] * 1000) * jaw * MM; a[i * 3 + 1] = rest[i * 3 + 1] - 11 * w; a[i * 3 + 2] = rest[i * 3 + 2] - 4 * w; } hg.attributes.position.needsUpdate = true; }
     const B = new Buf(), D = new Buf(), I = new Buf(), Hi = new Buf(), Sh = new Buf(), T = new Buf(), N = 40, fw = [0, .12, .99], shock = smooth(1.02, 1.3, ey);
     for (const s of [1, -1]) {
       // ----- lid curves in (|x|, y): a big, tall eye with a firm, slightly slanted top line -----
-      const a = [14.8, 96 - ang * .8], b = [61, (o.old ? 98.5 : 102) - sad * 1.6 + ang * .8], X = t => lerp(a[0], b[0], t), base = t => lerp(a[1], b[1], t);
+      const a = [13, 96 - ang * .8], b = [59.2, (o.old ? 98.5 : 102) - sad * 1.6 + ang * .8], X = t => lerp(a[0], b[0], t), base = t => lerp(a[1], b[1], t);
       const low = t => base(t) - (15 - smile * 4 - ang * 1.2 - cry * 1.2) * sp(Math.pow(t, 1.2), .62), top1 = t => base(t) + (23 - ang * 1.8) * sp(Math.pow(t, .84), .55) - ang * 5 * (1 - t) * sp(t, .5) - (sad * 2.6 + (o.old ? 3 : 0)) * t * sp(t, .5), shut = t => lerp(low(t), base(t), .12 + smile * .45), up = t => shut(t) + (top1(t) - shut(t)) * open;
       const loop = []; for (let i = 0; i <= N; i++) { const t = i / N; loop.push([s * X(t), Math.max(up(t), low(t) + .02), s > 0 ? PI * (1 - t) : PI * t, 1]); } for (let i = N - 1; i > 0; i--) { const t = i / N; loop.push([s * X(t), low(t), s > 0 ? -PI * (1 - t) : -PI * t, 0]); }
       patch(B, D, loop, [s * eyeC[0], eyeC[1]], eyeR, { d: 3.4, top: line, bot: mixc(paint, deep, .4) });
       const eb = (x, y, l = 0) => { const p = S.front(x, y); return [p[0], y, p[2] - 3 + l]; }; // eyeball surface
-      { const g = []; for (let j = 0; j <= 16; j++) { const r = []; for (let i = 0; i <= 16; i++) { const x = s * lerp(11, 65.5, i / 16), y = lerp(76, 131, j / 16); r.push(D.v(eb(x, y), fw, o.sclera)); } g.push(r); } D.rows(g); }
-      const ic = [s * 36.6 + clamp(e.gaze[0], -1, 1) * 8.5, 102.5 + clamp(e.gaze[1], -1, 1) * 5.5 + shock], ir = lerp(1, .74, shock) * (o.old ? .95 : 1), rx = 14 * ir, ry = 17.6 * ir;
+      { const g = []; for (let j = 0; j <= 16; j++) { const r = []; for (let i = 0; i <= 16; i++) { const x = s * lerp(9.3, 63.7, i / 16), y = lerp(76, 131, j / 16); r.push(D.v(eb(x, y), fw, o.sclera)); } g.push(r); } D.rows(g); }
+      const ic = [s * 34.8 + clamp(e.gaze[0], -1, 1) * 8.5, 102.5 + clamp(e.gaze[1], -1, 1) * 5.5 + shock], ir = lerp(1, .74, shock) * (o.old ? .95 : 1), rx = 14 * ir, ry = 17.6 * ir;
       const disc = (Q, c, ax, ay, l, uv, n = 44, K = 7, rot = 0) => { const rows = [], cr = Math.cos(rot), sr = Math.sin(rot); for (let j = 0; j <= K; j++) { const r = []; for (let i = 0; i < n; i++) { const q = i / n * PI * 2, u = Math.cos(q) * j / K, v = Math.sin(q) * j / K; r.push(Q.v(eb(c[0] + u * ax * cr - v * ay * sr, c[1] + v * ay * cr + u * ax * sr, l), fw, undefined, uv ? [.5 + u * .5, .5 + v * .5] : [0, 0])); } rows.push(r); } Q.rows(rows, true); };
       disc(I, ic, rx, ry, .25, true); disc(Hi, [ic[0] - 5.2 * ir, ic[1] + 6 * ir], 3.8 * ir, 5.1 * ir, .75, false, 26, 2, -.25); disc(Hi, [ic[0] + 5.4 * ir, ic[1] - 7.6 * ir], 2.2 * ir, 2.8 * ir, .75, false, 18, 2); disc(Hi, [ic[0] + 6.6 * ir, ic[1] + 1.6 * ir], 1.15 * ir, 1.4 * ir, .75, false, 14, 2); if (cry > .2) disc(Hi, [ic[0] - 1.5, ic[1] - 11.5], 5 * cry, 1.7 * cry, .75, false, 18, 2);
       if (open > .05) { const rows = [0, 1].map(j => Array.from({ length: N + 1 }, (_, i) => { const t = i / N; return Sh.v(eb(s * X(t), up(t) + (j ? -(5.6 + ang) * Math.min(1, open) * sp(t, .4) : 2), .55), fw); })); Sh.rows(rows); }
@@ -124,7 +124,7 @@ function buildFace(o) {
       ribbon(D, Array.from({ length: 21 }, (_, i) => { const t = lerp(.12, .95, i / 20); return [s * X(t), Math.max(up(t), shut(t) + (top1(t) - shut(t)) * .6) + lerp(3.4, 6.6, sp(t, 1)) + (o.old ? .4 : 0)]; }), t => .5 * sp(t, .6), deep);
       ribbon(D, Array.from({ length: 21 }, (_, i) => { const t = i / 20; return [s * X(t), low(t) - .3]; }), t => lerp(.3, .85, t), mixc(deep, line, .75));
       // ----- brow: thick, angular, notched by an old cut (the same notch on both heads) -----
-      const dy = (o.old ? -1.2 : 0) + shock * 3, bp = path([[12.5 - ang * 2, 132.5 - ang * 8.5 + sad * 5 + dy], [27, 136 - ang * 4 + sad * 2.6 + dy], [47, 139 + ang * .8 - sad * 2.5 + dy], [65, 129.5 + ang * 3 - sad * 5 + dy]], 34).map(q => [s * q[0], q[1]]), bw = t => (o.old ? .86 : 1) * lerp(3.9, 3.2, t) * smooth(-.09, .05, t) * Math.pow(1 - smooth(.42, 1, t) * .999, .85);
+      const dy = (o.old ? -1.2 : 0) + shock * 3, bp = path([[11 - ang * 2, 130.5 - ang * 8 + sad * 8 + dy], [25.5, 134 - ang * 4 + sad * 3.4 + dy], [45.5, 137.5 + ang * .8 - sad * 4 + dy], [63.5, 128.5 + ang * 3 - sad * 8 + dy]], 34).map(q => [s * q[0], q[1]]), bw = t => (o.old ? .86 : 1) * lerp(4.7, 3.9, t) * smooth(-.05, .11, t) * Math.pow(1 - smooth(.42, 1, t) * .999, .85);
       const cut = s > 0 ? [18, 20] : null; if (cut) { ribbon(D, bp.slice(0, cut[0] + 1), t => bw(t * cut[0] / 34), o.brow, .5, .9); ribbon(D, bp.slice(cut[1]), t => bw((cut[1] + t * (34 - cut[1])) / 34), o.brow, .5, .9); } else ribbon(D, bp, bw, o.brow, .5, .9);
       if (ang > .25) ribbon(D, path([[s * 5, 125], [s * 6, 130], [s * 4.6, 136]], 10), t => .75 * ang * sp(t, .7), deep);
       ribbon(D, path([[s * 2.8, 61.6], [s * 5.4, 62.4], [s * 7.4, 61.8]], 10), t => .7 * sp(t, .6), mixc(deep, line, .5)); // nostril
@@ -154,6 +154,7 @@ function buildFace(o) {
       const top = Array.from({ length: N + 1 }, (_, i) => [mx(i / N), mu(i / N)]); ribbon(D, top, t => (gap ? 1.05 : .8) * lerp(.45, 1, sp(t, .5)) + (Math.abs(t - .5) > .44 ? .25 : 0), line, .35); if (gap) ribbon(D, Array.from({ length: N + 1 }, (_, i) => [mx(i / N), ml(i / N)]), t => .3 + .3 * sp(t, .6), line, .35);
       const yl = ml(.5) - 6; ribbon(D, path([[-6.5, yl + .8], [0, yl], [6.5, yl + .8]], 12), t => .75 * sp(t, .6), mixc(paint, deep, .3)); if (smile > .5) for (const s of [1, -1]) ribbon(D, path([[s * (m.hw + .8), mid(1) + 1.6], [s * (m.hw + 1.6), mid(1) + .2], [s * (m.hw + 1), mid(1) - 1.2]], 8), t => .5 * sp(t, .6), deep);
     }
+    ribbon(D, path([[-3.6, 90], [-5.2, 78], [-7.4, 69], [-8.6, 62.5]], 18), t => { const w = 2.3 * Math.pow(t, 1.3) * smooth(1.02, .9, t); return [w * .55, w]; }, paint, .22);
     ribbon(D, path([[-8, 61.2], [-4, 58.6], [0, 57.6], [4, 58.6], [8, 61.2]], 20), t => { const w = 1.8 * sp(t, .7); return [w, w * .7]; }, paint, .22); // shadow under the nose
     o.extra?.({ D, ribbon, path, P, S, skin, deep, paint, line, e });
     B.geo(mSkin.geometry); D.geo(mDec.geometry); I.geo(mIris.geometry); Hi.geo(mHi.geometry); Sh.geo(mSh.geometry); T.geo(mTear.geometry); mTear.visible = T.i.length > 0; mSh.visible = Sh.i.length > 0;
@@ -173,7 +174,7 @@ function lockGeo(S, B, L, idx) { // one closed, tapered, slightly ridged lock
   const dirOf = (az, el) => [Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)], O = S.O, D2 = PI / 180, d0 = dirOf(L.az * D2, L.el * D2), r0 = S.radius(d0), p0 = add(O, d0, r0 - 2), on = (az, el, h) => { const d = dirOf(az * D2, el * D2); return add(O, d, S.radius(d) + h); }, p1 = on(lerp(L.az, L.a1, .45), lerp(L.el, L.e1, .5), L.lift), p2 = on(L.a1, L.e1, L.l2 ?? L.lift), p3 = L.tip;
   const K = 13, M = 8, rows = [], bz = t => { const u = 1 - t; return p0.map((_, i) => u * u * u * p0[i] + 3 * u * u * t * p1[i] + 3 * u * t * t * p2[i] + t * t * t * p3[i]); };
   const keep = (p, c) => { const d = add(p, O, -1), l = Math.hypot(...d), u = d.map(v => v / l), r = S.radius(u) + c; return l < r ? add(O, u, r) : p; };
-  const cs = []; for (let j = 0; j <= K; j++) { const t = j / K, w = L.w * (.7 + .3 * smooth(0, .3, t)) * Math.pow(1 - Math.pow(t, 1.75), .95), T = Math.max(.25, w * (L.th ?? .42)); cs.push({ t, w, T, p: t < .12 ? bz(t) : keep(bz(t), T * .62 + (L.gap ?? 3) * smooth(.1, .3, t)) }); }
+  const cs = []; for (let j = 0; j <= K; j++) { const t = j / K, w = L.w * lerp(L.base ?? .7, 1, smooth(0, .3, t)) * Math.pow(1 - Math.pow(t, 1.75), .95), T = Math.max(.25, w * (L.th ?? .42)); cs.push({ t, w, T, p: t < .12 ? bz(t) : keep(bz(t), T * .62 + (L.gap ?? 3) * smooth(.1, .3, t)) }); }
   cs.forEach((c, j) => {
     const a = cs[Math.max(0, j - 1)].p, b = cs[Math.min(K, j + 1)].p, tg = nrm(add(b, a, -1)); let rad = nrm(add(c.p, O, -1)); rad = nrm(add(rad, tg, -(rad[0] * tg[0] + rad[1] * tg[1] + rad[2] * tg[2]))); const sd = cross(tg, rad), tw = (L.tw || 0) * c.t, sx = nrm(add(mul(sd, Math.cos(tw)), rad, Math.sin(tw))), up = cross(sx, tg), el = Math.asin(clamp(nrm(add(c.p, O, -1))[1], -1, 1)) / D2, row = [];
     for (let i = 0; i <= M; i++) { const q = i / M * PI * 2, u = Math.cos(q), v = Math.sin(q), h = Math.sign(v) * Math.pow(Math.abs(v), 1.25); let p = add(add(c.p, sx, u * c.w / 2), up, h * c.T / 2 * (v > 0 ? 1.2 : .8)); if (c.t > .15) p = keep(p, L.gap ? 1.2 : 2); const n0 = nrm(add(mul(sx, u * .8), up, v)), sph = nrm(add(c.p, O, -1)), n = nrm(add(mul(n0, .62), sph, .5)); row.push(B.v(p, n, [1, 1, 1], [(idx * .37 + (u + 1) * .11) % 100, L.streak ? c.t : (c.t < .62 && v > -.3 ? clamp((el + 20) / 110, 0, 1) : clamp((el + 20) / 110, 0, .3))])); }
@@ -195,9 +196,9 @@ function veerLocks() { // every lock runs over the scalp from the crown (az,el) 
   row([98, 122, 147, 172, 196, 221, 246, 262], 42, -2, 30, -30, 50, 4, 18);
   row([84, 110, 136, 162, 188, 214, 240, 276], 62, 22, 40, -14, 54, 8, 24);
   row([70, 98, 127, 156, 186, 216, 246, 290], 78, 46, 40, 6, 54, 12, 30);
-  row([62, 105, 150, 195, 240, 285], 84, 64, 34, 46, 48, 14, 36); T(0, 88, 0, 80, [6, 288, -6], 46, 14, 40); T(150, 86, 150, 74, [34, 276, -66], 46, 14, 38); T(212, 86, 212, 74, [-40, 280, -62], 46, 14, 38);
+  row([62, 105, 150, 195, 240, 285], 84, 64, 34, 46, 48, 14, 36); T(180, 84, 180, 66, [4, 262, -100], 60, 14, 32, { base: 1.05 });
   // top front: swept up and back
-  T(30, 78, 34, 62, [50, 281, 46], 46, 14, 40); T(-20, 80, -22, 66, [-36, 290, 40], 48, 14, 42); T(-55, 74, -58, 52, [-97, 256, 18], 48, 12, 34); T(62, 74, 64, 50, [102, 246, 14], 46, 12, 34);
+  T(8, 72, 10, 76, [16, 283, 12], 64, 12, 28, { base: 1.1 }); T(-30, 68, -40, 66, [-52, 279, 14], 64, 13, 28, { base: 1.1 }); T(44, 66, 54, 62, [70, 270, 12], 62, 13, 28, { base: 1.1 }); T(-60, 62, -72, 54, [-106, 248, 2], 60, 12, 26, { base: 1.1 }); T(72, 62, 82, 52, [110, 238, -2], 60, 12, 26, { base: 1.1 }); T(-8, 60, -12, 62, [-20, 266, 58], 48, 14, 26, { base: 1.1 }); T(26, 60, 28, 60, [38, 257, 68], 44, 14, 26, { base: 1.1 });
   // sides: over the temples and the top of the ears, then sideburns lying flat
   T(72, 62, 78, 14, [116, 104, 20], 46, 6, 20); T(-72, 62, -78, 14, [-118, 100, 18], 46, 6, 20); T(88, 58, 94, 4, [116, 84, -22], 48, 5, 18); T(-88, 58, -94, 4, [-114, 80, -24], 48, 5, 18);
   T(70, 30, 72, -4, [79, 60, 14], 24, 1.6, 7); T(-70, 30, -72, -4, [-79, 64, 14], 24, 1.6, 7);
@@ -213,7 +214,7 @@ function veerHair(S) {
   const root = new THREE.Group(), tex = hairTexture(), mat = toon({ color: '#ffffff', map: tex, shade: '#a79cf0', rim: .55 }), flat = toon({ color: '#181626', shade: '#a79cf0', rim: 0 });
   root.add(hairCap(S, 6, [1, 1, 1], hairLine, flat, 0)); const B = new Buf(); veerLocks().forEach((l, i) => lockGeo(S, B, l, i)); const m = new THREE.Mesh(B.geo(), mat); m.castShadow = true; outline(m, 3.6, '#07050f'); root.add(m);
   // the white streak: three locks laid over the fringe; the paint front moves from root to tip
-  const st = [{ az: 16, el: 78, a1: 22, e1: 40, tip: [46, 129, 97], w: 27, gap: 15, lift: 30, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [82, 268, 40], w: 32, gap: 19, lift: 38, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 48, e1: 34, tip: [73, 119, 68], w: 22, gap: 14, lift: 28, th: .4, from: .6, to: 1 }].map(l => {
+  const st = [{ az: 16, el: 78, a1: 22, e1: 40, tip: [46, 129, 97], w: 27, gap: 15, lift: 30, th: .4, from: 0, to: .5 }, { az: 34, el: 76, a1: 40, e1: 62, tip: [86, 262, 42], w: 34, gap: 19, lift: 38, th: .4, from: .5, to: .85 }, { az: 32, el: 74, a1: 48, e1: 34, tip: [73, 119, 68], w: 22, gap: 14, lift: 28, th: .4, from: .6, to: 1 }].map(l => {
     const c = document.createElement('canvas'); c.width = 128; c.height = 512; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; const b = new Buf(); lockGeo(S, b, { ...l, streak: 1 }, 0); const q = new THREE.Mesh(b.geo(), toon({ color: '#ffffff', map: t, shade: '#a9a4e6', rim: .6 })); q.castShadow = true; outline(q, 3.6, '#07050f'); root.add(q); return { l, c, t, g: c.getContext('2d') };
   });
   let was = -1; const setStreak = k => { if (k === was) return; was = k; st.forEach(({ l, t, g }) => { const f = clamp((k - l.from) / (l.to - l.from)) * 1.25, Y = v => 512 * (1 - v); g.fillStyle = HAIR; g.fillRect(0, 0, 128, 512); if (f > 0) { g.fillStyle = '#eef0ff'; g.beginPath(); g.moveTo(0, 512); for (let i = 0; i <= 8; i++) g.lineTo(i * 16, Y(f - (i % 2 ? .16 : 0))); g.lineTo(128, 512); g.fill(); } t.needsUpdate = true; }); };
@@ -221,9 +222,9 @@ function veerHair(S) {
 }
 
 // ---------- public ----------
-export const VEER_SKIN = '#f3c9a8', VEER_SHADE = '#c9a0b4', OLD_SKIN = '#a39aa6';
+export const VEER_SKIN = '#fbe4d4', VEER_SHADE = '#d3b2c8', OLD_SKIN = '#a39aa6';
 export function buildVeerHead(o = {}) {
-  const f = buildFace({ old: false, skin: VEER_SKIN, paint: '#d99a80', deep: '#a85f52', blush: '#ee9f8a', shade: VEER_SHADE, line: '#1a0c14', inkCol: '#1a0a12', brow: col('#1c1626'), sclera: col('#f8f4f6'), neck: 55, glow: '#ff9a3c', ...o,
+  const f = buildFace({ old: false, skin: VEER_SKIN, paint: '#e3ab98', deep: '#b06a5e', blush: '#ee9f8a', shade: VEER_SHADE, line: '#1a0c14', inkCol: '#1a0a12', brow: col('#1c1626'), sclera: col('#f8f4f6'), neck: 64, glow: '#ff9a3c', ...o,
     iris: { top: '#2a0f0a', mid: '#7a3512', low: '#e08a2a', rimlow: '#ffc65a', rayD: '#4a1c0a', rayL: '#ffb84f', cres: '#ffcf6a', pupil: '#120608', ring: '#1c0a0a' },
     extra({ D, ribbon, path, P, skin, paint }) { // hair shadow lying on the forehead, and a small fresh cut on the cheek
       const X = Array.from({ length: 49 }, (_, i) => lerp(-73, 73, i / 48)), z = [154, 149, 156, 147, 154, 144, 155, 148, 156, 146, 154, 145, 154], lo = x => { const t = (x + 73) / 146 * 12, i = Math.min(11, Math.floor(t)); return lerp(z[i], z[i + 1], t - i) - 10 * smooth(52, 73, Math.abs(x)); };
