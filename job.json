@@ -1,5 +1,4 @@
-{ "scene": "rigtest", "sheets": [ { "name": "rigtest", "cols": 4, "w": 540, "h": 960, "views": [
-  { "label": "neutral" },
-  { "label": "two hand guard", "a": { "handR": [-0.08, 1.05, 0.42], "blade": [0.15, 0.8, 0.6], "twoHand": 1, "hip": [0, -0.12, 0], "footL": [0.16, 0, 0.35], "footR": [-0.16, 0, -0.35] }, "b": { "handR": [-0.42, 1.0, 0.2], "blade": [-0.5, -0.5, 0.7] } },
-  { "label": "overhead", "a": { "handR": [-0.12, 1.75, 0.1], "blade": [0, 0.7, -0.7], "twoHand": 1, "hip": [0, -0.2, 0.1], "footL": [0.16, 0, 0.5], "footR": [-0.16, 0, -0.45] }, "post": { "lines": 0.9 } },
-  { "label": "impact", "post": { "impact": 1 } } ] } ] }
+{ "scene": "chars", "sheets": [ { "name": "veer", "cols": 4, "w": 540, "h": 900, "views": [
+ {"label":"Veer front"},{"label":"Veer 3/4","az":35},{"label":"Veer side","az":90},{"label":"Veer back","az":180},
+ {"label":"water guard","pose":"guard","az":30,"elem":"water","expr":{"mouth":"grit"}},{"label":"fire lunge","pose":"lunge","az":60,"dist":3.6,"elem":"fire","vel":[0,0,6],"expr":{"mouth":"open"}},
+ {"label":"face","on":["head",0,0.1,0],"dist":0.95,"az":25,"el":0},{"label":"hero low","pose":"guard","az":-25,"el":-12,"y":1.25,"dist":2.0,"expr":{"mouth":"grit"}} ] } ] }
