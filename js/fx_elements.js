@@ -77,10 +77,10 @@ function addPair(g, m, parent) { for (const mat of [m.main, m.hull]) { const o =
 // WATER
 // =====================================================================================================
 // kinds: 0 slash ribbon, 1 slash ribbon back, 2 foam / drops, 3 spray claws, 4 breaking wave face, 5 breaking wave back
-const waterMat = () => pair(`float gone(int k,float h){ float d=vD.z+uDis; if(d<=0.) return 1.; if(k==2||k==3) return 1.; float w=k<2? vn(vec3(vD.x*2.2-uT*3.,vD.y*13.,uSeed))*.7+vn(vec3(vD.x*7.,vD.y*30.,uSeed+4.))*.3 : vn(vec3(vD.x*5.,vD.y*3.-uT*2.,uSeed))*.6+vn(vec3(vD.x*13.,vD.y*8.-uT*4.,uSeed+4.))*.4; return w-(d*1.15-.12); }`, `
-    vec3 deep=${hex('#0b1f7a')}, mid=${hex('#1450cf', 1.05)}, lit=${hex('#2f9df5', 1.1)}, pale=${hex('#9be4ff', 1.15)}, white=${hex('#f4fdff', 1.25)}, inkc=${hex('#061048')};
-    if(kind==2){ c = L>.05? white : (L>-.45? ${hex('#8fd2ff')} : ${hex('#3f8be8')}); }
-    else if(kind==3){ float e=abs(vD.y); float q=vD.x+e*.18; c = q>.5? white : (q>.27? pale : lit); if(L<-.3) c*=vec3(.55,.75,.95); }
+const waterMat = () => pair(`float gone(int k,float h){ float d=vD.z+uDis; if(d<=0.) return 1.; if(k==2||k==3) return 1.; float w=k<2? vn(vec3(vD.x*2.2-uT*3.,vD.y*13.,uSeed))*.7+vn(vec3(vD.x*7.,vD.y*30.,uSeed+4.))*.3 : vn(vec3(vD.x*5.,vD.y*3.-uT*2.,uSeed))*.6+vn(vec3(vD.x*13.,vD.y*8.-uT*4.,uSeed+4.))*.4; return smoothstep(.2,.8,w)-(d*1.1-.08); }`, `
+    vec3 deep=${hex('#0b1f7a')}, mid=${hex('#1450cf', 1.05)}, lit=${hex('#2f9df5', 1.1)}, pale=${hex('#8fdcff', 1.05)}, white=${hex('#eefbff', 1.04)}, inkc=${hex('#061048')};
+    if(kind==2){ c = L>.18? white : (L>-.35? ${hex('#8fd2ff')} : ${hex('#3f8be8')}); }
+    else if(kind==3){ float e=abs(vD.y); float q=vD.x+e*.18; c = q>.62? white : (q>.34? pale : lit); if(L<-.05) c*=vec3(.55,.75,.95); }
     else { bool wall=kind>3, back=(kind==1||kind==5); float u=vD.x, v=vD.y; float q, foam;
       float wp=fb(vec3(u*1.3-uT*1.2,v*3.,uSeed+1.));
       if(wall){ q=u*6.5+(wp-.5)*2.6+(v-.4)*(vn(vec3(floor(u*2.),1.,uSeed))-.5)*2.; }
@@ -93,10 +93,10 @@ const waterMat = () => pair(`float gone(int k,float h){ float d=vD.z+uDis; if(d<
       c=mix(c,inkc,ln(q,1.2));
       float edge=(wall?.70:.66)+.05*sin(u*9.+wp*8.)+.13*(vn(vec3(u*6.,v*5.-uT*2.,uSeed+9.))-.5);
       foam=v-edge; float fr=max(fwidth(foam),1e-4);
-      if(foam>0.){ float g=vn(vec3(u*16.,v*22.,uSeed+2.)); c=white; if(g<.36) c=pale; if(g<.24) c=lit; if(L<-.2) c*=vec3(.6,.8,1.); }
+      if(foam>0.){ float g=vn(vec3(u*16.,v*22.,uSeed+2.)); c=white; if(L<.1) c=${hex('#b9e6ff')}; if(g<.44) c=pale; if(g<.31) c=lit; if(g<.31&&g>.285) c=mid; if(L<-.3) c*=vec3(.6,.78,1.); }
       if(abs(foam)<fr*1.4) c=inkc;
       float g2=vn(vec3(u*11.+3.,v*16.-uT*2.,uSeed+5.)); if(foam<0.&&foam>-.16&&g2>.70) c=white;                // loose foam cells under the crest
-      if(cut<.05&&vD.z+uDis>.02) c=white;
+      if(cut<.07&&vD.z+uDis>.09) c=white;
     }`, hex('#040c3c'), 4.5);
 
 // section of a breaking wave: centre line that climbs, throws forward and curls in. returns arrays of (f, h) for the front then the back side.
@@ -114,14 +114,14 @@ const finger = x => { const s = abs(sin(PI * x)); return 1 - pow(s, .55); };
 // wave:true adds a breaking wave that runs `travel` metres along `dir` on the deck (`ground`), `width` across, `height` tall.
 export function waterSlash(o = {}) {
   const from = vec(o.from, V(-.9, 1.9, .3)), to = vec(o.to, V(.9, .5, .3)), N = vec(o.normal, V(0, 0, 1)).normalize(); let sweep = o.sweep ?? 3.6; if (abs(sweep) > 7) sweep *= PI / 180;
-  const seed = o.seed || 1, group = new THREE.Group(), geo = new Geo(90000), M = waterMat(); M.uniforms.uSeed.value = seed * 3.7 % 50; addPair(geo.g, M, group);
+  const seed = o.seed || 1, group = new THREE.Group(), geo = new Geo(120000), M = waterMat(); M.uniforms.uSeed.value = seed * 3.7 % 50; addPair(geo.g, M, group);
   // arc
   const ch = to.clone().sub(from); ch.addScaledVector(N, -ch.dot(N)); let C, R;
   if (o.center) C = vec(o.center);
   else if (ch.length() < .05) C = from.clone().addScaledVector(perp(N), -(o.radius || 1.2));
   else { const h = ch.length() / 2; C = from.clone().addScaledVector(ch, .5).addScaledVector(V().crossVectors(N, ch).normalize(), h / Math.tan(sweep / 2)); }
   const X = from.clone().sub(C); X.addScaledVector(N, -X.dot(N)); const fit = X.length() || 1; X.normalize(); const Y = V().crossVectors(N, X); R = o.radius || fit; const lift = to.clone().sub(from).dot(N);
-  const S0 = (o.size || .62) * R, flat = abs(N.y) > .7, sgn = flat ? Math.sign(N.y) : 1, tilt = o.tilt ?? .28;
+  const S0 = (o.size || .80) * R, flat = abs(N.y) > .7, sgn = flat ? Math.sign(N.y) : 1, tilt = o.tilt ?? .28;
   const mid = X.clone().multiplyScalar(cos(sweep / 2)).addScaledVector(Y, sin(sweep / 2)), wd = vec(o.dir, mid.clone().setY(0).length() > .3 ? mid.clone() : V(1, 0, 0)).setY(0).normalize();
   const W0 = C.clone().addScaledVector(wd, o.start ?? R * .5), gy = o.ground ?? 0, width = o.width || 4.2, height = o.height || 2.7, travel = o.travel ?? 5.5, side = V().crossVectors(V(0, 1, 0), wd);
   const light = { pos: C.clone(), color: '#4fb4ff', power: 0 }, rad = V(), tan = V(), H = V(), F = V(), P = V(), tp = V(), td = V(), tn = V();
@@ -150,19 +150,21 @@ export function waterSlash(o = {}) {
       const side = V().crossVectors(td, tn).multiplyScalar((q() - .5) * .9); const d = td.clone().add(side).normalize(), n2 = tn.clone().addScaledVector(d, -tn.dot(d)).normalize(), L = S * .42 * big * life;
       geo.tongue(tp, d, n2, { len: L, w: L * .17, th: .6, curl: 2.4 + q(), rows: 7, cols: 7, kind: 3, heat: .5 });
       if (q() < .55) geo.tongue(tp, d.clone().addScaledVector(n2, -.7).normalize(), n2.clone().addScaledVector(d, .7).normalize(), { len: L * .6, w: L * .12, th: .6, curl: 2.2, rows: 6, cols: 7, kind: 3, heat: .5 });
-      if (q() < .7) { tp.addScaledVector(td, -S * .1 * q()).addScaledVector(tn, -S * .05); geo.blob(tp, S * (.03 + .06 * q()) * life, td, 1); }
+      if (q() < .7) { tp.addScaledVector(td, -S * .1 * q()).addScaledVector(tn, -S * .05); geo.blob(tp, S * (.022 + .05 * q()) * life, td, 1, { nu: 7, nv: 10 }); }
     }
   }
   function update(k, t = 0) {
     geo.reset(); group.visible = k > 0 && k < 1; light.power = 0; if (!group.visible) return; M.uniforms.uT.value = t;
     const kr = o.wave ? k / .5 : k; light.pos.copy(C);
     if (kr < 1) { // ----- slash ribbon
-      const hd = 1 - pow(1 - clamp(kr / .42), 2.2), tl = smooth(.3, 1.05, kr) * .7, sp = hd - tl, sw = .62 + .5 * smooth(.05, .5, kr), end = smooth(.55, 1, kr), curlK = .42 + .5 * smooth(.1, .6, kr);
+      const hd = 1 - pow(1 - clamp(kr / .42), 2.2), tl = smooth(.3, 1.05, kr) * .7, sp = hd - tl, sw = .62 + .5 * smooth(.05, .5, kr), end = smooth(.48, .99, kr), curlK = .42 + .5 * smooth(.1, .6, kr);
       const rows = sheet(200, u => { // u 0 = tail, 1 = head
-        const p = tl + sp * u, a = p * sweep; frame(a); const cap = min(1, (1 - u) / .10), S = S0 * sw * (.10 + .95 * pow(u, 1.15)) * Math.sqrt(max(.0004, 1 - pow(1 - cap, 2))) * (.93 + .07 * sin(p * 17 - t * 9));
+        const p = tl + sp * u, a = p * sweep; frame(a); const cap = min(1, (1 - u) / .10), S = S0 * sw * (.12 + .98 * pow(u, 1.0)) * Math.sqrt(max(.0004, 1 - pow(1 - cap, 2))) * (.93 + .07 * sin(p * 17 - t * 9));
         P.copy(C).addScaledVector(rad, R * (1 + .10 * end) - (flat ? .1 : .55) * S).addScaledVector(N, lift * p); return { S, curl: curlK * (.7 + .3 * u), dis: end * (1.25 - .35 * u), su: p * abs(sweep) * R };
       }, 0, 3.4 / Math.sqrt(R), 0);
-      crest(rows, 46, 1, 0, end);
+      for (let c = 0; c < 3; c++) { const rr = [.70, 1.16, .92][c], off = [-.10, .16, .30][c] * R, lag = [.10, .05, .17][c], h2 = max(0, hd - lag), l2 = min(h2, tl * 1.1 + .04 * c); if (h2 - l2 > .04) sheet(110, u => { // slim companion streams
+        const p = l2 + (h2 - l2) * u; frame(p * sweep); const S = S0 * sw * [.24, .19, .15][c] * pow(sin(PI * clamp(.03 + u * .97)), .6) * (.8 + .3 * sin(p * 13 + c * 2 - t * 8)) + .002; P.copy(C).addScaledVector(rad, R * (rr + .05 * sin(p * 9 + c * 2 - t * 5))).addScaledVector(N, lift * p + off * (.4 + .8 * u) + R * .05 * cos(p * 11 + c)); return { S, curl: .75, dis: end * 1.15, su: p * abs(sweep) * R * 1.3 + c * 7 }; }, 0, 5, c); }
+      crest(rows, 60, 1, 0, end);
       const hr = rows[0].u > .5 ? rows : rows.slice().reverse(); frame(hd * sweep); // head: claws of water reaching forward
       for (let i = 0; i < 16 && sp > .05; i++) { const q = rng(seed * 71 + i + 3); q(); const r = hr[8 + floor(q() * 34)]; tipOf(r, .95, .1 + .85 * q()); const d = tan.clone().addScaledVector(r.H, (q() - .3) * .8).addScaledVector(r.F, (q() - .4) * .8).normalize(), n = r.F.clone().multiplyScalar(q() < .5 ? 1 : -1).addScaledVector(r.H, q() - .3); n.addScaledVector(d, -n.dot(d)).normalize(); const L = S0 * sw * (.35 + .5 * q()) * (1 - end); if (L > .02) geo.tongue(tp, d, n, { len: L, w: L * .15, th: .55, curl: 1.4 + 1.8 * q(), rows: 9, kind: 3, heat: .5 }); }
       for (let i = 0; i < 90; i++) { // drops: flung along the tangent, fall under gravity
@@ -173,10 +175,10 @@ export function waterSlash(o = {}) {
     }
     const kw = o.wave ? clamp((k - .14) / .86) : 0;
     if (kw > 0) { // ----- breaking wave running down the deck
-      const rise = 1 - pow(1 - clamp(kw / .34), 2), fall = smooth(.68, 1, kw), S = height * .98 * (.10 + .90 * rise) * (1 - .45 * fall), trv = travel * (1 - pow(1 - kw, 1.5)), curl = lerp(.18, 1, smooth(.04, .62, kw)) + .1 * fall, die = smooth(.7, 1, kw), base = W0.clone().addScaledVector(wd, trv); base.y = gy - .02;
+      const rise = 1 - pow(1 - clamp(kw / .34), 2), fall = smooth(.68, 1, kw), S = height * .98 * (.10 + .90 * rise) * (1 - .45 * fall), trv = travel * (1 - pow(1 - kw, 1.5)), curl = lerp(.18, 1, smooth(.04, .62, kw)) + .1 * fall, die = smooth(.66, 1.02, kw), base = W0.clone().addScaledVector(wd, trv); base.y = gy - .02;
       const rows = sheet(190, u => { const e = u * 2 - 1, m = 1 - pow(abs(e), 2.6), w = .82 + .18 * sin(u * 7 + seed) * cos(u * 3.1 - t * 2), s = S * max(.02, pow(m, .62)) * w; P.copy(base).addScaledVector(side, e * width / 2 * (.8 + .2 * rise)).addScaledVector(wd, -.75 * e * e * height * .4 + .1 * sin(u * 9 + t * 3)); H.set(0, 1, 0); F.copy(wd); return { S: s, curl: curl * (.86 + .14 * m), dis: die * (.95 + .3 * abs(e)), su: u * width }; }, 4, 1.9, .3);
       crest(rows, 64, .62, 3, die);
-      for (let i = 0; i < 44; i++) { const q = rng(seed * 57 + i + 1); q(); const e = q() * 2 - 1, fr = i % 3 > 0; tp.copy(base).addScaledVector(side, e * width * .47).addScaledVector(wd, (fr ? .12 : -.3) * S - .3 * e * e * height + q() * .15); tp.y = gy; const d = wd.clone().multiplyScalar(fr ? .9 : -.5).addScaledVector(side, (q() - .5) * .7 + e * .5); d.y = .5 + q() * .7; d.normalize(); const n = V(0, -1, 0).addScaledVector(d, d.y).normalize(); const L = height * (.10 + .20 * q()) * (.4 + .6 * rise) * (1 - die) * (.75 + .25 * sin(t * 14 + i)); if (L > .02) geo.tongue(tp, d, n, { len: L, w: L * .24, th: .6, curl: 2 + q(), rows: 7, kind: 3, heat: .5 }); if (i % 2) geo.blob(tp, L * .3 + .001, d, 1); }
+      for (let i = 0; i < 44; i++) { const q = rng(seed * 57 + i + 1); q(); const e = q() * 2 - 1, fr = i % 3 > 0; tp.copy(base).addScaledVector(side, e * width * .47).addScaledVector(wd, (fr ? .12 : -.3) * S - .3 * e * e * height + q() * .15); tp.y = gy; const d = wd.clone().multiplyScalar(fr ? .9 : -.5).addScaledVector(side, (q() - .5) * .7 + e * .5); d.y = .5 + q() * .7; d.normalize(); const n = V(0, -1, 0).addScaledVector(d, d.y).normalize(); const L = height * (.10 + .20 * q()) * (.4 + .6 * rise) * (1 - die) * (.75 + .25 * sin(t * 14 + i)); if (L > .02) geo.tongue(tp, d, n, { len: L, w: L * .24, th: .6, curl: 2 + q(), rows: 7, kind: 3, heat: .5 }); for (let j = 0; j < 4; j++) { const z = L * (.10 + .20 * q()) + .001; geo.blob(tp.clone().addScaledVector(side, (q() - .5) * L * 1.5).addScaledVector(wd, (q() - .5) * L * 1.2).add(V(0, z * .5, 0)), z, V(0, 1, 0), 1, { nu: 8, nv: 12 }); } }
       for (let i = 0; i < 150; i++) { const q = rng(seed * 913 + i + 2); q(); const born = .15 + .72 * q(), lf = .16 + .22 * q(), age = kw - born; if (age <= 0 || age > lf) continue; const T = age * (o.life || 1.1), e = q() * 2 - 1, bs = travel * (1 - pow(1 - born, 1.5)), v = wd.clone().multiplyScalar(2 + 3.5 * q()).addScaledVector(side, (q() - .5) * 2.4); v.y = .5 + 2.6 * q(); const pt = W0.clone().addScaledVector(wd, bs + (.1 + .3 * q()) * height).addScaledVector(side, e * width * .45).addScaledVector(v, T); pt.y = gy + height * (.55 + .35 * q()) * (1 - .3 * e * e) * (.3 + .7 * smooth(0, .34, born)) + v.y * T - 4.9 * T * T; if (pt.y < gy) continue; v.y -= 9.8 * T; const l = v.length() || 1; geo.blob(pt, height * (.007 + .020 * q() * q()) * (1 - pow(age / lf, 3)), v.divideScalar(l), 1 + min(1.6, l * .2)); }
       light.pos.copy(base).setY(gy + S * .6); light.power = 6 * rise * (1 - die);
     }
@@ -195,9 +197,9 @@ const boltMat = (k, px, color, side) => new THREE.ShaderMaterial({ side, uniform
 // from -> to bolt. seed, branches (fork count), thickness (m), amp (jag, fraction of length), strands.
 // Blade mode: attach = Object3D whose local +Z is the blade (rig.sword), bladeLen = length; or wrap:true to coil round from -> to.
 export function lightningArc(o = {}) {
-  const from = vec(o.from, V(0, 3, 0)), to = vec(o.to, V(0, 0, 0)), seed = o.seed || 1, branches = o.branches ?? 7, th = o.thickness || .05, amp = o.amp ?? .11, wrap = !!(o.wrap || o.attach), group = new THREE.Group(), MAX = 26000;
+  const from = vec(o.from, V(0, 3, 0)), to = vec(o.to, V(0, 0, 0)), seed = o.seed || 1, branches = o.branches ?? 7, th = o.thickness || .05, amp = o.amp ?? .085, wrap = !!(o.wrap || o.attach), group = new THREE.Group(), MAX = 26000;
   const P = new Float32Array(MAX * 3), N = new Float32Array(MAX * 3), I = new Uint32Array(MAX * 6), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); let n = 0, m = 0;
-  for (const mat of [boltMat(1, 0, hex('#fbf6ff', 2.6), THREE.FrontSide), boltMat(1.5, 2.5, hex('#c79bff', 1.7), THREE.BackSide), boltMat(2.3, 6, hex('#6a22f0', 1.25), THREE.BackSide), boltMat(2.5, 12, hex('#0d0330'), THREE.BackSide)]) { const s = new THREE.Mesh(g, mat); s.frustumCulled = false; group.add(s); }
+  for (const mat of [boltMat(.34, 0, hex('#f8f0ff', 1.45), THREE.FrontSide), boltMat(.56, 1.5, hex('#b98cff', 1.15), THREE.BackSide), boltMat(1, 3.5, hex('#6a1ff5', 1.2), THREE.BackSide), boltMat(1.08, 8, hex('#0b0228'), THREE.BackSide)]) { const s = new THREE.Mesh(g, mat); s.frustumCulled = false; group.add(s); }
   const light = { pos: from.clone(), color: '#b18cff', power: 0 }, A = V(), B = V(), T = V();
   function tube(pts, rad) { // 4-sided, sharp corners
     const c = pts.length; if (c < 2 || n + c * 4 > MAX) return; let up = null; const b = n;
@@ -206,10 +208,10 @@ export function lightningArc(o = {}) {
   }
   // jagged path a->b with big kinks and small ones. grow 0..1 visible part, die 0..1 breaks it into pieces
   function bolt(a, b, r0, q, { grow = 1, die = 0, jag = amp, forks = 0, depth = 0, endK = .15 } = {}) {
-    const L = a.distanceTo(b); if (L < .02 || grow <= 0) return; const D = b.clone().sub(a).divideScalar(L), X = perp(D), Y = V().crossVectors(D, X), big = max(3, Math.round(3.5 + Math.sqrt(L) * 2.6)), pts = [], rad = [], tw = q() * TAU; let sg = 1;
+    const L = a.distanceTo(b); if (L < .02 || grow <= 0) return; const D = b.clone().sub(a).divideScalar(L), X = perp(D), Y = V().crossVectors(D, X), big = max(3, Math.round(2.5 + Math.sqrt(L) * 2.1)), pts = [], rad = [], tw = q() * TAU; let sg = 1;
     for (let i = 0; i <= big; i++) {
       const s = i && i < big ? (i + (q() - .5) * .7) / big : i / big, an = tw + (q() - .5) * 1.6, k = i && i < big ? sg * (.45 + .75 * q()) * jag * L * pow(sin(PI * clamp(s, .06, .94)), .5) : 0; sg = -sg; const p = a.clone().addScaledVector(D, s * L).addScaledVector(X, cos(an) * k).addScaledVector(Y, sin(an) * k);
-      if (i) { const l = pts.at(-1), seg = p.distanceTo(l), f = .35 + .3 * q(), e = (q() - .5) * .34 * seg; pts.push(l.clone().lerp(p, f).addScaledVector(X, e).addScaledVector(Y, (q() - .5) * .3 * seg)); rad.push(r0 * (.25 + .5 * q())); } // thin waist between two fat joints
+      if (i) { const l = pts.at(-1), seg = p.distanceTo(l), f = .35 + .3 * q(), e = (q() - .5) * .34 * seg; pts.push(l.clone().lerp(p, f).addScaledVector(X, e).addScaledVector(Y, (q() - .5) * .3 * seg)); rad.push(r0 * (.22 + .4 * q())); } // thin waist between two fat joints
       pts.push(p); rad.push(r0 * (.75 + .85 * q()));
     }
     const c = pts.length; for (let i = 0; i < c; i++) rad[i] *= lerp(1, endK, pow(i / (c - 1), 1.2)) * (1 - .75 * die); rad[c - 1] = 0; rad[0] *= depth ? 1 : .7;
@@ -218,20 +220,20 @@ export function lightningArc(o = {}) {
     for (let f = 0; f < forks; f++) { const i = 1 + floor(q() * (c - 3)), s = i / c, gr = clamp((grow - s) / max(.05, 1 - s) * 1.6); const an = q() * TAU, sp = .45 + .75 * q(), d = pts[i + 1].clone().sub(pts[i]).normalize().addScaledVector(D, .6).addScaledVector(X, cos(an) * sp).addScaledVector(Y, sin(an) * sp).normalize(), l = L * (depth ? .3 + .3 * q() : .16 + .3 * q()) * (1 - s * .4); bolt(pts[i], pts[i].clone().addScaledVector(d, l), rad[i] * .75 + r0 * .08, q, { grow: gr, die, jag: .13, forks: depth < 1 ? floor(q() * 2.6) : 0, depth: depth + 1, endK: .1 }); }
   }
   const spike = (c, d, l, r) => tube([c.clone().addScaledVector(d, -l * .05), c.clone().addScaledVector(d, l * .16), c.clone().addScaledVector(d, l)], [0, r, 0]);
-  function burst(c, q, cnt, l, axis) { for (let i = 0; i < cnt; i++) { const d = V(q() - .5, q() - .5, q() - .5).normalize(); if (axis) { d.addScaledVector(axis, -d.dot(axis) + .25 + .4 * q()); d.normalize(); } const e = l * (.35 + .9 * q()); i % 3 ? spike(c, d, e, e * .055) : bolt(c, c.clone().addScaledVector(d, e * 1.5), th * .5, q, { jag: .16, depth: 1 }); } }
+  function burst(c, q, cnt, l, axis) { for (let i = 0; i < cnt; i++) { const d = V(q() - .5, q() - .5, q() - .5).normalize(); if (axis) { d.addScaledVector(axis, -d.dot(axis) + .25 + .4 * q()); d.normalize(); } const e = l * (.35 + .9 * q()); i % 3 ? spike(c, d, e, e * .035) : bolt(c, c.clone().addScaledVector(d, e * 1.5), th * .5, q, { jag: .16, depth: 1 }); } }
   function update(k, t = 0) {
     n = m = 0; group.visible = k > 0 && k < 1; light.power = 0; if (!group.visible) return; const step = floor(t * 15 + 1e-3), q = rng(seed * 7919 + step * 104729 + 17); q(); q(); const die = smooth(.62, 1, k), a = from, b = to;
     if (o.attach) { o.attach.updateWorldMatrix(true, false); const l = o.bladeLen || .86; a.set(0, 0, .10).applyMatrix4(o.attach.matrixWorld); b.set(0, 0, l).applyMatrix4(o.attach.matrixWorld); }
     const D = b.clone().sub(a), L = D.length() || 1; D.divideScalar(L);
     if (wrap) {
-      const amt = smooth(0, .12, k) * (1 - die), X = perp(D), Y = V().crossVectors(D, X), R = o.coil || .075, r0 = (o.thickness || .016), on = (s, r, an) => a.clone().addScaledVector(D, s * L).addScaledVector(X, cos(an) * r).addScaledVector(Y, sin(an) * r);
+      const amt = smooth(0, .12, k) * (1 - die), X = perp(D), Y = V().crossVectors(D, X), R = o.coil || .085, r0 = (o.thickness || .013), on = (s, r, an) => a.clone().addScaledVector(D, s * L).addScaledVector(X, cos(an) * r).addScaledVector(Y, sin(an) * r);
       for (let c = 0; c < 3; c++) { const ph = q() * TAU, tr = (1.6 + 1.6 * q()) * (c % 2 ? -1 : 1), pts = [], rad = [], nn = 17, s0 = q() * .1; for (let i = 0; i < nn; i++) { const s = i / (nn - 1); pts.push(on(s0 + s * (1.06 - s0), R * (.45 + 1.1 * q()) * (1 - .6 * s), ph + s * tr * TAU + (q() - .5) * .9)); rad.push(i && i < nn - 1 ? r0 * (.35 + 1.1 * q()) * (.3 + .7 * amt) : 0); } if (q() < amt * 1.6) tube(pts, rad); }
       for (let i = 0; i < branches; i++) { const s = q(), an = q() * TAU, l = (.10 + .30 * q()) * (o.reach || 1) * amt; if (q() < .55) { const e = clamp(s + (q() - .3) * .5), c = on((s + e) / 2, l, an); if (l > .02) { const p1 = on(s, .01, an), p2 = on(e, .01, an); bolt(p1, c, r0 * .9, q, { jag: .14, depth: 1, endK: .6 }); bolt(p2, c, r0 * .9, q, { jag: .14, depth: 1, endK: .6 }); } } else if (l > .02) { const p = on(s, .01, an); bolt(p, p.clone().addScaledVector(X, cos(an) * l * 1.3).addScaledVector(Y, sin(an) * l * 1.3).addScaledVector(D, l * (q() + .3)), r0, q, { jag: .16, depth: 1, forks: q() < .5 ? 1 : 0 }); } }
       if (amt > .3) burst(b, q, 5, .16 * amt); light.pos.copy(a).lerp(b, .6); light.power = 3 * amt * (.75 + .5 * q());
     } else {
       const grow = clamp(k / .13), pulse = (1.25 - .35 * smooth(.12, .4, k)) * (.8 + .4 * q()); bolt(a, b, th * pulse, q, { grow, die, forks: branches });
-      for (let i = 1; i < (o.strands ?? 2) + 1; i++) { const f = V(q() - .5, q() - .5, q() - .5).multiplyScalar(L * .05); bolt(a.clone().addScaledVector(f, .4), b.clone().addScaledVector(f, 1), th * .32 * pulse, q, { grow, die, jag: amp * 1.5, forks: 2, depth: 1 }); }
-      if (k < .5) burst(a, q, 7, L * .09 * (1 - k)); if (grow >= 1 && die < .8) burst(b, q, 14, min(1.1, L * .22) * (1 - die) * (.7 + .5 * q()), D.clone().negate());
+      for (let i = 1; i < (o.strands ?? 2) + 1; i++) { const f = V(q() - .5, q() - .5, q() - .5).multiplyScalar(L * .16); bolt(a.clone().addScaledVector(f, .4), b.clone().addScaledVector(f, 1), th * .34 * pulse, q, { grow, die, jag: amp * 1.25, forks: 1, depth: 1 }); }
+      if (k < .5) burst(a, q, 7, L * .09 * (1 - k)); if (grow >= 1 && die < .8) burst(b, q, 12, min(1.0, L * .2) * (1 - die) * (.7 + .5 * q()), D.clone().negate());
       light.pos.copy(b).lerp(a, .25); light.power = 9 * (1 - die) * (.7 + .6 * q());
     }
     g.setDrawRange(0, m); g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = g.index.needsUpdate = true;
@@ -243,22 +245,22 @@ export function lightningArc(o = {}) {
 // FIRE DRAGON (makara trunk + yali brows, tusks and flame scroll mane)
 // =====================================================================================================
 // kinds: 0 flame tongue, 1 scaled body, 2 sculpted head, 3 ivory, 4 gold / horn, 5 eye, 6 inner mouth
-const fireMat = () => pair(`float gone(int k,float h){ float d=vD.z+uDis; if(d<=0.) return 1.; float s=k==0? vn(vec3(vD.x*3.,vD.y*1.5,h*40.+uT*3.))*.6+.4*(1.-vD.x) : fb(vW*5.+vec3(0.,-uT*2.,uSeed)); return s-(d*1.12-.1); }`, `
-    vec3 dk=${hex('#4a0612')}, cr=${hex('#b80f14', 1.05)}, ro=${hex('#ff3d0a', 1.15)}, og=${hex('#ff8412', 1.45)}, ye=${hex('#ffc62e', 1.75)}, wh=${hex('#fff0b4', 2.3)}, inkc=${hex('#260209')};
+const fireMat = () => pair(`float gone(int k,float h){ float d=vD.z+uDis; if(d<=0.) return 1.; float s=k==0? vn(vec3(vD.x*3.,vD.y*1.5,h*40.+uT*3.))*.6+.4*(1.-vD.x) : fb(vW*5.+vec3(0.,-uT*2.,uSeed)); return smoothstep(.2,.8,s)-(d*1.1-.08); }`, `
+    vec3 dk=${hex('#4a0612')}, cr=${hex('#b80f14', 1.05)}, ro=${hex('#fa3a08', 1.02)}, og=${hex('#ff8a14', 1.12)}, ye=${hex('#ffc93a', 1.25)}, wh=${hex('#fff2c0', 1.55)}, inkc=${hex('#260209')};
     float q=0., line=0.;
     if(kind==0){ float e=abs(vD.y), s=vD.x; float nz=vn(vec3(s*4.-uT*5.,vD.y*1.4,heat*60.)); q=heat*.75+.55-s*.80-e*e*.30+(nz-.5)*.30; }
     else if(kind==1){ float al=vD.x, ar=vD.y; float bel=smoothstep(.60,.64,abs(ar)); float nz=fb(vW*2.2+vec3(0.,-uT*1.5,0.));
-      if(bel<.5){ vec2 p=vec2(ar*11.,al*8.5); float r=floor(p.y); vec2 b1=vec2(0.); float d=9.; for(int i=1;i>=0;i--){ float ro2=r-float(i); float ox=mod(ro2,2.)*.5; vec2 l=vec2(fract(p.x+ox)-.5,p.y-ro2); float dd=length(vec2(l.x/.56,l.y/1.42)); if(dd<1.){ d=dd; b1=l; break; } }
-        if(d>1.){ d=.2; } float fw=max(fwidth(p.y),.001); line=smoothstep(.90-fw*.5,.93,d)*step(fw,.6); q=.20+.40*d*d+(nz-.5)*.7+max(L,0.)*.22; if(abs(b1.x)<.05&&b1.y>.35&&b1.y<1.05) q-=.16; }
-      else { float f=al*6.; line=ln(f,1.); q=.60+.22*fract(f)+(nz-.5)*.4+L*.12; }
+      if(bel<.5){ vec2 p=vec2(ar*8.,al*6.); float r=floor(p.y); vec2 b1=vec2(0.); float d=9.; for(int i=1;i>=0;i--){ float ro2=r-float(i); float ox=mod(ro2,2.)*.5; vec2 l=vec2(fract(p.x+ox)-.5,p.y-ro2); float dd=length(vec2(l.x/.56,l.y/1.42)); if(dd<1.){ d=dd; b1=l; break; } }
+        if(d>1.){ d=.2; } float fw=max(fwidth(p.y),.001); line=smoothstep(.90-fw*.5,.93,d)*step(fw,.6); q=.14+.42*d*d+(nz-.5)*.7+max(L,0.)*.22; if(abs(b1.x)<.05&&b1.y>.35&&b1.y<1.05) q-=.16; }
+      else { float f=al*5.; line=ln(f,1.); q=.52+.22*fract(f)+(nz-.5)*.4+L*.12; }
       line=max(line,1.-step(.012,abs(abs(ar)-.62))); }
-    else if(kind==2){ float fl=fb(vW*3.+vec3(0.,-uT*1.6,0.)); q=heat+L*.30+(fl-.5)*.22-.02; float fres=1.-abs(dot(n,view)); if(vD.y>.01) line=ln(vD.y,.9); if(fres>.75) q-=.16; }
+    else if(kind==2){ float fl=fb(vW*3.+vec3(0.,-uT*1.6,0.)); q=heat*.95+L*.17+(fl-.5)*.20-.08; float fres=1.-abs(dot(n,view)); if(vD.y>.01) line=ln(vD.y,.9); if(fres>.75) q-=.10; }
     else if(kind==3){ c=L>-.05?${hex('#fff3d2', 1.05)}:${hex('#d99a63')}; if(vD.x<.16) c=${hex('#a34818')}; }
     else if(kind==4){ float s=L*.5+.5+.12*sin(vD.x*90.); c=s>.78?${hex('#ffe59a', 1.25)}:(s>.42?${hex('#e2932a')}:${hex('#7a330c')}); }
     else if(kind==5){ float a=vD.x; c=a<.17?${hex('#fffbe0', 3.)}:(a<.52?${hex('#ffd83a', 2.4)}:(a<.66?${hex('#ff5a10', 1.5)}:inkc)); if(abs(vD.y)<.10&&a<.5) c=inkc; }
-    else { q=.95+(vn(vW*6.-vec3(0.,uT*3.,0.))-.5)*.4; }
+    else { q=.60+(vn(vW*7.-vec3(0.,uT*3.,0.))-.5)*.55; }
     if(kind<3||kind==6){ q+=uHot; c = q<.16?dk: q<.34?cr: q<.54?ro: q<.74?og: q<.93?ye: wh; float a=fwidth(q); if(kind==0&&abs(q-.34)<a*.8) c=dk; if(kind==2&&abs(q-.34)<a*.7) c=dk*1.4; c=mix(c,kind==1||kind==2?mix(inkc,cr,step(.8,q)*.6):inkc,line); }
-    if(cut<.06&&vD.z+uDis>.02) c=wh;`, hex('#260209'), 4);
+    if(cut<.06&&vD.z+uDis>.09) c=wh;`, hex('#260209'), 4);
 
 // ----- sculpting: signed distance field -> surface nets -----
 function nets(f, lo, hi, h, kind) {
@@ -303,7 +305,7 @@ function buildHead() {
     [.135, .0, .08, .118, -.012, .42, .036, .036, .025, .6], [.118, -.012, .42, .078, -.004, .70, .036, .034, .02, .62], [.078, -.004, .70, .105, .055, .775, .034, .016, .015, .75], // lip with a curled front
     ...spiral(.215, .055, .04, .115, .02, -2.6, 5.2, .030, .020, 16, .72, .045),                                       // cheek scroll
     ...spiral(.17, .235, -.10, .10, .018, -1.2, 5.4, .026, .016, 14, .66, .05),
-  ], [[.168, .205, .345, .168, .205, .345, .072, .072, .012, 0], [.088, .175, .70, .07, .165, .655, .03, .02, .01, 0], [0, -.115, .05, 0, -.105, .80, .125, .10, .02, 1]], (x, y, z, R) => { if (!R.mouth && z > .24 && z < .64 && x < .15 && y > .06) R.q = (z - .2) * 15 + abs(x) * 5; const e = hypot(x - .168, y - .205, z - .335); if (e < .125 && e > .085) R.q = 0; if (z < .2 && y > .22) R.q = max(0, (y - .1) * 16 + z * 8); });
+  ], [[.168, .205, .345, .168, .205, .345, .072, .072, .012, 0], [.088, .175, .70, .07, .165, .655, .03, .02, .01, 0], [0, -.115, .05, 0, -.105, .80, .125, .10, .02, 1]], (x, y, z, R) => { if (!R.mouth && z > .24 && z < .64 && x < .15 && y > .06) R.q = (z - .2) * 15 + abs(x) * 5; const e = hypot(x - .168, y - .205, z - .335); if (e < .15) R.q = 0; if (e < .088) R.h = .04; if (R.mouth === false && R.h > .5) R.q = 0; if (z < .2 && y > .22) R.q = max(0, (y - .1) * 16 + z * 8); });
   const jaw = sdf([
     [.135, -.045, .02, .115, -.115, .30, .062, .058, .04, .34], [.115, -.115, .30, .055, -.105, .62, .058, .050, .03, .42], [0, -.135, .20, 0, -.125, .60, .085, .062, .05, .40],
     [0, -.115, .62, 0, -.135, .70, .058, .046, .03, .5], [0, -.135, .70, 0, -.205, .76, .046, .026, .02, .66], [0, -.205, .76, 0, -.255, .715, .026, .012, .012, .8],
@@ -316,7 +318,7 @@ function buildHead() {
   T(J, [.062, -.075, .63], [.18, 1, .12], [0, 0, -1], { len: .15, w: .026, curl: .7 }); for (let i = 0; i < 6; i++) T(J, [.075 + .007 * i, -.055, .56 - i * .065], [.05, 1, 0], [0, 0, -1], { len: .05 + .018 * (i % 2), w: .017, curl: .4, rows: 5 });
   T(J, [.125, -.075, .36], [.75, .15, .45], [-.1, 1, .1], { len: .40, w: .036, curl: 1.7, rows: 14, cols: 10 }); // yali tusks
   const ridge = s => (1 - .93 * s) * (1 + .10 * (.5 + .5 * sin(s * 80))); // ringed horns: back, out, then up
-  T(G, [.125, .30, .03], [.42, .62, -.70], [.25, .8, .75], { len: .98, w: .062, curl: 1.5, a0: -.35, rows: 60, cols: 12, th: 1, prof: ridge, kind: 4 });
+  T(G, [.125, .30, .03], [.42, .62, -.70], [.25, .8, .75], { len: 1.22, w: .078, curl: 1.7, a0: -.15, rows: 60, cols: 12, th: 1, prof: ridge, kind: 4 });
   for (const s of [1, -1]) { // bulging eye; a = angle from the gaze
     const c = V(.163 * s, .205, .338), g = v(.62 * s, .10, .78), A = V(0, 1, 0).addScaledVector(g, -g.y).normalize(), B = V().crossVectors(A, g).negate(); G.grid(12, 17, true, (i, j, o) => { const a = i / 11 * PI, b = j / 16 * TAU, r = .066, S = sin(a) * r + .0002, C = cos(b), Q = sin(b); o.x = c.x + g.x * cos(a) * r + (A.x * C + B.x * Q) * S; o.y = c.y + g.y * cos(a) * r + (A.y * C + B.y * Q) * S; o.z = c.z + g.z * cos(a) * r + (A.z * C + B.z * Q) * S; o.a = a / 1.75; o.b = Q * sin(a); o.c = 0; o.d = 5.5; }); }
   for (let i = 0; i < 22; i++) { const a = i / 22 * TAU, c = V(sin(a) * .235, .07 + cos(a) * .235, -.17); G.blob(c, .030, V(0, 0, 1), 1, { kind: 4, nu: 7, nv: 9 }); if (cos(a) < .8) G.tongue(V(sin(a) * .245, .07 + cos(a) * .245, -.19), v(sin(a) * .75, cos(a) * .75, -.7), V(sin(a) * .7, cos(a) * .7, .75).normalize().addScaledVector(v(sin(a) * .75, cos(a) * .75, -.7), 0), { len: .16, w: .042, curl: 1.3, kind: 4, th: .4, rows: 7 }); } // bead garland + lotus petal collar
@@ -335,7 +337,7 @@ export function fireDragon(o = {}) {
   const cv = new THREE.CatmullRomCurve3(path, false, 'centripetal'); cv.arcLengthDivisions = 600; const TL = cv.getLength(), NP = 400, tab = []; let Up = null;
   for (let i = 0; i <= NP; i++) { const p = cv.getPointAt(i / NP), T = cv.getTangentAt(i / NP), y = V(0, 1, 0).addScaledVector(T, -T.y); if (!Up) Up = perp(T); Up.addScaledVector(T, -Up.dot(T)).normalize(); Up.addScaledVector(y, .10 * y.length()).normalize(); tab.push({ p, T, U: Up.clone() }); }
   const at = (s, k) => { const q = clamp(s / TL) * NP, i = min(NP - 1, floor(q)); return V().copy(tab[i][k]).lerp(tab[i + 1][k], q - i); };
-  const LEN = min(o.length || 6.2 * sc, TL * .95), coil = (o.coil ?? .34) * sc, R0 = .235 * sc, light = { pos: V(), color: '#ff7a1e', power: 0 }, NB = 150;
+  const LEN = min(o.length || 6.2 * sc, TL * .95), coil = (o.coil ?? .42) * sc, R0 = .262 * sc, light = { pos: V(), color: '#ff7a1e', power: 0 }, NB = 150;
   function update(k, t = 0) {
     geo.reset(); group.visible = k > 0 && k < 1; light.power = 0; if (!group.visible) return; M.uniforms.uT.value = MH.uniforms.uT.value = t;
     const fly = clamp(k / .86), sH = TL * (fly * .82 + .18 * fly * fly), b = clamp((k - .86) / .14), be = 1 - pow(1 - b, 2), open = o.mouth ?? clamp(.22 + .10 * sin(t * 9) + .85 * smooth(.45, .72, k)), grow = smooth(0, .10, k), len = min(LEN, sH);
@@ -350,20 +352,20 @@ export function fireDragon(o = {}) {
     for (let i = 0; i < 26; i++) { const q = rng(seed * 43 + i + 80); q(); fan(LEN * (.80 + .19 * q()), q() * TAU, (.6 + .7 * q()) * sc, .075 * sc, .93, .3 + .5 * q(), (q() - .5) * 2, q() * 9, 11); }
     // head
     const h0 = sp[0], T = at(sH, 'T').normalize().lerp(sp[0].T, .3).normalize(), Y = h0.U.clone().addScaledVector(T, -h0.U.dot(T)).normalize(), X = V().crossVectors(Y, T), hs = sc * grow * (1 + .45 * be); head.matrix.makeBasis(X, Y, T); const wob = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.10 * sin(t * 7), .05 * sin(t * 5.3), .07 * sin(t * 4.1))); head.matrix.multiply(wob).scale(V(hs, hs, hs)).setPosition(h0.p); head.matrixWorldNeedsUpdate = true;
-    upper.position.set(0, -.02, .02); upper.rotation.x = -.42 * open; jaw.position.set(0, -.02, .02); jaw.rotation.x = .62 * open; MH.uniforms.uDis.value = be * 1.15; M.uniforms.uHot.value = .35 * be; MH.uniforms.uHot.value = .10 * open + .5 * be;
+    upper.position.set(0, -.02, .02); upper.rotation.x = -.42 * open; jaw.position.set(0, -.02, .02); jaw.rotation.x = .62 * open; MH.uniforms.uDis.value = be * 1.15; M.uniforms.uHot.value = .12 * be; MH.uniforms.uHot.value = .03 * open + .3 * be;
     upper.updateMatrix(); jaw.updateMatrix(); const mU = head.matrix.clone().multiply(upper.matrix), mJ = head.matrix.clone().multiply(jaw.matrix);
     const loc = (p, d, n, op) => { const D = V(...d).normalize(), N = V(...n); N.addScaledVector(D, -N.dot(D)).normalize(); if (be) { op.len *= 1 + .7 * be; op.dis = be * 1.15 - .05; } geo.tongue(V(...p), D, N, { th: .34, ...op }); };
     geo.mat = mU;
     for (let L = 0; L < 3; L++) for (let i = 0, c = [22, 18, 14][L]; i < c; i++) { const q = rng(seed * 91 + L * 100 + i); q(); const a = (i + .5 * (L % 2) + (q() - .5) * .4) / c * TAU, s = sin(a), C = cos(a), low = C < -.5 ? .62 : 1, bk = [.62, .95, 1.5][L] + .3 * q(); // flame-scroll mane in three layers
       loc([s * .20, .08 + C * .20, [-.10, -.17, -.23][L]], [s, C * .95 + .08, -bk], [s * bk, C * bk, 1], { len: ([.46, .74, 1.0][L] + .22 * q()) * low, w: [.085, .105, .10][L], curl: i % 3 === 0 ? 3.6 : (i % 3 === 1 ? 1.1 : -.7), sway: .38, ph: q() * 9 - t * 10, rows: i % 3 === 0 ? 14 : 10, heat: [.72, .45, .2][L] + .12 * q() }); }
     for (const s of [1, -1]) { for (let i = 0; i < 4; i++) loc([.235 * s, .20 - i * .06, -.06], [s * (.95 - i * .1), .75 - i * .42, -.55], [0, .5, .8], { len: .42 - i * .05, w: .085, curl: 1.8 - i * .5, sway: .2, ph: i - t * 8, heat: .55, rows: 11 }); // fin ears
-      loc([.075 * s, .15, .70], [s * .9, .30, .30], [0, 1, -.4], { len: 1.05, w: .026, th: .8, curl: 2.3, sway: .75, ph: s - t * 6, heat: .75, rows: 20 }); // whiskers
+      loc([.095 * s, .12, .66], [s * .95, .10, -.12], [0, .35, -1], { len: 1.25, w: .017, th: .9, curl: 1.0, sway: .8, ph: s - t * 6, heat: .8, rows: 26 }); // whiskers
       for (let i = 0; i < 4; i++) loc([.16 * s + .045 * i * s, .305 + i * .028, .33 - i * .07], [s * .25, .85, -.6], [s * .2, .5, .8], { len: .20 + .03 * i, w: .036, curl: .9, sway: .25, ph: i * 2 - t * 12, heat: .7, rows: 8 }); } // burning brows
     for (let i = 0; i < 7; i++) { const e = i - 3; loc([e * .035, .315 - abs(e) * .012, .10], [e * .17, 1, -.22], [0, .2, 1], { len: .46 - abs(e) * .075, w: .062, curl: e % 2 ? .5 : -.6, sway: .25, ph: i - t * 9, heat: .82 - abs(e) * .1, rows: 10 }); } // kirtimukha crest
     geo.mat = mJ; loc([0, -.075, .16], [0, .12, 1], [0, 1, 0], { len: .62, w: .062, th: .5, curl: -.9, sway: .55, ph: -t * 9, heat: .95, rows: 14, prof: s => pow(1 - s, .5) * (.8 + .4 * s) });
     for (let i = 0; i < 9; i++) { const s = i % 2 ? 1 : -1, e = (i + 1) >> 1; loc([.028 * e * s, -.18, .62 - e * .085], [.18 * s, -1, -.55], [0, -.4, 1], { len: .40 - e * .03, w: .05, curl: i % 3 ? .8 : 3, sway: .4, ph: i * 1.7 - t * 9, heat: .5, rows: 11 }); } geo.mat = null; // beard
     // fire bubbling in the throat, then the final burst
-    const dir = T.clone(), mouth = V(0, -.03, .45).applyMatrix4(head.matrix); if (open > .5) for (let i = 0; i < 9; i++) { const q = rng(seed * 61 + i); q(); const f = (q() + t * 2.2) % 1, d = dir.clone().addScaledVector(X, (q() - .5) * .8).addScaledVector(Y, (q() - .5) * .7).normalize(); geo.tongue(mouth.clone().addScaledVector(dir, (f * .5 - .25) * hs), d, perp(d), { len: (.35 + .5 * q()) * hs * (open - .4) * sin(PI * f) + .01, w: .075 * hs, curl: (q() - .5) * 2, sway: .4, ph: q() * 9, heat: .95, dis: be * 1.1 - .05 }); }
+    const dir = T.clone(), mouth = V(0, -.03, .45).applyMatrix4(head.matrix); if (open > .5) for (let i = 0; i < 9; i++) { const q = rng(seed * 61 + i); q(); const f = (q() + t * 2.2) % 1, d = dir.clone().addScaledVector(X, (q() - .5) * .8).addScaledVector(Y, (q() - .5) * .7).normalize(); geo.tongue(mouth.clone().addScaledVector(dir, (f * .5 - .25) * hs), d, perp(d), { len: (.35 + .5 * q()) * hs * (open - .4) * sin(PI * f) + .01, w: .085 * hs * (open - .4) * sin(PI * f) + .001, curl: (q() - .5) * 2, sway: .4, ph: q() * 9, heat: .95, dis: be * 1.1 - .05 }); }
     if (b > 0) for (let i = 0; i < 90; i++) { const q = rng(seed * 211 + i + 6); q(); const u = q() * 2 - 1, a = q() * TAU, w = Math.sqrt(1 - u * u), d = V(w * cos(a), u, w * sin(a)).addScaledVector(dir, .45).normalize(), n = perp(d).applyAxisAngle(d, q() * TAU), rr = hs * (.2 + (1.4 + 1.6 * q()) * be), lay = i % 3; geo.tongue(h0.p.clone().addScaledVector(dir, .3 * hs).addScaledVector(d, rr * [1, .75, .45][lay]), d, n, { len: hs * (.5 + 1.1 * q()) * sin(PI * pow(b, .55) * .97), w: hs * .20 * (1 - be * .5), curl: q() < .35 ? 3.6 : (q() - .5) * 2, sway: .4, ph: q() * 9, heat: [.2, .5, .9][lay], rows: 12, dis: smooth(.45, 1, b) * 1.12 - .02 }); }
     // embers: sharp paper-cut flakes shed by the body
     for (let i = 0; i < 90; i++) { const q = rng(seed * 401 + i + 12); q(); const f = (q() + t * (.7 + .5 * q())) % 1, d = q() * len, c = sp[min(NB - 1, floor(d / len * (NB - 1)))], an = q() * TAU, O = c.U.clone().multiplyScalar(cos(an)).addScaledVector(c.S, sin(an)), p = c.p.clone().addScaledVector(O, c.r + (.15 + .75 * f) * sc * (1 + be)).addScaledVector(c.T, -f * 1.1 * sc); p.y += f * .5 * sc; const e = V(q() - .5, q() + .1, q() - .5).normalize(), z = (.02 + .045 * q()) * sc * sin(PI * f) * (1 - b) * smooth(0, .5 * sc, c.s); if (z > .004) geo.tongue(p, e, perp(e), { len: z * 2.6, w: z * .8, th: .4, rows: 5, cols: 5, curl: 1, heat: .5 + .5 * q() }); }
