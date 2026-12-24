@@ -133,23 +133,23 @@ function paintStone() {
   const [c, g] = canvas(TW, TH), { cm, ch } = maskGeometry(), r = rng(5150), ex = EYE.x, ey = EYE.y;
   g.fillStyle = '#4a4757'; g.fillRect(0, 0, TW, TH); g.lineCap = g.lineJoin = 'round';
   // each plane of the carving has its own value: up-facing lighter, under planes darker
-  for (const t of cm.tris) { const n = t.n, v = clamp(.30 + n.y * .34 + n.z * .06, .06, .8); g.fillStyle = g.strokeStyle = `rgb(${Math.round(20 + v * 62)},${Math.round(18 + v * 58)},${Math.round(27 + v * 74)})`; g.lineWidth = 2; path(g, t.map(k => [cm.P[k].x, cm.P[k].y])); g.closePath(); g.fill(); g.stroke(); }
+  for (const t of cm.tris) { const n = t.n, v = clamp(.27 + n.y * .55 + n.z * .08, .03, .9); g.fillStyle = g.strokeStyle = `rgb(${Math.round(20 + v * 62)},${Math.round(18 + v * 58)},${Math.round(27 + v * 74)})`; g.lineWidth = 2; path(g, t.map(k => [cm.P[k].x, cm.P[k].y])); g.closePath(); g.fill(); g.stroke(); }
   for (let i = 0; i < 150; i++) { const x = r() * TW, y = r() * TH, q = 8 + r() * 46; g.fillStyle = r() < .55 ? 'rgba(12,8,24,.10)' : 'rgba(150,145,180,.05)'; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k * 1.05 + r() * .6; g.lineTo(x + Math.cos(a) * q * (.5 + r()), y + Math.sin(a) * q * (.5 + r())); } g.fill(); }
   // chisel strokes
   for (const t of cm.tris) { const [p, q, s] = t.map(k => cm.P[k]), a = Math.atan2(t.n.y, t.n.x) + 1.57 + (r() - .5) * .5; for (let i = 0; i < 9; i++) { let u = r(), v = r(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const x = p.x + (q.x - p.x) * u + (s.x - p.x) * v, y = p.y + (q.y - p.y) * u + (s.y - p.y) * v, l = .002 + r() * .005; g.strokeStyle = r() < .6 ? 'rgba(8,5,16,.34)' : 'rgba(150,145,184,.13)'; g.lineWidth = 1 + r() * 1.6; path(g, [[x, y], [x + Math.cos(a) * l, y + Math.sin(a) * l]]); g.stroke(); } }
   // ridges worn pale, valleys dark
   const em = new Map(); for (const t of cm.tris) for (let i = 0; i < 3; i++) { const k = ekey(t[i], t[(i + 1) % 3]); (em.get(k) || em.set(k, []).get(k)).push([t, t[(i + 2) % 3], t[i], t[(i + 1) % 3]]); }
-  for (const e of em.values()) { if (e.length < 2) continue; const [t, , A, B] = e[0], a = cm.P[A], b = cm.P[B], sharp = smooth(.93, .72, t.n.dot(e[1][0].n)); if (sharp < .05) continue;
+  for (const e of em.values()) { if (e.length < 2) continue; const [t, , A, B] = e[0], a = cm.P[A], b = cm.P[B], sharp = smooth(.90, .66, t.n.dot(e[1][0].n)); if (sharp < .05) continue;
     const up = cm.P[e[1][1]].clone().sub(a).dot(t.n) < 0, n = Math.max(6, Math.round(a.distanceTo(b) / .0022)), w0 = r() * 6; for (let i = 0; i < n; i++) { const w = up ? sharp * (1.2 + 4.2 * Math.max(0, Math.sin(w0 + i * .21 * (1 + w0 * .1))) + r() * 1.4) : 5 * sharp + r() * 2; const p = a.clone().lerp(b, i / n), q = a.clone().lerp(b, (i + 1.05) / n), j = () => (r() - .5) * .0005; g.lineWidth = w; g.strokeStyle = up ? `rgba(176,168,208,${.25 + .5 * sharp})` : 'rgba(6,4,14,.6)'; path(g, [[p.x + j(), p.y + j()], [q.x + j(), q.y + j()]]); g.stroke(); } }
   g.strokeStyle = 'rgba(200,194,226,.55)'; for (const [a, b] of ch.rim) { if (r() < .35) continue; g.lineWidth = 3 + r() * 3; path(g, [[a.x, a.y], [b.x, b.y]]); g.stroke(); }
   // engraving: a broken clock dial centred on the living eye
   const cut = draw => { g.save(); g.translate(1.6, 1.8); g.strokeStyle = 'rgba(178,172,206,.34)'; draw(); g.restore(); g.strokeStyle = 'rgba(7,4,16,.80)'; draw(); };
   const arc = (rad, a0, a1, w) => cut(() => { g.lineWidth = w; g.beginPath(); g.arc(tx(ex), ty(ey), rad * PX, -a1, -a0); g.stroke(); });
-  arc(.052, 2.35, 5.6, 3); arc(.058, 2.5, 4.9, 2); arc(.082, 1.7, 2.75, 3); arc(.082, 3.05, 4.5, 3); arc(.118, 1.55, 2.3, 2.5); arc(.118, 2.9, 4.15, 2.5); arc(.126, 3.2, 3.95, 1.8);
-  for (let i = 0; i < 60; i++) { const a = i / 60 * 6.2832, long = i % 5 === 0; if (a < 1.75 || a > 4.45) continue; const r0 = .082, r1 = r0 + (long ? .013 : .006); cut(() => { g.lineWidth = long ? 4 : 2; path(g, [[ex + Math.cos(a) * r0, ey + Math.sin(a) * r0], [ex + Math.cos(a) * r1, ey + Math.sin(a) * r1]]); g.stroke(); }); }
+  arc(.052, 2.35, 5.6, 3); arc(.058, 2.5, 4.9, 2); arc(.082, 1.7, 2.75, 3); arc(.082, 3.85, 4.7, 3); arc(.118, 1.55, 2.3, 2.5); arc(.118, 3.78, 4.3, 2.5); arc(.126, 3.8, 4.2, 1.8);
+  for (let i = 0; i < 60; i++) { const a = i / 60 * 6.2832, long = i % 5 === 0; if (a < 1.75 || a > 4.65 || (a > 2.75 && a < 3.85)) continue; const r0 = .082, r1 = r0 + (long ? .013 : .006); cut(() => { g.lineWidth = long ? 4 : 2; path(g, [[ex + Math.cos(a) * r0, ey + Math.sin(a) * r0], [ex + Math.cos(a) * r1, ey + Math.sin(a) * r1]]); g.stroke(); }); }
   // the shut eye: a deep closing cut, three gouges across it, and a worn channel running down the cheek
-  g.strokeStyle = '#06030d'; taper(g, [[-.014, .1035], [-.034, .1035], [-.060, .1005], [-.080, .110]], 9, 7);
-  for (const [x, l] of [[-.027, .023], [-.045, .032], [-.063, .025]]) { const p = [[x + .004, .103 + l], [x + .001, .104], [x - .003, .103 - l]]; g.strokeStyle = 'rgba(190,184,216,.5)'; g.save(); g.translate(3, 1); taper(g, p, 8, 3); g.restore(); g.strokeStyle = '#040209'; taper(g, p, 11, 3); }
+  g.strokeStyle = '#06030d'; taper(g, [[-.014, .1035], [-.034, .1035], [-.060, .1005], [-.080, .110]], 15, 10); cut(() => { taper(g, [[-.018, .114], [-.036, .1165], [-.058, .1125], [-.076, .117]], 5, 3); taper(g, [[-.020, .097], [-.036, .0945], [-.056, .0915], [-.070, .097]], 4, 2); });
+  for (const [x, l] of [[-.027, .023], [-.045, .032], [-.063, .025]]) { const p = [[x + .004, .103 + l], [x + .001, .104], [x - .003, .103 - l]]; g.strokeStyle = 'rgba(190,184,216,.5)'; g.save(); g.translate(3, 1); taper(g, [p[2], p[1], p[0]], 10, 4); g.restore(); g.strokeStyle = '#040209'; taper(g, [p[2], p[1], p[0]], 5, 14); }
   cut(() => taper(g, [[-.047, .078], [-.050, .055], [-.046, .030], [-.048, .008]], 5, 1.5));
   // old hairline cracks
   for (const [x, y, a, l] of [[-.043, .25, -1.7, .07], [-.075, .17, -.4, .045], [.10, .10, 3.6, .05], [-.03, -.012, 1.2, .05], [.07, .30, -2.0, .06], [0, .22, -1.4, .05], [-.085, .06, .2, .04], [.075, .02, 2.4, .04]]) { const p = wander(r, x, y, a, l); g.strokeStyle = 'rgba(180,174,208,.22)'; g.save(); g.translate(1.5, 1.5); taper(g, p, 3, 1); g.restore(); g.strokeStyle = 'rgba(5,3,12,.9)'; taper(g, p, 3.4, 1); if (r() < .8) { const q = p[Math.floor(p.length / 2)]; taper(g, wander(r, q[0], q[1], a + (r() < .5 ? 1 : -1), l * .4), 2.2, .8); } }
@@ -215,7 +215,7 @@ export function buildMask() {
   }
   function drawDigits(t) { // stolen breaths creep round the dial and are swallowed by the eye
     dg.fillStyle = '#000'; dg.fillRect(0, 0, DW, DH); dg.textAlign = 'center'; dg.textBaseline = 'middle'; const r = rng(2024), sc = DW / TW;
-    for (let i = 0; i < 26; i++) { const life = 20 + r() * 4, k = (t / life + i * .618) % 1, a0 = 1.2 + (i * .381966 % 1) * 3.9, r0 = .13 + r() * .10, n = String(Math.floor(r() * 90) + 1), rad = lerp(r0, .026, k ** 1.25), a = a0 + k * 1.1 + Math.sin(t * .7 + i) * .03, x = EYE.x + Math.cos(a) * rad, y = EYE.y + Math.sin(a) * rad * 1.1, al = smooth(0, .12, k) * (1 - smooth(.90, 1, k)) * (.20 + .42 * k) * (.8 + .2 * Math.sin(t * 2 + i * 2.1)), q = Math.round(255 * al);
+    for (let i = 0; i < 26; i++) { const life = 20 + r() * 4, k = (t / life + i * .7549) % 1, a0 = 1.2 + (i * .5698 % 1) * 3.9, r0 = .13 + r() * .10, n = String(Math.floor(r() * 90) + 1), rad = lerp(r0, .026, k ** 1.25), a = a0 + k * 1.1 + Math.sin(t * .7 + i) * .03, x = EYE.x + Math.cos(a) * rad, y = EYE.y + Math.sin(a) * rad * 1.1, al = smooth(0, .12, k) * (1 - smooth(.90, 1, k)) * (.20 + .42 * k) * (.8 + .2 * Math.sin(t * 2 + i * 2.1)), q = Math.round(255 * al);
       dg.save(); dg.translate(tx(x) * sc, ty(y) * sc); dg.rotate(Math.sin(i * 3.3) * .35); dg.font = `900 ${Math.round(lerp(25, 12, k))}px Ink, sans-serif`; dg.fillStyle = `rgb(${q},${q},${q})`; dg.fillText(n, 0, 0); dg.restore(); }
     digits.needsUpdate = true;
   }
@@ -236,20 +236,21 @@ function lockSpecs() {
   // back mass: three layers, inner first
   for (let l = 0; l < 3; l++) { const n = [7, 8, 7][l]; for (let i = 0; i < n; i++) {
     const a = (i / (n - 1) * 2 - 1) + (l === 1 ? 0 : j(.08)), ph = a * 1.25, y0 = .07 + .055 * l + j(.01), x0 = Math.sin(ph) * .083, z0 = -Math.cos(ph) * .101, len = [.52, .60, .50][l] - Math.abs(a) * .12 + j(.14);
-    L('back', [[x0, y0, z0], [x0 * 1.18, y0 - .015, z0 - .028 - l * .012], [a * .125, -.055 + l * .012, -.238 - l * .036 - (1 - Math.abs(a)) * .02], [a * .150, -.215, -.292 - l * .046], [a * .165 + j(.03), -.215 - len * .45, -.318 - l * .052 + j(.03)], [a * .20 + j(.07), -.10 - len, -.345 - l * .058 - r() * .09]], .058 + r() * .018, .026, { layer: l });
+    L('back', [[x0, y0, z0], [x0 * 1.18, y0 - .015, z0 - .028 - l * .012], [a * .125, -.055 + l * .012, -.238 - l * .036 - (1 - Math.abs(a)) * .02], [a * .172, -.215, -.292 - l * .046], [a * .205 + j(.03), -.215 - len * .45, -.318 - l * .052 + j(.03)], [a * .27 + j(.08), -.10 - len, -.345 - l * .058 - r() * .09]], .058 + r() * .018, .026, { layer: l });
   } }
   // crown: swept back off the forehead, over the top, some tips thrown up wild
   for (let l = 0; l < 2; l++) { const n = 8 - l; for (let i = 0; i < n; i++) {
     const a = (i / (n - 1) * 2 - 1) * (l ? .8 : 1), x = a * .066, top = .247 + l * .014 - Math.abs(a) * .042, up = l ? .012 + r() * .035 : 0;
-    L('crown', [[x, .204 - Math.abs(a) * .022, .062 - Math.abs(a) * .030], [x * 1.15, top + .002, .018 - l * .02], [x * 1.32 + j(.01), top - .004 + up * .4, -.062], [x * 1.6 + j(.02), .190 + l * .022 + up, -.150], [x * 1.9 + j(.05), .10 + l * .05 + up * 1.2, -.215 - l * .02], [x * 2.1 + j(.08), l * .06 + up * 1.6 + j(.04), -.275 - l * .03]], .046 + r() * .010, .022, { layer: l, stiff: .55 });
+    L('crown', [[x, .204 - Math.abs(a) * .022, .062 - Math.abs(a) * .030], [x * 1.15, top + .002, .018 - l * .02], [x * 1.32 + j(.01), top - .004 + up * .4, -.062], [x * 1.6 + j(.02), .190 + l * .022 + up, -.150], [x * 2.0 + j(.05), .07 + l * .08 + up * 1.2, -.235 - l * .02], [x * 2.5 + j(.08), -.10 + l * .17 + up * 1.6 + j(.06), -.315 - l * .05]], .046 + r() * .010, .022, { layer: l, stiff: .55 });
   } }
   for (const s of [-1, 1]) {
     // sides: over the ears into the mass
-    for (let i = 0; i < 3; i++) L('side', [[s * (.070 + i * .003), .190 - i * .036, .022 - i * .014], [s * (.098 + i * .002), .165 - i * .04, -.022 - i * .01], [s * (.112 + i * .006), .095 - i * .042, -.092 - i * .02], [s * (.128 + i * .008), -.02 - i * .03, -.205 - i * .02], [s * (.148 + j(.02)), -.20 - i * .05, -.285 - i * .01], [s * (.178 + j(.05)), -.40 - i * .06 + j(.06), -.335]], .050, .024, { layer: 1 });
+    for (let i = 0; i < 3; i++) L('side', [[s * (.070 + i * .003), .190 - i * .036, .022 - i * .014], [s * (.098 + i * .002), .165 - i * .04, -.022 - i * .01], [s * (.112 + i * .006), .095 - i * .042, -.092 - i * .02], [s * (.128 + i * .008), -.02 - i * .03, -.205 - i * .02], [s * (.172 + j(.02)), -.20 - i * .05, -.285 - i * .01], [s * (.225 + j(.06)), -.40 - i * .06 + j(.06), -.335]], .050, .024, { layer: 1 });
     // short wild tufts kicking out at the temples
-    for (let i = 0; i < 3; i++) L('tuft', [[s * .070, .212 - i * .026, .018 - i * .02], [s * (.098 + i * .003), .222 - i * .034, -.012 - i * .02], [s * (.128 + j(.01)), .215 - i * .05, -.055 - i * .022], [s * (.150 + i * .014), .200 - i * .068 + j(.02), -.115 - i * .028]], .034, .018, { stiff: .35 });
+    for (let i = 0; i < 3; i++) L('tuft', [[s * .070, .212 - i * .026, .018 - i * .02], [s * (.101 + i * .003), .222 - i * .034, -.014 - i * .02], [s * (.136 + i * .004), .222 - i * .052, -.060 - i * .022], [s * (.178 + i * .012), .238 - i * .075 + j(.02), -.120 - i * .028]], .036, .017, { stiff: .35 });
     // framing locks: down beside the stone, behind its rim, ending above the shoulder
     L('frame', [[s * .074, .196, .022], [s * .101, .165, .008], [s * .119, .095, 0], [s * .121, .020, -.004], [s * .108, -.045, -.010], [s * .118, -.088, -.024]], .030, .017, { stiff: .3 });
+    L('frame', [[s * .076, .165, .0], [s * .104, .120, -.030], [s * .122, .045, -.050], [s * .124, -.030, -.066], [s * .136, -.082, -.088]], .040, .019, { stiff: .4 });
     L('frame', [[s * .074, .180, .008], [s * .103, .140, -.014], [s * .124, .065, -.026], [s * .131, -.004, -.034], [s * .142, -.060, -.050]], .032, .017, { stiff: .35 });
   }
   return out;
@@ -264,7 +265,7 @@ export function buildKaalHair() {
   const VL = RINGS * SIDES + 1, nv = locks.length * VL, P = new Float32Array(nv * 3), Nn = new Float32Array(nv * 3), Tn = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), sd = new Float32Array(nv), idx = [];
   locks.forEach((l, q) => { const b = q * VL, e = b + VL - 1; for (let i = 0; i < RINGS; i++) for (let s = 0; s < SIDES; s++) { const v = b + i * SIDES + s, n = b + i * SIDES + (s + 1) % SIDES; uv[v * 2] = s / SIDES; uv[v * 2 + 1] = i / (RINGS - 1); if (i < RINGS - 1) idx.push(v, v + SIDES, n, n, v + SIDES, n + SIDES); else idx.push(v, e, n); } for (let s = 1; s < SIDES - 1; s++) idx.push(b, b + s, b + s + 1); uv[e * 2 + 1] = 1; sd.fill(l.seed, b, b + VL); });
   const g = new THREE.BufferGeometry(), A = (n, a, k) => { const x = new THREE.BufferAttribute(a, k); g.setAttribute(n, x); return x; }, aP = A('position', P, 3), aN = A('normal', Nn, 3), aT = A('tang', Tn, 3); g.setAttribute('onormal', aN); A('uv', uv, 2); A('seed', sd, 1); g.setIndex(idx);
-  const mat = extend(toon({ color: '#c4c6d8', shade: '#8f8ad6', rim: .9 }), 'khair', {}, s => {
+  const mat = extend(toon({ color: '#babccd', rim: .4 }), 'khair', {}, s => {
     s.vertexShader = s.vertexShader.replace('void main() {', 'attribute vec3 tang; attribute float seed; varying vec3 vT; varying vec2 vU; varying float vS;\nvoid main() { vT=normalMatrix*tang; vU=uv; vS=seed;');
     s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying vec3 vT; varying vec2 vU; varying float vS;\nvoid main() {')
       .replace('#include <map_fragment>', `{ float a=abs(vU.x-.5)*2.; float l1=abs(a-.30-.25*vS-.10*sin(vU.y*5.+vS*20.)), l2=abs(a-.72+.18*vS+.06*sin(vU.y*7.+vS*9.)); float ww=.045*(1.-vU.y*.6);
@@ -273,10 +274,11 @@ export function buildKaalHair() {
       .replace('#include <opaque_fragment>', `{ vec3 Ld=directionalLights[0].direction, H=normalize(Ld+normalize(vViewPosition)); float zz=abs(fract(vU.x*4.+vS)-.5)*.34; float th=dot(normalize(vT+normal*(zz-.12)),H); outgoingLight+=vec3(.30,.31,.38)*smoothstep(.9875,.990,sqrt(max(0.,1.-th*th)))*smoothstep(.30,.36,dot(normal,Ld)); }
         #include <opaque_fragment>`);
   });
-  const m = mesh(g, mat, 3.6, root);
+  const pale = m => { m.userData.uShade.value.setRGB(2.3, 2.3, .95); return m; }; // cancels the violet sky light: shadowed white hair stays silver, not blue
+  const m = mesh(g, pale(mat), 3.6, root);
   // scalp shell: dips under the skin at the hairline
   const cg = new THREE.SphereGeometry(1, 40, 28), cp = cg.attributes.position; for (let i = 0; i < cp.count; i++) { const x = cp.getX(i), y = cp.getY(i), z = cp.getZ(i), line = z > 0 ? lerp(.22, .66, smooth(0, .75, z)) : lerp(.22, -.62, smooth(0, .6, -z)), f = lerp(.90, 1.075, smooth(line - .02, line + .10, y)); cp.setXYZ(i, x * .080 * f, .118 + y * .118 * f, z * .098 * f); } cg.computeVertexNormals();
-  mesh(cg, toon({ color: '#9b9ab4', shade: '#7f78c4', rim: .5 }), 0, root);
+  mesh(cg, pale(toon({ color: '#8f8ea6', rim: .3 })), 0, root);
 
   // per-frame bend: every lock is walked root to tip with fixed segment lengths, so it never stretches
   const q1 = new THREE.Quaternion(), q2 = q1.clone(), rel = q1.clone(), inv = q1.clone(), c2 = q1.clone(), tq = q1.clone(), [vc, gc, p, d, dh, T, Tp, W, Nr, h] = Array.from({ length: 10 }, () => V());
@@ -284,7 +286,7 @@ export function buildKaalHair() {
     let chest = root.parent; while (chest && chest.name !== 'chest') chest = chest.parent;
     root.updateWorldMatrix(true, false); root.getWorldQuaternion(q1); if (chest) chest.getWorldQuaternion(q2); else q2.copy(q1); // the mane hangs from the head but rests in the chest's frame
     rel.copy(q1).invert().multiply(q2); inv.copy(rel).invert(); c2.copy(q2).invert();
-    vc.set(0, 0, 0); if (vel) vc.copy(vel).applyQuaternion(c2); const sp = vc.length(); if (sp > 1e-5) vc.multiplyScalar(-1.75 * Math.tanh(sp / 8) / sp); if (vc.z > 0) vc.z *= .12; if (vc.y < 0) vc.y *= .5;
+    vc.set(0, 0, 0); if (vel) vc.copy(vel).applyQuaternion(c2); const sp = vc.length(); if (sp > 1e-5) vc.multiplyScalar(-1.75 * Math.tanh(sp / 8) / sp); if (vc.z > 0) vc.z *= .12; vc.y *= vc.y < 0 ? .5 : .62;
     gc.set(0, -1, 0).applyQuaternion(c2).add(h.set(0, 1, 0)).multiplyScalar(.7); if (gc.z > 0) gc.z *= .15; const calm = .05 + .10 * Math.min(1, sp / 8);
     let v = 0;
     for (const l of locks) {
@@ -301,7 +303,7 @@ export function buildKaalHair() {
           p.copy(h).applyQuaternion(inv);
           if (p.y < .045) { const e = .098 + Math.hypot(W.x, W.z) * hw + hh, r = Math.hypot(p.x, p.z + .012) || 1e-5, q = lerp(r, Math.max(r, e), smooth(.045, .0, p.y)); p.x *= q / r; p.z = (p.z + .012) * q / r - .012; } // round the neck
           if (free) { const e = Math.abs(W.z) * hw + Math.abs(Nr.z) * hh, ye = p.y - Math.abs(W.y) * hw - Math.abs(Nr.y) * hh, lim = lerp(BACK.z, .02, smooth(BACK.y + .05, .17, ye)) - e - l.layer * .012 * smooth(.3, .6, k); if (p.z > lim) p.z = lim; }
-          else { const lo = -.105 + Math.abs(W.y) * hw + hh; if (p.y < lo) p.y = lo; }
+          else { const lo = -.088 + Math.abs(W.y) * hw + hh; if (p.y < lo) p.y = lo; }
         }
         for (let q = 0; q < SIDES; q++, v++) { // lens section with a ridge down the outer face
           const an = q / SIDES * 6.2832, cx = Math.cos(an), sy = Math.sin(an); h.copy(p).addScaledVector(W, cx * hw).addScaledVector(Nr, sy * hh * (q === 2 ? 1.25 : 1)).applyQuaternion(rel).toArray(P, v * 3);
