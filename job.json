@@ -1,13 +1,291 @@
-{ "scene": "bodyveer", "sheets": [
- { "name": "full", "cols": 4, "w": 540, "h": 960, "views": [
-  {"label":"front","az":0},{"label":"3/4 R","az":-42},{"label":"side R","az":-90},{"label":"back","az":180},
-  {"label":"guard","pose":"guard","az":-40},{"label":"guard front","pose":"guard","az":5},{"label":"guard L","pose":"guard","az":75},{"label":"guard back","pose":"guard","az":150}]},
- { "name": "poses", "cols": 4, "w": 540, "h": 760, "views": [
-  {"label":"lunge","pose":"lunge","az":-75,"vel":[0,0,4],"y":0.75},{"label":"lunge b","pose":"lunge","az":140,"vel":[0,0,4],"y":0.75},{"label":"overhead","pose":"overhead","az":-35,"y":1.1,"dist":3.7},{"label":"overhead b","pose":"overhead","az":160,"y":1.1,"dist":3.7},
-  {"label":"spin","pose":"spin","az":-20},{"label":"spin b","pose":"spin","az":170,"vel":[-2,0,0]},{"label":"run","pose":"run","az":-80,"vel":[0,0,6],"y":0.85},{"label":"run f","pose":"run","az":30,"vel":[0,0,6],"y":0.85},
-  {"label":"crouch","pose":"crouch","az":-40,"y":0.6,"dist":2.6},{"label":"crouch side","pose":"crouch","az":90,"y":0.6,"dist":2.6},{"label":"crouch b","pose":"crouch","az":165,"y":0.6,"dist":2.6},{"label":"crouch f","pose":"crouch","az":5,"y":0.6,"dist":2.6}]},
- { "name": "close", "cols": 4, "w": 540, "h": 640, "views": [
-  {"label":"neck","az":-45,"on":["neck",0,0.03,0],"dist":0.8},{"label":"chest","az":-20,"on":["chest",0,0.1,0],"dist":1.15},{"label":"shoulder","az":-70,"on":"upperR","dist":0.9},{"label":"back up","az":170,"on":["chest",0,0.1,0],"dist":1.3},
-  {"label":"waist","az":15,"on":["hips",0,0,0],"dist":1.1},{"label":"grip out","pose":"guard","az":-80,"on":"handR","dist":0.55},{"label":"grip front","pose":"guard","az":20,"on":"handR","dist":0.55},{"label":"hand rest","az":60,"on":["handL",0,-0.05,0],"dist":0.5},
-  {"label":"sword hand","az":0,"on":["handR",0,-0.05,0],"dist":0.5},{"label":"arm flex","pose":"guard","az":70,"on":"foreL","dist":0.95},{"label":"feet","az":-30,"el":20,"on":["footR",0,0,0.05],"dist":0.8},{"label":"calf","az":-120,"on":["shinR",0,-0.2,0],"dist":1.0}]}
-]}
+{
+"scene": "bodyveer",
+"sheets": [
+{
+"name": "full",
+"cols": 4,
+"w": 540,
+"h": 960,
+"views": [
+{
+"label": "front",
+"az": 0
+},
+{
+"label": "3/4 R",
+"az": -42
+},
+{
+"label": "side R",
+"az": -90
+},
+{
+"label": "back",
+"az": 180
+},
+{
+"label": "guard",
+"pose": "guard",
+"az": -40
+},
+{
+"label": "guard front",
+"pose": "guard",
+"az": 5
+},
+{
+"label": "guard L",
+"pose": "guard",
+"az": 75
+},
+{
+"label": "guard back",
+"pose": "guard",
+"az": 150
+}
+]
+},
+{
+"name": "poses",
+"cols": 4,
+"w": 540,
+"h": 760,
+"views": [
+{
+"label": "lunge",
+"pose": "lunge",
+"az": -75,
+"vel": [
+0,
+0,
+4
+],
+"y": 0.75
+},
+{
+"label": "lunge b",
+"pose": "lunge",
+"az": 140,
+"vel": [
+0,
+0,
+4
+],
+"y": 0.75
+},
+{
+"label": "overhead",
+"pose": "overhead",
+"az": -35,
+"y": 1.1,
+"dist": 3.7
+},
+{
+"label": "overhead b",
+"pose": "overhead",
+"az": 160,
+"y": 1.1,
+"dist": 3.7
+},
+{
+"label": "spin",
+"pose": "spin",
+"az": -20
+},
+{
+"label": "spin b",
+"pose": "spin",
+"az": 170,
+"vel": [
+-2,
+0,
+0
+]
+},
+{
+"label": "run",
+"pose": "run",
+"az": -80,
+"vel": [
+0,
+0,
+6
+],
+"y": 0.85
+},
+{
+"label": "run f",
+"pose": "run",
+"az": 30,
+"vel": [
+0,
+0,
+6
+],
+"y": 0.85
+},
+{
+"label": "crouch",
+"pose": "crouch",
+"az": -40,
+"y": 0.6,
+"dist": 2.6
+},
+{
+"label": "crouch side",
+"pose": "crouch",
+"az": 90,
+"y": 0.6,
+"dist": 2.6
+},
+{
+"label": "crouch b",
+"pose": "crouch",
+"az": 165,
+"y": 0.6,
+"dist": 2.6
+},
+{
+"label": "crouch f",
+"pose": "crouch",
+"az": 5,
+"y": 0.6,
+"dist": 2.6
+}
+]
+},
+{
+"name": "close",
+"cols": 4,
+"w": 540,
+"h": 640,
+"views": [
+{
+"label": "neck",
+"az": -45,
+"on": [
+"neck",
+0,
+0.03,
+0
+],
+"dist": 0.8
+},
+{
+"label": "neck front",
+"az": 5,
+"on": [
+"neck",
+0,
+0,
+0
+],
+"dist": 0.9
+},
+{
+"label": "shoulder",
+"az": -70,
+"on": "upperR",
+"dist": 0.9
+},
+{
+"label": "scarf back",
+"az": 150,
+"el": 18,
+"on": [
+"neck",
+0,
+-0.05,
+0
+],
+"dist": 1.0
+},
+{
+"label": "waist",
+"az": 15,
+"on": [
+"hips",
+0,
+0,
+0
+],
+"dist": 1.1
+},
+{
+"label": "grip out",
+"pose": "guard",
+"az": -80,
+"on": "handR",
+"dist": 0.55
+},
+{
+"label": "grip front",
+"pose": "guard",
+"az": 20,
+"on": "handR",
+"dist": 0.55
+},
+{
+"label": "hand rest",
+"az": 60,
+"on": [
+"handL",
+0,
+-0.05,
+0
+],
+"dist": 0.5
+},
+{
+"label": "thigh up",
+"pose": "run",
+"az": 55,
+"el": 25,
+"on": [
+"hips",
+0,
+0,
+0.1
+],
+"dist": 1.4
+},
+{
+"label": "lunge hip",
+"pose": "lunge",
+"az": 50,
+"el": 25,
+"on": [
+"hips",
+0,
+0,
+0.1
+],
+"dist": 1.4
+},
+{
+"label": "feet",
+"az": -30,
+"el": 20,
+"on": [
+"footR",
+0,
+0,
+0.05
+],
+"dist": 0.8
+},
+{
+"label": "chest",
+"az": -20,
+"on": [
+"chest",
+0,
+-0.02,
+0
+],
+"dist": 1.3
+}
+]
+}
+]
+}
