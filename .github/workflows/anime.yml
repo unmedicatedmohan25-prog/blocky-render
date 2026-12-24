@@ -1,0 +1,35 @@
+name: anime-render
+# Pushing any anime/** branch renders what job.json asks for.
+on:
+  push:
+    branches: ['anime/**']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "list=$(node -e 'const j=require("./job.json");const n=Math.min(20,j.frames?(j.chunks||20):j.sheets.length);console.log(JSON.stringify([...Array(n).keys()]))')" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node render.mjs job.json ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.part }}
+          path: out/
+          retention-days: 1
+          if-no-files-found: ignore

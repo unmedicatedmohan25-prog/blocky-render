@@ -1,0 +1,5 @@
+{ "scene": "rigtest", "sheets": [ { "name": "rigtest", "cols": 4, "w": 540, "h": 960, "views": [
+  { "label": "neutral" },
+  { "label": "two hand guard", "a": { "handR": [-0.08, 1.05, 0.42], "blade": [0.15, 0.8, 0.6], "twoHand": 1, "hip": [0, -0.12, 0], "footL": [0.16, 0, 0.35], "footR": [-0.16, 0, -0.35] }, "b": { "handR": [-0.42, 1.0, 0.2], "blade": [-0.5, -0.5, 0.7] } },
+  { "label": "overhead", "a": { "handR": [-0.12, 1.75, 0.1], "blade": [0, 0.7, -0.7], "twoHand": 1, "hip": [0, -0.2, 0.1], "footL": [0.16, 0, 0.5], "footR": [-0.16, 0, -0.45] }, "post": { "lines": 0.9 } },
+  { "label": "impact", "post": { "impact": 1 } } ] } ] }
