@@ -51,14 +51,14 @@ function cloth(g, w, h, r, base, dark, folds) {
 }
 const RIB = '42,42,46', ROT = '16,17,21';
 const texSkinTorso = () => tex(1024, 1024, (g, w, h) => { // y 1.77 (top) .. 1.18
-  const r = rng(11), Y = y => (1.77 - y) / .59 * h, X = th => (th / TAU + .5) * w; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); blots(g, w, h, r, 30, COL.skinD, .28, 1.4);
+  const r = rng(11), Y = y => (1.77 - y) / .59 * h, X = th => (th / TAU + .5) * w; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); { const G = g.createLinearGradient(0, 0, 0, Y(1.5)); G.addColorStop(0, '#94877f'); G.addColorStop(.45, '#8f8681'); G.addColorStop(1, COL.skin); g.fillStyle = G; g.fillRect(0, 0, w, Y(1.5)); } // the neck carries the colour of his face blots(g, w, h, r, 30, COL.skinD, .28, 1.4);
   for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { const p = []; for (let a = .28; a < 2; a += .28) p.push([X(s * a), Y(1.286 + k * .027 - .03 * Math.sin(a * .9) - .0135)]); brush(g, p, 17, COL.skinD, .95); }
   brush(g, [[X(0), Y(1.51)], [X(.01), Y(1.43)], [X(-.01), Y(1.34)]], 10, COL.skinD, .8); brush(g, [[X(0), Y(1.33)], [X(.01), Y(1.26)], [X(0), Y(1.19)]], 9, COL.skinD, .8);
   for (const s of [-1, 1]) {
     brush(g, [[X(s * .13), Y(1.541)], [X(s * .5), Y(1.549)], [X(s * 1.1), Y(1.572)]], 17, COL.skinD, .95); for (let i = 0; i < 3; i++) brush(g, [[X(s * .12), Y(1.522 - i * .022)], [X(s * .26), Y(1.517 - i * .023)], [X(s * (.42 + i * .05)), Y(1.518 - i * .02)]], 9, COL.skinD, .7); brush(g, [[X(s * .12), Y(1.468)], [X(s * .5), Y(1.452)], [X(s * .95), Y(1.478)]], 14, COL.skinD, .8);
-    brush(g, [[X(s * .2), Y(1.6)], [X(s * .75), Y(1.66)], [X(s * 1.5), Y(1.75)]], 24, '#413a38', .9); brush(g, [[X(s * .08), Y(1.61)], [X(s * .16), Y(1.67)], [X(s * .42), Y(1.75)]], 20, '#413a38', .85); brush(g, [[X(s * 2.5), Y(1.6)], [X(s * 2.6), Y(1.67)], [X(s * 2.5), Y(1.75)]], 22, COL.skinD, .9);
+    brush(g, [[X(s * .2), Y(1.6)], [X(s * .75), Y(1.66)], [X(s * 1.5), Y(1.75)]], 14, '#6d625d', .5); brush(g, [[X(s * .08), Y(1.61)], [X(s * .16), Y(1.67)], [X(s * .42), Y(1.75)]], 10, '#6d625d', .45); brush(g, [[X(s * 2.5), Y(1.6)], [X(s * 2.6), Y(1.67)], [X(s * 2.5), Y(1.75)]], 22, COL.skinD, .9);
   }
-  for (const [a, y] of [[-.45, 1.56], [.3, 1.55], [.62, 1.54], [.95, 1.42], [-1.1, 1.4], [2.3, 1.5]]) vein(g, r, X(a), Y(y), 1.57 + (r() - .5) * .6, 190, 6, COL.vein, 1); for (const a of [-.8, .75, 2.4]) vein(g, r, X(a), Y(1.62), -1.5, 200, 9, COL.vein, 1);
+  for (const [a, y] of [[-.45, 1.56], [.3, 1.55], [.62, 1.54], [.95, 1.42], [-1.1, 1.4], [2.3, 1.5]]) vein(g, r, X(a), Y(y), 1.57 + (r() - .5) * .6, 190, 4, COL.vein, .55); for (const a of [-.8, .75, 2.4]) vein(g, r, X(a), Y(1.62), -1.5, 200, 4, '#5b5563', .5);
 });
 const texArm = () => tex(512, 2048, (g, w, h) => { // arm-local y 0 .. -.768, u .5 = front (biceps), .75 = outer / back of the hand
   const r = rng(23), Y = y => -y / .768 * h; g.fillStyle = COL.skin; g.fillRect(0, 0, w, h); blots(g, w, h, r, 26, COL.skinD, .3, 1.6);
