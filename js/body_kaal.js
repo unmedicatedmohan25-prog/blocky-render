@@ -121,7 +121,7 @@ function torsoSkinDisp(th, y) {
   let d = -.010 * bump(y, 1.235, .045) * smooth(1.35, .8, a) + .0072 * rib * smooth(.2, .45, a) * (1 - smooth(1.8, 2.2, a)) * smooth(1.25, 1.29, y) * (1 - smooth(1.44, 1.48, y)) - .005 * bump(a, 0, .12) * smooth(1.33, 1.38, y) * (1 - smooth(1.55, 1.57, y)); // ribs, sternum
   d += .006 * bump(a, .5, .4) * bump(y, 1.485, .03); // thin pectoral
   d += .0145 * bump(y, 1.562 + .012 * a, .009) * smooth(.06, .16, a) * (1 - smooth(1.0, 1.35, a)) - .011 * bump(y, 1.586, .014) * bump(a, .55, .4); // collarbones
-  d += .009 * bump(y, 1.60 + (a - .16) * .1, .02) * smooth(.05, .2, a) * (1 - smooth(1.5, 1.8, a)) * smooth(1.6, 1.63, y) + .004 * bump(a, 0, .22) * bump(y, 1.69, .012); // neck cords, adam's apple
+  d += .009 * bump(y, 1.60 + (a - .16) * .1, .02) * smooth(.05, .2, a) * (1 - smooth(1.5, 1.8, a)) * smooth(1.6, 1.63, y) + .009 * bump(a, 0, .2) * bump(y, 1.69, .014) + (.0085 * bump(a, lerp(.22, 1.75, clamp((y - 1.6) / .14)), .17) - .006 * bump(a, .5, .35) - .003 * bump(a, 0, .5) + .0035 * bump(a, 2.6, .25)) * smooth(1.6, 1.635, y); // neck cords, adam's apple
   return d + .004 * bump(PI - a, 0, .12) * (Math.cos(y / .032 * TAU) * .6 + .4) * smooth(1.2, 1.25, y) + .005 * bump(a, 2.35, .3) * bump(y, 1.46, .05); // spine, shoulder blades
 }
 const torsoChain = chain([[1.76, 'head'], [1.715, 'neck'], [1.665, 'neck'], [1.60, 'chest'], [1.40, 'chest'], [1.29, 'spine'], [1.24, 'spine'], [1.13, 'hips']]);
@@ -282,7 +282,7 @@ export function attachKaalBody(rig) {
 
   // ---------- stolen digits drifting under the skin ----------
   const tDg = tex(256, 512, (g, w, h) => drawDigits(g, w, h, ''), true), mDg = new THREE.MeshBasicMaterial({ map: tDg, color: new THREE.Color('#ff7a5c').multiplyScalar(1.15), transparent: true, opacity: .34, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
-  const digits = [skinned('digitsArm', both(mir => grid(18, 22, (u, v) => arm(A(u), -.2 - v * .49, .0016), (u, v) => armChain(-.2 - v * .49), { m: mArm, mir, sfx: 1, uflip: mir })), mDg, 0), skinned('digitsNeck', grid(28, 10, (u, v) => { const y = 1.735 - v * .09; return torso(A(u), y, torsoSkinDisp(A(u), y) + .0018); }, (u, v, p) => torsoW(p[0], p[1]), { uv: [0, 0, 2, .34] }), mDg, 0)];
+  const digits = [skinned('digitsArm', both(mir => grid(18, 22, (u, v) => arm(A(u), -.2 - v * .49, .0016), (u, v) => armChain(-.2 - v * .49), { m: mArm, mir, sfx: 1, uflip: mir })), mDg, 0), skinned('digitsNeck', grid(28, 10, (u, v) => { const y = 1.735 - v * .09; return torso(A(u), y, torsoSkinDisp(A(u), y) + .0018); }, (u, v, p) => torsoW(p[0], p[1]), { uv: [0, 0, 3, .5] }), Object.assign(mDg.clone(), { opacity: .15 }), 0)];
   digits.forEach(d => { d.castShadow = d.receiveShadow = false; d.renderOrder = 2; }); let num = '';
   const setNumber = n => { digits.forEach(d => { d.visible = n !== null; }); const s = n === null || n === undefined ? '' : n === Infinity ? '∞' : String(n); if (s === num) return; num = s; const c = tDg.userData.c; drawDigits(c.getContext('2d'), c.width, c.height, s); tDg.needsUpdate = true; };
 

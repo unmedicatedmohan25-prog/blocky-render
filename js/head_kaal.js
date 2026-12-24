@@ -172,8 +172,8 @@ const DW = 512, DH = 768;
 const IRIS = `uniform float uT,uE; varying vec2 v; float h(float n){return fract(sin(n)*43758.5);} float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float n=i.x+i.y*57.;return mix(mix(h(n),h(n+1.),f.x),mix(h(n+57.),h(n+58.),f.x),f.y);}
   void main(){ vec2 p=v*2.-1.; float r=length(p), a=atan(p.y,p.x); float fl=ns(vec2(a*3.,r*4.-uT*2.2));
     float hg=abs(p.x)-(.07+.30*p.y*p.y); float pupil=(1.-smoothstep(.0,.05,hg))*step(abs(p.y),.62); // hourglass pupil
-    float disc=1.-smoothstep(.80,.86,r+fl*.10); float ring=smoothstep(.60,.70,r)*disc; float rays=step(.52,ns(vec2(a*9.,r*2.)))*.35;
-    vec3 c=mix(vec3(1.9,.03,.02),vec3(2.0,.10,.03),clamp(1.15-r*1.3+rays,0.,1.)); c=mix(c,vec3(1.1,.02,.02),ring); c=mix(c,vec3(1.7,.20,.06),(1.-smoothstep(.0,.10,abs(hg)))*step(abs(p.y),.66)*.35); c=mix(c,vec3(.05,0.,.0),pupil);
+    float disc=1.-smoothstep(.80,.86,r+fl*.10); float ring=smoothstep(.60,.70,r)*disc; float rays=smoothstep(.25,.85,ns(vec2(a*9.,r*2.)))*.45;
+    vec3 c=mix(vec3(.42,.008,.006),vec3(1.05,.05,.015),clamp(1.15-r*1.5+rays*1.6,0.,1.)); c=mix(c,vec3(.25,.006,.006),ring); c=mix(c,vec3(1.7,.20,.06),(1.-smoothstep(.0,.10,abs(hg)))*step(abs(p.y),.66)*.12); c=mix(c,vec3(.05,0.,.0),pupil);
     float halo=exp(-max(0.,r-.8)*5.)*(1.-disc); vec3 o=c*disc*uE+vec3(.75,.03,.02)*halo*uE*(1.-smoothstep(.75,1.,r)); gl_FragColor=vec4(o,1.); }`;
 const FLAME = 'uniform float uE,uT; varying vec2 v; ' + NOISE + 'void main(){ float x=abs(v.x-.5)*2.; float q=n3(vec3(v.x*2.5,v.y*5.-uT*3.,uT*.7)); float k=(1.-smoothstep(.0,1.,x))*smoothstep(0.,.2,v.y)*pow(1.-v.y,1.6)*smoothstep(.25,.75,q+.25*(1.-v.y))*.8; gl_FragColor=vec4(mix(vec3(1.5,.02,.02),vec3(2.2,.17,.05),(1.-x)*(1.-v.y))*k*min(uE,1.4)*.8,min(1.,k*1.6*uE)); }';
 
