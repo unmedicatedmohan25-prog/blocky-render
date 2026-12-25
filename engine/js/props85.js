@@ -61,7 +61,8 @@ Object.assign(PROPS, {
     const build = (spec, zs, up) => { while (L.children.length) L.remove(L.children[0]); const pm = M(spec.pants), sm = M(spec.shoes);
       const bar = rb(1.9, .34, .5, .08, pm); bar.position.set(0, .17, 0); L.add(bar); const front = zs + .72, len = Math.hypot(front, up), tilt = Math.atan2(up, front);
       for (const s of [-1, 1]) { const th = rb(.35, .34, len + .3, .08, pm); th.position.set(s * .8, .17 - up / 2, front / 2); th.rotation.x = tilt; L.add(th);
-        const shn = rb(.35, 1.1, .36, .08, pm); shn.position.set(s * .8, -.21 - up, front); L.add(shn); const so = rb(.37, .22, .6, .08, sm); so.position.set(s * .8, -.83 - up, front + .1); L.add(so); }
+        const shn = rb(.35, 1.1, .36, .08, pm); shn.position.set(s * .8, -.21 - up, front); L.add(shn); const so = rb(.37, .22, .6, .08, sm); so.position.set(s * .8, -.83 - up, front + .1); L.add(so);
+        for (let i = 0; i < (o.cuffs || 0); i++) { const k = rb(.42 + .02 * (i % 2), .15, .43 + .02 * (i % 2), .05, M(i % 2 ? '#6b452b' : '#94694a', { roughness: .95 })); k.position.set(s * .8, -.66 - up + i * .135, front); L.add(k); } }
       L.traverse(m => { if (m.isMesh) m.castShadow = true; }); };
     return { obj: root, update(t, an = [], sh) {
       reset(root); const C = act(sh, o.on), R = act(sh, o.rider); L.visible = false; if (!C || !R) return; const a = an.find(x => x.n === 'lift'), u = a ? c01((t - a.t0) / (a.p?.dur || .8)) : 1;
@@ -95,10 +96,10 @@ Object.assign(PROPS, {
       i.scale.setScalar((o.s ?? 1) * Math.max(.001, back(c01(v / .22)) * (1 - io(c01((v - D + .18) / .18))))); } };
   },
   cuffs85(o = {}) {
-    const root = world(), L = []; const m1 = M(o.color || '#c9a06a', { roughness: .95 }), m2 = M(o.color2 || '#a87c48', { roughness: .95 });
+    const root = world(), L = []; const m1 = M(o.color || '#94694a', { roughness: .95 }), m2 = M(o.color2 || '#6b452b', { roughness: .95 });
     for (const k of ['legL', 'legR']) { const g = new THREE.Group(); g.matrixAutoUpdate = false; root.add(g); const bs = []; for (let i = 0; i < 6; i++) { const b = rb(1.16 + .05 * (i % 2), .27, 1.16 + .05 * (i % 2), .1, i % 2 ? m2 : m1); b.position.y = -1.5 + i * .24; g.add(b); bs.push(b); } L.push([k, g, bs]); }
     return { obj: root, update(t, an = [], sh) { reset(root); const C = act(sh, o.on); root.visible = !!C && C.root.visible; if (!C) return; C.root.updateMatrixWorld(true); let n = o.n0 ?? 0; for (const a of an) if (a.n === 'fold' && t >= a.t0) n += io(c01((t - a.t0) / (a.p?.dur || .4)));
-      for (const [k, g, bs] of L) { g.matrix.copy(C[k].matrixWorld); g.matrixWorldNeedsUpdate = true; bs.forEach((b, i) => { const v = c01(n - i); b.visible = v > .01; b.scale.set(.86 + .14 * v, Math.max(.05, v), .86 + .14 * v); }); } } };
+      for (const [k, g, bs] of L) { g.visible = C[k].visible; g.matrix.copy(C[k].matrixWorld); g.matrixWorldNeedsUpdate = true; bs.forEach((b, i) => { const v = c01(n - i); b.visible = v > .01; b.scale.set(.86 + .14 * v, Math.max(.05, v), .86 + .14 * v); }); } } };
   },
   mela85(o = {}) {
     const g = new THREE.Group(), R = o.R || 8, wh = new THREE.Group(), cy = o.cy || R + 2.2, wx = o.wx ?? 0, wz = o.wz ?? -20; wh.position.set(wx, cy, wz); g.add(wh); const st = M('#f4f4f4', { roughness: .5 }), C = ['#ff3b4e', '#ffd21f', '#22b8ff', '#ff7ac2', '#35c759', '#ff8c1a', '#a06bff', '#19d3c5'], N = 10, cabs = [];
@@ -150,6 +151,6 @@ SETS.maidan85 = function (o = {}) {
   const g = new THREE.Group(); const gr = mesh(new THREE.PlaneGeometry(700, 700), M('#ffffff', { map: tex('dirt', 60), color: o.ground || '#ecca92', roughness: 1 }), false, true); gr.rotation.x = -Math.PI / 2; g.add(gr);
   const r = rng(31), C = ['#e86a92', '#3fb8b0', '#f2c14e', '#4a7fd6', '#f28c38', '#a8c94a', '#c77dd6']; for (let i = 0; i < 17; i++) { const a = -1.25 + 2.5 * i / 16, R = 62 + 8 * r(), h = 9 + 9 * r(), w = 8 + 3 * r(); const b = new THREE.Group(); b.position.set(Math.sin(a) * R, 0, -Math.cos(a) * R + 8); b.rotation.y = -a; g.add(b); box(w, h, 6, M(C[i % 7], { roughness: .9 }), 0, h / 2, 0, b); for (let k = 0; k < 6; k++) if (r() < .7) { const q = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.6), basic('#ffdf8a')); q.position.set(-w / 2 + 1.6 + (k % 3) * 2.4, 3.2 + 4 * (k / 3 | 0), 3.05); b.add(q); } }
   const m = PROPS.mela85(o); g.add(m.obj);
-  return { group: g, interior: false, spots: { center: { pos: [0, 0, 2] } }, walkZone: { x: [-14, 14], z: [-9, -4] }, crowd: { center: [0, 0, -2], yaw: 180 }, setMood() { }, update(t) { m.update(t); }, nightLight: { pos: [0, 12, 12], color: '#ffcf9a', intensity: 40 } };
+  return { group: g, interior: false, spots: { center: { pos: [0, 0, 2] } }, walkZone: { x: [-14, 14], z: [-9, -4] }, crowd: { center: [0, 0, -2], yaw: 180 }, setMood() { }, update(t) { m.update(t); }, nightLight: { pos: [0, 12, 12], color: '#f4ecff', intensity: 32 } };
 };
 export {};

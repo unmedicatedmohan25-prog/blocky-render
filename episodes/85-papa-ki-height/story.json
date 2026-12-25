@@ -34,10 +34,10 @@
   "papa": {
    "preset": "dad",
    "skin": "#cf9464",
-   "shirt": "#f0a52a",
+   "shirt": "#2f9e58",
    "shirtDesign": "plain",
    "sleeves": "short",
-   "pants": "#7a4a2a",
+   "pants": "#54341f",
    "hair": "short",
    "hairColor": "#1b120c",
    "beard": null,
@@ -47,10 +47,10 @@
   "papaR": {
    "preset": "dad",
    "skin": "#cf9464",
-   "shirt": "#f0a52a",
+   "shirt": "#2f9e58",
    "shirtDesign": "plain",
    "sleeves": "short",
-   "pants": "#7a4a2a",
+   "pants": "#54341f",
    "hair": "short",
    "hairColor": "#1b120c",
    "beard": null,
@@ -114,18 +114,18 @@
   },
   "pinku": {
    "preset": "boy",
-   "shirt": "#25b86a",
+   "shirt": "#ffd21f",
    "shirtDesign": "plain"
   },
   "pinkuR": {
    "preset": "boy",
-   "shirt": "#25b86a",
+   "shirt": "#ffd21f",
    "shirtDesign": "plain"
   },
   "f0": {
    "preset": "dad",
    "skin": "#c58c5c",
-   "shirt": "#25b86a",
+   "shirt": "#ff9ecb",
    "shirtDesign": "plain",
    "pants": "#3a3d44",
    "hair": "short",
@@ -2030,11 +2030,11 @@
       "pos": [
        0.4,
        4.4,
-       14.6
+       13.6
       ],
       "look": [
        0.4,
-       2.8,
+       3.0,
        1.6
       ],
       "fov": 50
@@ -2043,7 +2043,7 @@
       "pos": [
        0.4,
        4.2,
-       13.0
+       12.8
       ],
       "look": [
        0.4,
@@ -3297,7 +3297,13 @@
     "locker": "#ff9a3f",
     "wall": "#cfe3f2"
    },
-   "props": [],
+   "props": [
+    {
+     "type": "cuffs85",
+     "on": "papa",
+     "n0": 5
+    }
+   ],
    "cast": {
     "papa": {
      "at": [
@@ -3311,7 +3317,7 @@
       "type": "tiffin85",
       "s": 0.85
      },
-     "expr": "blank",
+     "expr": "surprised",
      "do": [
       {
        "do": "hold",
@@ -3364,7 +3370,13 @@
     "locker": "#ff9a3f",
     "wall": "#cfe3f2"
    },
-   "props": [],
+   "props": [
+    {
+     "type": "cuffs85",
+     "on": "papa",
+     "n0": 5
+    }
+   ],
    "cast": {
     "papa": {
      "at": [
@@ -4023,12 +4035,12 @@
      "from": {
       "pos": [
        0,
-       5.0,
-       15.4
+       5.2,
+       14.1
       ],
       "look": [
        0,
-       4.2,
+       4.3,
        1.5
       ],
       "fov": 48
@@ -4037,7 +4049,7 @@
       "pos": [
        0,
        5.2,
-       14.2
+       13.8
       ],
       "look": [
        0,
@@ -4656,7 +4668,7 @@
       ],
       "look": [
        0,
-       4.0,
+       2.9,
        2
       ],
       "fov": 50
@@ -4669,7 +4681,7 @@
       ],
       "look": [
        0,
-       2.2,
+       1.9,
        3
       ],
       "fov": 50
@@ -5364,7 +5376,13 @@
        "at": 0.45,
        "dur": 0.85
       }
-     ]
+     ],
+     "cuffs": 4
+    },
+    {
+     "type": "cuffs85",
+     "on": "papaR",
+     "n0": 5
     }
    ],
    "cast": {
@@ -5587,7 +5605,8 @@
       0
      ],
      "rider": "papaR",
-     "on": "me"
+     "on": "me",
+     "cuffs": 4
     },
     {
      "type": "inch85",
@@ -5854,7 +5873,8 @@
       0
      ],
      "rider": "papaR",
-     "on": "me"
+     "on": "me",
+     "cuffs": 4
     }
    ],
    "cast": {
@@ -6059,7 +6079,8 @@
       0
      ],
      "rider": "papaR",
-     "on": "me"
+     "on": "me",
+     "cuffs": 4
     },
     {
      "type": "burst85",
@@ -6072,26 +6093,26 @@
       [
        0.35,
        -7,
-       21,
+       17.5,
        -22,
        "#ff4f7b",
-       6
+       5.5
       ],
       [
        0.95,
        7,
-       23,
+       18,
        -22,
        "#ffd21f",
-       6.5
+       6
       ],
       [
        1.6,
-       -1.5,
-       25,
+       -5,
+       18,
        -22,
        "#4fd0ff",
-       7
+       6.5
       ]
      ],
      "anim": [
@@ -6310,7 +6331,7 @@
       ],
       "look": [
        0,
-       9.0,
+       5.0,
        -6
       ],
       "fov": 54
@@ -6337,7 +6358,8 @@
       0
      ],
      "rider": "papaR",
-     "on": "me"
+     "on": "me",
+     "cuffs": 4
     },
     {
      "type": "burst85",
