@@ -41,7 +41,7 @@ Object.assign(PROPS, {
       const h = seq(an, 'henna', t, o.henna ?? 0, 'h', io); tgt.copy(WHITE).lerp(HENNA, h); let nW = 0;
       L.forEach((l, i) => { const tc = cross[i], dt = tc == null ? -1 : t - tc, p = c01(dt / .4); if (p > 0) nW++; const key = p.toFixed(3) + h.toFixed(3); if (key !== l.last) { l.last = key; const at = l.geo.attributes.color, uv = l.geo.attributes.uv; for (let k = 0; k < at.count; k++) { const w = c01((p * 1.35 - uv.getX(k)) / .35); tmp.copy(baseC).lerp(tgt, w); at.setXYZ(k, tmp.r, tmp.g, tmp.b); } at.needsUpdate = true; }
         const fl = dt >= 0 && dt < 2 ? Math.exp(-dt / .28) : 0; l.m.emissiveIntensity = .75 * fl; for (let j = 0; j < 2; j++) { const s = S[i * 2 + j], u = (dt - j * .06) / .7; s.visible = u > 0 && u < 1; if (s.visible) { s.position.copy(j ? l.mid : l.tip); s.position.y += .16 + .55 * u; s.position.z += .12 + .2 * u; s.position.x += (j ? .16 : -.12) * u; s.rotation.z = u * 1.4 + i; s.scale.setScalar(.15 * Math.sin(Math.PI * Math.min(1, u * 1.25 + .1))); } } });
-      capM.color.copy(baseC).lerp(tgt, Math.max(0, (nW / N) * 1.0 - .0) ** 1.4 * .9); if (keepM) { const q = an.find(a => a.n === 'glow'); keepM.emissiveIntensity = q && t >= q.t0 ? .35 * io(c01((t - q.t0) / (q.dur || .6))) : 0; }
+      capM.color.copy(baseC).lerp(tgt, Math.max(0, (nW / N) * 1.0 - .0) ** 1.4 * .9); if (keepM) { const q = an.find(a => a.n === 'glow'); keepM.emissiveIntensity = q && t >= q.t0 ? .07 * io(c01((t - q.t0) / (q.dur || .6))) : 0; }
     } };
   },
   strand86(o = {}) {
