@@ -1,0 +1,4033 @@
+{
+ "title": "Have You Eaten?",
+ "logline": "Chest batteries charge only near loved ones; dadi was secretly giving me hers on every call.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 82,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "dadi": {
+   "preset": "dadi",
+   "shoes": "#d9c9a0"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#1f8a5a",
+   "pants": "#1f8a5a",
+   "odhni": "#ffd21f"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": null
+  },
+  "uncle": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#2b7bf0",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#3a2a1a"
+  },
+  "sharma": {
+   "preset": "grandpa",
+   "skin": "#c99266",
+   "shirt": "#4a7fd6",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "pants": "#e8e4d8"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "aunty",
+     "v": 60,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#3",
+       "v": 100,
+       "dur": 1.2
+      }
+     ]
+    },
+    {
+     "type": "batt82",
+     "follow": "uncle",
+     "v": 55,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#3",
+       "v": 100,
+       "dur": 1.2
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "aunty": {
+     "at": [
+      -2.2,
+      0,
+      1.0
+     ],
+     "face": 10,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "love",
+       "at": "#3"
+      },
+      {
+       "do": "turn",
+       "at": "#3",
+       "to": 30
+      }
+     ]
+    },
+    "uncle": {
+     "at": [
+      2.2,
+      0,
+      1.0
+     ],
+     "face": -10,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "love",
+       "at": "#3"
+      },
+      {
+       "do": "turn",
+       "at": "#3",
+       "to": -30
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.18,
+       18.1
+      ],
+      "look": [
+       0,
+       4.779999999999999,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.952,
+       16.2
+      ],
+      "look": [
+       0,
+       4.552,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "popup",
+     "at": "#2",
+     "gain": 0.4
+    },
+    {
+     "sfx": "charge",
+     "at": "#3",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "In this town,",
+    "everyone is born with",
+    "a *battery* in their chest…",
+    "and it only *charges*",
+    "near people who love you."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 10,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -1.5
+     ],
+     "face": 0,
+     "size": 0.64,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "walk",
+       "at": 0,
+       "dur": 1.6,
+       "to": [
+        0,
+        0,
+        1.2
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.1399999999999997,
+       11.1
+      ],
+      "look": [
+       0,
+       2.74,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.032,
+       10.2
+      ],
+      "look": [
+       0,
+       2.632,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "I'd come home from school",
+    "on *ten percent…*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 10,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#1",
+       "v": 100,
+       "dur": 0.7
+      }
+     ]
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 100,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.5,
+      0,
+      1.2
+     ],
+     "face": 62,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -0.72,
+         -0.12,
+         0
+        ],
+        "aR": [
+         -0.72,
+         0.12,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      1.15,
+      0,
+      1.9
+     ],
+     "face": -14,
+     "size": 0.64,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "love",
+       "at": "#1"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.1,
+       3.61,
+       14.8
+      ],
+      "look": [
+       -0.1,
+       3.21,
+       1.7999999999999998
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.1,
+       3.4419999999999997,
+       13.399999999999999
+      ],
+      "look": [
+       -0.1,
+       3.042,
+       1.7999999999999998
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "charge",
+     "at": "#1",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Grandma would *hug* me,",
+    "and boom. *One hundred.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "batt82",
+     "follow": "sharma",
+     "v": 3,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#1",
+       "v": 0,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "do": [
+      {
+       "expr": "sleepshut",
+       "at": "#1+.4"
+      },
+      {
+       "do": "sleepstand",
+       "at": "#1+.5",
+       "dur": 8,
+       "hold": true
+      }
+     ],
+     "base": "sit",
+     "seat": 1.4
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.279999999999999,
+       12.1
+      ],
+      "look": [
+       0,
+       3.88,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.028,
+       10.0
+      ],
+      "look": [
+       0,
+       3.628,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "powerdown",
+     "at": "#1",
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "And if your battery",
+    "ever hits *zero…*",
+    "you *don't wake up.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "photo82",
+     "at": [
+      0,
+      2.75,
+      -0.1
+     ],
+     "s": 1.15
+    },
+    {
+     "type": "diya",
+     "at": [
+      -1.7,
+      0,
+      0.8
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      1.7,
+      0,
+      0.8
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.0,
+       10.8
+      ],
+      "look": [
+       0,
+       2.4,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       3.4,
+       8.4
+      ],
+      "look": [
+       0,
+       2.4,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "bell_soft",
+     "at": 0,
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Old Mister Sharma",
+    "hit *zero.*",
+    "He had *three sons…*",
+    "all living *abroad.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 96,
+     "anim": []
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 92,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      2.2,
+      0,
+      -0.6
+     ],
+     "face": 40,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0,
+       "dur": 0.8
+      },
+      {
+       "do": "walk",
+       "at": 0.8,
+       "dur": 1.4,
+       "to": [
+        7.5,
+        0,
+        -0.6
+       ]
+      }
+     ]
+    },
+    "dadi": {
+     "at": [
+      -1.8,
+      0,
+      3.4
+     ],
+     "face": 15,
+     "expr": "happy"
+    },
+    "me": {
+     "at": [
+      1.5,
+      0,
+      3.6
+     ],
+     "face": -15,
+     "size": 0.64,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "jump",
+       "at": "#2",
+       "dur": 0.5
+      },
+      {
+       "do": "wave",
+       "at": 0.1,
+       "dur": 1
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.284,
+       17.2
+      ],
+      "look": [
+       0,
+       3.8839999999999995,
+       4.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.116,
+       15.8
+      ],
+      "look": [
+       0,
+       3.7159999999999997,
+       4.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Mom and Dad",
+    "worked all day,",
+    "so *Grandma raised me.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 97,
+     "anim": []
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 95,
+     "anim": []
+    },
+    {
+     "type": "thali82",
+     "at": [
+      0.35,
+      2.75,
+      4.4
+     ],
+     "tilt": [
+      28,
+      0,
+      0
+     ],
+     "s": 0.62
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.9,
+      0,
+      3
+     ],
+     "face": 48,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -0.85,
+         -0.2,
+         0
+        ],
+        "aR": [
+         -0.85,
+         0.2,
+         0
+        ]
+       }
+      },
+      {
+       "do": "talk",
+       "at": "#3",
+       "dur": 1.0
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.0,
+      0,
+      3.4
+     ],
+     "face": -35,
+     "size": 0.64,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "nod",
+       "at": "#3+.7",
+       "dur": 0.7
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.86,
+       16.8
+      ],
+      "look": [
+       0,
+       3.46,
+       3.8000000000000003
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.7159999999999997,
+       15.600000000000001
+      ],
+      "look": [
+       0,
+       3.316,
+       3.8000000000000003
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "HAVE YOU EATEN?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "#3",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "And every single day,",
+    "she asked me",
+    "*one question…*",
+    "*Have you eaten?*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 100,
+     "anim": []
+    },
+    {
+     "type": "suitcasebb",
+     "at": [
+      2.4,
+      0,
+      1.6
+     ],
+     "s": 0.8
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -0.4,
+      0,
+      1.4
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0,
+       "dur": 0.9
+      },
+      {
+       "expr": "sad2",
+       "at": "#1"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.784,
+       15.2
+      ],
+      "look": [
+       0.4,
+       4.3839999999999995,
+       2.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.64,
+       14.0
+      ],
+      "look": [
+       0.4,
+       4.24,
+       2.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "NEW JOB",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "#0",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Then I got a *job.*",
+    "*Far* from home."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 100,
+     "anim": []
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 100,
+     "anim": []
+    },
+    {
+     "type": "achar82",
+     "fill": 1,
+     "s": 0.85,
+     "at": [
+      -0.05,
+      2.75,
+      3.0
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -2.3,
+      0,
+      1.6
+     ],
+     "face": 52,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -0.95,
+         -0.15,
+         0
+        ],
+        "aR": [
+         -0.95,
+         0.15,
+         0
+        ]
+       }
+      },
+      {
+       "do": "talk",
+       "at": "#0",
+       "dur": 1.6
+      },
+      {
+       "expr": "tearsmile2",
+       "at": "#3"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.3,
+      0,
+      1.6
+     ],
+     "face": -40,
+     "expr": "smile",
+     "do": [
+      {
+       "expr": "sad2",
+       "at": "#0"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.976,
+       17.0
+      ],
+      "look": [
+       0,
+       4.576,
+       2.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.3,
+       4.712,
+       14.8
+      ],
+      "look": [
+       -0.3,
+       4.311999999999999,
+       2.2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "The day I left, Grandma",
+    "gave me a jar of her *pickle…*",
+    "and said, *go.*",
+    "*I have plenty of battery.*"
+   ]
+  },
+  {
+   "set": "office",
+   "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 100,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#2",
+       "v": 34,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      5.2
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "sad2",
+       "at": "#2"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4479999999999995,
+       16.2
+      ],
+      "look": [
+       0,
+       4.048,
+       5.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.279999999999999,
+       14.8
+      ],
+      "look": [
+       0,
+       3.88,
+       5.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "powerdown",
+     "at": "#2",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "In the *new city,*",
+    "my battery",
+    "*dropped* every day."
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 34,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#3",
+       "v": 60,
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "stream82",
+     "from": null,
+     "to": "me",
+     "anim": [
+      {
+       "do": "flow",
+       "at": "#3",
+       "dur": 0.8
+      }
+     ],
+     "fromAt": [
+      1.7,
+      6.4,
+      2.6
+     ],
+     "n": 12
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      1.5
+     ],
+     "face": 0,
+     "expr": "sleepy",
+     "hold": {
+      "type": "phone",
+      "color": "#4a8cff"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "happy",
+       "at": "#1"
+      },
+      {
+       "do": "nod",
+       "at": "#2",
+       "dur": 0.8
+      },
+      {
+       "expr": "love",
+       "at": "#3"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4719999999999995,
+       12.7
+      ],
+      "look": [
+       0,
+       4.072,
+       2.1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.303999999999999,
+       11.299999999999999
+      ],
+      "look": [
+       0,
+       3.904,
+       2.1
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ring",
+     "at": 0.1,
+     "gain": 0.45
+    },
+    {
+     "sfx": "charge",
+     "at": "#3",
+     "gain": 0.5
+    },
+    {
+     "title": {
+      "text": "HAVE YOU EATEN?",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "#2",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "But every night,",
+    "*Grandma called…*",
+    "*Have you eaten?*",
+    "And my battery *went up.*"
+   ]
+  },
+  {
+   "set": "office",
+   "mood": "vivid",
+   "setOpts": {
+    "closed": true
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 52,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      5.2
+     ],
+     "face": 0,
+     "expr": "nervous2",
+     "hold": {
+      "type": "phone",
+      "color": "#4a8cff"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "headshake",
+       "at": "#1",
+       "dur": 0.8
+      },
+      {
+       "do": "talk",
+       "at": "#1",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4239999999999995,
+       16.0
+      ],
+      "look": [
+       0,
+       4.024,
+       5.8
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.256,
+       14.600000000000001
+      ],
+      "look": [
+       0,
+       3.856,
+       5.8
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ring",
+     "at": 0,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "Then *work* got busy.",
+    "I'd say, Grandma,",
+    "I'll call you *later.*"
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "calls82",
+     "at": [
+      0,
+      5.2,
+      0
+     ],
+     "count": "1 missed call",
+     "name": "Grandma"
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       10
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       10
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ping",
+     "at": 0,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*One day…*"
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "calls82",
+     "at": [
+      0,
+      5.2,
+      0
+     ],
+     "count": "7 missed calls",
+     "name": "Grandma"
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       9.6
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       9.6
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ping",
+     "at": 0,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "*one week…*"
+   ]
+  },
+  {
+   "set": "chhat",
+   "mood": "glownight",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "calls82",
+     "at": [
+      0,
+      5.2,
+      0
+     ],
+     "count": "93 missed calls",
+     "name": "Grandma"
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       9.2
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       8.8
+      ],
+      "look": [
+       0,
+       4.6,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ping",
+     "at": 0,
+     "gain": 0.4
+    }
+   ],
+   "lines": [
+    "then *three months.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 74,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "softsmile",
+     "base": "sit",
+     "seat": 1.4,
+     "do": [
+      {
+       "do": "look",
+       "at": "#2",
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.4,
+       4.58,
+       13.4
+      ],
+      "look": [
+       1.4,
+       4.18,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.292,
+       11.0
+      ],
+      "look": [
+       0,
+       3.892,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Every evening, Grandma",
+    "sat by the *door,*",
+    "watching the *road* for me."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 60,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "softsmile",
+     "base": "sit",
+     "seat": 1.4
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.172,
+       10.0
+      ],
+      "look": [
+       0,
+       3.7720000000000002,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.1,
+       9.4
+      ],
+      "look": [
+       0,
+       3.7,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ping",
+     "at": 0,
+     "gain": 0.25
+    }
+   ],
+   "lines": [
+    "*Sixty…*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "sunset",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 40,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "blank",
+     "base": "sit",
+     "seat": 1.4
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.172,
+       10.0
+      ],
+      "look": [
+       0,
+       3.7720000000000002,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.1,
+       9.4
+      ],
+      "look": [
+       0,
+       3.7,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*Forty…*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 15,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "base": "sit",
+     "seat": 1.4
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.172,
+       10.0
+      ],
+      "look": [
+       0,
+       3.7720000000000002,
+       -0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.1,
+       9.4
+      ],
+      "look": [
+       0,
+       3.7,
+       -0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "heartbeat",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "*Fifteen.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      -1.9,
+      0,
+      0
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 15,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.9,
+      0,
+      0
+     ],
+     "face": 12,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": "#3",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.15,
+         -0.95,
+         0
+        ],
+        "aR": [
+         -1.15,
+         0.95,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "tearsmile2",
+       "at": "#4"
+      }
+     ],
+     "base": "sit",
+     "seat": 1.4
+    },
+    "mummy": {
+     "at": [
+      2.6,
+      0,
+      -0.8
+     ],
+     "face": -40,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.2
+      },
+      {
+       "expr": "cry2",
+       "at": "#5"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       4.699999999999999,
+       15.6
+      ],
+      "look": [
+       0.2,
+       4.3,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.5,
+       4.388,
+       13.0
+      ],
+      "look": [
+       -0.5,
+       3.988,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Mom said,",
+    "should I *call* him?",
+    "Grandma used her hands",
+    "to *hide* her battery…",
+    "and said, *don't tell him.*",
+    "*He must be busy.*"
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "night": true,
+    "wall": "#9fb6d8",
+    "blanket": "#3f6fb5"
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 12,
+     "anim": []
+    },
+    {
+     "type": "achar82",
+     "fill": 0,
+     "s": 0.8,
+     "at": [
+      2.75,
+      4.35,
+      3.2
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.9,
+      0,
+      1.0
+     ],
+     "face": 12,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.35,
+         0.35,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       4.4719999999999995,
+       12.2
+      ],
+      "look": [
+       1.5,
+       4.072,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.5,
+       4.351999999999999,
+       11.2
+      ],
+      "look": [
+       1.5,
+       3.952,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "fireworks",
+     "at": 0,
+     "gain": 0.25
+    }
+   ],
+   "lines": [
+    "On *Diwali* night,",
+    "I finished the *last*",
+    "of her pickle."
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "night": true,
+    "wall": "#9fb6d8",
+    "blanket": "#3f6fb5"
+   },
+   "props": [
+    {
+     "type": "achar82",
+     "fill": 0,
+     "s": 1.7,
+     "note": true,
+     "at": [
+      1.2,
+      4.9,
+      1.6
+     ],
+     "tilt": [
+      -62,
+      14,
+      8
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       4.4,
+       9.8
+      ],
+      "look": [
+       1.2,
+       4.3,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.2,
+       4.3,
+       8.4
+      ],
+      "look": [
+       1.2,
+       4.2,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "paper",
+     "at": "#1",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "And *under* the jar,",
+    "there was a *note.*"
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "night": true,
+    "wall": "#9fb6d8",
+    "blanket": "#3f6fb5"
+   },
+   "props": [
+    {
+     "type": "note82",
+     "at": [
+      1.2,
+      5.3,
+      1.5
+     ],
+     "scale": 0.86,
+     "lines": [
+      "When this",
+      "runs out,",
+      "come home.",
+      "I'll make more.",
+      "— Grandma"
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       4.3,
+       12.6
+      ],
+      "look": [
+       1.2,
+       4.2,
+       1.5
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       1.2,
+       4.3,
+       11.8
+      ],
+      "look": [
+       1.2,
+       4.2,
+       1.5
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*When this runs out…*",
+    "*come home.*",
+    "I'll make you more."
+   ]
+  },
+  {
+   "set": "kamra",
+   "mood": "vivid",
+   "setOpts": {
+    "night": true,
+    "wall": "#9fb6d8",
+    "blanket": "#3f6fb5"
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 11,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      1.2,
+      0,
+      1.0
+     ],
+     "face": 0,
+     "expr": "nervous2",
+     "hold": {
+      "type": "phone",
+      "color": "#4a8cff"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "expr": "scared2",
+       "at": "#2"
+      },
+      {
+       "do": "tremble",
+       "at": "#2",
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       4.3999999999999995,
+       11.6
+      ],
+      "look": [
+       1.2,
+       4.0,
+       1.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.2,
+       4.183999999999999,
+       9.799999999999999
+      ],
+      "look": [
+       1.2,
+       3.784,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "ringback",
+     "at": 0,
+     "gain": 0.55
+    }
+   ],
+   "lines": [
+    "I called her.",
+    "For the *first time…*",
+    "she *didn't pick up.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ],
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 11,
+     "anim": []
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.5,
+      0,
+      -3
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.5,
+      0,
+      0
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.5,
+      0,
+      3
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.5,
+      0,
+      6
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.5,
+      0,
+      -3
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.5,
+      0,
+      0
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.5,
+      0,
+      3
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.5,
+      0,
+      6
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -5.5
+     ],
+     "face": 0,
+     "expr": "scared2",
+     "do": [
+      {
+       "do": "run",
+       "at": 0,
+       "dur": 1.4,
+       "to": [
+        0,
+        0,
+        4.5
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.6,
+       15.5
+      ],
+      "look": [
+       0,
+       3.0,
+       0
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       3.8,
+       14.5
+      ],
+      "look": [
+       0,
+       3.2,
+       3
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "running_feet",
+     "at": 0,
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "I *ran.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ],
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      -1.2
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.3,
+      0,
+      -2.4
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.3,
+      0,
+      0
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.3,
+      0,
+      2.4
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.3,
+      0,
+      4.8
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.3,
+      0,
+      -2.4
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.3,
+      0,
+      0
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.3,
+      0,
+      2.4
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.3,
+      0,
+      4.8
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -1.0,
+      0,
+      -2.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      1.0,
+      0,
+      -2.6
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.4,
+       18.5
+      ],
+      "look": [
+       0,
+       2.6,
+       -1.2
+      ],
+      "fov": 52
+     },
+     "to": {
+      "pos": [
+       0,
+       3.6,
+       10.0
+      ],
+      "look": [
+       0,
+       1.9,
+       -1.2
+      ],
+      "fov": 52
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "fireworks",
+     "at": 0,
+     "gain": 0.25
+    }
+   ],
+   "lines": [
+    "The whole town",
+    "was glowing with *lamps…*",
+    "but *her chair* was empty."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 2,
+     "anim": [],
+     "spin": -90,
+     "lean": 48,
+     "lift": 0.35
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.4,
+      0,
+      4.4
+     ],
+     "face": 90,
+     "base": "lie",
+     "bed": 1.55,
+     "expr": "sleepshut"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       8.0,
+       16.6
+      ],
+      "look": [
+       0.3,
+       1.0,
+       4.2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       7.2,
+       14.4
+      ],
+      "look": [
+       0,
+       1.1,
+       4.3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "heartbeat",
+     "at": "#1",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Grandma was in *bed.*",
+    "*Two percent.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 2,
+     "anim": [
+      {
+       "do": "pulse",
+       "at": "#3",
+       "dur": 0.8
+      }
+     ],
+     "spin": -90,
+     "lean": 48,
+     "lift": 0.35
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 9,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      2.4,
+      0,
+      4.4
+     ],
+     "face": 90,
+     "base": "lie",
+     "bed": 1.55,
+     "expr": "sleepshut"
+    },
+    "me": {
+     "at": [
+      0.2,
+      0,
+      1.4
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": "#0",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -0.8,
+         -0.15,
+         0
+        ],
+        "aR": [
+         -0.8,
+         0.15,
+         0
+        ]
+       }
+      },
+      {
+       "do": "talk",
+       "at": "#1",
+       "dur": 1.2
+      },
+      {
+       "expr": "cry2",
+       "at": "#3"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       6.8,
+       17.0
+      ],
+      "look": [
+       0.2,
+       2.2,
+       3.4
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       6.4,
+       15.2
+      ],
+      "look": [
+       0.2,
+       2.4,
+       3.4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "heartbeat",
+     "at": "#3",
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "I held her *hand.*",
+    "Grandma, *I'm here…*",
+    "but her battery",
+    "*didn't move.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 9,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.3,
+      0,
+      3
+     ],
+     "face": 35,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.4
+      },
+      {
+       "expr": "cry2",
+       "at": "#2"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.3,
+      0,
+      3
+     ],
+     "face": -35,
+     "expr": "sad2",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "#2"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.928,
+       18.0
+      ],
+      "look": [
+       0,
+       4.528,
+       3.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.76,
+       16.6
+      ],
+      "look": [
+       0,
+       4.359999999999999,
+       3.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "That's when Mom told me…",
+    "a *phone call*",
+    "*can't* charge",
+    "a battery, sweetheart."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 74,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0,
+       "v": 41,
+       "dur": 2.3
+      }
+     ]
+    },
+    {
+     "type": "stream82",
+     "from": "dadi",
+     "to": null,
+     "anim": [
+      {
+       "do": "flow",
+       "at": 0,
+       "dur": 2.6
+      }
+     ],
+     "toAt": [
+      2.6,
+      9.0,
+      1.5
+     ],
+     "n": 16,
+     "arc": 0.3
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "face": 0,
+     "expr": "softsmile",
+     "hold": {
+      "type": "phone",
+      "color": "#4a8cff"
+     },
+     "do": [
+      {
+       "do": "hold",
+       "at": 0,
+       "dur": 60
+      },
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.6
+      },
+      {
+       "expr": "tearsmile2",
+       "at": "#2"
+      }
+     ],
+     "base": "sit",
+     "seat": 1.4
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.196,
+       11.4
+      ],
+      "look": [
+       0,
+       3.7960000000000003,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.004,
+       9.799999999999999
+      ],
+      "look": [
+       0,
+       3.604,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "powerdown",
+     "at": "#1",
+     "gain": 0.35
+    },
+    {
+     "sfx": "sob",
+     "at": "#2",
+     "gain": 0.35
+    }
+   ],
+   "lines": [
+    "Every night…",
+    "she was giving you",
+    "*hers.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 2,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#2",
+       "v": 9,
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 9,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#2",
+       "v": 1,
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "type": "stream82",
+     "from": "me",
+     "to": "dadi",
+     "anim": [
+      {
+       "do": "flow",
+       "at": "#2",
+       "dur": 1.5
+      }
+     ],
+     "n": 14,
+     "arc": 1.5
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.65,
+      0,
+      5.4
+     ],
+     "face": 22,
+     "base": "sit",
+     "seat": 1.55,
+     "expr": "sleepshut",
+     "do": [
+      {
+       "do": "sleepstand",
+       "at": 0,
+       "dur": 60,
+       "hold": true
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      1.65,
+      0,
+      5.4
+     ],
+     "face": -32,
+     "base": "sit",
+     "seat": 1.55,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "hug",
+       "at": "#1",
+       "dur": 60,
+       "hold": true
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4879999999999995,
+       18.4
+      ],
+      "look": [
+       0,
+       4.088,
+       6.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.343999999999999,
+       17.2
+      ],
+      "look": [
+       0,
+       3.944,
+       6.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "charge",
+     "at": "#2",
+     "gain": 0.5
+    },
+    {
+     "sfx": "powerdown",
+     "at": "#2",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "I put my arms",
+    "*around* her…",
+    "and gave her *everything*",
+    "I had *left.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 9,
+     "anim": []
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 1,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.65,
+      0,
+      5.4
+     ],
+     "face": 22,
+     "base": "sit",
+     "seat": 1.55,
+     "expr": "sleepshut",
+     "do": [
+      {
+       "do": "sleepstand",
+       "at": 0,
+       "dur": 60,
+       "hold": true
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      1.65,
+      0,
+      5.4
+     ],
+     "face": -32,
+     "base": "sit",
+     "seat": 1.55,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "talk",
+       "at": "#3",
+       "dur": 1.1
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.368,
+       17.4
+      ],
+      "look": [
+       0,
+       3.968,
+       6.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.224,
+       16.2
+      ],
+      "look": [
+       0.3,
+       3.824,
+       6.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "sob",
+     "at": 0,
+     "gain": 0.5
+    }
+   ],
+   "lines": [
+    "And through my tears,",
+    "I asked her",
+    "*one question…*",
+    "*Grandma,*",
+    "*have you eaten?*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 9,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#0",
+       "v": 24,
+       "dur": 1.0
+      },
+      {
+       "do": "set",
+       "at": "#2",
+       "v": 58,
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 1,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#2",
+       "v": 40,
+       "dur": 1.2
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.65,
+      0,
+      5.4
+     ],
+     "face": 22,
+     "base": "sit",
+     "seat": 1.55,
+     "expr": "sleepshut",
+     "do": [
+      {
+       "do": "sleepstand",
+       "at": 0,
+       "dur": 0.7
+      },
+      {
+       "expr": "blank",
+       "at": "#0"
+      },
+      {
+       "expr": "softsmile",
+       "at": "#0+.7"
+      },
+      {
+       "expr": "tearsmile2",
+       "at": "#1"
+      },
+      {
+       "do": "talk",
+       "at": "#2",
+       "dur": 1.3
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      1.65,
+      0,
+      5.4
+     ],
+     "face": -32,
+     "base": "sit",
+     "seat": 1.55,
+     "expr": "cry2",
+     "do": [
+      {
+       "expr": "surprised",
+       "at": "#0+.2"
+      },
+      {
+       "expr": "tearsmile2",
+       "at": "#2"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.3,
+       4.224,
+       16.2
+      ],
+      "look": [
+       -0.3,
+       3.824,
+       6.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.368,
+       17.4
+      ],
+      "look": [
+       0,
+       3.968,
+       6.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "bell_soft",
+     "at": "#0",
+     "gain": 0.5
+    },
+    {
+     "sfx": "charge",
+     "at": "#2",
+     "gain": 0.45
+    }
+   ],
+   "lines": [
+    "Her *eyes* opened.",
+    "And she said…",
+    "*Without you?*",
+    "*How could I?*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "nightWin": true
+   },
+   "props": [
+    {
+     "type": "bed",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "yaw": 90
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 58,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#2",
+       "v": 100,
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 40,
+     "anim": [
+      {
+       "do": "set",
+       "at": "#2",
+       "v": 100,
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "type": "thali82",
+     "at": [
+      0,
+      1.9,
+      7.6
+     ],
+     "tilt": [
+      25,
+      0,
+      0
+     ],
+     "s": 0.72
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.4,
+      0,
+      8.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.4,
+      0,
+      8.6
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.75,
+      0,
+      5.4
+     ],
+     "face": 15,
+     "base": "sit",
+     "seat": 1.55,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "love",
+       "at": "#3"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      1.75,
+      0,
+      5.4
+     ],
+     "face": -15,
+     "base": "sit",
+     "seat": 1.55,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "eat",
+       "at": 0,
+       "dur": 2.0
+      },
+      {
+       "expr": "love",
+       "at": "#3"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.412,
+       18.6
+      ],
+      "look": [
+       0,
+       4.0120000000000005,
+       6.0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.292,
+       17.6
+      ],
+      "look": [
+       0,
+       3.892,
+       6.0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "sfx": "charge",
+     "at": "#2",
+     "gain": 0.55
+    },
+    {
+     "sfx": "fireworks",
+     "at": "#3",
+     "gain": 0.3
+    }
+   ],
+   "lines": [
+    "That night,",
+    "we ate *together.*",
+    "And both our batteries…",
+    "hit *one hundred.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ],
+    "bunting": true
+   },
+   "props": [
+    {
+     "type": "chair",
+     "at": [
+      -1.65,
+      0,
+      0
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "chair",
+     "at": [
+      1.65,
+      0,
+      0
+     ],
+     "color": "#a0623a"
+    },
+    {
+     "type": "batt82",
+     "follow": "dadi",
+     "v": 100,
+     "anim": []
+    },
+    {
+     "type": "batt82",
+     "follow": "me",
+     "v": 100,
+     "anim": []
+    },
+    {
+     "type": "diya",
+     "at": [
+      -2.4,
+      0,
+      3.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -0.8,
+      0,
+      3.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      0.8,
+      0,
+      3.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      2.4,
+      0,
+      3.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -3.4,
+      0,
+      -2
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      -3.4,
+      0,
+      0
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      3.4,
+      0,
+      -2
+     ],
+     "scale": 1.5
+    },
+    {
+     "type": "diya",
+     "at": [
+      3.4,
+      0,
+      0
+     ],
+     "scale": 1.5
+    }
+   ],
+   "cast": {
+    "dadi": {
+     "at": [
+      -1.65,
+      0,
+      0
+     ],
+     "face": 8,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "talk",
+       "at": "#2",
+       "dur": 1
+      }
+     ],
+     "base": "sit",
+     "seat": 1.4
+    },
+    "me": {
+     "at": [
+      1.65,
+      0,
+      0
+     ],
+     "face": -8,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "point",
+       "at": "#1",
+       "dur": 0.9
+      }
+     ],
+     "base": "sit",
+     "seat": 1.4
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.532,
+       14.2
+      ],
+      "look": [
+       0,
+       4.132,
+       0.6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.22,
+       11.6
+      ],
+      "look": [
+       0,
+       3.82,
+       0.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "So…",
+    "who will *you* call tonight?",
+    "*Have you eaten?*"
+   ]
+  }
+ ]
+}
