@@ -1,0 +1,516 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 95.903,
+ "lines": [
+  {
+   "text": "In this town,",
+   "start": 0.0,
+   "end": 0.701
+  },
+  {
+   "text": "everyone is born with",
+   "start": 0.701,
+   "end": 1.845
+  },
+  {
+   "text": "a *battery* in their chest…",
+   "start": 1.845,
+   "end": 2.906
+  },
+  {
+   "text": "and it only *charges*",
+   "start": 2.906,
+   "end": 3.937
+  },
+  {
+   "text": "near people who love you.",
+   "start": 3.937,
+   "end": 4.823
+  },
+  {
+   "text": "I'd come home from school",
+   "start": 4.823,
+   "end": 5.347
+  },
+  {
+   "text": "on *ten percent…*",
+   "start": 5.347,
+   "end": 6.51
+  },
+  {
+   "text": "Grandma would *hug* me,",
+   "start": 6.51,
+   "end": 7.634
+  },
+  {
+   "text": "and boom. *One hundred.*",
+   "start": 7.634,
+   "end": 8.664
+  },
+  {
+   "text": "And if your battery",
+   "start": 8.664,
+   "end": 9.456
+  },
+  {
+   "text": "ever hits *zero…*",
+   "start": 9.456,
+   "end": 10.214
+  },
+  {
+   "text": "you *don't wake up.*",
+   "start": 10.214,
+   "end": 11.407
+  },
+  {
+   "text": "Old Mister Sharma",
+   "start": 11.407,
+   "end": 12.383
+  },
+  {
+   "text": "hit *zero.*",
+   "start": 12.383,
+   "end": 12.899
+  },
+  {
+   "text": "He had *three sons…*",
+   "start": 12.899,
+   "end": 13.99
+  },
+  {
+   "text": "all living *abroad.*",
+   "start": 13.99,
+   "end": 14.939
+  },
+  {
+   "text": "Mom and Dad",
+   "start": 14.939,
+   "end": 15.566
+  },
+  {
+   "text": "worked all day,",
+   "start": 15.566,
+   "end": 16.422
+  },
+  {
+   "text": "so *Grandma raised me.*",
+   "start": 16.422,
+   "end": 17.732
+  },
+  {
+   "text": "And every single day,",
+   "start": 17.732,
+   "end": 18.344
+  },
+  {
+   "text": "she asked me",
+   "start": 18.344,
+   "end": 18.865
+  },
+  {
+   "text": "*one question…*",
+   "start": 18.865,
+   "end": 19.429
+  },
+  {
+   "text": "*Have you eaten?*",
+   "start": 19.429,
+   "end": 20.649
+  },
+  {
+   "text": "Then I got a *job.*",
+   "start": 20.649,
+   "end": 21.723
+  },
+  {
+   "text": "*Far* from home.",
+   "start": 21.723,
+   "end": 22.792
+  },
+  {
+   "text": "The day I left, Grandma",
+   "start": 22.792,
+   "end": 24.076
+  },
+  {
+   "text": "gave me a jar of her *pickle…*",
+   "start": 24.076,
+   "end": 25.152
+  },
+  {
+   "text": "and said, *go.*",
+   "start": 25.152,
+   "end": 26.311
+  },
+  {
+   "text": "*I have plenty of battery.*",
+   "start": 26.311,
+   "end": 28.042
+  },
+  {
+   "text": "In the *new city,*",
+   "start": 28.042,
+   "end": 28.875
+  },
+  {
+   "text": "my battery",
+   "start": 28.875,
+   "end": 29.46
+  },
+  {
+   "text": "*dropped* every day.",
+   "start": 29.46,
+   "end": 30.513
+  },
+  {
+   "text": "But every night,",
+   "start": 30.513,
+   "end": 31.361
+  },
+  {
+   "text": "*Grandma called…*",
+   "start": 31.361,
+   "end": 32.156
+  },
+  {
+   "text": "*Have you eaten?*",
+   "start": 32.156,
+   "end": 33.378
+  },
+  {
+   "text": "And my battery *went up.*",
+   "start": 33.378,
+   "end": 35.019
+  },
+  {
+   "text": "Then *work* got busy.",
+   "start": 35.019,
+   "end": 35.888
+  },
+  {
+   "text": "I'd say, Grandma,",
+   "start": 35.888,
+   "end": 36.816
+  },
+  {
+   "text": "I'll call you *later.*",
+   "start": 36.816,
+   "end": 37.99
+  },
+  {
+   "text": "*One day…*",
+   "start": 37.99,
+   "end": 38.607
+  },
+  {
+   "text": "*one week…*",
+   "start": 38.607,
+   "end": 39.339
+  },
+  {
+   "text": "then *three months.*",
+   "start": 39.339,
+   "end": 40.215
+  },
+  {
+   "text": "Every evening, Grandma",
+   "start": 40.215,
+   "end": 40.936
+  },
+  {
+   "text": "sat by the *door,*",
+   "start": 40.936,
+   "end": 41.965
+  },
+  {
+   "text": "watching the *road* for me.",
+   "start": 41.965,
+   "end": 43.476
+  },
+  {
+   "text": "*Sixty…*",
+   "start": 43.476,
+   "end": 43.995
+  },
+  {
+   "text": "*Forty…*",
+   "start": 43.995,
+   "end": 44.727
+  },
+  {
+   "text": "*Fifteen.*",
+   "start": 44.727,
+   "end": 45.287
+  },
+  {
+   "text": "Mom said,",
+   "start": 45.287,
+   "end": 45.76
+  },
+  {
+   "text": "should I *call* him?",
+   "start": 45.76,
+   "end": 46.707
+  },
+  {
+   "text": "Grandma used her hands",
+   "start": 46.707,
+   "end": 47.558
+  },
+  {
+   "text": "to *hide* her battery…",
+   "start": 47.558,
+   "end": 48.387
+  },
+  {
+   "text": "and said, *don't tell him.*",
+   "start": 48.387,
+   "end": 50.251
+  },
+  {
+   "text": "*He must be busy.*",
+   "start": 50.251,
+   "end": 51.521
+  },
+  {
+   "text": "On *Diwali* night,",
+   "start": 51.521,
+   "end": 52.526
+  },
+  {
+   "text": "I finished the *last*",
+   "start": 52.526,
+   "end": 53.308
+  },
+  {
+   "text": "of her pickle.",
+   "start": 53.308,
+   "end": 53.885
+  },
+  {
+   "text": "And *under* the jar,",
+   "start": 53.885,
+   "end": 54.575
+  },
+  {
+   "text": "there was a *note.*",
+   "start": 54.575,
+   "end": 55.641
+  },
+  {
+   "text": "*When this runs out…*",
+   "start": 55.641,
+   "end": 57.084
+  },
+  {
+   "text": "*come home.*",
+   "start": 57.084,
+   "end": 58.162
+  },
+  {
+   "text": "I'll make you more.",
+   "start": 58.162,
+   "end": 59.485
+  },
+  {
+   "text": "I called her.",
+   "start": 59.485,
+   "end": 60.424
+  },
+  {
+   "text": "For the *first time…*",
+   "start": 60.424,
+   "end": 61.052
+  },
+  {
+   "text": "she *didn't pick up.*",
+   "start": 61.052,
+   "end": 62.367
+  },
+  {
+   "text": "I *ran.*",
+   "start": 62.367,
+   "end": 63.077
+  },
+  {
+   "text": "The whole town",
+   "start": 63.077,
+   "end": 63.927
+  },
+  {
+   "text": "was glowing with *lamps…*",
+   "start": 63.927,
+   "end": 64.775
+  },
+  {
+   "text": "but *her chair* was empty.",
+   "start": 64.775,
+   "end": 66.422
+  },
+  {
+   "text": "Grandma was in *bed.*",
+   "start": 66.422,
+   "end": 67.609
+  },
+  {
+   "text": "*Two percent.*",
+   "start": 67.609,
+   "end": 68.544
+  },
+  {
+   "text": "I held her *hand.*",
+   "start": 68.544,
+   "end": 69.688
+  },
+  {
+   "text": "Grandma, *I'm here…*",
+   "start": 69.688,
+   "end": 70.706
+  },
+  {
+   "text": "but her battery",
+   "start": 70.706,
+   "end": 71.386
+  },
+  {
+   "text": "*didn't move.*",
+   "start": 71.386,
+   "end": 71.93
+  },
+  {
+   "text": "That's when Mom told me…",
+   "start": 71.93,
+   "end": 73.005
+  },
+  {
+   "text": "a *phone call*",
+   "start": 73.005,
+   "end": 73.599
+  },
+  {
+   "text": "*can't* charge",
+   "start": 73.599,
+   "end": 74.06
+  },
+  {
+   "text": "a battery, sweetheart.",
+   "start": 74.06,
+   "end": 74.905
+  },
+  {
+   "text": "Every night…",
+   "start": 74.905,
+   "end": 75.768
+  },
+  {
+   "text": "she was giving you",
+   "start": 75.768,
+   "end": 76.347
+  },
+  {
+   "text": "*hers.*",
+   "start": 76.347,
+   "end": 77.451
+  },
+  {
+   "text": "I put my arms",
+   "start": 77.451,
+   "end": 78.033
+  },
+  {
+   "text": "*around* her…",
+   "start": 78.033,
+   "end": 78.737
+  },
+  {
+   "text": "and gave her *everything*",
+   "start": 78.737,
+   "end": 79.857
+  },
+  {
+   "text": "I had *left.*",
+   "start": 79.857,
+   "end": 80.786
+  },
+  {
+   "text": "And through my tears,",
+   "start": 80.786,
+   "end": 81.757
+  },
+  {
+   "text": "I asked her",
+   "start": 81.757,
+   "end": 82.191
+  },
+  {
+   "text": "*one question…*",
+   "start": 82.191,
+   "end": 82.703
+  },
+  {
+   "text": "*Grandma,*",
+   "start": 82.703,
+   "end": 83.14
+  },
+  {
+   "text": "*have you eaten?*",
+   "start": 83.14,
+   "end": 83.959
+  },
+  {
+   "text": "Her *eyes* opened.",
+   "start": 83.959,
+   "end": 85.095
+  },
+  {
+   "text": "And she said…",
+   "start": 85.095,
+   "end": 85.703
+  },
+  {
+   "text": "*Without you?*",
+   "start": 85.703,
+   "end": 86.625
+  },
+  {
+   "text": "*How could I?*",
+   "start": 86.625,
+   "end": 88.18
+  },
+  {
+   "text": "That night,",
+   "start": 88.18,
+   "end": 89.208
+  },
+  {
+   "text": "we ate *together.*",
+   "start": 89.208,
+   "end": 90.338
+  },
+  {
+   "text": "And both our batteries…",
+   "start": 90.338,
+   "end": 91.504
+  },
+  {
+   "text": "hit *one hundred.*",
+   "start": 91.504,
+   "end": 92.511
+  },
+  {
+   "text": "So…",
+   "start": 92.511,
+   "end": 93.12
+  },
+  {
+   "text": "who will *you* call tonight?",
+   "start": 93.12,
+   "end": 94.603
+  },
+  {
+   "text": "*Have you eaten?*",
+   "start": 94.603,
+   "end": 95.553
+  }
+ ]
+}
