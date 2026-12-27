@@ -10,19 +10,22 @@ const h3 = (x, y, z) => { let n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 4
 
 /* ---- the tile-grid material: every surface reads as small bevelled cubes ---- */
 export function gridMat(o = {}) {
-  const { patch, patchAmt = 0, jit = .13, tex, ...rest } = o;
+  const { patch, patchAmt = 0, jit = .13, tex, dis, ...rest } = o;
   const m = new THREE.MeshStandardMaterial({ roughness: .62, metalness: 0, ...rest });
-  const u = { uPatch: { value: new THREE.Color(patch || '#a5492c') }, uPA: { value: patchAmt }, uJ: { value: jit } };
+  const u = { uPatch: { value: new THREE.Color(patch || '#a5492c') }, uPA: { value: patchAmt }, uJ: { value: jit }, uDis: { value: 0 } }; m.userData.u = u; m.customProgramCacheKey = () => dis ? 'grid-d' : 'grid';
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      attribute vec3 cp; varying vec3 vCp; varying vec3 vNo; varying vec3 vTX; varying vec3 vTY; varying vec3 vTZ;`)
+      uniform float uDis; attribute vec3 cp; varying vec3 vCp; varying vec3 vNo; varying vec3 vTX; varying vec3 vTY; varying vec3 vTZ;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       vCp=cp; vNo=normal; mat3 nm=normalMatrix;
       #ifdef USE_INSTANCING
         mat3 im3=mat3(instanceMatrix); nm=nm*mat3(normalize(im3[0]+1e-9),normalize(im3[1]+1e-9),normalize(im3[2]+1e-9));
       #endif
-      vTX=nm[0]; vTY=nm[1]; vTZ=nm[2];`);
+      vTX=nm[0]; vTY=nm[1]; vTZ=nm[2];` + (dis ? `
+      #ifdef USE_INSTANCING
+      { vec3 ip=instanceMatrix[3].xyz; float h1=fract(sin(dot(floor(ip*20.+.5),vec3(12.9898,78.233,37.719)))*43758.5453), h2=fract(h1*91.7), h3=fract(h1*317.3); float k=clamp(uDis*1.7-.7*(h1*.6+.4*clamp(1.-ip.y*.5,0.,1.)),0.,1.); k=k*k; transformed*=1.-k*.96; transformed+=vec3((h2-.5)*3.4+sin(k*5.+h1*6.)*.5,1.1+h3*2.6,(h1-.5)*2.4)*k/.05; }
+      #endif` : ''));
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vCp; varying vec3 vNo; varying vec3 vTX; varying vec3 vTY; varying vec3 vTZ; uniform vec3 uPatch; uniform float uPA; uniform float uJ;
       float hh(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
