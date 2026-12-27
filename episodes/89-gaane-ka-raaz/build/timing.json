@@ -1,0 +1,36 @@
+{
+ "source": "preview",
+ "total": 12.3,
+ "lines": [
+  {
+   "text": "Par iski ek line…",
+   "start": 0.0,
+   "end": 2.0
+  },
+  {
+   "text": "*Teen bachche,* baarish mein",
+   "start": 2.0,
+   "end": 4.0
+  },
+  {
+   "text": "Nargis ne *chocolate* di",
+   "start": 4.0,
+   "end": 6.0
+  },
+  {
+   "text": "*Nishaniyan* reh gayin",
+   "start": 6.0,
+   "end": 8.0
+  },
+  {
+   "text": "Chalo… *ajnabi* ban jaate hain",
+   "start": 8.0,
+   "end": 10.0
+  },
+  {
+   "text": "Ek hi *chai* mein",
+   "start": 10.0,
+   "end": 12.0
+  }
+ ]
+}

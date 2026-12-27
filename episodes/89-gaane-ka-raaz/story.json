@@ -1,0 +1,631 @@
+{
+ "title": "Gaane ka raaz",
+ "logline": "preview",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 89,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25
+ },
+ "cast": {
+  "man": {
+   "preset": "boss",
+   "skin": "#d9a072",
+   "shirt": "#2c3040",
+   "pants": "#23262f",
+   "accent": "#7a1f2a",
+   "hair": "short",
+   "hairColor": "#15100c",
+   "mooch": "#15100c"
+  },
+  "lady": {
+   "preset": "aunty",
+   "skin": "#e0b083",
+   "shirt": "#f4f1ea",
+   "pants": "#f4f1ea",
+   "shirtDesign": "plain",
+   "accent": "#c9ccd6",
+   "ghagraBand": "#3a4a7a",
+   "odhni": "#ffffff",
+   "odhniAccent": "#3a4a7a"
+  },
+  "k1": {
+   "preset": "boy",
+   "skin": "#d9a072",
+   "shirt": "#ffcf1f",
+   "shirtDesign": "hoodie",
+   "sleeves": "long",
+   "pants": "#ffcf1f"
+  },
+  "k2": {
+   "preset": "girl",
+   "skin": "#d9a072",
+   "hairColor": "#1b120c",
+   "shirt": "#e8352e",
+   "shirtDesign": "hoodie",
+   "sleeves": "long",
+   "pants": "#e8352e"
+  },
+  "k3": {
+   "preset": "boy",
+   "skin": "#d9a072",
+   "shirt": "#2b9bf0",
+   "shirtDesign": "hoodie",
+   "sleeves": "long",
+   "pants": "#2b9bf0"
+  },
+  "laung": {
+   "preset": "sardar",
+   "skin": "#c98d5e",
+   "hatColor": "#6b2f16",
+   "shirt": "#8a4320",
+   "accent": "#5a2a12",
+   "pants": "#f1e6d2"
+  },
+  "laachi": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#6fbf4a",
+   "pants": "#5aa83a",
+   "accent": "#f4e58a",
+   "ghagraBand": "#f4e58a",
+   "odhni": "#c9ec8f",
+   "odhniAccent": "#3f8a2a"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "bunting": false,
+    "scale": 1.3,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199",
+    "colors": [
+     "#7a5ab8",
+     "#3f7fb8",
+     "#c77d5a",
+     "#4a6fb0",
+     "#8a5aa8"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "at": [
+      0,
+      0,
+      2
+     ],
+     "n": 1500,
+     "w": 34,
+     "h": 24,
+     "d": 26
+    },
+    {
+     "type": "umbrella",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#17171c",
+     "color2": "#2a2a33",
+     "r": 3.7,
+     "y": 7.3,
+     "x": 1.75,
+     "z": 0.3,
+     "follow": "man"
+    }
+   ],
+   "cast": {
+    "man": {
+     "at": [
+      -1.75,
+      0,
+      1
+     ],
+     "face": 22,
+     "expr": "love",
+     "size": 1
+    },
+    "lady": {
+     "at": [
+      1.75,
+      0,
+      1
+     ],
+     "face": -22,
+     "expr": "love",
+     "size": 0.95
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       16.5
+      ],
+      "look": [
+       0,
+       4.3,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.6,
+       16.5
+      ],
+      "look": [
+       0,
+       4.3,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Par iski ek line…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "bunting": false,
+    "scale": 1.3,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199",
+    "colors": [
+     "#7a5ab8",
+     "#3f7fb8",
+     "#c77d5a",
+     "#4a6fb0",
+     "#8a5aa8"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "at": [
+      0,
+      0,
+      2
+     ],
+     "n": 1500,
+     "w": 34,
+     "h": 24,
+     "d": 26
+    },
+    {
+     "type": "umbrella",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#17171c",
+     "color2": "#2a2a33",
+     "r": 3.7,
+     "y": 7.3,
+     "x": 1.75,
+     "z": 0.3,
+     "follow": "man"
+    }
+   ],
+   "cast": {
+    "k1": {
+     "at": [
+      -3.1,
+      0,
+      3.6
+     ],
+     "face": 12,
+     "expr": "happy",
+     "size": 0.72
+    },
+    "k2": {
+     "at": [
+      0,
+      0,
+      3.9
+     ],
+     "face": 0,
+     "expr": "happy",
+     "size": 0.62
+    },
+    "k3": {
+     "at": [
+      2.7,
+      0,
+      4.2
+     ],
+     "face": -10,
+     "expr": "happy",
+     "size": 0.48
+    },
+    "man": {
+     "at": [
+      -1.75,
+      0,
+      -6
+     ],
+     "face": 10,
+     "expr": "happy"
+    },
+    "lady": {
+     "at": [
+      1.75,
+      0,
+      -6
+     ],
+     "face": -10,
+     "expr": "happy",
+     "size": 0.95
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.4,
+       17.5
+      ],
+      "look": [
+       0,
+       3.4,
+       0
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.4,
+       4.4,
+       17.5
+      ],
+      "look": [
+       0,
+       3.4,
+       0
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*Teen bachche,* baarish mein"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "bunting": false,
+    "scale": 1.3,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199",
+    "colors": [
+     "#7a5ab8",
+     "#3f7fb8",
+     "#c77d5a",
+     "#4a6fb0",
+     "#8a5aa8"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "at": [
+      0,
+      0,
+      2
+     ],
+     "n": 1500,
+     "w": 34,
+     "h": 24,
+     "d": 26
+    }
+   ],
+   "cast": {
+    "k3": {
+     "at": [
+      -1.9,
+      0,
+      3
+     ],
+     "face": 30,
+     "expr": "cry2",
+     "size": 0.6
+    },
+    "lady": {
+     "at": [
+      2.0,
+      0,
+      2
+     ],
+     "face": -35,
+     "expr": "softsmile",
+     "size": 0.98
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.2,
+       15
+      ],
+      "look": [
+       0,
+       3.1,
+       2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.2,
+       15
+      ],
+      "look": [
+       0,
+       3.1,
+       2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Nargis ne *chocolate* di"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "bunting": false,
+    "scale": 1.3,
+    "ground": "#3f7a3a",
+    "lane": "#5d6584",
+    "drain": "#8e9199",
+    "colors": [
+     "#7a5ab8",
+     "#3f7fb8",
+     "#c77d5a",
+     "#4a6fb0",
+     "#8a5aa8"
+    ]
+   },
+   "props": [
+    {
+     "type": "rain",
+     "at": [
+      0,
+      0,
+      2
+     ],
+     "n": 1500,
+     "w": 34,
+     "h": 24,
+     "d": 26
+    },
+    {
+     "type": "umbrella",
+     "at": [
+      -1.75,
+      0,
+      1
+     ],
+     "color": "#17171c",
+     "color2": "#2a2a33",
+     "r": 3.7,
+     "y": 7.3,
+     "x": 1.75,
+     "z": 0.3
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       18
+      ],
+      "look": [
+       0,
+       4.0,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       18
+      ],
+      "look": [
+       0,
+       4.0,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*Nishaniyan* reh gayin"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "scale": 1.3,
+    "ground": "#4f9a35",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a"
+    ]
+   },
+   "cast": {
+    "laung": {
+     "at": [
+      -2.5,
+      0,
+      1
+     ],
+     "face": 28,
+     "expr": "nervous2"
+    },
+    "laachi": {
+     "at": [
+      2.5,
+      0,
+      1
+     ],
+     "face": -28,
+     "expr": "happy",
+     "size": 0.95
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       16.5
+      ],
+      "look": [
+       0,
+       3.7,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       16.5
+      ],
+      "look": [
+       0,
+       3.7,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Chalo… *ajnabi* ban jaate hain"
+   ]
+  },
+  {
+   "set": "rasoi",
+   "mood": "vivid",
+   "setOpts": {},
+   "cast": {
+    "laung": {
+     "at": [
+      -2.3,
+      0,
+      2
+     ],
+     "face": 25,
+     "expr": "love"
+    },
+    "laachi": {
+     "at": [
+      2.3,
+      0,
+      2
+     ],
+     "face": -25,
+     "expr": "happy",
+     "size": 0.95
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       15
+      ],
+      "look": [
+       0,
+       3.6,
+       1
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       15
+      ],
+      "look": [
+       0,
+       3.6,
+       1
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Ek hi *chai* mein"
+   ]
+  }
+ ]
+}
