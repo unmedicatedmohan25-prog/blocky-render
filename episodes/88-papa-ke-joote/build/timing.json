@@ -1,0 +1,286 @@
+{
+ "source": "ElevenLabs character timestamps",
+ "total": 79.353,
+ "lines": [
+  {
+   "text": "Is mohalle mein,",
+   "start": 0.0,
+   "end": 0.772
+  },
+  {
+   "text": "jo *chinta* tum chhupaoge,",
+   "start": 0.772,
+   "end": 2.173
+  },
+  {
+   "text": "utne *bhaari*",
+   "start": 2.173,
+   "end": 2.766
+  },
+  {
+   "text": "tumhare *joote* ho jaayenge.",
+   "start": 2.766,
+   "end": 4.819
+  },
+  {
+   "text": "*Sharma ji* ne",
+   "start": 4.819,
+   "end": 5.421
+  },
+  {
+   "text": "*udhaar* chhupaya…",
+   "start": 5.421,
+   "end": 6.686
+  },
+  {
+   "text": "aur *sadak* mein",
+   "start": 6.686,
+   "end": 7.325
+  },
+  {
+   "text": "*dhans gaye.*",
+   "start": 7.325,
+   "end": 8.534
+  },
+  {
+   "text": "Isliye yahan",
+   "start": 8.534,
+   "end": 9.075
+  },
+  {
+   "text": "koi kuch",
+   "start": 9.075,
+   "end": 9.494
+  },
+  {
+   "text": "*chhupata nahi* tha.",
+   "start": 9.494,
+   "end": 10.917
+  },
+  {
+   "text": "Bas *ek aadmi* ko chhodke.",
+   "start": 10.917,
+   "end": 12.651
+  },
+  {
+   "text": "*Mere papa.*",
+   "start": 12.651,
+   "end": 14.216
+  },
+  {
+   "text": "Papa *roz*",
+   "start": 14.216,
+   "end": 14.783
+  },
+  {
+   "text": "thoda aur *dheere*",
+   "start": 14.783,
+   "end": 15.585
+  },
+  {
+   "text": "ghar aate the.",
+   "start": 15.585,
+   "end": 16.699
+  },
+  {
+   "text": "Pehle *paanch minute* lagte the.",
+   "start": 16.699,
+   "end": 18.491
+  },
+  {
+   "text": "Phir *aadha ghanta.*",
+   "start": 18.491,
+   "end": 19.986
+  },
+  {
+   "text": "Maine poocha, papa,",
+   "start": 19.986,
+   "end": 20.944
+  },
+  {
+   "text": "itna *dheere* kyun chalte ho?",
+   "start": 20.944,
+   "end": 22.604
+  },
+  {
+   "text": "*Joote purane* hain beta.",
+   "start": 22.604,
+   "end": 24.874
+  },
+  {
+   "text": "Toh maine",
+   "start": 24.874,
+   "end": 25.245
+  },
+  {
+   "text": "*gullak* todi,",
+   "start": 25.245,
+   "end": 26.017
+  },
+  {
+   "text": "aur *naye joote* le aaya.",
+   "start": 26.017,
+   "end": 27.808
+  },
+  {
+   "text": "Purane joote *uthane* gaya…",
+   "start": 27.808,
+   "end": 29.802
+  },
+  {
+   "text": "*Hile hi nahi.*",
+   "start": 29.802,
+   "end": 31.185
+  },
+  {
+   "text": "Maine *poora zor* lagaya.",
+   "start": 31.185,
+   "end": 33.09
+  },
+  {
+   "text": "Bhai ko bulaya.",
+   "start": 33.09,
+   "end": 34.39
+  },
+  {
+   "text": "*Poora mohalla* lag gaya.",
+   "start": 34.39,
+   "end": 36.517
+  },
+  {
+   "text": "Phir ek joota",
+   "start": 36.517,
+   "end": 37.177
+  },
+  {
+   "text": "*palat gaya.*",
+   "start": 37.177,
+   "end": 39.056
+  },
+  {
+   "text": "Aur usmein se",
+   "start": 39.056,
+   "end": 39.617
+  },
+  {
+   "text": "*chintayein* nikli.",
+   "start": 39.617,
+   "end": 41.528
+  },
+  {
+   "text": "Meri *school ki fees.*",
+   "start": 41.528,
+   "end": 43.409
+  },
+  {
+   "text": "Didi ki *shaadi.*",
+   "start": 43.409,
+   "end": 45.295
+  },
+  {
+   "text": "Dadi ki *dawai.*",
+   "start": 45.295,
+   "end": 47.037
+  },
+  {
+   "text": "Aur *sabse neeche,*",
+   "start": 47.037,
+   "end": 48.266
+  },
+  {
+   "text": "*sabse bhaari* wali…",
+   "start": 48.266,
+   "end": 50.495
+  },
+  {
+   "text": "*Bete ko pata na chale.*",
+   "start": 50.495,
+   "end": 51.635
+  },
+  {
+   "text": "Papa *darwaze* pe khade the.",
+   "start": 53.235,
+   "end": 55.069
+  },
+  {
+   "text": "*Nange paon.*",
+   "start": 55.069,
+   "end": 56.524
+  },
+  {
+   "text": "Are… ye toh bas",
+   "start": 56.524,
+   "end": 58.534
+  },
+  {
+   "text": "*purane joote* hain.",
+   "start": 58.534,
+   "end": 60.474
+  },
+  {
+   "text": "Maine *kuch nahi* bola.",
+   "start": 60.474,
+   "end": 62.141
+  },
+  {
+   "text": "Bas *ek joota*",
+   "start": 62.141,
+   "end": 63.248
+  },
+  {
+   "text": "khud pehen liya.",
+   "start": 63.248,
+   "end": 65.152
+  },
+  {
+   "text": "Bahut *bhaari* tha.",
+   "start": 65.152,
+   "end": 66.864
+  },
+  {
+   "text": "Tujhse *nahi chalega* beta.",
+   "start": 66.864,
+   "end": 68.954
+  },
+  {
+   "text": "Maine bola…",
+   "start": 68.954,
+   "end": 69.986
+  },
+  {
+   "text": "*akele* nahi chalega.",
+   "start": 69.986,
+   "end": 72.525
+  },
+  {
+   "text": "Ek joota *unka,*",
+   "start": 72.525,
+   "end": 73.895
+  },
+  {
+   "text": "ek joota *mera.*",
+   "start": 73.895,
+   "end": 76.051
+  },
+  {
+   "text": "Aur *us din*",
+   "start": 76.051,
+   "end": 76.444
+  },
+  {
+   "text": "papa…",
+   "start": 76.444,
+   "end": 77.517
+  },
+  {
+   "text": "*paanch minute* mein",
+   "start": 77.517,
+   "end": 78.467
+  },
+  {
+   "text": "*ghar* pahunch gaye.",
+   "start": 78.467,
+   "end": 79.053
+  }
+ ]
+}
