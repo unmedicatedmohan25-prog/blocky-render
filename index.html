@@ -5,5 +5,5 @@ html,body{margin:0;background:#000}</style>
 addEventListener('error',e=>{window.ERR=String(e.error&&e.error.stack||e.message)});
 addEventListener('unhandledrejection',e=>{window.ERR=String(e.reason&&e.reason.stack||e.reason)});
 window.LOG=[];const ce=console.error;console.error=(...a)=>{LOG.push(a.map(String).join(' ').slice(0,1800));ce(...a)};
-import('/js/main.js').catch(e=>{window.ERR=String(e.stack||e)});
+import('/js/gaana.js').catch(e=>{window.ERR=String(e.stack||e)});
 </script></body></html>
