@@ -90,6 +90,7 @@ import './props87.js';
 import './props88.js';
 import './props92.js';
 import './props93.js';
+import './props94.js';
 import './props85.js';
 import './propsbb.js';
 import './propsmnkt.js';

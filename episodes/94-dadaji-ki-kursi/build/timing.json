@@ -1,0 +1,316 @@
+{
+ "source": "ElevenLabs character timestamps",
+ "total": 66.821,
+ "lines": [
+  {
+   "text": "Is mohalle mein,",
+   "start": 0.0,
+   "end": 0.957
+  },
+  {
+   "text": "jiski kisi ko",
+   "start": 0.957,
+   "end": 1.758
+  },
+  {
+   "text": "*zaroorat nahi* rehti…",
+   "start": 1.758,
+   "end": 2.997
+  },
+  {
+   "text": "wo dheere dheere",
+   "start": 2.997,
+   "end": 3.744
+  },
+  {
+   "text": "*gaayab* hone lagta hai.",
+   "start": 3.744,
+   "end": 5.157
+  },
+  {
+   "text": "*Verma ji* retire hue…",
+   "start": 5.157,
+   "end": 6.514
+  },
+  {
+   "text": "aur unke *haath*",
+   "start": 6.514,
+   "end": 7.192
+  },
+  {
+   "text": "*gaayab.*",
+   "start": 7.192,
+   "end": 8.18
+  },
+  {
+   "text": "Mohalle ne turant",
+   "start": 8.18,
+   "end": 8.927
+  },
+  {
+   "text": "unhe *umpire* bana diya.",
+   "start": 8.927,
+   "end": 10.289
+  },
+  {
+   "text": "*Haath wapas.*",
+   "start": 10.289,
+   "end": 11.814
+  },
+  {
+   "text": "Hamare ghar mein",
+   "start": 11.814,
+   "end": 12.412
+  },
+  {
+   "text": "*dadaji* ki",
+   "start": 12.412,
+   "end": 12.881
+  },
+  {
+   "text": "ek *kursi* thi.",
+   "start": 12.881,
+   "end": 14.056
+  },
+  {
+   "text": "Dadaji roz poochte,",
+   "start": 14.056,
+   "end": 15.501
+  },
+  {
+   "text": "*beta, kuch kaam hai?*",
+   "start": 15.501,
+   "end": 17.471
+  },
+  {
+   "text": "Aur hum roz bolte,",
+   "start": 17.471,
+   "end": 18.627
+  },
+  {
+   "text": "*nahi* dadaji,",
+   "start": 18.627,
+   "end": 19.275
+  },
+  {
+   "text": "aap *aaram karo.*",
+   "start": 19.275,
+   "end": 20.924
+  },
+  {
+   "text": "Pehle unki",
+   "start": 20.924,
+   "end": 21.504
+  },
+  {
+   "text": "*ungliyan* gayi.",
+   "start": 21.504,
+   "end": 22.792
+  },
+  {
+   "text": "Phir *pair.*",
+   "start": 22.792,
+   "end": 23.995
+  },
+  {
+   "text": "Phir *awaaz.*",
+   "start": 23.995,
+   "end": 25.594
+  },
+  {
+   "text": "Kisi ne",
+   "start": 25.594,
+   "end": 25.984
+  },
+  {
+   "text": "*dhyaan nahi* diya.",
+   "start": 25.984,
+   "end": 27.708
+  },
+  {
+   "text": "Ek din mummy boli,",
+   "start": 27.708,
+   "end": 28.926
+  },
+  {
+   "text": "ye *khaali kursi*",
+   "start": 28.926,
+   "end": 29.645
+  },
+  {
+   "text": "*bech do.*",
+   "start": 29.645,
+   "end": 30.889
+  },
+  {
+   "text": "Maine kursi *uthayi…*",
+   "start": 30.889,
+   "end": 32.666
+  },
+  {
+   "text": "toh wo",
+   "start": 32.666,
+   "end": 32.92
+  },
+  {
+   "text": "*garam* thi.",
+   "start": 32.92,
+   "end": 34.715
+  },
+  {
+   "text": "Maine dheere se bola,",
+   "start": 34.715,
+   "end": 35.989
+  },
+  {
+   "text": "*dadaji?*",
+   "start": 35.989,
+   "end": 37.549
+  },
+  {
+   "text": "Koi *jawab* nahi.",
+   "start": 37.549,
+   "end": 39.216
+  },
+  {
+   "text": "Bas mere *sir* pe",
+   "start": 39.216,
+   "end": 39.894
+  },
+  {
+   "text": "kisi ne",
+   "start": 39.894,
+   "end": 40.354
+  },
+  {
+   "text": "*haath rakha.*",
+   "start": 40.354,
+   "end": 42.251
+  },
+  {
+   "text": "Main bhaag ke",
+   "start": 42.251,
+   "end": 42.805
+  },
+  {
+   "text": "apni *tooti patang* laya.",
+   "start": 42.805,
+   "end": 44.484
+  },
+  {
+   "text": "Dadaji,",
+   "start": 44.484,
+   "end": 45.277
+  },
+  {
+   "text": "ye mujhse *nahi ban rahi.*",
+   "start": 45.277,
+   "end": 47.167
+  },
+  {
+   "text": "Aur patang",
+   "start": 47.167,
+   "end": 47.693
+  },
+  {
+   "text": "*hawa mein*",
+   "start": 47.693,
+   "end": 48.08
+  },
+  {
+   "text": "apne aap *judne lagi.*",
+   "start": 48.08,
+   "end": 49.747
+  },
+  {
+   "text": "Pehle *ungliyan* aayi.",
+   "start": 49.747,
+   "end": 51.018
+  },
+  {
+   "text": "Phir *haath.*",
+   "start": 51.018,
+   "end": 52.06
+  },
+  {
+   "text": "Phir *wo hansi.*",
+   "start": 52.06,
+   "end": 53.623
+  },
+  {
+   "text": "Us din hamare ghar mein",
+   "start": 53.623,
+   "end": 54.527
+  },
+  {
+   "text": "*sab kuch*",
+   "start": 54.527,
+   "end": 54.816
+  },
+  {
+   "text": "*toot gaya.*",
+   "start": 54.816,
+   "end": 55.847
+  },
+  {
+   "text": "Jo *nahi* toota tha…",
+   "start": 55.847,
+   "end": 57.147
+  },
+  {
+   "text": "wo *papa* ne",
+   "start": 57.147,
+   "end": 57.615
+  },
+  {
+   "text": "*tod diya.*",
+   "start": 57.615,
+   "end": 58.655
+  },
+  {
+   "text": "*Itna kaam?*",
+   "start": 58.655,
+   "end": 59.45
+  },
+  {
+   "text": "Main *akela*",
+   "start": 59.45,
+   "end": 60.1
+  },
+  {
+   "text": "kya kya *karun!*",
+   "start": 60.1,
+   "end": 61.855
+  },
+  {
+   "text": "Dadaji ki *kursi*",
+   "start": 61.855,
+   "end": 62.762
+  },
+  {
+   "text": "aaj bhi",
+   "start": 62.762,
+   "end": 63.133
+  },
+  {
+   "text": "*khaali* rehti hai.",
+   "start": 63.133,
+   "end": 64.791
+  },
+  {
+   "text": "Kyunki ab unhe",
+   "start": 64.791,
+   "end": 65.432
+  },
+  {
+   "text": "baithne ki",
+   "start": 65.432,
+   "end": 65.918
+  },
+  {
+   "text": "*fursat hi nahi.*",
+   "start": 65.918,
+   "end": 66.521
+  }
+ ]
+}

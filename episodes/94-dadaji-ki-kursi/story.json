@@ -1,0 +1,3125 @@
+{
+ "title": "Dadaji ki Kursi",
+ "logline": "The person nobody needs slowly turns invisible; dadaji's chair is empty but warm.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 94,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "dadajiG": {
+   "preset": "grandpa",
+   "skin": "#c99266",
+   "shirt": "#7a4bff",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "pants": "#f4f1e8",
+   "hair": "bald",
+   "hairColor": "#f2f2f2",
+   "mooch": "#f2f2f2",
+   "extras": [
+    "glasses"
+   ]
+  },
+  "old": {
+   "preset": "grandpa",
+   "skin": "#c99266",
+   "shirt": "#22b45a",
+   "shirtDesign": "plain",
+   "sleeves": "long",
+   "pants": "#f4f1e8",
+   "hair": "short",
+   "hairColor": "#f2f2f2",
+   "mooch": "#f2f2f2",
+   "extras": []
+  },
+  "verma": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#2f7bff",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#8d8d8d",
+   "beard": null,
+   "mooch": "#8d8d8d",
+   "sleeves": "long"
+  },
+  "umpire": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#ffffff",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#8d8d8d",
+   "beard": null,
+   "mooch": "#8d8d8d",
+   "sleeves": "long",
+   "hat": "cowboy",
+   "hatColor": "#fff6dc"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#1fa35a",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": null
+  },
+  "aunty": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#7a4bff",
+   "pants": "#7a4bff",
+   "odhni": null
+  },
+  "bhai": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#ffd21f",
+   "shirtDesign": "plain",
+   "hair": "spiky"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "old",
+     "op": {
+      "all": 1
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": "zaroorat",
+       "part": "all",
+       "to": 0.75,
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "old": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.3,
+       "dur": 1.2
+      }
+     ]
+    },
+    "bhai": {
+     "at": [
+      -7.5,
+      0,
+      4.6
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "at": 0.1,
+       "dur": 2.6,
+       "to": [
+        -3.6,
+        0,
+        5.0
+       ]
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      7.5,
+      0,
+      -1.4
+     ],
+     "face": -90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "at": 0.1,
+       "dur": 2.8,
+       "to": [
+        -5.0,
+        0,
+        -1.4
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.9,
+       21.0
+      ],
+      "look": [
+       0,
+       4.3,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.9,
+       19.4
+      ],
+      "look": [
+       0,
+       4.2,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Is mohalle mein,",
+    "jiski kisi ko",
+    "*zaroorat nahi* rehti…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "old",
+     "op": {
+      "all": 0.75
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": 0.1,
+       "part": "leg",
+       "to": 0.1,
+       "dur": 0.9
+      },
+      {
+       "do": "fade",
+       "at": "gaayab-.3",
+       "part": "body",
+       "to": 0.12,
+       "dur": 0.9
+      },
+      {
+       "do": "fade",
+       "at": "gaayab-.2",
+       "part": "arm",
+       "to": 0.12,
+       "dur": 0.9
+      },
+      {
+       "do": "fade",
+       "at": "gaayab-.2",
+       "part": "hand",
+       "to": 0.12,
+       "dur": 0.9
+      },
+      {
+       "do": "fade",
+       "at": "gaayab+.1",
+       "part": "head",
+       "to": 0.2,
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "old": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "do": []
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.2,
+       17.6
+      ],
+      "look": [
+       0,
+       3.9,
+       2.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.15,
+       15.600000000000001
+      ],
+      "look": [
+       0,
+       3.9499999999999997,
+       2.2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "wo dheere dheere",
+    "*gaayab* hone lagta hai."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "verma",
+     "op": {
+      "all": 1
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": "gaayab",
+       "part": "hand",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "do": "fade",
+       "at": "gaayab",
+       "part": "arm",
+       "to": 0,
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "verma": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.2,
+       "dur": 0.9
+      },
+      {
+       "do": "pose",
+       "at": "aur",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.5,
+         0.2,
+         0
+        ],
+        "aR": [
+         -1.5,
+         -0.2,
+         0
+        ],
+        "neck": [
+         0.3,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "shock",
+       "at": "gaayab+.05"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.3,
+       18.2
+      ],
+      "look": [
+       0,
+       4.0,
+       2.2
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.25,
+       16.6
+      ],
+      "look": [
+       0,
+       4.05,
+       2.2
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "RETIRED",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.15,
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*Verma ji* retire hue…",
+    "aur unke *haath*",
+    "*gaayab.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "umpire",
+     "op": {
+      "all": 1,
+      "hand": 0,
+      "arm": 0
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": "haath-.15",
+       "part": "arm",
+       "to": 1,
+       "dur": 0.35
+      },
+      {
+       "do": "fade",
+       "at": "haath-.15",
+       "part": "hand",
+       "to": 1,
+       "dur": 0.35
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "umpire": {
+     "at": [
+      1.9,
+      0,
+      1.6
+     ],
+     "face": -10,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "happy",
+       "at": "unhe"
+      },
+      {
+       "do": "pose",
+       "at": "haath",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -3.0,
+         0,
+         -0.1
+        ]
+       }
+      },
+      {
+       "expr": "laugh",
+       "at": "haath"
+      }
+     ]
+    },
+    "bhai": {
+     "at": [
+      -3.2,
+      0,
+      3.4
+     ],
+     "face": 20,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0.2,
+       "dur": 0.45
+      },
+      {
+       "expr": "shock",
+       "at": "haath"
+      }
+     ],
+     "hold": {
+      "type": "bat51",
+      "s": 0.9
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       4.9,
+       21.4
+      ],
+      "look": [
+       -0.2,
+       4.4,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       4.9,
+       20.0
+      ],
+      "look": [
+       -0.2,
+       4.3,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "OUT!",
+     "on": "umpire",
+     "at": "haath",
+     "dur": 0.9
+    }
+   ],
+   "lines": [
+    "Mohalle ne turant",
+    "unhe *umpire* bana diya.",
+    "*Haath wapas.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "anim": []
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 1
+     },
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      2.1
+     ],
+     "face": 0,
+     "expr": "happy",
+     "base": "sit",
+     "seat": 1.46,
+     "do": [
+      {
+       "do": "wave",
+       "at": "dadaji",
+       "dur": 0.9
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -3.4,
+      0,
+      3.2
+     ],
+     "face": 40,
+     "expr": "happy",
+     "do": [],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       21.6
+      ],
+      "look": [
+       0,
+       3.6,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       20.2
+      ],
+      "look": [
+       0,
+       3.5,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Hamare ghar mein",
+    "*dadaji* ki",
+    "ek *kursi* thi."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "anim": []
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 1
+     },
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      2.1
+     ],
+     "face": -6,
+     "expr": "happy",
+     "base": "sit",
+     "seat": 1.46,
+     "do": [
+      {
+       "do": "talk",
+       "at": "beta",
+       "dur": 1.4
+      },
+      {
+       "do": "pose",
+       "at": "beta",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.0,
+         0,
+         -0.35
+        ],
+        "neck": [
+         0.05,
+         -0.2,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       16.4
+      ],
+      "look": [
+       0,
+       3.6,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.5,
+       14.8
+      ],
+      "look": [
+       0,
+       3.6,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Dadaji roz poochte,",
+    "*beta, kuch kaam hai?*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      0.6
+     ],
+     "anim": []
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 1
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": "aaram",
+       "part": "all",
+       "to": 0.8,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      0.7
+     ],
+     "face": 0,
+     "expr": "happy",
+     "base": "sit",
+     "seat": 1.46,
+     "do": [
+      {
+       "expr": "sad2",
+       "at": "nahi+.1"
+      },
+      {
+       "do": "pose",
+       "at": "aap",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.4,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -3.4,
+      0,
+      3.6
+     ],
+     "face": 10,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.2,
+         -0.5,
+         0
+        ],
+        "aL": [
+         -1.2,
+         0.5,
+         0
+        ],
+        "neck": [
+         0.35,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "shake",
+       "at": "nahi",
+       "dur": 0.8
+      }
+     ],
+     "size": 0.7,
+     "hold": {
+      "type": "phone"
+     }
+    },
+    "mummy": {
+     "at": [
+      3.5,
+      0,
+      2.6
+     ],
+     "face": -10,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.2,
+         -0.5,
+         0
+        ],
+        "aL": [
+         -1.2,
+         0.5,
+         0
+        ],
+        "neck": [
+         0.35,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "shake",
+       "at": "nahi+.1",
+       "dur": 0.8
+      }
+     ],
+     "hold": {
+      "type": "phone"
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.2,
+       22.4
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.1000000000000005,
+       20.8
+      ],
+      "look": [
+       0,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "Aap aaram karo!",
+     "on": "mummy",
+     "at": "aap",
+     "dur": 1.3
+    }
+   ],
+   "lines": [
+    "Aur hum roz bolte,",
+    "*nahi* dadaji,",
+    "aap *aaram karo.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "anim": []
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 0.85
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": "ungliyan-.1",
+       "part": "hand",
+       "to": 0.04,
+       "dur": 0.8
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      2.1
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "base": "sit",
+     "seat": 1.46,
+     "do": [
+      {
+       "do": "pose",
+       "at": 0.1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.35,
+         0.25,
+         0
+        ],
+        "aR": [
+         -1.35,
+         -0.25,
+         0
+        ],
+        "neck": [
+         0.35,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "worried",
+       "at": "ungliyan+.3"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.7,
+       15.0
+      ],
+      "look": [
+       0,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6000000000000005,
+       13.0
+      ],
+      "look": [
+       0,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Pehle unki",
+    "*ungliyan* gayi."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "anim": []
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 0.8,
+      "hand": 0.04
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": "pair-.1",
+       "part": "leg",
+       "to": 0.05,
+       "dur": 0.7
+      },
+      {
+       "do": "fade",
+       "at": "awaaz-.4",
+       "part": "arm",
+       "to": 0.06,
+       "dur": 0.8
+      },
+      {
+       "do": "fade",
+       "at": "awaaz-.2",
+       "part": "body",
+       "to": 0.12,
+       "dur": 1.0
+      },
+      {
+       "do": "fade",
+       "at": "awaaz",
+       "part": "head",
+       "to": 0.3,
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      2.1
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "base": "sit",
+     "seat": 1.46,
+     "do": [
+      {
+       "do": "talk",
+       "at": "awaaz",
+       "dur": 1.1
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       16.8
+      ],
+      "look": [
+       0,
+       3.3,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.5,
+       14.4
+      ],
+      "look": [
+       0,
+       3.6,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "…",
+     "on": "dadajiG",
+     "at": "awaaz",
+     "dur": 1.1
+    }
+   ],
+   "lines": [
+    "Phir *pair.*",
+    "Phir *awaaz.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      0.2
+     ],
+     "anim": []
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 0.1,
+      "head": 0.28
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": 0.3,
+       "part": "all",
+       "to": 0,
+       "dur": 1.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      0.30000000000000004
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "base": "sit",
+     "seat": 1.46,
+     "do": []
+    },
+    "me": {
+     "at": [
+      -3.4,
+      0,
+      3.6
+     ],
+     "face": 5,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.2,
+         -0.5,
+         0
+        ],
+        "aL": [
+         -1.2,
+         0.5,
+         0
+        ],
+        "neck": [
+         0.35,
+         0,
+         0
+        ]
+       }
+      }
+     ],
+     "size": 0.7,
+     "hold": {
+      "type": "phone"
+     }
+    },
+    "papa": {
+     "at": [
+      3.6,
+      0,
+      3.0
+     ],
+     "face": -5,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.2,
+         -0.5,
+         0
+        ],
+        "aL": [
+         -1.2,
+         0.5,
+         0
+        ],
+        "neck": [
+         0.35,
+         0,
+         0
+        ]
+       }
+      }
+     ],
+     "hold": {
+      "type": "phone"
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       21.6
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.9,
+       20.4
+      ],
+      "look": [
+       0,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Kisi ne",
+    "*dhyaan nahi* diya."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      2.0,
+      0,
+      1.4
+     ],
+     "anim": []
+    }
+   ],
+   "cast": {
+    "mummy": {
+     "at": [
+      -2.7,
+      0,
+      2.2
+     ],
+     "face": 25,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0.8,
+       "dur": 1.4
+      },
+      {
+       "do": "point",
+       "at": "ye",
+       "dur": 1.2,
+       "arm": "L"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       4.9,
+       20.6
+      ],
+      "look": [
+       -0.4,
+       3.8,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       4.800000000000001,
+       19.2
+      ],
+      "look": [
+       -0.4,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Ek din mummy boli,",
+    "ye *khaali kursi*",
+    "*bech do.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      1.3,
+      0,
+      1.8
+     ],
+     "anim": [
+      {
+       "do": "lift",
+       "at": 0.25,
+       "dur": 0.8
+      },
+      {
+       "do": "warm",
+       "at": "garam-.05",
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.6,
+      0,
+      2.6
+     ],
+     "face": 60,
+     "expr": "worried",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0.15,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.3,
+         0,
+         0
+        ],
+        "aR": [
+         -1.3,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "shock",
+       "at": "garam+.1"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       4.4,
+       18.6
+      ],
+      "look": [
+       -0.2,
+       3.4,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       4.300000000000001,
+       15.6
+      ],
+      "look": [
+       -0.2,
+       3.2,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Maine kursi *uthayi…*",
+    "toh wo",
+    "*garam* thi."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      1.6,
+      0,
+      1.6
+     ],
+     "anim": [],
+     "warm": 1
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      2.8
+     ],
+     "face": 50,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "talk",
+       "at": "dadaji",
+       "dur": 0.5
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       4.0,
+       16.4
+      ],
+      "look": [
+       -0.2,
+       3.1,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       3.9,
+       14.8
+      ],
+      "look": [
+       -0.2,
+       3.0,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "Dadaji?",
+     "on": "me",
+     "at": "dadaji",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "Maine dheere se bola,",
+    "*dadaji?*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "anim": [],
+     "warm": 0.8
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.4,
+       15.6
+      ],
+      "look": [
+       0,
+       3.3,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.300000000000001,
+       12.8
+      ],
+      "look": [
+       0,
+       3.0,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Koi *jawab* nahi."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      -3.2,
+      0,
+      -1.6
+     ],
+     "anim": [],
+     "warm": 0.7
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 0
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": "kisi-.1",
+       "part": "hand",
+       "to": 0.95,
+       "dur": 0.6
+      },
+      {
+       "do": "fade",
+       "at": "kisi",
+       "part": "arm",
+       "to": 0.5,
+       "dur": 0.8
+      },
+      {
+       "do": "fade",
+       "at": "haath+.2",
+       "part": "head",
+       "to": 0.5,
+       "dur": 1.0
+      },
+      {
+       "do": "fade",
+       "at": "haath+.2",
+       "part": "body",
+       "to": 0.16,
+       "dur": 1.0
+      }
+     ],
+     "noR": true
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      -1.0,
+      0,
+      4.0
+     ],
+     "face": 90,
+     "expr": "softsmile",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.5,
+         0,
+         0
+        ],
+        "neck": [
+         0.3,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      0.75,
+      0,
+      2.5
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "kisi+.2"
+      },
+      {
+       "expr": "tearsmile2",
+       "at": "haath+.4"
+      }
+     ],
+     "size": 0.62
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.1,
+       4.5,
+       17.4
+      ],
+      "look": [
+       -0.1,
+       3.4,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.1,
+       4.4,
+       15.2
+      ],
+      "look": [
+       -0.1,
+       3.4,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Bas mere *sir* pe",
+    "kisi ne",
+    "*haath rakha.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      2.6,
+      0,
+      0.6
+     ],
+     "anim": [],
+     "warm": 0.7
+    },
+    {
+     "type": "patang94",
+     "at": [
+      -2.0,
+      5.4,
+      2.4
+     ],
+     "s": 0.8,
+     "move": {
+      "to": [
+       -0.4,
+       5.4,
+       2.4
+      ],
+      "at": 0.1,
+      "dur": 1.1
+     }
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -5.6,
+      0,
+      2.4
+     ],
+     "face": 75,
+     "expr": "worried",
+     "do": [
+      {
+       "do": "run",
+       "at": 0.1,
+       "dur": 1.1,
+       "to": [
+        -2.0,
+        0,
+        2.4
+       ]
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.3,
+       4.8,
+       21.0
+      ],
+      "look": [
+       -0.3,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.3,
+       4.7,
+       19.8
+      ],
+      "look": [
+       -0.3,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Main bhaag ke",
+    "apni *tooti patang* laya."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      2.7,
+      0,
+      0.6
+     ],
+     "anim": [],
+     "warm": 0.9
+    },
+    {
+     "type": "patang94",
+     "at": [
+      -0.1,
+      4.9,
+      2.8
+     ],
+     "s": 0.8
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.1,
+      0,
+      2.6
+     ],
+     "face": 45,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0.1,
+       "dur": 1.7
+      },
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.6,
+         0,
+         0
+        ],
+        "aR": [
+         -1.6,
+         0,
+         0
+        ]
+       }
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       18.0
+      ],
+      "look": [
+       0,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.5,
+       16.6
+      ],
+      "look": [
+       0,
+       3.7,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Dadaji,",
+    "ye mujhse *nahi ban rahi.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      2.6,
+      0,
+      0.4
+     ],
+     "anim": [],
+     "warm": 1
+    },
+    {
+     "type": "patang94",
+     "at": [
+      0.9,
+      5.6,
+      2.6
+     ],
+     "s": 0.95,
+     "float": true,
+     "anim": [
+      {
+       "do": "join",
+       "at": "apne",
+       "dur": 1.0
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.1,
+      0,
+      2.6
+     ],
+     "face": 35,
+     "expr": "shock",
+     "do": [
+      {
+       "expr": "tearsmile2",
+       "at": "judne+.4"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.8,
+       18.4
+      ],
+      "look": [
+       0,
+       4.3,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.7,
+       16.8
+      ],
+      "look": [
+       0,
+       4.4,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Aur patang",
+    "*hawa mein*",
+    "apne aap *judne lagi.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "anim": [],
+     "warm": 1
+    },
+    {
+     "type": "patang94",
+     "at": [
+      0,
+      3.3,
+      5.5
+     ],
+     "s": 0.75,
+     "whole": true
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 0
+     },
+     "anim": [
+      {
+       "do": "fade",
+       "at": "ungliyan-.1",
+       "part": "hand",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "do": "fade",
+       "at": "haath-.1",
+       "part": "arm",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "do": "fade",
+       "at": "wo-.4",
+       "part": "body",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "do": "fade",
+       "at": "wo-.4",
+       "part": "leg",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "do": "fade",
+       "at": "wo-.3",
+       "part": "head",
+       "to": 1,
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      3.4
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.15,
+         -0.35,
+         0
+        ],
+        "aR": [
+         -1.15,
+         0.35,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       18.4
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.5,
+       15.6
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Pehle *ungliyan* aayi.",
+    "Phir *haath.*",
+    "Phir *wo hansi.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "toota94",
+     "kind": "radio",
+     "at": [
+      -3.1,
+      0,
+      5.2
+     ],
+     "anim": [
+      {
+       "do": "tod",
+       "at": "sab"
+      }
+     ],
+     "s": 0.95
+    },
+    {
+     "type": "toota94",
+     "kind": "jar",
+     "at": [
+      0,
+      0,
+      5.4
+     ],
+     "anim": [
+      {
+       "do": "tod",
+       "at": "sab+.25"
+      }
+     ],
+     "s": 1.0
+    },
+    {
+     "type": "toota94",
+     "kind": "fan",
+     "at": [
+      2.9,
+      0,
+      5.2
+     ],
+     "anim": [
+      {
+       "do": "tod",
+       "at": "toot"
+      }
+     ],
+     "s": 1.0
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -3.7,
+      0,
+      2.2
+     ],
+     "face": 10,
+     "expr": "happy",
+     "do": [
+      {
+       "expr": "laugh",
+       "at": "sab"
+      }
+     ],
+     "size": 0.7
+    },
+    "mummy": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "smirk",
+       "at": "sab+.3"
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      4.0,
+      0,
+      2.0
+     ],
+     "face": -10,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "smirk",
+       "at": "toot"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       23.4
+      ],
+      "look": [
+       0,
+       3.6,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.9,
+       22.6
+      ],
+      "look": [
+       0,
+       3.5,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.07,
+     "at": "sab",
+     "dur": 0.2,
+     "sfx": false
+    },
+    {
+     "shake": 0.07,
+     "at": "toot",
+     "dur": 0.2,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Us din hamare ghar mein",
+    "*sab kuch*",
+    "*toot gaya.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "table",
+     "at": [
+      1.8,
+      0,
+      2.4
+     ]
+    },
+    {
+     "type": "toota94",
+     "kind": "clock",
+     "at": [
+      1.8,
+      2.05,
+      2.6
+     ],
+     "anim": [
+      {
+       "do": "tod",
+       "at": "tod"
+      }
+     ],
+     "s": 1.15
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -2.4,
+      0,
+      2.4
+     ],
+     "face": 35,
+     "expr": "sus",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0.1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0,
+         -0.7,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.6,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0,
+         0.6,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": "wo-.1",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -2.7,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": "tod-.08",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.15,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "grin",
+       "at": "tod+.2"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.1,
+       4.9,
+       19.4
+      ],
+      "look": [
+       0.1,
+       3.9,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.1,
+       4.800000000000001,
+       17.8
+      ],
+      "look": [
+       0.1,
+       3.8,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.12,
+     "at": "tod",
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Jo *nahi* toota tha…",
+    "wo *papa* ne",
+    "*tod diya.*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "toota94",
+     "kind": "radio",
+     "at": [
+      -2.7,
+      0,
+      4.6
+     ],
+     "anim": [],
+     "broken": true,
+     "s": 0.9
+    },
+    {
+     "type": "toota94",
+     "kind": "clock",
+     "at": [
+      2.7,
+      0,
+      4.4
+     ],
+     "anim": [],
+     "broken": true,
+     "s": 1.0
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 1
+     },
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.2
+      },
+      {
+       "do": "shrug",
+       "at": 0.9,
+       "dur": 1.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.7,
+       17.6
+      ],
+      "look": [
+       0,
+       3.9,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6000000000000005,
+       15.8
+      ],
+      "look": [
+       0,
+       3.9,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*Itna kaam?*",
+    "Main *akela*",
+    "kya kya *karun!*"
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "anim": []
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.5,
+       17.6
+      ],
+      "look": [
+       0,
+       3.5,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.4,
+       14.2
+      ],
+      "look": [
+       0,
+       3.2,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Dadaji ki *kursi*",
+    "aaj bhi",
+    "*khaali* rehti hai."
+   ]
+  },
+  {
+   "set": "living_room",
+   "mood": "vivid",
+   "setOpts": {
+    "softLight": true,
+    "room2": true,
+    "wall": "#38b5c0",
+    "trim": "#8a4a22",
+    "ceil": "#9fd6d8"
+   },
+   "props": [
+    {
+     "type": "kursi94",
+     "at": [
+      4.6,
+      0,
+      -2.6
+     ],
+     "anim": []
+    },
+    {
+     "type": "toota94",
+     "kind": "radio",
+     "at": [
+      0,
+      0,
+      5.4
+     ],
+     "anim": [],
+     "broken": true,
+     "s": 0.95
+    },
+    {
+     "type": "patang94",
+     "at": [
+      -3.4,
+      7.2,
+      -1.0
+     ],
+     "s": 0.9,
+     "whole": true,
+     "float": true
+    },
+    {
+     "type": "gayab94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "on": "dadajiG",
+     "op": {
+      "all": 1
+     },
+     "anim": []
+    }
+   ],
+   "cast": {
+    "dadajiG": {
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.1,
+         -0.3,
+         0
+        ],
+        "aR": [
+         -1.5,
+         0.3,
+         0
+        ],
+        "neck": [
+         0.2,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.45,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.1,
+         -0.3,
+         0
+        ],
+        "aR": [
+         -0.9,
+         0.3,
+         0
+        ],
+        "neck": [
+         0.2,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.9,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.1,
+         -0.3,
+         0
+        ],
+        "aR": [
+         -1.5,
+         0.3,
+         0
+        ],
+        "neck": [
+         0.05,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -3.6,
+      0,
+      3.0
+     ],
+     "face": 40,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "jump",
+       "at": 0.5,
+       "dur": 0.45
+      }
+     ],
+     "size": 0.7
+    },
+    "papa": {
+     "at": [
+      4.0,
+      0,
+      2.4
+     ],
+     "face": -40,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.2,
+         0.4,
+         0
+        ],
+        "aR": [
+         -1.2,
+         -0.4,
+         0
+        ]
+       }
+      }
+     ],
+     "hold": {
+      "type": "toota94",
+      "kind": "clock",
+      "s": 0.6
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       22.8
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.9,
+       21.6
+      ],
+      "look": [
+       0,
+       3.8,
+       1.5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Kyunki ab unhe",
+    "baithne ki",
+    "*fursat hi nahi.*"
+   ]
+  }
+ ]
+}
