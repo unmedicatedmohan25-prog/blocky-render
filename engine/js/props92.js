@@ -37,7 +37,7 @@ Object.assign(PROPS, {
     const f = live(W * .9, H * .93, (c, w, h, [l, k]) => {
       const gr = c.createLinearGradient(0, 0, 0, h); if (o.reel) { gr.addColorStop(0, '#ff4fa0'); gr.addColorStop(1, '#6a2cff'); } else { gr.addColorStop(0, '#1d2b64'); gr.addColorStop(1, '#0b1230'); } c.fillStyle = gr; c.beginPath(); c.roundRect(0, 0, w, h, 40); c.fill(); c.textAlign = 'center'; c.textBaseline = 'middle';
       if (o.reel) { const y = -((k * h / 26) % h); for (let i = 0; i < 3; i++) { const q = y + i * h + h * .47; c.fillStyle = ['#ffd21f', '#2fe0c8', '#ff8a2b'][(i + Math.floor(k / 26)) % 3]; c.beginPath(); c.arc(w / 2, q - 30, w * .26, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(w * .42, q - 100); c.lineTo(w * .42, q + 40); c.lineTo(w * .65, q - 30); c.fill(); } battery(c, w * .56, 30, w * .32, 66, l); c.fillStyle = '#fff'; FT(c, 64); c.fillText('REELS', w * .3, 66); }
-      else battery(c, w * .12, h * .36, w * .7, h * .2, l);
+      else battery(c, w * .1, h * .14, w * .74, h * .22, l);
     }); f.m.position.set(0, H / 2, .125 * s); g.add(f.m);
     return { obj: g, update(t, an) { const l = level(o, t, an), k = o.reel ? Math.floor(t * 30) : 0; f.set(Math.round(l) + '_' + k, [l, k]); } };
   },
