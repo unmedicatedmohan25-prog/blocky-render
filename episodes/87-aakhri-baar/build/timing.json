@@ -1,0 +1,341 @@
+{
+ "source": "ElevenLabs character timestamps",
+ "total": 90.056,
+ "lines": [
+  {
+   "text": "Is mohalle mein,",
+   "start": 0.0,
+   "end": 0.909
+  },
+  {
+   "text": "jab koi cheez",
+   "start": 0.909,
+   "end": 1.564
+  },
+  {
+   "text": "*aakhri baar* hoti hai,",
+   "start": 1.564,
+   "end": 2.9
+  },
+  {
+   "text": "ek *ghanti* bajti hai.",
+   "start": 2.9,
+   "end": 4.797
+  },
+  {
+   "text": "Maine mandir ke bahar",
+   "start": 4.797,
+   "end": 5.826
+  },
+  {
+   "text": "*chappal* utaari…",
+   "start": 5.826,
+   "end": 6.886
+  },
+  {
+   "text": "*Ghanti baji.*",
+   "start": 6.886,
+   "end": 8.358
+  },
+  {
+   "text": "Chappal *gaayab.*",
+   "start": 8.358,
+   "end": 9.631
+  },
+  {
+   "text": "Hamara *cricket match* tha…",
+   "start": 9.631,
+   "end": 11.038
+  },
+  {
+   "text": "*Ghanti baji.*",
+   "start": 11.038,
+   "end": 12.561
+  },
+  {
+   "text": "Ball seedha",
+   "start": 12.561,
+   "end": 13.365
+  },
+  {
+   "text": "*Sharma ji* ki khidki mein.",
+   "start": 13.365,
+   "end": 14.985
+  },
+  {
+   "text": "Hum sab",
+   "start": 14.985,
+   "end": 15.362
+  },
+  {
+   "text": "us *ghanti* pe",
+   "start": 15.362,
+   "end": 15.962
+  },
+  {
+   "text": "bahut *haste* the.",
+   "start": 15.962,
+   "end": 17.343
+  },
+  {
+   "text": "Phir main",
+   "start": 17.343,
+   "end": 17.62
+  },
+  {
+   "text": "*naukri* karne",
+   "start": 17.62,
+   "end": 18.386
+  },
+  {
+   "text": "*sheher* chala gaya.",
+   "start": 18.386,
+   "end": 19.582
+  },
+  {
+   "text": "Aur *har raat,*",
+   "start": 19.582,
+   "end": 20.491
+  },
+  {
+   "text": "theek *nau baje,*",
+   "start": 20.491,
+   "end": 21.493
+  },
+  {
+   "text": "*papa ka phone* aata.",
+   "start": 21.493,
+   "end": 23.385
+  },
+  {
+   "text": "*Khana kha liya?*",
+   "start": 23.385,
+   "end": 24.835
+  },
+  {
+   "text": "Bas…",
+   "start": 24.835,
+   "end": 25.509
+  },
+  {
+   "text": "roz yahi",
+   "start": 25.509,
+   "end": 26.153
+  },
+  {
+   "text": "*ek sawaal.*",
+   "start": 26.153,
+   "end": 27.14
+  },
+  {
+   "text": "Main bolta, *haan papa,*",
+   "start": 27.14,
+   "end": 28.577
+  },
+  {
+   "text": "aur phone *kaat deta.*",
+   "start": 28.577,
+   "end": 30.15
+  },
+  {
+   "text": "*Ek raat,*",
+   "start": 30.15,
+   "end": 30.925
+  },
+  {
+   "text": "dost aaye hue the.",
+   "start": 30.925,
+   "end": 32.143
+  },
+  {
+   "text": "Nau baje,",
+   "start": 32.143,
+   "end": 32.713
+  },
+  {
+   "text": "*phone baja.*",
+   "start": 32.713,
+   "end": 34.11
+  },
+  {
+   "text": "*Khana kha liya?*",
+   "start": 34.11,
+   "end": 35.52
+  },
+  {
+   "text": "Haan papa,",
+   "start": 35.52,
+   "end": 35.96
+  },
+  {
+   "text": "*kal* baat karta hoon.",
+   "start": 35.96,
+   "end": 37.182
+  },
+  {
+   "text": "Achha… *theek hai beta.*",
+   "start": 37.182,
+   "end": 39.062
+  },
+  {
+   "text": "Maine *phone kaata…*",
+   "start": 39.062,
+   "end": 40.689
+  },
+  {
+   "text": "aur *ghanti baji.*",
+   "start": 40.689,
+   "end": 43.319
+  },
+  {
+   "text": "Maine *bahar* dekha.",
+   "start": 43.319,
+   "end": 44.53
+  },
+  {
+   "text": "Saamne wali *chai ki dukaan,*",
+   "start": 44.53,
+   "end": 46.062
+  },
+  {
+   "text": "*hamesha* ke liye",
+   "start": 46.062,
+   "end": 46.781
+  },
+  {
+   "text": "*band* ho rahi thi.",
+   "start": 46.781,
+   "end": 47.971
+  },
+  {
+   "text": "Mujhe laga…",
+   "start": 47.971,
+   "end": 49.078
+  },
+  {
+   "text": "ghanti *uski* hai.",
+   "start": 49.078,
+   "end": 50.759
+  },
+  {
+   "text": "*Agli raat…*",
+   "start": 50.759,
+   "end": 51.881
+  },
+  {
+   "text": "nau *baj gaye.*",
+   "start": 51.881,
+   "end": 53.583
+  },
+  {
+   "text": "Phone",
+   "start": 53.583,
+   "end": 54.33
+  },
+  {
+   "text": "*nahi aaya.*",
+   "start": 54.33,
+   "end": 55.848
+  },
+  {
+   "text": "Nau bajke *ek minute.*",
+   "start": 55.848,
+   "end": 57.849
+  },
+  {
+   "text": "Nau bajke *do.*",
+   "start": 57.849,
+   "end": 58.725
+  },
+  {
+   "text": "Ghanti…",
+   "start": 63.725,
+   "end": 65.015
+  },
+  {
+   "text": "chai ki dukaan ki",
+   "start": 65.015,
+   "end": 66.237
+  },
+  {
+   "text": "*nahi thi.*",
+   "start": 66.237,
+   "end": 68.831
+  },
+  {
+   "text": "*Papa ke phone* mein",
+   "start": 68.831,
+   "end": 69.976
+  },
+  {
+   "text": "ek *alarm* mila.",
+   "start": 69.976,
+   "end": 71.285
+  },
+  {
+   "text": "*Roz,*",
+   "start": 71.285,
+   "end": 72.053
+  },
+  {
+   "text": "raat *nau baje* ka.",
+   "start": 72.053,
+   "end": 73.656
+  },
+  {
+   "text": "Uspe *likha* tha…",
+   "start": 73.656,
+   "end": 75.214
+  },
+  {
+   "text": "*Bete ko phone* karna hai.",
+   "start": 75.214,
+   "end": 77.384
+  },
+  {
+   "text": "Zyada der *nahi…*",
+   "start": 77.384,
+   "end": 78.954
+  },
+  {
+   "text": "Woh *busy* rehta hai.",
+   "start": 78.954,
+   "end": 80.004
+  },
+  {
+   "text": "Ab *har raat,*",
+   "start": 81.504,
+   "end": 82.368
+  },
+  {
+   "text": "theek *nau baje,*",
+   "start": 82.368,
+   "end": 83.437
+  },
+  {
+   "text": "phone *main* karta hoon.",
+   "start": 83.437,
+   "end": 84.891
+  },
+  {
+   "text": "Aur ab…",
+   "start": 84.891,
+   "end": 85.758
+  },
+  {
+   "text": "*pehle main nahi kaatta.*",
+   "start": 85.758,
+   "end": 88.157
+  },
+  {
+   "text": "*Mummy…*",
+   "start": 88.157,
+   "end": 89.193
+  },
+  {
+   "text": "*khana kha liya?*",
+   "start": 89.193,
+   "end": 89.756
+  }
+ ]
+}
