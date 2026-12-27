@@ -1,0 +1,271 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 53.31,
+ "lines": [
+  {
+   "text": "*Mummy ne kaha tha,*",
+   "start": 0.0,
+   "end": 0.932
+  },
+  {
+   "text": "TV *paas se* mat dekho,",
+   "start": 0.932,
+   "end": 2.087
+  },
+  {
+   "text": "aankhein *chaukor* ho jaayengi…",
+   "start": 2.087,
+   "end": 3.444
+  },
+  {
+   "text": "maine *naak laga ke* dekha.",
+   "start": 3.444,
+   "end": 4.737
+  },
+  {
+   "text": "Agli subah,",
+   "start": 4.737,
+   "end": 5.334
+  },
+  {
+   "text": "meri *dono aankhein*",
+   "start": 5.334,
+   "end": 6.025
+  },
+  {
+   "text": "*TV ban gayi.*",
+   "start": 6.025,
+   "end": 7.235
+  },
+  {
+   "text": "*Palak* jhapkao,",
+   "start": 7.235,
+   "end": 7.845
+  },
+  {
+   "text": "toh *channel* badal jaata.",
+   "start": 7.845,
+   "end": 9.079
+  },
+  {
+   "text": "School mein teacher ne poocha,",
+   "start": 9.079,
+   "end": 10.312
+  },
+  {
+   "text": "*jawaab* kya hai?",
+   "start": 10.312,
+   "end": 11.122
+  },
+  {
+   "text": "Meri aankhon mein",
+   "start": 11.122,
+   "end": 11.8
+  },
+  {
+   "text": "*ad aa gayi.*",
+   "start": 11.8,
+   "end": 12.6
+  },
+  {
+   "text": "Papa ne *gali* mein",
+   "start": 12.6,
+   "end": 13.403
+  },
+  {
+   "text": "*kursiyaan* laga di…",
+   "start": 13.403,
+   "end": 14.261
+  },
+  {
+   "text": "*World Cup final,*",
+   "start": 14.261,
+   "end": 15.282
+  },
+  {
+   "text": "*mere muh pe.*",
+   "start": 15.282,
+   "end": 16.011
+  },
+  {
+   "text": "Ticket, *50 rupaye.*",
+   "start": 16.011,
+   "end": 17.178
+  },
+  {
+   "text": "*Aakhri ball…*",
+   "start": 17.178,
+   "end": 18.202
+  },
+  {
+   "text": "aur mujhe",
+   "start": 18.202,
+   "end": 18.609
+  },
+  {
+   "text": "*chheenk* aa gayi.",
+   "start": 18.609,
+   "end": 19.971
+  },
+  {
+   "text": "Phir *ek raat,*",
+   "start": 19.971,
+   "end": 20.728
+  },
+  {
+   "text": "meri aankhon mein",
+   "start": 20.728,
+   "end": 21.486
+  },
+  {
+   "text": "*meri apni yaadein*",
+   "start": 21.486,
+   "end": 22.305
+  },
+  {
+   "text": "chalne lagi.",
+   "start": 22.305,
+   "end": 23.1
+  },
+  {
+   "text": "Mera *paanchva* janmdin.",
+   "start": 23.1,
+   "end": 24.283
+  },
+  {
+   "text": "Sab *baithe* the…",
+   "start": 24.283,
+   "end": 25.22
+  },
+  {
+   "text": "mummy *khadi* thi.",
+   "start": 25.22,
+   "end": 26.184
+  },
+  {
+   "text": "*Diwali* ka khaana.",
+   "start": 26.184,
+   "end": 27.145
+  },
+  {
+   "text": "Sab *baithe* the…",
+   "start": 27.145,
+   "end": 28.126
+  },
+  {
+   "text": "mummy *khadi* thi.",
+   "start": 28.126,
+   "end": 29.101
+  },
+  {
+   "text": "Mera *bukhaar.*",
+   "start": 29.101,
+   "end": 29.896
+  },
+  {
+   "text": "Main *leta* tha…",
+   "start": 29.896,
+   "end": 30.897
+  },
+  {
+   "text": "mummy *khadi* thi.",
+   "start": 30.897,
+   "end": 32.016
+  },
+  {
+   "text": "Papa ne",
+   "start": 32.016,
+   "end": 32.462
+  },
+  {
+   "text": "*das saal* ki recording",
+   "start": 32.462,
+   "end": 33.353
+  },
+  {
+   "text": "dekh li.",
+   "start": 33.353,
+   "end": 33.831
+  },
+  {
+   "text": "Phir *dheere se* poocha…",
+   "start": 33.831,
+   "end": 34.938
+  },
+  {
+   "text": "Tum *baithti* kab ho?",
+   "start": 34.938,
+   "end": 36.347
+  },
+  {
+   "text": "Main *baith gayi,*",
+   "start": 36.347,
+   "end": 37.685
+  },
+  {
+   "text": "toh *ghar* kaun chalaayega?",
+   "start": 37.685,
+   "end": 40.263
+  },
+  {
+   "text": "Maine *apni kursi* kheenchi…",
+   "start": 40.263,
+   "end": 41.717
+  },
+  {
+   "text": "aur bola,",
+   "start": 41.717,
+   "end": 42.361
+  },
+  {
+   "text": "Mummy, aaj *aap baitho.*",
+   "start": 42.361,
+   "end": 44.011
+  },
+  {
+   "text": "Woh *baithi…*",
+   "start": 44.011,
+   "end": 45.05
+  },
+  {
+   "text": "aur *do minute* mein",
+   "start": 45.05,
+   "end": 45.973
+  },
+  {
+   "text": "*so gayi.*",
+   "start": 45.973,
+   "end": 47.131
+  },
+  {
+   "text": "Us raat",
+   "start": 47.131,
+   "end": 47.554
+  },
+  {
+   "text": "ek *nayi recording* aayi…",
+   "start": 47.554,
+   "end": 48.844
+  },
+  {
+   "text": "*pehli baar,*",
+   "start": 48.844,
+   "end": 49.727
+  },
+  {
+   "text": "mummy *baithi* thi.",
+   "start": 49.727,
+   "end": 51.25
+  },
+  {
+   "text": "Aur yeh sab",
+   "start": 51.25,
+   "end": 51.694
+  },
+  {
+   "text": "isliye hua kyunki—",
+   "start": 51.694,
+   "end": 52.96
+  }
+ ]
+}
