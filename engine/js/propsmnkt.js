@@ -29,6 +29,7 @@
 import * as THREE from 'three';
 import { PROPS } from './props.js';
 import { SETS } from './sets.js';
+import './props90.js';   // eps 90 + 91
 import { ACTIONS } from './poses.js';
 import { M, mesh, box, cyl, sph, rng, fitText, canvasTex } from './util.js';
 
