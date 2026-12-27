@@ -1546,6 +1546,9 @@
   {
    "set": "mnkt_rasoi",
    "mood": "vivid",
+   "setOpts": {
+    "kadhaiS": 0.2
+   },
    "props": [
     {
      "type": "gumbelly90",
@@ -1702,8 +1705,7 @@
     "Mummy *ek haath* se",
     "roti banaati…",
     "*doosre haath* mein main."
-   ],
-   "setOpts": {}
+   ]
   },
   {
    "set": "chhat",
