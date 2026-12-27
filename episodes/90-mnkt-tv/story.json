@@ -124,6 +124,23 @@
      "y": 3.15,
      "ch": "cartoon",
      "light": 14
+    },
+    {
+     "type": "mnktstamp",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "y": 0.52,
+     "life": 2.0,
+     "anim": [
+      {
+       "do": "slam",
+       "at": 0.12,
+       "dur": 0.14
+      }
+     ]
     }
    ],
    "cast": {
@@ -139,8 +156,8 @@
      "do": [
       {
        "do": "pose",
-       "at": 0,
-       "dur": 60,
+       "at": -1,
+       "dur": 61,
        "hold": true,
        "fade": 0.25,
        "pose": {
@@ -214,6 +231,14 @@
     "*Mummy ne kaha tha,*",
     "TV *paas se* mat dekho,",
     "aankhein *chaukor* ho jaayengi…"
+   ],
+   "fx": [
+    {
+     "shake": 0.06,
+     "at": 0.26,
+     "dur": 0.2,
+     "sfx": false
+    }
    ]
   },
   {
@@ -249,8 +274,8 @@
      "do": [
       {
        "do": "pose",
-       "at": 0,
-       "dur": 60,
+       "at": -1,
+       "dur": 61,
        "hold": true,
        "fade": 0.25,
        "pose": {
@@ -345,23 +370,6 @@
        "do": "ch",
        "at": "TV ban+.5",
        "v": "cartoon"
-      }
-     ]
-    },
-    {
-     "type": "mnktstamp",
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "y": 0.4,
-     "life": 0.75,
-     "anim": [
-      {
-       "do": "slam",
-       "at": "TV ban+.2",
-       "dur": 0.14
       }
      ]
     }
@@ -1711,8 +1719,8 @@
      "do": [
       {
        "do": "pose",
-       "at": 0,
-       "dur": 60,
+       "at": -1,
+       "dur": 61,
        "hold": true,
        "fade": 0.3,
        "pose": {
@@ -2123,8 +2131,8 @@
      "do": [
       {
        "do": "pose",
-       "at": 0,
-       "dur": 60,
+       "at": -1,
+       "dur": 61,
        "hold": true,
        "fade": 0.25,
        "pose": {
@@ -2398,8 +2406,8 @@
      "do": [
       {
        "do": "pose",
-       "at": 0,
-       "dur": 60,
+       "at": -1,
+       "dur": 61,
        "hold": true,
        "fade": 0.25,
        "pose": {
@@ -2557,8 +2565,8 @@
      "do": [
       {
        "do": "pose",
-       "at": 0,
-       "dur": 60,
+       "at": -1,
+       "dur": 61,
        "hold": true,
        "fade": 0.25,
        "pose": {
@@ -2953,6 +2961,33 @@
     "table": false,
     "nightWin": true
    },
+   "props": [
+    {
+     "type": "mnktstamp",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "y": 0.66,
+     "life": 2,
+     "anim": [
+      {
+       "do": "slam",
+       "at": 3.27,
+       "dur": 0.14
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "shake": 0.05,
+     "at": 3.41,
+     "dur": 0.15,
+     "sfx": false
+    }
+   ],
    "cast": {
     "mummy": {
      "at": [
@@ -3020,682 +3055,6 @@
    "lines": [
     "Main *baith gayi,*",
     "toh *ghar* kaun chalaayega?"
-   ]
-  },
-  {
-   "set": "mnkt_ghar",
-   "mood": "vivid",
-   "setOpts": {
-    "table": false,
-    "nightWin": true
-   },
-   "props": [
-    {
-     "type": "chair",
-     "at": [
-      -4.6,
-      0,
-      2.2
-     ],
-     "yaw": 0,
-     "color": "#1f6fe0",
-     "move": {
-      "to": [
-       1.0,
-       0,
-       2.2
-      ],
-      "at": 0.1,
-      "dur": 1.0
-     }
-    },
-    {
-     "type": "tveyes90",
-     "follow": "me",
-     "ch": "mom",
-     "anim": [
-      {
-       "do": "ch",
-       "at": "bola",
-       "v": "off"
-      }
-     ]
-    }
-   ],
-   "cast": {
-    "me": {
-     "at": [
-      -6.3,
-      0,
-      2.2
-     ],
-     "face": 90,
-     "size": 0.74,
-     "expr": "sad2",
-     "do": [
-      {
-       "do": "move",
-       "at": 0.1,
-       "dur": 1.0,
-       "to": [
-        -0.7,
-        0,
-        2.2
-       ],
-       "face": 60
-      },
-      {
-       "do": "pose",
-       "at": 0,
-       "dur": 1.15,
-       "pose": {
-        "aL": [
-         -1.4,
-         0,
-         0
-        ],
-        "aR": [
-         -1.4,
-         0,
-         0
-        ],
-        "up": [
-         0.25,
-         0,
-         0
-        ]
-       }
-      },
-      {
-       "expr": "softsmile",
-       "at": "Mummy"
-      },
-      {
-       "do": "pose",
-       "at": "Mummy",
-       "dur": 60,
-       "hold": true,
-       "fade": 0.25,
-       "pose": {
-        "aR": [
-         -1.2,
-         0.1,
-         0
-        ],
-        "aL": [
-         -0.2,
-         0,
-         0.2
-        ]
-       }
-      }
-     ]
-    },
-    "mummy": {
-     "at": [
-      3.3,
-      0,
-      -0.4
-     ],
-     "face": -50,
-     "expr": "surprised",
-     "hold": {
-      "type": "jhadu90"
-     },
-     "do": [
-      {
-       "expr": "sad2",
-       "at": "Mummy"
-      },
-      {
-       "expr": "tearsmile2",
-       "at": "Mummy+.7"
-      }
-     ]
-    }
-   },
-   "camera": {
-    "raw": {
-     "from": {
-      "pos": [
-       0.2,
-       5.6,
-       16.4
-      ],
-      "look": [
-       0.2,
-       3.5,
-       1
-      ],
-      "fov": 48
-     },
-     "to": {
-      "pos": [
-       0.8,
-       5.5,
-       15.4
-      ],
-      "look": [
-       0.9,
-       3.5,
-       1
-      ],
-      "fov": 48
-     }
-    },
-    "cuts": [
-     {
-      "raw": {
-       "from": {
-        "pos": [
-         1.2,
-         5.1,
-         13.2
-        ],
-        "look": [
-         1.3,
-         3.7,
-         0.8
-        ],
-        "fov": 48
-       },
-       "to": {
-        "pos": [
-         1.3,
-         5.0,
-         12.4
-        ],
-        "look": [
-         1.3,
-         3.7,
-         0.8
-        ],
-        "fov": 48
-       }
-      },
-      "at": "Mummy"
-     }
-    ]
-   },
-   "lines": [
-    "Maine *apni kursi* kheenchi…",
-    "aur bola,",
-    "Mummy, aaj *aap baitho.*"
-   ]
-  },
-  {
-   "set": "mnkt_ghar",
-   "mood": "vivid",
-   "setOpts": {
-    "table": false,
-    "nightWin": true
-   },
-   "props": [
-    {
-     "type": "chair",
-     "at": [
-      0.2,
-      0,
-      1.4
-     ],
-     "yaw": 0,
-     "color": "#1f6fe0"
-    }
-   ],
-   "cast": {
-    "mummy": {
-     "at": [
-      0.2,
-      0,
-      1.4
-     ],
-     "face": 0,
-     "expr": "softsmile",
-     "do": [
-      {
-       "expr": "tearsmile2",
-       "at": 0.3
-      },
-      {
-       "expr": "sleepy",
-       "at": "do minute"
-      },
-      {
-       "do": "pose",
-       "at": "do minute+.3",
-       "dur": 60,
-       "hold": true,
-       "fade": 0.8,
-       "pose": {
-        "neck": [
-         0.36,
-         0,
-         0.2
-        ],
-        "up": [
-         0.05,
-         0,
-         0.04
-        ],
-        "aL": [
-         -0.55,
-         -0.25,
-         0
-        ],
-        "aR": [
-         -0.55,
-         0.25,
-         0
-        ]
-       }
-      },
-      {
-       "expr": "sleepshut",
-       "at": "so gayi"
-      }
-     ],
-     "base": "sit",
-     "seat": 1.4
-    },
-    "papa": {
-     "at": [
-      -3.6,
-      0,
-      -1.4
-     ],
-     "face": 30,
-     "expr": "softsmile",
-     "hold": {
-      "type": "jhadu90"
-     },
-     "do": [
-      {
-       "do": "hold",
-       "at": 0,
-       "dur": 60
-      }
-     ]
-    },
-    "me": {
-     "at": [
-      3.3,
-      0,
-      -0.6
-     ],
-     "face": -35,
-     "size": 0.74,
-     "expr": "softsmile"
-    }
-   },
-   "camera": {
-    "raw": {
-     "from": {
-      "pos": [
-       0.1,
-       5.2,
-       12.6
-      ],
-      "look": [
-       0.1,
-       3.9,
-       0.8
-      ],
-      "fov": 48
-     },
-     "to": {
-      "pos": [
-       0.2,
-       4.8,
-       8.6
-      ],
-      "look": [
-       0.2,
-       3.7,
-       1.2
-      ],
-      "fov": 48
-     }
-    }
-   },
-   "lines": [
-    "Woh *baithi…*",
-    "aur *do minute* mein",
-    "*so gayi.*"
-   ]
-  },
-  {
-   "set": "mnkt_ghar",
-   "mood": "vivid",
-   "setOpts": {
-    "table": false,
-    "nightWin": true
-   },
-   "props": [
-    {
-     "type": "tveyes90",
-     "follow": "me",
-     "ch": "off",
-     "anim": [
-      {
-       "do": "ch",
-       "at": "nayi",
-       "v": "static"
-      },
-      {
-       "do": "ch",
-       "at": "nayi+.25",
-       "v": "momsit"
-      }
-     ]
-    }
-   ],
-   "cast": {
-    "me": {
-     "at": [
-      0,
-      0,
-      1.4
-     ],
-     "face": 0,
-     "size": 0.74,
-     "expr": "surprised",
-     "do": [
-      {
-       "expr": "tearsmile2",
-       "at": "nayi+.4"
-      }
-     ]
-    }
-   },
-   "camera": {
-    "raw": {
-     "from": {
-      "pos": [
-       0.4,
-       3.9,
-       6.2
-      ],
-      "look": [
-       0,
-       3.4,
-       1.4
-      ],
-      "fov": 46
-     },
-     "to": {
-      "pos": [
-       0,
-       3.8,
-       4.6
-      ],
-      "look": [
-       0,
-       3.45,
-       1.4
-      ],
-      "fov": 46
-     }
-    }
-   },
-   "lines": [
-    "Us raat",
-    "ek *nayi recording* aayi…"
-   ]
-  },
-  {
-   "set": "mnkt_ghar",
-   "mood": "vivid",
-   "setOpts": {
-    "table": false,
-    "nightWin": true
-   },
-   "in": {
-    "type": "glitch"
-   },
-   "props": [
-    {
-     "type": "chair",
-     "at": [
-      0,
-      0,
-      1.4
-     ],
-     "yaw": 0,
-     "color": "#1f6fe0"
-    },
-    {
-     "type": "crt90",
-     "date": "AAJ · PEHLI BAAR",
-     "ring": [
-      0.5,
-      0.43,
-      0.3,
-      0.23
-     ],
-     "ringColor": "#ff5f8f",
-     "anim": [
-      {
-       "do": "ring",
-       "at": "baithi",
-       "dur": 0.35
-      }
-     ]
-    }
-   ],
-   "cast": {
-    "mummy": {
-     "at": [
-      0,
-      0,
-      1.4
-     ],
-     "face": 0,
-     "expr": "sleepshut",
-     "do": [
-      {
-       "do": "pose",
-       "at": 0,
-       "dur": 60,
-       "hold": true,
-       "fade": 0.25,
-       "pose": {
-        "neck": [
-         0.36,
-         0,
-         0.2
-        ],
-        "up": [
-         0.05,
-         0,
-         0.04
-        ],
-        "aL": [
-         -0.55,
-         -0.25,
-         0
-        ],
-        "aR": [
-         -0.55,
-         0.25,
-         0
-        ]
-       }
-      }
-     ],
-     "base": "sit",
-     "seat": 1.4
-    },
-    "papa": {
-     "at": [
-      -3.3,
-      0,
-      -2.4
-     ],
-     "face": 20,
-     "expr": "softsmile",
-     "hold": {
-      "type": "jhadu90"
-     },
-     "do": [
-      {
-       "do": "hold",
-       "at": 0,
-       "dur": 60
-      }
-     ]
-    },
-    "dadi": {
-     "at": [
-      3.3,
-      0,
-      -2.4
-     ],
-     "face": -20,
-     "expr": "tearsmile2"
-    }
-   },
-   "camera": {
-    "raw": {
-     "from": {
-      "pos": [
-       0,
-       5.6,
-       13.0
-      ],
-      "look": [
-       0,
-       3.8,
-       0.8
-      ],
-      "fov": 48
-     },
-     "to": {
-      "pos": [
-       0,
-       5.0,
-       8.8
-      ],
-      "look": [
-       0,
-       3.9,
-       1.2
-      ],
-      "fov": 48
-     }
-    }
-   },
-   "lines": [
-    "*pehli baar,*",
-    "mummy *baithi* thi."
-   ]
-  },
-  {
-   "set": "mnkt_ghar",
-   "mood": "vivid",
-   "setOpts": {
-    "table": false
-   },
-   "props": [
-    {
-     "type": "tvset90",
-     "at": [
-      2.45,
-      0,
-      1.7
-     ],
-     "yaw": -96,
-     "y": 3.15,
-     "ch": "cartoon",
-     "light": 14
-    }
-   ],
-   "cast": {
-    "me": {
-     "at": [
-      0.75,
-      0,
-      1.7
-     ],
-     "face": 84,
-     "size": 0.74,
-     "expr": "grin",
-     "do": [
-      {
-       "do": "pose",
-       "at": 0,
-       "dur": 60,
-       "hold": true,
-       "fade": 0.25,
-       "pose": {
-        "up": [
-         0.07,
-         0,
-         0
-        ],
-        "aL": [
-         -0.2,
-         0,
-         0.25
-        ],
-        "aR": [
-         -0.2,
-         0,
-         -0.25
-        ]
-       }
-      }
-     ]
-    },
-    "mummy": {
-     "at": [
-      -2.0,
-      0,
-      -0.6
-     ],
-     "face": 40,
-     "expr": "angry2",
-     "do": [
-      {
-       "do": "wag",
-       "at": 0,
-       "dur": 9
-      }
-     ]
-    }
-   },
-   "camera": {
-    "raw": {
-     "from": {
-      "pos": [
-       0.1,
-       4.9,
-       15.0
-      ],
-      "look": [
-       0.1,
-       3.6,
-       1
-      ],
-      "fov": 48
-     },
-     "to": {
-      "pos": [
-       0.1,
-       4.9,
-       15.0
-      ],
-      "look": [
-       0.1,
-       3.6,
-       1
-      ],
-      "fov": 48
-     }
-    }
-   },
-   "lines": [
-    "Aur yeh sab",
-    "isliye hua kyunki—"
    ]
   }
  ]

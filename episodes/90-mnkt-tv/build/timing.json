@@ -1,6 +1,6 @@
 {
  "source": "whisper word timestamps + pause detection (hand-mapped)",
- "total": 53.31,
+ "total": 40.343,
  "lines": [
   {
    "text": "*Mummy ne kaha tha,*",
@@ -205,67 +205,7 @@
   {
    "text": "toh *ghar* kaun chalaayega?",
    "start": 37.685,
-   "end": 40.263
-  },
-  {
-   "text": "Maine *apni kursi* kheenchi…",
-   "start": 40.263,
-   "end": 41.717
-  },
-  {
-   "text": "aur bola,",
-   "start": 41.717,
-   "end": 42.361
-  },
-  {
-   "text": "Mummy, aaj *aap baitho.*",
-   "start": 42.361,
-   "end": 44.011
-  },
-  {
-   "text": "Woh *baithi…*",
-   "start": 44.011,
-   "end": 45.05
-  },
-  {
-   "text": "aur *do minute* mein",
-   "start": 45.05,
-   "end": 45.973
-  },
-  {
-   "text": "*so gayi.*",
-   "start": 45.973,
-   "end": 47.131
-  },
-  {
-   "text": "Us raat",
-   "start": 47.131,
-   "end": 47.554
-  },
-  {
-   "text": "ek *nayi recording* aayi…",
-   "start": 47.554,
-   "end": 48.844
-  },
-  {
-   "text": "*pehli baar,*",
-   "start": 48.844,
-   "end": 49.727
-  },
-  {
-   "text": "mummy *baithi* thi.",
-   "start": 49.727,
-   "end": 51.25
-  },
-  {
-   "text": "Aur yeh sab",
-   "start": 51.25,
-   "end": 51.694
-  },
-  {
-   "text": "isliye hua kyunki—",
-   "start": 51.694,
-   "end": 52.96
+   "end": 39.563
   }
  ]
 }
