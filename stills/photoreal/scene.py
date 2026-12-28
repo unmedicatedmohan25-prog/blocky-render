@@ -4,7 +4,7 @@ import numpy as np
 from mathutils import Vector
 A = sys.argv[sys.argv.index('--') + 1:]; src, out, pct, spp = A[0], A[1], int(A[2]), int(A[3]); bord = [float(x) for x in A[4:8]]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-d = open(src, 'rb').read(); n = struct.unpack('<I', d[:4])[0]; H = json.loads(d[8:8 + n]); base = 8 + n; tmp = tempfile.mkdtemp()
+FILM = None; d = open(src, 'rb').read(); n = struct.unpack('<I', d[:4])[0]; H = json.loads(d[8:8 + n]); base = 8 + n; tmp = tempfile.mkdtemp()
 f32 = lambda a, k: np.frombuffer(d, '<f4', a[1], base + a[0]).reshape(-1, k); u32 = lambda a: np.frombuffer(d, '<u4', a[1], base + a[0])
 yup = lambda a: np.stack([a[:, 0], -a[:, 2], a[:, 1]], 1).astype('f4'); Y = lambda p: Vector((p[0], -p[2], p[1]))
 
@@ -110,35 +110,72 @@ def material(i, h):
     if nme == 'seatgrey' or tris == 588: painted(b, tuple(col) if nme != 'seatgrey' else (.20, .215, .215), rough=.45, wear=.6, dirt=.6, er=.003); return b.m
     b.pr(c4(col), h['rough'], h['metal']); return b.m
 
+FR = H.get('frames'); DARK = H.get('dark')
 SKY, CAMSKY, HAZE = (3.0, .72, (.36, .58, .88, 1.)) if not H['day'] else (1.0, .85, (.40, .60, .88, 1.))
+if DARK: SKY, CAMSKY = .03, .0
 HI = []
 for i, h in enumerate(H['m']):
     P, N, UV, I = yup(f32(h['P'], 3)), yup(f32(h['N'], 3)), f32(h['U'], 2), u32(h['I']); me = bpy.data.meshes.new(f'g{i}'); nt = len(I) // 3
     me.vertices.add(len(P)); me.vertices.foreach_set('co', P.ravel()); me.loops.add(len(I)); me.loops.foreach_set('vertex_index', I.astype('i4')); me.polygons.add(nt); me.polygons.foreach_set('loop_start', np.arange(0, len(I), 3, dtype='i4')); me.polygons.foreach_set('use_smooth', np.ones(nt, bool))
     uv = me.uv_layers.new(); uv.data.foreach_set('uv', UV[I].ravel()); me.update(calc_edges=True); me.validate(clean_customdata=False)
     if len(me.loops) == len(I): me.normals_split_custom_set_from_vertices(N.tolist())
-    o = bpy.data.objects.new(h['name'] or f'm{i}', me); sc.collection.objects.link(o); me.materials.append(material(i, h)); HI.append((o, h))
+    o = bpy.data.objects.new(h['name'] or f'm{i}', me); sc.collection.objects.link(o); mt = material(i, h); me.materials.append(mt); HI.append((o, h))
+    if FR and h['hi']: av = mt.node_tree.nodes.new('ShaderNodeOutputAOV'); av.aov_name = f"h{h['hi'] - 1}"; av.inputs['Value'].default_value = 1.
     if h['sp'] or h['basic']: o.visible_shadow = False
     if h['name'] in ('paper', 'wood', 'pencil'): o.visible_glossy = False
 
 # sky: clear blue, soft clouds, hazy horizon, tilted with the plane
 w = sc.world = bpy.data.worlds.new('w'); w.use_nodes = True; t = w.node_tree; t.nodes.clear(); b = B('tmp'); b.t = t; b.o = b.n('ShaderNodeOutputWorld')
-g = b.n('ShaderNodeTexCoord').outputs['Generated']; mp = b.n('ShaderNodeMapping'); b.set(mp.inputs[0], g); mp.inputs['Rotation'].default_value = (0, .16 if H['cap'].startswith('Pilot behosh') else 0, 0); s = b.n('ShaderNodeSeparateXYZ'); b.set(s.inputs[0], mp.outputs[0]); z = b.math('MAXIMUM', s.outputs[2], 0.)
+g = b.n('ShaderNodeTexCoord').outputs['Generated']; mp = b.n('ShaderNodeMapping'); b.set(mp.inputs[0], g); mp.inputs['Rotation'].default_value = (0, H.get('tilt') or (.16 if H['cap'].startswith('Pilot behosh') else 0), 0); s = b.n('ShaderNodeSeparateXYZ'); b.set(s.inputs[0], mp.outputs[0]); z = b.math('MAXIMUM', s.outputs[2], 0.)
 k = b.mix(b.math('POWER', b.ramp(z, .0, .75), .55), HAZE, (.035, .15, .56, 1)); q = b.math('ADD', z, .16); cv = b.n('ShaderNodeCombineXYZ'); b.set(cv.inputs[0], b.math('DIVIDE', s.outputs[0], q)); b.set(cv.inputs[1], b.math('DIVIDE', s.outputs[1], q))
 nz = b.n('ShaderNodeTexNoise'); b.set(nz.inputs['Vector'], cv.outputs[0]); nz.inputs['Scale'].default_value = 1.1; nz.inputs['Detail'].default_value = 9; nz.inputs['Roughness'].default_value = .56; cl = b.math('MULTIPLY', b.ramp(nz.outputs[0], .50, .66), b.ramp(z, .004, .05)); k = b.mix(b.math('MULTIPLY', cl, .92), k, b.mix(b.ramp(nz.outputs[0], .56, .78), (1.0, 1.0, 1.0, 1), (.66, .71, .80, 1)))
 bg = b.n('ShaderNodeBackground'); b.set(bg.inputs[0], k); lp = b.n('ShaderNodeLightPath'); b.set(bg.inputs[1], b.ramp(lp.outputs['Is Camera Ray'], 0., 1., SKY, CAMSKY)); t.links.new(bg.outputs[0], b.o.inputs[0])
-sd = Y((.64, .50, -.30) if not H['day'] else (.5, .62, .45)).normalized(); L = bpy.data.lights.new('sun', 'SUN'); L.energy = 15 if not H['day'] else 4.2; L.angle = .012; L.color = (1, .90, .74); so = bpy.data.objects.new('sun', L); so.rotation_euler = sd.to_track_quat('Z', 'Y').to_euler(); sc.collection.objects.link(so)
+sd = Y((.64, .50, -.30) if not H['day'] else (.5, .62, .45)).normalized(); L = bpy.data.lights.new('sun', 'SUN'); L.energy = 0 if DARK else 15 if not H['day'] else 4.2; L.angle = .012; L.color = (1, .90, .74); so = bpy.data.objects.new('sun', L); so.rotation_euler = sd.to_track_quat('Z', 'Y').to_euler(); sc.collection.objects.link(so)
 # daylight from the cabin door behind, plus faint panel floodlight
 def area(p, look, size, e, c): l = bpy.data.lights.new('a', 'AREA'); l.energy = e; l.size = size; l.color = c; q = bpy.data.objects.new('a', l); q.location = Y(p); q.rotation_euler = (Y(look) - Y(p)).to_track_quat('-Z', 'Y').to_euler(); q.visible_camera = q.visible_glossy = False; sc.collection.objects.link(q)
-if not H['day']:
+if DARK: area((-.9, 2.2, 1.2), (0, 1.1, 0), .8, 14, (.55, .78, 1.)); area((.9, .7, 1.0), (0, 1.0, 0), .5, 4, (1., .62, .35))
+elif not H['day']:
     area((0, 1.75, 2.35), (0, 1.1, .4), .7, 16, (1, .90, .78)); area((0, 1.155, .16), (0, .85, .02), .25, .5, (1, .78, .52))
-    if 'Pedal' in H['cap']: area((.38, .80, .42), (.60, .18, 0), .25, 3.5, (1, .88, .72))
-    if 'zinda' in H['cap']: area((.25, 1.62, .15), (-.56, 1.05, 1.0), .5, 9, (1, .92, .82))
+    if 'Pedal' in H['cap'] or H.get('feet'): area((.38, .80, .42), (.60, .18, 0), .25, 3.5, (1, .88, .72))
+    if 'zinda' in H['cap'] or H.get('wake'): area((.25, 1.62, .15), (-.56, 1.05, 1.0), .5, 9, (1, .92, .82))
 C = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', C); sc.collection.objects.link(co); sc.camera = co; co.location = Y(H['cam']); co.rotation_euler = (Y(H['look']) - Y(H['cam'])).to_track_quat('-Z', 'Y').to_euler(); C.sensor_fit = 'VERTICAL'; C.sensor_height = 36; C.lens = 18 / math.tan(math.radians(H['fov']) / 2); C.clip_start = .02; C.clip_end = 2e4; FD = (Y(H['look']) - Y(H['cam'])).length; C.dof.use_dof = not H['day']; C.dof.focus_distance = FD if FD < 1.6 else 2.0; C.dof.aperture_fstop = C.lens / 1000 / (2 * (H['ap'] or .0022) * .8)
 sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 7; cy.diffuse_bounces = 4; cy.glossy_bounces = 3; cy.transparent_max_bounces = 64; cy.sample_clamp_indirect = 4; cy.caustics_reflective = cy.caustics_refractive = False
 r = sc.render; r.threads_mode = 'FIXED'; r.threads = int(os.environ.get('THREADS', '3')); r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, pct; r.filepath = os.path.abspath(out); r.image_settings.file_format = 'PNG'; cy.use_auto_tile = True; cy.tile_size = 1024
 if bord: r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_min_y, r.border_max_x, r.border_max_y = bord
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EXPO', '.8' if not H['day'] else '.15'))
+if FR:  # film: move the parts and the camera, frame by frame; masks for the outlines come from the same render
+    from mathutils import Matrix
+    import OpenImageIO as oiio
+    Cv = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))); Ci = Cv.inverted(); vl = sc.view_layers[0]; nh = H['nh']
+    for q in range(nh): a_ = vl.aovs.add(); a_.name = f'h{q}'; a_.type = 'VALUE'
+    r.use_persistent_data = True; cy.seed = 7; cy.adaptive_threshold = .04; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; r.resolution_x, r.resolution_y = 1080, 1920
+    for f in FR:
+        t0 = time.time()
+        for o, h in HI:
+            if h['dy']:
+                e = f['d'][h['dy'] - 1]; o.hide_render = not e
+                if e: o.matrix_world = Cv @ Matrix([e[k::4] for k in range(4)]) @ Ci
+        co.location = Y(f['cam']); co.rotation_euler = (Y(f['look']) - Y(f['cam'])).to_track_quat('-Z', 'Y').to_euler(); C.lens = 18 / math.tan(math.radians(f['fov']) / 2)
+        if not H['day']: fd = (Y(f['look']) - Y(f['cam'])).length; C.dof.focus_distance = fd if fd < 1.6 else 2.0
+        base_ = os.path.join(os.path.abspath(out), f"{f['n']:05d}"); bpy.ops.render.render(); im = bpy.data.images['Render Result']; st = r.image_settings
+        if hasattr(st, 'media_type'): st.media_type = 'IMAGE'
+        st.file_format = 'JPEG'; st.quality = 96; st.color_mode = 'RGB'; im.save_render(base_ + '.jpg', scene=sc)
+        if nh:
+            if hasattr(st, 'media_type'): st.media_type = 'MULTI_LAYER_IMAGE'
+            st.file_format = 'OPEN_EXR_MULTILAYER'; im.save_render(base_ + '.exr', scene=sc); ex = oiio.ImageInput.open(base_ + '.exr'); found = {}; k = 0
+            while ex.seek_subimage(k, 0):
+                sp = ex.spec(); px = ex.read_image(k, 0, 0, sp.nchannels, 'float')
+                for c, nm in enumerate(sp.channelnames):
+                    full = (sp.getattribute('name') or '') + '.' + nm
+                    for q in range(nh):
+                        if f'h{q}' in full.replace('/', '.').split('.'): found[q] = px[:, :, c]
+                k += 1
+            ex.close(); os.remove(base_ + '.exr'); assert len(found) == nh, (sorted(found), nh)
+            m = np.zeros((*found[0].shape, 4), 'f4')
+            for q in range(nh): m[..., q] = np.clip(found[q], 0, 1)
+            m[..., 3] = 1; u = (m[..., :3] * 255 + .5).astype('u1'); w_ = oiio.ImageOutput.create(base_ + '.png'); w_.open(base_ + '.png', oiio.ImageSpec(u.shape[1], u.shape[0], 3, 'uint8')); w_.write_image(u.copy(order='C')); w_.close()
+        print('FRAME', f['n'], round(time.time() - t0, 1), 's', flush=True)
+    sys.stdout.flush(); os._exit(0)
 t0 = time.time(); bpy.ops.render.render(write_still=True); print('RENDER', round(time.time() - t0), 's', flush=True)
 
 # second quick pass: white where the named part can be seen, black elsewhere

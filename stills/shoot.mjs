@@ -18,7 +18,7 @@ const { result: { targetId } } = await send('Target.createTarget', { url: 'about
 const { result: { sessionId: S } } = await send('Target.attachToTarget', { targetId, flatten: true });
 const ev = async e => { const r = await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }, S); if (r.result?.exceptionDetails) throw Error(r.result.exceptionDetails.exception?.description || 'err'); return r.result?.result?.value; };
 try {
-  await send('Page.navigate', { url: `http://127.0.0.1:${srv.address().port}/x/page.html?film=${film}&n=${N}` }, S);
+  await send('Page.navigate', { url: `http://127.0.0.1:${srv.address().port}/x/page.html?film=${film}&n=${N}&fr=${process.env.FR || ""}` }, S);
   for (let i = 0; ; i++) { const s = JSON.parse(await ev('JSON.stringify({r:!!window.READY,e:window.ERR||null})').catch(() => '{}') || '{}'); if (s.r) break; if (s.e) throw Error(s.e); if (i > 200) throw Error('not ready'); await new Promise(r => setTimeout(r, 200)); }
   for (const k of await ev('window.IDS')) { if (only && !only.split(',').includes(k)) continue; const t = Date.now(); try { const d = await ev(`SHOT('${k}')`); fs.writeFileSync(path.join(HERE, 'out', `${film}_${k}.jpg`), Buffer.from(d.split(',')[1], 'base64')); console.log(k, Date.now() - t, 'ms'); } catch (e) { console.log(k, 'FAIL', String(e).slice(0, 400)); } }
 } catch (e) { console.log(String(e.stack || e)); }
