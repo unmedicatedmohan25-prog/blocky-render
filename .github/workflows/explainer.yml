@@ -20,7 +20,7 @@ jobs:
         id: b
         with: { path: ~/blender, key: blender-5.2.3 }
       - if: steps.b.outputs.cache-hit != 'true'
-        run: mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender5.2/blender-5.2.3-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1
+        run: mkdir -p ~/blender && curl -sSfL --retry 8 --retry-all-errors https://download.blender.org/release/Blender5.2/blender-5.2.3-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1
       - run: sudo apt-get update -q && sudo apt-get install -yq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 fonts-liberation
       - uses: actions/setup-node@v4
         with: { node-version: 22 }

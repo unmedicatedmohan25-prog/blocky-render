@@ -63,7 +63,7 @@ def material(i, h):
         g = b.n('ShaderNodeBsdfGlossy'); g.inputs[1].default_value = .02; tr = b.n('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value = (.93, .97, .96, 1); m = b.n('ShaderNodeMixShader'); b.set(m.inputs[0], b.fres(.05)); b.set(m.inputs[1], tr.outputs[0]); b.set(m.inputs[2], g.outputs[0])
         df = b.n('ShaderNodeBsdfDiffuse'); df.inputs[0].default_value = (.8, .82, .82, 1); sm = b.math('ADD', b.ramp(b.noise(5, 6, .65), .52, .85, 0., .06), b.math('MULTIPLY', b.ramp(b.noise(10, 3, .6, (28, 28, 1)), .72, .75), .12)); m2 = b.n('ShaderNodeMixShader'); b.set(m2.inputs[0], sm); b.set(m2.inputs[1], m.outputs[0]); b.set(m2.inputs[2], df.outputs[0]); b.t.links.new(m2.outputs[0], b.o.inputs[0]); return b.m
     if nme == 'glass':
-        g = b.n('ShaderNodeBsdfGlossy'); b.set(g.inputs[1], b.ramp(b.noise(45, 5), .4, .75, .008, .07)); tr = b.n('ShaderNodeBsdfTransparent'); m = b.n('ShaderNodeMixShader'); b.set(m.inputs[0], b.fres(.045)); b.set(m.inputs[1], tr.outputs[0]); b.set(m.inputs[2], g.outputs[0]); b.t.links.new(m.outputs[0], b.o.inputs[0]); return b.m
+        g = b.n('ShaderNodeBsdfGlossy'); b.set(g.inputs[1], b.ramp(b.noise(45, 5), .4, .75, .008, .07)); tr = b.n('ShaderNodeBsdfTransparent'); m = b.n('ShaderNodeMixShader'); b.set(m.inputs[0], b.math('MULTIPLY', b.fres(.045), .4)); b.set(m.inputs[1], tr.outputs[0]); b.set(m.inputs[2], g.outputs[0]); b.t.links.new(m.outputs[0], b.o.inputs[0]); return b.m
     if h['sp'] or h['basic']:  # smoke, radio beams, rushing air
         em = b.n('ShaderNodeEmission'); em.inputs[0].default_value = c4(col); em.inputs[1].default_value = .8; al = h['op']
         if tx: al = b.math('MULTIPLY', b.img(h).outputs[1], h['op'])
@@ -86,7 +86,7 @@ def material(i, h):
     if nme in ('bez', 'rim', 'yoke', 'blk'): painted(b, (.012, .012, .013) if nme != 'rim' else (.03, .031, .033), (.30, .30, .30) if nme != 'yoke' else (.16, .15, .14), rough=.36 if nme != 'yoke' else .3, wear=.55, dirt=.15, er=.0012, bstr=.12); return b.m
     if nme == 'knobW': painted(b, (.66, .58, .40), (.36, .27, .16), rough=.34, wear=.55, dirt=.75, er=.0014, bstr=.08); return b.m
     if nme == 'red': painted(b, (.42, .012, .012), (.5, .5, .5), rough=.36, wear=.45, dirt=.5, er=.0012); return b.m
-    if nme in ('steel', 'rivet'): r = b.ramp(b.noise(90, 5), .35, .7, .20, .48); k = b.mix(b.ramp(b.ao(.004), .2, .7, .45, 0.), (.60, .60, .585, 1) if nme == 'steel' else (.36, .37, .365, 1), (.05, .04, .03, 1)); b.pr(k, r, .95 if nme == 'steel' else .5); return b.m
+    if nme in ('steel', 'rivet'): r = b.ramp(b.noise(90, 5), .35, .7, .20, .48); k = (.56, .56, .55, 1) if nme == 'steel' else (.36, .37, .365, 1); b.pr(k, r, .95 if nme == 'steel' else .5); return b.m
     if nme == 'floor': f = b.noise(420, 3); k = b.mix(b.ramp(b.noise(5, 5), .35, .7), (.050, .054, .062, 1), (.115, .110, .102, 1)); k = b.mix(b.ramp(f, .4, .7, 0., .4), k, (.12, .115, .105, 1)); b.pr(k, .95, nrm=b.bump(f, .9, .003)); return b.m
     if nme == 'leather': b.pr((.014, .013, .013, 1), b.ramp(b.noise(40), .3, .7, .38, .62), nrm=b.bump(b.noise(380, 4), .35, .001)); return b.m
     if nme == 'belt': w = b.n('ShaderNodeTexWave', bands_direction='DIAGONAL'); b.set(w.inputs['Vector'], b.obj()); w.inputs['Scale'].default_value = 160; b.pr(b.mix(w.outputs[1], (.014, .02, .032, 1), (.05, .06, .08, 1)), .8, nrm=b.bump(w.outputs[1], .4, .001)); return b.m
@@ -100,10 +100,10 @@ def material(i, h):
             if nme == 'glowprint': b.set(x.inputs['Emission Color'], t.outputs[0]); x.inputs['Emission Strength'].default_value = 1.5
             return b.m
         dust = b.ramp(b.noise(28, 6, .7), .45, .85, 0., .10) if not DAY else 0.; x = b.pr(b.mix(dust, t.outputs[0], (.35, .31, .25, 1)), .55)
-        if h['emap']: b.set(x.inputs['Emission Color'], t.outputs[0]); x.inputs['Emission Strength'].default_value = {1.5: 1.5, .5: .8}.get(h['ei'], .16)
+        if h['emap']: b.set(x.inputs['Emission Color'], t.outputs[0]); x.inputs['Emission Strength'].default_value = {1.5: 1.05, .5: .8}.get(h['ei'], .16)
         return b.m
     e = h['emi'] if h['ei'] > 0 and h['emi'] and max(h['emi']) > 0 else None
-    if e: hot = h['ei'] > 1; b.pr(c4(col), .3, Emission_Color=c4([x ** 1.35 for x in e]), Emission_Strength=min(h['ei'] * .75, 2.) if hot else h['ei'] * .5, Coat_Weight=.5); return b.m
+    if e: hot = h['ei'] > 1; b.pr(c4(col), .3, Emission_Color=c4([x ** 1.35 for x in e]), Emission_Strength=min(h['ei'] * .4, 1.1) if hot else h['ei'] * .5, Coat_Weight=.5); return b.m
     if DAY:  # aircraft skin: slightly uneven shine
         b.pr(c4(col), b.ramp(b.noise(.9, 6, .6), .3, .7, max(.12, h['rough'] - .10), h['rough'] + .12), h['metal'] * .8, Coat_Weight=.35 if max(col) > .4 else 0.); return b.m
     if nme == 'seatgrey' or tris == 588: painted(b, tuple(col) if nme != 'seatgrey' else (.20, .215, .215), rough=.45, wear=.6, dirt=.6, er=.003); return b.m
@@ -133,7 +133,7 @@ if not H['day']:
     if 'Pedal' in H['cap']: area((.38, .80, .42), (.60, .18, 0), .25, 3.5, (1, .88, .72))
     if 'zinda' in H['cap']: area((.25, 1.62, .15), (-.56, 1.05, 1.0), .5, 9, (1, .92, .82))
 C = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', C); sc.collection.objects.link(co); sc.camera = co; co.location = Y(H['cam']); co.rotation_euler = (Y(H['look']) - Y(H['cam'])).to_track_quat('-Z', 'Y').to_euler(); C.sensor_fit = 'VERTICAL'; C.sensor_height = 36; C.lens = 18 / math.tan(math.radians(H['fov']) / 2); C.clip_start = .02; C.clip_end = 2e4; FD = (Y(H['look']) - Y(H['cam'])).length; C.dof.use_dof = not H['day']; C.dof.focus_distance = FD if FD < 1.6 else 2.0; C.dof.aperture_fstop = C.lens / 1000 / (2 * (H['ap'] or .0022) * .8)
-sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 7; cy.diffuse_bounces = 4; cy.glossy_bounces = 3; cy.transparent_max_bounces = 12; cy.sample_clamp_indirect = 4; cy.caustics_reflective = cy.caustics_refractive = False
+sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 7; cy.diffuse_bounces = 4; cy.glossy_bounces = 3; cy.transparent_max_bounces = 64; cy.sample_clamp_indirect = 4; cy.caustics_reflective = cy.caustics_refractive = False
 r = sc.render; r.threads_mode = 'FIXED'; r.threads = int(os.environ.get('THREADS', '3')); r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, pct; r.filepath = os.path.abspath(out); r.image_settings.file_format = 'PNG'; cy.use_auto_tile = True; cy.tile_size = 1024
 if bord: r.use_border = r.use_crop_to_border = True; r.border_min_x, r.border_min_y, r.border_max_x, r.border_max_y = bord
 sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EXPO', '.8' if not H['day'] else '.15'))
