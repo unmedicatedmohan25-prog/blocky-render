@@ -67,6 +67,7 @@ def material(i, h):
     if h['sp'] or h['basic']:  # smoke, radio beams, rushing air
         em = b.n('ShaderNodeEmission'); em.inputs[0].default_value = c4(col); em.inputs[1].default_value = .8; al = h['op']
         if tx: al = b.math('MULTIPLY', b.img(h).outputs[1], h['op'])
+        if h['sp']: z_ = b.n('ShaderNodeSeparateXYZ'); b.set(z_.inputs[0], b.obj()); al = b.math('MULTIPLY', al, b.ramp(z_.outputs[2], .5, 2.4))
         tr = b.n('ShaderNodeBsdfTransparent'); m = b.n('ShaderNodeMixShader'); b.set(m.inputs[0], al); b.set(m.inputs[1], tr.outputs[0]); b.set(m.inputs[2], em.outputs[0]); b.t.links.new(m.outputs[0], b.o.inputs[0]); return b.m
     if nme in ('ground', 'grass', 'runway', 'tree'):  # outside world, fading into haze with distance
         if nme == 'ground': k = b.mix(.18, b.img(h).outputs[0], (.34, .50, .10, 1))
@@ -86,7 +87,7 @@ def material(i, h):
     if nme in ('bez', 'rim', 'yoke', 'blk'): painted(b, (.012, .012, .013) if nme != 'rim' else (.03, .031, .033), (.30, .30, .30) if nme != 'yoke' else (.16, .15, .14), rough=.36 if nme != 'yoke' else .3, wear=.55, dirt=.15, er=.0012, bstr=.12); return b.m
     if nme == 'knobW': painted(b, (.66, .58, .40), (.36, .27, .16), rough=.34, wear=.55, dirt=.75, er=.0014, bstr=.08); return b.m
     if nme == 'red': painted(b, (.42, .012, .012), (.5, .5, .5), rough=.36, wear=.45, dirt=.5, er=.0012); return b.m
-    if nme in ('steel', 'rivet'): r = b.ramp(b.noise(90, 5), .35, .7, .20, .48); k = (.56, .56, .55, 1) if nme == 'steel' else (.36, .37, .365, 1); b.pr(k, r, .95 if nme == 'steel' else .5); return b.m
+    if nme in ('steel', 'rivet'): r = b.ramp(b.noise(90, 5), .35, .7, .30, .37); k = (.56, .56, .55, 1) if nme == 'steel' else (.36, .37, .365, 1); b.pr(k, r, .95 if nme == 'steel' else .5); return b.m
     if nme == 'floor': f = b.noise(420, 3); k = b.mix(b.ramp(b.noise(5, 5), .35, .7), (.050, .054, .062, 1), (.115, .110, .102, 1)); k = b.mix(b.ramp(f, .4, .7, 0., .4), k, (.12, .115, .105, 1)); b.pr(k, .95, nrm=b.bump(f, .9, .003)); return b.m
     if nme == 'leather': b.pr((.014, .013, .013, 1), b.ramp(b.noise(40), .3, .7, .38, .62), nrm=b.bump(b.noise(380, 4), .35, .001)); return b.m
     if nme == 'belt': w = b.n('ShaderNodeTexWave', bands_direction='DIAGONAL'); b.set(w.inputs['Vector'], b.obj()); w.inputs['Scale'].default_value = 160; b.pr(b.mix(w.outputs[1], (.014, .02, .032, 1), (.05, .06, .08, 1)), .8, nrm=b.bump(w.outputs[1], .4, .001)); return b.m
@@ -117,6 +118,7 @@ for i, h in enumerate(H['m']):
     uv = me.uv_layers.new(); uv.data.foreach_set('uv', UV[I].ravel()); me.update(calc_edges=True); me.validate(clean_customdata=False)
     if len(me.loops) == len(I): me.normals_split_custom_set_from_vertices(N.tolist())
     o = bpy.data.objects.new(h['name'] or f'm{i}', me); sc.collection.objects.link(o); me.materials.append(material(i, h)); HI.append((o, h))
+    if h['sp'] or h['basic']: o.visible_shadow = False
     if h['name'] in ('paper', 'wood', 'pencil'): o.visible_glossy = False
 
 # sky: clear blue, soft clouds, hazy horizon, tilted with the plane
@@ -127,7 +129,7 @@ nz = b.n('ShaderNodeTexNoise'); b.set(nz.inputs['Vector'], cv.outputs[0]); nz.in
 bg = b.n('ShaderNodeBackground'); b.set(bg.inputs[0], k); lp = b.n('ShaderNodeLightPath'); b.set(bg.inputs[1], b.ramp(lp.outputs['Is Camera Ray'], 0., 1., SKY, CAMSKY)); t.links.new(bg.outputs[0], b.o.inputs[0])
 sd = Y((.64, .50, -.30) if not H['day'] else (.5, .62, .45)).normalized(); L = bpy.data.lights.new('sun', 'SUN'); L.energy = 15 if not H['day'] else 4.2; L.angle = .012; L.color = (1, .90, .74); so = bpy.data.objects.new('sun', L); so.rotation_euler = sd.to_track_quat('Z', 'Y').to_euler(); sc.collection.objects.link(so)
 # daylight from the cabin door behind, plus faint panel floodlight
-def area(p, look, size, e, c): l = bpy.data.lights.new('a', 'AREA'); l.energy = e; l.size = size; l.color = c; q = bpy.data.objects.new('a', l); q.location = Y(p); q.rotation_euler = (Y(look) - Y(p)).to_track_quat('-Z', 'Y').to_euler(); q.visible_camera = False; sc.collection.objects.link(q)
+def area(p, look, size, e, c): l = bpy.data.lights.new('a', 'AREA'); l.energy = e; l.size = size; l.color = c; q = bpy.data.objects.new('a', l); q.location = Y(p); q.rotation_euler = (Y(look) - Y(p)).to_track_quat('-Z', 'Y').to_euler(); q.visible_camera = q.visible_glossy = False; sc.collection.objects.link(q)
 if not H['day']:
     area((0, 1.75, 2.35), (0, 1.1, .4), .7, 16, (1, .90, .78)); area((0, 1.155, .16), (0, .85, .02), .25, .5, (1, .78, .52))
     if 'Pedal' in H['cap']: area((.38, .80, .42), (.60, .18, 0), .25, 3.5, (1, .88, .72))
