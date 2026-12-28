@@ -5,15 +5,21 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 src, out, ed, hj = sys.argv[1:5]; E = json.load(open(ed)); HI = json.load(open(hj)); os.makedirs(out, exist_ok=True); Y = (255, 212, 40)
 FP = next(p for p in ('engine/fonts/InterDisplay-Black.otf', os.path.expanduser('~/.claude/skills/blocky-shorts/engine/fonts/InterDisplay-Black.otf')) if os.path.exists(p))
 ease = lambda x: (lambda k: k * k * (3 - 2 * k))(min(1, max(0, x)))
+ZOOM = [(7.0, 9.1, .07, .70, .50), (39.6, 41.2, .06, .62, .52)]  # slow push where the 3D camera holds still: from, to, amount, centre x, y
+def push(im, t, L=Image.LANCZOS):
+    for a, b, k, x, y in ZOOM:
+        if a <= t < b - 1e-6:
+            q = (t - a) / (b - a); z = 1 / (1 + k * (q * q * (1.6 - .6 * q))); w, h = im.size; l, u = x * w * (1 - z), y * h * (1 - z); return im.resize((1080, 1920), L, box=(l, u, l + w * z, u + h * z))
+    return im.resize((1080, 1920), L)
 def one(p):
-    n = int(os.path.basename(p)[:-4]); t = n / E['fps']; im = Image.open(p).convert('RGB').resize((1080, 1920), Image.LANCZOS)
+    n = int(os.path.basename(p)[:-4]); t = n / E['fps']; im = push(Image.open(p).convert('RGB'), t)
     sh = next((k for k, (a, b) in E['shots'].items() if a - 1e-6 <= t < b - 1e-6), None); mp = p[:-4] + '.png'
     if sh and HI.get(sh) and os.path.exists(mp):
         M = Image.open(mp).split()
         for i, (a, b) in enumerate(HI[sh]):
             al = ease((t - a) / .14) * ease((b - t) / .12 if b < E['shots'][sh][1] - .01 else 1); pop = 1 + .8 * (1 - ease((t - a) / .3))
             if t < a or al < .01: continue
-            m = M[i].resize((1080, 1920), Image.LANCZOS)
+            m = push(M[i], t)
             if not m.getbbox(): continue
             inv = ImageChops.invert(m); big = m.filter(ImageFilter.MaxFilter(9 if pop < 1.3 else 13)).filter(ImageFilter.GaussianBlur(.9)); glow = ImageChops.multiply(big.filter(ImageFilter.GaussianBlur(10)), inv).point(lambda v: int(v * .5 * al * pop if v * .5 * al * pop < 255 else 255)); im.paste(Y, mask=glow); im.paste(Y, mask=ImageChops.multiply(big, inv).point(lambda v: int(v * al)))
     c = [q for q in E['caps'] if q[0] - .03 <= t]
