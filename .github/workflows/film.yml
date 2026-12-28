@@ -1,14 +1,14 @@
 name: explainer-film
 on: { push: { branches: [explainers/707-film] } }
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { jobs: "${{ steps.j.outputs.jobs }}" }
+    outputs: { jobs: "${{ steps.j.outputs.jobs }}", full: "${{ steps.j.outputs.full }}" }
     steps:
       - uses: actions/checkout@v4
       - id: j
-        run: echo "jobs=$(jq -c .jobs film.json)" >> $GITHUB_OUTPUT
+        run: echo "jobs=$(jq -c .jobs film.json)" >> $GITHUB_OUTPUT; echo "full=$(jq .full film.json)" >> $GITHUB_OUTPUT
   frames:
     needs: plan
     runs-on: ubuntu-latest
@@ -33,3 +33,24 @@ jobs:
           grep FRAME log.txt | awk '{s+=$3;n++} END {print n" frames, avg "s/n" s"}'; done; ls raw | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "f${{ matrix.job.n }}", path: raw, retention-days: 3 }
+  film:
+    needs: [plan, frames]
+    if: always() && needs.plan.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: composite and encode (silent)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg; pip install -q pillow; mkdir -p raw; R=${{ github.repository }}
+          for B in $(jq -r '.base[]?' film.json) ${{ github.run_id }}; do rm -rf dl; gh run download $B -R $R -D dl -p 'f[0-9]*' && find dl -type f -exec mv -f {} raw/ \; ; done
+          python3 - <<'P'
+          import json,os
+          E=json.load(open('edit.json')); N=int(E['total']*E['fps']-1e-6)+1; M=[n for n in range(N) if not os.path.exists(f'raw/{n:05d}.jpg')]
+          print('frames wanted',N,'missing',len(M),M[:40]); raise SystemExit(1 if M else 0)
+          P
+          python3 stills/photoreal/comp.py raw c edit.json hi.json; bash sheet24.sh c s
+          ffmpeg -v error -framerate 24 -i c/%05d.jpg -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 16 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart silent.mp4; ls -la silent.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: film, path: "silent.mp4\ns_*.jpg", retention-days: 7 }
