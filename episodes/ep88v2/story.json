@@ -1,0 +1,5523 @@
+{
+ "title": "Papa ke joote",
+ "logline": "Every worry you hide makes your shoes heavier. Papa says his shoes are just old.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 88,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "papa": {
+   "preset": "dad",
+   "skin": "#cf9464",
+   "shirt": "#2f9e58",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "pants": "#54341f",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c",
+   "shoes": "#4a2c1a"
+  },
+  "papaB": {
+   "preset": "dad",
+   "skin": "#cf9464",
+   "shirt": "#2f9e58",
+   "shirtDesign": "plain",
+   "sleeves": "short",
+   "pants": "#54341f",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c",
+   "shoes": "#cf9464"
+  },
+  "mummy": {
+   "preset": "aunty",
+   "skin": "#c58c5c",
+   "shirt": "#e8447a",
+   "pants": "#e8447a",
+   "odhni": null
+  },
+  "uncle": {
+   "preset": "dad",
+   "skin": "#c58c5c",
+   "shirt": "#ff8c1a",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "sharma": {
+   "preset": "dad",
+   "skin": "#d9a072",
+   "shirt": "#ffffff",
+   "shirtDesign": "plain",
+   "pants": "#3a3d44",
+   "hair": "short",
+   "hairColor": "#1b120c",
+   "beard": null,
+   "mooch": "#1b120c"
+  },
+  "aunty": {
+   "preset": "aunty",
+   "skin": "#d9a072",
+   "shirt": "#ff5fa2",
+   "pants": "#ff5fa2",
+   "odhni": null
+  },
+  "bhai": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#ffd21f",
+   "shirtDesign": "plain",
+   "hair": "spiky"
+  }
+ },
+ "shots": [
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "sharma",
+     "s": 1.12,
+     "kg": 2,
+     "anim": [
+      {
+       "do": "set",
+       "at": "jo chinta+.2",
+       "to": 1.12,
+       "kg": 30,
+       "dur": 0.9
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      0,
+      0,
+      3.2
+     ],
+     "face": 0,
+     "expr": "nervous2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         0.55,
+         0,
+         -0.35
+        ],
+        "aR": [
+         0.55,
+         0,
+         0.35
+        ],
+        "neck": [
+         0,
+         -0.35,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.8,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0,
+         0.35,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      -4.6,
+      0,
+      -0.8
+     ],
+     "face": 35,
+     "expr": "smirk"
+    },
+    "uncle": {
+     "at": [
+      4.6,
+      0,
+      -0.8
+     ],
+     "face": -35,
+     "expr": "blank"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.2,
+       19.0
+      ],
+      "look": [
+       0,
+       4.0,
+       1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       3.8,
+       15.4
+      ],
+      "look": [
+       0,
+       3.4,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Is mohalle mein,",
+    "jo *chinta* tum chhupaoge,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "sharma",
+     "s": 1.12,
+     "kg": 30,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0.1,
+       "to": 1.12,
+       "kg": 80,
+       "dur": 1.1
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      0,
+      0,
+      3.2
+     ],
+     "face": 0,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -0.5,
+         0,
+         0.6
+        ],
+        "aR": [
+         -0.5,
+         0,
+         -0.6
+        ],
+        "neck": [
+         0.4,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.9,
+       "dur": 0.8
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.8,
+       19.0
+      ],
+      "look": [
+       0,
+       2.1,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.8,
+       17.0
+      ],
+      "look": [
+       0,
+       2.0,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.13,
+     "at": 1.15,
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "utne *bhaari*",
+    "tumhare *joote* ho jaayenge."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "sharma",
+     "s": 1.12,
+     "kg": 80,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      0,
+      0,
+      3.2
+     ],
+     "face": 0,
+     "expr": "nervous2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         0.6,
+         0,
+         -0.4
+        ],
+        "aR": [
+         0.6,
+         0,
+         0.4
+        ]
+       }
+      },
+      {
+       "do": "headshake",
+       "at": 0.3,
+       "dur": 0.8
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      -4.8,
+      0,
+      2.2
+     ],
+     "face": 65,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "point",
+       "at": "udhaar",
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       4.6,
+       23.0
+      ],
+      "look": [
+       -0.6,
+       3.0,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       4.6,
+       21.6
+      ],
+      "look": [
+       -0.6,
+       2.9,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*Sharma ji* ne",
+    "*udhaar* chhupaya…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "sharma",
+     "s": 1.12,
+     "kg": 80,
+     "anim": []
+    },
+    {
+     "type": "sink88",
+     "at": [
+      0,
+      0,
+      3.2
+     ],
+     "s": 1.9,
+     "anim": [
+      {
+       "do": "go",
+       "at": 0.1,
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "sharma": {
+     "at": [
+      0,
+      0,
+      3.2
+     ],
+     "face": 0,
+     "expr": "scared",
+     "do": [
+      {
+       "do": "slide",
+       "at": 0.2,
+       "dur": 0.85,
+       "to": [
+        0,
+        -3.3,
+        3.2
+       ],
+       "still": true,
+       "keepYaw": true
+      },
+      {
+       "do": "pose",
+       "at": 0.1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -2.7,
+         0,
+         0.45
+        ],
+        "aR": [
+         -2.7,
+         0,
+         -0.45
+        ]
+       }
+      },
+      {
+       "expr": "blank",
+       "at": 1.15
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      -4.8,
+      0,
+      2.2
+     ],
+     "face": 65,
+     "expr": "laugh"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       5.0,
+       18.6
+      ],
+      "look": [
+       -0.2,
+       3.0,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       5.0,
+       17.0
+      ],
+      "look": [
+       -0.2,
+       2.7,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.2,
+     "at": 0.3,
+     "dur": 0.7,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "aur *sadak* mein",
+    "*dhans gaye.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "cast": {
+    "aunty": {
+     "at": [
+      -2.6,
+      0,
+      3.0
+     ],
+     "face": 18,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.9
+      }
+     ]
+    },
+    "uncle": {
+     "at": [
+      2.6,
+      0,
+      3.0
+     ],
+     "face": -18,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0.5,
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       19.6
+      ],
+      "look": [
+       0,
+       4.9,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       18.8
+      ],
+      "look": [
+       0,
+       4.8,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "Maine daal jala di!",
+     "on": "aunty",
+     "at": 0.05,
+     "dur": 1.0
+    },
+    {
+     "say": "Maine udhaar liya!",
+     "on": "uncle",
+     "at": 1.1,
+     "dur": 1.25
+    }
+   ],
+   "lines": [
+    "Isliye yahan",
+    "koi kuch",
+    "*chhupata nahi* tha."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papa",
+     "s": 1.12,
+     "kg": null,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "slide",
+       "at": -0.2,
+       "dur": 2.2,
+       "to": [
+        0,
+        0,
+        1.2
+       ],
+       "still": true,
+       "keepYaw": true
+      },
+      {
+       "do": "pose",
+       "at": -0.2,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": -0.5,
+        "lR": 0.16,
+        "aL": [
+         0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         -0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.14,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.35000000000000003,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": 0.16,
+        "lR": -0.5,
+        "aL": [
+         -0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.14,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.9000000000000001,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": -0.5,
+        "lR": 0.16,
+        "aL": [
+         0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         -0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.14,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 1.4500000000000002,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": 0.16,
+        "lR": -0.5,
+        "aL": [
+         -0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.14,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       2.0,
+       14.4
+      ],
+      "look": [
+       0.3,
+       2.5,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.3,
+       2.0,
+       15.4
+      ],
+      "look": [
+       0.3,
+       3.0,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.07,
+     "at": 0.3,
+     "dur": 0.15,
+     "sfx": false
+    },
+    {
+     "shake": 0.07,
+     "at": 0.85,
+     "dur": 0.15,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Bas *ek aadmi* ko chhodke."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papa",
+     "s": 1.12,
+     "kg": null,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "face": 6,
+     "expr": "softsmile",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.1,
+       "dur": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.2,
+       15.0
+      ],
+      "look": [
+       0,
+       3.9,
+       1.6
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.15,
+       13.2
+      ],
+      "look": [
+       0,
+       3.9499999999999997,
+       1.6
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*Mere papa.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papa",
+     "s": 1.12,
+     "kg": 25,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      -1.4
+     ],
+     "face": 0,
+     "expr": "softsmile",
+     "do": [
+      {
+       "do": "slide",
+       "at": 0,
+       "dur": 2.48,
+       "to": [
+        0,
+        0,
+        1.6
+       ],
+       "still": true,
+       "keepYaw": true
+      },
+      {
+       "do": "pose",
+       "at": 0.0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": -0.5,
+        "lR": 0.16,
+        "aL": [
+         0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         -0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.14,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.62,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": 0.16,
+        "lR": -0.5,
+        "aL": [
+         -0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.14,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 1.24,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": -0.5,
+        "lR": 0.16,
+        "aL": [
+         0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         -0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.14,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 1.8599999999999999,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": 0.16,
+        "lR": -0.5,
+        "aL": [
+         -0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.14,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      -4.4,
+      0,
+      1.0
+     ],
+     "face": 55,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "wave",
+       "at": 0.2,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -1.5,
+       5.0,
+       22.0
+      ],
+      "look": [
+       -1.5,
+       3.1,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -1.5,
+       5.0,
+       20.6
+      ],
+      "look": [
+       -1.5,
+       3.0,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Papa *roz*",
+    "thoda aur *dheere*",
+    "ghar aate the."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papa",
+     "s": 1.12,
+     "kg": null,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -3.6,
+      0,
+      1.0
+     ],
+     "face": 70,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "at": -0.1,
+       "dur": 1.8,
+       "to": [
+        3.4,
+        0,
+        1.6
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.0,
+       20.0
+      ],
+      "look": [
+       0,
+       4.6,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.0,
+       20.0
+      ],
+      "look": [
+       0,
+       4.6,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "5 MINUTE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.2,
+     "dur": 1.5,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Pehle *paanch minute* lagte the."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "glownight",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papa",
+     "s": 1.12,
+     "kg": 60,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      -1.2,
+      0,
+      1.4
+     ],
+     "face": 20,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "slide",
+       "at": 0,
+       "dur": 1.44,
+       "to": [
+        -0.4,
+        0,
+        2.4
+       ],
+       "still": true,
+       "keepYaw": true
+      },
+      {
+       "do": "pose",
+       "at": 0.0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": -0.35,
+        "lR": 0.16,
+        "aL": [
+         0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         -0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.3,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.72,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": 0.16,
+        "lR": -0.35,
+        "aL": [
+         -0.35,
+         0,
+         0.12
+        ],
+        "aR": [
+         0.35,
+         0,
+         -0.12
+        ],
+        "up": [
+         0.3,
+         0,
+         0
+        ],
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.6,
+       4.5,
+       18.0
+      ],
+      "look": [
+       -0.6,
+       3.0,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.6,
+       4.5,
+       17.2
+      ],
+      "look": [
+       -0.6,
+       2.8999999999999995,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "30 MINUTE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.1,
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "shake": 0.09,
+     "at": 0.5,
+     "dur": 0.2,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Phir *aadha ghanta.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papa",
+     "s": 1.12,
+     "kg": 60,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -3.0,
+      0,
+      2.6
+     ],
+     "face": 45,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 1.0
+      },
+      {
+       "do": "pose",
+       "at": "itna+.1",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.35,
+         0,
+         0
+        ],
+        "aL": [
+         -1.0,
+         -0.1,
+         0
+        ]
+       }
+      }
+     ]
+    },
+    "papa": {
+     "at": [
+      2.4,
+      0,
+      2.4
+     ],
+     "face": -45,
+     "expr": "softsmile",
+     "do": [
+      {
+       "expr": "nervous2",
+       "at": "dheere"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       5.0,
+       21.6
+      ],
+      "look": [
+       0.2,
+       3.0,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       5.0,
+       20.0
+      ],
+      "look": [
+       0.2,
+       2.8,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Maine poocha, papa,",
+    "itna *dheere* kyun chalte ho?"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38",
+     "#e86a92",
+     "#3fb8b0"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papa",
+     "s": 1.12,
+     "kg": null,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "papa": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": -8,
+     "expr": "softsmile",
+     "do": [
+      {
+       "do": "hum",
+       "at": 0.05,
+       "dur": 1.3
+      },
+      {
+       "expr": "happy",
+       "at": 0.5
+      },
+      {
+       "do": "pose",
+       "at": 0.1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.0,
+         0.2,
+         -0.3
+        ]
+       }
+      },
+      {
+       "expr": "sad2",
+       "at": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.1,
+       14.4
+      ],
+      "look": [
+       0,
+       3.8,
+       2.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.05,
+       12.8
+      ],
+      "look": [
+       0,
+       3.8499999999999996,
+       2.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "*Joote purane* hain beta."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "gullak88",
+     "at": [
+      0,
+      0,
+      5.2
+     ],
+     "anim": [
+      {
+       "do": "smash",
+       "at": "gullak+.35"
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "face": 0,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -2.9,
+         0,
+         0.1
+        ],
+        "aR": [
+         -2.9,
+         0,
+         -0.1
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": "gullak+.2",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -0.8,
+         0,
+         0.1
+        ],
+        "aR": [
+         -0.8,
+         0,
+         -0.1
+        ],
+        "up": [
+         0.35,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "happy",
+       "at": "gullak+.5"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       4.6,
+       16.4
+      ],
+      "look": [
+       0,
+       3.1,
+       3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.3,
+       4.2,
+       15.0
+      ],
+      "look": [
+       0,
+       2.8,
+       3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.16,
+     "at": "gullak+.35",
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Toh maine",
+    "*gullak* todi,"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "newshoes88",
+     "at": [
+      0,
+      2.55,
+      5.0
+     ],
+     "s": 0.95
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.25,
+         -0.1,
+         0
+        ],
+        "aR": [
+         -1.25,
+         0.1,
+         0
+        ]
+       }
+      },
+      {
+       "do": "nod",
+       "at": 0.3,
+       "dur": 0.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       4.8,
+       14.4
+      ],
+      "look": [
+       0,
+       3.9,
+       3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.1,
+       4.7,
+       12.8
+      ],
+      "look": [
+       0,
+       3.9,
+       3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "aur *naye joote* le aaya."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      1.0,
+      0,
+      2.4
+     ],
+     "s": 1.12,
+     "kg": 90,
+     "anim": [
+      {
+       "do": "tug",
+       "at": 0.8,
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -1.75,
+      0,
+      2.4
+     ],
+     "face": 90,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0.2,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -0.75,
+         -0.2,
+         0
+        ],
+        "aR": [
+         -0.75,
+         0.2,
+         0
+        ],
+        "up": [
+         0.85,
+         0,
+         0
+        ],
+        "neck": [
+         -0.35,
+         0,
+         0
+        ],
+        "lL": -0.5,
+        "lR": 0.35
+       },
+       "fade": 0.35
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       19.4
+      ],
+      "look": [
+       0,
+       1.9999999999999998,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       18.0
+      ],
+      "look": [
+       0,
+       1.8,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Purane joote *uthane* gaya…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      1.0,
+      0,
+      2.4
+     ],
+     "s": 1.12,
+     "kg": 90,
+     "anim": [
+      {
+       "do": "tug",
+       "at": 0.05,
+       "dur": 0.7
+      },
+      {
+       "do": "tug",
+       "at": 0.8,
+       "dur": 0.6
+      }
+     ],
+     "rope": "me"
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.5,
+      0,
+      2.4
+     ],
+     "face": 90,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.15,
+         -0.15,
+         0
+        ],
+        "aR": [
+         -1.15,
+         0.15,
+         0
+        ],
+        "up": [
+         -0.35,
+         0,
+         0
+        ],
+        "lL": -0.35,
+        "lR": 0.3
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.1,
+       "dur": 0.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.0,
+       17.0
+      ],
+      "look": [
+       0,
+       1.8,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.0,
+       15.6
+      ],
+      "look": [
+       0,
+       1.5999999999999999,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*Hile hi nahi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      2.6,
+      0,
+      2.6
+     ],
+     "s": 1.12,
+     "kg": 90,
+     "anim": [
+      {
+       "do": "tug",
+       "at": 0,
+       "dur": 1.3
+      }
+     ],
+     "n": 1,
+     "rope": "me",
+     "tx": 0.5,
+     "tz": 1.5,
+     "ty": 0.55
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -0.4,
+      0,
+      2.6
+     ],
+     "face": 90,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.15,
+         -0.15,
+         0
+        ],
+        "aR": [
+         -1.15,
+         0.15,
+         0
+        ],
+        "up": [
+         -0.5,
+         0,
+         0
+        ],
+        "lL": -0.35,
+        "lR": 0.3
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.2,
+       "dur": 1.3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       4.4,
+       19.0
+      ],
+      "look": [
+       1.5,
+       2.2,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.5,
+       4.4,
+       18.0
+      ],
+      "look": [
+       1.5,
+       2.0999999999999996,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Maine *poora zor* lagaya."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      3.6,
+      0,
+      2.6
+     ],
+     "s": 1.12,
+     "kg": 90,
+     "anim": [
+      {
+       "do": "tug",
+       "at": 0,
+       "dur": 1.2
+      }
+     ],
+     "n": 1,
+     "rope": "me",
+     "tx": 0.4,
+     "tz": 1.5,
+     "ty": 0.55
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.7,
+      0,
+      2.6
+     ],
+     "face": 90,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.1,
+         -0.3,
+         0
+        ],
+        "aR": [
+         -1.1,
+         0.3,
+         0
+        ],
+        "up": [
+         -0.3,
+         0,
+         0
+        ],
+        "lL": -0.3,
+        "lR": 0.28,
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.1,
+       "dur": 1.4
+      }
+     ]
+    },
+    "bhai": {
+     "at": [
+      -2.0,
+      0,
+      2.6
+     ],
+     "face": 90,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.0,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -1.0,
+         0.32,
+         0
+        ],
+        "up": [
+         -0.3,
+         0,
+         0
+        ],
+        "lL": -0.3,
+        "lR": 0.28,
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.2,
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       4.8,
+       22.0
+      ],
+      "look": [
+       0.6,
+       3.6,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       4.8,
+       21.0
+      ],
+      "look": [
+       0.6,
+       3.5,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Bhai ko bulaya."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      2.9,
+      0,
+      6.4
+     ],
+     "s": 1.12,
+     "kg": 90,
+     "anim": [
+      {
+       "do": "tug",
+       "at": 0,
+       "dur": 1.9
+      }
+     ],
+     "n": 1,
+     "rope": "me",
+     "tx": -0.2,
+     "tz": 1.45,
+     "ty": 0.55
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0.6784711149549638,
+      0,
+      4.535915931909036
+     ],
+     "face": 50,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.1,
+         -0.3,
+         0
+        ],
+        "aR": [
+         -1.1,
+         0.3,
+         0
+        ],
+        "up": [
+         -0.3,
+         0,
+         0
+        ],
+        "lL": -0.3,
+        "lR": 0.28,
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    "bhai": {
+     "at": [
+      -1.4281511036222265,
+      0,
+      2.7682500052710526
+     ],
+     "face": 50,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.0,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -1.0,
+         0.32,
+         0
+        ],
+        "up": [
+         -0.3,
+         0,
+         0
+        ],
+        "lL": -0.3,
+        "lR": 0.28,
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.1,
+       "dur": 1.6
+      }
+     ]
+    },
+    "aunty": {
+     "at": [
+      -3.6879822108232108,
+      0,
+      0.8720265566957623
+     ],
+     "face": 50,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.0,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -1.0,
+         0.32,
+         0
+        ],
+        "up": [
+         -0.3,
+         0,
+         0
+        ],
+        "lL": -0.3,
+        "lR": 0.28,
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.2,
+       "dur": 1.6
+      }
+     ]
+    },
+    "uncle": {
+     "at": [
+      -6.215928873115839,
+      0,
+      -1.2491725552698183
+     ],
+     "face": 50,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.0,
+         -0.32,
+         0
+        ],
+        "aR": [
+         -1.0,
+         0.32,
+         0
+        ],
+        "up": [
+         -0.3,
+         0,
+         0
+        ],
+        "lL": -0.3,
+        "lR": 0.28,
+        "neck": [
+         0.1,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.1,
+       "dur": 1.6
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.9,
+       7.8,
+       25.6
+      ],
+      "look": [
+       -0.9,
+       4.1,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.9,
+       7.4,
+       24.2
+      ],
+      "look": [
+       -0.9,
+       3.9,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.09,
+     "at": 0.6,
+     "dur": 1.0,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*Poora mohalla* lag gaya."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "s": 1.12,
+     "kg": 90,
+     "anim": [
+      {
+       "do": "flip",
+       "at": "palat-.1",
+       "dur": 0.7
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -3.7,
+      0,
+      -0.6
+     ],
+     "face": 45,
+     "expr": "angry2",
+     "do": [
+      {
+       "expr": "surprised",
+       "at": "palat+.2"
+      },
+      {
+       "do": "pose",
+       "at": "palat+.2",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.9,
+         0,
+         0.6
+        ],
+        "aR": [
+         -1.9,
+         0,
+         -0.6
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.5,
+       4.6,
+       20.0
+      ],
+      "look": [
+       0.5,
+       2.0999999999999996,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.5,
+       4.6,
+       18.0
+      ],
+      "look": [
+       0.5,
+       1.7,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.18,
+     "at": "palat+.45",
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Phir ek joota",
+    "*palat gaya.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      2.5,
+      0,
+      2.6
+     ],
+     "s": 1.25,
+     "kg": null,
+     "anim": [
+      {
+       "do": "flip",
+       "at": -5,
+       "dur": 0.1
+      }
+     ],
+     "n": 1
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -3.4,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 0,
+     "from": [
+      5.9,
+      0.8,
+      0.8999999999999999
+     ],
+     "anim": [
+      {
+       "do": "out",
+       "at": "chintayein-.1",
+       "dur": 0.5,
+       "h": 2.2
+      }
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -1.7,
+      0,
+      2.7
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 1,
+     "from": [
+      4.2,
+      0.8,
+      0.3999999999999999
+     ],
+     "anim": [
+      {
+       "do": "out",
+       "at": "chintayein+.15",
+       "dur": 0.5,
+       "h": 2.2
+      }
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      0.1,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 2,
+     "from": [
+      2.4,
+      0.8,
+      0.8999999999999999
+     ],
+     "anim": [
+      {
+       "do": "out",
+       "at": "chintayein+.4",
+       "dur": 0.5,
+       "h": 2.2
+      }
+     ]
+    }
+   ],
+   "cast": {},
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.35,
+       4.0,
+       15.4
+      ],
+      "look": [
+       0.35,
+       2.2,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.35,
+       4.4,
+       17.2
+      ],
+      "look": [
+       0.35,
+       2.5,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Aur usmein se",
+    "*chintayein* nikli."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "captions": false,
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      2.5,
+      0,
+      2.6
+     ],
+     "s": 1.25,
+     "kg": null,
+     "anim": [
+      {
+       "do": "flip",
+       "at": -5,
+       "dur": 0.1
+      }
+     ],
+     "n": 1
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -3.4,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 0,
+     "from": [
+      5.9,
+      0.8,
+      0.8999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -1.7,
+      0,
+      2.7
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 1,
+     "from": [
+      4.2,
+      0.8,
+      0.3999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      0.1,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 2,
+     "from": [
+      2.4,
+      0.8,
+      0.8999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "SCHOOL",
+      "KI FEES"
+     ],
+     "at": [
+      -1.5,
+      0.0,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#3f63a8",
+     "seed": 5,
+     "chips": 0,
+     "from": [
+      4.0,
+      0.8,
+      4.5
+     ],
+     "anim": [
+      {
+       "do": "out",
+       "at": 0.02,
+       "dur": 0.46,
+       "h": 2.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      3.1,
+      0,
+      0.2
+     ],
+     "face": -22,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.25,
+         0.1,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.35,
+       5.0,
+       21.4
+      ],
+      "look": [
+       0.35,
+       3.5,
+       1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.35,
+       5.0,
+       20.7
+      ],
+      "look": [
+       0.35,
+       3.5,
+       1
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.13,
+     "at": 0.48,
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Meri *school ki fees.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "captions": false,
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      2.5,
+      0,
+      2.6
+     ],
+     "s": 1.25,
+     "kg": null,
+     "anim": [
+      {
+       "do": "flip",
+       "at": -5,
+       "dur": 0.1
+      }
+     ],
+     "n": 1
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -3.4,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 0,
+     "from": [
+      5.9,
+      0.8,
+      0.8999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -1.7,
+      0,
+      2.7
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 1,
+     "from": [
+      4.2,
+      0.8,
+      0.3999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      0.1,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 2,
+     "from": [
+      2.4,
+      0.8,
+      0.8999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "SCHOOL",
+      "KI FEES"
+     ],
+     "at": [
+      -1.5,
+      0.0,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#3f63a8",
+     "seed": 5,
+     "chips": 0,
+     "from": [
+      4.0,
+      0.8,
+      4.5
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "DIDI KI",
+      "SHAADI"
+     ],
+     "at": [
+      -1.34,
+      1.95,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#a83f5c",
+     "seed": 6,
+     "chips": 0,
+     "from": [
+      4.0,
+      -1.15,
+      4.5
+     ],
+     "anim": [
+      {
+       "do": "out",
+       "at": 0.02,
+       "dur": 0.46,
+       "h": 2.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      3.1,
+      0,
+      0.2
+     ],
+     "face": -22,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.25,
+         0.1,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.35,
+       5.0,
+       20.7
+      ],
+      "look": [
+       0.35,
+       3.5,
+       1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.35,
+       5.0,
+       20.0
+      ],
+      "look": [
+       0.35,
+       3.5,
+       1
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.16,
+     "at": 0.48,
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Didi ki *shaadi.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "captions": false,
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      2.5,
+      0,
+      2.6
+     ],
+     "s": 1.25,
+     "kg": null,
+     "anim": [
+      {
+       "do": "flip",
+       "at": -5,
+       "dur": 0.1
+      }
+     ],
+     "n": 1
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -3.4,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 0,
+     "from": [
+      5.9,
+      0.8,
+      0.8999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -1.7,
+      0,
+      2.7
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 1,
+     "from": [
+      4.2,
+      0.8,
+      0.3999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      0.1,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 2,
+     "from": [
+      2.4,
+      0.8,
+      0.8999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "SCHOOL",
+      "KI FEES"
+     ],
+     "at": [
+      -1.5,
+      0.0,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#3f63a8",
+     "seed": 5,
+     "chips": 0,
+     "from": [
+      4.0,
+      0.8,
+      4.5
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "DIDI KI",
+      "SHAADI"
+     ],
+     "at": [
+      -1.34,
+      1.95,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#a83f5c",
+     "seed": 6,
+     "chips": 0,
+     "from": [
+      4.0,
+      -1.15,
+      4.5
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "DADI KI",
+      "DAWAI"
+     ],
+     "at": [
+      -1.6,
+      3.9,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#3f8a5c",
+     "seed": 7,
+     "chips": 0,
+     "from": [
+      4.0,
+      -3.0999999999999996,
+      4.5
+     ],
+     "anim": [
+      {
+       "do": "out",
+       "at": 0.02,
+       "dur": 0.46,
+       "h": 2.4
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      3.1,
+      0,
+      0.2
+     ],
+     "face": -22,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.25,
+         0.1,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.35,
+       5.0,
+       20.0
+      ],
+      "look": [
+       0.35,
+       3.5,
+       1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.35,
+       5.0,
+       19.299999999999997
+      ],
+      "look": [
+       0.35,
+       3.5,
+       1
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.19,
+     "at": 0.48,
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Dadi ki *dawai.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      2.5,
+      0,
+      2.6
+     ],
+     "s": 1.25,
+     "kg": null,
+     "anim": [
+      {
+       "do": "flip",
+       "at": -5,
+       "dur": 0.1
+      },
+      {
+       "do": "tug",
+       "at": "sabse bhaari+.2",
+       "dur": 1.0
+      }
+     ],
+     "n": 1
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -3.4,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 0,
+     "from": [
+      5.9,
+      0.8,
+      0.8999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      -1.7,
+      0,
+      2.7
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 1,
+     "from": [
+      4.2,
+      0.8,
+      0.3999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "at": [
+      0.1,
+      0,
+      2.2
+     ],
+     "w": 0.95,
+     "h": 0.72,
+     "seed": 2,
+     "from": [
+      2.4,
+      0.8,
+      0.8999999999999999
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "SCHOOL",
+      "KI FEES"
+     ],
+     "at": [
+      -1.5,
+      0.0,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#3f63a8",
+     "seed": 5,
+     "chips": 0,
+     "from": [
+      4.0,
+      0.8,
+      4.5
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "DIDI KI",
+      "SHAADI"
+     ],
+     "at": [
+      -1.34,
+      1.95,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#a83f5c",
+     "seed": 6,
+     "chips": 0,
+     "from": [
+      4.0,
+      -1.15,
+      4.5
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "DADI KI",
+      "DAWAI"
+     ],
+     "at": [
+      -1.6,
+      3.9,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#3f8a5c",
+     "seed": 7,
+     "chips": 0,
+     "from": [
+      4.0,
+      -3.0999999999999996,
+      4.5
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      3.1,
+      0,
+      0.2
+     ],
+     "face": -22,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.25,
+         0.1,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.2,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "up": [
+         0.3,
+         0,
+         0
+        ],
+        "neck": [
+         0.3,
+         0.1,
+         0
+        ]
+       },
+       "fade": 0.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.35,
+       5.0,
+       19.3
+      ],
+      "look": [
+       0.35,
+       3.5,
+       1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       1.5,
+       3.6,
+       13.4
+      ],
+      "look": [
+       1.5,
+       1.9,
+       1.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.11,
+     "at": "sabse bhaari+.3",
+     "dur": 0.5,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Aur *sabse neeche,*",
+    "*sabse bhaari* wali…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "captions": false,
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      2.5,
+      0,
+      2.6
+     ],
+     "s": 1.25,
+     "kg": null,
+     "anim": [
+      {
+       "do": "flip",
+       "at": -5,
+       "dur": 0.1
+      }
+     ],
+     "n": 1
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "SCHOOL",
+      "KI FEES"
+     ],
+     "at": [
+      -1.5,
+      0.0,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#3f63a8",
+     "seed": 5,
+     "chips": 0,
+     "from": [
+      4.0,
+      0.8,
+      4.5
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "DIDI KI",
+      "SHAADI"
+     ],
+     "at": [
+      -1.34,
+      1.95,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#a83f5c",
+     "seed": 6,
+     "chips": 0,
+     "from": [
+      4.0,
+      -1.15,
+      4.5
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "DADI KI",
+      "DAWAI"
+     ],
+     "at": [
+      -1.6,
+      3.9,
+      -1.4
+     ],
+     "w": 4.3,
+     "h": 1.95,
+     "color": "#3f8a5c",
+     "seed": 7,
+     "chips": 0,
+     "from": [
+      4.0,
+      -3.0999999999999996,
+      4.5
+     ]
+    },
+    {
+     "type": "stone88",
+     "text": [
+      "BETE KO",
+      "PATA NA",
+      "CHALE"
+     ],
+     "at": [
+      0,
+      0,
+      6.4
+     ],
+     "w": 5.4,
+     "h": 3.7,
+     "color": "#4b4f5c",
+     "ink": "#ffd21f",
+     "chips": 0,
+     "from": [
+      2.5,
+      0.9,
+      -3.4
+     ],
+     "anim": [
+      {
+       "do": "out",
+       "at": -0.35,
+       "dur": 0.6,
+       "h": 2.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      3.1,
+      0,
+      -1.0
+     ],
+     "face": -22,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.25,
+         0.1,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       11.4,
+       25.6
+      ],
+      "look": [
+       0.2,
+       3.3,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       11.0,
+       24.0
+      ],
+      "look": [
+       0.2,
+       3.2,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.24,
+     "at": 0.26,
+     "dur": 0.4,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*Bete ko pata na chale.*"
+   ]
+  },
+  {
+   "dur": 1.25,
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "do": [
+      {
+       "expr": "cry2",
+       "at": 0.35
+      },
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.18,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "turn",
+       "at": 0.8,
+       "to": 40,
+       "dur": 0.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.3999999999999995,
+       11.0
+      ],
+      "look": [
+       0,
+       4.1,
+       2.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.35,
+       10.0
+      ],
+      "look": [
+       0,
+       4.1499999999999995,
+       2.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": []
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "cast": {
+    "papaB": {
+     "at": [
+      1.9,
+      0,
+      -0.6
+     ],
+     "face": 0,
+     "expr": "nervous2"
+    },
+    "me": {
+     "at": [
+      -1.9,
+      0,
+      5.6
+     ],
+     "face": 155,
+     "expr": "cry2"
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.6,
+       5.4,
+       21.0
+      ],
+      "look": [
+       0.5,
+       4.2,
+       1
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.7,
+       5.2,
+       19.4
+      ],
+      "look": [
+       0.6,
+       4.1,
+       1
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Papa *darwaze* pe khade the."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "cast": {
+    "papaB": {
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "face": 0,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0.3,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": -0.12
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.7,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lL": 0
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.3,
+       1.5,
+       11.0
+      ],
+      "look": [
+       0,
+       -0.2,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.2,
+       3.4,
+       15.5
+      ],
+      "look": [
+       0,
+       2.9,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "*Nange paon.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "cast": {
+    "papaB": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": -8,
+     "expr": "nervous2",
+     "do": [
+      {
+       "do": "hum",
+       "at": 0.1,
+       "dur": 1.4
+      },
+      {
+       "do": "pose",
+       "at": 0.1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -2.4,
+         0,
+         0.5
+        ]
+       }
+      },
+      {
+       "expr": "softsmile",
+       "at": "purane"
+      },
+      {
+       "do": "pose",
+       "at": "purane+.2",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -0.8,
+         0,
+         -0.4
+        ],
+        "neck": [
+         0.25,
+         0.25,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.3,
+       13.6
+      ],
+      "look": [
+       0,
+       4.0,
+       2.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.25,
+       12.6
+      ],
+      "look": [
+       0,
+       4.05,
+       2.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Are… ye toh bas",
+    "*purane joote* hain."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "shoe88",
+     "at": [
+      1.9,
+      0,
+      3.0
+     ],
+     "s": 1.12,
+     "kg": 90,
+     "anim": []
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -3.4,
+      0,
+      1.6
+     ],
+     "face": 35,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         0.3,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "walk",
+       "at": 0.5,
+       "dur": 0.8,
+       "to": [
+        -2.9,
+        0,
+        2.0
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.1,
+       4.8,
+       20.6
+      ],
+      "look": [
+       0.1,
+       3.8,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.1,
+       4.8,
+       19.0
+      ],
+      "look": [
+       0.1,
+       3.6,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Maine *kuch nahi* bola."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "me",
+     "s": 1.12,
+     "kg": 90,
+     "anim": [],
+     "feet": "R"
+    },
+    {
+     "type": "shoe88",
+     "at": [
+      3.6,
+      0,
+      3.0
+     ],
+     "s": 1.12,
+     "kg": 90,
+     "anim": [],
+     "n": 1
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "blank",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lR": -0.55,
+        "neck": [
+         0.4,
+         0,
+         0
+        ],
+        "up": [
+         0.15,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "pose",
+       "at": 0.75,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lR": 0,
+        "up": [
+         0,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "angry2",
+       "at": 1.0
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.8,
+       3.8,
+       18.0
+      ],
+      "look": [
+       0.8,
+       2.0,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.8,
+       3.8,
+       17.0
+      ],
+      "look": [
+       0.8,
+       1.9,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.16,
+     "at": 0.95,
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Bas *ek joota*",
+    "khud pehen liya."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "me",
+     "s": 1.12,
+     "kg": 90,
+     "anim": [],
+     "feet": "R"
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      3.0
+     ],
+     "face": 0,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": 0,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lR": -0.3,
+        "lL": 0.15,
+        "up": [
+         0.35,
+         0,
+         0
+        ],
+        "aL": [
+         -0.7,
+         0,
+         0.5
+        ],
+        "aR": [
+         -0.7,
+         0,
+         -0.5
+        ]
+       }
+      },
+      {
+       "do": "tremble",
+       "at": 0.1,
+       "dur": 0.9
+      },
+      {
+       "do": "pose",
+       "at": 1.05,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "lR": 0,
+        "lL": 0,
+        "up": [
+         0.2,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "sad2",
+       "at": 1.1
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.5,
+       4.4,
+       17.4
+      ],
+      "look": [
+       -0.5,
+       2.0,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.5,
+       4.4,
+       16.0
+      ],
+      "look": [
+       -0.5,
+       1.9000000000000001,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.11,
+     "at": 1.1,
+     "dur": 0.2,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Bahut *bhaari* tha."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "cast": {
+    "papaB": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": -12,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "hum",
+       "at": 0.05,
+       "dur": 1.2
+      },
+      {
+       "do": "headshake",
+       "at": 0.4,
+       "dur": 0.7
+      },
+      {
+       "expr": "softsmile",
+       "at": 1.3
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.3999999999999995,
+       11.4
+      ],
+      "look": [
+       0,
+       4.1,
+       2.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.35,
+       10.4
+      ],
+      "look": [
+       0,
+       4.1499999999999995,
+       2.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Tujhse *nahi chalega* beta."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      2.4
+     ],
+     "face": 12,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "neck": [
+         -0.12,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "tearsmile2",
+       "at": "akele-.1"
+      },
+      {
+       "do": "talk",
+       "at": "akele",
+       "dur": 0.9
+      },
+      {
+       "do": "pose",
+       "at": "akele+1.1",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.3,
+         0.1,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.3999999999999995,
+       11.4
+      ],
+      "look": [
+       0,
+       4.1,
+       2.4
+      ],
+      "fov": 48
+     },
+     "to": {
+      "pos": [
+       0.0,
+       4.35,
+       9.6
+      ],
+      "look": [
+       0,
+       4.1499999999999995,
+       2.4
+      ],
+      "fov": 48
+     }
+    }
+   },
+   "lines": [
+    "Maine bola…",
+    "*akele* nahi chalega."
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papaB",
+     "s": 1.12,
+     "kg": 90,
+     "anim": [
+      {
+       "do": "set",
+       "at": "mera",
+       "to": 1.12,
+       "kg": 45,
+       "dur": 0.9
+      }
+     ],
+     "feet": "R"
+    },
+    {
+     "type": "wear88",
+     "on": "me",
+     "s": 1.12,
+     "kg": 90,
+     "anim": [
+      {
+       "do": "set",
+       "at": "mera",
+       "to": 1.12,
+       "kg": 45,
+       "dur": 0.9
+      }
+     ],
+     "feet": "L"
+    }
+   ],
+   "cast": {
+    "papaB": {
+     "at": [
+      -2.1,
+      0,
+      3.0
+     ],
+     "face": 8,
+     "expr": "sad2",
+     "do": [
+      {
+       "expr": "tearsmile2",
+       "at": "mera"
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.1,
+      0,
+      3.0
+     ],
+     "face": -8,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "nod",
+       "at": "mera",
+       "dur": 0.7
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       2.6,
+       18.4
+      ],
+      "look": [
+       0,
+       0.9999999999999999,
+       3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       21.0
+      ],
+      "look": [
+       0,
+       2.9,
+       3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Ek joota *unka,*",
+    "ek joota *mera.*"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papaB",
+     "s": 1.12,
+     "kg": 45,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0.1,
+       "to": 1.12,
+       "kg": 10,
+       "dur": 1.1
+      }
+     ],
+     "feet": "R"
+    },
+    {
+     "type": "wear88",
+     "on": "me",
+     "s": 1.12,
+     "kg": 45,
+     "anim": [
+      {
+       "do": "set",
+       "at": 0.1,
+       "to": 1.12,
+       "kg": 10,
+       "dur": 1.1
+      }
+     ],
+     "feet": "L"
+    }
+   ],
+   "cast": {
+    "papaB": {
+     "at": [
+      -2.1,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "walk",
+       "at": -0.1,
+       "dur": 1.7,
+       "to": [
+        -2.1,
+        0,
+        5.4
+       ]
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.1,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "walk",
+       "at": -0.1,
+       "dur": 1.7,
+       "to": [
+        2.1,
+        0,
+        5.4
+       ]
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.6,
+       19.4
+      ],
+      "look": [
+       0,
+       2.5,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       20.4
+      ],
+      "look": [
+       0,
+       2.6,
+       3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Aur *us din*",
+    "papa…"
+   ]
+  },
+  {
+   "set": "gali",
+   "mood": "vivid",
+   "setOpts": {
+    "charpai": 0,
+    "locks": false,
+    "ground": "#8a8f99",
+    "lane": "#8a8f99",
+    "drain": "#8e9199",
+    "scale": 1.3,
+    "colors": [
+     "#e86a92",
+     "#3fb8b0",
+     "#f2c14e",
+     "#4a7fd6",
+     "#5fc4e8",
+     "#a8c94a",
+     "#c77dd6",
+     "#f4e1a8",
+     "#f28c38"
+    ]
+   },
+   "props": [
+    {
+     "type": "wear88",
+     "on": "papaB",
+     "s": 1.12,
+     "kg": null,
+     "anim": [],
+     "feet": "R"
+    },
+    {
+     "type": "wear88",
+     "on": "me",
+     "s": 1.12,
+     "kg": null,
+     "anim": [],
+     "feet": "L"
+    }
+   ],
+   "cast": {
+    "papaB": {
+     "at": [
+      -2.1,
+      0,
+      3.4
+     ],
+     "face": 160,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "turn",
+       "at": 0.35,
+       "to": 12,
+       "dur": 0.35
+      },
+      {
+       "expr": "tearsmile2",
+       "at": 1.0
+      }
+     ]
+    },
+    "me": {
+     "at": [
+      2.1,
+      0,
+      3.4
+     ],
+     "face": -160,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "turn",
+       "at": 0.35,
+       "to": -12,
+       "dur": 0.35
+      },
+      {
+       "do": "nod",
+       "at": 0.8,
+       "dur": 0.6
+      }
+     ]
+    },
+    "mummy": {
+     "at": [
+      0,
+      0,
+      -2.6
+     ],
+     "face": 0,
+     "expr": "happy",
+     "do": [
+      {
+       "do": "clap",
+       "at": 0.2,
+       "dur": 1.4
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       5.6,
+       22.6
+      ],
+      "look": [
+       0,
+       4.7,
+       2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       5.2,
+       20.4
+      ],
+      "look": [
+       0,
+       4.4,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "5 MINUTE",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": 0.15,
+     "dur": 1.2,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "*paanch minute* mein",
+    "*ghar* pahunch gaye."
+   ]
+  }
+ ]
+}
