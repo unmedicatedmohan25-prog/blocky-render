@@ -19,7 +19,8 @@ def one(p):
     c = [q for q in E['caps'] if q[0] - .03 <= t]
     if c:
         i = E['caps'].index(c[-1]); a, b, s = c[-1]; nx = E['caps'][i + 1][0] if i + 1 < len(E['caps']) else 99
-        if t < min(nx, b + .35):
+        shot = lambda x: next((k for k, (p0, p1) in E['shots'].items() if p0 <= x < p1), None)
+        if t < min(nx, b + .35) and (t <= b or shot(t) == shot(a) or shot(t) == shot(b - .05)):
             k = .86 + .14 * ease((t - a + .03) / .11); sz = 72; f = ImageFont.truetype(FP, sz)
             while f.getlength(s) > 940: sz -= 2; f = ImageFont.truetype(FP, sz)
             ImageDraw.Draw(im).text((540, 1475), s, font=ImageFont.truetype(FP, int(sz * k)), fill='#fff', stroke_width=9, stroke_fill='#111', anchor='ms')
