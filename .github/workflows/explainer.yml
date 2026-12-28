@@ -1,0 +1,34 @@
+name: explainer-stills
+on: { push: { branches: [explainers/707] } }
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { ids: "${{ steps.j.outputs.ids }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: j
+        run: echo "ids=$(jq -c .ids job.json)" >> $GITHUB_OUTPUT
+  still:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 17, matrix: { id: "${{ fromJson(needs.plan.outputs.ids) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: b
+        with: { path: ~/blender, key: blender-5.2.3 }
+      - if: steps.b.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender5.2/blender-5.2.3-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -q && sudo apt-get install -yq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 fonts-liberation
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p stills/out raw && cd stills && ENGINE_ROOT=$PWD/.. node shoot.mjs dump707 ${{ matrix.id }} && mv out/dump707_${{ matrix.id }}.jpg ../scene.bin
+      - run: |
+          set -o pipefail
+          THREADS=$(nproc) ~/blender/blender -b --factory-startup --python-exit-code 1 -P stills/photoreal/scene.py -- scene.bin raw/${{ matrix.id }}.png $(jq .pct job.json) $(jq .spp job.json) | grep -v '^Fra' | tail -40
+          pip install -q pillow && python stills/photoreal/cap.py raw final && ls -la raw final
+      - uses: actions/upload-artifact@v4
+        with: { name: "s${{ matrix.id }}", path: final, retention-days: 3 }
