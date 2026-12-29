@@ -12,7 +12,7 @@ def terr(x, y):
     elif s > 4.3: q = s - 4.3; h = z - q * (.9 + .25 * n_) + min(1, q) * n_ * .8
     else: return z + .02 * fb((x * .5, y * .5, 2)) - abs(s) * .012
     if y > YR - 6 and s < -3.4:
-        rx, rz = ramp(y); d = abs(x - rx) - 2.7; fade = min(1., max(0., (150 - y) / 12)); w = (1 - ease(d / 5.5)) * ease((y - YR + 6) / 7) * fade; g = RZ + rz + (.05 * fb((x * 1.6, y * 1.6, 3)) if d < .4 else .10 * n_); h = h + (g - h) * w
+        rx, rz = ramp(y); d = abs(x - rx) - 2.7; fade = min(1., max(0., (190 - y) / 14)); w = (1 - ease(d / 5.5)) * ease((y - YR + 6) / 7) * fade; g = RZ + rz + (.05 * fb((x * 1.6, y * 1.6, 3)) if d < .4 else .10 * n_); h = h + (g - h) * w
         if s > -5.2: h = z + (h - z) * ease((-3.4 - s) / 1.8)
     return h
 HAZ = (.60, .72, .86)
@@ -29,7 +29,7 @@ with grp('W0') as W0:
     for y in ys:
         k = kk(y)
         for x in xs:
-            X = x if FIELD else x / k + xc(y); vs.append((X, y, terr(X, y))); s = (X - xc(y)) * k; sv.append(s); gg.append(0. if FIELD or y < YR - 2 or y > 150 or s > -3.55 else 1. - ease((abs(X - ramp(y)[0]) - 2.4) / .5))
+            X = x if FIELD else x / k + xc(y); vs.append((X, y, terr(X, y))); s = (X - xc(y)) * k; sv.append(s); gg.append(0. if FIELD or y < YR - 2 or y > 178 or s > -3.55 else 1. - ease((abs(X - ramp(y)[0]) - 2.4) / .5))
     nx = len(xs); me = bpy.data.meshes.new('t'); me.from_pydata(vs, [], [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(len(ys) - 1) for i in range(nx - 1)])
     for nm, d_ in (('s', sv), ('g', gg)): a_ = me.attributes.new(nm, 'FLOAT', 'POINT'); a_.data.foreach_set('value', np.array(d_, 'f4'))
     TERR = obj('terr', me, b.m)
@@ -53,11 +53,12 @@ with grp('W0') as W0:
     P = [pine(i) for i in range(4)]; random.seed(8); cnt = 0; tries = 0
     while cnt < (260 if FIELD else 1000) and tries < 9000:
         tries += 1; y = random.uniform(60, 215) if FIELD else random.uniform(YLO, YHI - 5); x = random.uniform(-110, 110) if FIELD else random.uniform(-58, 80) + xc(y); s = 99 if FIELD else (x - xc(y)) * kk(y)
-        if not FIELD and (-6 < s < 7 or fb((x * .05, y * .05, 5)) < -.12 or (s < 0 and YR - 8 < y < 155 and abs(x - ramp(y)[0]) < 5.5) or s < -26): continue
+        if SHOT == 'kL' and s > 0 and 190 < y < 262: continue
+        if not FIELD and (-6 < s < 7 or fb((x * .05, y * .05, 5)) < -.12 or (s < 0 and YR - 8 < y < 195 and abs(x - ramp(y)[0]) < 5.5) or s < -26): continue
         o = bpy.data.objects.new('p', P[cnt % 4]); COL.objects.link(o); o.location = (x, y, terr(x, y) - .3); q = random.uniform(.55, 1.15); o.scale = (q, q, q * random.uniform(.9, 1.2)); o.rotation_euler = (0, 0, random.uniform(0, 6.3)); cnt += 1
     if not FIELD:  # yellow board before the ramp, white posts along its mouth
         SY = YR - 9; sx = xc(SY) - 4.7; sz = RZ - GR * SY; ps = metal('post', (.6, .6, .6), .4, .3); [rod((sx + d, SY, sz - .4), (sx + d, SY, sz + 1.3), .045, ps) for d in (-.6, .6)]; box((1.96, .05, 2.0), (sx, SY + .03, sz + 2.2), ps, bev=.01); quad(1.90, 1.94, (sx, SY - .002, sz + 2.2), decal('esc', 's_escape.png', .4, .12, .25, .1), (pi / 2, 0, 0), hi=globals().get('SIGN_HI', 0))
-        for i in range(12): y = YR + 5 + i * 3.4; rx, rz = ramp(y); [box((.13, .13, 1.0), (rx + s * 3.0, y, RZ + rz + .4), plain('wp', (.8, .78, .74), .6) if i % 2 else plain('rp', (.7, .04, .03), .6), bev=.02) for s in ((-1, 1) if y > YR + 14 else (-1,))]
+        for i in range(20): y = YR + 5 + i * 3.4; rx, rz = ramp(y); [box((.13, .13, 1.0), (rx + s * 3.0, y, RZ + rz + .4), plain('wp', (.8, .78, .74), .6) if i % 2 else plain('rp', (.7, .04, .03), .6), bev=.02) for s in ((-1, 1) if y > YR + 14 else (-1,))]
 def place(y, mode='road', lane=1.9):  # matrix of a bus standing at y. mode: road | ramp | up (climbing, other lane) | field
     if mode == 'field': return TR(0, y, 0)
     f = lambda q: V((xc(q) - lane / kk(q), q, -GR * q)) if (mode != 'ramp' or q < YR) else V((ramp(q)[0], q, ramp(q)[1]))

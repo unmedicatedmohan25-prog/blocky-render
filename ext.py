@@ -74,7 +74,7 @@ def stones(n, src, v0, t0, t1, seed=1, sz=(.012, .040), gy=None):  # src(t)->wor
     ticks.append(tk)
 def puffs(n, src, t0, t1, col, size, life=1.3, rise=.5, dens=.55, drift=(0, 0, 0), seed=2):
     random.seed(seed); b = N('dust'); g = b.co('Object'); d = b.n('ShaderNodeVectorMath', operation='LENGTH'); b.set(d.inputs[0], g); oi = b.n('ShaderNodeObjectInfo'); nz = b.noise(2.6, 5, .6, v=(lambda a: (b.set(a.inputs[0], g), b.set(a.inputs[1], oi.outputs['Location']), a.outputs[0])[-1])(b.n('ShaderNodeVectorMath', operation='ADD')))
-    al = b.f('MULTIPLY', b.f('MULTIPLY', b.rng(d.outputs['Value'], .12, .50, 1, 0), b.rng(nz, .34, .66)), b.f('MULTIPLY', oi.outputs['Alpha'], dens)); df = b.n('ShaderNodeBsdfDiffuse'); b.set(df.inputs[0], col); tl = b.n('ShaderNodeBsdfTranslucent'); b.set(tl.inputs[0], col); b.surf(b.mixs(al, b.n('ShaderNodeBsdfTransparent').outputs[0], b.mixs(.5, df.outputs[0], tl.outputs[0]))); O = []
+    al = b.f('MULTIPLY', b.f('MULTIPLY', b.rng(d.outputs['Value'], .12, .50, 1, 0), b.rng(nz, .34, .66)), b.f('MULTIPLY', oi.outputs['Alpha'], dens)); df = b.n('ShaderNodeBsdfDiffuse'); b.set(df.inputs[0], col); tl = b.n('ShaderNodeBsdfTranslucent'); b.set(tl.inputs[0], col); b.surf(b.mixs(al, b.n('ShaderNodeBsdfTransparent').outputs[0], b.mixs(.35, b.mixs(.5, df.outputs[0], tl.outputs[0]), (lambda q: (b.set(q.inputs[0], col), q.outputs[0])[1])(b.n('ShaderNodeEmission'))))); O = []
     for i in range(n): o = quad(1, 1, (0, 0, 0), b.m); o.visible_shadow = False; O.append((o, t0 + (t1 - t0) * i / n, random.randrange(2), V((random.uniform(-.25, .25), random.uniform(-.25, .25), random.uniform(0, .2))), random.uniform(0, 6.28), random.uniform(.7, 1.3))); dyn.append(o)
     def tk(t):
         cq = c_.matrix_basis.to_3x3().normalized()
@@ -119,7 +119,7 @@ elif SHOT == 'g2':
     for i in range(110):
         for k in (0, 1): u = i / 110 * 3.0; M = place(YG(u)) @ RZ_(sl(u)); p = M @ V(((W - .15) * (1 if k else -1), AX[1], RZ + .035)); o = quad(.20, .44, p, mk, (-math.atan(GR), 0, math.atan(-dxc(p.y)))); MK.append((o, u)); dyn.append(o)
     ticks.append(lambda t: [setattr(o, 'scale', (1, 1, 1) if u <= t else (.0001,) * 3) for o, u in MK])
-    def tick(t): M = bus(YG(t), t=t * 2, dist=YG(0) + 13 * .12 * (1 - math.exp(-t / .12)), yaw=sl(t)); N_ = place(YG(t) + .2 * t); c_.matrix_basis = look(rel(N_, (3.5, -10.6 + .25 * t, -.12 + .03 * wob(t, 1.4))), rel(N_, (.55, -5.0, .10)), 3)
+    def tick(t): M = bus(YG(t), t=t * 2, dist=YG(0) + 13 * .12 * (1 - math.exp(-t / .12)), yaw=sl(t)); N_ = place(YG(t) + .2 * t); c_.matrix_basis = look(rel(N_, (5.0, -11.8 + .2 * t, .05 + .03 * wob(t, 1.4))), rel(N_, (1.25, -5.0, .12)), 3)
 elif SHOT == 'h2':
     S1, S2, AU = scooter(0), scooter(1), auto(); dyn += [S1, S2, AU]; box((.01,) * 3, (0, 0, -50), dark)
     def tick(t):
@@ -142,7 +142,7 @@ elif SHOT in ('j1', 'j2'):
         E = place(119.6, 'ramp') if SHOT == 'j2' else place(114.5, 'ramp')
         c_.matrix_basis = look(rel(E, (3.05, 3.3, -.28)), rel(E, (.75, -.55 - 1.2 * (1 - ease(t / 1.6)), -.30)), -3) if SHOT == 'j2' else look(rel(E, (2.5, 9.5, -.25)), rel(M, (.1, 0, .45)), 3)
 elif SHOT == 'kL':
-    def tick(t): y = 236 - 6.5 * t + .85 * t * t; bus(y, 'up', t, dist=-y); q = place(228, 'up').translation; c_.matrix_basis = look((q.x + 17.5, q.y - 1.5, q.z + 2.2), (q.x, q.y - .5, q.z + .7), 0)
+    def tick(t): y = 236 - 6.5 * t + .85 * t * t; bus(y, 'up', t, dist=-y); q = place(228, 'up').translation; c_.matrix_basis = look((q.x + 17.0, q.y + 1.5, q.z + 1.6), (q.x, y + 3.3, B.matrix_basis.translation.z + .9), 0)
 elif SHOT == 'kR':
     YB = lambda t: 2 + 8 * t - 1.05 * t * t; puffs(34, lambda t, k: V((.9 * (1 if k else -1), YB(t) - 7.2, RZ + .1)), -1, 3.3, (.70, .58, .40), (.6, 3.0), 1.6)
     def tick(t): bus(YB(t), 'field', t * 1.6); c_.matrix_basis = look((10.5, 20.5, 1.3), (.2, YB(t) * .5 + 3.5, .55), 0)
@@ -150,7 +150,7 @@ elif SHOT == 'l2':
     M = place(121, 'ramp'); bus(121, 'ramp', alive=0, sink=.05); RK = bpy.data.objects.new('RK', None); COL.objects.link(RK); rk = N('rock'); rk.bsdf(rk.mix(rk.noise(9, 7, .7), (.22, .19, .16), (.52, .47, .41)), .85, 0., rk.bump(rk.noise(14, 6, .7), .8, .02)); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=.185); [setattr(v, 'co', V((v.co.x * 1.3, v.co.y * .95, v.co.z * .95)) * (1 + .28 * fb(v.co * 5, 3))) for v in bm.verts]; obj('rock', bm2(bm, 'rock'), rk.m, par=RK, hi=1)
     sk_, sl_, cu_ = SK[0], cloth('sleeve', (.012, .05, .30), (.008, .03, .18), 700), CL[0]
     grip((-.13, -.10, .125), (1, 0, 0), (0, -.35, 1), (-.22, -.95, .62), sk_, sl_, cu_, .012, False, par=RK, seed=3); grip((.15, -.10, .125), (1, 0, 0), (0, -.35, 1), (.36, -.95, .62), sk_, sl_, cu_, .012, True, par=RK, seed=4); dyn.append(RK)
-    def tick(t): e = ease((t - .15) / 1.0); y = -7.15 + (7.15 - 5.25 - .575) * e; RK.matrix_basis = M @ TR(W - .15, y, RZ + .13 + .02 * abs(math.sin(e * 9))) @ RX(rad(5) * math.sin(e * 9)); c_.matrix_basis = look(rel(M, (3.0, -7.55, .10)), rel(M, (.98, -5.85, -.60)), -2)
+    def tick(t): e = ease((t - .15) / 1.0); y = -7.15 + (7.15 - 5.25 - .575) * e; RK.matrix_basis = M @ TR(W - .15, y, RZ + .13 + .02 * abs(math.sin(e * 9))) @ RX(rad(5) * math.sin(e * 9)); c_.matrix_basis = look(rel(M, (3.0, -7.55, .10)), rel(M, (.98, -5.62, -.60)), -2)
 elif SHOT == 'm1':
     ex = -.45; M = place(121, 'ramp'); bus(121, 'ramp', alive=0, sink=.05); random.seed(6); AR = []
     PP = [(-1.75, 2.5, (150, 0)), (-1.15, 3.3, (0, 155)), (-.55, 2.45, (150, 150)), (.05, 3.7, (8, 150)), (.62, 2.6, (150, 0)), (1.15, 3.4, (155, 155)), (1.75, 2.5, (0, 150)), (-1.5, 1.95, (140, 140)), (1.45, 1.95, (150, 140)), (0, 1.95, (0, 160))]
@@ -160,7 +160,7 @@ elif SHOT == 'm1':
         for e, A, u, i in AR:
             j = abs(math.sin(t * 5.2 + i)) * .10 if i % 2 == 0 else 0; e.location = E0[e.name] + V((0, 0, j))
             for s, a, q in zip((-1, 1), u, A): q.rotation_euler = (0, -s * rad(a + (13 * math.sin(t * 9 + i * 1.3) if a > 60 else 0)), 0)
-        c_.matrix_basis = look(rel(M, (.9 - .25 * t, 10.6 - .28 * t, .25)), rel(M, (0, 1.5, .35)), 1)
+        c_.matrix_basis = look(rel(M, (.7 - .2 * t, 9.9 - .28 * t, .35)), rel(M, (0, 1.5, -.22)), 1)
 T0 = tick
 def tick(t): T0(t); [k(t) for k in ticks]
 def live(t): INDb.inputs['Emission Strength'].default_value = 14. if hz and (t * 2.6 + .1) % 1 < .55 else .2; [k(t) for k in lives]

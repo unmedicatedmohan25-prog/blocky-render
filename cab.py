@@ -15,7 +15,7 @@ for x in (-W, W): rod((x, GP, .84), (x * .99, .97, 1.88), .034, wall); rod((x, .
 rod((0, 1.155, .92), (0, .98, 1.72), .022, wall); box((2.36, .05, .05), (0, 1.15, .93), wall); box((2.36, .05, .06), (0, .975, 1.71), wall)
 for x in np.linspace(-1.1, 1.1, 23): ball(.007, (x, .945, 1.70), steel, sc_=(1, .5, 1), seg=12); ball(.007, (x, GP - .02, .895), steel, sc_=(1, .5, 1), seg=12)
 for s in (-1, 1):  # split windscreen with rubber seal, wiper fan wiped cleaner
-    a0, a1 = sorted((s * .025, s * (W - .035))); gl = glass(f'ws{s}', .30, [(s * .62, .93, .16, .62)], scratch=.10); grid(lambda u, v: (a0 + (a1 - a0) * u, 1.150 - .172 * v, .955 + .735 * v), 2, 2, gl); c = [(a0, 1.150, .955), (a1, 1.150, .955), (a1, .978, 1.69), (a0, .978, 1.69)]
+    a0, a1 = sorted((s * .025, s * (W - .035))); gl = glass(f'ws{s}', .20, [(s * .62, .93, .16, .62)], scratch=.10); grid(lambda u, v: (a0 + (a1 - a0) * u, 1.150 - .172 * v, .955 + .735 * v), 2, 2, gl); c = [(a0, 1.150, .955), (a1, 1.150, .955), (a1, .978, 1.69), (a0, .978, 1.69)]
     for i in range(4): rod(c[i], c[(i + 1) % 4], .0085, blk)
     rod((s * .62, 1.185, .93), (s * .62 - .27, 1.150, 1.045), .0045, trim); web([(s * .62 - .52, 1.148, 1.005), (s * .62 - .27, 1.142, 1.045), (s * .62 - .02, 1.137, 1.080)], .012, .006, blk, (0, 1, 0))
 grid(lambda u, v: (W - .01, .05 + 1.08 * u, .86 + 1.0 * v), 1, 1, glass('side', .16, scratch=.1))
@@ -24,10 +24,10 @@ n = 60; grid(lambda u, v: (-W + 2 * W * u, 1.14 - .34 * v, .945 - .035 * v + .00
 G = bpy.data.objects.new('G', None); COL.objects.link(G); G.location = (.55, .790, .955); G.rotation_euler = (rad(66), 0, 0); G.scale = (1.12,) * 3
 box((.52, .20, .10), (0, 0, -.052), trim, bev=.018, par=G); box((.50, .185, .004), (0, 0, .0), paint('plate', (.10, .105, .10), (.32, .31, .28), wear=.75, er=.003), par=G); light('AREA', (1.05, .20, 1.30), (.55, .79, .96), 1.3, .15, (1, .95, .85))
 for x, y, r, t in ((-.085, .02, .058, 'g_speed0'), (.085, .02, .058, 'g_rpm0'), (-.200, .045, .032, 'g_oil'), (-.200, -.045, .032, 'g_temp'), (.200, .045, .032, 'g_fuel')):
-    torus(r + .003, .006, (x, y, .005), chrome, par=G, sv=14); h_ = 1 if (SHOT == 'e1' and t == 'g_speed0') else 0; quad(2 * r, 2 * r, (x, y, .0045), decal(t, t + '.png', .5, 0, .10, .35 if t == 'g_speed0' else .10) if 0 else decal(t, t + '.png', .5, 0, .35, .10), par=G, hi=h_); g_ = cyl(r, .001, (x, y, .012), glass(t + 'gl', .05, scratch=.2), par=G, bev=0, hi=h_)
+    torus(r + .003, .006, (x, y, .005), chrome, par=G, sv=14); h_ = 1 if (SHOT == 'e1' and t == 'g_speed0') else 0; quad(2 * r, 2 * r, (x, y, .0045), decal(t, t + '.png', .5, 0, .10, .35 if t == 'g_speed0' else .10) if 0 else decal(t, t + '.png', .5, 0, .35, .10), par=G); g_ = cyl(r, .001, (x, y, .012), glass(t + 'gl', .05, scratch=.2), par=G, bev=0, hi=h_)
 ND = {}
 for nm, x, y, L in (('v', -.085, .02, .043), ('r', .085, .02, .043)):  # live needles
-    e = ND[nm] = bpy.data.objects.new('nd', None); COL.objects.link(e); e.parent = G; e.location = (x, y, .0075); nm_ = plain('ndl', (.95, .16, .03), .4, Emission_Color=(.95, .16, .03, 1), Emission_Strength=.6); o = box((L + .012, .0034, .0012), (L / 2 - .006, 0, 0), nm_, bev=.0004, par=e, hi=1 if (SHOT == 'e1' and nm == 'v') else 0); cyl(.006, .003, (0, 0, .0004), blk, par=e, hi=1 if (SHOT == 'e1' and nm == 'v') else 0)
+    e = ND[nm] = bpy.data.objects.new('nd', None); COL.objects.link(e); e.parent = G; e.location = (x, y, .0075); nm_ = plain('ndl', (.95, .16, .03), .4, Emission_Color=(.95, .16, .03, 1), Emission_Strength=.6); o = box((L + .012, .0034, .0012), (L / 2 - .006, 0, 0), nm_, bev=.0004, par=e, hi=1 if (SHOT == 'e1' and nm == 'v') else 0); cyl(.0065, .003, (0, 0, .0006), chrome, par=e, hi=1 if (SHOT == 'e1' and nm == 'v') else 0)
 for i, x in enumerate((.155, .18, .205, .23)): cyl(.0065, .006, (x, -.05, .004), trim, par=G); rod((x, -.05, .004), (x, -.05 + (.008 if i % 2 else -.008), .028), .0025, chrome, .0038, par=G)
 for i, c in enumerate(((.9, .05, .02), (.02, .25, .05), (.02, .25, .05), (.25, .15, .01))): cyl(.007, .006, (-.045 + i * .03, -.066, .004), plain(f'l{i}', c, .25, Emission_Color=(*c, 1), Emission_Strength=9. if i == 0 else .05), par=G)
 quad(.14, .06, (.86, .855, .735), decal('chk', 's_check.png', wear=.6), rot=(rad(67), 0, rad(4))); quad(.27, .113, (-.5, .852, .74), decal('seats', 's_seats.png', wear=.8), rot=(rad(67.5), 0, 0))
@@ -40,7 +40,7 @@ for i in range(150):  # moulded grips under the rim
 for a in (90, 210, 330): a = rad(a); web([(.04 * math.cos(a), .04 * math.sin(a), -.030), (.14 * math.cos(a), .14 * math.sin(a), -.030), (R * math.cos(a), R * math.sin(a), 0)], .034, .010, trim, (-math.sin(a), math.cos(a), 0), S_)
 hn_ = 1 if HORN else 0; cyl(.052, .045, (0, 0, -.022), blk, par=S_, r2=.044, bev=.008, hi=hn_); cyl(.030, .012, (0, 0, .006), rubber('horn', (.02, .02, .02), .3, polish=[(wp((0, 0, .01)), .03)], dust=.05), par=S_, bev=.004, hi=hn_); torus(.031, .0025, (0, 0, .004), chrome, par=S_, sv=10)
 for a in [*range(118, 160, 3)] + [*range(28, 64, 2)]: torus(.0165, .0022, (R * math.cos(rad(a)), R * math.sin(rad(a)), 0), tape, rot=(pi / 2 + .12, 0, rad(a)), par=S_, su=20, sv=8)
-rod(WC, (.475, 1.02, .02), .020, trim); rod((.52, .70, .52), (.475, 1.02, .0), .030, blk); rod(wp((.05, -.02, -.055)), wp((.19, -.05, -.05)), .006, trim); ball(.012, wp((.195, -.05, -.05)), blk)
+cx_ = .33 if PEDAL else .475; rod(WC, (cx_, 1.02, .02), .020, trim); rod(((.55 + cx_) / 2, .70, .52), (cx_, 1.02, .0), .030, blk); rod(wp((.05, -.02, -.055)), wp((.19, -.05, -.05)), .006, trim); ball(.012, wp((.195, -.05, -.05)), blk)
 # engine cover in the cab, rexine mat, things left on it
 box((.66, .92, .50), (-.24, .52, .25), lid, bev=.035, seg=4)
 for y in (.10, .94): box((.56, .025, .012), (-.24, y, .503), steel, bev=.004)
@@ -75,7 +75,7 @@ tube([(.72, 1.13, .62), (.70, 1.12, .42), (.66, 1.12, .30), (.60, 1.12, .27)], .
 box((.50, .50, .13), (.55, -.10, .40), seat, bev=.045, seg=5); [wrinkle(bpy.data.objects[-1], 0, 1) for _ in ()]
 sit = .515; kneeL, kneeR = V((.36, .40, .52)), V((.66, .42, .50)); footB = V((.575, .84 + .085 * press, .185 - .10 * press)); th, sh = .155, (.112 if PD else .135)
 fr, fl = footB + V((0, -.075, .045)), V((.355, .60, .055))
-if PD: fr = fr + V((.016, -.030, .010)); fl = V((.02, .34, .055)); kneeL = V((.05, .20, .52)); kneeR = V((.93, .52, .50))  # mid-pump: foot just lifting, worn pad visible
+if PD: fr = fr + V((.044, -.030, .010)); fl = V((.02, .34, .055)); kneeL = V((.05, .20, .52)); kneeR = V((.93, .52, .50))  # mid-pump: foot just lifting, worn pad visible
 for hip, kn_, ft in ((V((.44, -.12, sit)), kneeL, fl + V((0, .0, .05))), (V((.66, -.12, sit)), kneeR, fr + V((.03 * PD, -.03 - .03 * PD, .05 + .075 * PD)))):
     for a, c, w in ((hip, kn_, th), (kn_, ft, sh)): d = c - a; o = box((w, w, d.length + w * .55), (a + c) / 2, jean, d.to_track_quat('Z', 'Y').to_euler(), .035, 5, sub=16); wrinkle(o, .012, .09, 4, lv=1, seed=int(w * 1000)); (kn_ is kneeR and a is kn_) and setattr(o, 'parent', FT)
 def shoe_(p, rx, rz, par):  # canvas shoe: white sole, toe cap, laces, side stripe, sock
@@ -92,11 +92,11 @@ PW = bpy.data.objects.new('PW', None); COL.objects.link(PW); HR = bpy.data.objec
 if not HBH: grip(wp((R * .985, .055, 0)), T_((R, .1, 0), (R, 0, 0)), T_((.55, 0, .8), (0, 0, 0)), (1.0, -.02, .70), skin, sleeve, redc, .0150, True, par=HR, seed=2)
 if GEARH: ax_ = kn - V((.208, .345, .59)); grip(kn - ax_.normalized() * .078, ax_, (-.30, -.70, .65), (-.06, .02, .60), skin, sleeve, redc, .0105, False, par=GLe, seed=5)
 elif KEYH or HORN: pass
-else: grip(wp((-R * .985, .055, 0)), T_((-R, .1, 0), (-R, 0, 0)), T_((-.55, 0, .8), (0, 0, 0)), (.12, -.05, .70), skin, sleeve, redc, .0150, False, par=HL, seed=5)
+else: grip(wp((-R * .985, .055, 0)), T_((-R, .1, 0), (-R, 0, 0)), T_((-.8, 0, .45), (0, 0, 0)), (-.12, .12, .55), skin, sleeve, redc, .0150, False, par=HL, seed=5)
 # ignition lock and key on the steel panel
 KP = V((.225, .846, .755)); kr = rad(67.5); KE = bpy.data.objects.new('KE', None); COL.objects.link(KE); KE.location = KP; KE.rotation_euler = (kr, 0, 0); KT = bpy.data.objects.new('KT', None); COL.objects.link(KT); KT.parent = KE; h_ = 1 if KEYH else 0
 quad(.105, .105, (0, 0, .003), decal('kl', 's_key.png', .5, .3), par=KE); cyl(.023, .016, (0, 0, .008), chrome, par=KE); cyl(.017, .010, (0, 0, .020), metal('lock', (.72, .60, .30), .25, .1), par=KT, hi=h_); box((.0035, .013, .030), (0, 0, .036), chrome, bev=.001, par=KT, hi=h_); box((.0050, .032, .026), (0, 0, .062), blk, bev=.002, par=KT, hi=h_); torus(.013, .0012, (0, -.018, .070), chrome, (0, pi / 2, 0), par=KT, sv=8); KC = bpy.data.objects.new('KC', None); COL.objects.link(KC); KC.location = KP + V((0, -.066, .015)); rod((0, 0, 0), (0, 0, -.035), .0015, chrome, par=KC); box((.026, .006, .040), (0, 0, -.055), plain('tag', (.95, .30, .02), .35), bev=.003, par=KC)
-KH = bpy.data.objects.new('KH', None); COL.objects.link(KH); KEYH and grip(KP + V((-.004, -.092, .034)), (0, 0, 1), (-1, -.05, .1), (.05, .16, .60), skin, sleeve, redc, .006, False, par=KH, seed=5)
+KH = bpy.data.objects.new('KH', None); COL.objects.link(KH); KEYH and grip(KP + V((-.004, -.092, .034)), (0, 0, 1), (-1, -.05, .1), (-.10, .30, .40), skin, sleeve, redc, .006, False, par=KH, seed=5)
 # horn fist, hazard box on the dash
 HH = bpy.data.objects.new('HH', None); COL.objects.link(HH); HORN and grip(V(wp((-.010, -.005, .040))), T_((1, .15, 0), (0, 0, 0)), T_((0, -.25, 1), (0, 0, 0)), (.18, -.10, .92), skin, sleeve, redc, .010, False, par=HH, seed=5)
 box((.105, .07, .085), (.155, .88, .985), trim, (rad(-12), 0, rad(-8)), bev=.008, hi=2 if HORN else 0); HZ = N('haz'); q_ = HZ.img('s_haz.png'); HZb = HZ.bsdf(q_.outputs[0], .35, Emission_Strength=0.); HZ.set(HZb.inputs['Emission Color'], q_.outputs[0]); quad(.080, .070, (.1505, .8435, .992), HZ.m, (rad(78), 0, rad(-8)), hi=2 if HORN else 0)
@@ -118,7 +118,7 @@ fme = bm2(bm, 'flower'); fms = [fme.copy() for _ in fm]; [m_.materials.append(f.
 def flower(p, i): o = bpy.data.objects.new('f', fms[i % 3]); COL.objects.link(o); o.location = p; o.rotation_euler = (random.uniform(0, 6.3), random.uniform(0, 6.3), random.uniform(0, 6.3)); s = random.uniform(.8, 1.15); o.scale = (s, s, s)
 for x0, x1, sag in ((-1.05, -.35, .13), (-.35, .16, .10), (.90, 1.05, .02)):
     for i in range(34): u = i / 33; flower((x0 + (x1 - x0) * u, .925 + random.uniform(-.006, .006), 1.675 - sag * 4 * u * (1 - u)), i // 2)
-for x in (-.35, .16): [flower((x + random.uniform(-.004, .004), .92 + random.uniform(-.006, .006), 1.66 - i * .021), i // 3) for i in range(12)]
+for x in ((.16,) if SHOT == 'i1' else (-.35, .16)): [flower((x + random.uniform(-.004, .004), .92 + random.uniform(-.006, .006), 1.66 - i * .021), i // 3) for i in range(12)]
 CHg = grp('CH'); CH = CHg.__enter__(); cx = -.10; rod((cx, .93, 1.68), (cx + .02, .915, 1.40), .0012, blk); ball(.021, (cx + .021, .914, 1.375), plain('lemon', (.80, .62, .04), .42, Subsurface_Weight=.2), sc_=(1, 1, 1.18))
 for i in range(6): z = 1.345 - i * .012; a = i * 1.1; tube([(cx + .021, .914, z), (cx + .021 + .03 * math.cos(a), .914 + .03 * math.sin(a), z - .006), (cx + .021 + .058 * math.cos(a), .914 + .058 * math.sin(a), z - .026)], .0052, plain('ch', (.035, .20, .015), .25), radii=[1, 1, .15], res=8)
 CHg.__exit__()
@@ -126,14 +126,14 @@ quad(.62, .10, (.52, .972, 1.600), decal('nz', 's_nazar.png', .4, .35), rot=(rad
 SIGN_HI = 1 if SHOT == 'i1' else 0; exec(open(os.path.join(HERE, 'ghat.py')).read()); sun.parent = W0
 D = {'a1': (2, 14), 'a3': (34, 14), 'd1': (176, 15), 'e1': (200, 15), 'e2': (196, 16), 'f1': (214, 16), 'f2': (220, 16), 'h1': (226, 16), 'i1': (47, 17), 'g1': (150, 15), 'b2': (150, 14), 'c1': (160, 14), 'l1': (122, 0)}[SHOT]
 C = dict(a1=((.470, -.330, 1.385), (.455, .62, .930), 88, 2.8, .72, -1.5, -.35), a3=((.470, -.300, 1.370), (.455, .62, .900), 82, 2.8, .72, 1., -.35), d1=((.44, -.30, 1.36), (.36, .62, .83), 78, 2.8, .70, -1.5, -.25), e1=((.50, .36, 1.19), (.470, .79, .965), 36, 5., .45, 1.5, -.1),
-  e2=((.33, -.16, 1.12), (.245, .46, .66), 50, 4., .62, -2, .1), f1=((.40, -.10, 1.02), (.215, .46, .67), 46, 4., .60, 2, .1), f2=((.13, .40, .93), (.225, .86, .745), 44, 5., .42, -2, .35), g1=((.66, -.06, 1.06), (.93, .40, .47), 52, 5., .66, 2, .35), h1=((.48, -.10, 1.33), (.40, .62, .90), 54, 4., .75, 1, -.2), i1=((.40, -.20, 1.36), (.22, .75, 1.20), 66, 11., 9., -1, -.45), l1=((.52, -.42, 1.42), (.57, .55, .62), 84, 4., .85, 0, .1),
-  b2=((.500, .40, .56), (.595, .905, .115), 54, 9., .55, 2, .3), c1=((.470, .36, .60), (.60, .905, .13), 54, 9., .58, -2, .3))[SHOT]
+  e2=((.33, -.16, 1.12), (.245, .46, .66), 50, 4., .62, -2, .1), f1=((.40, -.10, 1.02), (.215, .46, .67), 46, 4., .60, 2, .1), f2=((.17, .33, 1.02), (.215, .86, .715), 40, 5., .42, -2, .35), g1=((.70, .02, 1.02), (.925, .43, .47), 42, 5., .66, 2, .55), h1=((.48, -.14, 1.36), (.46, .60, .87), 56, 4., .75, 1, -.2), i1=((.40, -.20, 1.36), (.22, .75, 1.20), 66, 11., 9., -1, -.45), l1=((.52, -.42, 1.42), (.57, .55, .62), 84, 4., .85, 0, .1),
+  b2=((.455, .40, .54), (.585, .905, .085), 50, 9., .55, 2, .3), c1=((.440, .40, .50), (.585, .905, .085), 50, 9., .58, -2, .3))[SHOT]
 c_ = cam(C[0], C[1], C[2], C[3], C[4], roll=C[5]); CB = c_.matrix_basis.copy(); ex = C[6]
 if PEDAL: light('AREA', (.42, .52, .80), (.57, .90, .1), 14, .16, (1, .86, .66)); light('AREA', (.0, .3, .5), (.6, .9, .1), 1.6, .5, (.7, .85, 1))
 else: light('AREA', (-.9, -.7, 1.6), (.2, .4, .6), 3.0, .7, (1, .93, .82))
-if SHOT in ('e2', 'f1', 'l1', 'd1'): light('AREA', (-.35, .0, 1.35), (.22, .44, .65), 3.0, .3, (1, .90, .74))
+if SHOT in ('e2', 'f1', 'l1', 'd1'): light('AREA', (-.35, .0, 1.35), (.22, .44, .65), 5.0, .3, (1, .90, .74))
 if SHOT == 'f2': light('AREA', (-.10, .25, 1.05), (.22, .86, .75), 2.6, .2, (1, .90, .74))
-if HBH: light('AREA', (.45, .05, 1.45), (.93, .4, .4), 5.0, .25, (1, .90, .74))
+if HBH: light('AREA', (.45, .05, 1.45), (.93, .4, .4), 8.0, .25, (1, .90, .74))
 if HORN: light('AREA', (.2, -.3, 1.7), (.5, .5, .8), 4.0, .4, (1, .93, .82))
 SB = S_.matrix_basis.copy(); SBi = SB.inverted(); wob = lambda t, a: math.sin(t * 13.7 * a + 1) * .6 + math.sin(t * 21.3 * a) * .4; PV = V((.575, 1.05, .60)); GP_ = V((.177, .20, .06))
 KM = {'b2': .15, 'c1': .15}
@@ -156,9 +156,9 @@ def tick(t):
     if SHOT == 'e2': h = max(0, t - .25); gy = 7 * seg(t, .15, .4) + 1.3 * math.sin(t * 95) * (t > .4) * (1 if (t % .8) < .55 else .2) - 3.5 * abs(math.sin(t * 4.2)) * (t > .4)
     if SHOT == 'f1': gy = 9 * (1 - seg(t, .15, .55)); gx = 5 * math.sin(t * 16) * seg(t, .55, .7)
     if GEARH: about(GLe, GP_, RX(rad(gy + .4 * wob(t, 2) * mv)) @ RY(rad(gx)))
-    if KEYH: e = 1 - ease(t / .55); KH.location = (-.05 * e, -.16 * e, .02 * e); KH.rotation_euler = (0, 0, 0); KT.rotation_euler = (0, 0, rad(-90)); KC.rotation_euler = (rad(8) * math.sin(t * 8), rad(16) * math.sin(t * 6.4), 0)
-    if HORN: e = max(0, math.sin(t * 2 * pi * 2.1)) ** .5 if t > .12 else 0; HH.location = tuple((V(wp((0, 0, 1))) - V(wp((0, 0, 0)))) * (.055 * (1 - e) - .004))
+    if KEYH: e = 1 - ease(t / .55); KH.location = (-.040 - .07 * e + .006 * math.sin(t * 9), -.045 - .13 * e, -.050 - .06 * e); KH.rotation_euler = (0, 0, 0); KT.rotation_euler = (0, 0, rad(-90)); KC.rotation_euler = (rad(8) * math.sin(t * 8), rad(16) * math.sin(t * 6.4), 0)
+    if HORN: e = max(0, math.sin(t * 2 * pi * 2.1)) ** .5 if t > .12 else 0; HH.location = tuple((V(wp((0, 0, 1))) - V(wp((0, 0, 0)))) * (.105 * (1 - e) - .004))
     if HBH:
-        q = {'g1': 27 * ease((t - 1.35) / 1.95), 'l1': 27 * ease((t - 1.0) / .7)}[SHOT]; about(HBe, HB, RX(rad(q))); BT.location = tuple(hx * -.012 * (seg(t, .25, .5) if SHOT == 'g1' else 1)); TH.location = tuple(hx * .012 * (1 - (seg(t, .25, .5) if SHOT == 'g1' else 1)))
+        q = {'g1': 27 * ease((t - 1.35) / 1.95), 'l1': 27 * ease((t - 1.0) / .7)}[SHOT]; about(HBe, HB, RX(rad(q))); BT.location = tuple(hx * -.012 * (seg(t, .25, .5) if SHOT == 'g1' else 1)); TH.location = tuple(hx * .034 * (1 - (seg(t, .25, .5) if SHOT == 'g1' else 1)))
 def live(t): HZb.inputs['Emission Strength'].default_value = 5. if HORN and t > .62 and (t * 2.6) % 1 < .55 else .15 if HORN else 0.
 film(SHOT, [W0, S_, PW, c_, CH, ND['v'], ND['r'], BP, FT, HR, HL, GLe, KH, KT, KC, HH, HBe, BT] + ([TH] if HBH else []), tick, float(os.environ.get('EXPO', ex)), live)
