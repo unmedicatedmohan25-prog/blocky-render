@@ -1,0 +1,2821 @@
+{
+ "title": "Ganpat",
+ "logline": "I pretend to drown to test the temple elephant; he saves me, then sprays me.",
+ "region": "india",
+ "fps": 30,
+ "width": 720,
+ "height": 1280,
+ "tail": 0.3,
+ "seed": 96,
+ "style": {
+  "caption": {
+   "size": 52,
+   "y": 0.665,
+   "x": 0.46,
+   "maxW": 0.72
+  },
+  "saturate": 1.38,
+  "contrast": 1.1,
+  "brightness": 1.03,
+  "vignette": 0.25,
+  "progressTop": {
+   "h": 0.0085,
+   "color": "#ff0033",
+   "track": "rgba(170,170,170,.75)"
+  }
+ },
+ "cast": {
+  "me": {
+   "preset": "hero"
+  },
+  "bunty": {
+   "preset": "boy",
+   "skin": "#c58c5c",
+   "shirt": "#ffd21f",
+   "shirtDesign": "plain",
+   "hair": "spiky"
+  },
+  "pandit": {
+   "preset": "pradhan",
+   "skin": "#c99266",
+   "shirt": "#ff8a1c",
+   "shirtDesign": "kurta",
+   "pants": "#fff4dc",
+   "hat": null,
+   "hair": "bald",
+   "extras": [],
+   "mooch": null,
+   "beard": "#e6e6e6"
+  }
+ },
+ "shots": [
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      0,
+      0,
+      -5.0
+     ],
+     "anim": [
+      {
+       "do": "flap",
+       "at": 0.2,
+       "dur": 1.2
+      },
+      {
+       "do": "trunk",
+       "at": "naam-.1",
+       "to": [
+        0,
+        6.6,
+        4.1
+       ],
+       "c": [
+        0,
+        4.2,
+        5.0
+       ],
+       "dur": 0.45
+      },
+      {
+       "do": "happy",
+       "at": "ganpat-.1"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       6.6,
+       17.5
+      ],
+      "look": [
+       0,
+       5.2,
+       -6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.6,
+       9.6
+      ],
+      "look": [
+       0,
+       3.7,
+       -4
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "GANPAT",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "ganpat-.1",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    },
+    {
+     "sparkle": [
+      0,
+      5.5,
+      -2
+     ],
+     "at": "ganpat"
+    }
+   ],
+   "lines": [
+    "Is mohalle ke *mandir* mein",
+    "ek chhota sa *haathi* hai.",
+    "Naam hai *Ganpat.*"
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      1.5,
+      0,
+      -4.6
+     ],
+     "anim": [
+      {
+       "do": "trunk",
+       "at": 0.35,
+       "to": [
+        -3.4,
+        3.8,
+        3.1
+       ],
+       "c": [
+        -2.6,
+        5.4,
+        3.8
+       ],
+       "dur": 0.4
+      }
+     ],
+     "yaw": -6,
+     "happy": true
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.6,
+      0,
+      -1.0
+     ],
+     "face": 12,
+     "expr": "love",
+     "do": [
+      {
+       "do": "cheer",
+       "at": 0,
+       "dur": 0.5
+      },
+      {
+       "do": "dance",
+       "at": 0.5,
+       "dur": 1.2
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.2,
+       4.6,
+       13.4
+      ],
+      "look": [
+       -0.2,
+       3.1,
+       -3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       4.2,
+       11.6
+      ],
+      "look": [
+       -0.2,
+       3.1,
+       -3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "me",
+     "at": "bada",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Aur main uska",
+    "sabse *bada fan* hoon."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "cast": {
+    "bunty": {
+     "at": [
+      1.75,
+      0,
+      -2.2
+     ],
+     "face": -28,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "talk",
+       "at": 0,
+       "dur": 2.2
+      },
+      {
+       "do": "headshake",
+       "at": "dost",
+       "dur": 0.8
+      }
+     ],
+     "size": 0.7,
+     "hold": {
+      "type": "banana"
+     }
+    },
+    "me": {
+     "at": [
+      -1.9,
+      0,
+      -2.2
+     ],
+     "face": 28,
+     "expr": "angry2",
+     "do": [
+      {
+       "do": "headshake",
+       "at": 1.0,
+       "dur": 0.9
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.0,
+       9.4
+      ],
+      "look": [
+       0,
+       2.9,
+       -3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.7,
+       8.2
+      ],
+      "look": [
+       0,
+       2.8,
+       -3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Par *Bunty* bola,",
+    "haathi kisi ke",
+    "*dost nahi* hote."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      1.9,
+      0,
+      -5.2
+     ],
+     "anim": [
+      {
+       "do": "trunk",
+       "at": 0.05,
+       "to": [
+        -3.0,
+        3.1,
+        3.6
+       ],
+       "c": [
+        -1.2,
+        4.6,
+        4.6
+       ],
+       "dur": 0.35
+      },
+      {
+       "do": "trunk",
+       "at": "dost-.25",
+       "to": [
+        0,
+        2.5,
+        3.1
+       ],
+       "c": [
+        0,
+        2.2,
+        4.6
+       ],
+       "dur": 0.4
+      },
+      {
+       "do": "happy",
+       "at": "dost"
+      }
+     ]
+    },
+    {
+     "type": "banana96",
+     "at": [
+      -1.1,
+      3.1,
+      -1.5
+     ],
+     "anim": [],
+     "move": {
+      "to": [
+       1.9,
+       2.5,
+       -2.1
+      ],
+      "at": "dost-.25",
+      "dur": 0.4
+     }
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -3.2,
+      0,
+      -1.6
+     ],
+     "face": 40,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.5,
+         0.1,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "shock",
+       "at": "dost-.2"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       4.5,
+       12.8
+      ],
+      "look": [
+       0,
+       3.1,
+       -3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       4.3,
+       12.0
+      ],
+      "look": [
+       0,
+       3.1,
+       -3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Bas *kele* ke",
+    "dost hote hain."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "smirk",
+     "do": [
+      {
+       "do": "think",
+       "at": 0,
+       "dur": 1.2
+      },
+      {
+       "expr": "evil2",
+       "at": "socha-.2"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.3,
+       5.8
+      ],
+      "look": [
+       0,
+       3.15,
+       -2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.2,
+       4.8
+      ],
+      "look": [
+       0,
+       3.2,
+       -2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "bulb": "me",
+     "at": "socha-.1"
+    }
+   ],
+   "lines": [
+    "Toh maine *test*",
+    "karne ka socha."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "splash96",
+     "at": [
+      0,
+      -4.9,
+      14.4
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": "kooda+.12"
+      }
+     ],
+     "s": 1.0,
+     "n": 70
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "face": 0,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "run",
+       "at": 0,
+       "dur": 0.5,
+       "to": [
+        0,
+        -1.4,
+        5.0
+       ],
+       "still": false
+      },
+      {
+       "do": "jump",
+       "at": 0.5,
+       "dur": 0.8
+      },
+      {
+       "do": "move",
+       "at": 0.5,
+       "dur": "kooda+.12",
+       "to": [
+        0,
+        -7.6,
+        14.4
+       ],
+       "keepYaw": true,
+       "still": true
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.5,
+       2.2,
+       31.0
+      ],
+      "look": [
+       0,
+       -1.6,
+       6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.8,
+       1.2,
+       28.6
+      ],
+      "look": [
+       0,
+       -2.0,
+       10
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Ghat ke paani mein",
+    "*kooda.*"
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "ring96",
+     "at": [
+      0,
+      -4.9,
+      14.2
+     ],
+     "anim": [],
+     "s": 1.3
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      -6.65,
+      14.2
+     ],
+     "face": 0,
+     "expr": "scared2",
+     "do": [
+      {
+       "do": "panic",
+       "at": 0,
+       "dur": 9
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       -1.0,
+       24.6
+      ],
+      "look": [
+       0,
+       -3.4,
+       12
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       -1.6,
+       22.8
+      ],
+      "look": [
+       0,
+       -3.2,
+       13
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "title": {
+      "text": "ACTING",
+      "style": "banner",
+      "bg": "#ffffff",
+      "color": "#111",
+      "size": 56
+     },
+     "at": "acting-.1",
+     "dur": 1.0,
+     "sfx": "popup",
+     "gain": 0.7
+    }
+   ],
+   "lines": [
+    "Aur *doobne ki acting*",
+    "shuru kar di."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "ring96",
+     "at": [
+      0,
+      -4.9,
+      14.2
+     ],
+     "anim": [],
+     "s": 1.3
+    },
+    {
+     "type": "splash96",
+     "at": [
+      -0.9,
+      -4.9,
+      14.8
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": 0.15
+      }
+     ],
+     "s": 0.45
+    },
+    {
+     "type": "splash96",
+     "at": [
+      0.9,
+      -4.9,
+      14.8
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": 0.75
+      }
+     ],
+     "s": 0.45,
+     "seed": 8
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      -6.65,
+      14.2
+     ],
+     "face": 0,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "panic",
+       "at": 0,
+       "dur": 9
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       -2.3,
+       21.6
+      ],
+      "look": [
+       0,
+       -2.9,
+       14
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       -2.4,
+       20.2
+      ],
+      "look": [
+       0,
+       -2.8,
+       14
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "BACHAO!",
+     "on": "me",
+     "at": 0,
+     "dur": 0.65
+    },
+    {
+     "say": "BACHAOOO!",
+     "on": "me",
+     "at": 0.72,
+     "dur": 0.75
+    }
+   ],
+   "lines": [
+    "*Bachao!*",
+    "*Bachao!*"
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "ring96",
+     "at": [
+      2.0,
+      -4.9,
+      14.6
+     ],
+     "anim": [],
+     "s": 1.3
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.0,
+      -6.65,
+      14.6
+     ],
+     "face": 180,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "panic",
+       "at": 0,
+       "dur": 9
+      }
+     ],
+     "size": 0.7
+    },
+    "bunty": {
+     "at": [
+      -2.4,
+      0,
+      0.6
+     ],
+     "face": 20,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "run",
+       "at": 0,
+       "dur": 0.8,
+       "to": [
+        -1.6,
+        -2.0999999999999996,
+        4.8999999999999995
+       ],
+       "face": 22
+      },
+      {
+       "do": "pose",
+       "at": "phone-.1",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.65,
+         0.22,
+         0
+        ],
+        "aL": [
+         -1.65,
+         -0.22,
+         0
+        ]
+       },
+       "fade": 0.25
+      },
+      {
+       "expr": "laugh",
+       "at": "video-.1"
+      }
+     ],
+     "size": 0.7,
+     "hold": {
+      "type": "phone"
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.2,
+       1.4,
+       24.0
+      ],
+      "look": [
+       0,
+       -1.6,
+       6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       0.7,
+       18.6
+      ],
+      "look": [
+       -0.7,
+       -0.9,
+       5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "Rukna, light aane de!",
+     "on": "bunty",
+     "at": "video-.1",
+     "dur": 1.3
+    }
+   ],
+   "lines": [
+    "Sabse pehle *Bunty* aaya.",
+    "*Phone* nikaala.",
+    "Aur *video* banane laga."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "ring96",
+     "at": [
+      2.4,
+      -4.9,
+      14.6
+     ],
+     "anim": [],
+     "s": 1.3
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      2.4,
+      -6.65,
+      14.6
+     ],
+     "face": 180,
+     "expr": "cry2",
+     "do": [
+      {
+       "do": "panic",
+       "at": 0,
+       "dur": 9
+      }
+     ],
+     "size": 0.7
+    },
+    "bunty": {
+     "at": [
+      -4.2,
+      -2.0999999999999996,
+      4.8999999999999995
+     ],
+     "face": 22,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.65,
+         0.22,
+         0
+        ],
+        "aL": [
+         -1.65,
+         -0.22,
+         0
+        ]
+       }
+      }
+     ],
+     "size": 0.7,
+     "hold": {
+      "type": "phone"
+     }
+    },
+    "pandit": {
+     "at": [
+      1.2,
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "do": [
+      {
+       "do": "walk",
+       "at": 0,
+       "dur": 0.8,
+       "to": [
+        0.2,
+        -2.0999999999999996,
+        4.8999999999999995
+       ],
+       "face": 12
+      },
+      {
+       "do": "talk",
+       "at": "bole",
+       "dur": 1.6
+      },
+      {
+       "do": "pose",
+       "at": "pehle-.1",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.5,
+         0.1,
+         0
+        ]
+       },
+       "fade": 0.3
+      },
+      {
+       "expr": "grin",
+       "at": "dakshina-.1"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       1.9,
+       24.6
+      ],
+      "look": [
+       -0.4,
+       -0.9,
+       6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       1.5,
+       21.4
+      ],
+      "look": [
+       -0.5,
+       -0.7,
+       6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "say": "Pehle Rs 51!",
+     "on": "pandit",
+     "at": "dakshina-.1",
+     "dur": 1.0
+    }
+   ],
+   "lines": [
+    "Phir *pandit ji* aaye.",
+    "Bole, beta ghat pe",
+    "nahaana hai toh",
+    "pehle *dakshina* do."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "cast": {
+    "bunty": {
+     "at": [
+      -1.9,
+      -2.0999999999999996,
+      4.8999999999999995
+     ],
+     "face": 10,
+     "expr": "laugh",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.65,
+         0.22,
+         0
+        ],
+        "aL": [
+         -1.65,
+         -0.22,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "shock",
+       "at": "dham"
+      },
+      {
+       "do": "turn",
+       "at": "dham+.05",
+       "to": 150,
+       "dur": 0.2
+      }
+     ],
+     "size": 0.7,
+     "hold": {
+      "type": "phone"
+     }
+    },
+    "pandit": {
+     "at": [
+      1.9,
+      -2.0999999999999996,
+      4.8999999999999995
+     ],
+     "face": -10,
+     "expr": "grin",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "dham"
+      },
+      {
+       "do": "turn",
+       "at": "dham+.08",
+       "to": 205,
+       "dur": 0.2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       1.0,
+       19.6
+      ],
+      "look": [
+       0,
+       0.1,
+       5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       1.0,
+       19.0
+      ],
+      "look": [
+       0,
+       0.3,
+       5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.2,
+     "at": "dham",
+     "dur": 0.25,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Aur phir…",
+    "*dham,*"
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      0,
+      0,
+      -7.5
+     ],
+     "anim": [
+      {
+       "do": "run",
+       "at": 0,
+       "dur": 3
+      },
+      {
+       "do": "trunk",
+       "at": 0,
+       "to": [
+        0,
+        6.6,
+        4.1
+       ],
+       "c": [
+        0,
+        4.2,
+        5.0
+       ],
+       "dur": 0.2
+      }
+     ],
+     "move": {
+      "to": [
+       0,
+       0,
+       -2.6
+      ],
+      "at": 0,
+      "dur": 1.2
+     }
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       1.2,
+       9.5
+      ],
+      "look": [
+       0,
+       2.9,
+       -5
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       1.0,
+       9.0
+      ],
+      "look": [
+       0,
+       3.1,
+       -5
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.24,
+     "at": 0.02,
+     "dur": 0.25,
+     "sfx": false
+    },
+    {
+     "shake": 0.28,
+     "at": 0.42,
+     "dur": 0.3,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "*dham,*",
+    "*dham.*"
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      0,
+      0,
+      -5.0
+     ],
+     "anim": [
+      {
+       "do": "run",
+       "at": 0,
+       "dur": 3
+      },
+      {
+       "do": "trunk",
+       "at": 0,
+       "to": [
+        0,
+        6.6,
+        4.1
+       ],
+       "c": [
+        0,
+        4.2,
+        5.0
+       ],
+       "dur": 0.2
+      }
+     ],
+     "move": {
+      "to": [
+       0,
+       0,
+       1.6
+      ],
+      "at": 0,
+      "dur": 1.25
+     }
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -3.4,
+      -2.0999999999999996,
+      4.8999999999999995
+     ],
+     "face": 160,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "scared",
+       "at": 0,
+       "dur": 2
+      }
+     ],
+     "size": 0.7
+    },
+    "pandit": {
+     "at": [
+      3.5,
+      -2.0999999999999996,
+      4.8999999999999995
+     ],
+     "face": 200,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "scared",
+       "at": 0.1,
+       "dur": 2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       1.8,
+       24.0
+      ],
+      "look": [
+       0,
+       0.6,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       1.4,
+       22.4
+      ],
+      "look": [
+       0,
+       0.4,
+       2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": 0,
+     "dur": 1.2,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Ganpat *daudta hua* aaya."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "haathi96",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "anim": [
+      {
+       "do": "run",
+       "at": 0,
+       "dur": 0.55
+      },
+      {
+       "do": "trunk",
+       "at": 0,
+       "to": [
+        0,
+        6.6,
+        4.1
+       ],
+       "c": [
+        0,
+        4.2,
+        5.0
+       ],
+       "dur": 0.1
+      }
+     ],
+     "move": {
+      "to": [
+       0,
+       -6.5,
+       15.0
+      ],
+      "at": 0.1,
+      "dur": 0.5
+     }
+    },
+    {
+     "type": "splash96",
+     "at": [
+      0,
+      -4.9,
+      15.0
+     ],
+     "anim": [
+      {
+       "do": "go",
+       "at": 0.56
+      }
+     ],
+     "s": 1.9,
+     "n": 130
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      -4.0,
+      -2.0999999999999996,
+      4.8999999999999995
+     ],
+     "face": 20,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "scared",
+       "at": 0.5,
+       "dur": 2
+      }
+     ],
+     "size": 0.7
+    },
+    "pandit": {
+     "at": [
+      4.2,
+      -2.0999999999999996,
+      4.8999999999999995
+     ],
+     "face": -20,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "scared",
+       "at": 0.55,
+       "dur": 2
+      }
+     ]
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       1.0,
+       31.0
+      ],
+      "look": [
+       0,
+       -1.6,
+       10
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       0.6,
+       30.0
+      ],
+      "look": [
+       0,
+       -1.9,
+       12
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.35,
+     "at": 0.58,
+     "dur": 0.5,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "Aur seedha",
+    "*paani mein* kood gaya."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "ring96",
+     "at": [
+      0,
+      -4.9,
+      12.4
+     ],
+     "anim": [],
+     "s": 2.6
+    },
+    {
+     "type": "ring96",
+     "at": [
+      0,
+      -4.9,
+      16.6
+     ],
+     "anim": [],
+     "s": 1.2
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      0,
+      -7.2,
+      12.0
+     ],
+     "anim": [
+      {
+       "do": "trunk",
+       "at": "soond-.1",
+       "to": [
+        0,
+        2.7,
+        5.4
+       ],
+       "c": [
+        0.0,
+        5.0,
+        5.6
+       ],
+       "coil": 1.15,
+       "dur": 0.45
+      }
+     ],
+     "trunk": {
+      "to": [
+       0,
+       5.5,
+       4.4
+      ],
+      "c": [
+       0,
+       4.6,
+       5.0
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      -6.65,
+      16.4
+     ],
+     "face": 0,
+     "expr": "scared2",
+     "do": [
+      {
+       "do": "panic",
+       "at": 0,
+       "dur": "mujhe+.15"
+      },
+      {
+       "do": "pose",
+       "at": "mujhe+.15",
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -2.3,
+         0,
+         0.5
+        ],
+        "aR": [
+         -2.3,
+         0,
+         -0.5
+        ]
+       }
+      },
+      {
+       "expr": "surprised",
+       "at": "mujhe+.1"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       1.2,
+       -0.2,
+       27.4
+      ],
+      "look": [
+       0,
+       -2.3,
+       14
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.6,
+       -0.6,
+       25.4
+      ],
+      "look": [
+       0,
+       -2.4,
+       14.6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Apni *soond* se",
+    "mujhe *pakda.*"
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "ring96",
+     "at": [
+      2.6,
+      -4.9,
+      11.6
+     ],
+     "anim": [],
+     "s": 2.4
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      2.6,
+      -6.9,
+      12.0
+     ],
+     "anim": [],
+     "yaw": -90,
+     "trunk": {
+      "to": [
+       0,
+       5.1,
+       5.0
+      ],
+      "c": [
+       0,
+       6.6,
+       5.0
+      ],
+      "coil": 1.15
+     },
+     "move": {
+      "to": [
+       2.6,
+       -5.5,
+       9.0
+      ],
+      "at": 0,
+      "dur": 1.1
+     }
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -1.4,
+      -4.800000000000001,
+      12.0
+     ],
+     "face": 10,
+     "expr": "surprised",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -2.6,
+         0,
+         0.6
+        ],
+        "aR": [
+         -2.6,
+         0,
+         -0.6
+        ],
+        "lL": -0.3,
+        "lR": 0.3
+       }
+      },
+      {
+       "do": "move",
+       "at": 0,
+       "dur": 1.1,
+       "to": [
+        -1.4,
+        -3.4000000000000004,
+        9.0
+       ],
+       "keepYaw": true,
+       "still": true
+      },
+      {
+       "expr": "happy",
+       "at": "kinaare"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0.4,
+       0.2,
+       27.0
+      ],
+      "look": [
+       0.4,
+       -1.8,
+       10
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0.4,
+       0.2,
+       25.4
+      ],
+      "look": [
+       0.4,
+       -1.4,
+       9
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Aur kheench ke",
+    "*kinaare* pe le aaya."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      1.7,
+      0,
+      -4.4
+     ],
+     "anim": [
+      {
+       "do": "trunk",
+       "at": "aise-.2",
+       "to": [
+        -3.55,
+        3.75,
+        3.0
+       ],
+       "c": [
+        -2.7,
+        5.6,
+        3.8
+       ],
+       "dur": 0.4
+      },
+      {
+       "do": "trunk",
+       "at": "sehlaaya+.2",
+       "to": [
+        -3.05,
+        3.85,
+        3.0
+       ],
+       "c": [
+        -2.3,
+        5.6,
+        3.8
+       ],
+       "dur": 0.35
+      },
+      {
+       "do": "trunk",
+       "at": "jaise+.1",
+       "to": [
+        -3.55,
+        3.75,
+        3.0
+       ],
+       "c": [
+        -2.7,
+        5.6,
+        3.8
+       ],
+       "dur": 0.35
+      },
+      {
+       "do": "trunk",
+       "at": "pooch",
+       "to": [
+        -3.05,
+        3.85,
+        3.0
+       ],
+       "c": [
+        -2.3,
+        5.6,
+        3.8
+       ],
+       "dur": 0.35
+      },
+      {
+       "do": "trunk",
+       "at": "tu",
+       "to": [
+        -3.4,
+        3.8,
+        3.0
+       ],
+       "c": [
+        -2.6,
+        5.6,
+        3.8
+       ],
+       "dur": 0.35
+      }
+     ],
+     "yaw": -8,
+     "trunk": {
+      "to": [
+       -2.6,
+       2.2,
+       3.6
+      ],
+      "c": [
+       -1.4,
+       3.6,
+       4.4
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      -0.9
+     ],
+     "face": 10,
+     "expr": "sad2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.0,
+         -0.6,
+         0
+        ],
+        "aR": [
+         -1.0,
+         0.6,
+         0
+        ],
+        "neck": [
+         0.2,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "softsmile",
+       "at": "sehlaaya"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.3,
+       4.4,
+       12.6
+      ],
+      "look": [
+       -0.3,
+       3.0,
+       -3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.5,
+       3.9,
+       9.4
+      ],
+      "look": [
+       -0.6,
+       3.0,
+       -3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "heart",
+     "on": "me",
+     "at": "theek",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Phir soond se mujhe",
+    "aise *sehlaaya…*",
+    "jaise pooch raha ho,",
+    "tu *theek* hai na?"
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      0,
+      0,
+      -1.4
+     ],
+     "face": 0,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aL": [
+         -1.1,
+         -0.6,
+         0
+        ],
+        "aR": [
+         -1.1,
+         0.6,
+         0
+        ],
+        "neck": [
+         -0.06,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "do": "shake",
+       "at": 0.3,
+       "dur": 1.0
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.4,
+       5.4
+      ],
+      "look": [
+       0,
+       3.1,
+       -2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.3,
+       4.2
+      ],
+      "look": [
+       0,
+       3.15,
+       -2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Meri aankhon mein",
+    "*aansoo* aa gaye."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "ring96",
+     "at": [
+      0,
+      -4.9,
+      11.4
+     ],
+     "anim": [],
+     "s": 0.7
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      0,
+      -1.4,
+      3.5
+     ],
+     "anim": [
+      {
+       "do": "trunk",
+       "at": 0,
+       "to": [
+        0,
+        -2.6,
+        7.7
+       ],
+       "c": [
+        0,
+        0.6,
+        6.6
+       ],
+       "dur": 0.35
+      },
+      {
+       "do": "trunk",
+       "at": "bhara-.15",
+       "to": [
+        0,
+        5.2,
+        5.0
+       ],
+       "c": [
+        0,
+        2.8,
+        6.0
+       ],
+       "dur": 0.45
+      },
+      {
+       "do": "wink",
+       "at": "bhara+.1",
+       "dur": 0.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       3.4,
+       1.6,
+       21.0
+      ],
+      "look": [
+       0,
+       0.4,
+       6
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       2.2,
+       1.4,
+       18.6
+      ],
+      "look": [
+       0,
+       0.9,
+       6
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Phir usne *soond* mein",
+    "*paani* bhara…"
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      2.1,
+      0,
+      -4.6
+     ],
+     "anim": [
+      {
+       "do": "trunk",
+       "at": 0,
+       "to": [
+        -1.5,
+        3.6,
+        4.3
+       ],
+       "c": [
+        -0.4,
+        4.6,
+        5.0
+       ],
+       "dur": 0.3
+      },
+      {
+       "do": "spray",
+       "at": "mere-.1",
+       "to": [
+        -4.6,
+        3.1,
+        3.9
+       ],
+       "dur": 1.3
+      },
+      {
+       "do": "happy",
+       "at": "mere"
+      }
+     ],
+     "yaw": -4,
+     "trunk": {
+      "to": [
+       0,
+       5.2,
+       5.0
+      ],
+      "c": [
+       0,
+       2.8,
+       6.0
+      ]
+     }
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.9,
+      0,
+      -0.7
+     ],
+     "face": 38,
+     "expr": "tearsmile2",
+     "do": [
+      {
+       "expr": "shock",
+       "at": "mere"
+      },
+      {
+       "do": "scared",
+       "at": "mere",
+       "dur": 1.3
+      },
+      {
+       "expr": "cringe",
+       "at": "munh"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.4,
+       4.4,
+       13.0
+      ],
+      "look": [
+       -0.4,
+       3.1,
+       -3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.4,
+       4.1,
+       11.8
+      ],
+      "look": [
+       -0.4,
+       3.1,
+       -3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "shake": 0.1,
+     "at": "mere",
+     "dur": 0.8,
+     "sfx": false
+    }
+   ],
+   "lines": [
+    "aur poora ka poora",
+    "mere *munh pe* maar diya."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      1.7,
+      0,
+      -4.4
+     ],
+     "anim": [
+      {
+       "do": "wink",
+       "at": "samajh",
+       "dur": 0.7
+      },
+      {
+       "do": "trunk",
+       "at": "acting-.2",
+       "to": [
+        0,
+        2.4,
+        3.3
+       ],
+       "c": [
+        0,
+        2.3,
+        4.7
+       ],
+       "dur": 0.3
+      },
+      {
+       "do": "flap",
+       "at": "acting",
+       "dur": 1.0
+      }
+     ],
+     "yaw": -6
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.4,
+      0,
+      -0.9
+     ],
+     "face": 10,
+     "expr": "blank",
+     "do": [
+      {
+       "expr": "nervous2",
+       "at": "samajh"
+      },
+      {
+       "do": "shrug",
+       "at": "acting",
+       "dur": 1.0
+      },
+      {
+       "expr": "grin",
+       "at": "acting"
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.3,
+       4.3,
+       12.4
+      ],
+      "look": [
+       -0.3,
+       3.1,
+       -3
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.2,
+       4.0,
+       10.6
+      ],
+      "look": [
+       -0.2,
+       3.2,
+       -3
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "icon": "sweat",
+     "on": "me",
+     "at": "samajh",
+     "gain": 0.6
+    }
+   ],
+   "lines": [
+    "Shaayad *samajh gaya* tha",
+    "ki main",
+    "*acting* kar raha tha."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    }
+   ],
+   "cast": {
+    "bunty": {
+     "at": [
+      0,
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "shock",
+     "do": [
+      {
+       "do": "pose",
+       "at": -1,
+       "dur": 60,
+       "hold": true,
+       "pose": {
+        "aR": [
+         -1.5,
+         0.5,
+         0
+        ],
+        "aL": [
+         -1.5,
+         -0.5,
+         0
+        ],
+        "neck": [
+         0.2,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "expr": "laugh",
+       "at": "viral"
+      },
+      {
+       "do": "jump",
+       "at": "viral",
+       "dur": 0.5
+      }
+     ],
+     "size": 0.7,
+     "hold": {
+      "type": "phone"
+     }
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       0,
+       3.6,
+       7.6
+      ],
+      "look": [
+       0,
+       2.9,
+       -2
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       0,
+       3.5,
+       6.6
+      ],
+      "look": [
+       0,
+       2.9,
+       -2
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "fx": [
+    {
+     "confetti": true,
+     "at": "viral"
+    }
+   ],
+   "lines": [
+    "Bunty ki video",
+    "*viral* ho gayi."
+   ]
+  },
+  {
+   "set": "ghat96",
+   "mood": "vivid",
+   "setOpts": {},
+   "props": [
+    {
+     "type": "mandir87",
+     "at": [
+      0,
+      0,
+      -13.5
+     ],
+     "pscale": 1.35
+    },
+    {
+     "type": "haathi96",
+     "at": [
+      1.7,
+      0,
+      -4.6
+     ],
+     "anim": [
+      {
+       "do": "spray",
+       "at": 0,
+       "to": [
+        -4.2,
+        3.1,
+        3.9
+       ],
+       "dur": 5
+      },
+      {
+       "do": "flap",
+       "at": 0.5,
+       "dur": 2
+      }
+     ],
+     "yaw": -4,
+     "happy": true,
+     "trunk": {
+      "to": [
+       -1.5,
+       3.6,
+       4.3
+      ],
+      "c": [
+       -0.4,
+       4.6,
+       5.0
+      ]
+     }
+    },
+    {
+     "type": "vid96",
+     "at": [
+      0,
+      4.4,
+      9.0
+     ],
+     "s": 0.2915,
+     "title": [
+      "HAATHI NE",
+      "NAATAKBAAZ KO DHOYA"
+     ],
+     "views": 2145000,
+     "anim": [
+      {
+       "do": "count",
+       "at": 0,
+       "dur": 1.6
+      }
+     ]
+    }
+   ],
+   "cast": {
+    "me": {
+     "at": [
+      -2.7,
+      0,
+      -0.7
+     ],
+     "face": 38,
+     "expr": "cringe",
+     "do": [
+      {
+       "do": "scared",
+       "at": 0,
+       "dur": 5
+      }
+     ],
+     "size": 0.7
+    }
+   },
+   "camera": {
+    "raw": {
+     "from": {
+      "pos": [
+       -0.0,
+       4.4,
+       14.0
+      ],
+      "look": [
+       0,
+       4.4,
+       0
+      ],
+      "fov": 50
+     },
+     "to": {
+      "pos": [
+       -0.0,
+       4.4,
+       14.0
+      ],
+      "look": [
+       0,
+       4.4,
+       0
+      ],
+      "fov": 50
+     }
+    }
+   },
+   "lines": [
+    "Title tha…",
+    "haathi ne",
+    "*naatakbaaz ko dhoya.*"
+   ]
+  }
+ ]
+}
