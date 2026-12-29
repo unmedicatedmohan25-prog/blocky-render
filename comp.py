@@ -18,7 +18,7 @@ def one(n):
         M = Image.open(mp).split()
         for h in E['hi']:
             if h['s'] != sh or t < h['a'] or t > h['b'] + .12: continue
-            al = ease((t - h['a'] + .03) / .12) * (ease((h['b'] + .12 - t) / .12)); pop = 1 + .8 * (1 - ease((t - h['a']) / .3)); C = (255, 38, 28) if h['red'] else (255, 212, 40); m = M[h['n'] - 1].point(lambda v: 255 if v > 100 else 0).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9)).resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2)).point(lambda v: max(0, min(255, (v - 96) * 4)))
+            al = ease((t - h['a'] + .03) / .12) * (ease((h['b'] + .12 - t) / .12)); pop = 1 + .8 * (1 - ease((t - h['a']) / .3)); C = (255, 38, 28) if h['red'] else (255, 212, 40); m = M[h['n'] - 1].point(lambda v: 255 if v > 100 else 0).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(9)).resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2)).point(lambda v: max(0, min(255, (v - 96) * 4)))
             if not m.getbbox() or al < .01: continue
             inv = ImageChops.invert(m); big = m.filter(ImageFilter.MaxFilter(9 if pop < 1.3 else 13)).filter(ImageFilter.GaussianBlur(.9)); gl = ImageChops.multiply(big.filter(ImageFilter.GaussianBlur(11)), inv).point(lambda v: int(min(255, v * .55 * al * pop))); im.paste(C, mask=gl); im.paste(C, mask=ImageChops.multiply(big, inv).point(lambda v: int(v * al)))
     c = [q for q in E['caps'] if q[0] - .03 <= t]
