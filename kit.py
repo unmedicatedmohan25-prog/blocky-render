@@ -48,7 +48,7 @@ def fontpath(f):
     w='C:/Windows/Fonts/'+f
     return w if os.path.exists(w) else '/usr/share/fonts/truetype/liberation/'+('LiberationMono-Bold.ttf' if 'cour' in f else 'LiberationSans-Bold.ttf')
 def text(s,l,size,m,rot=(0,0,0),font='courbd.ttf'):
-    c=bpy.data.curves.new('t','FONT'); c.body=s; c.size=size; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.0015; c.font=bpy.data.fonts.load(fontpath(font)); c.materials.append(m)
+    c=bpy.data.curves.new('t','FONT'); c.body=s; c.size=size; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=min(.0015,size*.012); c.font=bpy.data.fonts.load(fontpath(font)); c.materials.append(m)
     o=bpy.data.objects.new('t',c); o.location=l; o.rotation_euler=rot; S.collection.objects.link(o); return o
 def tiles(y,x0,x1,z1,step=.2):
     tl=mat('tile',(.42,.43,.41),.25,noise=5); box(((x0+x1)/2,y+.03,z1/2),(x1-x0,.02,z1),mat('grout',(.06,.06,.06),.9),0)

@@ -1,6 +1,6 @@
 # bash go.sh "<message>" '["scenes:shelves","hook:hook"]' [hd] [spp]  -> renders in the cloud, pictures land in ../slides/final
 cd "$(dirname "$0")"; export PATH="$PATH:/c/Program Files/GitHub CLI"; R=unmedicatedmohan25-prog/blocky-render
-cp ../slides/{kit,host,hscenes,scenes,scenes_a,dress,hook,extras}.py . ; echo "{\"ids\":$2,\"hd\":${3:-1.5},\"spp\":${4:-96},\"t\":$(date +%s)}" > job.json
+cp ../slides/{kit,host,hscenes,scenes,scenes_a,dress,hook,extras,alt}.py . ; echo "{\"ids\":$2,\"hd\":${3:-1.5},\"spp\":${4:-96},\"t\":$(date +%s)}" > job.json
 grep -nEi "api[_-]?key|token|password|secret_|@gmail" *.py && { echo "STOP: check these lines"; exit 1; }
 git add -A; git commit -qm "$1
 
