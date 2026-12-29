@@ -145,7 +145,7 @@ if N=='dress':
     mother(-.27,-.02,(cx,cy,1.515))
     spot((1.6,-2.3,3.3),(cx,cy,1.15),330,24,(.95,.97,1),.8,.08); spot((-2.6,-2.4,3),(-.2,1.6,1.2),260,60,(.6,.72,.95),1,.3); spot((-1.9,.9,2.5),(-.27,0,1.1),120,46,(.68,.8,1),.8,.15); spot((.9,1.5,2.7),(-.27,0,1.3),45,40,(1,.80,.70),.8,.15); point((.1,1.55,1.5),14,(1,.02,.02),.25); point((.1,1.6,.08),5,(1,.02,.02),.1)
     spot((.5,-1.9,2.7),(-.27,-.05,1.60),26,16,(1,.88,.76),.8,.06)
-    for o in S.objects: o.visible_camera=o.visible_camera and o.type!='LIGHT'
+    for o in S.objects: o.visible_camera=o.visible_camera and o.type!='LIGHT'; o.visible_glossy=not(o.type=='LIGHT' and o.location.z<.3)
     shoot('6_dress',(.05,-3.1,1.22),(.02,.6,.93),40,3.35,2.8)
 if N=='file':
     world((.02,.025,.035),.15); box((0,0,-.05),(5,5,.1),mat('desk',(.07,.042,.028),.3,noise=3),0)

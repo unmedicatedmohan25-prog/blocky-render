@@ -113,7 +113,7 @@ def quiff(p,m,wind=0):
         for j in range(15):
             df=rg.gauss(0,.034); ds=rg.uniform(-.05,.06); e=rg.uniform(-.003,.005); P=[]; L=ln*rg.uniform(.82,1.05)
             for i in range(17):
-                u=i/16; t=t0(f0)+s0+ds*(1-u)+L*u; f=f0+df*(1-.7*u)+.10*u+am*math.sin(3.4*u+ph)*u
+                u=i/16; t=t0(f0)+s0+ds*(1-u)+L*u; f=f0+df*(1-.7*u)+.10*u+am*(1-.6*min(1,abs(f0)/1.3))*math.sin(3.0*u+ph)*u
                 P.append(pt(min(t,2.75),f,(lift+e)*math.sin(math.pi*min(1,u*1.15+.05))+wind*.02*u*u))
             T.append((P,rg.uniform(.0013,.0023)))
     # a few loose strands over the brow and flying off the crown
@@ -125,7 +125,7 @@ def quiff(p,m,wind=0):
 def host(loc=(0,0,0),rz=0,scale=1,pose='stand',file=True,legs=True):
     "faceless fugitive: swept-back hair, high collar, fitted belted trenchcoat, gloves, red file. Faces -y, about 1.93 tall"
     p=bpy.data.objects.new('host',None); S.collection.objects.link(p); run=pose in('run','walk')
-    ct=fab('trench',(.046,.048,.057),.62); dk=fab('lining',(.014,.014,.017),.8,0); tr=fab('trouser',(.020,.021,.025),.8); gv=mat('glove',(.026,.025,.026),.34); th=mat('thread',(.13,.135,.155),.7); vo=mat('void',(.004,.004,.005),.62); sh=mat('shoe',(.012,.012,.013),.16); hr=hairmat(); vo.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.22
+    ct=fab('trench',(.046,.048,.057),.62); dk=fab('lining',(.014,.014,.017),.8,0); tr=fab('trouser',(.020,.021,.025),.8); gv=mat('glove',(.017,.016,.016),.5,noise=60); th=mat('thread',(.13,.135,.155),.7); vo=mat('void',(.004,.004,.005),.62); sh=mat('shoe',(.012,.012,.013),.16); hr=hairmat(); vo.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.22
     T=[(1.590,.062,.062,0),(1.572,.115,.078,0),(1.548,.180,.095,0),(1.515,.222,.108,0),(1.45,.228,.122,.001),(1.36,.212,.126,.0015),(1.27,.180,.116,.002),(1.215,.163,.106,.0045),(1.185,.163,.107,.0045)]
     if run: K=[(1.185,.163,.107,.0045),(1.10,.185,.130,.006,0,.012),(.98,.225,.175,.011,0,.050),(.84,.275,.225,.017,.01,.115),(.70,.325,.270,.023,.02,.200),(.60,.365,.300,.030,.03,.275)]
     else: K=[(1.185,.163,.107,.0045),(1.12,.180,.124,.004),(1.02,.198,.143,.006),(.88,.216,.163,.010),(.72,.236,.185,.014),(.58,.258,.207,.018)]
@@ -171,24 +171,24 @@ def host(loc=(0,0,0),rz=0,scale=1,pose='stand',file=True,legs=True):
         G.append(row)
     sheet(G,ct,p,.008); stitch([q*1 +Vector((q.x*.06,q.y*.06,-.008)) for q in G[-1]],th,p)
     # featureless head in shadow: only its edge can catch light
-    par(rod((0,0,1.55),(0,0,1.70),.052,vo),p)
+    rings([(1.655,.056,.058,0),(1.62,.060,.062,.001),(1.59,.070,.070,.001),(1.565,.100,.086,0),(1.52,.150,.116,0)],vo,p,n=48,name='neck')
     rings(dens([(1.897,.010,.012,0,0,.006),(1.885,.045,.055,0,0,.006),(1.85,.070,.088,0,0,.005),(1.80,.0775,.097,0,0,.004),(1.755,.074,.092,0,0,.001),(1.715,.066,.082,0,0,-.004),(1.688,.054,.066,0,0,-.013),(1.670,.036,.044,0,0,-.027),(1.664,.008,.010,0,0,-.034)],4),vo,p,n=48,solid=0,name='head')
     for s in(-1,1): par(ball((s*.077,.010,1.775),.024,vo,(.35,.75,1.25)),p)
     quiff(p,hr,1 if run else 0)
     if legs:
         L={'stand':[((-.085,0,.95),(-.098,-.030,.50),(-.108,-.030,.10)),((.085,0,.95),(.100,.005,.50),(.118,.030,.10))],
-           'run':[((-.085,0,.95),(-.095,-.36,.70),(-.095,-.20,.29)),((.085,0,.95),(.095,.07,.50),(.10,.40,.13))],'walk':[((-.085,0,.95),(-.095,-.18,.52),(-.10,-.24,.10)),((.085,0,.95),(.095,.05,.50),(.10,.32,.14))]}[pose]
+           'run':[((-.085,0,.95),(-.095,-.40,.80),(-.095,-.47,.37)),((.085,0,.95),(.095,.10,.51),(.10,.47,.20))],'walk':[((-.085,0,.95),(-.095,-.18,.52),(-.10,-.24,.10)),((.085,0,.95),(.095,.05,.50),(.10,.32,.14))]}[pose]
         for k,l in enumerate(L):
-            sleeve(l[0],l[1],l[2],(.088,.050),tr,p,k); q=Vector(l[2]); tilt=(.95 if k else -.25) if run else 0; e=bpy.data.objects.new('sh',None); S.collection.objects.link(e); e.location=q; e.rotation_euler=(tilt,0,(.16 if k else -.16) if not run else 0); e.parent=p
+            sleeve(l[0],l[1],l[2],(.088,.050),tr,p,k); q=Vector(l[2]); tilt=(1.0 if k else -.45) if run else 0; e=bpy.data.objects.new('sh',None); S.collection.objects.link(e); e.location=q; e.rotation_euler=(tilt,0,(.16 if k else -.16) if not run else 0); e.parent=p
             tube([(0,.045,-.030),(0,-.01,-.030),(0,-.09,-.052),(0,-.165,-.066),(0,-.195,-.072)],(.034,.042,.038,.030,.012),sh,e,n=20); par(box((0,-.085,-.090),(.074,.215,.010),black,.004),e); par(box((0,.035,-.088),(.062,.060,.024),black,.004),e); [par(rod((-.018,-.045-.017*i,-.005-.010*i),(.018,-.045-.017*i,-.005-.010*i),.0022,th),e) for i in range(4)]
     from mathutils import Euler
     F=Vector((.275,-.245,1.14)) if pose=='stand' else Vector((.265,-.335,1.30)); Rm=Euler((.08,.10,.16) if pose=='stand' else (.12,.14,.10)); g=lambda v:F+Rm.to_matrix()@Vector(v)
     W=g((.050,.080,-.055))
     A={'stand':[((-.198,0,1.500),(-.318,.070,1.225),(-.160,-.095,1.045)),((.198,0,1.500),(.345,.075,1.200),W)],
        'run':[((-.198,0,1.500),(-.315,.230,1.270),(-.330,.010,1.110)),((.198,0,1.500),(.345,-.040,1.215),W)],
-       'desk':[((-.198,0,1.500),(-.385,-.190,1.190),(-.375,-.450,1.052)),((.198,0,1.500),(.385,-.190,1.190),(.375,-.450,1.052))]}; A['walk']=A['run']
+       'desk':[((-.198,0,1.500),(-.350,-.110,1.215),(-.345,-.350,1.058)),((.198,0,1.500),(.350,-.110,1.215),(.345,-.350,1.058))]}; A['walk']=A['run']
     for k,(a,e,w) in enumerate(A[pose]):
-        s=1 if k else -1; a,e,w=Vector(a),Vector(e),Vector(w); sleeve(a-Vector((s*.03,0,0)),e,w,(.061,.043),ct,p,k*2); par(ball((s*.190,0,1.494),.060,ct,(1.04,1.08,.92)),p)
+        s=1 if k else -1; a,e,w=Vector(a),Vector(e),Vector(w); sleeve(a-Vector((s*.045,0,-.004)),e,w,(.061,.043),ct,p,k*2); par(ball((s*.176,0,1.492),.056,ct,(1.10,1.12,.90)),p)
         v=(w-e).normalized(); tube([w-v*.052,w-v*.022],(.0500,.0495),ct,p,n=24,sub=3); par(ball(w-v*.037+Vector((0,-.050,.012)),.007,iron),p)
         if file and k and pose!='desk': continue
         if pose=='desk': hand(w+Vector((0,0,-.002)),(-s*.34,-1,-.10),(0,-.1,1),gv,p,.16,-s*-1)

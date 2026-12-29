@@ -27,6 +27,8 @@ def cot():
     box((0,0,.50),(.80,.44,.10),mat('matt',(.55,.54,.50),.9,noise=9),.03); box((-.28,0,.57),(.18,.30,.06),mat('pil',(.62,.61,.57),.9,noise=9),.025)
     box((.12,-.262,.84),(.085,.004,.13),red,.001); rod((.12,-.258,.905),(.12,-.25,.95),.0015,mat('str',(.6,.57,.5),.9))
     return [o for o in bpy.data.objects if o not in o0]
+def xflesh():
+    M=bpy.data.materials.new('xf'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); a=q.nodes.new('ShaderNodeAddShader'); t=q.nodes.new('ShaderNodeBsdfTransparent'); e=q.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(.10,.30,.42,1); e.inputs[1].default_value=.085; q.links.new(t.outputs[0],a.inputs[0]); q.links.new(e.outputs[0],a.inputs[1]); q.links.new(a.outputs[0],o.inputs[0]); return M
 def dust(n,a,b,m=None):
     m=m or mat('dust',(.8,.78,.7),.9,e=.6)
     for i in range(n): ball([random.uniform(a[k],b[k]) for k in range(3)],random.uniform(.00018,.00045),m)
@@ -49,9 +51,9 @@ if N=='corridor':
             if i==0 and s==-1: continue
             for o in C: q=o.copy(); S.collection.objects.link(q); q.matrix_world=Matrix.Translation((s*1.34,1.1+i*1.35,0))@Matrix.Rotation(s*1.5708,4,'Z')@o.matrix_world if 0 else q.matrix_world; q.location=Vector((s*1.34,1.1+i*1.35,0))+o.location
     for o in C: o.location=o.location+Vector((-1.34,1.1,0))
-    for i in range(6): y=1.2+i*2.7; rod((0,y,2.55),(0,y,3.4),.01,black); rod((0,y,2.42),(0,y,2.56),.20,mat('sh',(.02,.03,.028),.4),.05); ball((0,y,2.45),.045,mat('bl',(1,.9,.75),.5,e=14)); spot((0,y,2.4),(0,y,0),(210 if i!=1 else 40),105,(1,.93,.8),.7,.06)
+    for i in range(6): y=1.2+i*2.7; rod((0,y,2.55),(0,y,3.4),.01,black); rod((0,y,2.42),(0,y,2.56),.20,mat('sh',(.02,.03,.028),.4),.05); ball((0,y,2.45),.045,mat('bl',(1,.9,.75),.5,e=14)); spot((0,y,2.4),(0,y,0),(520 if i!=1 else 90),150,(1,.93,.8),.7,.06)
     box((0,16,1.3),(1.5,.1,2.6),mat('dr',(.13,.14,.14),.5),0); [box((s*.3,15.94,1.75),(.34,.02,.5),mat('gl',(.6,.72,.8),.4,e=1.6),0) for s in(-1,1)]
-    box((-.86,-1.35,1.3),(.30,.12,3),mat('jamb',(.05,.055,.055),.6),.01); hatman(.15,13.2,0); shoot('03_corridor',(-.18,-2.6,1.42),(.10,6,.86),30,4.2,2.2)
+    box((-.86,-1.35,1.3),(.30,.12,3),mat('jamb',(.05,.055,.055),.6),.01); hatman(.15,11.2,0); spot((-.2,-3.2,2.2),(-.8,-1.35,1.4),30,40,(.6,.75,1)); shoot('03_corridor',(-.18,-2.6,1.55),(.10,5,.62),30,4.2,2.6)
 if N=='globe':
     LAND=[[(-168,66),(-140,70),(-95,72),(-80,68),(-94,60),(-82,54),(-78,62),(-64,59),(-56,52),(-66,45),(-76,36),(-81,26),(-90,30),(-97,26),(-95,18),(-87,21),(-83,10),(-78,8),(-92,14),(-106,20),(-118,33),(-124,46),(-135,58),(-152,59)],
     [(-78,8),(-62,10),(-50,1),(-35,-6),(-40,-21),(-56,-36),(-65,-42),(-68,-54),(-74,-48),(-71,-20),(-81,-5)],[(-50,60),(-42,61),(-22,70),(-20,80),(-60,81),(-68,76),(-54,70)],
@@ -77,20 +79,23 @@ if N=='globe':
             q=[grid[j][i],grid[j][(i+1)%U],grid[j+1][(i+1)%U],grid[j+1][i]]
             try: f=bm.faces.new([a[0] for a in q]); f.material_index=int(sum(a[1] for a in q)>=2)
             except ValueError: pass
-    o=mesh(bm,mat('sea',(.018,.024,.030),.22,noise=5),'globe'); o.data.materials.append(mat('land',(.40,.33,.22),.75,noise=9))
+    o=mesh(bm,mat('sea',(.018,.024,.030),.5,noise=5),'globe'); o.data.materials.append(mat('land',(.40,.33,.22),.75,noise=9))
     br=mat('brass',(.45,.30,.12),.3,1); bpy.ops.mesh.primitive_torus_add(location=C,major_radius=.545,minor_radius=.010,major_segments=96,rotation=(1.5708,.25,0)); fin(bpy.context.object,br,True); rod((0,0,.45),(0,0,.66),.03,br); rod((0,0,.40),(0,0,.45),.24,mat('base',(.06,.035,.02),.3),.20); box((0,.2,.36),(4,2.4,.08),mat('dk',(.065,.04,.026),.28,noise=2),.01)
     D=(-1.5,1.5); hub=Vector((.33,-.62,.415)); th=mat('thread',(.7,.004,.008),.6,e=.5)
-    for lo,la in((-1,52),(-77,39),(-88,42),(-70,-33),(-47,-23),(-79,44),(18,-33),(25,46),(12,52),(-3,40)):
+    for lo,la in((-1,52),(-77,39),(-88,42),(-70,-33),(-47,-23),(-79,44),(12,52),(-3,40)):
         a=pt(lo,la,R*1.02); 
         if a.y>.12: continue
         ball(a,.0095,red); rod(a,a+(a-C).normalized()*.03,.002,iron); ball(a+(a-C).normalized()*.034,.0085,red)
-        s=a+(a-C).normalized()*.034; mid=C+((s+hub)/2-C).normalized()*max(((s+hub)/2-C).length,.60); tube([s,s*.62+mid*.38+(mid-C)*.05,mid*.8+hub*.2,hub],(.0021,)*4,th,None,n=8,sub=10)
+        s=a+(a-C).normalized()*.034; Q=[]
+        for t_ in range(13):
+            q=s.lerp(hub,t_/12); d=q-C; Q.append(C+d.normalized()*max(d.length,.534) if d.length<.534 else q)
+        tube(Q,[.0021]*13,th,None,n=8,sub=4)
     box((.33,-.62,.408),(.24,.32,.014),fo:=mat('fo',(.62,.003,.006),.55,e=.12),.002,(0,0,.2)); ball(hub,.011,iron)
     [box((-.42+random.uniform(-.12,.12),-.55+random.uniform(-.1,.1),.402+i*.0015),(.2,.28,.001),paper,0,(0,0,random.uniform(-.6,.6))) for i in range(5)]
     spot((-1.7,-1.7,2.7),C,420,30,(1,.90,.74),.6,.06); spot((1.6,1.5,2.0),C,300,45,(.5,.68,1)); shoot('04_globe',(.10,-2.45,1.36),(.03,0,1.00),36,2.1,2.8)
 if N=='xray':
     world((.006,.01,.016),.3); bz=mat('bezel',(.05,.055,.06),.45,.4); box((0,.05,1),(1.02,.06,1.5),bz,.015); box((0,.018,1),(.92,.01,1.40),mat('film',(.006,.020,.034),.35,e=.55),0)
-    fl=mat('flesh',(.05,.13,.19),.8,e=.42); bo=mat('bone',(.60,.80,.90),.6,e=1.0); nt=bo.node_tree; g=nt.nodes.new('ShaderNodeTexCoord'); n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=5.5; n.inputs['Detail'].default_value=6; k=nt.nodes.new('ShaderNodeValToRGB'); k.color_ramp.elements[0].position=.46; k.color_ramp.elements[1].position=.56; k.color_ramp.elements[0].color=(.55,.78,.90,1); k.color_ramp.elements[1].color=(1,.008,.012,1)
+    fl=xflesh(); bo=mat('bone',(.60,.80,.90),.6,e=1.0); nt=bo.node_tree; g=nt.nodes.new('ShaderNodeTexCoord'); n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=5.5; n.inputs['Detail'].default_value=6; k=nt.nodes.new('ShaderNodeValToRGB'); k.color_ramp.elements[0].position=.46; k.color_ramp.elements[1].position=.56; k.color_ramp.elements[0].color=(.55,.78,.90,1); k.color_ramp.elements[1].color=(1,.008,.012,1)
     ge=nt.nodes.new('ShaderNodeNewGeometry'); nt.links.new(ge.outputs['Position'],n.inputs['Vector']); nt.links.new(n.outputs['Fac'],k.inputs[0]); nt.links.new(k.outputs[0],nt.nodes['Principled BSDF'].inputs['Emission Color']); nt.links.new(k.outputs[0],nt.nodes['Principled BSDF'].inputs['Base Color'])
     def bone(a,b,r):
         a,b=Vector(a),Vector(b); d=b-a; tube([a,a+d*.18,a+d*.5,a+d*.82,b],(r*1.25,r*.95,r*.68,r*.88,r*1.08),bo,None,n=16,sub=5); ball(a,r*1.22,bo); ball(b,r*1.1,bo)
@@ -106,7 +111,7 @@ if N=='xray':
     for x,z,r in((-.055,.075,.021),(-.02,.085,.022),(.018,.085,.023),(.052,.07,.020),(-.04,.035,.022),(-.002,.030,.022),(.036,.030,.020)): ball(P(x,z),r*.9,bo,(1,.7,.9))
     bone(P(-.030,-.03),P(-.040,-.42),.032); bone(P(.036,-.03),P(.046,-.42),.026); tube([(0,-.002,.66),(0,-.002,.5),(0,-.002,.25)],(.078,.085,.095),fl,None)
     for s in(-.28,.28): box((s,-.01,1.70),(.10,.035,.05),iron,.004)
-    text('L',(.37,-.012,1.52),.08,mat('lt',(.7,.85,.95),.5,e=1.2),(1.5708,0,0),'arialbd.ttf'); wall2=box((0,.6,1),(6,.1,5),wall,0); spot((-1.6,-1.5,2.8),(0,.3,1),50,60,(.6,.75,1)); shoot('09_xray',(.0,-2.35,1.10),(0,0,1.02),38,2.35,4)
+    text('L',(.37,-.012,1.52),.08,mat('lt',(.7,.85,.95),.5,e=1.2),(1.5708,0,0),'arialbd.ttf'); wall2=box((0,.6,1),(6,.1,5),wall,0); spot((-1.6,-1.5,2.8),(0,.3,1),50,60,(.6,.75,1)); shoot('09_xray',(.0,-2.35,1.10),(0,0,1.02),44,2.35,4,12)
 if N in('page','drawer'): 
     world((.02,.025,.03),.2)
 if N=='page':
@@ -131,7 +136,7 @@ if N=='drawer':
     ps=mat('pastel',(.60,.56,.47),.9,noise=30)
     for r in range(15):
         for c in range(4): x=-.135+c*.09+random.uniform(-.006,.006); y=.035+r*.038; a=random.uniform(-.12,.12); box((x,y,1.035+random.uniform(-.008,.010)),(.072,.0022,.105),red if (r*7+c*3)%4 else ps,.0006,(-.22,a,0)); [box((x+.001,y-.0045-.012*(q-1)*-.18,1.063-q*.013),(.05,.0004,.0018),ink,0,(-.22,a,0)) for q in range(3)]
-    grip((.105,F-.047,.985),(0,0,.0),1.05,.014); dust(90,(-.3,-.4,.9),(.3,.3,1.4)); spot((.05,-.72,1.62),(0,.12,1.0),26,66,(.93,.97,1),.6,.008); shoot('B_drawer',(-.05,-.52,1.50),(.015,.12,1.0),29,.66,3)
+    grip((.0,F-.045,.982),(0,1.45,0),1.0,.014); dust(90,(-.3,-.4,.9),(.3,.3,1.4)); spot((.05,-.72,1.62),(0,.12,1.0),26,66,(.93,.97,1),.6,.008); shoot('B_drawer',(-.05,-.52,1.50),(.015,.12,1.0),29,.66,3)
 if N=='shoes':
     world((.02,.026,.035),.15); stl=steel(); box((0,.3,-.03),(3,3,.06),mat('tb',(.05,.055,.06),.35,noise=5),0); box((0,0,.004),(.44,.30,.006),stl,.003)
     for a,b in(((-.22,-.15),(.22,-.15)),((.22,-.15),(.22,.15)),((.22,.15),(-.22,.15)),((-.22,.15),(-.22,-.15))): rod((*a,.018),(*b,.018),.0075,stl); ball((*a,.018),.0075,stl)
