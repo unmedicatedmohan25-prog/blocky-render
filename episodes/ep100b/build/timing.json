@@ -1,0 +1,211 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 39.933,
+ "lines": [
+  {
+   "text": "Mummy ne kaha tha,",
+   "start": 0.0,
+   "end": 0.805
+  },
+  {
+   "text": "*zyada hansoge*",
+   "start": 0.805,
+   "end": 1.527
+  },
+  {
+   "text": "toh *rona* padega…",
+   "start": 1.527,
+   "end": 2.225
+  },
+  {
+   "text": "main *poora din* hansa.",
+   "start": 2.225,
+   "end": 3.344
+  },
+  {
+   "text": "Raat ko main taiyaar tha.",
+   "start": 3.344,
+   "end": 4.455
+  },
+  {
+   "text": "*Rumaal. Balti.*",
+   "start": 4.455,
+   "end": 5.607
+  },
+  {
+   "text": "*Ek aansu*",
+   "start": 5.607,
+   "end": 6.076
+  },
+  {
+   "text": "nahi aaya.",
+   "start": 6.076,
+   "end": 6.852
+  },
+  {
+   "text": "Agle din",
+   "start": 6.852,
+   "end": 7.368
+  },
+  {
+   "text": "aur *hansa.*",
+   "start": 7.368,
+   "end": 7.888
+  },
+  {
+   "text": "*Class* mein. *Mandir* mein.",
+   "start": 7.888,
+   "end": 9.255
+  },
+  {
+   "text": "*Fufaji* ke",
+   "start": 9.255,
+   "end": 9.861
+  },
+  {
+   "text": "*girne* pe.",
+   "start": 9.861,
+   "end": 10.619
+  },
+  {
+   "text": "Phir bhi…",
+   "start": 10.619,
+   "end": 11.119
+  },
+  {
+   "text": "*kuch nahi.*",
+   "start": 11.119,
+   "end": 11.839
+  },
+  {
+   "text": "Maine sabko bola,",
+   "start": 11.839,
+   "end": 12.761
+  },
+  {
+   "text": "*mummy jhooth* bolti hai.",
+   "start": 12.761,
+   "end": 14.38
+  },
+  {
+   "text": "Phir ek raat",
+   "start": 14.38,
+   "end": 14.948
+  },
+  {
+   "text": "main *paani* peene utha.",
+   "start": 14.948,
+   "end": 16.185
+  },
+  {
+   "text": "Rasoi mein…",
+   "start": 16.185,
+   "end": 16.933
+  },
+  {
+   "text": "*mummy ro rahi thi.*",
+   "start": 16.933,
+   "end": 18.234
+  },
+  {
+   "text": "Saamne",
+   "start": 18.234,
+   "end": 18.638
+  },
+  {
+   "text": "*meri balti* thi.",
+   "start": 18.638,
+   "end": 19.373
+  },
+  {
+   "text": "*Poori bhari.*",
+   "start": 19.373,
+   "end": 20.247
+  },
+  {
+   "text": "Deewar pe likha tha,",
+   "start": 20.247,
+   "end": 21.29
+  },
+  {
+   "text": "*Somvar,* chaalees baar hansa.",
+   "start": 21.29,
+   "end": 23.048
+  },
+  {
+   "text": "*Mangalvar,* saath.",
+   "start": 23.048,
+   "end": 24.593
+  },
+  {
+   "text": "Meri har *hansi* ka hisaab…",
+   "start": 24.593,
+   "end": 26.029
+  },
+  {
+   "text": "*wo chuka rahi thi.*",
+   "start": 26.029,
+   "end": 27.487
+  },
+  {
+   "text": "Mummy,",
+   "start": 27.487,
+   "end": 27.922
+  },
+  {
+   "text": "main hansna *band kar doon?*",
+   "start": 27.922,
+   "end": 29.245
+  },
+  {
+   "text": "*Paagal hai?*",
+   "start": 29.245,
+   "end": 30.647
+  },
+  {
+   "text": "Teri *hansi* ke liye hi toh",
+   "start": 30.647,
+   "end": 32.279
+  },
+  {
+   "text": "*roti hoon.*",
+   "start": 32.279,
+   "end": 33.888
+  },
+  {
+   "text": "Agle din maine",
+   "start": 33.888,
+   "end": 34.546
+  },
+  {
+   "text": "*mummy* ko hansaya.",
+   "start": 34.546,
+   "end": 35.397
+  },
+  {
+   "text": "Itna…",
+   "start": 35.397,
+   "end": 35.944
+  },
+  {
+   "text": "ki *pet dukh* gaya.",
+   "start": 35.944,
+   "end": 37.235
+  },
+  {
+   "text": "Aur us raat…",
+   "start": 37.235,
+   "end": 37.946
+  },
+  {
+   "text": "rone ki baari",
+   "start": 37.946,
+   "end": 39.141
+  },
+  {
+   "text": "*meri* thi.",
+   "start": 39.141,
+   "end": 39.633
+  }
+ ]
+}
