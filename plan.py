@@ -34,7 +34,7 @@ for l in L:
     t+=.30
 END=round(t+.35,3); N=int(END*FPS); fr=[round(a*FPS) for _,a in st]+[N]
 S={n:dict(f=[fr[i],fr[i+1]],s=SCR.get(n,'cab')) for i,(n,_) in enumerate(st)}
-k=S.pop('k1'); S['kL']=dict(f=k['f'],s='ext',h=960,pre='L'); S['kR']=dict(f=k['f'],s='ext',h=960,pre='R')
+k=S.pop('k1'); S['kL']=dict(f=k['f'],s='ext',pre='L'); S['kR']=dict(f=k['f'],s='ext',h=960,pre='R')
 shots={n:[fr[i],fr[i+1]] for i,(n,_) in enumerate(st)}
 H=[]
 for a,b,n,r in hi:  # join neighbouring windows of the same outline inside one shot

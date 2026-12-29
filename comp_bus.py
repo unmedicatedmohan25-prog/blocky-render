@@ -10,9 +10,8 @@ def cam_look(im, n):
 def one(n):
     t = n / FPS; sh = next(k for k, (a, b) in E['shots'].items() if a <= n < b); L = lambda p: Image.open(f'{src}/{p}{n:05d}.jpg').convert('RGB')
     if sh == 'k1':
-        im = Image.new('RGB', (W, H)); im.paste(L('L').resize((W, H // 2), Image.LANCZOS), (0, 0)); c0 = next(c[0] for c in E['caps'] if c[2].startswith('ya khula')); e = ease((t - c0 + .12) / .22); lo = L('R').resize((W, H // 2), Image.LANCZOS); up = L('L').resize((W, H // 2), Image.LANCZOS)
-        full = L('L').resize((1920 * 1080 // 960, 1920), Image.LANCZOS); full = full.crop(((full.width - W) // 2, 0, (full.width - W) // 2 + W, H)); im = full if e <= 0 else im
-        if e > 0: im.paste(up, (0, 0)); im.paste(lo, (int(W * (1 - e)), H // 2)); im.paste(full.crop((0, H // 2, int(W * (1 - e)), H)), (0, H // 2)) if e < 1 else None; ImageDraw.Draw(im).rectangle((int(W * (1 - e)), H // 2 - 7, W, H // 2 + 7), fill='#fff')
+        c0 = next(c[0] for c in E['caps'] if c[2].startswith('ya khula')); e = ease((t - c0 + .14) / .28); im = L('L').resize((W, H), Image.LANCZOS)
+        if e > 0: o = int(430 * e); im = im.crop((0, o, W, o + H)); im.paste(L('R').resize((W, H // 2), Image.LANCZOS), (0, H - int(H / 2 * e))); ImageDraw.Draw(im).rectangle((0, H - int(H / 2 * e) - 7, W, H - int(H / 2 * e) + 7), fill='#fff')
     else: im = L('').resize((W, H), Image.LANCZOS)
     im = cam_look(im, n); mp = f'{src}/{n:05d}.png'
     if os.path.exists(mp):

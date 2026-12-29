@@ -142,10 +142,10 @@ elif SHOT in ('j1', 'j2'):
         E = place(119.6, 'ramp') if SHOT == 'j2' else place(114.5, 'ramp')
         c_.matrix_basis = look(rel(E, (3.05, 3.3, -.28)), rel(E, (.75, -.55 - 1.2 * (1 - ease(t / 1.6)), -.30)), -3) if SHOT == 'j2' else look(rel(E, (2.5, 9.5, -.25)), rel(M, (.1, 0, .45)), 3)
 elif SHOT == 'kL':
-    def tick(t): y = 236 - 6.5 * t + .85 * t * t; bus(y, 'up', t, dist=-y); q = place(228, 'up').translation; c_.matrix_basis = look((q.x + 17.0, q.y + 1.5, q.z + 1.6), (q.x, y + 3.3, B.matrix_basis.translation.z + .9), 0)
+    def tick(t): y = 236 - 6.5 * t + .85 * t * t; bus(y, 'up', t, dist=-y); q = place(228, 'up').translation; c_.matrix_basis = look((q.x + 19.5, q.y + 1.5, q.z + 1.6), (q.x, y + 3.3, B.matrix_basis.translation.z + .9), 0)
 elif SHOT == 'kR':
     YB = lambda t: 2 + 8 * t - 1.05 * t * t; puffs(34, lambda t, k: V((.9 * (1 if k else -1), YB(t) - 7.2, RZ + .1)), -1, 3.3, (.70, .58, .40), (.6, 3.0), 1.6)
-    def tick(t): bus(YB(t), 'field', t * 1.6); c_.matrix_basis = look((10.5, 20.5, 1.3), (.2, YB(t) * .5 + 3.5, .55), 0)
+    def tick(t): bus(YB(t), 'field', t * 1.6); c_.matrix_basis = look((10.5, 20.5, 1.3), (.2, YB(t) - 2.6, -.45), 0)
 elif SHOT == 'l2':
     M = place(121, 'ramp'); bus(121, 'ramp', alive=0, sink=.05); RK = bpy.data.objects.new('RK', None); COL.objects.link(RK); rk = N('rock'); rk.bsdf(rk.mix(rk.noise(9, 7, .7), (.22, .19, .16), (.52, .47, .41)), .85, 0., rk.bump(rk.noise(14, 6, .7), .8, .02)); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=.185); [setattr(v, 'co', V((v.co.x * 1.3, v.co.y * .95, v.co.z * .95)) * (1 + .28 * fb(v.co * 5, 3))) for v in bm.verts]; obj('rock', bm2(bm, 'rock'), rk.m, par=RK, hi=1)
     sk_, sl_, cu_ = SK[0], cloth('sleeve', (.012, .05, .30), (.008, .03, .18), 700), CL[0]
