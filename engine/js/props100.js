@@ -80,7 +80,7 @@ Object.assign(PROPS, {
   belly100(o = {}) {
     const g = new THREE.Group(), b = new THREE.Group(); g.add(b); const ball = mesh(new THREE.SphereGeometry(1, 44, 32), M(o.color || '#9fd0ff', { roughness: .65 })); ball.castShadow = true; b.add(ball);
     const wd = o.words || ['@#$!', '*%&!', '#@!?'], B = board(512, 256, (c, w, h) => { F(c, wd[0], w / 2, 60, 100, '#e8202a', 460); F(c, wd[1], w / 2, 160, 80, '#7a1fd6', 400); }); const dm = new THREE.Mesh(new THREE.SphereGeometry(1.012, 32, 20, Math.PI / 2 - .62, 1.24, .92, .78), new THREE.MeshStandardMaterial({ map: B.tx, transparent: true, roughness: .7 })); if (o.words !== null) b.add(dm);
-    for (let i = 0; o.buttons !== false && i < 3; i++) { const a = .62 + i * .22; sph(.05, M('#ffffff'), 0, Math.cos(a), Math.sin(a), b, 8); }
+    for (let i = 0; o.buttons && i < 3; i++) { const a = .62 + i * .22; sph(.05, M('#ffffff'), 0, Math.cos(a), Math.sin(a), b, 8); }
     return { obj: g, update(t, an, sh) { const A = act(sh, o.on); g.visible = !!A && A.c.root.visible; if (!A) return; ride(g, A.c.upper); B.up(''); let v = Math.max(0, seq(an, 'set', t, o.v ?? 0, 'v', back)); for (const a of an || []) if (a.n === 'set' && t >= a.t0) v += .1 * Math.exp(-(t - a.t0) * 5) * Math.sin((t - a.t0) * 26); b.visible = v > .03; const j = 1 + (.012 + (o.shake || 0)) * Math.sin(t * (o.shake ? 31 : 5)); b.position.set(0, .72 - .05 * v, .25 + .26 * v); b.scale.set((.9 + .5 * v) * j, (.7 + .42 * v) / j, (.4 + .72 * v) * j); dm.visible = v > .4; } };
   },
   shawl100(o = {}) {   // big shawl over o.on's shoulders and belly (o.v = belly size); anim off {dur}: slides down and falls

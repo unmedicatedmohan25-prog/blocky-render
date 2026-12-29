@@ -1,0 +1,201 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 36.327,
+ "lines": [
+  {
+   "text": "Is mohalle mein",
+   "start": 0.0,
+   "end": 0.652
+  },
+  {
+   "text": "jo *gaali dabaoge…*",
+   "start": 0.652,
+   "end": 1.382
+  },
+  {
+   "text": "wo *pet* mein phoolti hai.",
+   "start": 1.382,
+   "end": 2.461
+  },
+  {
+   "text": "Papa office se aaye.",
+   "start": 2.461,
+   "end": 3.45
+  },
+  {
+   "text": "*Nau mahine* ka pet.",
+   "start": 3.45,
+   "end": 4.462
+  },
+  {
+   "text": "Boss ne",
+   "start": 4.462,
+   "end": 4.863
+  },
+  {
+   "text": "*teen meeting* li thi.",
+   "start": 4.863,
+   "end": 5.777
+  },
+  {
+   "text": "Maths wali teacher toh",
+   "start": 5.777,
+   "end": 6.743
+  },
+  {
+   "text": "*darwaze* mein phas gayi.",
+   "start": 6.743,
+   "end": 7.766
+  },
+  {
+   "text": "Ilaaj ek hi hai.",
+   "start": 7.766,
+   "end": 8.58
+  },
+  {
+   "text": "*Chhat* pe jao…",
+   "start": 8.58,
+   "end": 9.246
+  },
+  {
+   "text": "aur *bol do.*",
+   "start": 9.246,
+   "end": 10.008
+  },
+  {
+   "text": "Papa chillaye,",
+   "start": 10.008,
+   "end": 10.652
+  },
+  {
+   "text": "*boss, bhosdi ke!*",
+   "start": 10.652,
+   "end": 11.695
+  },
+  {
+   "text": "Pet *andar.*",
+   "start": 11.695,
+   "end": 12.486
+  },
+  {
+   "text": "Par meri *dadi…*",
+   "start": 12.486,
+   "end": 13.18
+  },
+  {
+   "text": "sabse *meethi.*",
+   "start": 13.18,
+   "end": 13.92
+  },
+  {
+   "text": "Sabko *beta* bolti.",
+   "start": 13.92,
+   "end": 14.829
+  },
+  {
+   "text": "Phir ek din",
+   "start": 14.829,
+   "end": 15.209
+  },
+  {
+   "text": "unki *shawl* hati.",
+   "start": 15.209,
+   "end": 16.074
+  },
+  {
+   "text": "*Pachaas saal* ki",
+   "start": 16.074,
+   "end": 16.717
+  },
+  {
+   "text": "dabi hui *gaaliyan.*",
+   "start": 16.717,
+   "end": 17.632
+  },
+  {
+   "text": "Doctor bola,",
+   "start": 17.632,
+   "end": 18.25
+  },
+  {
+   "text": "*ek bhi* nikli…",
+   "start": 18.25,
+   "end": 18.944
+  },
+  {
+   "text": "toh *chhat* ud jayegi.",
+   "start": 18.944,
+   "end": 20.047
+  },
+  {
+   "text": "Tabhi *fufaji* bole,",
+   "start": 20.047,
+   "end": 21.107
+  },
+  {
+   "text": "chai mein *cheeni kam* hai.",
+   "start": 21.107,
+   "end": 22.53
+  },
+  {
+   "text": "Dadi ne",
+   "start": 22.53,
+   "end": 23.114
+  },
+  {
+   "text": "*gehri saans* li.",
+   "start": 23.114,
+   "end": 24.409
+  },
+  {
+   "text": "Sabne",
+   "start": 24.409,
+   "end": 24.751
+  },
+  {
+   "text": "*kaan band* kiye.",
+   "start": 24.751,
+   "end": 25.907
+  },
+  {
+   "text": "*Teri maa ki chai* mein cheeni,",
+   "start": 25.907,
+   "end": 28.43
+  },
+  {
+   "text": "*harami!*",
+   "start": 28.43,
+   "end": 29.506
+  },
+  {
+   "text": "Aur dadi…",
+   "start": 29.506,
+   "end": 30.13
+  },
+  {
+   "text": "*rocket* ki tarah ud gayi.",
+   "start": 30.13,
+   "end": 31.413
+  },
+  {
+   "text": "Teen din baad",
+   "start": 31.413,
+   "end": 31.992
+  },
+  {
+   "text": "*chaand* se phone aaya.",
+   "start": 31.992,
+   "end": 33.134
+  },
+  {
+   "text": "*Beta…*",
+   "start": 33.134,
+   "end": 34.189
+  },
+  {
+   "text": "abhi *aadhi* baaki hain.",
+   "start": 34.189,
+   "end": 36.027
+  }
+ ]
+}
