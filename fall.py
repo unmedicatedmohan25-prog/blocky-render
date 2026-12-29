@@ -171,6 +171,8 @@ elif SHOT in ('q12', 'q15', 'q17'):
         LV.append(lambda t: rm.set(1, fl(t) * .95, fl(t) * .95, t))
 elif SHOT == 'q20':
     m = Man(None, True); CAM = cam((0, 0, 0), (0, 1, 0), 52); dyn.append(CAM); [setattr(o, 'hide_render', True) for o in m.root.children if abs(o.location.y + .335) < .001 and abs(o.location.z - .14) < .001]
+    for o in m.root.children:
+        if abs(o.location.y + .335) < .001 and abs(o.location.z + .13) < .001: o.data.materials[0] = cloth('pouch', (.13, .14, .15), (.08, .09, .10), 600)
     PKG = grp('pack'); PK = PKG.__enter__(); box((.315, .006, .305), (0, .020, 0), cloth('lining', (.16, .17, .18), (.10, .11, .12), 600), bev=.002, sub=8); [web(p_, .016, .003, strapG, sd_) for p_, sd_ in (([(-.16, .016, .155), (0, .014, .155), (.16, .016, .155)], (0, 0, 1)), ([(-.16, .016, -.155), (0, .014, -.155), (.16, .016, -.155)], (0, 0, 1)), ([(-.16, .016, -.155), (-.16, .014, 0), (-.16, .016, .155)], (1, 0, 0)), ([(.16, .016, -.155), (.16, .014, 0), (.16, .016, .155)], (1, 0, 0)))]
     grey = paint('unit', (.10, .105, .11), (.4, .4, .38), rough=.4, wear=.55, dirt=.4, er=.004, dust=.2); tf = cue('reserve khud') + .06; t7 = cue('750') + .12
     box((.092, .030, .120), (-.072, .008, .005), grey, bev=.010, seg=5, hi=1); box((.070, .004, .034), (-.072, -.0085, .030), plain('scr', (.30, .38, .26), .25, Emission_Color=(.42, .56, .34, 1), Emission_Strength=.55), bev=.002, hi=1); btn = cyl(.0085, .006, (-.050, -.010, -.028), plain('btn', (.75, .03, .02), .35), (pi / 2, 0, 0), hi=1); LEDm = N('led'); LB = LEDm.bsdf((.5, .01, .01), .2, Emission_Color=(1, .03, .01, 1), Emission_Strength=0.); led = ball(.0045, (-.092, -.009, -.028), LEDm.m, seg=16, hi=1); FN = bpy.data.fonts.load(os.path.join(TEX, 'InterDisplay-Black.otf'))
@@ -186,7 +188,7 @@ elif SHOT == 'q20':
         up_ = ease((u - .42) / .55); m.root.matrix_basis = RZ_(rad(5 * wob(t, .4) * (1 - up_))) @ RX(rad(-62 + 56 * up_)) @ RY(rad(5 * wob(t, .45, 1))); w_ = 1 - .6 * up_
         m.pose((138 + 6 * wob(t, 1.6), 136 + 6 * wob(t, 1.7, 1)), (92, 94), (-8, -8), ((-20 * w_ + 9 * wob(t, 1.3), 12), (-22 * w_ + 9 * wob(t, 1.2, 2), 12)), (54 * w_ + 10 * wob(t, 1.4), 50 * w_ + 10 * wob(t, 1.3, 1)), 14, 0)
         i_ = ease((t - .42) / .95); d_ = ease((t - 1.3) / 1.6) * (1 - ease((t - tf + .28) / .28)); P_ = V((.75, -3.15, -1.05)).lerp(V((0, -1.00, .045)), i_).lerp(V((-.045, -.86, .058)), d_); Q_ = V((0, -.15, .05)).lerp(V((0, -.35, .055)), i_).lerp(V((-.040, -.35, .062)), d_); M_ = m.root.matrix_basis; o_ = ease((u - .24) / .62)
-        CAM.matrix_basis = look((M_ @ P_).lerp(V((3.3, -5.4, 1.9)), o_), (M_ @ Q_).lerp(V((0, 0, 1.05)), o_), 2 * wob(t, .3)); c_ = .85 * ease((u - .30) / .42) + .001; KE.scale = (c_, c_, c_); GR.location = (0, 0, -ALT0 + 45 * min(t, tf) + 14 * u)
+        CAM.matrix_basis = look((M_ @ P_).lerp(V((4.5, -7.4, 2.5)), o_), (M_ @ Q_).lerp(V((0, 0, 1.35)), o_), 2 * wob(t, .3)); c_ = .85 * ease((u - .30) / .42) + .001; KE.scale = (c_, c_, c_); GR.location = (0, 0, -ALT0 + 45 * min(t, tf) + 14 * u)
     LV.append(lambda t: rm.set(max(.04, ease((t - tf - .40) / .50)), 0, 0, t))
     def lv(t): h = max(750, int(round((1130 - (380 * min(1, t / t7))) / 10) * 10)); num.data.body = str(h); LB.inputs['Emission Strength'].default_value = 14. if (t * 5) % 1 < .5 and t < tf else .1
     LV.append(lv)
