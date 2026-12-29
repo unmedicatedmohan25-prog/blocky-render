@@ -33,7 +33,7 @@ Object.assign(PROPS, {
   lalten100(o = {}) {
     const g = new THREE.Group(), q = new THREE.Group(); g.add(q); const K = M('#2a2420', { metalness: .5, roughness: .45 }), S = o.s ?? 1;
     const hd = mesh(new THREE.TorusGeometry(.34, .04, 8, 20, Math.PI), K); hd.position.y = -.42; q.add(hd); cyl(.2, .42, .22, K, 0, -.5, 0, q, 16); cyl(.46, .5, .2, K, 0, -1.62, 0, q, 16);
-    const gl = new THREE.MeshStandardMaterial({ color: '#ffd27a', emissive: '#ffb02e', emissiveIntensity: 1.1, transparent: true, opacity: .75 }); const b = mesh(new THREE.CylinderGeometry(.36, .42, .95, 18), gl, false, false); b.position.y = -1.06; q.add(b);
+    const gl = new THREE.MeshStandardMaterial({ color: '#ffd27a', emissive: '#ffa01e', emissiveIntensity: .55, transparent: true, opacity: .75 }); const b = mesh(new THREE.CylinderGeometry(.36, .42, .95, 18), gl, false, false); b.position.y = -1.06; q.add(b);
     const fl = mesh(new THREE.ConeGeometry(.14, .5, 10), new THREE.MeshBasicMaterial({ color: '#fff3c4' }), false, false); fl.position.y = -1.1; q.add(fl); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .78; cyl(.03, .03, 1.0, K, Math.cos(a) * .47, -1.06, Math.sin(a) * .47, q, 6); }
     const L = new THREE.PointLight('#ffb347', o.power ?? 26, 14, 1.8); L.position.set(0, -1, .7); q.add(L);
     return { obj: g, update(t, an, sh) { const A = act(sh, o.on); if (o.on) { g.visible = !!A && A.c.root.visible; if (!A) return; const p = wpos(g, A.c[o.arm || 'armR'], 0, -1.95, .1); g.position.copy(p); g.rotation.set(0, 0, 0); } else q.position.y = 1.72 * S; q.scale.setScalar(S); q.rotation.z = .06 * Math.sin(t * 2.2); fl.scale.set(1, 1 + .12 * Math.sin(t * 17), 1); } };
@@ -41,7 +41,7 @@ Object.assign(PROPS, {
   naam100(o = {}) {
     const g = new THREE.Group(), B = board(512, 256, (c, w, h, k) => { const n = +k.split('|')[0], s = (o.text || 'SHERU').slice(0, n); c.save(); c.translate(w / 2, h / 2); c.rotate(-.05); F(c, s, 0, 0, 150, '#1430d8', 480); c.restore(); });
     // the arm hangs down -y; text reads across the outer (front) face of the forearm, turned a quarter
-    const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.42, .8), new THREE.MeshBasicMaterial({ map: B.tx, transparent: true })); pl.position.set(0, -1.02, .515); pl.rotation.z = Math.PI / 2 * (o.flip ? -1 : 1); if (o.side) { pl.position.set(o.side * .515, -1.02, 0); pl.rotation.set(0, o.side * Math.PI / 2, Math.PI / 2 * (o.flip ? -1 : 1), 'YXZ'); } g.add(pl);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.12, .62), new THREE.MeshBasicMaterial({ map: B.tx, transparent: true })); pl.position.set(0, -1.28, .515); pl.rotation.z = Math.PI / 2 * (o.flip ? -1 : 1); if (o.side) { pl.position.set(o.side * .515, -1.02, 0); pl.rotation.set(0, o.side * Math.PI / 2, Math.PI / 2 * (o.flip ? -1 : 1), 'YXZ'); } g.add(pl);
     const sl = rb(1.1, 1.3, 1.1, .12, M(o.sleeve || '#1a1f4a')); g.add(sl);
     return { obj: g, update(t, an, sh) { const A = act(sh, o.on); g.visible = !!A && A.c.root.visible; if (!A) return; ride(g, A.c[o.arm || 'armL']); const w = find(an, 'write'), N = (o.text || 'SHERU').length; B.up((w ? Math.floor(prog(w, t, 1) * N + .01) : N) + '|'); const cv = find(an, 'cover'), u = o.covered ? 1 : io(prog(cv, t, .3)); sl.visible = u > .01; sl.scale.y = Math.max(.01, u); sl.position.y = -.45 - .62 * u; } };
   },
