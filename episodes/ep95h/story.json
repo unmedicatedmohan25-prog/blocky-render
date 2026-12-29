@@ -2593,9 +2593,14 @@
      "expr": "worried",
      "do": [
       {
-       "do": "scared",
-       "at": 0.5,
-       "dur": 1.6
+       "do": "look",
+       "at": 0.3,
+       "dur": 0.7,
+       "yaw": -0.4
+      },
+      {
+       "expr": "shock",
+       "at": 0.75
       }
      ]
     }
