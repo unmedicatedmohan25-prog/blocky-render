@@ -47,13 +47,13 @@ def manfig(loc,rz):
 if N in('hook','shadow'):
     room(); cot(); world((.012,.016,.024),.5); dst=mat('dust',(.8,.75,.65),.9,e=.4)
     for i in range(60): ball((random.uniform(-1,1),random.uniform(-1.4,.9),random.uniform(.2,2)),random.uniform(.0006,.0014),dst)
-    if N=='hook': manfig((-.40,-.95,0),.35); spot((-1.60,-3.25,.80),(.15,1.2,1.25),620,60,(1,.88,.74),.55,.05); spot((2.0,.2,2.7),(0,0,.6),45,60,(.5,.66,1),1,.3); shoot('01_hook2',(-.02,-3.30,1.16),(.12,.3,1.18),34,3.2,3.2)
+    if N=='hook': manfig((-.40,-.95,0),.35); spot((-1.60,-3.25,.80),(.15,1.2,1.25),620,60,(1,.88,.74),.55,.05); spot((2.0,.2,2.7),(0,0,.6),45,60,(.5,.66,1),1,.3); spot((1.35,-2.6,1.25),(.11,-.26,.82),95,8,(1,.95,.88),.7,.02); shoot('01_hook2',(-.02,-3.30,1.16),(.12,.3,1.18),34,3.2,3.2)
     else: babyfig((-.10,.02,.80),-.75,1.06); spot((-.78,-1.55,.42),(.10,.7,1.05),230,72,(1,.86,.70),.6,.016); spot((1.8,-.4,2.6),(0,0,.6),26,60,(.5,.66,1),1,.3); shoot('19_babyshadow',(.12,-2.55,1.02),(.10,.3,1.10),36,2.4,3.2)
 if N=='doll':
     world((.012,.016,.024),.35); 
     M,L,b=base('porc',(.60,.51,.44),.16,Coat_Weight=.6,Coat_Roughness=.12); P=N_(M,'ShaderNodeNewGeometry').outputs['Position']; w=N_(M,'ShaderNodeTexNoise',Scale=16,Detail=5); L.new(P,w.inputs['Vector']); mm=N_(M,'ShaderNodeMix',data_type='VECTOR'); mm.inputs[0].default_value=.035; L.new(P,mm.inputs[4]); L.new(w.outputs['Color'],mm.inputs[5]); v=N_(M,'ShaderNodeTexVoronoi',Scale=17); v.feature='DISTANCE_TO_EDGE'; L.new(mm.outputs[1],v.inputs['Vector']); v2=N_(M,'ShaderNodeTexVoronoi',Scale=120); v2.feature='DISTANCE_TO_EDGE'; L.new(mm.outputs[1],v2.inputs['Vector'])
     rg=N_(M,'ShaderNodeTexNoise',Scale=9,Detail=2); L.new(P,rg.inputs['Vector']); on=ramp(M,.47,.56,(0,0,0),(1,1,1)); L.new(rg.outputs['Fac'],on.inputs[0]); cr=ramp(M,.006,.016,(1,1,1),(0,0,0)); L.new(v.outputs['Distance'],cr.inputs[0]); fc=mix(M,1.0,cr.outputs[0],on.outputs[0],'MULTIPLY'); cz=ramp(M,.02,.05,(.30,.30,.30),(0,0,0)); L.new(v2.outputs['Distance'],cz.inputs[0]); gr=N_(M,'ShaderNodeTexNoise',Scale=30,Detail=9); L.new(P,gr.inputs['Vector']); gk=ramp(M,.50,.72,(0,0,0),(.75,.75,.75)); L.new(gr.outputs['Fac'],gk.inputs[0]); c=mix(M,gk.outputs[0],(.60,.51,.44),(.26,.19,.13)); c=mix(M,cz.outputs[0],c,(.12,.08,.05)); c=mix(M,fc,c,(.010,.007,.006)); L.new(c,b.inputs['Base Color']); u=N_(M,'ShaderNodeBump',Strength=.8,Distance=.0016,invert=True); L.new(fc,u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal'])
-    Hd=[ball((0,.004,.012),1,M,(.064,.066,.068)),ball((0,-.020,-.030),1,M,(.049,.043,.040)),ball((0,-.045,-.052),1,M,(.017,.013,.012)),tube([(0,-.052,.006),(0,-.0655,-.012),(0,-.060,-.020)],(.0035,.0058,.0050),M)]
+    Hd=[ball((0,.004,.012),1,M,(.064,.066,.068)),ball((0,-.020,-.030),1,M,(.049,.043,.040)),ball((0,-.045,-.052),1,M,(.017,.013,.012)),tube([(0,-.050,.004),(0,-.0600,-.012),(0,-.0560,-.018)],(.0045,.0066,.0052),M),ball((.0050,-.0560,-.0165),.0042,M),ball((-.0050,-.0560,-.0165),.0042,M)]
     for s in(-1,1): Hd+=[ball((s*.027,-.040,-.028),1,M,(.022,.0165,.020)),ball((s*.063,.004,-.008),1,M,(.007,.012,.016))]
     Hd+=[ball((-.0068,-.0605,-.0325),1,M,(.0068,.0045,.0032)),ball((.0068,-.0605,-.0325),1,M,(.0068,.0045,.0032)),ball((0,-.0590,-.0385),1,M,(.0090,.0050,.0038)),tube([(0,.004,-.05),(0,.006,-.105)],(.026,.030),M)]
     h=fuse(Hd,M,.0014,12,'doll'); sk=mat('socket',(.004,.003,.003),.8)
@@ -90,7 +90,7 @@ if N=='sheet':
     world((.012,.016,.024),.3); hm=mat('hid2',(0,0,0),1); T_=Matrix.Translation((0,0,0)); H=[ball((0,0,-.010),1,hm,(.021,.011,.022))]
     for i,(x,l,a) in enumerate(((-.0165,.030,-.20),(-.0058,.034,-.05),(.0052,.0325,.09),(.0155,.0265,.26))): H.append(tube([(x,0,.004),(x+math.sin(a)*l*.6,-.002,.008+l*.6),(x+math.sin(a)*l,-.0035,.008+l)],(.0066,.0062,.0052),hm,14,5))
     H+=[tube([(.018,0,-.020),(.034,-.002,-.008),(.042,-.0035,.006)],(.0078,.0070,.0056),hm,14,5),tube([(0,.004,-.024),(.002,.022,-.052),(.004,.055,-.085)],(.0135,.0145,.017),hm,16,6)]
-    h=fuse(H,hm,.0016,4,'tiny'); sc=1.18; h.matrix_world=Matrix.Translation((0,.075,.02))@Matrix.Rotation(-.10,4,'X')@Matrix.Rotation(.16,4,'Y')@Matrix.Scale(sc,4)@h.matrix_world; h.keyframe_insert('location',frame=1); h.location.y=-.036; h.keyframe_insert('location',frame=20); collide(h,.0012)
+    h=fuse(H,hm,.0016,4,'tiny'); sc=1.18; h.matrix_world=Matrix.Translation((0,.075,.02))@Matrix.Rotation(-.10,4,'X')@Matrix.Rotation(.16,4,'Y')@Matrix.Scale(sc,4)@h.matrix_world; h.keyframe_insert('location',frame=1); h.location.y=-.022; h.keyframe_insert('location',frame=20); collide(h,.0012)
     h.collision.cloth_friction=20
     bm=bmesh.new(); n=230; G=None; pin=[]
     for j in range(n+1):
@@ -98,7 +98,7 @@ if N=='sheet':
         for i in range(n+1): x=-.17+.34*i/n; z=-.21+.44*j/n; r.append(bm.verts.new((x,.006*math.sin(x*42+.8*math.sin(z*9))*(.10+.75*(abs(z)/.2)**1.5)+.0022*nz.noise(Vector((x*40,z*18,0))),z))); e=min(i,n-i,j,n-j); pin.append(1. if e<3 else 0)
         if G: [bm.faces.new((G[i],G[i+1],r[i+1],r[i])) for i in range(n)]
         G=r
-    sh=M_(bm,linen('sheet',(.56,.53,.47)),'sheet'); cloth(sh,pin,30,shrink=-.01,mass=.12,bend=.08,q=8); c=sh.modifiers['cl'].collision_settings; c.distance_min=.0012; c.collision_quality=5; sh.modifiers['cl'].settings.tension_stiffness=12; sh.modifiers['cl'].settings.effector_weights.gravity=.15
+    sh=M_(bm,linen('sheet',(.56,.53,.47)),'sheet'); cloth(sh,pin,30,shrink=-.01,mass=.12,bend=.08,q=8); c=sh.modifiers['cl'].collision_settings; c.distance_min=.0012; c.collision_quality=5; sh.modifiers['cl'].settings.tension_stiffness=25; sh.modifiers['cl'].settings.bending_stiffness=.6; sh.modifiers['cl'].settings.effector_weights.gravity=.15
     S.frame_start=1; S.frame_end=30
     for f in range(1,31): S.frame_set(f)
     bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(sh.evaluated_get(dg)); q=bpy.data.objects.new('sb',me); S.collection.objects.link(q); bpy.data.objects.remove(sh); me.shade_smooth(); q.modifiers.new('s','SOLIDIFY').thickness=.0006; u=q.modifiers.new('u','SUBSURF'); u.levels=u.render_levels=1; h.hide_render=True
