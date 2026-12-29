@@ -1,6 +1,60 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from host import *
 N=os.environ['SC']
+def hospital():
+    "checker floor tiles, sign plate, scuffs, kick plate, chart"
+    rg=random.Random(2); tm=[mat('ft%d'%k,c,.16,noise=6) for k,c in enumerate(((.17,.17,.165),(.075,.078,.08)))]; T=[box((0,0,-40-k),(.296,.296,.012),m,.002) for k,m in enumerate(tm)]
+    for i in range(-10,11):
+        for j in range(-9,7): o=T[(i+j)%2].copy(); o.location=(i*.3,j*.3+.13,-.006+rg.uniform(-.0006,.0006)); o.rotation_euler=(rg.uniform(-.003,.003),rg.uniform(-.003,.003),0); S.collection.objects.link(o)
+    sc=mat('scuff',(.045,.045,.045),.8)
+    for i in range(60): box((rg.uniform(-.36,.56),1.858,rg.uniform(.12,.75)),(rg.uniform(.02,.11),.002,.0025),sc,0,(0,rg.uniform(-.5,.5),0))
+    for i in range(40): box((rg.uniform(-1.6,1.6),rg.uniform(-1,1.7),.0012),(rg.uniform(.03,.16),.003,.0008),sc,0,(0,0,rg.uniform(-.6,.6)))
+    box((.1,1.856,.14),(.92,.006,.22),mat('kick',(.30,.30,.30),.35,.7,noise=8),.002); pl=mat('plate',(.55,.54,.50),.5,noise=7)
+    box((.1,1.85,2.075),(.40,.010,.095),pl,.003); text('WARD 3',(.1,1.843,2.075),.070,ink,(1.5708,0,0),'arialbd.ttf')
+    box((.98,1.96,1.72),(.34,.012,.24),pl,.003); [text(t,(.98,1.952,z),h,red if k==0 else ink,(1.5708,0,0),'arialbd.ttf') for k,(t,z,h) in enumerate((('NO ENTRY',1.775,.052),('STAFF ONLY',1.71,.036),('BY ORDER',1.66,.026)))]; [ball((.98+a*.155,1.952,1.72+b*.105),.006,iron) for a in(-1,1) for b in(-1,1)]
+    rod((-1.05,1.93,0),(-1.05,1.93,5),.03,iron); rod((-1.16,1.93,0),(-1.16,1.93,5),.018,iron); [box((-1.10,1.94,z),(.20,.03,.03),iron,.003) for z in(.5,1.7,2.9)]
+def mother(X,Y,H):
+    "1950s mother from behind (faces +y), right arm lifted to the hanger at H"
+    p=bpy.data.objects.new('mother',None); S.collection.objects.link(p); c=fab('mcoat',(.075,.085,.11),.75); th=mat('mth',(.17,.19,.24),.7); sk=mat('msk',(.40,.28,.22),.55); hr=mat('mhair',(.045,.026,.017),.34); lg=mat('leg',(.24,.17,.14),.5); so=mat('mshoe',(.014,.013,.013),.2)
+    B=dens([(1.402,.048,.050,0),(1.388,.082,.062,0),(1.365,.132,.076,0),(1.335,.166,.086,0),(1.27,.172,.098,.001),(1.18,.158,.102,.0015),(1.09,.134,.092,.002),(1.045,.121,.086,.003)])
+    K=dens([(1.045,.121,.086,.003),(1.00,.142,.108,.005),(.92,.178,.142,.009),(.80,.222,.182,.015),(.64,.272,.226,.022),(.47,.318,.265,.029)],7); rings(B,c,p,n=128); rings(K,c,p,n=190)
+    bk=lambda R,x,z,o=.004:Vector((x,(at(R,z)[2]+o)*math.sqrt(max(0,1-(x/(at(R,z)[1]+o))**2))*-1,z))
+    # back seams with stitching, belt with bow, hem thread
+    stitch([bk(B,0,1.36-.30*i/12) for i in range(13)],th,p)
+    for s in(-1,1): tube([bk(B,s*(.105-.045*i/10),1.33-.27*i/10,.001) for i in range(11)],[.0016]*11,c,p,n=6,sub=2); stitch([bk(B,s*(.112-.045*i/10),1.33-.27*i/10) for i in range(11)],th,p)
+    rings([(1.066,.130,.095,0),(1.062,.134,.099,0),(1.030,.135,.100,0),(1.026,.131,.096,0)],fab('mbelt',(.035,.038,.05),.5,0),p,solid=.004)
+    for s in(-1,1): tube([(s*.004,-.108,1.047),(s*.035,-.122,1.068),(s*.062,-.116,1.050),(s*.035,-.118,1.032),(s*.004,-.108,1.045)],(.007,.010,.011,.010,.007),c,p,n=10); tube([(s*.004,-.110,1.045),(s*.020,-.135,.985),(s*.030,-.165,.915)],(.006,.009,.010),c,p,n=10)
+    for dz in(.020,.028):
+        r=at(K,.47+dz); stitch([Vector(((r[1]+k+.005)*math.cos(a),(r[2]+k+.005)*math.sin(a),.47+dz)) for a in[i/220*6.28319 for i in range(221)] for k in[r[3]*(math.sin(7*a)+.6*math.sin(13*a+1.7)+.4*math.sin(19*a+(.47+dz)*3))]],th,p)
+    # turned-down round collar
+    rings([(1.428,.058,.058,0),(1.424,.066,.066,0),(1.395,.098,.080,0),(1.372,.124,.092,0)],c,p,n=64,solid=.006); stitch([Vector((.1225*math.cos(a),.0925*math.sin(a),1.379)) for a in[i/90*6.28319 for i in range(91)]],th,p)
+    # neck, bowed head, hair drawn into a low bun
+    tube([(0,.0,1.38),(0,.006,1.44),(0,.018,1.50)],(.044,.039,.042),sk,p); h=bpy.data.objects.new('mh',None); S.collection.objects.link(h); h.location=(0,.018,1.50); h.rotation_euler=(-.20,.07,-.22); h.parent=p
+    par(ball((0,.022,.085),1,sk,(.070,.086,.108)),h); C=Vector((0,.004,.100)); par(ball(C,1,hr,(.0775,.090,.104)),h); bn=Vector((0,-.092,.158)); par(ball(bn,1,hr,(.054,.046,.050)),h)
+    for s in(-1,1): par(ball((s*.073,.022,.072),.019,sk,(.35,.7,1.2)),h)
+    rg=random.Random(4); T=[]
+    for i in range(520):
+        a=rg.uniform(-.5,3.64); st=Vector((math.cos(a),.30+rg.uniform(-.1,.35),math.sin(a))).normalized(); en=Vector((rg.gauss(0,.12),-1,.30+rg.gauss(0,.10))).normalized(); e=rg.uniform(.001,.0045)
+        P=[]
+        for u in[k/13 for k in range(14)]: d=(st*(1-u)+en*u).normalized(); P.append(C+Vector((d.x*(.0775+e),d.y*(.090+e),d.z*(.104+e))))
+        T.append((P,rg.uniform(.0012,.0020)))
+    for i in range(260):
+        a=rg.uniform(0,6.28); r0=rg.uniform(.15,1.45); e=rg.uniform(0,.003); T.append(([bn+Vector(((.054+e)*math.sin(r0+.25*u)*math.cos(a+1.9*u),-(.046+e)*math.cos(r0+.25*u),(.050+e)*math.sin(r0+.25*u)*math.sin(a+1.9*u))) for u in[k/12 for k in range(13)]],.0014))
+    for s in(-1,1): T.append(([Vector((s*(.045+.012*math.sin(3*u)),-.052-.01*u,.030-.055*u)) for u in[k/10 for k in range(11)]],.0009))
+    o=strands(T,hr,h); par(rod(bn+Vector((-.075,-.018,.030)),bn+Vector((.075,-.020,-.022)),.0022,iron),h)
+    # arms: right one raised to the hanger, left hand pressed to her chest
+    W=Vector(H)-Vector((X,Y,0)); S1=Vector((.138,0,1.325)); w=W+Vector((-.070,-.045,-.035)); m=(S1+w)/2+Vector((.0,-.03,-.075)); sleeve(S1,m,w-(w-m).normalized()*.02,(.058,.040),c,p); par(ball((.136,0,1.318),.054,c,(1.05,1.05,1)),p)
+    d=(w-m).normalized(); tube([w-d*.045,w-d*.015],(.046,.046),c,p,n=24,sub=3); d2=(W-w).normalized()
+    tube([w-d*.03,w+d2*.012,w+d2*.045],(.020,.021,.024),sk,p,n=14)
+    sd=d2.cross(Vector((0,0,1))).normalized()
+    for i in range(4): q=w+d2*.050+Vector((0,0,.020-.015*i))-sd*.004; tube([q,q+d2*.030-sd*.010,q+d2*.046+sd*.006,q+d2*.030+sd*.018],(.0085,.0080,.0072,.0055),sk,p,n=10,sub=4)
+    tube([w+d2*.022+Vector((0,0,.018)),w+d2*.050+Vector((0,0,.036)),w+d2*.078+Vector((0,0,.030))],(.010,.009,.006),sk,p,n=10,sub=4)
+    a,e,w=Vector((-.138,0,1.325)),Vector((-.232,.02,1.085)),Vector((-.10,.17,1.14)); sleeve(a,e,w,(.058,.040),c,p,2); par(ball((-.136,0,1.318),.054,c,(1.05,1.05,1)),p)
+    # seamed stockings, low heels
+    for s in(-1,1):
+        x=s*.062; L=[(x,0,.62),(x,-.004,.44),(x,-.014,.31),(x,.0,.17),(x,.004,.085)]; tube(L,(.058,.047,.046,.030,.0245),lg,p); tube([(x,-.052,.44),(x,-.0605,.31),(x,-.031,.17),(x,-.021,.09)],[.0013]*4,so,p,n=6)
+        tube([(x,-.030,.066),(x,.02,.060),(x,.095,.028),(x,.150,.020),(x,.170,.019)],(.026,.030,.032,.026,.012),so,p,n=18); par(rod((x,-.032,.0),(x,-.030,.060),.011,so,.022),p); par(box((x,.10,.005),(.055,.14,.008),so,.003),p)
+    p.location=(X,Y,0); p.rotation_euler=(0,0,.0)
 if N=='cloud':
     world((.012,.018,.03),1); box((0,60,-.5),(400,200,1),mat('soil',(.012,.014,.012),1),0)
     smoke=mat('smoke',(.20,.17,.16),1); t=bpy.data.textures.new('c','CLOUDS'); t.noise_scale=2.2; t.noise_depth=4
@@ -74,12 +128,12 @@ if N=='shelves':
     man=blob([((0,8.8,1.16),(.2,.13,.36)),((0,8.8,1.42),(.27,.13,.1)),((-.27,8.8,1.18),(.08,.09,.3)),((.27,8.8,1.18),(.08,.09,.3)),((0,8.8,.7),(.23,.14,.4)),((-.1,8.8,.3),(.09,.09,.38)),((.1,8.8,.3),(.09,.09,.38)),((0,8.8,1.56),(.07,.07,.1))],coat,.035); ball((0,8.8,1.74),.12,black,(.95,.95,1.2)); rod((0,8.8,1.80),(0,8.8,1.815),.21,black); rod((0,8.8,1.81),(0,8.8,1.93),.135,black,.12)
     shoot('5_shelves',(0,-2.3,1.5),(0,8,1.72),30,5,2.4)
 if N=='dress':
-    world((.02,.025,.035),.2); box((0,0,-.05),(9,9,.1),floor,0); box((0,2.06,2.5),(9,.1,5),wall,0); tiles(2,-3,3,1.4); box((0,1.97,1.42),(6,.05,.05),iron)
+    world((.02,.025,.035),.2); box((0,0,-.06),(9,9,.1),mat('gr',(.03,.03,.03),.8),0); hospital();  box((0,2.06,2.5),(9,.1,5),wall,0); tiles(2,-3,3,1.4); box((0,1.97,1.42),(6,.05,.05),iron)
     dr=mat('door',(.20,.21,.20),.45,noise=4); box((.1,1.95,1.12),(1.16,.10,2.3),iron,.01); box((.1,1.9,1.1),(1.0,.08,2.18),dr,.01); box((.1,1.855,1.55),(.62,.012,.85),mat('pane',(.55,.004,.006),.5,e=.55),0)
     for x in(-.21,.1,.41): box((x,1.845,1.55),(.02,.02,.85),dr,0)
     box((.1,1.845,1.55),(.62,.02,.02),dr,0); box((.1,1.86,.012),(.98,.05,.02),mat('leak',(1,.02,.02),.5,e=5),0); ball((.50,1.80,1.02),.035,iron)
     # small white dress on a hanger, lofted rings
-    import bmesh; bm=bmesh.new(); cx,cy=.42,.35; prev=None; n=64
+    import bmesh; bm=bmesh.new(); cx,cy=.36,.30; prev=None; n=64
     for z,rx,ry,p in((1.42,.055,.035,0),(1.40,.085,.04,0),(1.36,.095,.045,0),(1.26,.095,.05,.0),(1.22,.10,.055,.003),(1.12,.14,.075,.010),(1.0,.18,.10,.016),(.88,.215,.12,.022)):
         ring=[bm.verts.new((cx+(rx+p*math.cos(11*a))*math.cos(a),cy+(ry+p*math.cos(11*a))*math.sin(a),z)) for a in[i/n*6.2832 for i in range(n)]]
         if prev: [bm.faces.new((prev[i],prev[(i+1)%n],ring[(i+1)%n],ring[i])) for i in range(n)]
@@ -88,12 +142,11 @@ if N=='dress':
     for s in(-1,1): rod((cx+s*.075,cy,1.375),(cx+s*.15,cy,1.27),.036,wh,.045)
     bpy.ops.mesh.primitive_torus_add(location=(cx,cy,1.235),major_radius=.099,minor_radius=.008); q=bpy.context.object; q.scale=(1,.56,1); fin(q,mat('rib',(.5,.5,.47),.6))
     rod((cx-.1,cy,1.40),(cx,cy,1.46),.007,iron); rod((cx+.1,cy,1.40),(cx,cy,1.46),.007,iron); rod((cx,cy,1.46),(cx,cy,1.53),.006,iron)
-    # mother from behind, arm raised to hold the hanger
-    X,Y=-.42,.0; blob([((X,Y,1.10),(.19,.13,.32)),((X,Y,1.33),(.235,.12,.09)),((X-.24,Y,1.10),(.075,.085,.28)),((X+.30,Y+.10,1.33),(.17,.07,.07),(0,-.25,0)),((X+.58,Y+.25,1.47),(.18,.05,.05),(0,-.30,.4)),((X,Y,.78),(.25,.17,.34)),((X,Y,.45),(.28,.19,.30)),((X,Y,1.47),(.065,.065,.1))],mat('mcoat',(.045,.05,.06),.9),.03)
-    ha=mat('hair',(.035,.022,.016),.55); ball((X,Y,1.655),.118,ha,(.95,1,1.2)); ball((X,Y-.10,1.60),.062,ha,(1.15,.8,.9)); ball((X+.80,Y+.34,1.525),.034,mat('sk',(.42,.30,.24),.6),(1.2,.8,1))
-    for s in(-.08,.08): rod((X+s,Y,.3),(X+s,Y,.03),.045,mat('leg',(.22,.17,.15),.6),.033); ball((X+s,Y+.03,.03),.05,black,(.8,1.6,.6))
-    spot((1.6,-2.3,3.3),(cx,cy,1.15),330,24,(.95,.97,1),.8,.08); spot((-2.6,-2.4,3),(-.2,1.6,1.2),260,60,(.6,.72,.95),1,.3); point((.1,1.55,1.5),14,(1,.02,.02),.25); point((.1,1.6,.08),5,(1,.02,.02),.1)
-    shoot('6_dress',(-.05,-3.1,1.28),(-.02,.6,1.08),40,3.4,2.4)
+    mother(-.27,-.02,(cx,cy,1.515))
+    spot((1.6,-2.3,3.3),(cx,cy,1.15),330,24,(.95,.97,1),.8,.08); spot((-2.6,-2.4,3),(-.2,1.6,1.2),260,60,(.6,.72,.95),1,.3); spot((-1.9,.9,2.5),(-.27,0,1.1),120,46,(.68,.8,1),.8,.15); spot((.9,1.5,2.7),(-.27,0,1.3),45,40,(1,.80,.70),.8,.15); point((.1,1.55,1.5),14,(1,.02,.02),.25); point((.1,1.6,.08),5,(1,.02,.02),.1)
+    spot((.5,-1.9,2.7),(-.27,-.05,1.60),26,16,(1,.88,.76),.8,.06)
+    for o in S.objects: o.visible_camera=o.visible_camera and o.type!='LIGHT'
+    shoot('6_dress',(.05,-3.1,1.22),(.02,.6,.93),40,3.35,2.8)
 if N=='file':
     world((.02,.025,.035),.15); box((0,0,-.05),(5,5,.1),mat('desk',(.07,.042,.028),.3,noise=3),0)
     fo=mat('folder',(.42,.31,.18),.85,noise=5); R=(0,0,.09)
