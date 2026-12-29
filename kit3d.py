@@ -216,7 +216,7 @@ def seg(t, a, b): return ease((t - a) / (b - a))
 def film(shot, dyn, tick, expo=0., live=None, blur=.45, look='AgX - Medium High Contrast'):
     """tick(t) poses `dyn` objects at t seconds after the cut; live(t) changes anything else. FR=a-b global frames, else TS=list of seconds for stills"""
     import json
-    S = json.load(open(os.path.join(HERE, 'shots.json')))[shot]; f0 = S['f'][0]; out = os.path.join(HERE, 'raw'); os.makedirs(out, exist_ok=True)
+    S = json.load(open(os.path.join(HERE, 'shots.json')))[shot]; f0 = S['f'][0]; K = S.get('k', 1.) / FPS; out = os.path.join(HERE, 'raw'); os.makedirs(out, exist_ok=True)
     if os.environ.get('FR'): a, b = map(int, os.environ['FR'].split('-')); F = list(range(max(a, f0), min(b, S['f'][1] - 1) + 1))
     else: L = S['f'][1] - f0; F = [f0 + int(L * q) for q in map(float, os.environ.get('TS', '.15,.85').split(','))]
     pct, spp = int(os.environ.get('PCT', 50)), int(os.environ.get('SPP', 20)); r = sc.render; r.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
@@ -229,13 +229,13 @@ def film(shot, dyn, tick, expo=0., live=None, blur=.45, look='AgX - Medium High 
             for s in o.material_slots: s.material = s.material.copy(); av = s.material.node_tree.nodes.new('ShaderNodeOutputAOV'); av.aov_name = f'h{q}'; av.inputs['Value'].default_value = 1.
     bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'; need = sorted({g + d for g in F for d in (-1, 0, 1)}); prev = {}
     for g in need:
-        tick((g - f0) / FPS)
+        tick((g - f0) * K)
         for o in dyn:
             e = o.matrix_basis.to_euler('XYZ', prev[o.name]) if o.name in prev else o.rotation_euler.copy(); o.rotation_euler = e; prev[o.name] = e.copy()
             for k in ('location', 'rotation_euler', 'scale'): o.keyframe_insert(k, frame=g)
     import OpenImageIO as oiio; st = r.image_settings; tot = 0
     for g in F:
-        t0 = time.time(); sc.frame_set(g); live and live((g - f0) / FPS); bpy.ops.render.render(); im = bpy.data.images['Render Result']; p = os.path.join(out, f'{S.get("pre", "")}{g:05d}')
+        t0 = time.time(); sc.frame_set(g); live and live((g - f0) * K); bpy.ops.render.render(); im = bpy.data.images['Render Result']; p = os.path.join(out, f'{S.get("pre", "")}{g:05d}')
         st.media_type = 'IMAGE'; st.file_format = 'JPEG'; st.quality = 96; st.color_mode = 'RGB'; im.save_render(p + '.jpg', scene=sc)
         if keys:
             st.media_type = 'MULTI_LAYER_IMAGE'; st.file_format = 'OPEN_EXR_MULTILAYER'; im.save_render(p + '.exr', scene=sc); ex = oiio.ImageInput.open(p + '.exr'); k = 0; m = None
