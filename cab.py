@@ -90,7 +90,8 @@ shoe_(fr + V((0, .02, .015)), rad(48) if PD else rad(40), 0, FT); shoe_(fl, 0, .
 T_ = lambda a, b_: V(wp(a)) - V(wp(b_))
 PW = bpy.data.objects.new('PW', None); COL.objects.link(PW); HR = bpy.data.objects.new('HR', None); COL.objects.link(HR); HL = bpy.data.objects.new('HL', None); COL.objects.link(HL); HR.parent = HL.parent = PW; AN = lambda: bpy.data.objects.new('AN', None)
 if not HBH: grip(wp((R * .985, .055, 0)), T_((R, .1, 0), (R, 0, 0)), T_((.55, 0, .8), (0, 0, 0)), (1.0, -.02, .70), skin, sleeve, redc, .0150, True, par=HR, seed=2)
-if GEARH: ax_ = kn - V((.208, .345, .59)); grip(kn - ax_.normalized() * .078, ax_, (-.30, -.70, .65), (-.06, .02, .60), skin, sleeve, redc, .0105, False, par=GLe, seed=5)
+HG = bpy.data.objects.new('HG', None); COL.objects.link(HG); HG.parent = GLe
+if GEARH: ax_ = kn - V((.208, .345, .59)); GPOS = kn - ax_.normalized() * .078; grip(kn - ax_.normalized() * .078, ax_, (-.30, -.70, .65), (-.06, .02, .60), skin, sleeve, redc, .0105, False, par=HG, seed=5)
 elif KEYH or HORN: pass
 else: grip(wp((-R * .985, .055, 0)), T_((-R, .1, 0), (-R, 0, 0)), T_((-.8, 0, .45), (0, 0, 0)), (-.12, .12, .55), skin, sleeve, redc, .0150, False, par=HL, seed=5)
 # ignition lock and key on the steel panel
@@ -152,7 +153,7 @@ def tick(t):
     if PEDAL: q = rad(13) * k; about(BP, PV, RX(q)); w = V((.575, .925, .085)); d = (Matrix.Translation(PV) @ RX(q) @ Matrix.Translation(-PV)) @ w - w; FT.matrix_basis = Matrix.Translation(d) @ TR(*w) @ RX(q * .8) @ TR(*-w)
     if SHOT == 'a3': e = 1 - ease(t / .38); HR.location = (.16 * e, -.22 * e, -.05 * e); HL.location = (-.16 * e, -.22 * e, -.05 * e)
     gx = gy = 0.
-    if SHOT == 'd1': gy = -9 + 18 * seg(t, .62, .84) - 18 * seg(t, 1.42, 1.64); gx = 3 * math.sin(pi * seg(t, .62, .84)) + 5 * seg(t, 1.42, 1.64)
+    if SHOT == 'd1': gy = -3 + 12 * seg(t, .62, .86) - 11 * seg(t, 1.42, 1.68); gx = 3 * math.sin(pi * seg(t, .62, .86)) + 1.5 * seg(t, 1.42, 1.68); u = 1 - seg(t, .06, .54); HG.location = (V(wp((-R * .985, .055, 0))) - GPOS) * u + V((-.03, -.07, .03)) * math.sin(pi * u)
     if SHOT == 'e2': h = max(0, t - .25); gy = 7 * seg(t, .15, .4) + 1.3 * math.sin(t * 95) * (t > .4) * (1 if (t % .8) < .55 else .2) - 3.5 * abs(math.sin(t * 4.2)) * (t > .4)
     if SHOT == 'f1': gy = 9 * (1 - seg(t, .15, .55)); gx = 5 * math.sin(t * 16) * seg(t, .55, .7)
     if GEARH: about(GLe, GP_, RX(rad(gy + .4 * wob(t, 2) * mv)) @ RY(rad(gx)))
@@ -161,4 +162,4 @@ def tick(t):
     if HBH:
         q = {'g1': 27 * ease((t - 1.35) / 1.95), 'l1': 27 * ease((t - 1.0) / .7)}[SHOT]; about(HBe, HB, RX(rad(q))); BT.location = tuple(hx * -.012 * (seg(t, .25, .5) if SHOT == 'g1' else 1)); TH.location = tuple(hx * .034 * (1 - (seg(t, .25, .5) if SHOT == 'g1' else 1)))
 def live(t): HZb.inputs['Emission Strength'].default_value = 5. if HORN and t > .62 and (t * 2.6) % 1 < .55 else .15 if HORN else 0.
-film(SHOT, [W0, S_, PW, c_, CH, ND['v'], ND['r'], BP, FT, HR, HL, GLe, KH, KT, KC, HH, HBe, BT] + ([TH] if HBH else []), tick, float(os.environ.get('EXPO', ex)), live)
+film(SHOT, [W0, S_, PW, c_, CH, ND['v'], ND['r'], BP, FT, HR, HL, GLe, HG, KH, KT, KC, HH, HBe, BT] + ([TH] if HBH else []), tick, float(os.environ.get('EXPO', ex)), live)

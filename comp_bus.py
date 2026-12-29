@@ -13,7 +13,14 @@ def one(n):
         c0 = next(c[0] for c in E['caps'] if c[2].startswith('ya khula')); e = ease((t - c0 + .14) / .28); im = L('L').resize((W, H), Image.LANCZOS)
         if e > 0: o = int(430 * e); im = im.crop((0, o, W, o + H)); im.paste(L('R').resize((W, H // 2), Image.LANCZOS), (0, H - int(H / 2 * e))); ImageDraw.Draw(im).rectangle((0, H - int(H / 2 * e) - 7, W, H - int(H / 2 * e) + 7), fill='#fff')
     else: im = L('').resize((W, H), Image.LANCZOS)
-    im = cam_look(im, n); mp = f'{src}/{n:05d}.png'
+    a0 = E['shots']['d1'][0]
+    if a0 - 5 <= n < a0 + 5:  # soft change from the brake cut-away to the driver's hands
+        P = lambda i: Image.open(f'{src}/{i:05d}.jpg').convert('RGB').resize((W, H), Image.LANCZOS); im = Image.blend(P(min(n, a0 - 1)), P(max(n, a0)), ease((n - a0 + 5.5) / 10))
+    im = cam_look(im, n)
+    al_ = next((c for c in E['caps'] if c[2] == 'bus ke brake fail'), None); red = al_ and al_[0] - .03 <= t <= al_[1] + .04
+    if red:  # alarm: soft red pulse at the edges
+        g = (.45 + .55 * (.5 - .5 * np.cos((t - al_[0]) * 2 * np.pi * 2.4))) * ease((t - al_[0] + .05) / .15) * ease((al_[1] + .06 - t) / .12); im.paste((255, 20, 12), mask=Image.fromarray((np.clip((R2[..., 0] - .32) / .68, 0, 1) ** 1.3 * 140 * g).astype('u1')))
+    mp = f'{src}/{n:05d}.png'
     if os.path.exists(mp):
         M = Image.open(mp).split()
         for h in E['hi']:
@@ -25,7 +32,7 @@ def one(n):
     if c and t < c[-1][1] + .30:
         s = c[-1][2]; k = .86 + .14 * ease((t - c[-1][0] + .03) / .11); z = 74; f = ImageFont.truetype(FP, z)
         while f.getlength(s) > 940: z -= 2; f = ImageFont.truetype(FP, z)
-        ImageDraw.Draw(im).text((540, 1475), s, font=ImageFont.truetype(FP, int(z * k)), fill='#fff', stroke_width=9, stroke_fill='#111', anchor='ms')
+        ImageDraw.Draw(im).text((540, 1475), s, font=ImageFont.truetype(FP, int(z * k)), fill='#ff2a1c' if red else '#fff', stroke_width=9, stroke_fill='#111', anchor='ms')
     im.save(f'{out}/{n:05d}.jpg', quality=94, subsampling=0)
 if __name__ == '__main__':
     F = [n for n in range(E['total']) if os.path.exists(f'{src}/{n:05d}.jpg') or (os.path.exists(f'{src}/L{n:05d}.jpg') and os.path.exists(f'{src}/R{n:05d}.jpg'))]
