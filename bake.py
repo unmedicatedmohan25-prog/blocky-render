@@ -1,0 +1,4 @@
+# once: freezes the badly opened parachute into canopy.npz so every render job uses exactly the same cloth
+import sys, os; HERE_ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE_); src = open(os.path.join(HERE_, 'para.py'), encoding='utf8').read(); from kit3d import *
+exec(src[src.index('def canopy():'):src.index('def nylon()')]); me, pins = canopy(); co = np.zeros(len(me.vertices) * 3, 'f4'); me.vertices.foreach_get('co', co); uv = np.zeros(len(me.loops) * 2, 'f4'); me.uv_layers[0].data.foreach_get('uv', uv)
+np.savez_compressed(os.path.join(HERE_, 'canopy.npz'), co=co.reshape(-1, 3), f=np.array([tuple(p.vertices) for p in me.polygons], 'i4'), uv=uv, pk=np.array(list(pins), 'i4'), pv=np.array([tuple(v) for v in pins.values()], 'f4')); print('BAKED', flush=True); os._exit(0)

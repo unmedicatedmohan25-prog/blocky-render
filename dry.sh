@@ -1,0 +1,1 @@
+B="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"; for q in "$@"; do DRY=1 timeout 100 "$B" -b --factory-startup --python-exit-code 1 -P fall.py -- $q 2>&1 | grep -E "DRYOK|Error|line [0-9]+" | tail -4 | sed "s/^/$q: /"; done

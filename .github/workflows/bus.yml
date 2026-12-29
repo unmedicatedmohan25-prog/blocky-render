@@ -1,0 +1,48 @@
+name: explainer-para
+on: { push: { branches: [explainers/para3d] } }
+permissions: { contents: read, actions: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { jobs: "${{ steps.j.outputs.jobs }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: j
+        run: echo "jobs=$(jq -c .jobs jobs.json)" >> $GITHUB_OUTPUT
+  frames:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: { fail-fast: false, max-parallel: 17, matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: b
+        with: { path: ~/blender, key: blender-5.2.3 }
+      - if: steps.b.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && curl -sSfL --retry 8 --retry-all-errors https://download.blender.org/release/Blender5.2/blender-5.2.3-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -q && sudo apt-get install -yq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6
+      - name: render
+        env: { FR: "${{ matrix.job.fr }}", TS: "${{ matrix.job.ts }}" }
+        run: |
+          export BLENDER=~/blender/blender THREADS=$(nproc) PCT=$(jq .pct jobs.json) SPP=$(jq .spp jobs.json); [ -n "$FR" ] || unset FR; [ -n "$TS" ] || unset TS
+          ( for q in ${{ matrix.job.s }}; do bash run.sh $q || exit 1; done ) > log.txt 2>&1 || { grep -v '^Fra' log.txt | tail -40; exit 1; }
+          grep FRAME log.txt | awk '{s+=$3;n++} END {print "RESULT ${{ matrix.job.s }} " n" frames avg "s/n" s"}'; ls raw | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "f${{ matrix.job.n }}", path: raw, retention-days: 5 }
+  film:
+    needs: [plan, frames]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg; pip install -q pillow numpy; mkdir -p raw; R=${{ github.repository }}
+          for B in $(jq -r '.base[]?' jobs.json) ${{ github.run_id }}; do rm -rf dl; gh run download $B -R $R -D dl -p 'f[0-9]*' && find dl -type f -exec mv -f {} raw/ \; ; done
+          if [ "$(jq .full jobs.json)" = true ]; then python3 comp.py raw c; ls c | wc -l; [ $(ls c | wc -l) = $(jq .total edit.json) ]
+          ffmpeg -v error -framerate 24 -i c/%05d.jpg -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 16 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart silent.mp4
+          else python3 comp.py raw c sheet; fi; ls -la
+      - uses: actions/upload-artifact@v4
+        with: { name: film, path: "silent.mp4\nsheet_*.jpg", retention-days: 7 }
