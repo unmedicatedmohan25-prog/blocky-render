@@ -1,10 +1,10 @@
 {
- "source": "line spans + pauses",
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
  "total": 45.449,
  "lines": [
   {
    "text": "Is mohalle mein",
-   "start": 0,
+   "start": 0.0,
    "end": 0.772
   },
   {
