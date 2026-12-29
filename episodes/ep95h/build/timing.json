@@ -1,0 +1,286 @@
+{
+ "source": "line spans + pauses",
+ "total": 45.449,
+ "lines": [
+  {
+   "text": "Is mohalle mein",
+   "start": 0,
+   "end": 0.772
+  },
+  {
+   "text": "*Sharma uncle* ki",
+   "start": 0.772,
+   "end": 1.493
+  },
+  {
+   "text": "nayi *kaali Thar*",
+   "start": 1.493,
+   "end": 2.111
+  },
+  {
+   "text": "sabki *jaan* hai.",
+   "start": 2.111,
+   "end": 2.829
+  },
+  {
+   "text": "Ek din gali mein",
+   "start": 2.829,
+   "end": 3.551
+  },
+  {
+   "text": "*jaam* laga tha.",
+   "start": 3.551,
+   "end": 4.2
+  },
+  {
+   "text": "Peeche se sab",
+   "start": 4.2,
+   "end": 4.735
+  },
+  {
+   "text": "*horn pe horn* baja rahe the.",
+   "start": 4.735,
+   "end": 6.099
+  },
+  {
+   "text": "Aur *Ramu kaka*",
+   "start": 6.099,
+   "end": 6.709
+  },
+  {
+   "text": "*ghabrahat* mein",
+   "start": 6.709,
+   "end": 7.224
+  },
+  {
+   "text": "apna thela",
+   "start": 7.224,
+   "end": 7.693
+  },
+  {
+   "text": "nikaal rahe the.",
+   "start": 7.693,
+   "end": 8.403
+  },
+  {
+   "text": "Thele ka kona…",
+   "start": 8.403,
+   "end": 9.36
+  },
+  {
+   "text": "seedha *Thar pe.*",
+   "start": 9.36,
+   "end": 10.17
+  },
+  {
+   "text": "Lambi si *kharonch.*",
+   "start": 10.17,
+   "end": 11.522
+  },
+  {
+   "text": "Poori gali *chup.*",
+   "start": 11.522,
+   "end": 12.26
+  },
+  {
+   "text": "Kyunki Sharma uncle ka",
+   "start": 12.26,
+   "end": 13.155
+  },
+  {
+   "text": "*gussa* sab jaante hain.",
+   "start": 13.155,
+   "end": 14.069
+  },
+  {
+   "text": "Sharma uncle aaye.",
+   "start": 14.069,
+   "end": 14.82
+  },
+  {
+   "text": "Kharonch dekhi.",
+   "start": 14.82,
+   "end": 15.49
+  },
+  {
+   "text": "Aur *phat pade.*",
+   "start": 15.49,
+   "end": 16.169
+  },
+  {
+   "text": "Par kaka tab tak",
+   "start": 16.169,
+   "end": 16.959
+  },
+  {
+   "text": "*gaayab* the.",
+   "start": 16.959,
+   "end": 17.6
+  },
+  {
+   "text": "Sabne socha,",
+   "start": 17.6,
+   "end": 18.31
+  },
+  {
+   "text": "buddha *bhaag gaya.*",
+   "start": 18.31,
+   "end": 19.234
+  },
+  {
+   "text": "Aadhe ghante baad",
+   "start": 19.234,
+   "end": 19.893
+  },
+  {
+   "text": "kaka *laute.*",
+   "start": 19.893,
+   "end": 20.52
+  },
+  {
+   "text": "Haath mein ek",
+   "start": 20.52,
+   "end": 21.077
+  },
+  {
+   "text": "purani *potli.*",
+   "start": 21.077,
+   "end": 21.835
+  },
+  {
+   "text": "Bank se apni",
+   "start": 21.835,
+   "end": 22.48
+  },
+  {
+   "text": "saari *jama poonji*",
+   "start": 22.48,
+   "end": 23.225
+  },
+  {
+   "text": "nikaal laaye the.",
+   "start": 23.225,
+   "end": 23.98
+  },
+  {
+   "text": "*Beti ki shaadi* ke paise.",
+   "start": 23.98,
+   "end": 25.131
+  },
+  {
+   "text": "Kaanpte haathon se bole…",
+   "start": 25.131,
+   "end": 26.42
+  },
+  {
+   "text": "sahab, *galti ho gayi.*",
+   "start": 26.42,
+   "end": 27.57
+  },
+  {
+   "text": "Ye *rakh lo.*",
+   "start": 27.57,
+   "end": 28.476
+  },
+  {
+   "text": "Sharma uncle ne",
+   "start": 28.476,
+   "end": 29.156
+  },
+  {
+   "text": "potli dekhi.",
+   "start": 29.156,
+   "end": 29.82
+  },
+  {
+   "text": "Phir *kaka* ko dekha.",
+   "start": 29.82,
+   "end": 30.682
+  },
+  {
+   "text": "Paise *nahi* liye.",
+   "start": 30.682,
+   "end": 31.43
+  },
+  {
+   "text": "Jeb se gaadi ki",
+   "start": 31.43,
+   "end": 32.295
+  },
+  {
+   "text": "*chaabi* nikaali.",
+   "start": 32.295,
+   "end": 33.043
+  },
+  {
+   "text": "Aur kaka ke thele pe…",
+   "start": 33.043,
+   "end": 34.09
+  },
+  {
+   "text": "ek *chhoti si kharonch*",
+   "start": 34.09,
+   "end": 34.969
+  },
+  {
+   "text": "maar di.",
+   "start": 34.969,
+   "end": 35.431
+  },
+  {
+   "text": "Bole, lo kaka.",
+   "start": 35.431,
+   "end": 37.04
+  },
+  {
+   "text": "Ab *hisaab barabar.*",
+   "start": 37.04,
+   "end": 38.234
+  },
+  {
+   "text": "*Bhaagne waale*",
+   "start": 38.234,
+   "end": 38.808
+  },
+  {
+   "text": "bahut dekhe.",
+   "start": 38.808,
+   "end": 39.44
+  },
+  {
+   "text": "Par galti karke",
+   "start": 39.44,
+   "end": 40.198
+  },
+  {
+   "text": "*wapas aane waala*",
+   "start": 40.198,
+   "end": 41.015
+  },
+  {
+   "text": "pehli baar dekha.",
+   "start": 41.015,
+   "end": 41.931
+  },
+  {
+   "text": "Us din pata chala…",
+   "start": 41.931,
+   "end": 42.85
+  },
+  {
+   "text": "Sharma uncle ka dil",
+   "start": 42.85,
+   "end": 43.859
+  },
+  {
+   "text": "unki *Thar* se bhi",
+   "start": 43.859,
+   "end": 44.7
+  },
+  {
+   "text": "*bada* hai.",
+   "start": 44.7,
+   "end": 45.149
+  }
+ ]
+}
