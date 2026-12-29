@@ -3,6 +3,7 @@ import sys, os, json; HERE_ = os.path.dirname(os.path.abspath(__file__)); sys.pa
 SHOT = sys.argv[sys.argv.index('--') + 1]; SRC = open(os.path.join(HERE_, 'para.py'), encoding='utf8').read()
 GROUND = SHOT in ('q16', 'q17', 'q18', 'q19'); ALT0 = dict(q13=300, q14=300, q15=340, q01=2400, q21=2400, q10=1500).get(SHOT, 1150)
 head_ = SRC.split("if SHOT == 'up':")[0].replace("SHOT = sys.argv[sys.argv.index('--') + 1]; ", '').replace('ALT = 1150.', 'ALT = 0.').replace("rad(12) if SHOT != 'up' else rad(1)", "rad(1) if SHOT in ('q02', 'q04', 'q09', 'q12') else rad(-150) if SHOT in ('q06', 'q07', 'q11', 'q14') else rad(215) if SHOT in ('q01', 'q05', 'q21', 'q18', 'q19', 'q16') else rad(12)").replace('rad(57)', "rad(40 if SHOT in ('q06', 'q07', 'q11', 'q14', 'q16', 'q18', 'q19') else 57)")
+head_ = head_.replace('-1 / 15000.', '-1 / 42000.' if SHOT in ('q01', 'q21', 'q05', 'q10') else '-1 / 19000.')
 exec(head_); GR = [o for o in bpy.data.objects if o.name.startswith('quad')][0]; GR.location.z = -ALT0; ex = -.75; dyn = [RIG, GR]; live = None; LV = []
 E_ = json.load(open(os.path.join(HERE, 'edit.json'))); T0 = E_['shots'][SHOT][0] / FPS; LEN = (E_['shots'][SHOT][1] - E_['shots'][SHOT][0]) / FPS
 def cue(s): return next(c[0] for c in E_['caps'] if c[2].startswith(s) and c[0] > T0 - .1) - T0
@@ -73,17 +74,17 @@ def fp_legs(par, bend=0.):  # your own legs hanging below
 def spin_rig(): P2 = empty(None, name='SPIN'); RIG.parent = P2; return P2
 # ------------------------------------------------ chest close-up: harness, two handles, hands that hold them
 def chest():
-    C = empty(None, name='CHEST'); dyn.append(C); box((.50, .30, .74), (0, -.15, -.06), suit, bev=.06, seg=5, par=C, sub=22); wrinkle(bpy.data.objects[-1], .014, .07, 4, lv=1, seed=3) if False else None; box((.42, .20, .62), (0, -.40, .02), blackc, bev=.07, par=C)
+    C = empty(None, name='CHEST'); dyn.append(C); CB_ = box((.50, .30, .74), (0, -.15, -.06), suit, bev=.06, seg=5, par=C, sub=22); wrinkle(CB_, .010, .10, 4, lv=1, seed=3); HP_ = box((.46, .28, .60), (0, -.14, -.70), suit, bev=.06, seg=5, par=C, sub=20); wrinkle(HP_, .014, .09, 4, lv=1, seed=8); SL = [box((.17, .20, .46), (x * .335, -.10, .02), suit, (0, x * rad(-14), 0), .05, 5, C, sub=16) for x in (-1, 1)]; [wrinkle(o_, .018, .08, 4, lv=1, seed=5 + i_) for i_, o_ in enumerate(SL)]; box((.42, .20, .62), (0, -.40, .02), blackc, bev=.07, par=C)
     for x in (-1, 1):
         pts = [(x * .150, .000, .40), (x * .148, .016, .22), (x * .140, .020, .0), (x * .135, .018, -.24), (x * .15, .006, -.46)]; web(pts, .046, .006, strap, (1, 0, 0), C); fuzz(pts, .046, 50, blackc, par=C); box((.064, .012, .030), (x * .1385, .030, -.085), steel, bev=.003, par=C); torus(.024, .0035, (x * .146, .028, .235), steel, (pi / 2, 0, 0), C); torus(.015, .0028, (x * .146, .036, .262), steel, (rad(78), 0, 0), C); web([(x * .146, .018, .27), (x * .146, .020, .36), (x * .146, .0, .46)], .032, .005, strapG, (1, 0, 0), C)
         P_ = [(x * .098 + .0055 * math.cos(k_ * .9), .030 + .0055 * math.sin(k_ * .9), .02 + .40 * k_ / 300) for k_ in range(300)]; tube(P_, .0014, steel, C, res=3)
     web([(-.13, .030, .09), (0, .036, .086), (.13, .030, .09)], .040, .005, strapG, (0, 0, 1), C); box((.055, .016, .052), (.02, .042, .087), steel, bev=.004, par=C)
     R_ = empty(C); L_ = empty(C)  # handles, origin at the chest
     pil = box((.046, .044, .150), (.150, .052, -.045), padc, bev=.018, seg=5, par=R_, hi=1, sub=6); quad(.040, .040, (.150, .0755, -.045), decal('pull', 'p_handle.png', .6, .1), (pi / 2, 0, pi), R_, hi=1); tube([(.140, .045, .02), (.110, .036, .03), (.098, .030, .06), (.098, .030, .40)], .0022, yelc, R_, hi=0)
-    D = [(-.146, .036, .030), (-.146, .078, .022), (-.146, .086, -.045), (-.146, .078, -.112), (-.146, .036, -.120)]; tube(D, .0065, steel, L_, hi=2, cyc=True); tube([(-.146, .036, .030), (-.112, .036, .035), (-.098, .030, .06), (-.098, .030, .40)], .0018, steel, L_)
+    D = [(-.150, .044, .036), (-.182, .058, .026), (-.192, .064, -.045), (-.182, .058, -.116), (-.150, .044, -.126), (-.140, .040, -.045)]; tube(D, .0065, steel, L_, hi=2, cyc=True); L_.children[0].rotation_euler = (0, 0, 0); tube([(-.146, .036, .030), (-.112, .036, .035), (-.098, .030, .06), (-.098, .030, .40)], .0018, steel, L_)
     return C, R_, L_
 def chest_hand(par, side):  # hand already closed on the handle; elbow out to the side
-    H = empty(par); grip((side * .150, .056 if side > 0 else .080, -.045), (0, 0, 1), (.25 * side, 1, .1), (side * .46, .16, -.30), skin, suit, blackc, .019 if side > 0 else .010, side > 0, H, .094, .014, 4 + side); return H
+    H = empty(par); grip((side * (.150 if side > 0 else .188), .056 if side > 0 else .064, -.045), (0, 0, 1), (.25 * side, 1, .1), (side * .46, .16, -.30), skin, suit, blackc, .019 if side > 0 else .010, side > 0, H, .094, .014, 4 + side); return H
 
 # ================================================ shots
 if SHOT in ('q01', 'q21'):
@@ -116,12 +117,12 @@ elif SHOT == 'q05':
     CAM = cam((0, 0, 0), (0, 1, 0), 62); dyn.append(CAM)
     def tick(t): P2.matrix_basis = RZ_(rad(20 + 150 * t)) @ TR(0, 0, 0) @ RX(rad(24)) @ RY(rad(8 * wob(t, .5))); m.pose((150, 152), (10, 12), (-20, -20), ((14 + 20 * wob(t, 1), 14), (14 + 20 * wob(t, 1.1, 2), 14)), (30 + 20 * wob(t, 1.2), 34 + 20 * wob(t, 1.1, 1)), 12, 12 * wob(t, .6)); CAM.matrix_basis = look((3.6, 4.6, 3.0), (0, 0, 1.45), 4 + 3 * wob(t, .4)); GR.location = (0, 0, -ALT0 + 30 * t)
 elif SHOT in ('q06', 'q07', 'q11', 'q14'):
-    P2 = empty(None); C, HR_, HL_ = chest(); C.parent = P2; CAM = cam((0, 0, 0), (0, 1, 0), 46, 6.3, 1.0); dyn.append(CAM); hd = ball(.001, (0, 0, .5), skin, par=C); box((.27, .26, .10), (0, -.06, .47), skin, bev=.035, par=C)
+    P2 = empty(None); C, HR_, HL_ = chest(); C.parent = P2; CAM = cam((0, 0, 0), (0, 1, 0), 46, 6.3, .88); dyn.append(CAM); ex = -.25; hd = ball(.001, (0, 0, .5), skin, par=C); box((.27, .26, .10), (0, -.06, .47), skin, bev=.035, par=C)
     if SHOT in ('q07',): hh = chest_hand(C, 1); act = HR_
     if SHOT in ('q11', 'q14'): hh = chest_hand(C, -1); act = HL_
     pullT = dict(q07=.42, q11=.50).get(SHOT, 99); app = dict(q07=-.05, q11=-.02).get(SHOT) if SHOT != 'q14' else cue('Seedha') - .10
     def tick(t):
-        P2.matrix_basis = RZ_(rad(-14 + (30 * t if SHOT == 'q06' else 14 * t) * .5)) @ RX(rad(5 + 2 * wob(t, .8))) @ RY(rad(6 * wob(t, .5))); fx = dict(q07=(.10, -.06), q11=(-.10, -.06)).get(SHOT, (0, -.03)); CAM.matrix_basis = look((fx[0] * .6, 1.02 - .05 * t, .06 + .008 * wob(t, 1.2)), (fx[0] * .75, 0, fx[1]), 3 * wob(t, .4)); GR.location = (0, 0, -ALT0 + 30 * t)
+        P2.matrix_basis = RZ_(rad(-14 + (30 * t if SHOT == 'q06' else 14 * t) * .5)) @ RX(rad(5 + 2 * wob(t, .8))) @ RY(rad(6 * wob(t, .5))); fx = dict(q07=(.13, -.06), q11=(-.16, -.06)).get(SHOT, (0, -.03)); fx = (-.13 * ease((t - app + .5) / .5), -.05) if SHOT == 'q14' else fx; CAM.matrix_basis = look((fx[0] * .6, .92 - .05 * t, .06 + .008 * wob(t, 1.2)), (fx[0] * .75, 0, fx[1]), 3 * wob(t, .4)); GR.location = (0, 0, -ALT0 + 30 * t)
         if SHOT != 'q06':
             s = 1 if act is HR_ else -1; e = ease((t - app) / .30); u = max(0, t - pullT); d = ease(u / .38); mv = V((s * .10, .20, -.20)) * d; act.location = mv; hh.location = V((s * .30, .16, -.34)) * (1 - e) + mv
 elif SHOT == 'q08':
@@ -135,18 +136,18 @@ elif SHOT == 'q08':
     yc = N('yel'); yc.bsdf(yc.mix(yc.rng(yc.noise(300, 4), .45, .75, 0, .5), (.88, .60, .015), (.35, .25, .06)), .32, Coat_Weight=.3)
     with grp('cable') as CB: tube([(-.030, -.0078, .0600), (-.010, -.0078, .0600), (.0, -.0078, .0600), (.020, -.0076, .0606), (.055, -.006, .066), (.10, -.004, .078), (.17, 0, .10), (.30, 0, .16)], .0014, yc.m, hi=1)
     pad = box((.34, .10, .9), (.0, .085, -.05), blackc, bev=.04, sub=20); wrinkle(pad, .016, .05, 4, lv=1, seed=6); sd2 = box((.10, .05, .4), (-.105, .03, -.08), suit, bev=.02, sub=16); wrinkle(sd2, .014, .045, 4, lv=1, seed=2)
-    CAM = cam((0, 0, 0), (0, 1, 0), 50, 5.6, .15); dyn += [CAM, RS, MD, SM, LP, CB]; ex = -.8; light('AREA', (-.3, -.4, .2), (0, 0, 0), .8, .3, (.8, .9, 1)); d_ = V((-.55, -.62, .62)).normalized(); sun.rotation_euler = d_.to_track_quat('Z', 'Y').to_euler(); r1 = min(.50, LEN * .5)
+    CAM = cam((0, 0, 0), (0, 1, 0), 50, 5.6, .15); dyn += [CAM, RS, MD, SM, LP, CB]; ex = -.25; light('AREA', (-.3, -.4, .2), (0, 0, 0), 1.6, .3, (.8, .9, 1)); d_ = V((-.55, -.62, .62)).normalized(); sun.rotation_euler = d_.to_track_quat('Z', 'Y').to_euler(); r1 = min(.50, LEN * .5)
     def tick(t):
         CB.location = V((.075, 0, .022)) * ease((t - .06) / (r1 - .06)) + V((.10, 0, .04)) * max(0, t - r1); f = max(0, t - r1); about(LP, (0, .010, .0585), RX(rad(-75) * ease(f / .05))); about(SM, (0, .008, .033), RX(rad(135) * ease((f - .03) / .07))); about(MD, (0, .008, .010), RX(rad(140) * ease((f - .09) / .08))); g = max(0, f - .15); RS.matrix_basis = TR(.10 * g, -.05 * g, 1.0 * g + 4 * g * g) @ RY(rad(20) * min(1, g * 4))
         CAM.matrix_basis = look((.045 - .01 * t, -.155, .055), (.004, 0, .012 + .003 * wob(t, 1.5)), 4)
 elif SHOT == 'q10':
-    P2 = spin_rig(); [hand_open(RIG, (s * .34, .52, -.02), (s * .35, .9, .25), (0, -.5, 1), s, (s * .52, .12, -.30)) for s in (-1, 1)]; CAM = cam((0, -.02, .05), (0, .75, -.42), 118, fish=1, par=RIG); ex = -.75
-    def tick(t): RIG.rotation_euler = (rad(-6 + 5 * wob(t, .45)), rad(9 * wob(t, .5, 1)), 0); P2.rotation_euler = (0, 0, rad(24 * t)); GR.location = (0, 0, -ALT0 + 190 * t); RIG.location = (.006 * wob(t, 5), 0, .006 * wob(t, 6, 1))
+    P2 = spin_rig(); [hand_open(RIG, (s * .205, .50, -.03), (s * .25, .9, .30), (0, -.5, 1), s, (s * .40, .14, -.30)) for s in (-1, 1)]; CAM = cam((0, -.02, .05), (0, .75, -.42), 118, fish=1, par=RIG); ex = -.75
+    def tick(t): RIG.rotation_euler = (rad(-6 + 9 * wob(t, .45)), rad(20 * wob(t, .42, 1)), 0); P2.rotation_euler = (0, 0, rad(38 * t)); GR.location = (0, 0, -ALT0 + 190 * t); RIG.location = (.006 * wob(t, 5), 0, .006 * wob(t, 6, 1))
 elif SHOT in ('q12', 'q15', 'q17'):
     P2 = spin_rig(); up = SHOT == 'q12'; rm = Ram(RIG, 3.1 if not up else 3.4, 1 if up else 0, (.20, .10, .52), .0014); TG = []
     for s in (-1, 1):
         for f in (0, 1): pts = [(s * .17, -.08 + f * .05, -.35), (s * .19, .0 + f * .05, .0), (s * .20, .07 + f * .05, .30), (s * .20, .08 + f * .05, .54)]; web(pts, .026, .0032, strap if f == 0 else strapG, (1, .2, 0), RIG); fuzz(pts, .026, 30, blackc, par=RIG); torus(.010, .0022, V(pts[-1]) + V((0, 0, .012)), steel, (pi / 2, 0, s), par=RIG, su=40, sv=10)
-        torus(.014, .003, (s * .20, .055, .43), steel, (0, 0, 0), RIG, su=30, sv=8); G_ = empty(RIG); TG.append(G_); hz_ = .30 if not SHOT == 'q17' else .22; hp = V((s * .30, .30, hz_)); a, c = hp + V((-.075, 0, .0)), hp + V((.075, 0, 0)); tp = V((s * .285, .27, hz_ + .15)); tube([tuple(a), tuple(hp + V((0, .004, -.004))), tuple(c), tuple(hp.lerp(tp, .55) + V((.045, 0, 0))), tuple(tp), tuple(hp.lerp(tp, .55) + V((-.045, 0, 0)))], .0115, orange, G_, 1, cyc=True); rod(tp, tp + (V((s * .20, .055, .43)) - tp) * 1., .0024, wht, par=G_)
+        torus(.014, .003, (s * .20, .055, .43), steel, (0, 0, 0), RIG, su=30, sv=8); G_ = empty(RIG); TG.append(G_); hz_ = .30 if not SHOT == 'q17' else .22; hw = .30 if up else .185; hp = V((s * hw, .34, hz_)); a, c = hp + V((-.075, 0, .0)), hp + V((.075, 0, 0)); tp = V((s * (hw - .012), .31, hz_ + .15)); tube([tuple(a), tuple(hp + V((0, .004, -.004))), tuple(c), tuple(hp.lerp(tp, .55) + V((.045, 0, 0))), tuple(tp), tuple(hp.lerp(tp, .55) + V((-.045, 0, 0)))], .0115, orange, G_, 1, cyc=True); rod(tp, tp + (V((s * .20, .055, .43)) - tp) * 1., .0024, wht, par=G_)
         grip(tuple(hp), (1, 0, 0), (0, -.75, .65), (s * .44, .0, -.16), skin, suit, blackc, .013, s > 0, G_, .088, .018, 5 + s)
     if SHOT == 'q17': LG = fp_legs(RIG)
     if up:
@@ -158,18 +159,18 @@ elif SHOT in ('q12', 'q15', 'q17'):
         CAM = cam((0, -.08, .10), (0, .75, .16), 118, fish=1, par=RIG); r0, l0 = cue('Right kheencha'), cue('Left kheencha'); pr = lambda t: seg(t, r0 - .05, r0 + .40) * (1 - seg(t, l0 - .25, l0 + .05)); pl = lambda t: seg(t, l0 - .02, l0 + .38); gp = lambda t: 1 - seg(t, 0, .28); yw = [0.]; [yw.append(yw[-1] + (-(62 * pr(k / 240)) + 70 * pl(k / 240)) / 240) for k in range(3000)]
         def tick(t):
             RIG.rotation_euler = (rad(-2 + wob(t, .4)), rad(24 * seg(t, r0 + .05, r0 + .65) * (1 - seg(t, l0 - .1, l0 + .4)) - 26 * seg(t, l0 + .05, l0 + .65)), 0); P2.rotation_euler = (0, 0, rad(yw[max(0, min(2999, int(t * 240)))])); GR.location = (0, 0, -ALT0 + 6 * t)
-            for g, p, s in zip(TG, (pl(t), pr(t)), (-1, 1)): g.location = V((s * .02, -.06, -.52)) * p + V((0, 0, -.05)) * gp(t)
+            for g, p, s in zip(TG, (pl(t), pr(t)), (-1, 1)): g.location = V((s * .02, -.02, -.38)) * p + V((0, 0, -.05)) * gp(t)
         LV.append(lambda t: rm.set(1, pl(t) * .8, pr(t) * .8, t))
     else:
         GR.location.z = 0; CAM = cam((0, -.05, .10), (0, .75, -.24), 124, fish=1, par=RIG); f0 = max(.6, cue('dono toggle') - .02); f1 = cue('poore neeche') + .42; fl = lambda t: seg(t, f0, f1); P2.location = (0, 0, 0)
         def hgt(t): return 1.62 + 13.5 * (1 - min(1, t / f1)) ** 1.35 * 1. + .12 * (1 - fl(t))
         def tick(t):
             RIG.location = (0, 9.5 * t - 2.0 * max(0, t - f0) ** 2, hgt(t)); RIG.rotation_euler = (rad(1.5 * wob(t, .6) + 9 * fl(t)), rad(2 * wob(t, .5, 1)), 0)
-            for g, s in zip(TG, (-1, 1)): g.location = V((s * -.01, -.04, -.50)) * fl(t)
-            for (e, k), s in zip(LG, (-1, 1)): e.rotation_euler = (rad(-16 + 4 * wob(t, .9, s) + 12 * fl(t)), rad(-s * 3), 0); k.rotation_euler = (rad(10 + 5 * wob(t, .8, s)), 0, 0)
+            for g, s in zip(TG, (-1, 1)): g.location = V((s * .01, .0, -.36)) * fl(t)
+            for (e, k), s in zip(LG, (-1, 1)): e.rotation_euler = (rad(-16 + 4 * wob(t, .9, s) + 12 * fl(t)), rad(-s * 3), 0); k.rotation_euler = (rad(48 + 5 * wob(t, .8, s) - 14 * fl(t)), 0, 0)
         LV.append(lambda t: rm.set(1, fl(t) * .95, fl(t) * .95, t))
 elif SHOT == 'q20':
-    CAM = cam((0, 0, 0), (0, 1, 0), 46, 7.1, .40); dyn.append(CAM); pnl = box((.60, .06, .60), (0, .055, 0), blackc, bev=.03, sub=20); wrinkle(pnl, .008, .06, 4, lv=1, seed=2); grey = paint('unit', (.10, .105, .11), (.4, .4, .38), rough=.4, wear=.55, dirt=.4, er=.004, dust=.2); tf = cue('reserve khud') + .06; t7 = cue('750') + .12
+    CAM = cam((0, 0, 0), (0, 1, 0), 52, 8., .46); dyn.append(CAM); pnl = box((.60, .06, .60), (0, .055, 0), blackc, bev=.03, sub=20); wrinkle(pnl, .008, .06, 4, lv=1, seed=2); grey = paint('unit', (.10, .105, .11), (.4, .4, .38), rough=.4, wear=.55, dirt=.4, er=.004, dust=.2); tf = cue('reserve khud') + .06; t7 = cue('750') + .12
     box((.092, .030, .120), (-.072, .008, .005), grey, bev=.010, seg=5, hi=1); box((.070, .004, .034), (-.072, -.0085, .030), plain('scr', (.30, .38, .26), .25, Emission_Color=(.42, .56, .34, 1), Emission_Strength=.55), bev=.002, hi=1); btn = cyl(.0085, .006, (-.050, -.010, -.028), plain('btn', (.75, .03, .02), .35), (pi / 2, 0, 0), hi=1); LEDm = N('led'); LB = LEDm.bsdf((.5, .01, .01), .2, Emission_Color=(1, .03, .01, 1), Emission_Strength=0.); led = ball(.0045, (-.092, -.009, -.028), LEDm.m, seg=16, hi=1); FN = bpy.data.fonts.load(os.path.join(TEX, 'InterDisplay-Black.otf'))
     def text(s, p, size, mat): c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.font = FN; c.size = size; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = .0002; o = bpy.data.objects.new('t', c); COL.objects.link(o); c.materials.append(mat); o.location = p; o.rotation_euler = (pi / 2, 0, 0); return o
     ink = plain('ink', (.01, .015, .01), .5); num = text('1000', (-.078, -.0110, .030), .025, ink); text('FT', (-.045, -.0110, .024), .009, ink); text('AUTO', (-.072, -.0078, -.050), .0095, wht); web([(-.125, -.002, -.072), (-.07, -.0125, -.066), (-.015, -.002, -.072)], .012, .002, strapG, (0, 0, 1))
@@ -177,10 +178,10 @@ elif SHOT == 'q20':
     for e, s in ((FA, 1), (FB, -1)): f_ = box((.150, .008, .125), (.065, .012, -s * .066), suit if s > 0 else blackc, bev=.003, par=e, sub=14); torus(.0080, .0022, (.065, .004, -s * .112), steel, (pi / 2, 0, 0), e, su=30, sv=8); web([(-.005, .006, -s * .118), (.065, .006, -s * .126), (.135, .006, -s * .118)], .010, .002, strapG, (0, 0, 1), e)
     LA, LC = empty(None), empty(None); tube([(.065, .006, .034), (.0645, -.005, .024), (.064, -.009, .010), (.064, -.009, .001)], .0019, lpm, LA); tube([(.065, .006, -.034), (.0645, -.005, -.024), (.064, -.009, -.010), (.064, -.009, -.001)], .0019, lpm, LC); pin = rod((.030, -.004, .037), (.100, -.004, .037), .0016, steel, par=LA); sp = empty(None, (.065, .02, 0)); spk = N('spk'); spk.bsdf((1, .7, .2), Emission_Color=(1, .55, .12, 1), Emission_Strength=40.); sk_ = ball(.011, (.064, -.012, 0), spk.m, seg=12); dyn.append(sk_)
     pk = ball(.062, (0, 0, 0), cloth('res', (.92, .30, .02), (.80, .22, .01), 500, trans=.2), sp, sc_=(1, .9, 1), seg=48); wrinkle(pk, .022, .04, 4, lv=1, seed=4); [torus(.050 - .003 * k, .0016, (0, -.045 - .013 * k, 0), steel, (pi / 2, 0, 0), sp, su=40, sv=8) for k in range(4)]
-    light('AREA', (-.35, -.5, .35), (0, 0, 0), 2.2, .3, (1, .95, .88)); ex = -.55
+    light('AREA', (-.35, -.5, .35), (0, 0, 0), 5.5, .3, (1, .95, .88)); ex = -.1
     def tick(t):
-        u = max(0, t - tf); k = ease(u / .16); FA.rotation_euler = (rad(-128) * k, 0, 0); FB.rotation_euler = (rad(128) * k, 0, 0); LA.location = V((.02, -.10, .22)) * (u * 5) ** 1.3; LC.location = V((-.01, -.08, -.18)) * (u * 5) ** 1.3; s = .02 + .98 * ease((u - .03) / .20); sp.scale = (s, s, s); sp.location = V((.065, .035 - .10 * ease((u - .03) / .25) - .9 * max(0, u - .28) ** 2, .8 * max(0, u - .28) ** 2)); sk_.scale = (max(.001, 1.6 * (1 - u / .10)) if 0 < u < .10 else .001,) * 3
-        z = .10 * ease(t / max(.1, t7)) * (1 - ease((t - tf + .25) / .25)); CAM.matrix_basis = look((-.02 - .3 * z, -.44 + z, .035), (.004 - .55 * z, 0, .004), 2 * wob(t, .3))
+        u = max(0, t - tf); k = ease(u / .16); FA.rotation_euler = (rad(-128) * k, 0, 0); FB.rotation_euler = (rad(128) * k, 0, 0); LA.location = V((.02, -.10, .22)) * (u * 5) ** 1.3; LC.location = V((-.01, -.08, -.18)) * (u * 5) ** 1.3; s = .02 + .98 * ease((u - .03) / .20); sp.scale = (s, s, s); sp.location = V((.065, .035 - .08 * ease((u - .03) / .25) - .10 * max(0, u - .30) ** 2, .06 * max(0, u - .30))); sk_.scale = (max(.001, 1.6 * (1 - u / .10)) if 0 < u < .10 else .001,) * 3
+        z = .10 * ease(t / max(.1, t7)) * (1 - ease((t - tf + .25) / .25)); CAM.matrix_basis = look((-.02 - .3 * z, -.50 + z, .035), (-.002 - .50 * z, 0, .004), 2 * wob(t, .3))
     def lv(t): h = max(750, int(round((1130 - (380 * min(1, t / t7))) / 10) * 10)); num.data.body = str(h); LB.inputs['Emission Strength'].default_value = 14. if (t * 5) % 1 < .5 and t < tf else .1
     LV.append(lv)
 else:
@@ -191,9 +192,9 @@ if GROUND:
     rnd = random.Random(3); bl = bmesh.new()  # one tuft, copied many times
     for i in range(16):
         a = rnd.uniform(0, 2 * pi); r = rnd.uniform(0, .05); h = rnd.uniform(.07, .17); ln_ = rnd.uniform(.02, .07); d = V((math.cos(a), math.sin(a), 0)); s_ = V((-d.y, d.x, 0)) * .0045; p = d * r; bl.faces.new([bl.verts.new(q) for q in (p - s_, p + s_, p + d * ln_ * .4 + s_ * .7 + V((0, 0, h * .6)), p + d * ln_ + V((0, 0, h)), p + d * ln_ * .4 - s_ * .7 + V((0, 0, h * .6)))])
-    tm = bm2(bl, 'tuft'); GM = []; [GM.append(cloth(f'gr{i}', c, None, 200, trans=.35, big=1.)) for i, c in enumerate(((.13, .25, .03), (.24, .27, .06), (.08, .18, .02)))]; TM = [tm, tm.copy(), tm.copy()]; [m_.materials.append(g_) for m_, g_ in zip(TM, GM)]
-    span = dict(q16=(-7, 9, -6, 14), q17=(-3.2, 3.2, 4, 30), q18=(-6, 8, -6, 7), q19=(-3, 4.5, -3.4, 4))[SHOT]; NT = dict(q17=4200, q19=4600).get(SHOT, 3600)
-    for i in range(NT): o = bpy.data.objects.new('tf', TM[i % 3]); COL.objects.link(o); o.location = (rnd.uniform(*span[:2]), rnd.uniform(*span[2:]), .015); o.rotation_euler = (0, 0, rnd.uniform(0, 6.3)); s = rnd.uniform(.5, 1.15) * (.8 if SHOT == 'q19' else 1.); o.scale = (s, s, s)
+    tm = bm2(bl, 'tuft'); GM = []; [GM.append(cloth(f'gr{i}', c, None, 200, trans=.35, big=1.)) for i, c in enumerate(((.19, .34, .045), (.32, .35, .08), (.13, .27, .03)))]; TM = [tm, tm.copy(), tm.copy()]; [m_.materials.append(g_) for m_, g_ in zip(TM, GM)]
+    span = dict(q16=(-7, 9, -6, 14), q17=(-3.2, 3.2, 4, 30), q18=(-6, 8, -6, 7), q19=(-3, 4.5, -3.4, 4))[SHOT]; NT = dict(q17=11000, q19=4600).get(SHOT, 3600)
+    for i in range(NT): o = bpy.data.objects.new('tf', TM[i % 3]); COL.objects.link(o); o.location = (rnd.uniform(*span[:2]), rnd.uniform(*span[2:]), .015) if SHOT != 'q17' else (rnd.gauss(0, 6.5), 3 + 38 * rnd.random() ** 1.5, .015); o.rotation_euler = (0, 0, rnd.uniform(0, 6.3)); s = rnd.uniform(.5, 1.15) * (.8 if SHOT == 'q19' else 1.); o.scale = (s, s, s)
     bark = paint('bark', (.13, .085, .05), (.05, .03, .02), rough=.9, wear=.4, er=.02); lf = [cloth(f'lf{i}', c, None, 60, trans=.25, big=1.2) for i, c in enumerate(((.035, .13, .016), (.055, .17, .02), (.10, .19, .03)))]; TS = []
     for v_ in range(3):
         with grp('tree') as T_:
@@ -212,18 +213,18 @@ if SHOT == 'q16':
     def sock(u, v, t=0.): a = u * 2 * pi; r = (.30 - .13 * v) * (1 + .05 * math.sin(v * 20 + t * 15 + a * 2)); bend = .16 * v * v; return (.06 + 2.5 * v, r * math.cos(a) + .16 * v * math.sin(v * 5 - t * 8), 4.62 + r * math.sin(a) - 2.5 * bend + .10 * v * math.sin(v * 6 - t * 9.5))
     so_ = grid(lambda u, v: sock(u, v), 40, 48, wm.m, hi=1); LV.append(lambda t: (so_.data.vertices.foreach_set('co', np.array([sock(i / 40, j / 48, t) for j in range(49) for i in range(41)], 'f4').ravel()), so_.data.update()))
     J = empty(None); m = Man(J, False); rm = Ram(J, 3.3, 0, (.17, .0, .34), .007); CAM = cam((0, 0, 0), (0, 1, 0), 60); dyn.append(CAM); mu = cue('Muh usi'); ex = -.7
-    def tick(t): m.pose((158, 158), (22, 22), (12, 12), ((8, 5), (8, 5)), (14, 14), -10); m.root.rotation_euler = (rad(-4), 0, 0); yv = rad(-60 + 150 * seg(t, mu - .55, mu + .55)); J.matrix_basis = TR(6.0 - 1.35 * t + .25 * t * t * .5, 11.5, 7.9 - .75 * t) @ RZ_(yv) @ RY(rad(-10 * math.sin(pi * seg(t, mu - .55, mu + .55)))); q = ease((t - .5) / max(1, LEN - .5)); CAM.matrix_basis = look((-.6, -7.2, 1.55), (1.3 + .4 * q, 0, 4.15 + .5 * q), 1.5 * wob(t, .2))
+    def tick(t): m.pose((158, 158), (22, 22), (12, 12), ((8, 5), (8, 5)), (14, 14), -10); m.root.rotation_euler = (rad(-4), 0, 0); yv = rad(-60 + 150 * seg(t, mu - .55, mu + .55)); J.matrix_basis = TR(4.9 - .95 * t, 8.0, 3.05 - .42 * t) @ RZ_(yv) @ RY(rad(-10 * math.sin(pi * seg(t, mu - .55, mu + .55)))); q = ease((t - .5) / max(1, LEN - .5)); CAM.matrix_basis = look((-.6, -7.2, 1.55), (1.35 + .2 * q, 0, 2.55 + .15 * q), 1.5 * wob(t, .2))
     LV.append(lambda t: rm.set(1, .12, .12 + .3 * math.sin(pi * seg(t, mu - .55, mu + .55)), t))
 if SHOT == 'q18':
     J = empty(None); m = Man(J, True); rm = Ram(J, 3.1, 0, (.17, .0, .34), .006); CAM = cam((0, 0, 0), (0, 1, 0), 60); dyn.append(CAM); ex = -.7; fl = lambda t: ease((t + .10) / .75)
-    def tick(t): d = fl(t); a = 160 - 118 * d; m.pose((a, a), (20 - 8 * d, 20 - 8 * d), (14, 14), ((20 * d + 6, 2), (20 * d + 6, 2)), (24, 24), -8); x = -2.6 + 4.6 * t - 1.05 * t * t; J.matrix_basis = TR(x, 0, 1.36 + 1.5 * (1 - ease((t + .1) / 1.1))) @ RZ_(rad(-90)) @ RX(rad(10 * d)); CAM.matrix_basis = look((x * .55 + 1.2, -7.4, 1.35), (x * .8 + .25, 0, 2.55), 1.5 * wob(t, .3))
+    def tick(t): d = fl(t); a = 160 - 118 * d; m.pose((a, a), (20 - 8 * d, 20 - 8 * d), (14, 14), ((20 * d + 6, 2), (20 * d + 6, 2)), (24, 24), -8); x = -2.6 + 4.6 * t - 1.05 * t * t; J.matrix_basis = TR(x, 0, 1.36 + 1.5 * (1 - ease((t + .1) / 1.1))) @ RZ_(rad(-90)) @ RX(rad(10 * d)); CAM.matrix_basis = look((x * .55 + 1.2, -7.4, 1.35), (x * .8 - .25, 0, 2.60), 1.5 * wob(t, .3))
     LV.append(lambda t: rm.set(1, fl(t), fl(t), t))
 if SHOT == 'q19':
     m = Man(None, True); K2 = empty(None); rm = Ram(K2, 3.1, 0, ropes=False); CAM = cam((0, 0, 0), (0, 1, 0), 50); dyn.append(CAM); ex = -.7; tc = max(.45, cue('ghutne') - .22); tr = cue('aur ludhak') + .02; tk = cue('Khade')
     def tick(t):
         dn = min(1, t / tc); c = seg(t, tc, tc + .42); r = seg(t, tr, tr + .55); r2 = seg(t, tr + .32, tr + 1.0); up = math.sin(pi * seg(t, tk + .05, tk + 1.1)); x = -1.35 + 1.25 * min(t, tr) + .75 * (1 - math.exp(-1.6 * max(0, t - tr))); z = 1.21 + .95 * (1 - dn) ** 1.2 - .40 * c * (1 - r) - (1.21 - .23) * r + .10 * math.sin(pi * r2) * 0
         z = (1.21 + .95 * (1 - dn) ** 1.2 - .40 * c) * (1 - r) + .24 * r; m.root.matrix_basis = TR(x, 0, z) @ RY(rad(88 * r)) @ RZ_(rad(180 - 88 * r2 + 0)); a = 62 * (1 - .4 * r) + 40 * c * (1 - r); m.pose((62 - 22 * c + 20 * r2, 62 - 22 * c + 20 * r2), (70 + 30 * c - 60 * r2, 70 + 30 * c - 60 * r2), (30, 30), ((8 + 52 * c - 12 * r2 + 14 * up, 0), (8 + 52 * c - 26 * r2, 0)), (14 + 84 * c - 30 * r2, 14 + 84 * c - 45 * r2), -10 * c + 26 * up, 0)
-        s_ = seg(t, tc, tc + 1.6); K2.matrix_basis = TR(x * .3 + 1.0, 4.6 + 1.2 * s_, .15 - 2.95 * s_) @ RZ_(rad(150)) @ RX(rad(-24 * s_)); CAM.matrix_basis = look((.15 + .25 * x, -4.4 + .5 * r, 1.30), (.15 + .55 * x + .15 * r, 0, .98 - .42 * r), 1.2 * wob(t, .3))
+        s_ = seg(t, tc, tc + 1.6); K2.matrix_basis = TR(x * .3 + 1.0, 4.6 + 1.2 * s_, .15 - 2.40 * s_) @ RZ_(rad(150)) @ RX(rad(-24 * s_)); CAM.matrix_basis = look((.15 + .25 * x, -4.4 + .5 * r, 1.30), (.10 + .75 * x + .15 * r, 0, .98 - .42 * r), 1.2 * wob(t, .3))
     LV.append(lambda t: rm.set(max(.42, 1 - .58 * seg(t, tc, tc + 1.6)), .3, .1, t))
 sun.data.energy = 9.5 if not GROUND else 6.5
 def live(t): [f(t) for f in LV]

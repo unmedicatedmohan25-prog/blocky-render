@@ -6,3 +6,4 @@ run*/
 c/
 __pycache__/
 *.log
+*.bak
