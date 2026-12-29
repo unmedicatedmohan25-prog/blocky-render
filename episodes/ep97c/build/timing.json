@@ -1,0 +1,226 @@
+{
+ "source": "whisper word timestamps + pause detection (hand-mapped)",
+ "total": 48.304,
+ "lines": [
+  {
+   "text": "Is mohalle mein,",
+   "start": 0.0,
+   "end": 0.868
+  },
+  {
+   "text": "jis raat tum *baarah* ke hote ho…",
+   "start": 0.868,
+   "end": 2.434
+  },
+  {
+   "text": "sab *bhool* jaate ho.",
+   "start": 2.434,
+   "end": 3.552
+  },
+  {
+   "text": "Mera dost *Bittu*",
+   "start": 3.552,
+   "end": 4.391
+  },
+  {
+   "text": "*Somvar* ko baarah ka hua.",
+   "start": 4.391,
+   "end": 5.632
+  },
+  {
+   "text": "Mangalvar ko haath milake bola,",
+   "start": 5.632,
+   "end": 7.117
+  },
+  {
+   "text": "*bhai, tu kaun?*",
+   "start": 7.117,
+   "end": 8.088
+  },
+  {
+   "text": "*Abe!*",
+   "start": 8.088,
+   "end": 8.551
+  },
+  {
+   "text": "*pachaas rupaye* toh wapas kar!",
+   "start": 8.551,
+   "end": 9.91
+  },
+  {
+   "text": "Aaj raat",
+   "start": 9.91,
+   "end": 10.286
+  },
+  {
+   "text": "*meri baari* thi.",
+   "start": 10.286,
+   "end": 11.047
+  },
+  {
+   "text": "Maine haath pe",
+   "start": 11.047,
+   "end": 11.634
+  },
+  {
+   "text": "apne *kutte ka naam* likha.",
+   "start": 11.634,
+   "end": 12.697
+  },
+  {
+   "text": "*Sheru.*",
+   "start": 12.697,
+   "end": 13.424
+  },
+  {
+   "text": "Raat *baarah* baje,",
+   "start": 13.424,
+   "end": 14.384
+  },
+  {
+   "text": "*laalten wala* aata hai.",
+   "start": 14.384,
+   "end": 15.537
+  },
+  {
+   "text": "Jise kuch *yaad* reh gaya…",
+   "start": 15.537,
+   "end": 16.656
+  },
+  {
+   "text": "use *le jaata* hai.",
+   "start": 16.656,
+   "end": 17.807
+  },
+  {
+   "text": "*Ghanti* baji.",
+   "start": 17.807,
+   "end": 18.474
+  },
+  {
+   "text": "Maine aankhein *band* ki…",
+   "start": 18.474,
+   "end": 19.967
+  },
+  {
+   "text": "aur *kholi.*",
+   "start": 19.967,
+   "end": 20.653
+  },
+  {
+   "text": "Mujhe…",
+   "start": 20.653,
+   "end": 21.199
+  },
+  {
+   "text": "sab *yaad* tha.",
+   "start": 21.199,
+   "end": 22.14
+  },
+  {
+   "text": "Laalten mere *munh pe* aayi.",
+   "start": 22.14,
+   "end": 23.386
+  },
+  {
+   "text": "*Tere kutte ka naam kya hai?*",
+   "start": 23.386,
+   "end": 25.024
+  },
+  {
+   "text": "*Sheru*",
+   "start": 25.024,
+   "end": 25.365
+  },
+  {
+   "text": "mere *pair pe* baitha tha.",
+   "start": 25.365,
+   "end": 26.497
+  },
+  {
+   "text": "Maine kaha…",
+   "start": 26.497,
+   "end": 27.005
+  },
+  {
+   "text": "*ye kiska kutta hai?*",
+   "start": 27.005,
+   "end": 28.344
+  },
+  {
+   "text": "*Sorry, Sheru.*",
+   "start": 28.344,
+   "end": 29.36
+  },
+  {
+   "text": "Tabhi usne",
+   "start": 29.36,
+   "end": 29.823
+  },
+  {
+   "text": "mera *haath* dekh liya.",
+   "start": 29.823,
+   "end": 30.724
+  },
+  {
+   "text": "*Dadi* ne",
+   "start": 30.724,
+   "end": 31.201
+  },
+  {
+   "text": "aasteen *neeche kheench* di.",
+   "start": 31.201,
+   "end": 32.511
+  },
+  {
+   "text": "*Chhodo ise.*",
+   "start": 32.511,
+   "end": 33.562
+  },
+  {
+   "text": "Ye toh *mujhe bhi* nahi pehchaanta.",
+   "start": 33.562,
+   "end": 36.27
+  },
+  {
+   "text": "*Darwaza* band hua.",
+   "start": 36.27,
+   "end": 37.261
+  },
+  {
+   "text": "Dadi *jhuki…*",
+   "start": 37.261,
+   "end": 38.139
+  },
+  {
+   "text": "Palkein bahut *jhapkata* hai tu.",
+   "start": 38.139,
+   "end": 40.616
+  },
+  {
+   "text": "Main *saath saal* se",
+   "start": 40.616,
+   "end": 42.038
+  },
+  {
+   "text": "*naatak* kar rahi hoon.",
+   "start": 42.038,
+   "end": 43.403
+  },
+  {
+   "text": "*Sikha dungi.*",
+   "start": 43.403,
+   "end": 44.921
+  },
+  {
+   "text": "Aur wo *Bittu…*",
+   "start": 44.921,
+   "end": 46.345
+  },
+  {
+   "text": "use bhi *sab yaad* hai.",
+   "start": 46.345,
+   "end": 48.004
+  }
+ ]
+}
