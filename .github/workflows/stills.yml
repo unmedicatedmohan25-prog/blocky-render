@@ -1,0 +1,31 @@
+name: mm-stills
+on: { push: { branches: [mm/stills] } }
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { ids: "${{ steps.j.outputs.ids }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: j
+        run: echo "ids=$(jq -c .ids job.json)" >> $GITHUB_OUTPUT
+  still:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { id: "${{ fromJson(needs.plan.outputs.ids) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: b
+        with: { path: ~/blender, key: blender-5.2.3 }
+      - if: steps.b.outputs.cache-hit != 'true'
+        run: mkdir -p ~/blender && curl -sSfL --retry 8 --retry-all-errors https://download.blender.org/release/Blender5.2/blender-5.2.3-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -q && sudo apt-get install -yq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libgl1 libegl1 libsm6 fonts-liberation
+      - run: |
+          set -o pipefail; mkdir -p raw; I=${{ matrix.id }}
+          SC=${I#*:} HD=$(jq .hd job.json) SPP=$(jq .spp job.json) ~/blender/blender -b --factory-startup --python-exit-code 1 -P ${I%%:*}.py | grep -v '^Fra' | tail -30; ls -la raw
+      - id: n
+        run: echo "n=$(echo '${{ matrix.id }}' | tr ':' '-')" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: { name: "s-${{ steps.n.outputs.n }}", path: raw, retention-days: 3 }
