@@ -8,7 +8,7 @@ L=[
  ['@q06 Seene par','do handle hain','Ek cutaway*1','ek reserve*2'],
  ['@q07 Pehle cutaway*1','@q08 Poora kheench*1','@q09 Uljha parachute gaya'],
  ['@q10 Haan, ab tu phir se','gir raha hai','Ruk mat!'],
- ['@q11 Turant reserve kheench*1','@q12 Doosra parachute khula*1'],
+ ['@q11 Turant reserve kheench*2','@q12 Doosra parachute khula*1'],
  ['@q13 Par 1,000 foot se neeche!1','@q14 toh cutaway mat kariyo!1','varna marega!1','Seedha reserve*2'],
  ['@q15 Ab dono toggle pakad*1','Right kheencha','right muda','Left kheencha','left'],
  ['@q16 Hawa kis taraf se','aa rahi hai?*1','Muh usi taraf','Speed kam ho jaayegi'],
