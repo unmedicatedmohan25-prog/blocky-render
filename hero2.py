@@ -69,7 +69,7 @@ def cloth(o,pin,frames,shrink=0,mass=.55,bend=1.2,q=7,selfc=False):
     c.collision_settings.use_collision=True; c.collision_settings.distance_min=.006; c.collision_settings.collision_quality=3; c.collision_settings.use_self_collision=selfc; c.collision_settings.self_distance_min=.004; c.point_cache.frame_start=1; c.point_cache.frame_end=frames; return o
 # ---------- body (walking toward camera = -y) ----------
 W=wool(); TR=wool('trouser',(.020,.020,.023)); BT=leather('boot',(.016,.012,.010)); GL=leather('glove',(.014,.011,.010),(.09,.06,.04),.42,1.6); hid=mat('hid',(0,0,0),1)
-torso=[ball((0,0,1.34),1,hid,(.165,.105,.20)),ball((0,.005,1.10),1,hid,(.150,.100,.20)),ball((0,.0,.96),1,hid,(.165,.115,.12))]
+torso=[ball((0,0,1.34),1,hid,(.150,.100,.20)),ball((0,.005,1.12),1,hid,(.132,.090,.18)),ball((0,.0,.96),1,hid,(.158,.112,.11))]
 Lk=[((-.090,.0,.95),(-.100,-.20,.55),(-.095,-.30,.12)),((.090,.02,.95),(.100,.075,.52),(.105,.40,.23))]
 legs=[tube(k,(.098,.070,.052),TR,name='leg') for k in Lk]
 [collide(o) for o in torso+legs]
@@ -77,10 +77,10 @@ for k,pitch in zip(Lk,(-.20,.85)):
     f=Vector(k[2]); sh=[ball((0,-.055,-.055),1,BT,(.045,.095,.036)),ball((0,-.125,-.062),1,BT,(.043,.050,.028)),ball((0,.020,-.045),1,BT,(.040,.052,.050)),tube([(0,.012,-.05),(0,.010,.06),(0,.006,.15)],(.044,.047,.055),BT)]; o=fuse(sh,BT,.007,5,'boot'); so=box((0,-.055,-.094),(.082,.245,.016),mat('sole',(.012,.010,.009),.7),.006); hl=box((0,.045,-.108),(.074,.065,.026),bpy.data.materials['sole'],.004)
     for q in(o,so,hl): q.matrix_world=Matrix.Translation(f)@Matrix.Rotation(-pitch if pitch<0 else pitch,4,'X')@q.matrix_world
 # arms: right arm relaxed into pocket, left carries the file low at his side
-AR=[(-.205,.0,1.475),(-.285,.055,1.205),(-.225,-.045,.985)]; AL=[(.205,.0,1.475),(.292,.045,1.195),(.300,-.045,.945)]
-for a in(AR,AL): collide(tube(a,(.056,.046,.036),hid,name='arm'),.005)
+AR=[(-.185,.0,1.475),(-.262,.075,1.215),(-.205,-.035,.985)]; AL=[(.185,.0,1.475),(.268,.055,1.200),(.292,-.040,.945)]
+for a in(AR,AL): collide(tube(a,(.050,.042,.034),hid,name='arm'),.005)
 # ---------- coat ----------
-prof=[(1.585,.074,.070),(1.560,.118,.082),(1.535,.168,.098),(1.500,.208,.116),(1.440,.216,.132),(1.340,.208,.138),(1.220,.192,.130),(1.120,.186,.126),(1.020,.202,.138),(.86,.245,.185),(.66,.305,.255),(.36,.400,.360)]
+prof=[(1.585,.074,.070),(1.560,.118,.082),(1.535,.158,.094),(1.500,.190,.112),(1.440,.198,.128),(1.340,.194,.134),(1.220,.172,.121),(1.130,.155,.109),(1.095,.155,.109),(1.020,.182,.132),(.86,.240,.190),(.66,.310,.270),(.36,.410,.385)]
 def pr(z):
     for (z0,a0,b0),(z1,a1,b1) in zip(prof,prof[1:]):
         if z<=z0 and z>=z1: t=(z0-z)/(z0-z1); return a0+(a1-a0)*t,b0+(b1-b0)*t
@@ -90,19 +90,19 @@ nz_,na=118,190; bm=bmesh.new(); G=[]; pin=[]; op=lambda z:.10 if z>1.12 else .10
 for j in range(nz_+1):
     z=1.585-(1.585-.36)*j/nz_; g=-.12+.62*max(0,min(1,(1.12-z)/.76))**1.4; a0=-1.5708+max(g,-.12); a1=4.7124-max(g,-.12); row=[]
     for i in range(na+1):
-        t=i/na; a=a0+(a1-a0)*t; p=surf(a,z,(.012 if i<na*.12 else 0)+.004*nz.noise(Vector((a*3,z*6,1)))); row.append(bm.verts.new(p)); pin.append(1.0 if z>1.40 else max(0,(z-1.24)/.16)*.9 if z>1.24 else (.10 if 1.10<z<1.15 and .3<t<.7 else 0))
+        t=i/na; a=a0+(a1-a0)*t; p=surf(a,z,(.012 if i<na*.12 else 0)+.004*nz.noise(Vector((a*3,z*6,1)))); row.append(bm.verts.new(p)); pin.append(1.0 if z>1.40 else max(0,(z-1.24)/.16)*.9 if z>1.24 else (1.0 if 1.085<z<1.14 else 0))
     if G: [bm.faces.new((G[-1][i],G[-1][i+1],row[i+1],row[i])) for i in range(na)]
     G.append(row)
-coat=M_(bm,W,'coat'); FR=int(os.environ.get('FR','44'))
+coat=M_(bm,W,'coat'); FR=2 if VIEW=='head' else 44
 # start slightly compressed so wool has spare length; wind pushes it back and to his left
 cloth(coat,pin,FR,shrink=.035,mass=.7,bend=2.0,selfc=False)
 SL=[]
 for a,sgn in((AR,-1),(AL,1)):
-    P=[Vector(a[0])+Vector((-sgn*.030,0,-.010)),*[Vector(q) for q in a[1:]]]; o=tube(P,(.076,.071,.060),W,n=56,sub=36,name='sleeve',close=False); zs=[v.co for v in o.data.vertices]; n=56; R=len(zs)//n; w=[1.0 if i//n<7 else (1.0 if i//n>R-4 else 0) for i in range(len(zs))]; cloth(o,w,FR,shrink=.075,mass=.45,bend=.9,q=6); SL.append(o)
-for s in(-1,1): ball((s*.176,.0,1.462),1,W,(.074,.088,.066),(0,s*.55,0))
+    P=[Vector(a[0])+Vector((-sgn*.030,0,-.010)),*[Vector(q) for q in a[1:]]]; o=tube(P,(.070,.062,.054),W,n=56,sub=36,name='sleeve',close=False); zs=[v.co for v in o.data.vertices]; n=56; R=len(zs)//n; w=[1.0 if i//n<7 else (1.0 if i//n>R-4 else 0) for i in range(len(zs))]; cloth(o,w,FR,shrink=.06,mass=.45,bend=.9,q=6); SL.append(o)
+for s in(-1,1): ball((s*.160,.0,1.466),1,W,(.068,.082,.058),(0,s*.62,0))
 def wind(loc,rot,st):
     bpy.ops.object.effector_add(type='WIND',location=loc,rotation=rot); f=bpy.context.object.field; f.strength=st; f.noise=1.5; f.flow=.4
-wind((-.8,-2,.7),(-1.40,0,-.50),float(os.environ.get('WIND','620')))
+wind((-.8,-2,.7),(-1.38,0,-.95),float(os.environ.get('WIND','1000')))
 S.frame_start=1; S.frame_end=FR
 for f in range(1,FR+1): S.frame_set(f)
 bpy.context.view_layer.update()
@@ -146,26 +146,34 @@ for k in range(13):
     if prev: [bm.faces.new((prev[i],prev[i+1],r[i+1],r[i])) for i in range(80)]
     prev=r
 o=M_(bm,W,'collar'); d=o.modifiers.new('s','SOLIDIFY'); d.thickness=.0065; u=o.modifiers.new('u','SUBSURF'); u.levels=u.render_levels=1
+bl=leather('belt',(.022,.017,.014),(.13,.085,.05),.45,1.2); bm=bmesh.new(); prev=None
+for z,o_ in((1.139,.009),(1.136,.0135),(1.096,.0135),(1.093,.009)):
+    r=[bm.verts.new(surf(i/120*6.2832,z+.004*math.sin(i/120*6.2832*2),o_)) for i in range(120)]
+    if prev: [bm.faces.new((prev[i],prev[(i+1)%120],r[(i+1)%120],r[i])) for i in range(120)]
+    prev=r
+o=M_(bm,bl,'belt'); o.modifiers.new('s','SOLIDIFY').thickness=.003
+bz_=leather('brass',(.30,.19,.08),(.5,.36,.18),.35,2); bz_.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1; [box((.045+dx,-.1285,1.116+dz),sz,bz_,.0015) for dx,dz,sz in((-.026,0,(.006,.006,.054)),(.026,0,(.006,.006,.054)),(0,.026,(.058,.006,.006)),(0,-.026,(.058,.006,.006)),(.004,0,(.05,.004,.004)))]
+tube([(.075,-.124,1.116),(.105,-.128,1.09),(.112,-.150,1.00),(.105,-.175,.90)],(.004,)*4,bl) if 0 else None
 bt=leather('button',(.05,.035,.022),(.2,.15,.1),.3,3)
 def near(a,z): 
     j=round((1.585-z)/(1.585-.36)*nz_); p=surf(a,z); r=row(j); return min(r,key=lambda v:(v-p).length)
-for z in(1.20,1.09,.98):
+for z in(1.27,1.19,1.03):
     for s in(-1,1):
         p=near(C+s*.50,z); bb=ball(p+Vector((s*.002,-.0135,0)),.0135,bt,(1,.38,1)); 
         for dx,dz in((-.003,.003),(.003,.003),(-.003,-.003),(.003,-.003)): ball(p+Vector((s*.002+dx,-.0188,dz)),.0011,hid)
 # scarf, loosely wrapped (old charcoal knit)
 SC_=wool('scarf',(.050,.048,.046),False)
-for k in range(3):
+for k in range(5):
     P=[]; 
-    for i in range(15): a=i/14*6.2832+k*.7; P.append((.076*math.cos(a)*(1+.06*k),.004+.074*math.sin(a),1.578+.022*k+.012*math.sin(a+k*1.7)))
+    for i in range(15): a=i/14*6.2832+k*.7; P.append((.072*math.cos(a)*(1+.04*k),(.000-.0105*k)+(.074+.003*k)*math.sin(a),1.572+.021*k+.009*math.sin(a+k*1.7)-.012*math.sin(a)*(k>2)))
     o=tube(P,[.020+.004*math.sin(i*1.9+k) for i in range(15)],SC_,n=18,sub=8,name='scarf'); dm=o.modifiers.new('d','DISPLACE'); tx=bpy.data.textures.new('sc%d'%k,'CLOUDS'); tx.noise_scale=.03; dm.texture=tx; dm.strength=.012
 patch([(C-.30,C+.27,1.56-.02*k) for k in range(20)],-.012,SC_,20,'scarffront',.012)
 # ---------- head ----------
-SK,L_,b_=base('skin',(.30,.19,.14),.55,Subsurface_Weight=.15); HZ=1.735
-hd=[ball((0,.012,HZ+.025),1,SK,(.0755,.0960,.0890)),ball((0,-.030,HZ-.035),1,SK,(.058,.055,.070)),ball((0,-.048,HZ-.090),1,SK,(.034,.030,.026)),ball((0,-.020,HZ-.075),1,SK,(.050,.058,.034)),ball((0,-.072,HZ+.022),1,SK,(.050,.016,.012)),tube([(0,-.080,HZ+.012),(0,-.098,HZ-.018),(0,-.086,HZ-.030)],(.0075,.0110,.0110),SK),ball((0,-.074,HZ-.056),1,SK,(.022,.014,.010)),tube([(0,.02,HZ-.05),(0,.018,HZ-.17)],(.055,.060),SK)]
-for s in(-1,1): hd+=[ball((s*.040,-.052,HZ-.012),1,SK,(.024,.022,.016)),ball((s*.076,.014,HZ-.008),1,SK,(.007,.018,.030),(0,0,s*.35))]
-TILT=Matrix.Translation((0,0,HZ-.12))@Matrix.Rotation(.24,4,'X')@Matrix.Rotation(.20,4,'Z')@Matrix.Translation((0,0,-(HZ-.12)))
-head=fuse(hd,SK,.0045,5,'head'); head.matrix_world=TILT@head.matrix_world
+SK,L_,b_=base('skin',(.060,.040,.031),.55,Subsurface_Weight=.15); HZ=1.735
+hd=[ball((0,.012,HZ+.025),1,SK,(.0755,.0960,.0890)),ball((0,-.030,HZ-.030),1,SK,(.058,.054,.082)),ball((0,-.048,HZ-.090),1,SK,(.034,.030,.026)),ball((0,-.020,HZ-.075),1,SK,(.050,.058,.034)),tube([(0,-.078,HZ+.012),(0,-.090,HZ-.016),(0,-.080,HZ-.026)],(.0070,.0095,.0095),SK),ball((0,-.074,HZ-.056),1,SK,(.022,.014,.010)),tube([(0,.02,HZ-.05),(0,.018,HZ-.17)],(.055,.060),SK)]
+for s in(-1,1): hd+=[ball((s*.034,-.044,HZ-.018),1,SK,(.026,.024,.026)),ball((s*.076,.014,HZ-.008),1,SK,(.007,.018,.030),(0,0,s*.35))]
+TILT=Matrix.Translation((0,0,HZ-.150))@Matrix.Rotation(.24,4,'X')@Matrix.Rotation(.20,4,'Z')@Matrix.Scale(1.10,4)@Matrix.Translation((0,0,-(HZ-.12)))
+head=fuse(hd,SK,.0040,16,'head'); head.matrix_world=TILT@head.matrix_world
 # thick swept-back hair, individual strands
 C0=np.array((0,.012,HZ+.025)); E=np.array((.0775,.0980,.0915)); NS,NP=(26000,15); pos=[]
 clump=rng.normal(size=(260,3)); clump/=np.linalg.norm(clump,axis=1)[:,None]; cj=rng.normal(size=(260,3))
@@ -173,20 +181,22 @@ while len(pos)<NS:
     d=rng.normal(size=3); d/=np.linalg.norm(d)
     if d[1]<.20 and d[2]<.10+.45*max(0,-d[1]): continue
     if d[2]<-.42: continue
-    if d[1]<-.35 and d[2]<.42+.25*abs(d[0]): continue
-    p=C0+E*d; k=int(np.argmax(clump@d)); fr=max(0,-d[1]*.9+.35)*max(0,d[2])**.5; side=abs(d[0]); ln=(.120 if d[2]>.35 else .055)*(1+.2*rng.normal()); lift=.026*fr+.002+.006*max(0,d[2]); Q=[p.copy()]; q=p.copy(); st_=ln/(NP-1)
+    if d[1]<-.30 and d[2]<.60+.12*abs(d[0]): continue
+    p=C0+E*d; k=int(np.argmax(clump@d)); fr=max(0,-d[1]*.9+.35)*max(0,d[2])**.5; side=abs(d[0]); ln=(.140 if d[2]>.35 else .050+.10*max(0,d[2]))*(1+.2*rng.normal()); lift=.050*fr+.003+.016*max(0,d[2]); Q=[p.copy()]; q=p.copy(); st_=ln/(NP-1)
     for i in range(1,NP):
-        t=i/(NP-1); n=(q-C0)/E; n/=np.linalg.norm(n); flow=np.array((d[0]*.25+.10*cj[k,0]+.10,1.0,-.30-.9*t+.12*cj[k,1])); flow-=n*flow@n; flow/=np.linalg.norm(flow); up=n*(1.25*fr*(1-t*2.6)+.04*(1-t)) ; v=flow+up+.035*rng.normal(size=3)+.07*cj[k]*np.sin(t*5+k); q=q+v/np.linalg.norm(v)*st_; r=(q-C0)/E; l=np.linalg.norm(r); mn=1.03+.05*np.sin(t*3.1)
+        t=i/(NP-1); n=(q-C0)/E; n/=np.linalg.norm(n); flow=np.array((d[0]*.25+.10*cj[k,0]+.10,1.0,(-.10-.75*t if q[1]>C0[1]+.01 else .12)+.10*cj[k,1])); flow-=n*flow@n; flow/=np.linalg.norm(flow); up=n*(1.9*fr*(1-t*2.3)+.10*(1-t)) ; v=flow+up+.035*rng.normal(size=3)+.07*cj[k]*np.sin(t*5+k); q=q+v/np.linalg.norm(v)*st_; r=(q-C0)/E; l=np.linalg.norm(r); mn=1.03+.05*np.sin(t*3.1)
         if l<mn: q=C0+(q-C0)*mn/l
-        hh=1+(lift+.006)/.08
+        hh=1+(lift+.008)/.08
         if l>hh: q=C0+(q-C0)*(hh/l*.5+.5)
         Q.append(q.copy())
     pos.append(Q)
 P=np.array(pos,dtype=np.float32); T4=np.array(TILT); P=(P@T4[:3,:3].T+T4[:3,3]).astype(np.float32); hc=bpy.data.hair_curves.new('hair'); hc.add_curves([NP]*NS); hc.attributes['position'].data.foreach_set('vector',P.ravel()); ra=hc.attributes.get('radius') or hc.attributes.new('radius','FLOAT','POINT'); ra.data.foreach_set('value',np.tile(np.linspace(.000075,.000022,NP),NS).astype(np.float32)); ho=bpy.data.objects.new('hair',hc); S.collection.objects.link(ho)
 HM=bpy.data.materials.new('hairm'); HM.use_nodes=True; q=HM.node_tree; q.nodes.clear(); oo=q.nodes.new('ShaderNodeOutputMaterial'); hh=q.nodes.new('ShaderNodeBsdfHairPrincipled'); hh.parametrization='COLOR'; [setattr(i,'default_value',v) for n_,v in(('Color',(.0035,.0028,.0026,1)),('Roughness',.24),('Radial Roughness',.35)) for i in hh.inputs if i.name==n_]; q.links.new(hh.outputs[0],oo.inputs[0]); hc.materials.append(HM)
-cp=ball((0,.014,HZ+.027),1,mat('cap',(.010,.008,.007),.8),(.0775,.0975,.0905)); bm=bmesh.new(); cp.data.transform(cp.matrix_world); cp.matrix_world=Matrix.Identity(4); bm.from_mesh(cp.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<HZ+(.035 if v.co.y<.035 else -.03) or(v.co.y<-.035 and v.co.z<HZ+.065)],context='VERTS'); bm.to_mesh(cp.data); cp.matrix_world=TILT
+cp=ball((0,.014,HZ+.027),1,mat('cap',(.010,.008,.007),.8),(.0775,.0975,.0905)); bm=bmesh.new(); cp.data.transform(cp.matrix_world); cp.matrix_world=Matrix.Identity(4); bm.from_mesh(cp.data); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v.co.z<HZ+(.035 if v.co.y<.035 else -.03) or(v.co.y<-.035 and v.co.z<HZ+.092)],context='VERTS'); bm.to_mesh(cp.data); cp.matrix_world=TILT
+if VIEW=='head':
+    world((.35,.37,.42),.25); spot((.9,1.0,2.6),(0,0,1.72),60,40,(1,.92,.82),.6,.05); spot((-1.0,.6,2.0),(0,0,1.7),30,40,(.8,.88,1),.6,.1); shoot('H_head',(.55,-1.0,1.72),(0,0,1.68),60,1.12,4,4); sys.exit(0)
 # ---------- file carried at his side, gloved fingers curled under it ----------
-RF=leather('redfile',(.42,.002,.006),(.36,.20,.14),.5,.6); pg=mat('pages',(.52,.45,.33),.95,noise=30); fx=.322; piv=Matrix.Translation((fx,-.045,.985))@Matrix.Rotation(-.07,4,'Y')@Matrix.Rotation(.10,4,'X')
+RF=leather('redfile',(.42,.002,.006),(.36,.20,.14),.5,.6); pg=mat('pages',(.52,.45,.33),.95,noise=30); fx=.322; piv=Matrix.Translation((fx-.012,-.040,.985))@Matrix.Rotation(-.85,4,'Z')@Matrix.Rotation(-.07,4,'Y')@Matrix.Rotation(.10,4,'X')
 def put(o): o.matrix_world=piv@o.matrix_world; return o
 for s,t in((-1,.004),(1,.004)): put(box((s*.013,0,-.02),(t,.335,.250),RF,.0015))
 put(box((0,-.004,-.018),(.019,.322,.236),pg,.001)); [put(box((random.uniform(-.008,.008),-.17-random.uniform(0,.008),-.02+random.uniform(-.004,.004)),(.0007,.03,.225+random.uniform(-.02,.01)),pg,0,(random.uniform(-.02,.02),0,0))) for _ in range(9)]
@@ -232,6 +242,6 @@ for i in range(16):
     p=(random.uniform(-1.5,1.5),random.uniform(-1.2,6)); bm=bmesh.new(); s=random.uniform(.05,.12); R=[[bm.verts.new(((i_-3)*s/3*1.4,(j_-3)*s/3,.010*nz.noise(Vector((i_*.6,j_*.6,i)))+.006)) for i_ in range(7)] for j_ in range(7)]; [bm.faces.new((R[y][x],R[y][x+1],R[y+1][x+1],R[y+1][x])) for x in range(6) for y in range(6)]; q=M_(bm,pg,'scrap'); q.location=(*p,.012); q.rotation_euler=(0,0,random.uniform(0,6))
 # ---------- air + light ----------
 fg=bpy.data.materials.new('fog'); fg.use_nodes=True; q=fg.node_tree; q.nodes.clear(); o_=q.nodes.new('ShaderNodeOutputMaterial'); v_=q.nodes.new('ShaderNodeVolumeScatter'); v_.inputs['Density'].default_value=float(os.environ.get('FOG','.042')); v_.inputs['Anisotropy'].default_value=.55; q.links.new(v_.outputs[0],o_.inputs['Volume']); bx=box((0,14,4.4),(4.66,38,8.9),fg,0); S.cycles.volume_bounces=1
-world((.010,.014,.022),.6); spot((.55,9.0,3.4),(0,0,1.1),1700,34,(1,.84,.66),.6,.10); spot((-1.5,2.6,3.0),(0,0,1.45),330,32,(1,.86,.70),.6,.05); spot((1.9,-1.9,3.0),(0,0,1.0),30,44,(.52,.68,1),1,.35); spot((1.2,-1.5,1.1),(.33,0,.92),34,17,(.95,.97,1),1,.15)
+world((.010,.014,.022),.6); spot((.55,9.0,3.4),(0,0,1.1),1700,34,(1,.84,.66),.6,.10); spot((-1.5,2.6,3.0),(0,0,1.45),330,32,(1,.86,.70),.6,.05); spot((2.1,.75,2.1),(.1,0,1.05),150,44,(.80,.88,1),.9,.12); spot((-2.0,.55,1.9),(-.1,0,1.05),110,44,(1,.88,.72),.9,.12); spot((1.9,-1.9,3.0),(0,0,1.0),30,44,(.52,.68,1),1,.35); spot((1.2,-1.5,1.1),(.33,0,.92),70,17,(1,.97,.93),1,.15)
 cam={'full':((.42,-3.95,.55),(.03,0,.90),47,3.9,2.8),'close':((.42,-1.45,1.50),(.01,0,1.47),46,1.45,3.2),'hand':((1.05,-1.10,1.02),(.27,-.03,.92),46,1.35,4),'back':((-.75,2.6,1.2),(0,0,1.02),40,2.6,2.8)}[VIEW]
 shoot('H_'+VIEW,cam[0],cam[1],cam[2],cam[3],cam[4],6)
