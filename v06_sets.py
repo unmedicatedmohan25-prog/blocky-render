@@ -49,7 +49,7 @@ def rockm(name,c=(.27,.235,.185),k=1.,damp=True):
     if damp: w=rmp(M,noi(M,p,1.3*k,8,.6,(1.6,1.6,.35)),.52,.64); col=mix(M,w,col,mix(M,.62,col,(.012,.012,.011))); L.new(mix(M,w,(.86,.86,.86),(.24,.24,.24)),b.inputs['Roughness'])
     L.new(col,b.inputs['Base Color']); bmp(M,b,[(n3,.55,.006/k),(n2,.7,.025/k)]); return M
 @once
-def brickm(name,a=(.235,.150,.098),c=(.105,.066,.048)):
+def brickm(name,a=(.235,.165,.118),c=(.110,.074,.057)):
     M,L,b=base(name,a,.88); p=co(M,True,2); r=rnd(M,2); n=noi(M,p,22,9,.7); n2=noi(M,p,120,5); col=mix(M,r,c,a); col=mix(M,rmp(M,n,.40,.62),mix(M,.5,col,(.03,.024,.02)),col); col=mix(M,rmp(M,n,.62,.72,(0,0,0),(.7,.7,.7)),col,(.30,.275,.24)); col=mix(M,rmp(M,n2,.64,.68),col,(.03,.022,.02)); w=noi(M,co(M),5,10,.72); col=mix(M,rmp(M,w,.50,.66,(0,0,0),(.8,.8,.8)),col,(.30,.28,.245)); w2=noi(M,co(M),2.1,9,.66,(1,1,.4)); col=mix(M,rmp(M,w2,.50,.64,(0,0,0),(.85,.85,.85)),col,(.028,.022,.018)); L.new(col,b.inputs['Base Color']); L.new(rmp(M,w2,.50,.64,(.88,.88,.88),(.38,.38,.38)),b.inputs['Roughness']); bmp(M,b,[(n2,.8,.002),(n,.9,.006)]); return M
 @once
 def mortarm(name,c=(.30,.285,.25)):
@@ -198,7 +198,8 @@ def brick_proto():
         bpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,-80)); o=bpy.context.object; bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm,edges=bm.edges[:],cuts=19,use_grid_fill=True); D=V((.2275,.086,.0775))
         for v in bm.verts:
             c=V((v.co.x*D.x,v.co.y*D.y,v.co.z*D.z)); q=c*28+V((k*7,2,0)); c.y+=.003*nz.noise(q*2)*(1 if c.y>0 else 1)
-            if v.co.y>.49: c.y+=max(0,.012+.030*nz.noise(q*.9)); c.z-=.010*max(0,nz.noise(q*.7+V((5,0,0))))
+            if v.co.y>.49:
+                ed=min(1,max(0,(max((abs(c.x)-.100)/.012,(abs(c.z)-.026)/.009)))); c.y+=-.004+ed*max(0,.016+.022*nz.noise(q*.9)); c.z-=ed*.010*max(0,nz.noise(q*.7+V((5,0,0))))
             v.co=c
         bm.to_mesh(o.data); bm.free(); o.data.materials.append(mortarm('mortar')); o.data.shade_smooth(); Q.append(proto(o))
     return P,Q
@@ -212,9 +213,9 @@ def brickwall(gap=7,seed=4,upto=None):
     cells=[]
     for k in range(n):
         z=.0375+k*.075; off=.1125*((k+1)%2)
-        for i in range(-6,7):
+        for i in range(-8,9):
             x=i*.225+off; h=1.38 if abs(x)>TW else 1.38+(TH-1.38)*math.sqrt(max(0,1-(max(0,abs(x)-.1)/TW)**2))
-            if abs(x)>TW+.12 or z>h+.10: continue
+            if abs(x)>TW+.42 or z>h+.32: continue
             cells.append((k,x,z))
     C=[]
     for k,x0 in GAP: C.append(min((c for c in cells if c[0]==k and c not in C),key=lambda c:abs(c[1]-x0)))
@@ -222,18 +223,18 @@ def brickwall(gap=7,seed=4,upto=None):
         if c in C: last.append((C.index(c),put(c[1],c[2],C.index(c)>=len(C)-gap)))
         else: laid.append(put(c[1],c[2],upto is not None and c[2]>upto+.06*nz.noise(V((c[1]*3,1,1)))))
     last=[q for _,q in sorted(last,key=lambda t:t[0])]; return laid,last,C
-def tunnel(gap=7,y0=-4.2,y1=4.6,light=True,redbrick=False,side='in',upto=None):
+def tunnel(gap=7,y0=-6.2,y1=4.6,light=True,redbrick=False,side='in',upto=None,plate=False):
     """limestone tunnel along y, 2.4 wide, 2.4 high. Wall at y=0. Workmen's side y<0, sealed side y>0.
     Standing: inside x -.8...8, y .9..2.6 ; mason x -.5...7, y -1.0..-.5 (props keep to the edges)"""
     rk=rockm('lime'); L=y1-y0; W={}
     def f(u,v):
         (x,z),(nx,nz_)=tprof(u); y=y0+v*L; p=V((x,y,z)); d=rockd(p,2); d=max(-.42,min(.42,d)); k=.30 if abs(y)>.25 else .30*(.45+.55*abs(y)/.25); return V((x+nx*(.06+d*k),y+.05*nz.noise(p*3),z+nz_*(.05+d*k)))
-    W['rock']=sheet(f,380,470,rk,name='tunnel')
+    W['rock']=sheet(f,380,560,rk,name='tunnel')
     fl=rockm('dirtfloor',(.135,.115,.088),1.6)
     def g(u,v): x=-1.55+3.1*u; y=y0+v*L; p=V((x,y,0)); return V((x,y,.035*nz.noise(p*1.4)+.022*nz.noise(p*5)+.010*nz.noise(p*17)+.10*max(0,abs(x)-.95)**1.2))
     W['floor']=sheet(g,170,420,fl); pebbles(rk,620,lambda r:(lambda x:(x,r.uniform(y0,y1),.0+.08*max(0,abs(x)-.95)))((1.25*(1-r.random()**1.7))*r.choice((-1,1))),(.007,.085),5)
     W['laid'],W['last'],C=brickwall(gap,4,upto); gx=sum(c[1] for c in C[:2])/2
-    lb=pinst(bpy.data.objects[W['laid'][0][0].name],(gx-.045,-.012,C[0][2]-.0375+.0335),(0,0,.42)); lb.data=lb.data.copy(); W['lastbrick']=lb
+    lb=pinst(bpy.data.objects[W['laid'][0][0].name],(gx-.045,-.012,C[0][2]-.0375+.0335),(0,0,.42)); lb.data=lb.data.copy(); W['lastbrick']=lb; lb.hide_render=upto is not None or plate
     if redbrick: lb.data.materials[0]=brickm('brickred',(.50,.012,.012),(.40,.008,.010))
     blk=mat('cab',(.012,.012,.012),.55); 
     for z,x in((1.86,1.02),(1.79,1.05)): cable([(x+.02*math.sin(y*2.3),y0+y*(L/9),z-.05*abs(math.sin(y*1.57))) for y in range(10)],blk,.011)
@@ -251,10 +252,14 @@ def tunnel(gap=7,y0=-4.2,y1=4.6,light=True,redbrick=False,side='in',upto=None):
     tr=bmesh.new(); q=[tr.verts.new(p) for p in((-.055,0,0),(-.05,.03,.001),(0,.175,.002),(.05,.03,.001),(.055,0,0))]; tr.faces.new(q); T=Matrix.Translation((.50,-1.00,.47))@Euler((-.45,.15,-.5)).to_matrix().to_4x4(); t=M_(tr,st,'trowel',.0022,False); a=tube([(0,.01,.004),(0,-.03,.045),(0,-.055,.05)],(.006,)*3,st,10,6); b=tube([(0,-.05,.05),(0,-.10,.052),(0,-.165,.052)],(.013,.017,.013),hw,14,6)
     for o in(t,a,b): o.matrix_world=T
     lathe([(0,.012),(.105,.012),(.110,.0),(.114,0),(.150,.27),(.156,.275),(.156,.282),(.146,.282),(.108,.02),(0,.02)],metalm('pail',(.16,.165,.16),.5,.4,.8,1,3),40,(.98,-1.60,.02)); rod((.95,-2.15,.03),(1.15,-2.35,1.15),.017,hw); lathe([(0,0),(.11,.01),(.13,.05),(.10,.16),(.02,.19)],st,24,Matrix.Translation((.94,-2.13,.0))@Matrix.Scale(.25,4,(0,1,0)))
-    rod((-1.13,-.95,1.72),(-.98,-.95,1.76),.006,st); lantern((-.985,-.95,1.42),34 if light else 0,True)
+    rod((-1.15,-.80,1.80),(-.80,-.80,1.84),.007,st); lantern((-.80,-.80,1.50),26 if light and not plate else 0,not plate)
     if light:
-        if side=='in': spot((.62,-1.25,2.34),(.10,0,1.63),4200,34 if upto is None else 70,(1,.84,.62),.4,.03); spot((-.3,-3.4,1.7),(0,0,1.3),420,60,(1,.78,.52),.9,.15); area((1.05,2.6,2.0),(-.3,0,1.2),16,.5,(.50,.66,1)); fog(.10,(0,(y0+y1)/2,1.3),(3.0,L-.1,3.0))
-        else: spot((-1.02,-.62,2.02),(.55,.10,1.0),170,100,(1,.78,.50),1,.03); spot((1.0,-3.4,2.2),(.2,0,1.0),26,60,(.50,.66,1),1,.3); fog(.030,(0,(y0+y1)/2,1.3),(3.0,L-.1,3.0)); spot((.3,1.6,.8),(.15,0,1.6),6,60,(.5,.66,1),1,.1)
+        if side=='in': spot((.62,-1.25,2.34),(.10,0,1.63),4200,34 if upto is None else 70,(1,.84,.62),.4,.03); spot((-.3,-3.4,1.7),(0,0,1.3),420,60,(1,.78,.52),.9,.15); area((1.05,1.9,2.1),(-.4,0,1.1),26,.35,(.50,.66,1)); fog(.10,(0,(y0+y1)/2,1.3),(3.0,L-.1,3.0))
+        elif plate:
+            m=metalm('platem',(.10,.115,.11),1.0,.55,.4,0,1.0,.4); q=sheet(lambda u,v:V(((u-.5)*1.86+.02,-.30+.10*v+.014*math.sin(u*78)+.05*nz.noise(V((u*3,v*3,2)))+(.10*max(0,u-.8)*5*max(0,v-.6)*2.5),-.02+2.02*v+.03*nz.noise(V((u*4,0,7))))),260,90,m,name='plate'); q.modifiers.new('s','SOLIDIFY').thickness=.002; W['plate']=q
+            sheet(lambda u,v:V((-.72+.045*(u-.5)+.05*math.sin(v*5)*v,-.33-.16*math.sin(v*2.6),1.98-.42*v+.12*v*v)),4,40,mat('tapew',(.40,.34,.10),.6)).modifiers.new('s','SOLIDIFY').thickness=.0008
+            spot((.25,-3.1,1.55),(-.05,-.2,1.25),150,34,(.93,.97,1),.8,.01); spot((.25,-3.1,1.55),(0,-.2,1.2),14,95,(.93,.97,1),1,.01); fog(.045,(0,(y0+y1)/2,1.3),(3.0,L-.1,3.0))
+        else: spot((-.80,-.72,1.70),(.55,.10,1.0),120,140,(1,.78,.50),1,.03); spot((1.0,-3.4,2.2),(.2,0,1.0),26,60,(.50,.66,1),1,.3); fog(.030,(0,(y0+y1)/2,1.3),(3.0,L-.1,3.0)); spot((.3,1.6,.8),(.15,0,1.6),6,60,(.5,.66,1),1,.1)
     return W
 # ============ 2. sealed chamber ============
 CH=dict(x=2.75,y0=-.2,y1=17.8,h=2.45)  # heritage record: about 18 x 5.5 m
@@ -390,9 +395,9 @@ def calendar(l,rz=0):
     for o in O: o.matrix_world=Matrix.Translation(l)@Matrix.Rotation(rz,4,'Z')@o.matrix_world
 def bulb(l,z,e,on=True,sh=.20):
     "enamel shade on a flex; l = bulb position, z = ceiling"
-    x,y,b=l; en=metalm('shade',(.030,.050,.040),.35,.3,0,1,3); lathe([(.028,.16),(.030,.13),(.05,.11),(sh*.65,.055),(sh,0),(sh+.004,-.002),(sh-.004,.002),(sh*.62,.050),(.03,.10),(.024,.13)],en,48,(x,y,b)); cable([(x,y,z),(x+.004,y,(z+b)/2),(x,y,b+.15)],mat('cab2',(.02,.018,.015),.7),.0045,8); g=lathe([(0,-.035),(.018,-.030),(.030,-.008),(.027,.015),(.014,.040),(.013,.06)],glow('bulbg',(1,.74,.42),24 if on else .1),24,(x,y,b+.01)); g.visible_shadow=False
+    x,y,b=l; en=metalm('shade',(.030,.050,.040),.35,.3,0,1,3); lathe([(0,.165),(.028,.16),(.030,.13),(.05,.11),(sh*.65,.055),(sh,0),(sh+.004,-.002),(sh-.004,.002),(sh*.62,.050),(.03,.10),(.024,.13)],en,48,(x,y,b)); cable([(x,y,z),(x+.004,y,(z+b)/2),(x,y,b+.15)],mat('cab2',(.02,.018,.015),.7),.0045,8); g=lathe([(0,-.035),(.018,-.030),(.030,-.008),(.027,.015),(.014,.040),(.013,.06)],glow('bulbg',(1,.74,.42),24 if on else .1),24,(x,y,b+.01)); g.visible_shadow=False
     if on: point((x,y,b-.005),e,(1,.76,.48),.03)
-def chamber(light=True):
+def chamber(light=True,ruin=False,room=True):
     """sealed room along y: x -2.75..2.75, y -.2..17.8, 2.45 high, cork floor.
     Standing: aisle x -1.3..1.0, y 1.2..14. Radio operator sits at (1.30,3.35) facing +x. Bicycle rider at (1.62,6.6) facing +y."""
     W,Y0,Y1,H=CH['x'],CH['y0'],CH['y1'],CH['h']; pm=plastm('lime2')
@@ -402,7 +407,7 @@ def chamber(light=True):
         elif q>T-s: x,z,n=W,T-q,(1,0)
         else: t=math.pi*(1-(q-s)/(T-2*s)); c=math.cos(t); e=math.copysign(abs(c)**.75,c); x,z,n=W*e,s+(H-s)*math.sin(t)**.62,(c,math.sin(t))
         p=V((x,y,z)); d=.30*facet(p,1.1,3)+.10*facet(p,.4,5)+.25*nz.noise(p*.9)+.05*nz.noise(p*6); d*=.16*(.35+.65*min(1,max(0,z-.9)/1.2)); return V((x+n[0]*d,y,z+n[1]*d))
-    sheet(f,330,520,pm,name='chamber'); 
+    shell=sheet(f,330,520,pm,name='chamber')
     for y,s in((Y1,1),(Y0,-1)): sheet(lambda u,v:V((-W-.2+(2*W+.4)*u,y+.05*nz.noise(V((u*7,v*4,s)))+.04*facet(V((u*5,v*2.4,s)),.6,2),(H+.2)*v)),160,90,pm)
     ck=corkm('cork'); I=[]; r=random.Random(9)
     for i in range(18):
@@ -410,6 +415,12 @@ def chamber(light=True):
             if r.random()<.012: continue
             I.append(((-W+.02+.305*(i+.5),Y0+.31*(j+.5),-.004+r.uniform(-.0015,.0015)),(.302,.307,.012),(r.uniform(-.002,.002),r.uniform(-.002,.002),0)))
     boxes(I,ck,.0015,'cork'); box((0,(Y0+Y1)/2,-.03),(2*W+.3,Y1-Y0+.3,.04),rockm('dirtfloor',(.135,.115,.088),1.6),0)
+    if ruin:
+        q=set(bpy.data.objects); bicycle((0,0,0)); T=Matrix.Translation((.20,4.75,.10))@Matrix.Rotation(.75,4,'Z')@Matrix.Rotation(math.pi/2*.955,4,'Y'); bpy.context.view_layer.update()
+        for o in set(bpy.data.objects)-q: o.matrix_world=T@o.matrix_world
+        rb=rockm('lime'); pebbles(rb,420,lambda r:(r.gauss(0,1.2),.1+abs(r.gauss(0,1.3)),.0),(.008,.07),6); pebbles(rb,260,lambda r:(r.uniform(-2.5,2.5),r.uniform(1,13),.0),(.005,.03),7); w=plankm('bunkwood2',(.15,.105,.066),1,.35); boxes([((-1.9,6.2,.05),(.10,1.9,.04),(0,.03,.2)),((-1.6,6.6,.085),(.10,1.7,.04),(.03,0,-.5)),((1.9,8.0,.06),(.3,1.5,.03),(0,.05,.3))],w,.003); tank((0,17.2,.12),4.3,.9,2.0)
+        if light: world((.012,.016,.024),.1); spot((.10,-.05,1.55),(.25,4.9,.1),420,30,(.95,.97,1),.6,.012); spot((.10,-.05,1.55),(0,8,.9),60,80,(.95,.97,1),1,.012); fog(.028,(0,(Y0+Y1)/2,1.2),(2*W+.1,Y1-Y0-.1,2.5))
+        return shell
     for k,y in enumerate((4.05,6.25,8.45)): bunk(-2.30,y,k)
     # radio desk on the right wall
     table((2.24,3.35,0),(.72,1.35,.76)); radio((2.34,3.45,.76),-math.pi/2,False); mug((2.04,2.92,.76),2.2); bk=leather('bookc',(.05,.022,.016),(.2,.14,.09),.6,2); pg=mat('page',(.44,.39,.29),.9,noise=9); boxes([((2.10,3.98,.772),(.17,.23,.018),(0,0,.12))],bk,.003); boxes([((2.04,3.13,.768),(.15,.21,.006),(0,0,-.2))],pg,.001); boxes([((2.04,3.13,.7715),(.11,.0022,.0006),(0,0,-.2))]+[((2.04+.0024*k,3.05+k*.016,.7715),(.11,.0018,.0004),(0,0,-.2)) for k in range(10)],ink,0); rod((1.98,3.20,.776),(2.06,3.33,.776),.0035,mat('pencil',(.30,.20,.05),.5))
@@ -421,8 +432,10 @@ def chamber(light=True):
     w=plankm('boxwood',(.20,.145,.090),0,.3); crate((.75,14.6,.0),(.55,.42,.36),w,.2,('RATIONS',)); crate((.82,14.63,.375),(.5,.40,.32),w,-.1); crate((-2.20,2.35,0),(.62,.46,.40),w,.12,('MEDICAL','STORES')); crate((-2.25,2.36,.415),(.52,.42,.30),w,-.06,('OATMEAL',)); cement((-2.18,1.28,0),.25); docbag((-1.62,1.12,0),-.35); mugshelf((-2.62,1.55,1.32)); calendar((2.70,2.35,1.50),-math.pi/2)
     ct=wool('hangcoat',(.050,.052,.055),False)
     for y in(5.18,7.38): rod((-2.70,y,1.80),(-2.56,y,1.82),.007,led); sheet(lambda u,v,y=y:V((-2.57+.035*math.sin(u*math.pi)*(1+.4*math.sin(u*25))+.05*math.sin(u*3.14)*v,y+(u-.5)*(.06+.26*min(1,v*2.4)),1.82-1.0*v)),60,60,ct)
+    if not room: bulb((.10,4.55,2.0),2.5,300); bulb((.0,12.0,2.0),2.5,260); return shell
     if light:
-        bulb((.10,5.05,2.0),2.5,120); bulb((.0,12.4,2.0),2.5,80); world((.012,.016,.024),.1); fog(.011,(0,(Y0+Y1)/2,1.2),(2*W+.1,Y1-Y0-.1,2.5)); spot((-.5,Y0+.4,2.1),(.4,4.2,.8),26,70,(.50,.66,1),1,.25)
+        bulb((.10,4.55,2.0),2.5,230); bulb((.0,12.0,2.0),2.5,150); lantern((-1.62,1.42,1.56),13); rod((-1.62,1.42,1.89),(-1.62,1.42,2.5),.003,bpy.data.materials['black']); world((.012,.016,.024),.1); fog(.011,(0,(Y0+Y1)/2,1.2),(2*W+.1,Y1-Y0-.1,2.5)); spot((-.5,Y0+.4,2.1),(.4,4.2,.8),40,70,(.50,.66,1),1,.25)
+    return shell
 # ============ 3. harbour and the slit ============
 def ship(l,L,rz,kind='cruiser',m=None):
     "warship or merchant ship, L metres long, bow +x"
@@ -453,7 +466,7 @@ def harbour(alt=230.,y0=1500.,light=True):
     boxes([((-60,y0+980,-alt+3),(620,16,9),(0,0,.05)),((420,y0+560,-alt+3),(16,640,9),(0,0,.12))],cn,.5)
     def hill(D,A,sd): return sheet(lambda u,v:V(((u-.5)*D*1.9,D+v*2600,-alt-10+(A*(.42+.75*abs(nz.noise(V((u*7,sd,0))))+.40*nz.noise(V((u*19,sd,1)))+.10*nz.noise(V((u*70,sd+v*6,2)))))*math.sin(min(1,v*1.4)*math.pi/2))),420,24,hl)
     hill(8200,360,1.3); hill(11800,900,4.1); W=glow('town',(1,.66,.34),30); [ball((r.gauss(0,1)*900+R_.choice((-1500,300,1300)),8230+r.uniform(-20,120),-alt+r.uniform(6,60)),r.uniform(2.5,6),W) for _ in range(90)]; [rod((x,8180,-alt+3),(x,8180,-alt+4),4,W) for x in range(-1700,1800,170)]
-    if light: sky((.030,.045,.070),(.004,.007,.016),(.055,.075,.105),1.,.5); sun((-.10,-1,-.105),.9,(.72,.84,1),3.0); sun((.6,.35,-.45),.10,(.6,.75,1),6)
+    if light: sky((.030,.045,.070),(.004,.007,.016),(.055,.075,.105),1.,.5); sun((-.10,-1,-.105),.42,(.72,.84,1),3.0); sun((.6,.35,-.45),.10,(.6,.75,1),6)
 SLIT=dict(w=.36,h=.020,z=1.52,y=.72)  # opening about 2 cm high
 def flag():
     "small plain red flag on the nearest warship"
@@ -461,7 +474,7 @@ def flag():
 def slit(light=True,scale=1.):
     """observation post: rough rock face (y=0) splaying to a slit .36 wide and 2 cm high at y .72, eye height 1.52. Harbour outside.
     Standing: x -.6...6, y -1.1..-.35, facing +y"""
-    rk=rockm('lime'); w,h,z0=SLIT['w']/2*scale,SLIT['h']/2*scale,SLIT['z']
+    rk=rockm('lime3',(.27,.25,.215),1.7); w,h,z0=SLIT['w']/2*scale,SLIT['h']/2*scale,SLIT['z']
     def sq(a,e): c,s=math.cos(a),math.sin(a); k=(abs(c)**e+abs(s)**e)**(-1/e); return c*k,s*k
     def f(u,v):
         a=u*6.28319
@@ -470,7 +483,7 @@ def slit(light=True,scale=1.):
         else: t=(v-.55)/.45; q=t**1.6*3.2; sx,sz=.44+q,.36+q; e=5-1.*t; y=.03-.03*min(1,t*12)-.10*t; k=.18+.32*min(1,t*2.5)
         c,s=sq(a,e); p=V((c*sx,y,z0+s*sz)); 
         if v<.55: p.z-=.0
-        d=rockd(p*1.0,6)*.22*k/.3; n=V((c,0,s)) if v<.5 else V((c*.3,-1,s*.3)); return p+n*(abs(d) if v<.22 else d)+V((0,0,s*.004*nz.noise(p*22)))
+        d=(rockd(p*2.3,6)*.55+.35*nz.noise(p*9)+.2*nz.noise(p*24))*.30*k/.3; n=V((c,0,s)) if v<.5 else V((c*.3,-1,s*.3)); return p+n*(abs(d) if v<.22 else d)+V((0,0,s*.004*nz.noise(p*22)))
     sheet(f,620,330,rk,True,'slitwall'); bt=.30
     sh=plankm('scaf2',(.13,.092,.058),0,.3); boxes([((.0,.12,z0-.345),(1.02,.30,.030),(.0,0,.004)),((.0,-.06,z0-.345),(1.02,.05,.030),(0,0,.004))],sh,.003); boxes([((x,.10,z0-.45),(.05,.24,.20)) for x in(-.40,.40)],sh,.003); T=z0-.330
     # binoculars resting on the sill
@@ -487,9 +500,21 @@ def slit(light=True,scale=1.):
     before=set(bpy.data.objects); harbour(light=light); flag()
     for o in set(bpy.data.objects)-before:
         if o.type!='LIGHT' : o.location=o.location+V((0,0,z0)) if o.type!='X' else o.location
-    if light: spot((-1.25,-.95,2.15),(.0,.20,1.28),105,48,(1,.76,.48),.9,.03); spot((1.0,-.7,2.3),(.0,.2,1.5),9,60,(.5,.66,1),1,.2)
+    if light: spot((-.72,-1.05,2.30),(.0,.10,1.25),120,50,(1,.80,.56),.9,.03); spot((1.0,-.7,2.3),(.0,.2,1.5),9,60,(.5,.66,1),1,.2)
 # ============ 4. the Rock from outside ============
 def sandh(x,y): return -.10+.55*math.exp(-((y-3)/6.5)**2)+.10*nz.noise(V((x*.4,y*.41,0)))+.03*nz.noise(V((x*1.83,y*2.06,0)))+.008*nz.noise(V((x*8.3,y*8.8,0)))-max(0,y-12)*.07
+def cutaway():
+    "the Rock cut open like a dolls' house: the sealed room, true size (18 m wide), high in the north face. returns (camera point near, room centre)"
+    rockout(); bpy.context.view_layer.update(); o=bpy.data.objects['therock']; e=V((.1,-.6,1.02)); MI=o.matrix_world.inverted(); d=(V((118,1850,262))-e).normalized(); ok,p,n,i=o.ray_cast(MI@e,(MI.to_3x3()@d).normalized()); P=o.matrix_world@p; f=V((e.x-P.x,e.y-P.y,0)).normalized(); f=(f+V((-.25,0,0))).normalized(); bm=bmesh.new(); bm.from_mesh(o.data); q=[k for k in bm.faces if abs((o.matrix_world@k.calc_center_median()-P).z)<24 and ((o.matrix_world@k.calc_center_median()-P)-f*(o.matrix_world@k.calc_center_median()-P).dot(f)).length<30 and (o.matrix_world@k.calc_center_median()-P).length<60]; bmesh.ops.delete(bm,geom=q,context='FACES'); bm.to_mesh(o.data); bm.free()
+    before=set(bpy.data.objects); sh=chamber(False,False,False); bm=bmesh.new(); bm.from_mesh(sh.data); bmesh.ops.delete(bm,geom=[k for k in bm.faces if k.calc_center_median().x>2.05],context='FACES'); bm.to_mesh(sh.data); bm.free(); st=rockm('cutrock',(.31,.285,.24),.35,False)
+    def g(u,v):
+        a=u*6.28319; e_=9-6.*min(1,v*1.5); c,s_=math.cos(a),math.sin(a); k=(abs(c)**e_+abs(s_)**e_)**(-1/e_); sy=9.0+v**1.5*29; sz=1.26+v**1.5*27; y,z=8.8+c*k*sy,1.22+s_*k*sz; q=V((0,y,z)); b=z+.16*y+.8*nz.noise(q*.12); return V((2.55+min(1,v*8)*(.55*nz.cell(V((0,0,b*.62)))+.35*nz.noise(q*.5)+.18*nz.noise(q*2.2))-6*max(0,v-.8)**1.3,y,z))
+    sheet(g,420,150,st,True,'cutface'); boxes([((0,8.8,-.35),(5.6,18.2,.5))],st,.02); bpy.context.view_layer.update(); z_=math.atan2(f.y,f.x); T=Matrix.Translation(P+f*4.0)@Matrix.Rotation(z_,4,'Z')@Matrix.Translation((0,-8.8,-1.2))
+    for q in set(bpy.data.objects)-before: q.matrix_world=T@q.matrix_world
+    c=P+f*6.5; return c+f*44+V((0,0,-3)),c
+def v_cut(far):
+    a,c=cutaway(); spot(a+V((-20,0,30)),c,9000,60,(.62,.78,1),1,1.) if not far else None
+    snap(*(('06_cutaway',a,c+V((0,0,-1.0)),40,None,8,6) if not far else ('06_cutaway_far',(.1,-.6,1.02),(1.6,40,8.0),52,None,11,5)))
 def rockout(light=True):
     """the Rock seen from low ground to the north-north-west; camera near (0,0,2), rock from y 1500 to 4300, 426 m high.
     Beach and wire in the foreground. Standing: x -2..2, y 3.5..8 on the sand"""
@@ -519,26 +544,29 @@ def rockout(light=True):
     for k,(x,y) in enumerate(P): boxes([((x,y,.78),(.085,.085,1.75),(.05*(-1)**k,.06*(k-1.5),.3*k))],pw,.006)
     for z in(.62,.98,1.36):
         for (a,b),(c,d) in zip(P,P[1:]):
-            n=9; Q=[V((a+(c-a)*i/n,b+(d-b)*i/n-.06,z-.10*math.sin(i/n*math.pi)+.02*math.sin(i*2.1+z*9))) for i in range(n+1)]; tube(Q,(.0026,)*(n+1),st,6,4)
-            for i in range(n*3): q=Q[int(i/3)].lerp(Q[int(i/3)+1],(i%3)/3); e=nz.noise_vector(q*9).normalized()*.026; rod(q-e,q+e,.0014,st,.0004)
-    coil=[V((-3.6+7.2*t,4.35-.6*math.sin(t*3.14)+.36*math.cos(t*145),.62+.36*math.sin(t*145))) for t in np.linspace(0,1,420)]; tube(coil,(.0024,)*420,st,5,1)
+            n=9; Q=[V((a+(c-a)*i/n,b+(d-b)*i/n-.06,z-.10*math.sin(i/n*math.pi)+.02*math.sin(i*2.1+z*9))) for i in range(n+1)]; tube(Q,(.0036,)*(n+1),st,6,4)
+            for i in range(n*3): q=Q[int(i/3)].lerp(Q[int(i/3)+1],(i%3)/3); e=nz.noise_vector(q*9).normalized()*.026; rod(q-e,q+e,.0022,st,.0006)
+    coil=[V((-3.6+7.2*t,4.35-.6*math.sin(t*3.14)+.36*math.cos(t*145),.62+.36*math.sin(t*145))) for t in np.linspace(0,1,420)]; tube(coil,(.0036,)*420,st,5,1)
     if light:
-        sky((.022,.034,.056),(.004,.007,.015),(.045,.060,.085),1.,1.); sun((-.75,.50,-.42),1.25,(.70,.83,1),1.); sun((.9,.1,-.35),.10,(.6,.75,1),5)
-        for a,b,e in(((-160,1600,150),(-1500,2300,2500),.55),((60,1650,240),(760,2600,3000),.50),((-420,1580,40),(420,2700,2700),.40)): beam(a,b,7,95,e)
-        spot((2.8,-1.2,3.2),(.2,4.5,.6),55,50,(.62,.78,1),1,.2)
+        sky((.022,.034,.056),(.004,.007,.015),(.045,.060,.085),1.,1.); sun((-.75,.50,-.42),2.1,(.70,.83,1),1.); sun((.9,.1,-.35),.10,(.6,.75,1),5)
+        for a,b,e in(((-330,1560,12),(-1500,2700,2500),.17),((-40,1600,30),(560,3000,2900),.15),((420,1900,60),(-250,3100,2800),.12)): beam(a,b,5,150,e)
+        spot((3.4,7.5,3.4),(-.2,4.0,.9),420,70,(.62,.78,1),1,.2)
 VIEWS={
  'tunnel':(lambda:tunnel(),('06_tunnel',(.30,3.75,1.22),(-.02,0,1.36),30,3.7,3.5,6)),
  'tunnel_half':(lambda:tunnel(upto=1.12),('06_tunnel_half',(.30,3.75,1.22),(-.02,0,1.36),30,3.7,3.5,6)),
- 'tunnel_out':(lambda:tunnel(side='out'),('06_tunnel_out',(.15,-3.55,1.30),(.03,0,1.22),30,3.4,4,6)),
+ 'tunnel_out':(lambda:tunnel(side='out'),('06_tunnel_out',(.16,-4.55,1.30),(.0,0,1.20),30,4.4,4,6)),
+ 'tunnel_plate':(lambda:tunnel(side='out',plate=True),('06_tunnel_plate',(.10,-3.35,1.42),(-.04,0,1.12),32,3.1,4,6)),
  'chamber':(lambda:chamber(),('06_chamber',(-.15,.35,1.42),(.10,7,1.00),23,5.0,5,6)),
+ 'chamber_ruin':(lambda:chamber(ruin=True),('06_chamber_ruin',(-.10,.15,1.45),(.15,5.5,.55),28,4.6,5,6)),
  'chamber_bike':(lambda:chamber(),('06_chamber_bike',(-.35,4.45,1.15),(1.66,6.35,.62),30,2.75,3.5,6)),
  'chamber_radio':(lambda:chamber(),('06_chamber_radio',(1.04,2.72,1.28),(2.32,3.45,.86),36,1.45,3,6)),
- 'chamber_mugs':(lambda:chamber(),('06_chamber_mugs',(-1.55,1.05,1.52),(-2.62,1.62,1.36),44,1.15,3,6)),
- 'chamber_bag':(lambda:chamber(),('06_chamber_bag',(-.75,.05,.62),(-1.95,1.25,.20),34,1.6,3.5,6)),
- 'chamber_food':(lambda:chamber(),('06_chamber_food',(.25,9.2,1.35),(.45,16,1.02),26,3.2,5,6)),
- 'slit':(lambda:slit(),('06_slit',(.02,-.42,1.60),(0,.72,1.455),34,1.0,11,6)),
+ 'chamber_mugs':(lambda:chamber(),('06_chamber_mugs',(-1.78,.78,1.50),(-2.60,1.58,1.37),38,1.10,3,6)),
+ 'chamber_bag':(lambda:chamber(),('06_chamber_bag',(-.95,-.02,.70),(-1.90,1.22,.22),34,1.45,3.5,6)),
+ 'chamber_food':(lambda:chamber(),('06_chamber_food',(1.35,7.3,1.42),(2.02,15.8,1.02),27,2.6,5,6)),
+ 'slit':(lambda:slit(),('06_slit',(.02,-.80,1.64),(0,.40,1.42),33,.95,9,6)),
  'harbour':(lambda:slit(),('06_harbour',(.0,.655,1.522),(0,2,1.44),40,900,22,6)),
- 'rock':(lambda:rockout(),('06_rock',(.1,-.6,1.15),(0,40,8.6),40,60,11,5)),
+ 'rock':(lambda:rockout(),('06_rock',(.1,-.6,1.02),(1.6,40,8.0),52,60,11,5)),
 }
 if __name__=='__main__' and VIEW in VIEWS:
     f,a=VIEWS[VIEW]; W_=f(); snap(*a)
+if __name__=='__main__' and VIEW in('cutaway','cutaway_far'): v_cut(VIEW=='cutaway_far')

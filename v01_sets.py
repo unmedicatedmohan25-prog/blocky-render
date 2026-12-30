@@ -73,9 +73,9 @@ def wood_(name,c=(.20,.13,.075),kind='obj',ax=0,sc=1,r=.75):
 def cakem(name='cakem',macro=False,ember=False):
     "pressed linseed cake: tan crumb, dark husk flecks, scorched rim"
     M,L,q=base(name,(.46,.32,.18),.9,Specular_IOR_Level=.22); P=co(M,'obj'); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; n=noi(M,P,150,8,.7); f=noi(M,P,700,6,.7); v=N_(M,'ShaderNodeTexVoronoi',Scale=420); L.new(P,v.inputs['Vector'])
-    col=mix(M,t,(.36,.235,.125),(.56,.41,.245)); col=mix(M,thr(M,n,.38,.66),mix(M,.42,col,(.13,.066,.028)),col); col=mix(M,thr(M,f,.60,.68,.8),col,(.70,.57,.38)); col=mix(M,thr(M,v.outputs['Color'],.84,.87,.8),col,(.065,.026,.010)); d=N_(M,'ShaderNodeAttribute',attribute_name='dark').outputs['Fac']; col=mix(M,d,col,(.13,.065,.028))
+    col=mix(M,t,(.34,.205,.100),(.56,.385,.215)); col=mix(M,thr(M,n,.38,.66),mix(M,.42,col,(.13,.066,.028)),col); col=mix(M,thr(M,f,.60,.68,.8),col,(.70,.57,.38)); col=mix(M,thr(M,v.outputs['Color'],.84,.87,.8),col,(.065,.026,.010)); d=N_(M,'ShaderNodeAttribute',attribute_name='dark').outputs['Fac']; col=mix(M,d,col,(.13,.065,.028))
     p=N_(M,'ShaderNodeAttribute',attribute_name='paint').outputs['Fac']; col=mix(M,p,col,mix(M,n,(.42,.0015,.003),(.66,.004,.006))); L.new(col,q.inputs['Base Color']); bump(M,q,[(f,.7,.0007),(n,.8,.0016)])
-    if ember: q.inputs['Emission Color'].default_value=(1,.085,.008,1); L.new(thr(M,noi(M,P,45,6,.7),.50,.66,ember),q.inputs['Emission Strength'])
+    if ember: q.inputs['Emission Color'].default_value=(1,.13,.012,1); L.new(thr(M,noi(M,P,45,6,.7),.50,.66,ember),q.inputs['Emission Strength'])
     return M
 def soil(name,c1,c2,sc=3,kind='pos'):
     M,L,q=base(name,c1,.95,Specular_IOR_Level=.2); P=co(M,kind); a=noi(M,P,sc,10,.7); f=noi(M,P,sc*14,7,.7); L.new(mix(M,f,mix(M,thr(M,a,.38,.62),c1,c2),tuple(x*.25 for x in c1)),q.inputs['Base Color']); bump(M,q,[(f,.8,.012),(a,.5,.03)]); return M
@@ -115,6 +115,17 @@ def cakes(P,m,name='cakes',nu=30,nv=16,tilt=.05,R=None,kinds=3):
         s=k==i; n=s.sum()
         if n: V,F,a=cake_arr(nu,nv,20+i); q=rotz(rng.random(n)*6.28)@rotx(rng.normal(0,tilt,n)) if R is None else R[s]; out.append(many(name,V,F,P[s],q,rng.uniform(.95,1.05,n),m,a))
     return out
+def heap(cx,cy,rx,ry,z0,H,yaw=0,pit=.057):
+    "cake centres piled in jittered packed layers under a dome"
+    P=[]; k=0
+    while k*.0205<H:
+        f=math.sqrt(max(0,1-k*.0205/H)); ny=int(2*ry/(pit*.87))+1
+        for j in range(ny):
+            for i in range(int(2*rx/pit)+1):
+                x,y=-rx+(i+.5*((j+k)%2)+.3*(k%3))*pit+random.gauss(0,.005),-ry+(j+.33*(k%3))*pit*.87+random.gauss(0,.005)
+                if (x/rx)**2+(y/ry)**2<(f+random.gauss(0,.03))**2 and (k==0 or (x/rx)**2+(y/ry)**2>(f-.42)**2): P.append((cx+math.cos(yaw)*x-math.sin(yaw)*y,cy+math.sin(yaw)*x+math.cos(yaw)*y,z0+CH+k*.0205+random.gauss(0,.002)))
+        k+=1
+    return np.array(P)
 def crumbs(P,m,lo=.0006,hi=.0026,name='crumbs'):
     V,F=ell(7,5); n=len(P); V=V*(1+1.3*(rng.random(len(V))-.5))[:,None]; return many(name,V,F,P,rotr(n),(lo+(hi-lo)*rng.random(n)**4)[:,None]*rng.uniform(.6,1.2,(n,3)),m,{'dark':0*V[:,0]+.08,'paint':0*V[:,0]},False)
 def seeds_(P,Nr,m,L=.0021):
@@ -136,7 +147,7 @@ def crate(wd,m=None,w=.46,d=.34,h=.26,full=False,ink_=None,lid=True,hero=False):
     if lid: ps+=[box((0,-d/2+d*(i+.5)/3,h+.004),(w+.02,d/3-.006,.012),wd,.002,(0,0,random.uniform(-.006,.006))) for i in range(3)]
     nl=mat('nail',(.10,.09,.08),.4,.9); ps+=[ball((x+random.uniform(-.01,.01),-d/2-.0185,z),.0035,nl,(1,.4,1)) for x in(-w/2+.03,w/2-.03) for z in(.045,.12,.2)]
     if full:
-        n=170; P=np.stack([rng.uniform(-w/2+.04,w/2-.04,n),rng.uniform(-d/2+.04,d/2-.04,n),h-.055+rng.uniform(0,.05,n)],-1); ps+=cakes(P,m,'c',30,16,.35)
+        P=heap(0,0,w/2+.02,d/2+.02,h-.075,.13); P=P[(np.abs(P[:,0])<w/2-.03)&(np.abs(P[:,1])<d/2-.03)]; ps+=cakes(P,m,'c',36,20,.28)
     return join(ps,'crate')
 def rock(l,s,m,seed=0,n=46):
     V,F=ell(n,n//2); e=seed*7.3; V=V*(1+.75*(fbm(V[:,0]*1.1+e,V[:,1]*1.1,V[:,2]*1.1,5)-.5)+.12*(np.round(fbm(V[:,0]*2+e,V[:,1]*2,V[:,2]*2,2)*5)/5-.5))[:,None]; o=npm('rock',V*np.array(s),F,m); o.location=l; o.rotation_euler=(0,0,seed*1.7); return o
@@ -208,7 +219,7 @@ def bricks(name,x0,x1,z0,z1,y,m,hole=None,bw=.225,bh=.075,dp=.11,gap=.010):
             x,z=x0+(i+.5*(j%2))*bw,z0+(j+.5)*bh
             if not(hole and hole(x,z)): P.append((x,y+dp/2+random.gauss(0,.0025),z))
     n=len(P); V,F=CUBE; o=many(name,V,F,np.array(P),rotz(rng.normal(0,.010,n))@rotx(rng.normal(0,.008,n)),np.array([bw-gap,dp,bh-gap])*rng.uniform(.985,1.01,(n,3)),m,None,False); d=o.modifiers.new('b','BEVEL'); d.width=.0045; d.segments=2; return o
-def brickm(name='brickm',c1=(.13,.050,.030),c2=(.24,.105,.062),soot=.5):
+def brickm(name='brickm',c1=(.085,.034,.024),c2=(.30,.135,.080),soot=.5):
     M,L,q=base(name,c1,.9); P=co(M); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; a=noi(M,P,2.2,9,.65); f=noi(M,P,70,7,.7); c=mix(M,t,c1,c2); c=mix(M,thr(M,f,.55,.70,.7),c,tuple(x*.3 for x in c1)); c=mix(M,thr(M,a,.40,.66,soot),c,(.016,.013,.012)); L.new(c,q.inputs['Base Color']); bump(M,q,[(f,.8,.004)]); return M
 # ================= 1 bakery =================
 def bakery(mark=True):
@@ -229,7 +240,7 @@ def bakery(mark=True):
     for i in range(70): q=ro.copy(); q.location=(0,-1.4+i*.3,.822); S.collection.objects.link(q)
     T=[tray(st,cm,miss=[0,.03,.06][k]) for k in range(3)]; N0=tray(st,cm,13,8,64,40,.01); N1=tray(st,cm,13,8,64,40,.03)
     for i in range(34): cp((N0,N1)[i%2] if i<4 else T[i%3],(random.uniform(-.012,.012),-.95+i*.60,.876),(0,0,random.gauss(0,.014)+(3.1416 if random.random()<.5 else 0)))
-    if mark: h=hero_cake(cm,1,True,420,240,'marked_cake'); h.location=(.02,-.42,.876+.004+CH*3.15); h.rotation_euler=(.36,.05,-.12); h.scale=(1.06,)*3; h['note']='the one red mark'
+    if mark: h=hero_cake(cm,1,True,420,240,'marked_cake'); h.location=(.045,-.50,.876+.004+CH*3.15); h.rotation_euler=(.36,.05,-.12); h.scale=(1.08,)*3; h['note']='the one red mark'
     P=np.stack([rng.uniform(-.44,.44,900),rng.uniform(-1.2,4,900),np.full(900,.877)],-1); crumbs(P,cm,.001,.004)
     # tall tray trolleys both sides
     B=[]
@@ -248,10 +259,18 @@ def bakery(mark=True):
     for i in range(5): y=2.4+i*4.2; rod((-1.55,y-.07,3.7),(-1.55,y+.07,3.7),.24,fr); rod((-.72,y-.06,.55),(-.72,y+.06,.55),.16,fr); [box(((-1.55-.72)/2+d,y,(3.7+.55)/2),(.006,.09,3.23),lb,0,(0,-.258,0)) for d in(-.20,.20)]
     for z,r in((3.45,.055),(3.62,.032),(3.75,.032)): rod((2.95,-3,z),(2.95,23,z),r,fr)
     rod((2.95,3.2,0),(2.95,3.2,3.45),.04,fr); bpy.ops.mesh.primitive_torus_add(major_radius=.12,minor_radius=.012,location=(2.86,3.2,1.4),rotation=(0,1.5708,0)); fin(bpy.context.object,worn_('wheel',(.10,.085,.06),r=.5,chips=.62),True)
+    # floor clutter along the right lane: feed sacks, bucket, broom, crates, puddle, scattered cakes
+    sk,L,q=base('sack',(.23,.17,.10),.95); P=co(sk,'obj'); wv=noi(sk,P,260,3); L.new(mix(sk,noi(sk,P,5,8),(.12,.085,.05),(.32,.24,.14)),q.inputs['Base Color']); bump(sk,q,[(wv,.6,.003),(noi(sk,P,9,5),.6,.03)]); V,F=ell(40,26); sh=np.sign(V)*np.abs(V)**.62; sh=sh*np.array([.27,.42,.12])*(1+.35*(fbm(V[:,0]*2,V[:,1]*2,V[:,2]*2,4)-.5))[:,None]; Sk=npm('sack',sh,F,sk)
+    for x,y,z,a in((1.50,1.25,.11,.2),(1.55,2.15,.11,-.1),(1.51,1.65,.31,.35),(1.52,6.2,.11,.1),(1.50,7.0,.11,-.2)): cp(Sk,(x,y,z),(0,random.uniform(-.05,.05),a))
+    cw=wood_('crwood',(.17,.11,.06),'obj',0); c1,c2=crate(cw),crate(cw,cm,full=True,lid=False); [cp(o,l,(0,0,a)) for o,l,a in((c1,(1.32,-.35,0),.2),(c2,(1.30,-.36,.275),.05),(c1,(1.42,4.2,0),-.2),(c1,(1.40,4.18,.275),.1),(c1,(-1.35,5.2,0),.3))]; tpl(Sk,c1,c2)
+    lathe([(.0,.004),(.12,.004),(.15,.27),(.156,.275)],st,(1.18,3.25,0)); wt=mat('puddle',(.012,.012,.012),.03); [npm('puddle',np.stack([x0+rr*np.cos(t),y0+1.7*rr*np.sin(t),0*t+.0022],-1),[tuple(range(60))],wt,None,False) for x0,y0,k in((1.05,.55,1),(.92,2.6,.7),(1.15,5.0,1.2)) for t in[np.arange(60)/60*6.28319] for rr in[k*(.20+.22*fbm(np.cos(t)*1.3+x0*9,np.sin(t)*1.3+y0,0,4))]]
+    n=16; cakes(np.stack([rng.uniform(.62,1.5,n),rng.uniform(-.8,5,n),np.full(n,CH+.001)],-1),cm,'dropped',44,26,.05)
     # close to the lens: enamel scoop bin edge and hanging gloves rail
     rod((.36,-1.02,.99),(.36,-.80,.99),.010,st)
+    for s in(-1,1):
+        for i in range(4): hood((s*1.72,2.1+i*4.6,2.75),en,240,(1,.82,.60),.25,2.0,116)
     for i in range(8): y=.85+i*2.6; hood((.0,y,2.35),en,(230 if i else 330),(1,.84,.62),.25,2.4,104)
-    spot((-2.6,20,4.4),(0,3,.9),2600,46,(.55,.70,1),1,.4); spot((2.7,-1.8,3.2),(0,.6,.9),60,50,(.55,.68,1),1,.4); spot((-.9,-1.5,2.0),(.02,-.35,.90),34,34,(1,.90,.74),.9,.05); [spot((s*.55,y,2.9),(s*2.4,y+1.2,1.0),210,80,(1,.84,.64),.9,.1) for s in(-1,1) for y in(.4,4.6)]
+    spot((-2.6,20,4.4),(0,3,.9),2600,46,(.55,.70,1),1,.4); spot((2.7,-1.8,3.2),(0,.6,.9),60,50,(.55,.68,1),1,.4); spot((-.9,-1.5,2.0),(.02,-.35,.90),34,34,(1,.90,.74),.9,.05)
     box((0,10,2.45),(6.3,27,4.8),volm('air',.022),0); box((0,8.2,1.75),(2.2,11,1.7),volm('steam',.34,(1.5,(1,.7,.55),.50,.72),an=.3),0); S.cycles.volume_bounces=0; world((.010,.014,.022),.5)
 # ================= 2 cake macro =================
 def cake_macro(mark=True,broken=True):
@@ -273,33 +292,37 @@ def cake_macro(mark=True,broken=True):
 # ================= 3 + 6 island =================
 def isle_h(x,y):
     x,y=np.asarray(x,float),np.asarray(y,float); e=np.hypot((x-1.2)/10.5,(y-7.)/19.)+.22*(fbm(x*.16+3,y*.16,0,3)-.5); return np.maximum(-2.5,1.55*(1-e**2.4)+.62*(fbm(x*.33,y*.33,0,4,2)-.5)+.12*(fbm(x*1.7,y*1.7,0,3,6)-.5))
-def island(sheep_=True,old=False,cam=(0,-4,2.9)):
+def island(sheep_=True,old=False,cam=(0,-4,2.9),far=False):
     """Low heath island 21 x 38 m in grey sea; camera side is the south end. Ground height = isle_h(x,y).
-    STAND: open turf x -1..+2.5, y 1.5..4 (in front of the sheep), men can also stand on the ridge x 0, y 14..18 as silhouettes. SHEEP list = tethered ewes. old=True: decades later, no sheep, fence, rust."""
-    hor=(.20,.225,.25) if not old else (.225,.23,.225); H=150 if not old else 75
+    STAND: open turf x -1..+2.5, y 1.5..4 (in front of the sheep), men can also stand on the ridge x 0, y 14..18 as silhouettes. SHEEP list = tethered ewes. old=True: decades later, no sheep. sheep_='gone': only the stakes, slack ropes and empty collars."""
+    hor=(.20,.225,.25) if not old else (.225,.23,.225); H=210 if not old else 130
     sky(hor,(.055,.066,.085),(.35,1,.16),(1.0,.80,.58) if not old else (.8,.78,.7),.55 if not old else .25,14,1.5,.85,1.7)
     hz=lambda M,d=H:haze(M,hor,d); g0=(.075,.085,.032) if not old else (.13,.105,.050); g1=(.22,.165,.070) if not old else (.33,.24,.12)
     so=hz(soil('turf',(.040,.036,.018),(.075,.060,.030),1.6)); P=co(so); q=so.node_tree.nodes['Principled BSDF']; z=N_(so,'ShaderNodeSeparateXYZ'); so.node_tree.links.new(P,z.inputs[0]); c0=q.inputs['Base Color'].links[0].from_socket; so.node_tree.links.new(mix(so,thr(so,z.outputs[2],.25,.62,0,1),c0,(.030,.028,.026)),q.inputs['Base Color'])
-    grid(-14,16,-12,30,420,560,isle_h,so,'island'); sea(0,-60,hor,60,(9,11),.30,H); foam(isle_h,-14,16,-8,30,hor)
-    gm=hz(grassm('grassm',g0,g1,(.40,.31,.17))); lawn(330000,cam,34,.62,isle_h,lambda x,y:isle_h(x,y)>.42+.25*fbm(x*2,y*2),.115 if not old else .24,.0036,gm,rmin=.9,clump=1.05,lean=.5,wind=.38)
+    grid(-14,16,-12,30,420,560,isle_h,so,'island'); sea(0,-60 if not far else -240,hor,60,(9,11 if not far else 14),.42 if not far else .55,520 if not old else 300); foam(isle_h,-14,16,-8,30,hor)
+    gm=hz(grassm('grassm',g0,g1,(.40,.31,.17))); None if far else lawn(330000,cam,34,.62,isle_h,lambda x,y:isle_h(x,y)>.42+.25*fbm(x*2,y*2),.115 if not old else .24,.0036,gm,rmin=.9,clump=1.05,lean=.5,wind=.38)
     rk=hz(worn_('rockm',(.085,.082,.078),(.020,.019,.016),(.17,.165,.13),.8,2.6,edge=0,chips=.62,b=.8,bd=.02)); k=0
     for i in range(420):
         x,y=random.uniform(-11,13),random.uniform(-4,28); h=float(isle_h(x,y))
         if -.35<h<.50 or random.random()<.045 and h>0: s=random.uniform(.10,.48)*(1.2 if h<.4 else .7); rock((x,y,h-.05*s),(s,s*random.uniform(.6,1),s*random.uniform(.4,.7)),rk,i,30); k+=1
+    for i,(x,y,k) in enumerate(((.95,-1.9,.30),(1.45,-1.2,.20),(-.35,-2.0,.13),(.42,-.6,.16),(1.7,1.2,.36),(-1.7,2.4,.28))): rock((x,y,float(isle_h(x,y))+k*.10),(k,k*.8,k*.52),rk,70+i,54)
     # far mainland hills across the sound
-    ml=haze(soil('hills',(.030,.034,.030),(.055,.052,.042),.02),hor,430,.93); grid(-420,420,330,760,300,120,lambda x,y:-3+92*smooth(330,560,y)*fbm(x*.006+2.2,y*.006,0,7)**1.35*(1+.5*np.sin(x*.012+.7))-26*np.abs(fbm(x*.017,y*.017,0,6,5)-.5),ml,'hills')
+    ml=haze(soil('hills',(.030,.034,.030),(.055,.052,.042),.02),hor,760,.90); grid(-420,420,330,760,300,120,lambda x,y:-3+92*smooth(330,560,y)*fbm(x*.006+2.2,y*.006,0,7)**1.35*(1+.5*np.sin(x*.012+.7))-26*np.abs(fbm(x*.017,y*.017,0,6,5)-.5),ml,'hills')
     rp=wood_('ropem',(.24,.18,.10),'pos',0,3); sw=wood_('stake',(.15,.11,.07),'pos',2); out=[]
     if sheep_:
         MT=sheepm(); [haze(m,hor,H) for m in MT]; A=[sheep(MT,0.,0),sheep(MT,1.,1),sheep(MT,.35,2)]; bk=worn_('collar',(.05,.03,.02),r=.6,edge=0)
         for i,(x,y,a,k) in enumerate(((-.55,4.6,-.75,0),(1.35,6.4,.9,1),(-1.9,7.8,.4,1),(.45,9.2,-1.2,2),(2.7,10.2,-.4,0),(-1.0,12.0,1.3,1),(1.6,13.4,.5,0),(3.6,14.6,-1.0,1),(-.1,16.0,-.2,2))):
-            h=float(isle_h(x,y)); o=cp(A[k],(x,y,h-.015),(0,0,a),random.uniform(.94,1.05)); out.append(o); R=Matrix.Rotation(a,3,'Z'); gz=(0,1,.35)[k]; c=Vector((x,y,h))+R@Vector((0,-.45-.05*gz,.70-.40*gz)); bpy.ops.mesh.primitive_torus_add(major_radius=.094,minor_radius=.011,location=c+R@Vector((0,-.02,0)),rotation=(.75+.5*gz,0,a)); fin(bpy.context.object,bk,True)
+            h=float(isle_h(x,y))
+            if sheep_=='gone':
+                sx,sy=x+(1.05 if i%2 else -1.0),y+.25; g=float(isle_h(sx,sy)); rod((sx,sy,g-.15),(sx+.02,sy,g+.42),.022,sw,.026); bpy.ops.mesh.primitive_torus_add(major_radius=.094,minor_radius=.011,location=(x,y,h+.035),rotation=(.12,.10,a)); fin(bpy.context.object,bk,True); bpy.ops.mesh.primitive_torus_add(major_radius=.030,minor_radius=.008,location=(sx+.015,sy,g+.33)); fin(bpy.context.object,rp,True); rope([(sx+.02,sy,g+.33),(sx*.8+x*.2,sy-.05,g+.10)]+[(sx+(x-sx)*t+.10*math.sin(t*8),sy+(y-sy)*t+.08*math.cos(t*7),float(isle_h(sx+(x-sx)*t,sy))+.045) for t in(.35,.5,.65,.8,.92)]+[(x+(.094 if sx>x else -.094),y,h+.04)],rp); continue
+            o=cp(A[k],(x,y,h-.015),(0,0,a),random.uniform(.94,1.05)); out.append(o); R=Matrix.Rotation(a,3,'Z'); gz=(0,1,.35)[k]; c=Vector((x,y,h))+R@Vector((0,-.45-.05*gz,.70-.40*gz)); bpy.ops.mesh.primitive_torus_add(major_radius=.094,minor_radius=.011,location=c+R@Vector((0,-.02,0)),rotation=(.75+.5*gz,0,a)); fin(bpy.context.object,bk,True)
             sx,sy=x+(1.05 if i%2 else -1.0),y+.25; g=float(isle_h(sx,sy)); rod((sx,sy,g-.15),(sx+.02,sy,g+.42),.022,sw,.026); bpy.ops.mesh.primitive_torus_add(major_radius=.030,minor_radius=.008,location=(sx+.015,sy,g+.33)); fin(bpy.context.object,rp,True); tether(c+R@Vector((.05 if i%2 else -.05,-.02,-.09)),(sx,sy,g+.33),isle_h,rp)
         tpl(*A)
-        warning((-.78,-.75,float(isle_h(-.78,-.75))),.30,False,tilt=-.035,post=1.75)
-        sun((-1,.22,.42),4.6,(1,.85,.68),3)
+        warning((-.52,-.62,float(isle_h(-.52,-.62))),.30,False,tilt=-.035,post=1.75)
+        sun((-1,-.38,.46),6.5,(1,.86,.70),3)
     else:
-        sun((-1,.1,.6),2.6,(.90,.93,1),14)
-    S.view_settings.exposure=-.1; return out
+        sun((-1,-.45,.7),4.2,(.90,.93,1),14)
+    S.view_settings.exposure=.15; return out
 def island_old():
     """Same land about fifty years on. Fence runs from the lens to the shore on the right; sign near-left. STAND: x -.2..+1, y 1..3 inside the wire. """
     island(False,True); wm=worn_('rustwire',(.10,.050,.025),(.03,.015,.01),(.16,.07,.03),.8,30,met=.4,edge=0); pw=wood_('oldpost',(.135,.118,.098),'pos',2); li=haze(worn_('lichen',(.16,.155,.12),r=.9,sc=12,edge=0),(.235,.235,.225),75); f=lambda x,y:float(isle_h(x,y))
@@ -314,7 +337,7 @@ def island_old():
     # sheep wool snagged long ago is gone; what is left: stakes with frayed rope
     sw=wood_('stake2',(.12,.10,.08),'pos',2); rp=wood_('rope2',(.15,.125,.09),'pos',0,3)
     for x,y in((-.75,4.4),(.35,6.6),(-1.6,8.2),(.0,10.4)): g=f(x,y); rod((x,y,g-.1),(x+.07,y+.02,g+.40),.022,sw,.026); tether((x+.055,y+.02,g+.31),(x+.55,y-.35,g+.03),isle_h,rp)
-    warning((-.62,-1.30,f(-.62,-1.30)-.05),.26,True,tilt=.085,post=1.72)
+    warning((-.50,-1.10,f(-.50,-1.10)-.05),.26,True,tilt=.085,post=1.72)
 # ================= 4 aircraft =================
 def country(z0,size=2600):
     "patchwork farmland seen from the air; origin under the hatch"
@@ -325,8 +348,8 @@ def country(z0,size=2600):
         t=r.uniform(.36,.64)
         if w>h*r.uniform(.8,1.25): cut(x0,y0,x0+w*t,y1,k-1); cut(x0+w*t,y0,x1,y1,k-1)
         else: cut(x0,y0,x1,y0+h*t,k-1); cut(x0,y0+h*t,x1,y1,k-1)
-    cut(-size*.45,-size*.15,size*.55,size*.85,11); wx=lambda x,y:x*.94-y*.34+46*np.sin(y*.006+1)+28*np.sin(x*.011); wy=lambda x,y:y*.94+x*.34+46*np.sin(x*.007)+22*np.sin(y*.013+2)
-    hz=lambda M:haze(M,(.030,.042,.062),1500,.9); M,L,b=base('fields',(.1,.1,.08),.95); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; P=co(M); c=mix(M,t,(.045,.075,.040),(.30,.29,.17)); c=mix(M,thr(M,noi(M,P,.02,8,.7),.35,.7,.5),c,(.06,.065,.045)); q=N_(M,'ShaderNodeTexWave',Scale=.11,Distortion=1.5); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,.36); L.new(P,mp.inputs[0]); L.new(mp.outputs[0],q.inputs['Vector']); c=mix(M,thr(M,q.outputs['Fac'],.2,.8,.38),c,(.05,.055,.035)); L.new(c,b.inputs['Base Color']); hz(M)
+    cut(-size*.45,-size*.15,size*.55,size*.85,12); wx=lambda x,y:x*.94-y*.34+46*np.sin(y*.006+1)+28*np.sin(x*.011); wy=lambda x,y:y*.94+x*.34+46*np.sin(x*.007)+22*np.sin(y*.013+2)
+    hz=lambda M:haze(M,(.030,.042,.062),3800,.9); M,L,b=base('fields',(.1,.1,.08),.95); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; P=co(M); c=mix(M,t,(.045,.075,.040),(.30,.29,.17)); c=mix(M,thr(M,noi(M,P,.02,8,.7),.35,.7,.5),c,(.06,.065,.045)); q=N_(M,'ShaderNodeTexWave',Scale=.11,Distortion=1.5); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,.36); L.new(P,mp.inputs[0]); L.new(mp.outputs[0],q.inputs['Vector']); c=mix(M,thr(M,q.outputs['Fac'],.2,.8,.38),c,(.05,.055,.035)); L.new(c,b.inputs['Base Color']); hz(M)
     V=[];F=[];T=[]; g=np.linspace(0,1,7)
     for x0,y0,x1,y1 in Rs:
         X,Y=np.meshgrid(x0+(x1-x0)*g,y0+(y1-y0)*g); k=len(V)*49; i=np.arange(49).reshape(7,7)+k; V.append(np.stack([wx(X,Y),wy(X,Y),0*X+z0],-1).reshape(-1,3)); F.append(np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4)); T.append(np.full(49,r.random()**1.3))
@@ -345,7 +368,7 @@ def country(z0,size=2600):
 def aircraft(falling=True):
     """Bomber fuselage along +y, floor z 0, radius 1.2 (centre z .92). Open floor hatch x -.40..+.40, y .95..2.35. Chute enters it from the right.
     STAND: crewman at x=-.72, y=1.5 facing +x (floor 0.40 m wide there, head room 1.95), or kneeling behind the hatch at (0,2.85); second man at (.55,.35)."""
-    gr=worn_('primer',(.060,.078,.052),(.022,.018,.012),(.24,.235,.22),.42,5,edge=.005,chips=.615,streak=.5); al=worn_('alu',(.30,.305,.30),(.05,.04,.03),(.10,.09,.075),.34,7,met=.9,edge=.003,chips=.66,streak=.5); wd=wood_('cratew',(.27,.175,.095),'obj',0); fw=wood_('ply',(.11,.085,.060),'pos',1); cm=cakem(); C=(0,.92); R=1.22
+    gr=worn_('primer',(.060,.078,.052),(.022,.018,.012),(.24,.235,.22),.42,5,edge=.005,chips=.615,streak=.5); al=worn_('alu',(.30,.305,.30),(.05,.04,.03),(.10,.09,.075),.34,7,met=.9,edge=.003,chips=.66,streak=.5); wd=wood_('cratew',(.175,.125,.080),'obj',0); fw=wood_('ply',(.11,.085,.060),'pos',1); cm=cakem(); C=(0,.92); R=1.22
     X=np.linspace(-.44*np.pi-1.2,.44*np.pi+1.2,120); ys=np.linspace(-2.4,9,120); A,Y=np.meshgrid(X,ys); i=np.arange(A.size).reshape(A.shape); npm('skin',np.stack([R*np.sin(A),Y,C[1]+R*np.cos(A)],-1).reshape(-1,3),np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4),gr)
     # ribs, stringers, rivets
     for k in range(20):
@@ -376,24 +399,24 @@ def aircraft(falling=True):
     for x,y,z,a,m in((.70,.52,0,.12,1),(.72,.50,.275,-.05,0),(-.72,.42,0,-.1,0),(-.70,.44,.275,.10,1),(.66,2.95,0,.05,1),(.68,2.95,.275,-.08,0),(-.64,3.1,0,.10,0),(-.66,3.12,.275,-.04,1),(-.2,3.35,0,.03,1),(.25,3.42,0,-.06,0),(-.17,3.36,.275,.09,0),(.27,3.40,.275,.0,1),(-.65,3.12,.55,.1,0),(.0,3.36,.55,-.05,1),(.66,3.0,.55,.12,0)): put(random.choice(A),(x,y,z),a,m)
     # static line, cable looms, webbing
     for k in range(3): tube([(-.78+.03*k,y,1.78+.03*k-.02*math.sin(y*3)) for y in np.linspace(-2,9,12)],[.009]*12,black,8,4)
-    rod((.35,-2,1.95),(.35,9,1.95),.006,al); wb=worn_('web',(.13,.11,.07),r=.9,sc=30,edge=0); [box((x,3.17,.42),(.045,.004,.84),wb,0) for x in(-.35,.12,.5)]
+    rod((.35,-2,1.95),(.35,9,1.95),.006,al)
     # night country far below: real fields, hedges, trees and a river, moonlit
-    country(-340); tpl(*A,O)
+    country(-1050,5600); tpl(*A,O)
     npm('bulkhead',[(R*math.sin(t),4.6,C[1]+R*math.cos(t)) for t in np.linspace(0,6.2832,48,False)],[tuple(range(48))],gr,None,False); box((-.02,4.56,.82),(.66,.05,1.42),gr,.03); [box((x,4.55,.92),(.05,.07,1.9),gr,.004) for x in(-.62,.62)]; rod((.22,4.5,.80),(.22,4.44,.80),.018,al); rod((.22,4.45,.80),(.10,4.45,.80),.012,al)
-    sun((-.5,.7,.42),5.5,(.60,.74,1),.6); spot((-.36,1.0,-.30),(.1,1.9,-3),60,95,(.75,.85,1),.9,.05); spot((-.2,-1.9,1.75),(.1,1.6,.3),120,75,(1,.86,.68),1,.2); world((.010,.015,.026),1.); lm=worn_('lampm',(.05,.05,.05),r=.4)
-    lathe([(.02,.05),(.05,.03),(.075,-.02)],lm,(.10,1.15,1.93)); ball((.10,1.15,1.915),.026,mat('bul',(1,.80,.55),.3,e=20)); spot((.10,1.15,1.88),(.18,1.70,0),230,120,(1,.80,.56),.8,.03); spot((-.75,4.3,1.75),(.1,2.0,.3),90,80,(.50,.66,1),1,.15); box((0,3.3,.92),(2.2,11.2,2.1),volm('cabin',.035),0); S.cycles.volume_bounces=0
+    sun((-.5,.7,.42),5.5,(.60,.74,1),.6); spot((-.36,1.0,-.30),(.1,1.9,-3),60,95,(.75,.85,1),.9,.05); spot((-.2,-1.9,1.75),(.1,1.6,.3),42,75,(1,.86,.68),1,.2); world((.010,.015,.026),1.); lm=worn_('lampm',(.05,.05,.05),r=.4)
+    lathe([(.02,.05),(.05,.03),(.075,-.02)],lm,(.10,1.15,1.93)); ball((.10,1.15,1.915),.026,mat('bul',(1,.80,.55),.3,e=20)); spot((.10,1.15,1.88),(.18,1.70,0),230,120,(1,.80,.56),.8,.03); spot((-.80,3.9,1.5),(.1,1.9,.2),34,90,(.50,.66,1),1,.15); box((0,3.3,.92),(2.2,11.2,2.1),volm('cabin',.035),0); S.cycles.volume_bounces=0
 # ================= 5 pasture =================
 def past_h(x,y): return .26*(fbm(np.asarray(x)*.22,np.asarray(y)*.22,0,3,4)-.5)+.05*(fbm(np.asarray(x)*1.9,np.asarray(y)*1.9,0,3,7)-.5)+.004*np.maximum(0,np.asarray(y,float)-6)**1.25
 def pasture(low=True,cam=None):
     """Night meadow, ground = past_h(x,y). Cakes lie round (0,0)..(0,2.2); the marked one at (.02,.0). Rail fence y 9, farm at y 30.
     STAND COWS: heads down at (.55,1.7) for the low view, bodies at (1.1,3.4), (-1.6,5.2), (.6,7.2); 1.4 m at the shoulder. """
-    cam=cam or ((0,-.62) if low else (.0,-3.6)); hor=(.050,.066,.092); sky(hor,(.010,.014,.026),(-.35,1,.18),(.42,.50,.62),.55,16,1.,.85,2.6); hz=lambda M,d=60:haze(M,hor,d,.9)
-    so=hz(soil('mud',(.034,.026,.015),(.055,.044,.022),2.4)); grid(-9,9,-5,16,300,380,past_h,so,'field'); grid(-60,60,16,90,120,80,past_h,so,'field2'); gm=hz(grassm('meadow',(.026,.050,.013),(.075,.085,.028),(.13,.13,.055)))
+    cam=cam or ((0,-.62) if low else (.0,-3.6)); hor=(.050,.066,.092); sky(hor,(.010,.014,.026),(.25,1,.16),(.42,.50,.62),.65,12,1.6,.85,2.0); hz=lambda M,d=60:haze(M,hor,d,.9)
+    so=hz(soil('mud',(.034,.026,.015),(.055,.044,.022),2.4)); grid(-9,9,-5,16,300,380,past_h,so,'field'); grid(-60,60,16,90,120,80,past_h,so,'field2'); gm=hz(grassm('meadow',(.040,.075,.020),(.11,.12,.042),(.19,.19,.085)))
     P=[(.02,.0)]+[(-.15,.17),(.16,.22),(-.06,.44),(.23,.52),(-.25,.60),(.05,.80),(.33,.95),(-.33,1.05),(-.02,1.25),(.25,1.5),(-.22,1.7),(.5,1.35),(-.55,1.5)]+[(random.gauss(0,.9),random.uniform(1.8,6)) for _ in range(46)]
     A=np.array(P); near=lambda x,y,r:np.min(np.hypot(np.asarray(x)[...,None]-A[:14,0],(np.asarray(y)[...,None]-A[:14,1])*(.75)),-1)>r
     if low: lawn(150000,cam,26,.55,past_h,lambda x,y:near(x,y,.031)&((y>.05)|(np.abs(x-.02)>.052+.06*rng.random(x.shape))),.085,.0030,gm,rmin=.10,clump=1.2,lean=.5)
     else: lawn(300000,cam,30,.55,past_h,lambda x,y:near(x,y,.034),.10,.0036,gm,rmin=.8,clump=1.1,lean=.5)
-    cm=cakem('cakewet'); h=hero_cake(cm,1,True,900,520,'marked_cake'); h.location=(.02,.0,float(past_h(.02,0))+.022); h.rotation_euler=(.42,.07,.10); Q=np.array([(x,y,float(past_h(x,y))+.013+.006*random.random()) for x,y in P[1:]]); cakes(Q[:13],cm,'cakes',180,100,.16); cakes(Q[13:],cm,'cakes_far',40,24,.16)
+    cm=cakem('cakewet'); h=hero_cake(cm,1,True,900,520,'marked_cake'); h.location=(.02,.0,float(past_h(.02,0))+.0125); h.rotation_euler=(.36,.07,.10); Q=np.array([(x,y,float(past_h(x,y))+.013+.006*random.random()) for x,y in P[1:]]); cakes(Q[:13],cm,'cakes',180,100,.16); cakes(Q[13:],cm,'cakes_far',40,24,.16)
     n=260; k=rng.integers(0,8,n); X=A[k]+rng.normal(0,.035,(n,2)); crumbs(np.stack([X[:,0],X[:,1],past_h(X[:,0],X[:,1])+.004],-1),cm,.0008,.003)
     if low:
         dw=bpy.data.materials.new('dew'); dw.use_nodes=True; b=dw.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.02; b.inputs['Transmission Weight'].default_value=1; b.inputs['IOR'].default_value=1.33; V,F=ell(12,8); n=520; x,y=rng.uniform(-.25,.25,n),rng.uniform(-.25,.9,n); many('dew',V,F,np.stack([x,y,past_h(x,y)+rng.uniform(.015,.075,n)],-1),rotz(0*x),rng.uniform(.0006,.0018,n),dw)
@@ -401,7 +424,7 @@ def pasture(low=True,cam=None):
     # rail fence, gate, farm with one lit window, bare trees
     fw=hz(wood_('fencew',(.13,.105,.08),'pos',2)); f=lambda x,y:float(past_h(x,y))
     for i in range(13): x=-9+i*1.5; box((x,9,f(x,9)+.5),(.11,.10,1.25),fw,.01,(random.uniform(-.05,.05),random.uniform(-.05,.05),0)); [box((x+.75,8.93,f(x+.75,9)+z),(1.56,.035,.10),fw,.005,(0,random.uniform(-.025,.025),0)) for z in(.42,.78,1.05)]
-    pl=hz(worn_('plaster',(.30,.28,.24),(.06,.05,.04),(.10,.08,.06),.9,.9,edge=0,chips=.60),90); tb=hz(wood_('beam',(.045,.032,.022),'pos',2),90); rf=hz(worn_('tiles',(.10,.045,.032),(.02,.015,.012),(.05,.03,.02),.8,2,edge=0),90); gx,gy=(-2.6,30); g=f(gx,gy)-.2
+    pl=hz(worn_('plaster',(.30,.28,.24),(.06,.05,.04),(.10,.08,.06),.9,.9,edge=0,chips=.60),90); tb=hz(wood_('beam',(.045,.032,.022),'pos',2),90); rf=hz(worn_('tiles',(.10,.045,.032),(.02,.015,.012),(.05,.03,.02),.95,2,edge=0),90); gx,gy=(-2.6,30); g=f(gx,gy)-.2
     box((gx,gy,g+2.2),(9,7,4.4),pl,0); V=[(gx-4.9,gy-4.1,g+4.2),(gx+4.9,gy-4.1,g+4.2),(gx+4.9,gy,g+8.8),(gx-4.9,gy,g+8.8),(gx+4.9,gy+4.1,g+4.2),(gx-4.9,gy+4.1,g+4.2)]; o=npm('roof',V,[(0,1,2,3),(3,2,4,5)],rf,None,False); o.modifiers.new('s','SOLIDIFY').thickness=.25
     for i in range(7): box((gx-4.4+i*1.467,gy-3.53,g+2.2),(.20,.10,4.4),tb,0)
     for z in(.15,2.3,4.3): box((gx,gy-3.54,g+z),(9,.10,.20),tb,0)
@@ -417,8 +440,8 @@ def pasture(low=True,cam=None):
             tube(P,[rad*(1-.12*i) for i in range(5)],bk,8 if k>1 else 5,2,'br')
             if k: [br(P[r.choice((2,3,4))],(d+Vector((r.gauss(0,.62),r.gauss(0,.62),r.gauss(.1,.35)))).normalized(),l*r.uniform(.58,.8),rad*.50,k-1) for _ in range(3 if k>2 else 4)]
         br(Vector((x,y,f(x,y)-.2)),Vector((0,0,1)),h,.24,4)
-    tree(4.3,17.5,2.9,3); tree(-7.2,24,3.2,8); [ball((x,34+random.uniform(0,6),g+1),random.uniform(2,3.6),hz(soil('hedge%d'%x,(.012,.016,.008),(.02,.024,.011),2),45),(1.2,1,.8)) for x in range(-30,34,4)]
-    sun((-.8,.75,.55),3.0,(.58,.72,1),2)
+    tree(4.3,17.5,2.9,3); tree(-7.2,24,3.2,8); hb=hz(soil('hedge',(.020,.028,.012),(.034,.042,.018),2),70); [rock((x,36+random.uniform(0,7),g+.6),(random.uniform(2.2,3.6),2.2,random.uniform(1.6,3.4)),hb,200+x,60) for x in range(-34,38,3)]
+    sun((-1,-.28,.42),2.3,(.58,.72,1),2)
     if low: spot((-.55,.75,.62),(.02,.05,.0),30,60,(1,.88,.70),.8,.03); spot((.30,-.75,.45),(.02,.0,.02),7,30,(.78,.86,1),1,.08)
     else: spot((-3.4,-1.2,2.7),(.1,.7,0),800,44,(1,.88,.70),.9,.10)
 # ================= 7 furnace =================
@@ -428,7 +451,7 @@ def furnace():
     ins=lambda x,z,g=0:abs(x)<hw+g and z>sz-g and (z<sp or math.hypot(x,z-sp)<hw+g); Y0=1.6; bricks('front',-3.2,3.2,0,4.4,Y0,br,lambda x,z:ins(x,z,.165) and not(z<sz-.02) or (z>sp and math.hypot(x,z-sp)<hw+.235))
     # mortar plate with the mouth cut out
     a=np.linspace(0,np.pi,40); inn=[(hw+.02,sz)]+[((hw+.02)*math.cos(t),sp+(hw+.02)*math.sin(t)) for t in a]+[(-hw-.02,sz)]; bm=bmesh.new(); iv=[bm.verts.new((x,Y0+.012,z)) for x,z in inn]; ov=[bm.verts.new((x*9,Y0+.012,(z-sz)*9 if z>sz else -.2)) for x,z in inn]; [bm.faces.new((iv[i],iv[i+1],ov[i+1],ov[i])) for i in range(len(iv)-1)]; bm.faces.new((iv[0],ov[0],ov[-1],iv[-1])); M_(bm,mo,'mortar',0,False)
-    V,F=CUBE; n=19; t=(np.arange(n)+.5)/n*np.pi; R=np.stack([np.stack([np.sin(t),0*t,np.cos(t)],-1),np.tile([0,1.,0],(n,1)),np.stack([-np.cos(t),0*t,np.sin(t)],-1)],-1); o=many('arch',V,F,np.stack([(hw+.125)*np.cos(t),0*t+Y0+.045,sp+(hw+.125)*np.sin(t)],-1),R,np.tile([.083,.13,.215],(n,1)),br,None,False); o.modifiers.new('b','BEVEL').width=.004
+    V,F=CUBE; n=19; t=(np.arange(n)+.5)/n*np.pi; R=np.stack([np.stack([np.sin(t),0*t,np.cos(t)],-1),np.tile([0,1.,0],(n,1)),np.stack([-np.cos(t),0*t,np.sin(t)],-1)],-1).transpose(0,2,1)*1.; o=many('arch',V,F,np.stack([(hw+.125)*np.cos(t),0*t+Y0+.045,sp+(hw+.125)*np.sin(t)],-1),R,np.tile([.083,.13,.215],(n,1)),br,None,False); o.modifiers.new('b','BEVEL').width=.004
     [box((s*(hw+.115),Y0+.045,sz+.0375+i*.075),(.20,.13,.066),br,.004,(0,0,random.gauss(0,.01))) for s in(-1,1) for i in range(8)]
     # iron mouth ring, sill, doors folded open, bolts, strap hinges
     ring=[(hw+.005,sz)]+[((hw+.005)*math.cos(t),sp+(hw+.005)*math.sin(t)) for t in a]+[(-hw-.005,sz)]; bm=bmesh.new(); L0=[[bm.verts.new((x*(1+k*.0),y,z)) for x,z in[(p[0]*(1+g),sz+(p[1]-sz)*(1+g*.8)) for p in ring]] for y,g,k in((Y0+.5,0,0),(Y0-.045,0,0),(Y0-.045,.10,0),(Y0,.10,0))]; [bm.faces.new((L0[r][i],L0[r][i+1],L0[r+1][i+1],L0[r+1][i])) for r in range(3) for i in range(len(ring)-1)]; M_(bm,ir,'mouth',.012,False); box((0,Y0-.05,sz-.03),(1.32,.26,.06),ir,.008)
@@ -437,17 +460,17 @@ def furnace():
     a_=[(s*(hw+.03)*1.06,Y0-.052,z) for s in(-1,1) for z in(.65,.85,1.05)]+[((hw*1.06)*math.cos(t),Y0-.052,sp+(hw*1.06)*math.sin(t)) for t in np.linspace(.15,3.0,9)]; [ball(q,.013,ir,(1,.55,1)) for q in a_]
     # chamber
     ch=brickm('chamber',(.10,.05,.03),(.20,.10,.06),.7); [box(l,s,ch,0) for l,s in(((0,Y0+1.75,1.1),(1.5,.1,1.6)),((-.72,Y0+.95,1.1),(.1,1.6,1.6)),((.72,Y0+.95,1.1),(.1,1.6,1.6)),((0,Y0+.95,1.85),(1.5,1.6,.1)),((0,Y0+.95,sz-.05),(1.5,1.7,.1)))]
-    hp=lambda x,y:sz+.02+.42*np.exp(-(np.asarray(x)/.40)**2-((np.asarray(y)-(Y0+.75))/.48)**2); em=cakem('burning',ember=2.2); n=950; x,y=rng.normal(0,.24,n).clip(-.45,.45),rng.normal(Y0+.62,.26,n).clip(Y0+.05,Y0+1.4); cakes(np.stack([x,y,hp(x,y)+rng.uniform(-.03,.022,n)],-1),em,'burning',34,20,.55); grid(-.65,.65,Y0+.02,Y0+1.6,60,60,lambda x,y:hp(x,y)-.02,em,'heap')
-    cm=cakem(); n=26; cakes(np.stack([rng.uniform(-.45,.45,n),Y0-.09+rng.uniform(-.05,.06,n),np.full(n,sz+CH+.001)],-1),cm,'sill',60,36,.08)
+    hp=lambda x,y:sz+.02+.42*np.exp(-(np.asarray(x)/.40)**2-((np.asarray(y)-(Y0+.75))/.48)**2); em=cakem('burning',ember=1.1); cakes(heap(0,Y0+.70,.56,.62,sz-.01,.44),em,'burning',44,26,.42); ball((0,Y0+.72,sz-.03),1,em,(.42,.46,.40))
+    cm=cakem(); cakes(np.array([(x+random.gauss(0,.008),Y0-.09+random.uniform(-.045,.045),sz+CH+.001) for x in(-.40,-.31,-.17,-.10,.06,.13,.22,.36,.43)]),cm,'sill',60,36,.08)
     # flames: glowing gas, thin at the edges
-    M=bpy.data.materials.new('fire'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); L=q.links; o=q.nodes.new('ShaderNodeOutputMaterial'); e=q.nodes.new('ShaderNodeEmission'); P=co(M); f=noi(M,P,3.4,5,.62,(1.5,1.5,.62),1.6); z=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,z.inputs[0]); g=N_(M,'ShaderNodeMapRange'); L.new(z.outputs[2],g.inputs[0]); [setattr(g.inputs[i],'default_value',v) for i,v in((1,sz+.15),(2,1.75),(3,.12),(4,-.16))]; s=N_(M,'ShaderNodeMath',operation='ADD'); L.new(f,s.inputs[0]); L.new(g.outputs[0],s.inputs[1]); k=N_(M,'ShaderNodeValToRGB'); r=k.color_ramp; r.elements[0].position=.50; r.elements[0].color=(0,0,0,1); r.elements[1].position=.74; r.elements[1].color=(1,.22,.022,1); x=r.elements.new(.60); x.color=(1,.040,.002,1); L.new(s.outputs[0],k.inputs[0]); L.new(k.outputs[0],e.inputs[0]); L.new(thr(M,s.outputs[0],.50,.72,1),(m:=N_(M,'ShaderNodeMath',operation='MULTIPLY')).inputs[0]); m.inputs[1].default_value=5.5; L.new(m.outputs[0],e.inputs[1]); L.new(e.outputs[0],o.inputs['Volume']); box((0,Y0+.80,1.18),(1.30,1.45,1.22),M,0)
-    point((0,Y0+.55,1.25),34,(1,.30,.05),.22); point((0,Y0+.10,1.0),30,(1,.32,.06),.20)
+    M=bpy.data.materials.new('fire'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); L=q.links; o=q.nodes.new('ShaderNodeOutputMaterial'); e=q.nodes.new('ShaderNodeEmission'); P=co(M); f=noi(M,P,3.4,5,.62,(1.5,1.5,.62),1.6); z=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,z.inputs[0]); g=N_(M,'ShaderNodeMapRange'); L.new(z.outputs[2],g.inputs[0]); [setattr(g.inputs[i],'default_value',v) for i,v in((1,sz+.15),(2,1.75),(3,.12),(4,-.16))]; s=N_(M,'ShaderNodeMath',operation='ADD'); L.new(f,s.inputs[0]); L.new(g.outputs[0],s.inputs[1]); k=N_(M,'ShaderNodeValToRGB'); r=k.color_ramp; r.elements[0].position=.50; r.elements[0].color=(0,0,0,1); r.elements[1].position=.74; r.elements[1].color=(1,.46,.07,1); x=r.elements.new(.60); x.color=(1,.105,.004,1); L.new(s.outputs[0],k.inputs[0]); L.new(k.outputs[0],e.inputs[0]); L.new(thr(M,s.outputs[0],.50,.72,1),(m:=N_(M,'ShaderNodeMath',operation='MULTIPLY')).inputs[0]); m.inputs[1].default_value=3.2; L.new(m.outputs[0],e.inputs[1]); L.new(e.outputs[0],o.inputs['Volume']); box((0,Y0+.80,1.18),(1.30,1.45,1.22),M,0)
+    point((0,Y0+.55,1.25),15,(1,.42,.10),.22); point((0,Y0+.10,1.0),26,(1,.42,.11),.20)
     # room
     fl=worn_('ffloor',(.060,.054,.049),(.02,.016,.013),(.020,.017,.015),.36,1.5,edge=0,chips=.60,streak=0,b=.4,bd=.006); box((0,-1,-.05),(7,7,.1),fl,0); box((-3.2,-1,2.2),(.1,7,4.4),br,0); box((3.2,-1,2.2),(.1,7,4.4),br,0)
     rod((-1.55,Y0-.20,0),(-1.55,Y0-.20,4.4),.09,ir); [rod((-1.55,Y0-.20,z),(-1.55,Y0-.20,z+.05),.13,ir) for z in(.6,2.1,3.6)]; bpy.ops.mesh.primitive_cylinder_add(radius=.11,depth=.05,location=(1.15,Y0-.03,1.75),rotation=(1.5708,0,0)); fin(bpy.context.object,ir); bpy.ops.mesh.primitive_cylinder_add(radius=.092,depth=.054,location=(1.15,Y0-.032,1.75),rotation=(1.5708,0,0)); fin(bpy.context.object,mat('dial',(.42,.39,.32),.5)); box((1.17,Y0-.062,1.775),(.006,.002,.10),black,0,(0,.7,0)); [box((0,Y0-.012,z),(6.4,.03,.10),ir,.004) for z in(2.35,3.3)]
     # barrow heaped with cakes close to the lens, shovel, spilled cakes, ash
     wd=wood_('barrow',(.15,.10,.06),'obj',1); bx,by=.42,-.55; ps=[box((0,0,.33),(.66,.88,.03),wd,.004)]+[box((s*.345,0,.45),(.028,.90,.27),wd,.004,(0,s*.13,0)) for s in(-1,1)]+[box((0,s*.45,.44),(.70,.028,.24),wd,.004) for s in(-1,1)]+[rod((s*.24,-1.0,.40),(s*.24,.62,.27),.022,wd) for s in(-1,1)]+[rod((s*.26,-.35,.0),(s*.26,-.35,.32),.02,wd) for s in(-1,1)]; o=join(ps,'barrow'); o.location=(bx,by,0); o.rotation_euler=(0,0,.16); bpy.ops.mesh.primitive_torus_add(major_radius=.17,minor_radius=.028,location=(bx-.11,by+.66,.198),rotation=(0,1.5708,.16)); fin(bpy.context.object,ir,True)
-    n=1500; x,y=rng.uniform(-.30,.30,n),rng.uniform(-.40,.40,n); z=.36+np.clip(.27*(1-(x/.42)**2-(y/.55)**2),0,1)*rng.random(n)**.35+.02; c,s=math.cos(.16),math.sin(.16); cakes(np.stack([bx+c*x-s*y,by+s*x+c*y,z],-1),cm,'heap',44,26,.5); h=hero_cake(cm,1,True,420,240,'marked_cake'); h.location=(bx-.04,by-.10,.675); h.rotation_euler=(.55,-.10,.1)
+    cakes(heap(bx,by,.37,.47,.42,.22,.16),cm,'heap',50,28,.30); box((bx,by,.42),(.60,.80,.03),black,0,(0,0,.16)); h=hero_cake(cm,1,True,420,240,'marked_cake'); h.location=(bx-.05,by-.13,.655); h.rotation_euler=(.42,-.10,.1)
     n=70; x,y=rng.normal(-.05,.55,n),rng.uniform(-.2,1.3,n); s=~((np.abs(x-bx)<.45)&(y<.1)); cakes(np.stack([x,y,0*x+CH+.001],-1)[s],cm,'floor',44,26,.06); crumbs(np.stack([rng.normal(0,.7,2200),rng.uniform(-.6,1.5,2200),np.full(2200,.002)],-1),mat('ash',(.10,.09,.08),.95),.001,.006)
     sh=worn_('shovel',(.10,.10,.10),r=.4,met=.8,edge=.004,chips=.58); rod((-.98,Y0-.10,1.32),(-.86,Y0-.42,.32),.017,wd); o=grid(-.13,.13,-.17,.17,14,16,lambda x,y:.03*(x/.13)**2+.03*(y/.17)**4,sh,'blade'); o.modifiers.new('s','SOLIDIFY').thickness=.004; o.location=(-.845,Y0-.47,.17); o.rotation_euler=(1.27,0,-.35)
     world((.010,.014,.024),.35); spot((2.6,-2.6,3.6),(.2,1.0,1.0),700,56,(.50,.66,1),1,.35); spot((-2.6,-1.4,3.4),(.4,-.5,.5),260,40,(1,.86,.68),1,.3); box((0,-.7,2.2),(6.3,4.55,4.3),volm('smoke',.030,(1.1,(1,1,.6),.30,.75)),0); S.cycles.volume_bounces=0
@@ -455,11 +478,13 @@ def furnace():
 # ================= cameras: name -> (set, camera args for shoot) =================
 VIEWS={
  'bakery':(bakery,((.20,-1.02,1.36),(-.02,2.2,.72),27,.78,5.6)),
- 'bakery_wide':(bakery,((1.55,-1.9,1.75),(-.35,5,.95),27,3.4,4)),
+ 'bakery_wide':(bakery,((1.62,-1.75,1.62),(.20,5,.98),25,3.4,5.6)),
  'cake':(cake_macro,((.030,-.175,.135),(.0,.012,.006),60,.215,9)),
  'cake_low':(cake_macro,((.055,-.165,.052),(-.008,.02,.012),62,.175,8)),
  'island':(island,((0,-4.,None),(.15,8,1.55),32,6.5,5.6)),
- 'island_sheep':(island,((-.9,2.6,None),(-.45,5,2.35),40,2.2,4)),
+ 'island_sheep':(island,((-1.75,2.55,None),(-.78,4.9,1.95),38,2.0,5.6)),
+ 'island_gone':(lambda:island('gone'),((-.2,2.2,None),(.1,6.2,1.25),32,2.8,5.6)),
+ 'island_far':(lambda:island(True,far=True),((4,-120,62),(1.2,8,0),42,None,8)),
  'aircraft':(aircraft,((-.30,-.62,1.74),(.08,1.95,-.10),25,2.3,5.6)),
  'aircraft_hatch':(aircraft,((-.30,.62,1.35),(.10,1.75,-.45),28,1.4,4)),
  'pasture':(pasture,((.0,-.40,.135),(.0,1.0,.115),30,.42,5.6)),
@@ -468,8 +493,12 @@ VIEWS={
  'furnace':(furnace,((-.10,-2.35,1.36),(.03,1.6,1.02),30,2.6,4)),
  'furnace_mouth':(furnace,((-.35,-.05,1.12),(.05,1.9,.92),30,1.7,4)),
 }
+STANDS={'bakery':[(1.0,3.0,0,1),(-1.0,4.6,0,1)],'bakery_wide':[(.98,3.0,0,1),(1.30,6.5,0,1),(-1.0,4.6,0,1)],'island':[(.75,2.6,None,1),(0,15,None,1)],'island_old':[(.45,1.4,None,1)],'aircraft':[(-.70,1.5,0,1),(0,2.80,0,.62)],'furnace':[(-.95,.25,0,1),(1.0,.35,0,1)],'pasture_wide':[(1.1,3.4,None,1)]}
+def standin(x,y,z,k):
+    "grey 1.75 m dummy, only for checking size and space (scene name + _man)"
+    g=mat('dummy',(.3,.3,.32),.8); z=float(isle_h(x,y) if os.environ['SC'].startswith('isl') else past_h(x,y)) if z is None else z; [ball((x+a,y,z+h*k),1,g,(rx,ry,rz*k)) for a,h,rx,ry,rz in((0,1.62,.085,.10,.125),(0,1.20,.21,.13,.33),(0,.88,.17,.13,.16),(-.09,.45,.08,.09,.46),(.09,.45,.08,.09,.46),(-.25,1.08,.05,.06,.34),(.25,1.08,.05,.06,.34))]
 def view(name):
-    f,c=VIEWS[name]; f(); l=c[0]
-    if l[2] is None: l=(l[0],l[1],float(isle_h(l[0],l[1]))+(2.15 if name!='island_sheep' else .85))
-    shoot('v01_'+name,l,c[1],c[2],c[3],c[4],6)
+    man=name.endswith('_man'); name=name[:-4] if man else name; f,c=VIEWS[name]; f(); [standin(*q) for q in STANDS.get(name,[]) if man]; l=c[0]
+    if l[2] is None: l=(l[0],l[1],float(isle_h(l[0],l[1]))+(2.15 if name!='island_sheep' else .80))
+    shoot('v01_'+name+('_man' if man else ''),l,c[1],c[2],c[3],c[4],6)
 if __name__=='__main__': view(os.environ.get('SC','bakery'))
