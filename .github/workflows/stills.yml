@@ -1,5 +1,5 @@
 name: mm-stills
-on: { push: { branches: [mm/stills] } }
+on: { push: { branches: ["mm/**"] } }
 permissions: { contents: read }
 jobs:
   plan:

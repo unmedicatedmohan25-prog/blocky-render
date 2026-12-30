@@ -393,7 +393,7 @@ class Cat:
     def eyes(s,pup):
         im,_=irism(pup); cm=corneam(); dk=bpy.data.materials.get('sclera') or mat('sclera',(.055,.038,.030),.35); s.eye=[]
         for sd in(1,-1):
-            m=np.array((1,sd,1)); c=CEC*m; n=nz1((.965,.235,.10))*m; u=CEU*m; u=nz1(u-n*(u@n)); v=np.cross(n,u); F=np.eye(4); F[:3,0]=u; F[:3,1]=v; F[:3,2]=n; F[:3,3]=c; O=[]
+            m=np.array((1,sd,1)); c=CEC*m; n=nz1((.94,.315,.115))*m; u=CEU*m; u=nz1(u-n*(u@n)); v=np.cross(n,u); F=np.eye(4); F[:3,0]=u; F[:3,1]=v; F[:3,2]=n; F[:3,3]=c; O=[]
             q=ball((0,0,0),1,dk); q.data.transform(Matrix.Diagonal((EYER*.985,EYER*.985,EYER*.985,1))); 
             for vv in q.data.vertices: vv.co.z=min(vv.co.z,.0030)
             O.append((q,F))
@@ -551,8 +551,8 @@ def lab(light=True):
     cb=metalm('cab',(.17,.20,.185),.32,.4); boxes([((-1.75,1.42,.95),(.80,.46,1.9)),((-1.95,1.18,.95),(.37,.02,1.8)),((-1.55,1.18,.95),(.37,.02,1.8))],cb,.006); [tube([(x,1.165,.95),(x,1.135,.97),(x,1.135,1.09),(x,1.165,1.11)],(.006,)*4,st,10,5) for x in(-1.80,-1.70)]
     tr=box((.25,0,.292),(.40,.28,.012),st,.004); [lathe([(0,0),(.036,0),(.038,.004),(.038,.095),(.030,.108),(.030,.12),(.033,.122),(0,.125)],glassm(),32,(x,.02+y,.30)) for x,y in((.17,.03),(.28,-.03),(.37,.05))]; box((-.30,0,.31),(.32,.24,.06),metalm('tin2',(.11,.12,.11),.4),.01)
     tube([(1.35,1.66,0),(1.35,1.66,1.2),(1.35,1.66,3.2)],(.022,)*3,lg,14,3); tube([(1.47,1.66,0),(1.47,1.66,3.2)],(.013,)*2,lg,12,3); [box((1.40,1.67,z),(.22,.03,.03),lg,.004) for z in(.5,1.9)]
-    cagelamp((0,-.05,2.05),e=170 if light else 0)
-    if light: spot((-1.7,1.35,2.35),(0,.0,1.12),95,34,(.62,.78,1),.8,.10); spot((1.5,1.3,1.9),(0,0,1.05),26,34,(.62,.78,1),.8,.10); area((.9,-2.2,1.5),(0,0,1.05),5,1.0,(1,.93,.85)); fogbox_(.020,(0,-.3,1.5),(5,3.9,3.0))
+    cagelamp((0,-.05,2.05),e=62 if light else 0)
+    if light: spot((-1.7,1.35,2.35),(0,.0,1.12),95,34,(.62,.78,1),.8,.10); spot((1.5,1.3,1.9),(0,0,1.05),26,34,(.62,.78,1),.8,.10); spot((-.9,-1.7,1.9),(0,0,1.05),38,30,(1,.88,.72),.9,.12); fogbox_(.020,(0,-.3,1.5),(5,3.9,3.0))
     return TABZ
 def fogbox_(d,l,z): return fog(d,l,z)
 # ============ B. park bench at dusk ============
@@ -635,8 +635,8 @@ def bench(light=True,hats=True):
         for i in range(n):
             a=V((cx+q.gauss(0,.10),cy+q.gauss(0,.06),q.uniform(.15,.55))); d=V((q.uniform(-.5,.8) if cx<0 else q.uniform(-.8,.5),q.uniform(-.3,.3),1)).normalized(); P=[a+d*t*.42+V((.03*math.sin(t*5+i),.02*math.cos(t*4+i),0)) for t in(0,.33,.66,1)]; tube(P,(.0032,.0026,.0020,.0010),tw,6,3)
             for t in range(15): k=t/14; b=P[0].lerp(P[3],k); an=t*2.4+i; e=(math.pi/2-.9-.3*q.random()); pinst(q.choice(gl),b,(q.uniform(-.5,.5),-q.uniform(.0,.7),an),q.uniform(.032,.055))
-    hedge(-.34,.10,26,3); hedge(.40,-.02,15,8); hedge(-.62,.30,18,5)
-    if light: spot((1.9,.3,3.4),(-.1,2.4,.5),210,40,(1,.80,.58),.8,.18); spot((-2.8,5.2,3.0),(0,2.4,.6),330,34,(.50,.66,1),.8,.25); fog(.030,(0,6.5,2.4),(16,16,5))
+    hedge(-.44,.10,16,3); hedge(.52,-.02,8,8)
+    if light: spot((1.7,-.6,3.4),(-.1,2.4,.5),900,42,(1,.80,.58),.8,.18); spot((-2.8,5.2,3.0),(0,2.4,.6),330,34,(.50,.66,1),.8,.25); fog(.030,(0,6.5,2.4),(16,16,5))
     return H
 # ============ C. inside the listening van ============
 def dialm(name='dialf',lit=1.,c=(1,.66,.30)):
@@ -783,8 +783,8 @@ def van_out(l=(0,0,0),rz=0,door=1.,lit=1.,paint=(.050,.062,.066)):
     for xc in(-1.45,1.55):
         for s in(-1,1): e=wheel_(.35,.17,False); e.location=(xc,s*.81,.35); e.rotation_euler=(math.pi/2*(-s),0,0)
     # what shows through the door: a short bank of gear on the far wall
-    b1=now(); R=rack(-.95,.55,0,lit*1.6,5); e=grp(b1,'vrack'); e.location=(-.45,.50,.36); e.rotation_euler=(0,0,-math.pi/2); e.scale=(1.,1.,.92)
-    if lit: point((-.30,-.05,1.72),9*lit,(1,.74,.46),.05); area((-.35,.10,1.30),(-.35,-2,.2),7*lit,.6,(1,.62,.28))
+    b1=now(); R=rack(-.95,.55,0,lit*1.6,5); e=grp(b1,'vrack'); e.location=(-.15,.02,.30); e.rotation_euler=(0,0,-math.pi/2); e.scale=(1.,1.,.92)
+    if lit: point((-.30,-.10,1.80),26*lit,(1,.74,.46),.05); area((-.35,.10,1.30),(-.35,-2,.2),26*lit,.6,(1,.62,.28))
     g=grp(b0,'van',l,rz); return dict(root=g,door=d,rack=R)
 def wetroad(name='wetroad',c=(.030,.031,.034)):
     M=bpy.data.materials.get(name)
@@ -866,7 +866,7 @@ def page(lines=None,holes=(),mark='REDRAWN',seed=4,name='page'):
         else: put_(s,0 if u!=1 else 0,y,.0062 if u!=1 else .0056,ti,'CENTER')
         if u==1: q=sheet(lambda a,b_,y=y:V((-.080+.16*a,y-.0062+.0007*b_+.0006*math.sin(a*9),pz(-.080+.16*a,y-.0062)+.0005)),40,3,rl)
         y-=.0092
-    if mark: put_(mark,.070,-.126,.0050)
+    if mark: put_(mark,.062,-.122,.0075)
     # rusty clip on the top edge
     ru=metalm('clip2',(.28,.27,.25),.75,.4,.8,0,20.); cx=-.062; tube([(cx,.112,.0022),(cx,.140,.0020),(cx+.004,.1435,.0018),(cx+.008,.140,.0016),(cx+.008,.108,.0016),(cx+.005,.1045,.0016),(cx+.0015,.108,-.0006),(cx+.0015,.134,-.0006)],(.00055,)*8,ru,8,8); return grp(b0,name),rl
 def memo(light=True,holes=False,cat=False):
@@ -881,7 +881,7 @@ def memo(light=True,holes=False,cat=False):
     if not cat:
         pg.location=(0,0,.0075); box((.018,.012,.0015),(.236,.31,.0025),rf,.0008,(0,0,-.11)); a2=pagem(); [box((.004+.003*i,-.002*i,.0036+.0010*i),(.214,.277,.0004),a2,0,(0,0,.02-.022*i)) for i in range(4)]
         rod((.155,-.10,.004),(.165,.06,.004),.0037,mat('pencil',(.35,.20,.04),.5)); rod((.165,.06,.004),(.1658,.074,.004),.0036,paper,.0008)
-    if light: spot((-.22,-.10,.46),(-.01,.015,.0),7.5,34,(1,.90,.74),.35,.012); area((.4,.5,.3),(0,0,0),.6,.3,(.55,.70,1))
+    if light: spot((-.22,-.10,.46),(-.01,.015,.0),8.5,46,(1,.90,.74),.35,.012); area((.4,.5,.3),(0,0,0),.6,.3,(.55,.70,1))
     return pg,rl
 # ============ F. the warm window sill ============
 def sill(light=True):
@@ -898,27 +898,27 @@ def sill(light=True):
     for i in range(9): a=i*2.4; e=V((.58+.09*math.cos(a)*q.uniform(.4,1),.17+.06*math.sin(a),.953+.16+q.random()*.12)); tube([(.58,.17,1.03),V((.58,.17,1.08)).lerp(e,.5),e],(.0026,.0022,.0018),leafm('geran',False),6,4); pinst(q.choice(gl),e,(q.uniform(-.3,.3),-.2,a),q.uniform(.055,.085)); pinst(q.choice(gl),e.lerp(V((.58,.17,1.05)),.4),(q.uniform(-.3,.3),.1,a+1.5),q.uniform(.045,.065))
     ch=plankm('chair',(.12,.062,.030),0,.1); box((.62,-.62,.55),(.46,.44,.035),ch,.012); [tube([(.62+sx*.20,-.62+sy*.19,.54),(.62+sx*.215,-.62+sy*.205,0)],(.017,.013),ch,14,3) for sx in(-1,1) for sy in(-1,1)]; [tube([(.62+k*.09,-.42,.56),(.62+k*.095,-.39,.95)],(.010,.008),ch,12,3) for k in(-2,-1,0,1,2)]; box((.62,-.385,.97),(.46,.028,.09),ch,.012); rf=bpy.data.materials.get('filered') or leather('filered',(.40,.004,.008),(.45,.26,.20),.6,1.); box((.55,-.66,.580),(.25,.33,.022),rf,.003,(0,0,.22))
     if light:
-        sun((-.42,-.80,-.62),5.5,(1,.80,.52),.8); area((0,.9,1.8),(0,0,1.2),14,1.2,(1,.88,.70)); area((-1.3,-1.6,1.9),(0,.1,1.0),5,1.2,(1,.86,.70)); box((0,14,2),(40,.1,24),mat('outside',(.62,.55,.38),.9,e=.9),0).visible_shadow=False; fog(.05,(0,-.8,1.5),(3.2,2.3,2.9))
+        sun((-.42,-.80,-.62),3.4,(1,.72,.40),.8); area((0,.9,1.8),(0,0,1.2),14,1.2,(1,.88,.70)); area((-1.3,-1.6,1.9),(0,.1,1.0),5,1.2,(1,.86,.70)); box((0,14,2),(40,.1,24),mat('outside',(.62,.50,.30),.9,e=.30),0).visible_shadow=False; fog(.018,(0,-.8,1.5),(3.2,2.3,2.9))
 # ============ views ============
 def studio():
     world((.03,.035,.045),.5); box((0,0,-.02),(8,8,.04),mat('fl',(.10,.10,.10),.6),0); area((1.2,1.1,1.5),(0,0,.18),26,.8,(1,.94,.86)); area((-1.2,-.8,1.1),(0,0,.2),22,.5,(.62,.76,1)); area((1.6,-1.4,.6),(0,0,.15),7,1.2,(1,.95,.9))
 def under(C,at):
     "head looking straight up at world point `at` (between the eyes), body hidden below: for the hole in the page"
     T=np.eye(4); T[:3,:3]=np.array(((0,1.,0),(0,0,1.),(1.,0,0))); T[:3,3]=np.array(at)-T[:3,:3]@(np.array((.034,0,.0045))*HS); Mh=C.MH.copy(); Mh[:3,:3]/=HS; C.root.matrix_world=Matrix(T@np.linalg.inv(Mh)); return C
-def vtable(): lab(); C=Cat('sit'); C.pose(head=(.05,.02,.03)); C.place((0,0,TABZ),-math.pi/2+.30); snap('13_table',(.16,-1.95,1.20),(0,0,1.055),58,1.93,2.8,8)
+def vtable(): lab(); C=Cat('sit'); C.pose(head=(.05,.02,.03)); C.place((0,0,TABZ),-math.pi/2+.30); snap('13_table',(.16,-1.95,1.20),(0,0,1.075),74,1.93,2.8,8,.25)
 def vear():
-    lab(); C=Cat('sit',face=True,pupil=.6); C.place((0,0,TABZ),-math.pi/2+.10); e=V(C.world((.006,.034,.034),True)); snap('13_ear',(e.x+.05,e.y-.36,e.z+.035),e,88,.365,5.6,10)
-def vbench(): bench(); C=Cat('stand',n=220000,nh=60000,bug=.6); C.walk(.12); C.place((-.42,1.42,.004),0.); C.pose; snap('13_bench',(.03,-.95,.60),(.0,2.4,.74),29,3.1,3.2,6)
+    lab(); C=Cat('sit',face=True,pupil=.8); C.place((0,0,TABZ),-math.pi/2+.10); e=V(C.world((.006,.034,.034),True)); snap('13_ear',(e.x+.05,e.y-.36,e.z+.035),e,88,.365,5.6,10)
+def vbench(): bench(); C=Cat('stand',n=220000,nh=60000,bug=.6); C.walk(.12); C.place((-.42,1.42,.004),0.); C.pose; spot((1.6,-.4,1.6),(-.4,1.42,.15),60,22,(1,.84,.66),.9,.1); snap('13_bench',(.03,-.95,.60),(.0,2.4,.74),31,2.6,4,6,.35)
 def vwalk():
-    lab(); C=Cat('stand',cull=None); C.walk(.12); C.place((.0,-1.30,0),-math.pi/2+.25); snap('13_walk',(.12,-2.75,.20),(0,-1.0,.30),32,1.35,3.2,8)
-def vvan(): van_in(); snap('13_van',(.60,.02,1.44),(-.34,1.75,.98),21,1.5,5.6,6)
+    lab(); C=Cat('stand',cull=None); C.walk(.12); C.place((.0,-1.30,0),-math.pi/2+.25); spot((-1.0,-2.7,1.5),(0,-1.35,.18),46,26,(1,.88,.72),.9,.10); spot((.9,-.3,1.3),(0,-1.3,.2),40,30,(.6,.76,1),.8,.1); snap('13_walk',(.12,-2.75,.20),(0,-1.0,.27),46,1.40,3.2,8,.3)
+def vvan(): van_in(); snap('13_van',(.60,.02,1.44),(-.34,1.75,.98),21,1.5,5.6,6,.35)
 def vdials(): van_in(); snap('13_dials',(.10,.55,1.30),(-.52,1.45,1.22),40,1.05,2.8,6)
-def vstreet(): street(); snap('13_street',(-.95,-.9,1.05),(.25,6.2,1.75),30,6.0,3.2,6)
-def vvanout(): street(True,False,True); C=Cat('stand',n=200000,nh=60000,bug=.8); C.walk(.12); C.place((-1.05,4.95,.004),-.55); snap('13_vanout',(1.55,1.5,1.0),(-1.75,5.2,.98),40,5.0,3.2,6)
+def vstreet(): street(); snap('13_street',(-.95,-.9,1.05),(.50,6.2,1.60),30,6.2,4,6,.2)
+def vvanout(): street(True,False,True); C=Cat('stand',n=200000,nh=60000,bug=.8); C.walk(.12); C.place((-1.18,4.80,.004),-.75); spot((.6,2.6,2.6),(-1.15,4.8,.15),150,20,(.70,.82,1),.9,.1); snap('13_vanout',(1.05,1.9,.62),(-1.50,5.02,.86),46,3.65,4,6,.3)
 def vpage(): memo(); snap('13_page',(.015,-.20,.40),(.0,.004,0),40,.445,5.6,6)
 def vpageeye():
-    memo(True,True,True); C=Cat('sit',n=60000,face=True,bug=0,pupil=.5); under(C,(.004,-.047,.050)); spot((-.10,-.20,.42),(0,-.047,.04),2.2,20,(1,.90,.74),.6,.006); snap('13_page_eye',(.0,-.12,.33),(.0,-.035,.05),58,.285,5.6,8)
-def vsill(): sill(); C=Cat('lie',bug=0); C.pose(blink=1.,head=(-.10,.02,.06)); C.place((-.02,.13,.953),math.pi-.0); C.root.matrix_world=Matrix.Translation((.05,.15,.953))@Matrix.Rotation(-math.pi/2-1.05,4,'Z'); snap('13_sill',(-.10,-1.30,1.27),(.02,.16,1.10),46,1.45,4,8)
+    memo(True,True,True); C=Cat('sit',n=60000,face=True,bug=0,pupil=.72); under(C,(.004,-.047,.050)); spot((-.10,-.20,.42),(0,-.047,.04),2.2,20,(1,.90,.74),.6,.006); snap('13_page_eye',(.0,-.12,.33),(.0,-.035,.05),58,.285,5.6,8)
+def vsill(): sill(); C=Cat('lie',bug=0); C.pose(blink=1.,head=(-.10,.02,.06)); C.place((-.02,.13,.953),math.pi-.0); C.root.matrix_world=Matrix.Translation((.05,.15,.953))@Matrix.Rotation(-math.pi/2-.62,4,'Z'); snap('13_sill',(.04,-1.42,1.30),(.05,.16,1.17),34,1.50,4,8)
 VIEWS={k[1:]:f for k,f in list(globals().items()) if k[0]=='v' and k[1:] in('table','ear','bench','walk','van','dials','street','vanout','page','pageeye','sill')}
 if __name__=='__main__' and VIEW in VIEWS: VIEWS[VIEW]()
 if __name__=='__main__':
