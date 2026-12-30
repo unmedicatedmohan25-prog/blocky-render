@@ -510,7 +510,7 @@ def icetray(empty=()):
         c,row=i%6,i//6; x=x0+(c+.5)*W; y=(row-.5)*D
         if i in empty: continue
         put(K[g.integers(3)],(x+g.normal(0,.0015),y+.050,.026),g.normal(0,.05),.94,-1.5708)
-    V,F=ell(6,4); n=5200; x,y=g.uniform(-3*W-.03,3*W+.03,n),g.uniform(-D-.03,D+.03,n); z=np.where((np.abs(x)<3*W)&(np.abs(y)<D),.008,.0005); r=g.uniform(.0004,.0017,n); many('icegrit',V,F,np.stack([x,y,z],-1),rotr(n),r,sn); n=1500; k=g.integers(0,7,n); many('icerim',V,F,np.stack([x0+k*W+g.normal(0,.0008,n),g.uniform(-D,D,n),np.full(n,h+.003)],-1),rotr(n),g.uniform(.0004,.0013,n),sn)
+    V,F=ell(6,4); n=5200; x,y=g.uniform(-3*W-.03,3*W+.03,n),g.uniform(-D-.03,D+.03,n); z=np.where((np.abs(x)<3*W)&(np.abs(y)<D),.008,.0005); r=.00018+.0010*g.random(n)**3; many('icegrit',V,F,np.stack([x,y,z],-1),rotr(n),r,sn); n=4200; k=g.integers(0,7,n); many('icerim',V,F,np.stack([x0+k*W+g.normal(0,.0011,n),g.uniform(-D,D,n),h+.0018-np.abs(g.normal(0,.004,n))],-1),rotr(n),.0002+.0007*g.random(n)**2,sn)
     world((.02,.03,.045),.5); area((-.45,.35,.55),(0,0,0),7,.22,(.66,.82,1)); spot((.5,-.45,.55),(0,0,.02),14,40,(1,.86,.70),.8,.05); box((0,0,.10),(.9,.7,.19),volm('coldsteam',.9,(9,(1,1,.6),.50,.72),(.9,.95,1)),0); S.cycles.volume_bounces=0
 # ================= cameras: name -> (set, camera args for shoot) =================
 def studio(**k):
@@ -526,10 +526,10 @@ VIEWS={
  'burning':(lambda:airfield(True),((-.5,3.2,1.62),(.9,20,4.6),27,14,5.6)),
  'gate':(lambda:airfield(True,('barracks_a','tower'),True,False),((.55,1.9,1.35),(-.1,8,2.05),27,4.2,4)),
  'gate_in':(lambda:airfield(True,('barracks_a','tower'),True,False,smoke_=False,engines=True),((.22,10.7,1.62),(0,6,1.82),27,4.7,4)),
- 'gate_engines':(lambda:airfield(True,('barracks_a','tower'),True,False,engines=True),((-2.95,5.35,1.55),(1.6,4.55,1.22),24,3.1,5.6)),
+ 'gate_engines':(lambda:airfield(True,('barracks_a','tower'),True,False,engines=True),((-2.6,4.9,1.5),(.9,5.2,1.18),24,2.8,5.6)),
  'ruin':(lambda:airfield(fence=True,jeep=False,ruin=True),((-.30,4.95,2.02),(-.05,9,2.12),25,3,8)),
  'bat_wake':(lambda:beam(6,True,dict(eye=1.)),((-.155,-.075,2.512),(.012,-.010,2.503),58,.150,5)),
- 'icetray':(icetray,((.02,-.30,.33),(0,-.012,.01),46,.42,8)),
+ 'icetray':(icetray,((.03,-.33,.42),(0,-.005,.01),44,.51,8)),
  'day':(lambda:airfield(day=True,jeep=False),((-.3,-2.4,1.62),(.6,20,3.2),27,14,8)),
  'cave':(cave,((0,-2.,2.72),(0,3.,3.12),26,2.2,4)),
  'cave_near':(cave,((.0,-2.,2.80),(-.05,-.75,3.36),52,1.5,8)),
