@@ -396,7 +396,7 @@ def hangdress(p,yaw=0.):
     u=d.modifiers.new('u','SUBSURF'); u.levels=0; u.render_levels=1; root.location=c-Vector((0,0,.052)); root.rotation_euler=(0,0,yaw); return root
 if N in('door','side','hand') or N.startswith('q'):
     N=N.lstrip('q'); world((.45,.55,.75),.020); p=Solved(); say('woman'); ward(); hangdress(p,math.pi-.62); say('built'); c,_,_=p.fist()
-    area((2.05,-1.02,2.75),(.05,-.12,1.05),62,.75,(1,.90,.78)); spot((-2.5,-.75,2.6),(-.05,0,1.15),130,38,(.62,.78,1),.8,.12); area((1.6,3.2,2.6),(0,0,1.0),16,2.2,(.70,.80,1)); spot((-3.4,.6,3.0),(-3.0,-1.3,.6),70,75,(1,.86,.66),1,.2)
+    area((2.05,-1.02,2.75),(.05,-.12,1.05),130,.75,(1,.90,.78)); spot((-2.5,-.75,2.6),(-.05,0,1.15),260,38,(.62,.78,1),.8,.12); area((1.6,3.2,2.6),(0,0,1.0),42,2.2,(.70,.80,1)); spot((-3.4,.6,3.0),(-3.0,-1.3,.6),70,75,(1,.86,.66),1,.2)
     point((-.42,-1.14,1.45),2.2,(1,.03,.02),.28); point((-.42,-1.17,.05),.8,(1,.03,.02),.05)
     for o in S.objects:
         if o.type=='LIGHT': o.visible_camera=False; o.visible_glossy=o.data.color[1]>.1

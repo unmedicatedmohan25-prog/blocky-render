@@ -89,8 +89,8 @@ def smoke(l,s,dens,noise=6,name='sm'):
     return box(l,s,M,0)
 def wisp(a,h,seed=1,r=.004):
     "thin smoke line rising from a cigarette"
-    M=bpy.data.materials.new('wisp'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); v=q.nodes.new('ShaderNodeVolumeScatter'); v.inputs['Density'].default_value=4; v.inputs['Color'].default_value=(.9,.9,.92,1); q.links.new(v.outputs[0],o.inputs['Volume']); P=[];R=[]
-    for i in range(12): t=i/11; P.append(Vector(a)+Vector((.045*t*math.sin(t*9+seed),.035*t*math.sin(t*7+2*seed),h*t))); R.append(r*(.35+2.4*t))
+    M=bpy.data.materials.new('wisp'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); v=q.nodes.new('ShaderNodeVolumeScatter'); v.inputs['Density'].default_value=2.2; v.inputs['Color'].default_value=(.9,.9,.92,1); q.links.new(v.outputs[0],o.inputs['Volume']); P=[];R=[]
+    for i in range(12): t=i/11; P.append(Vector(a)+Vector((.045*t*math.sin(t*9+seed),.035*t*math.sin(t*7+2*seed),h*t))); R.append(r*(.30+2.6*t*t))
     tube(P,R,M,12,6,'wisp')
 def lamp(x,y,z,e,cone=158):
     "enamel shade, bulb, one hard warm key"
@@ -162,7 +162,7 @@ if N=='table':
     def p7(p,q): p.turn('spine',(1,0,0),13); p.turn('chest',(1,0,0),7); tz=TZ/q.sc; arm(p,'L',(.27,-.33,tz+.030),(.10,-.95,-.12),(0,0,-1),(.55,.3,1.0)); arm(p,'R',(-.27,-.33,tz+.030),(-.10,-.95,-.12),(0,0,-1),(-.55,.3,1.0)); p.curl('L',14,8,3); p.curl('R',14,8,3); look(p,q((.95,-1.0,1.15)))
     man('m7',(0,L_/2+.235,0),0,p7,1.84,cloth_colour=(.020,.020,.023),hat=(.018,.017,.018),age=.6,skin_colour=SK['d'],seed=20,tie=(.10,.008,.010),face=dict(jaw=.6,nose=.4,brow=.9,chin=.7,cheek=.4),bulk=.15,hat_tilt=.27,hat_dy=-.004)
     for m in A[:6]: chair((m.root.location.x+math.copysign(.06,m.root.location.x),m.root.location.y,0),m.root.rotation_euler.z,wood('chw%s'%m.name,(.035,.017,.009),2),leather('chl%s'%m.name,(.030,.012,.008),(.10,.05,.03),.42),False)
-    chair((-.19,-1.40,.09),math.pi+.14,wood('chf',(.045,.022,.011),0),leather('chlf',(.035,.012,.008),(.12,.06,.035),.40))
+    chair((-.19,-1.40,.04),math.pi+.14,wood('chf',(.045,.022,.011),0),leather('chlf',(.035,.012,.008),(.12,.06,.035),.40))
     pp=paperm(); ik=mat('typ',(.10,.09,.085),.9)
     for i,(x,y,r) in enumerate(((.27,-.63,-1.45),(-.24,-.50,1.7),(-.29,.06,1.5),(.30,.12,-1.7),(.25,.74,-1.5),(.28,.69,-1.3),(-.24,.66,1.75),(.02,.62,.2),(-.03,-.02,.5))): sheetp((x,y,TZ+.001+.0008*(i%3)),r,pp,seed=i); lines((x,y,TZ+.001+.0008*(i%3)),r,ik,seed=i)
     folder((.03,-.42,TZ+.001),.22)
@@ -172,16 +172,16 @@ if N=='table':
     lamp(-.10,.02,2.00,150); smoke((0,.1,1.45),(3.0,3.2,1.5),.034,3.2)
     for g in(1,-1): spot((g*1.75,1.5,2.75),(g*.72,-.1,1.25),34,75,(.55,.70,1),.9,.12)
     spot((-.7,2.1,2.95),(0,1.2,1.5),16,60,(.55,.70,1),.9,.1); print('::scene %.0f'%(time.time()-T0))
-    spot((-1.3,-2.3,2.3),(-.2,-1.45,.95),15,40,WARM,.8,.08)
+    spot((-1.3,-2.3,2.3),(-.2,-1.45,.95),60,40,WARM,.8,.08)
     shoot('04_table3',(.07,-2.58,1.60),(.0,.3,1.18),37,2.45,3.6,bounces=8)
 
 if N=='whisper':
     world((.05,.06,.08),.05); room(-2.2,1.9)
     o=tableset(1.6,-.98)
-    def pa(p,q): p.sit(.46,23); arm(p,'R',(-.16,-.47),(.25,-.95,-.04)); p.curl('R',14,8); arm(p,'L',(.12,-.44),(-.7,-.7,-.03)); p.curl('L',26,16); look(p,q((.10,-.22,1.21)))
+    def pa(p,q): p.sit(.46,23); arm(p,'R',(-.16,-.47),(.25,-.95,-.04)); p.curl('R',14,8); p.reach('L',(.17,-.27,.60)); look(p,q((.7,-.42,1.17)))
     def pb(p,q): p.sit(.46,7); arm(p,'L',(.12,-.42),(-.85,-.5,-.03)); p.curl('L',32,18); arm(p,'R',(-.10,-.45),(.7,-.7,-.03)); p.curl('R',24,14); look(p,q((.30,-1.3,.98)))
     def man(name,loc,rz,pose,h,**k): q=At(loc,rz,h); m=suitman(name,lambda p:pose(p,q),height=h,table=TZ,hi=True,**k); m.place(loc,rz); return m
-    a=man('wa',(-.40,.13,0),.92,pa,1.78,cloth_colour=(.026,.027,.032),hair_style='slick',age=.55,grey=.25,skin_colour=(.50,.32,.23),seed=8,tie=(.05,.045,.03),face=dict(cheek=.8,nose=.6,chin=.4,brow=.6,jaw=.1,long=.3),bulk=0,stubble=.7,edge=-.30)
+    a=man('wa',(-.35,.14,0),.92,pa,1.78,cloth_colour=(.026,.027,.032),hair_style='slick',age=.55,grey=.25,skin_colour=(.50,.32,.23),seed=8,tie=(.05,.045,.03),face=dict(cheek=.8,nose=.6,chin=.4,brow=.6,jaw=.1,long=.3),bulk=0,stubble=.7,edge=-.30)
     b=man('wb',(.185,.06,0),-.12,pb,1.76,cloth_colour=(.046,.042,.038),hat=(.034,.031,.029),age=.75,grey=.4,skin_colour=(.52,.335,.245),seed=3,stripe=20,tie=(.09,.008,.010),face=dict(jaw=.6,fat=.5,nosew=.5,brow=.8,chin=.2),bulk=.4,stubble=.5,hat_tilt=.20)
     folder((-.10,-.52,TZ+.001),.2); cg=cgm(); ashtray((.20,-.50,TZ),glassm(),mat('ash',(.20,.19,.185),.95,noise=60),cg)
     spot((.95,-.62,2.05),(-.02,-.05,1.18),105,62,WARM,.35,.030); smoke((0,.3,1.35),(3.2,2.6,1.5),.05,3.2)
@@ -189,14 +189,13 @@ if N=='whisper':
     shoot('04b_whisper',(.0,-1.50,1.25),(.0,0,1.135),46,1.42,3.2,bounces=6)
 if N=='hands':
     world((.05,.06,.08),.05); room(-2.2,2.0); tableset(2.1,-.55); TH=.0135
-    def pa(p,q): tz=TZ/q.sc; p.sit(.46,17); arm(p,'R',(-.055,-.56,tz+.062),(.06,-1,-.06),(0,0,-1)); p.curl('R',7,5,3,each=(5,7,8,10)); settle(p,'R',(TZ+TH)/q.sc,.002); arm(p,'L',(.22,-.36),(-.8,-.6,-.03)); p.curl('L',34,20); look(p,q((0,-1.4,1.0)))
+    def pa(p,q): tz=TZ/q.sc; p.sit(.46,17); arm(p,'R',(-.055,-.56,tz+.062),(.06,-1,-.06),(0,0,-1)); p.curl('R',7,5,3,each=(5,7,8,10)); layflat(p,'R',(TZ+TH)/q.sc,.002); arm(p,'L',(.22,-.36),(-.8,-.6,-.03)); p.curl('L',34,20); look(p,q((0,-1.4,1.0)))
     def pb(p,q): p.sit(.46,8); tz=TZ/q.sc; arm(p,'R',(-.085,-.42),(.82,-.55,-.03)); p.curl('R',30,14); arm(p,'L',(.080,-.405,tz+.062),(-.84,-.50,-.10),(0,.25,-1)); p.curl('L',36,20)
     def man(name,loc,rz,pose,h,**k): q=At(loc,rz,h); m=suitman(name,lambda p:pose(p,q),height=h,table=TZ,**k); m.place(loc,rz); return m
     a=man('ha',(.02,.74,0),0,pa,1.80,hi=True,cloth_colour=(.026,.027,.033),hat=(.02,.02,.022),age=.8,skin_colour=(.50,.32,.235),seed=9,stripe=22,tie=(.06,.05,.045),face=dict(jaw=.5,brow=.7),bulk=.1)
-    man('hb',(-.74,-.02,0),math.pi/2,pb,1.77,cloth_colour=(.055,.050,.044),hair_style='side',age=.6,seed=5,bulk=.4)
     f=folder((.055,.035,TZ+.0005),-.10); f.scale=(1,1,.68)
     pp=paperm(); ik=mat('typ',(.10,.09,.085),.9)
     for i,(x,y,r_) in enumerate(((-.29,.10,1.75),(.30,-.30,.4),(-.20,-.42,-.3))): sheetp((x,y,TZ+.001),r_,pp,seed=i); lines((x,y,TZ+.001),r_,ik,seed=i)
     gl=glassm(); cg=cgm(); ash=mat('ash',(.20,.19,.185),.95,noise=60); ashtray((.30,.16,TZ),gl,ash,cg); cigar((.345,.13,TZ+.031),(.292,.165,TZ+.025),cg); wisp((.285,.17,TZ+.033),.40,2,.0024); tumbler((-.13,-.20,TZ),gl,whiskey()); ring(-.05,-.27); ring(.16,-.31)
     lamp(.16,.02,1.86,85,150); smoke((0,.1,1.35),(2.6,2.6,1.3),.03,3.2); spot((1.2,1.6,2.3),(0,.55,1.1),34,60,(.55,.70,1),.8,.1); spot((-1.5,1.2,2.2),(-.5,.0,1.1),24,60,(.55,.70,1),.8,.1); print('::scene %.0f'%(time.time()-T0))
-    shoot('04c_hands',(-.12,-.76,1.30),(.03,.08,.80),44,1.00,3.4,bounces=8)
+    shoot('04c_hands',(-.12,-.74,1.28),(.03,.05,.77),45,.95,3.4,bounces=8)
