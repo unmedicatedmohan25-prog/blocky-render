@@ -55,24 +55,24 @@ def sample(o,n,seed=1):
 def coat(name,o,n,dirf,lenf,colf,keep,rad,m,cam=None,lift=.35,k=6,seed=1,rough=.35):
     p,g=sample(o,n,seed); ok=keep(p,g)
     if cam is not None: ok&=((nrm(np.array(cam)-p)*g).sum(1)>-.25)
-    p,g=p[ok],g[ok]; r=np.random.default_rng(seed+5); q=(p[:,0],p[:,1],p[:,2]); nv=np.stack([fbm(*q,s,2) for s in(55.,57.,59.)],1)+.45*np.stack([vn(q[0]*s,q[1]*s,q[2]*s) for s in(210.,214.,218.)],1); d=dirf(p,g)+rough*nv+r.normal(size=p.shape)*.10; d=nrm(d-g*(d*g).sum(1)[:,None]); L=lenf(p)*(.65+.6*r.random(len(p))); lf=(lift*(1+.7*vn(q[0]*70,q[1]*70,q[2]*70))+r.normal(size=len(p))*.06)[:,None]; t=np.linspace(0,1,k)[None,:,None]
+    p,g=p[ok],g[ok]; r=np.random.default_rng(seed+5); q=(p[:,0],p[:,1],p[:,2]); nv=np.stack([fbm(*q,s,2) for s in(55.,57.,59.)],1)+.75*np.stack([vn(q[0]*s,q[1]*s,q[2]*s) for s in(190.,194.,198.)],1); d=dirf(p,g)+rough*nv+r.normal(size=p.shape)*.10; d=nrm(d-g*(d*g).sum(1)[:,None]); L=lenf(p)*(.65+.6*r.random(len(p))); lf=(lift*(1+.7*vn(q[0]*70,q[1]*70,q[2]*70))+r.normal(size=len(p))*.06)[:,None]; t=np.linspace(0,1,k)[None,:,None]
     side=np.cross(d,g); cv=(r.normal(size=len(p))*.12)[:,None,None]; Q=p[:,None]-g[:,None]*.0008+L[:,None,None]*(d[:,None]*t+g[:,None]*lf[:,None]*(t-.62*t*t)*1.5+side[:,None]*cv*t*t); print(name,len(p)); return hairs(name,Q,colf(p)*(.75+.5*r.random(len(p)))[:,None],rad*(.8+.4*r.random(len(p))),m),p,g
 # ---------- cow: x forward, y side, z up, ground 0 ----------
 HX=np.array((.30,0,-.954)); HY=np.array((0,1.,0)); HZ=np.array((.954,0,.30)); H0=np.array((.70,0,.735))
 def toh(p): q=[p[i]-H0[i] for i in range(3)]; return [q[0]*A[0]+q[1]*A[1]+q[2]*A[2] for A in(HX,HY,HZ)]
 def fromh(v): v=np.asarray(v,float); return H0+v[...,0:1]*HX+v[...,1:2]*HY+v[...,2:3]*HZ
 _x=(-.06,0,.05,.10,.15,.20,.26,.32,.37,.42,.46,.49,.51); Ht=tab(_x,(.02,.045,.066,.076,.075,.065,.053,.044,.040,.036,.020,-.008,-.040)); Hb=tab(_x,(-.10,-.125,-.150,-.166,-.162,-.144,-.118,-.100,-.093,-.095,-.092,-.078,-.055)); Hw=tab(_x,(.066,.090,.108,.119,.119,.107,.092,.080,.075,.078,.081,.074,.056)); _w=tab((0,.15,.35,.6,.8,1),(.50,.68,.88,1,.93,.70),.05)
-EC=np.array((.152,.0925,.030)); EN=nrm(np.array((.10,.96,.20))); EU=nrm(np.array((1,-.10,-.16))-EN*np.dot((1,-.10,-.16),EN)); EV=np.cross(EN,EU); EV=EV*np.sign(EV[2])
+EC=np.array((.152,.0880,.034)); EN=nrm(np.array((.08,.86,.46))); EU=nrm(np.array((1,-.10,-.16))-EN*np.dot((1,-.10,-.16),EN)); EV=np.cross(EN,EU); EV=EV*np.sign(EV[2])
 _n=nrm(np.array((.62,.38,.68))); _u=nrm(np.cross(_n,(0,0,1.))); NR=np.stack((np.cross(_u,_n),_u,_n))
 def headf(q):
     x,y,z=q; y=np.abs(y); q=(x,y,z); t,b=Ht(x),Hb(x); s=np.clip((z-b)/(t-b),0,1); w=Hw(x)*_w(s); c,h=(t+b)/2,(t-b)/2; f=(((y/w)**2.4+(np.abs(z-c)/h)**2.4)**(1/2.4)-1)*np.minimum(w,h)*.9; f=smax(smax(f,x-.508,.03),-.05-x,.04)
     f=smin(f,ell(q,(.125,.070,-.080),(.085,.036,.066)),.05); f=smin(f,ell(q,(.142,.092,.050),(.048,.024,.022)),.045); f=smin(f,cap(q,(.19,.092,-.012),(.33,.066,-.030),.012,.008),.035); f=smin(f,ell(q,(.30,0,.036),(.16,.034,.020)),.04); f=smin(f,ell(q,(0,0,.035),(.05,.070,.042)),.05)
-    f=smax(f,-ell(q,(.082,.114,.034),(.026,.012,.022)),.03); f=smax(f,-ell(q,(.265,.102,.018),(.070,.017,.016)),.04); f=smax(f,-ell(q,(.30,.086,-.070),(.08,.014,.018)),.05)
+    f=smax(f,-ell(q,(.082,.114,.034),(.026,.012,.022)),.03); f=smax(f,-ell(q,(.265,.102,.018),(.070,.017,.016)),.04); f=smin(f,ell(q,(.27,.050,-.070),(.10,.034,.040)),.06)
     f=smin(f,ell(q,(.455,.014,-.022),(.050,.074,.048)),.03); f=smin(f,ell(q,(.458,.052,.004),(.030,.027,.024)),.022); f=smin(f,ell(q,(.466,.036,-.052),(.042,.042,.022)),.025); f=smin(f,ell(q,(.436,0,-.088),(.050,.048,.022)),.035)
     f=smax(f,-ell(q,(.481,.050,.016),(.0125,.0115,.021),NR),.007); f=smax(f,-cap(q,(.476,.062,.018),(.452,.079,.012),.0060,.0022),.007); f=smax(f,-(cap(q,(.512,0,-.012),(.518,0,-.065),.0045,.0025)),.010)
     mz=-.0735+.022*np.clip((x-.36)/.15,0,1)**2*0-.010*np.clip((.47-x)/.1,0,1); gp=.0006+.0045*ss(.45,.51,x); cut=np.maximum(np.abs(z-mz)-gp,.405-x); f=smax(f,-cut,.007)
-    f=smin(f,cap(q,(.045,.080,.012),(.043,.140,.010),.034,.0185),.045)
-    e=[x-EC[0],y-EC[1],z-EC[2]]; pu,pv,pn=[e[0]*A[0]+e[1]*A[1]+e[2]*A[2] for A in(EU,EV,EN)]; r=np.sqrt(e[0]**2+e[1]**2+e[2]**2); f=smin(f,r-.0262,.030); al=np.maximum(np.sqrt(pu**2+(pv+.0085)**2)-.0205,np.sqrt(pu**2+(pv-.0085)**2)-.0215); al=np.maximum(al,-pn); f=smax(f,-al,.004)
+    f=smin(f,cap(q,(.045,.080,.012),(.043,.116,.008),.034,.022),.045)
+    e=[x-EC[0],y-EC[1],z-EC[2]]; pu,pv,pn=[e[0]*A[0]+e[1]*A[1]+e[2]*A[2] for A in(EU,EV,EN)]; r=np.sqrt(e[0]**2+e[1]**2+e[2]**2); f=smin(f,r-.0258,.036); al=np.maximum(np.sqrt(pu**2+(pv+.0065)**2)-.0205,np.sqrt(pu**2+(pv-.0065)**2)-.0210); al=np.maximum(al,-pn); f=smax(f,-al,.004)
     return f
 _b=(-1.44,-1.36,-1.2,-.9,-.5,-.1,.05,.2,.30); Bt=tab(_b,(1.14,1.30,1.355,1.335,1.315,1.375,1.33,1.16,1.02),.05); Bb=tab(_b,(1.02,.80,.64,.52,.49,.54,.60,.72,.90),.05); Bw=tab(_b,(.05,.16,.235,.275,.305,.225,.18,.13,.06),.05)
 def bodyf(p,stride=0):
@@ -99,7 +99,7 @@ def skinmat():
     st=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(w,st.inputs[0]); st.inputs[1].default_value=.75; u=N_(M,'ShaderNodeBump',Distance=.0011,invert=True); L.new(st.outputs[0],u.inputs['Strength']); L.new(v.outputs['Distance'],u.inputs['Height']); u2=N_(M,'ShaderNodeBump',Strength=.30,Distance=.002); L.new(n.outputs['Fac'],u2.inputs['Height']); L.new(u.outputs[0],u2.inputs['Normal']); L.new(u2.outputs[0],b.inputs['Normal']); return M
 def ear(sd,hm,sk,cam,n=16000,tag=False):
     nu,nv=46,25; U,V=np.meshgrid(np.linspace(0,1,nu),np.linspace(-1,1,nv),indexing='ij'); D=nrm(np.array((.20,1,-.10))); F=nrm(np.array((.22,.10,1.))-D*np.dot((.22,.10,1.),D)); W=np.cross(D,F)
-    def srf(u,v): w=.054*np.sin(np.pi*np.clip(u,0,1)**.62*.985+.02)**.75*(1-.12*u)+.013*(1-u)**2; u_=u[...,None]; v_=v[...,None]; w_=w[...,None]; cu=(.034*(1-.55*u_)+.03*(1-u_)**6)*v_**2*np.minimum(1,w_/.03)-.030*np.sin(np.pi*u_*.8)*(1-v_**2)*.35; p=np.array((.043,.126,.006))+D*(u_*.185)+W*(v_*w_)+F*cu+np.array((1,0,0))*(.030*u_**2)+F*(.004*np.sin(u_*9+v_*2)); p=p*np.array((1,sd,1)); return fromh(p)
+    def srf(u,v): w=.054*np.sin(np.pi*np.clip(u,0,1)**.62*.985+.02)**.75*(1-.12*u)+.020*(1-u)**2; u_=u[...,None]; v_=v[...,None]; w_=w[...,None]; cu=(.034*(1-.55*u_)+.03*(1-u_)**6)*v_**2*np.minimum(1,w_/.03)-.030*np.sin(np.pi*u_*.8)*(1-v_**2)*.35; p=np.array((.043,.112,.004))+D*(u_*.195)+W*(v_*w_)+F*cu+np.array((1,0,0))*(.030*u_**2)+F*(.004*np.sin(u_*9+v_*2)); p=p*np.array((1,sd,1)); return fromh(p)
     P=srf(U,V).reshape(-1,3); I=np.arange(nu*nv).reshape(nu,nv); Q=np.stack((I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]),-1).reshape(-1,4); o=qmesh(P,Q,sk,'ear'); inn=np.abs(V.ravel()); c=np.array((.10,.050,.042))*(1-.5*inn[:,None]); attr(o.data,'col',c); attr(o.data,'wet',np.zeros(len(P))); o.modifiers.new('s','SOLIDIFY').thickness=.0035
     r=np.random.default_rng(8+sd); u=r.random(n)**.9*.985; edge=r.random(n)<.34; v=np.where(edge,np.sign(r.random(n)-.5)*(1-r.random(n)**2*.10),r.random(n)*2-1); p=srf(u,v); du=nrm(srf(np.minimum(u+.02,1),v)-p); dv=nrm(srf(u,np.clip(v+.02,-1,1)+1e-4)-srf(u,np.clip(v-.02,-1,1)-1e-4)); nn=np.cross(du,dv); fw=(HZ)[None]; nn*=np.sign((nn*fw).sum(1))[:,None]; front=np.where(r.random(n)<.45,1.,-1.); g=nn*front[:,None]
     d=nrm(du*.8+dv*(np.sign(v)*np.where(edge,1.1,.35))[:,None]+r.normal(size=p.shape)*.22+np.array((0,0,-.25))); L=np.where(edge,.021,np.where(front>0,.020,.008))*(.5+.8*r.random(n)); t=np.linspace(0,1,6)[None,:,None]; Q=p[:,None]+g[:,None]*.0018+L[:,None,None]*(d[:,None]*t+g[:,None]*(.40*(t-.6*t*t))+np.array((0,0,-.18))*t*t); cl=np.where((front>0)[:,None]&(~edge)[:,None],np.array((.30,.25,.20)),BLACK*1.5)*(.6+.8*r.random(n))[:,None]; hairs('earh',Q,cl,.00011,hm)
@@ -114,7 +114,7 @@ def eyes():
     for sd in(-1,1):
         m3=np.array((1,sd,1)); c=fromh(EC*m3); f=lambda v:Vector(nrm(fromh(v*m3)-H0)); u,v,n_=f(EU),f(EV),f(EN); o=ball((0,0,0),1,M,(.0216,)*3); o.data.name='eye'; bpy.ops.object.transform_apply(location=False,rotation=False,scale=False); v=n_.cross(u); o.matrix_world=Matrix.Translation(Vector(c))@Matrix((u,v,n_)).transposed().to_4x4()@Matrix.Scale(.0216,4)
 def horns():
-    M,L,b=base('horn',(.30,.25,.17),.42,Subsurface_Weight=.1,Subsurface_Scale=.01); a=A_(M,'t').outputs['Fac']; P=N_(M,'ShaderNodeTexCoord').outputs['Object']; n=N_(M,'ShaderNodeTexNoise',Scale=60,Detail=8); L.new(P,n.inputs['Vector']); k=ramp(M,.45,.92,(.33,.27,.18),(.022,.018,.015)); L.new(a,k.inputs[0]); L.new(mix(M,n.outputs['Fac'],mix(M,.6,k.outputs[0],(.08,.055,.035)),k.outputs[0]),b.inputs['Base Color']); w=N_(M,'ShaderNodeMath',operation='SINE'); w1=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(a,w1.inputs[0]); w1.inputs[1].default_value=95; L.new(w1.outputs[0],w.inputs[0]); w2=N_(M,'ShaderNodeMath',operation='MULTIPLY_ADD'); L.new(w.outputs[0],w2.inputs[0]); w2.inputs[1].default_value=.25; L.new(n.outputs['Fac'],w2.inputs[2]); u=N_(M,'ShaderNodeBump',Strength=.5,Distance=.0015); L.new(w2.outputs[0],u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal'])
+    M,L,b=base('horn',(.30,.25,.17),.42,Subsurface_Weight=.1,Subsurface_Scale=.01); a=A_(M,'t').outputs['Fac']; P=N_(M,'ShaderNodeTexCoord').outputs['Object']; n=N_(M,'ShaderNodeTexNoise',Scale=60,Detail=8); L.new(P,n.inputs['Vector']); k=ramp(M,.45,.92,(.33,.27,.18),(.022,.018,.015)); L.new(a,k.inputs[0]); L.new(mix(M,n.outputs['Fac'],mix(M,.6,k.outputs[0],(.08,.055,.035)),k.outputs[0]),b.inputs['Base Color']); w=N_(M,'ShaderNodeMath',operation='SINE'); w1=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(a,w1.inputs[0]); w1.inputs[1].default_value=95; L.new(w1.outputs[0],w.inputs[0]); w2=N_(M,'ShaderNodeMath',operation='MULTIPLY_ADD'); L.new(w.outputs[0],w2.inputs[0]); w2.inputs[1].default_value=.10; L.new(n.outputs['Fac'],w2.inputs[2]); u=N_(M,'ShaderNodeBump',Strength=.5,Distance=.0015); L.new(w2.outputs[0],u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal'])
     for sd in(-1,1):
         Q=[fromh(np.array(v)*np.array((1,sd,1))) for v in((.012,.062,.040),(-.004,.092,.052),(-.028,.122,.074),(-.060,.134,.108),(-.088,.126,.140))]; o=tube(Q,(.0215,.0205,.0175,.0115,.0022),M,28,10,'horn'); n_=len(o.data.vertices)//28; attr(o.data,'t',np.repeat(np.linspace(0,1,n_),28))
 def lashes(hm):
@@ -123,7 +123,7 @@ def lashes(hm):
         m3=np.array((1,sd,1))
         for up,n,l in((1,150,.026),(-1,60,.012)):
             for i in range(n):
-                a=r.uniform(-.0165,.0165); cv=math.sqrt(max(0,(.0205 if up>0 else .0215)**2-a*a))-.0085; h=np.array(EC)+EU*a+EV*(up*cv); h=EC+nrm(h+EN*math.sqrt(max(1e-6,.0262**2-a*a-cv*cv))-EC)*.0264; d=nrm(EN*1.0+EV*up*.30+EU*(a*28+.20)+r.normal(size=3)*.09); t=np.linspace(0,1,7)[:,None]; q=h+l*r.uniform(.7,1.1)*(d*t+EV*up*(.42*t*t)-EN*(.10*t*t)); Q.append(fromh(q*m3))
+                a=r.uniform(-.0165,.0165); cv=math.sqrt(max(0,(.0205 if up>0 else .0210)**2-a*a))-.0065; h=np.array(EC)+EU*a+EV*(up*cv); h=EC+nrm(h+EN*math.sqrt(max(1e-6,.0262**2-a*a-cv*cv))-EC)*.0264; d=nrm(EN*1.0+EV*up*.30+EU*(a*28+.20)+r.normal(size=3)*.09); t=np.linspace(0,1,7)[:,None]; q=h+l*r.uniform(.7,1.1)*(d*t+EV*up*(.42*t*t)-EN*(.10*t*t)); Q.append(fromh(q*m3))
     hairs('lash',np.array(Q),np.tile((.010,.007,.006),(len(Q),1)),.00022,hm,.15)
 # ---------- grass, flakes ----------
 def grassmat(name='blade',c=(.050,.070,.026),dry=(.17,.135,.070)):
@@ -162,11 +162,11 @@ def sky(top,hor,k=6,red=(0,0,0),rk=14,az=None,s=1):
 def ground(m,sz,n,amp):
     a=np.linspace(-sz,sz,n); X,Y=np.meshgrid(a,a,indexing='ij'); Z=fbm(X,Y,X*0,.35,4)*amp; I=np.arange(n*n).reshape(n,n); return qmesh(np.stack((X,Y,Z),-1).reshape(-1,3),np.stack((I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]),-1).reshape(-1,4),m,'ground')
 if N in('grass','clay'):
-    CL=N=='clay'; az=math.radians(-36); C0=np.array((.765,-.01,.40)); CAM=C0+np.array((math.cos(az)*1.52,math.sin(az)*1.52,-.02)); sk=skinmat(); hm=hairmat()
+    CL=N=='clay'; az=math.radians(-47); C0=np.array((.755,-.015,.405)); CAM=C0+np.array((math.cos(az)*1.52,math.sin(az)*1.52,-.02)); sk=skinmat(); hm=hairmat()
     o=poly(cowf,(.26,0,.13),(.93,.21,1.02),.002 if not CL else .003,sk,'head',True); P=vco(o); q=np.stack(toh((P[:,0],P[:,1],P[:,2])),1); dn=fbm(P[:,0],P[:,1],P[:,2],26,3)*.0016; G=vno(o); er=np.linalg.norm(q*np.array((1,1,1))-EC*np.c_[np.ones(len(q)),np.sign(q[:,1]),np.ones(len(q))],axis=1)
     fold=.0008*np.sin((q[:,0]*.75-q[:,2]*.5)*210+4*vn(P[:,0]*14,P[:,1]*14,P[:,2]*14))*ss(.02,-.10,q[:,0])*ss(.06,-.05,q[:,2]); lid=.0009*np.sin(er*1500)*ss(.028,.032,er)*ss(.052,.036,er); P2=P+G*(dn*ss(.03,.05,er)+fold+lid)[:,None]; o.data.vertices.foreach_set('co',P2.astype('f').ravel()); o.data.update()
     bare=ss(.436,.452,q[:,0]+.010*fbm(P[:,0],P[:,1],P[:,2],30,2)+.10*np.clip(q[:,2]+.02,-.08,.03)); lidm=ss(.0315,.0275,er); inm=ss(.002,-.004,headf([q[:,0],q[:,1],q[:,2]])+0)*0
-    n1=fbm(P[:,0],P[:,1],P[:,2],24,4)[:,None]; pig=ss(-.05,.25,fbm(P[:,0]+5,P[:,1],P[:,2]+2,17,3))[:,None]; nose=np.array((.30,.165,.145))*(1-pig)+np.array((.055,.045,.046))*pig; nose=nose*(1+.25*n1); under=hide(P2)*.55; c=under*(1-bare[:,None])+nose*bare[:,None]; c=c*(1-lidm[:,None])+np.array((.016,.012,.011))*lidm[:,None]; inn=ss(.008,.0,np.minimum(np.linalg.norm((np.abs(q)*np.array((1,1,0))+q*np.array((0,0,1))-np.array((.478,.052,.014)))/np.array((1,.9,1)),axis=1)-.011,1))[:,None]; c=c*(1-.75*inn); attr(o.data,'col',np.clip(c,0,1)); attr(o.data,'wet',np.maximum(bare,lidm*.8))
+    n1=fbm(P[:,0],P[:,1],P[:,2],24,4)[:,None]; pig=ss(-.05,.25,fbm(P[:,0]+5,P[:,1],P[:,2]+2,17,3))[:,None]; nose=np.array((.30,.165,.145))*(1-pig)+np.array((.055,.045,.046))*pig; nose=nose*(1+.25*n1); under=hide(P2)*.42; c=under*(1-bare[:,None])+nose*bare[:,None]; c=c*(1-lidm[:,None])+np.array((.016,.012,.011))*lidm[:,None]; inn=ss(.008,.0,np.minimum(np.linalg.norm((np.abs(q)*np.array((1,1,0))+q*np.array((0,0,1))-np.array((.478,.052,.014)))/np.array((1,.9,1)),axis=1)-.011,1))[:,None]; c=c*(1-.75*inn); attr(o.data,'col',np.clip(c,0,1)); attr(o.data,'wet',np.maximum(bare,lidm*.8))
     bd=poly(lambda p:bodyf(p)+.006,(-1.6,0,-.02),(.75,.36,1.5),.012,sk2:=mat('hidefar',(.5,.5,.5),.8),'body',True); BP=vco(bd); attr(bd.data,'col',hide(BP)); sk2.node_tree.links.new(A_(sk2,'col').outputs['Color'],sk2.node_tree.nodes['Principled BSDF'].inputs['Base Color']); eyes()
     if CL:
         world((.05,.05,.05),1); gr=mat('clay',(.45,.42,.40),.5); o.data.materials.clear(); o.data.materials.append(gr); bd.data.materials.clear(); bd.data.materials.append(gr); [ear(s,hm,gr,CAM,10) for s in(-1,1)]; horns(); area((2.2,-1.6,1.4),(.76,0,.5),30,.4); area((.3,2,1),(.76,0,.5),15,.5); shoot('clay34',tuple(CAM+np.array((0,0,.12))),(.745,0,.47),50); shoot('clayside',(.76,-1.6,.5),(.76,0,.5),50); shoot('clayfront',(2.4,-.05,.5),(.76,0,.5),50); shoot('claybody',(-.3,-5,1.0),(-.3,0,.75),50); sys.exit(0)
@@ -174,16 +174,16 @@ if N in('grass','clay'):
     def dirf(p,g):
         h=np.stack(toh((p[:,0],p[:,1],p[:,2])),1); s=np.clip((h[:,0]-.13)/.05,-1,1)[:,None]; d=HX*s; d=d+HY*(np.sign(h[:,1])*np.clip(.6-np.abs(h[:,0]-.13)*4,0,1)*.9)[:,None]-HZ*(.55*np.clip((np.abs(h[:,1])-.05)*18,0,1))[:,None]; nk=ss(.0,-.08,h[:,0])[:,None]; return d*(1-nk)+np.array((-.45,0,-.75))*nk
     def lenf(p):
-        h=np.stack(toh((p[:,0],p[:,1],p[:,2])),1); l=np.interp(h[:,0],(-.3,-.06,.02,.09,.16,.30,.42,.46),(.017,.018,.026,.016,.0095,.008,.0055,.003)); return l+.007*ss(-.06,-.13,h[:,2])*(h[:,0]>.05)
+        h=np.stack(toh((p[:,0],p[:,1],p[:,2])),1); l=np.interp(h[:,0],(-.3,-.06,.02,.09,.16,.30,.42,.46),(.022,.023,.030,.020,.0135,.0115,.0075,.004)); return l+.007*ss(-.06,-.13,h[:,2])*(h[:,0]>.05)
     def keep(p,g):
         h=np.stack(toh((p[:,0],p[:,1],p[:,2])),1); e=np.linalg.norm(h*np.c_[np.ones(len(h)),np.sign(h[:,1]),np.ones(len(h))]-EC,axis=1); b=ss(.436,.452,h[:,0]+.010*fbm(p[:,0],p[:,1],p[:,2],30,2)+.10*np.clip(h[:,2]+.02,-.08,.03)); return (e>.0288)&(np.random.default_rng(2).random(len(p))>b*1.02)
-    coat('coat',o,900000,dirf,lenf,lambda p:hide(p)*1.0,keep,.000105,hm,CAM,.34)
+    coat('coat',o,900000,dirf,lenf,lambda p:hide(p)*1.0,keep,.000135,hm,CAM,.42)
     coat('poll',o,260000,lambda p,g:dirf(p,g)+np.stack([vn(p[:,0]*s,p[:,1]*s,p[:,2]*s) for s in(38,40,42)],1)*1.8,lambda p:np.full(len(p),.040),lambda p:hide(p)*.95,lambda p,g:(lambda h:(np.abs(h[:,1])<.075+.02*vn(p[:,0]*40,p[:,1]*40,p[:,2]*40))&(h[:,0]<.065)&(h[:,0]>-.05)&(h[:,2]>.02))(np.stack(toh((p[:,0],p[:,1],p[:,2])),1)),.00012,hm,CAM,.75,9,7,.8)
     # whiskers
     coat('whisk',o,9000,lambda p,g:g*0+HX*.3+HY*np.sign(p[:,1])[:,None]*.5,lambda p:np.full(len(p),.034),lambda p:np.tile((.40,.36,.30),(len(p),1)),lambda p,g:(lambda h:(h[:,0]>.40)&(h[:,2]<-.03)&(np.random.default_rng(3).random(len(p))<.30))(np.stack(toh((p[:,0],p[:,1],p[:,2])),1)),.00013,hm,CAM,1.3,7,9,.2)
     ear(-1,hm,sk,CAM,22000,True); ear(1,hm,sk,CAM,22000); lashes(hm); horns()
     # wet drops on the nose, spit thread
-    wt,_,wb=base('drop',(1,1,1),.0,Transmission_Weight=1,IOR=1.33); p,g=sample(o,60000,21); h=np.stack(toh((p[:,0],p[:,1],p[:,2])),1); k=(h[:,0]>.455)&(h[:,2]>-.055)&((nrm(CAM-p)*g).sum(1)>.1); p,g=p[k][:420],g[k][:420]; ico=ball((0,0,-90),1,wt,(1,1,1)); put([ico],p+g*.0001,np.random.default_rng(3).random(len(p))**3*.0016+.0003)
+    wt,_,wb=base('drop',(1,1,1),.0,Transmission_Weight=1,IOR=1.33); p,g=sample(o,60000,21); h=np.stack(toh((p[:,0],p[:,1],p[:,2])),1); k=(h[:,0]>.455)&(h[:,2]>-.055)&((nrm(CAM-p)*g).sum(1)>.1); p,g=p[k][:420],g[k][:420]; ico=ball((0,0,-90),1,wt,(1,1,1)); put([ico],p+g*.0001,np.random.default_rng(3).random(len(p))**3*.0007+.00022)
     # grass
     gm=grassmat(); T=[blades(46,.235,.0052,.075,i,gm,.55)[0] for i in range(9)]+[blades(16,.34,.0036,.05,40+i,gm,.35)[0] for i in range(3)]; r=np.random.default_rng(6); pts=[]
     while len(pts)<5200:
@@ -195,11 +195,11 @@ if N in('grass','clay'):
     scatter(T,pts,1.0); soil=mat('soil',(.030,.024,.016),.95,noise=14); ground(soil,30,260,.02)
     # chewing: blades held between the lips, on the camera side
     r=np.random.default_rng(12); 
-    for i in range(30):
-        u=r.uniform(-.050,.018); a=fromh(np.array((.495-abs(u)*.35-.02,u,-.074+r.uniform(-.002,.002)))); out=nrm(HX*.55+HY*(u*16)+HZ*r.uniform(-.1,.5)+r.normal(size=3)*.28); l=r.uniform(.05,.14); w=r.uniform(.0016,.0030); K=9; Pq=[]
+    for i in range(38):
+        sg_=-1 if i%4 else 1; a=fromh(np.array((r.uniform(.445,.490),sg_*r.uniform(.030,.052),-.074+r.uniform(-.004,.004)))); out=nrm(HX*r.uniform(-.1,.5)+HY*sg_*1.0+HZ*r.uniform(-.1,.9)+r.normal(size=3)*.22); l=r.uniform(.06,.17); w=r.uniform(.0028,.0050); K=9; Pq=[]
         sd=nrm(np.cross(out,(0,0,1.))+r.normal(size=3)*.3)
         for j in range(K+1): t=j/K; c_=a+out*l*t+np.array((0,0,-1.))*l*.75*t*t*r.uniform(.9,1.1); Pq+=[c_-sd*w*(1-t**3)*.5,c_+sd*w*(1-t**3)*.5]
-        g_=qmesh(np.array(Pq),np.array([(2*j,2*j+1,2*j+3,2*j+2) for j in range(K)]),gm,'chew'); attr(g_.data,'dry',np.full(len(Pq),r.random()*.6))
+        g_=qmesh(np.array(Pq),np.array([(2*j,2*j+1,2*j+3,2*j+2) for j in range(K)]),gm,'chew'); attr(g_.data,'dry',np.full(len(Pq),.25+r.random()*.75))
     # dew
     dw=[]; 
     for s in range(2200): x,y=r.uniform(.2,1.55),r.uniform(-.8,.6); dw.append((x,y,r.uniform(.06,.20)))
@@ -207,14 +207,14 @@ if N in('grass','clay'):
     for i in range(46):
         x,y=.98+r.uniform(-.30,.34),-.10+r.uniform(-.42,.30); t,BP_=blades(20,.24,.0058,.05,300+i,gm,.6); t.location=(x,y,0); k=BP_[r.integers(0,20,26),r.integers(3,8,26),1]; put([ico],k+np.array((x,y,.0008)),r.random(26)**2*.0016+.0006,i); ico.location=(0,0,-90)
     # red ash
-    fm=flakemat(6); F=flakes(fm); n=330; X=np.c_[r.uniform(-1.6,1.75,n),r.uniform(-1.1,1.0,n),r.uniform(.05,1.15,n)]; d=np.linalg.norm(X-CAM,axis=1); ok=d>.38; put(F,X[ok],(r.random(n)**2.2*.0055+.0013)[ok]); p,g=sample(o,4000,31); k=(g[:,2]>.05)&((nrm(CAM-p)*g).sum(1)>0); p,g=p[k][:70],g[k][:70]; put(F,p+g*.008,r.random(len(p))**2*.0032+.0012,8)
+    fm=flakemat(6); F=flakes(fm); n=330; X=np.c_[r.uniform(-1.6,1.75,n),r.uniform(-1.1,1.0,n),r.uniform(.05,1.15,n)]; d=np.linalg.norm(X-CAM,axis=1); ok=d>.38; put(F,X[ok],(r.random(n)**2.4*.0050+.0012)[ok]); p,g=sample(o,4000,31); k=(g[:,2]>.05)&((nrm(CAM-p)*g).sum(1)>0); p,g=p[k][:34],g[k][:34]; put(F,p+g*.008,r.random(len(p))**2*.0032+.0012,8)
     put(F,np.c_[r.uniform(.6,1.4,90),r.uniform(-.6,.4,90),r.uniform(.12,.20,90)],r.random(90)**2*.003+.0015,9)
     # breath
     bx=box(tuple(fromh((.53,-.03,.10))+np.array((.06,-.02,.0))),(.34,.30,.26),bm_:=bpy.data.materials.new('breath'),0); bm_.use_nodes=True; T_=bm_.node_tree; T_.nodes.clear(); ou=T_.nodes.new('ShaderNodeOutputMaterial'); sc=T_.nodes.new('ShaderNodeVolumeScatter'); T_.links.new(sc.outputs[0],ou.inputs['Volume']); sc.inputs['Color'].default_value=(.85,.9,1,1); sc.inputs['Anisotropy'].default_value=.35
     tc=T_.nodes.new('ShaderNodeTexCoord'); sp=N_(bm_,'ShaderNodeTexNoise',Scale=9,Detail=5,Distortion=1.2); T_.links.new(tc.outputs['Object'],sp.inputs['Vector']); vl=N_(bm_,'ShaderNodeVectorMath',operation='LENGTH'); T_.links.new(tc.outputs['Object'],vl.inputs[0]); fa=ramp(bm_,.02,.13,(1,1,1),(0,0,0)); T_.links.new(vl.outputs['Value'],fa.inputs[0]); nk=ramp(bm_,.45,.75,(0,0,0),(1,1,1)); T_.links.new(sp.outputs['Fac'],nk.inputs[0]); mu=mix(bm_,1.0,fa.outputs[0],nk.outputs[0],'MULTIPLY'); dd=N_(bm_,'ShaderNodeMath',operation='MULTIPLY'); T_.links.new(mu,dd.inputs[0]); dd.inputs[1].default_value=5; T_.links.new(dd.outputs[0],sc.inputs['Density'])
     # fence and trees far behind
     wd=leather('post',(.045,.037,.030),(.10,.09,.075),.85,.3); [tube([(-4.4+.15*i,-3.2+i*1.5,-.1),(-4.4+.15*i+.03,-3.2+i*1.5,.6),(-4.4+.15*i,-3.2+i*1.5,1.18)],(.055,.05,.045),wd,14,4) for i in range(6)]; [tube([(-4.4,-3.2,z),(-4.0,.5,z-.03),(-3.6,4.3,z)],(.004,)*3,iron,6,20) for z in(.45,.75,1.05)]
-    sky((.0045,.0070,.0125),(.011,.014,.020),5,(.20,.010,.003),24,tuple(nrm(np.array((-.8,.25,0)))),1); area((1.35,-1.75,1.25),(.80,0,.48),38,.40,(1,.93,.84)); area((2.3,.2,.9),(1.0,-.1,.1),5,.5,(.62,.76,1)); spot((-.9,1.7,1.55),(.75,0,.5),95,34,(.55,.70,1),.6,.10); spot((-1.6,-1.2,1.3),(.7,0,.6),26,40,(.55,.70,1),.7,.12); spot((-2.6,2.4,.35),(.8,0,.3),60,40,(1,.05,.02),.8,.3)
+    sky((.0045,.0070,.0125),(.011,.014,.020),5,(.15,.008,.003),24,tuple(nrm(np.array((-.8,.25,0)))),1); area((1.05,-1.95,1.30),(.80,0,.48),58,.30,(1,.92,.82)); area((2.3,.2,.9),(1.0,-.1,.1),5,.5,(.62,.76,1)); spot((-.9,1.7,1.55),(.75,0,.5),95,34,(.55,.70,1),.6,.10); spot((-1.6,-1.2,1.3),(.7,0,.6),26,40,(.55,.70,1),.7,.12); spot((-2.6,2.4,.35),(.8,0,.3),60,40,(1,.05,.02),.8,.3)
     S.cycles.volume_bounces=0; S.render.hair_type='STRIP' if hasattr(S.render,'hair_type') else None; shoot('07_grass2',tuple(CAM),tuple(C0),50,1.42,3.2,6)
 if N=='cloud':
     # volume cloud written as a real density grid
@@ -235,7 +235,7 @@ if N=='cloud':
     M=bpy.data.materials.new('vc'); M.use_nodes=True; T=M.node_tree; T.nodes.clear(); L=T.links; ou=T.nodes.new('ShaderNodeOutputMaterial'); pv=T.nodes.new('ShaderNodeVolumePrincipled'); L.new(pv.outputs[0],ou.inputs['Volume']); pv.inputs['Color'].default_value=(.42,.36,.34,1); pv.inputs['Density Attribute'].default_value=''; pv.inputs['Anisotropy'].default_value=.25; md=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(A_(M,'density').outputs['Fac'],md.inputs[0]); md.inputs[1].default_value=.55; L.new(md.outputs[0],pv.inputs['Density']); g_=A_(M,'glow').outputs['Fac']; k=ramp(M,.05,1.0,(.75,.006,.003),(1,.16,.035)); k.color_ramp.elements.new(.6).color=(1,.030,.010,1); L.new(g_,k.inputs[0]); L.new(k.outputs[0],pv.inputs['Emission Color']); me_=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(g_,me_.inputs[0]); me_.inputs[1].default_value=.42; L.new(me_.outputs[0],pv.inputs['Emission Strength']); V.materials.append(M)
     for i in range(7): a=i/7*6.283+.3; point((CX+math.cos(a)*.17*Hc,CD+math.sin(a)*.17*Hc,.50*Hc),30000,(1,.045,.018),4)
     for i in range(5): a=i/5*6.283+.9; point((CX+math.cos(a)*.13*Hc,CD+math.sin(a)*.13*Hc,.20*Hc),12000,(1,.045,.018),3)
-    d=bpy.data.lights.new('m','SUN'); d.energy=.55; d.color=(.55,.68,1); d.angle=.02; o=bpy.data.objects.new('m',d); o.rotation_euler=(Vector((0,0,0))-Vector((-.9,.35,.75))).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(o)
+    d=bpy.data.lights.new('m','SUN'); d.energy=1.3; d.color=(.55,.68,1); d.angle=.02; o=bpy.data.objects.new('m',d); o.rotation_euler=(Vector((0,0,0))-Vector((-.9,.35,.75))).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(o)
     # cow, side on and grazing
     ck=mat('hide2',(.5,.5,.5),.62); CS=1.0; c=poly(lambda p:cowf(p,1),(-1.60,-.38,-.02),(.95,.38,1.46),.010,ck,'cow'); attr(c.data,'col',hide(vco(c))); ck.node_tree.links.new(A_(ck,'col').outputs['Color'],ck.node_tree.nodes['Principled BSDF'].inputs['Base Color']); sk=skinmat(); hm=hairmat(); pre=set(S.collection.objects); [ear(s,hm,sk,(0,-5,1),2500) for s in(-1,1)]; horns()
     h_,_,_=coat('fuzz',c,260000,lambda p,g:np.tile((-.4,0,-.8),(len(p),1)),lambda p:.020+.05*(p[:,0]<-1.42)*(p[:,2]<.62),hide,lambda p,g:p[:,2]>.07,.0004,hm,None,.4,4)
@@ -268,5 +268,5 @@ if N=='cloud':
     for i,q in enumerate(ps): t=random.uniform(-.05,.05); tube([(q[0],q[1],-.1),(q[0]+t,q[1],1.22+random.uniform(-.08,.08))],(.055,.047),wd,10,2)
     for z in(.45,.78,1.08): tube([(q[0],q[1]-.05,z+random.uniform(-.02,.02)) for q in ps],[.0045]*len(ps),iron,5,3)
     fm=flakemat(9); F=flakes(fm); n=150; Y_=r.uniform(1.2,14,n); put(F,np.c_[r.uniform(-1,1,n)*.36*Y_,Y_,1.1+r.uniform(-.25,.60,n)*Y_],(r.random(n)**2*.0045+.0016)*np.sqrt(Y_)*.8)
-    area((-3,-3,5),(0,7,0),420,3,(.6,.74,1)); sky((.0035,.006,.013),(.012,.015,.024),5,(.24,.011,.004),13,tuple(nrm(np.array((CX/CD,1,0)))),1); spot((-6,2.0,5.5),(1.6,9.6,.7),1900,22,(.62,.74,1),.8,.5); spot((-2.5,26,7.5),(1.6,9.6,.8),9000,22,(1,.05,.022),.8,1.0); area((0,60,30),(0,8,0),60000,14,(1,.05,.022))
-    S.cycles.volume_bounces=1; S.render.use_motion_blur=False; shoot('2_cloud2',(0,0,1.12),(0,100,1.12+11.5),32,10.5,8,5); os.remove(fp)
+    area((-3,-3,5),(0,7,0),900,3,(.6,.74,1)); sky((.0035,.006,.013),(.012,.015,.024),5,(.17,.009,.003),13,tuple(nrm(np.array((CX/CD,1,0)))),1); spot((-6,2.0,5.5),(1.6,9.6,.7),1100,22,(.62,.74,1),.8,.5); spot((-2.5,26,7.5),(1.6,9.6,.8),20000,22,(1,.05,.022),.8,1.0); area((0,60,30),(0,8,0),24000,14,(1,.05,.022))
+    S.cycles.volume_bounces=1; S.render.use_motion_blur=False; spot((-32,18,16),(-9.6,41,4),26000,26,(.55,.70,1),.8,1.0); shoot('2_cloud2',(0,0,1.12),(0,100,1.12+11.5),32,10.5,8,5); os.remove(fp)

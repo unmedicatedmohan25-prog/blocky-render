@@ -4,7 +4,7 @@ import sys,os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.
 from worn import *
 from mathutils import Euler
 RND=random.Random(7); U=RND.uniform; V3=Vector; R_=math.radians
-WARM=(1,.80,.56); COOL=(.50,.66,1.); RED=(1,.012,.010)
+WARM=(1,.83,.62); COOL=(.50,.66,1.); RED=(1,.012,.010)
 # ---------- shaders ----------
 def aged(name,c,dirt=None,r=(.35,.8),metal=0,sc=1,isl=0,streak=0,chip=None,bump=.3,grain=None,**k):
     "general worn surface: blotches, fine grime, optional wood grain, vertical streaks, chips, per-piece tint"
@@ -14,7 +14,7 @@ def aged(name,c,dirt=None,r=(.35,.8),metal=0,sc=1,isl=0,streak=0,chip=None,bump=
     n=N_(M,'ShaderNodeTexNoise',Scale=3.2*sc,Detail=10,Roughness=.68); f=N_(M,'ShaderNodeTexNoise',Scale=48*sc,Detail=6); L.new(P,n.inputs['Vector']); L.new(P,f.inputs['Vector']); h=f
     a=ramp(M,.40,.68,(0,0,0),(.85,.85,.85)); L.new(n.outputs['Fac'],a.inputs[0]); col=mix(M,a.outputs[0],c,dirt)
     if grain:
-        mp=N_(M,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=grain; L.new(P,mp.inputs[0]); w=N_(M,'ShaderNodeTexNoise',Scale=1,Detail=7,Distortion=.6); L.new(mp.outputs[0],w.inputs['Vector']); q=ramp(M,.36,.64,(.30,.30,.30),(1.25,1.25,1.25)); L.new(w.outputs['Fac'],q.inputs[0]); col=mix(M,1.,col,q.outputs[0],'MULTIPLY'); h=w
+        mp=N_(M,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=grain; L.new(P,mp.inputs[0]); w=N_(M,'ShaderNodeTexNoise',Scale=2.4,Detail=10,Roughness=.72,Distortion=.5); L.new(mp.outputs[0],w.inputs['Vector']); q=ramp(M,.36,.62,(.22,.22,.22),(1.3,1.3,1.3)); L.new(w.outputs['Fac'],q.inputs[0]); col=mix(M,1.,col,q.outputs[0],'MULTIPLY'); h=w
     if streak:
         mp=N_(M,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(5,5,.28); L.new(P,mp.inputs[0]); s=N_(M,'ShaderNodeTexNoise',Scale=1.6,Detail=8); L.new(mp.outputs[0],s.inputs['Vector']); q=ramp(M,.50,.70,(0,0,0),(streak,)*3); L.new(s.outputs['Fac'],q.inputs[0]); col=mix(M,q.outputs[0],col,tuple(x*.8 for x in dirt))
     if isl: q=ramp(M,0,1,(1-isl,)*3,(1+isl,)*3); L.new(g.outputs['Random Per Island'],q.inputs[0]); col=mix(M,1.,col,q.outputs[0],'MULTIPLY')
@@ -50,11 +50,11 @@ def damask(n=1024):
         for s,c in((-.12,.055),(-.18,.045)): m=np.maximum(m,S_(el(c,s,.014,.045,-1.0,x,y)))
         m=np.maximum(m,S_(el(0,.215,.020,.034,0,x,y)))
     return m
-def wallpaper(c=(.215,.175,.105),p=(.085,.072,.046)):
+def wallpaper(c=(.27,.225,.145),p=(.085,.070,.046)):
     if 'wallpaper' in bpy.data.materials: return bpy.data.materials['wallpaper']
     M,L,b=base('wallpaper',c,.8); uv=N_(M,'ShaderNodeUVMap').outputs[0]; t=N_(M,'ShaderNodeTexImage'); t.image=image('damask',damask()); L.new(uv,t.inputs[0]); P=N_(M,'ShaderNodeNewGeometry').outputs['Position']; n=N_(M,'ShaderNodeTexNoise',Scale=1.5,Detail=12,Roughness=.7); f=N_(M,'ShaderNodeTexNoise',Scale=30,Detail=8); L.new(P,n.inputs['Vector']); L.new(P,f.inputs['Vector'])
     mp=N_(M,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(5,5,.3); L.new(P,mp.inputs[0]); s=N_(M,'ShaderNodeTexNoise',Scale=1.5,Detail=8); L.new(mp.outputs[0],s.inputs['Vector'])
-    fd=mix(M,f.outputs['Fac'],(.75,.75,.75),(.25,.25,.25)); mk=mix(M,1.,t.outputs[0],fd,'MULTIPLY'); mk2=mix(M,1.,mk,(1.7,1.7,1.7),'MULTIPLY'); col=mix(M,mk2,c,p); k=ramp(M,.42,.70,(0,0,0),(.8,.8,.8)); L.new(n.outputs['Fac'],k.inputs[0]); col=mix(M,k.outputs[0],col,(.075,.055,.032)); k=ramp(M,.55,.72,(0,0,0),(.7,.7,.7)); L.new(s.outputs['Fac'],k.inputs[0]); col=mix(M,k.outputs[0],col,(.045,.032,.020))
+    fd=mix(M,f.outputs['Fac'],(.75,.75,.75),(.25,.25,.25)); mk=mix(M,1.,t.outputs[0],fd,'MULTIPLY'); mk2=mix(M,1.,mk,(2.0,2.0,2.0),'MULTIPLY'); col=mix(M,mk2,c,p); k=ramp(M,.42,.70,(0,0,0),(.8,.8,.8)); L.new(n.outputs['Fac'],k.inputs[0]); col=mix(M,k.outputs[0],col,(.075,.055,.032)); k=ramp(M,.55,.72,(0,0,0),(.7,.7,.7)); L.new(s.outputs['Fac'],k.inputs[0]); col=mix(M,k.outputs[0],col,(.045,.032,.020))
     sx=N_(M,'ShaderNodeSeparateXYZ'); L.new(uv,sx.inputs[0]); fr=N_(M,'ShaderNodeMath',operation='PINGPONG'); fr.inputs[1].default_value=.5; L.new(sx.outputs[0],fr.inputs[0]); k=ramp(M,.004,.010,(.75,.75,.75),(0,0,0)); L.new(fr.outputs[0],k.inputs[0]); col=mix(M,k.outputs[0],col,(.03,.022,.014))
     # stain: runs through the printed pattern first, value node 'Stain' 0..1
     st=N_(M,'ShaderNodeValue'); st.name='Stain'; st.outputs[0].default_value=0; d=N_(M,'ShaderNodeVectorMath',operation='DISTANCE'); L.new(P,d.inputs[0]); d.inputs[1].default_value=(-2.0,-2.6,1.75); a=N_(M,'ShaderNodeMath',operation='MULTIPLY_ADD'); L.new(n.outputs['Fac'],a.inputs[0]); a.inputs[1].default_value=1.6; m_=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(d.outputs['Value'],m_.inputs[0]); m_.inputs[1].default_value=.42; L.new(m_.outputs[0],a.inputs[2]); q=N_(M,'ShaderNodeMath',operation='MULTIPLY_ADD'); L.new(st.outputs[0],q.inputs[0]); q.inputs[1].default_value=2.3; q.inputs[2].default_value=0; z=N_(M,'ShaderNodeMath',operation='SUBTRACT'); L.new(q.outputs[0],z.inputs[0]); L.new(a.outputs[0],z.inputs[1]); k=ramp(M,0,.22,(0,0,0),(1,1,1)); L.new(z.outputs[0],k.inputs[0]); y=mix(M,1.,k.outputs[0],mix(M,t.outputs[0],(.16,.16,.16),(1,1,1)),'MULTIPLY'); col=mix(M,y,col,(.36,.002,.004))
@@ -64,7 +64,11 @@ def twoway():
     M=bpy.data.materials.new('twoway'); M.use_nodes=True; t=M.node_tree; t.nodes.clear(); L=t.links; o=N_(M,'ShaderNodeOutputMaterial'); rv=N_(M,'ShaderNodeValue'); rv.name='Reveal'; rv.outputs[0].default_value=0
     P=N_(M,'ShaderNodeNewGeometry'); f=N_(M,'ShaderNodeTexNoise',Scale=9,Detail=12,Roughness=.72); L.new(P.outputs['Position'],f.inputs['Vector']); sp=ramp(M,.63,.70,(1,1,1),(.10,.085,.07)); L.new(f.outputs['Fac'],sp.inputs[0]); rr=ramp(M,.40,.75,(.012,)*3,(.16,)*3); L.new(f.outputs['Fac'],rr.inputs[0])
     gl=N_(M,'ShaderNodeBsdfAnisotropic') if hasattr(bpy.types,'ShaderNodeBsdfAnisotropic') else N_(M,'ShaderNodeBsdfGlossy'); L.new(mix(M,1.,sp.outputs[0],(.74,.76,.72),'MULTIPLY'),gl.inputs['Color']); L.new(rr.outputs[0],gl.inputs['Roughness']); tr=N_(M,'ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.80,.86,.84,1)
-    a=N_(M,'ShaderNodeMath',operation='MULTIPLY_ADD'); L.new(rv.outputs[0],a.inputs[0]); a.inputs[1].default_value=.80; bk=N_(M,'ShaderNodeMath',operation='MAXIMUM'); L.new(a.outputs[0],bk.inputs[0]); b2=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(P.outputs['Backfacing'],b2.inputs[0]); b2.inputs[1].default_value=.90; L.new(b2.outputs[0],bk.inputs[1]); c=N_(M,'ShaderNodeMath',operation='MAXIMUM'); L.new(bk.outputs[0],c.inputs[0]); L.new(N_(M,'ShaderNodeLightPath').outputs['Is Shadow Ray'],c.inputs[1]); m=N_(M,'ShaderNodeMixShader'); L.new(c.outputs[0],m.inputs[0]); L.new(gl.outputs[0],m.inputs[1]); L.new(tr.outputs[0],m.inputs[2]); L.new(m.outputs[0],o.inputs[0]); return M
+    a=N_(M,'ShaderNodeMath',operation='MULTIPLY_ADD'); L.new(rv.outputs[0],a.inputs[0]); a.inputs[1].default_value=.80; a.inputs[2].default_value=0; bk=N_(M,'ShaderNodeMath',operation='MAXIMUM'); L.new(a.outputs[0],bk.inputs[0]); b2=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(P.outputs['Backfacing'],b2.inputs[0]); b2.inputs[1].default_value=.90; L.new(b2.outputs[0],bk.inputs[1]); c=N_(M,'ShaderNodeMath',operation='MAXIMUM'); L.new(bk.outputs[0],c.inputs[0]); L.new(N_(M,'ShaderNodeLightPath').outputs['Is Shadow Ray'],c.inputs[1]); m=N_(M,'ShaderNodeMixShader'); L.new(c.outputs[0],m.inputs[0]); L.new(gl.outputs[0],m.inputs[1]); L.new(tr.outputs[0],m.inputs[2]); L.new(m.outputs[0],o.inputs[0]); return M
+def hide_lights():
+    'lamps light things but are never seen as discs, not even through glass or in the mirror'
+    for o in bpy.data.objects:
+        if o.type=='LIGHT': o.visible_camera=False; o.visible_glossy=o.data.type=='POINT' and False; o.visible_transmission=False
 def fog(d,l,s,an=.45):
     M=bpy.data.materials.new('fog'); M.use_nodes=True; t=M.node_tree; t.nodes.clear(); o=N_(M,'ShaderNodeOutputMaterial'); v=N_(M,'ShaderNodeVolumeScatter',Density=d,Anisotropy=an); t.links.new(v.outputs[0],o.inputs['Volume']); S.cycles.volume_bounces=0; return box(l,s,M,0)
 # ---------- geometry ----------
@@ -165,8 +169,8 @@ def tin(): return aged('tin',(.20,.21,.20),(.055,.045,.035),(.28,.6),.85,3)
 def tumbler(full=None,r=.041,h=.092,ice=0):
     "heavy rocks glass. full = height of liquid in m"
     G=glass(); O=[lathe([(0,0),(r*.86,0),(r*.90,.004),(r,h-.002),(r*.985,h),(r*.955,h-.001),(r*.855,.016),(0,.014)],G,n=48)]
-    if full: ri=lambda z:(r*.855+(r*.955-r*.855)*(z-.016)/(h-.016))+.0004; O.append(lathe([(0,.0137),(ri(.016),.0158),(ri(full),full),(ri(full)-.002,full-.0008),(0,full-.001)],glass('redliq',(.80,.006,.008),0,1.34,.75,.10),n=48))
-    for i in range(ice): a=i*2.3+.4; O.append(cush((math.cos(a)*.014,math.sin(a)*.013,(full or .05)-.006+i*.004),(.024,.023,.022),glass('ice',(.93,.95,.96),.10,1.31),.16,(U(-.5,.5),U(-.5,.5),a),.002))
+    if full: ri=lambda z:(r*.855+(r*.955-r*.855)*(z-.016)/(h-.016))+.0004; O.append(lathe([(0,.0137),(ri(.016),.0158),(ri(full),full),(ri(full)-.002,full-.0008),(0,full-.001)],glass('redliq',(.80,.006,.008),0,1.34,.75,.05),n=48))
+    for i in range(ice): a=i*2.3+.4; O.append(cush((math.cos(a)*.014,math.sin(a)*.013,(full or .05)+.001+i*.004),(.024,.023,.022),glass('ice',(.93,.95,.96),.10,1.31),.16,(U(-.5,.5),U(-.5,.5),a),.002))
     return grp(O,name='tumbler')
 def martini(full=.0):
     G=glass(); O=[lathe([(0,0),(.032,0),(.033,.002),(.008,.006),(.0035,.014),(.0032,.070),(.006,.078),(.050,.122),(.0492,.1225),(.005,.0815),(0,.081)],G,n=48)]
@@ -234,11 +238,11 @@ def toilet_stool():
     for s in(-1,1): O+=[tube([(s*.185,-.17,.02),(s*.185,0,.215),(s*.185,.17,.41)],(.0105,)*3,T,14,6),tube([(s*.170,.17,.02),(s*.170,0,.215),(s*.170,-.17,.41)],(.0105,)*3,T,14,6),rod((s*.15,0,.215),(s*.205,0,.215),.007,T)]+[lathe([(0,0),(.016,0),(.014,.035),(0,.036)],mat('rub',(.012,.012,.012),.9),(s*(.185 if y<0 else .170),y,0),n=16) for y in(-.175,.175)]
     O+=[rod((-.185,y,z),(.185,y,z),.0095,T) for y,z in((-.17,.41),(.17,.41),(-.13,.065),(.13,.065))]; O.append(lathe([(0,.13),(.092,.13),(.105,.145),(.128,.405),(.134,.408),(.130,.41),(.124,.405),(.100,.15),(0,.14)],aged('enam',(.42,.41,.37),(.13,.075,.04),(.12,.4),0,2.4,chip=(.02,.018,.018)),n=48)); return grp(O,name='stool')
 def badge():
-    L=leather('redcase',(.40,.004,.008),(.42,.18,.13),.5,1.6); B=brass(); O=[box((0,-.052,.005),(.082,.10,.010),L,.004),box((0,.052,.006),(.082,.10,.010),L,.004,(.10,0,0)),rod((-.040,0,.006),(.040,0,.006),.0055,L)]
-    vs=[(0,0,.0055)];n=60
-    for r,z in((.031,.0),(.029,.0035),(.021,.0040),(.019,.0052)): vs+=[((r+(.0036*abs(math.cos(a*3.5)) if r>.025 else 0))*math.sin(a),(r+(.0036*abs(math.cos(a*3.5)) if r>.025 else 0))*math.cos(a),z) for a in[i/n*6.283 for i in range(n)]]
-    fs=[(1+k*n+i,1+k*n+(i+1)%n,1+(k+1)*n+(i+1)%n,1+(k+1)*n+i) for k in range(3) for i in range(n)]+[(0,1+3*n+i,1+3*n+(i+1)%n) for i in range(n)]; q=mesh(vs,fs,B,'shield',25); q.location=(0,-.052,.0102); O.append(q)
-    for i,(s,sz) in enumerate((('FEDERAL',.0052),('AGENT',.0068))): t=text(s,(0,-.047-i*.011,.0157),sz,ink); O.append(t)
+    L=leather('redcase',(.27,.002,.005),(.20,.035,.025),.5,1.6); B=brass(); O=[box((0,-.052,.005),(.082,.10,.010),L,.004),box((0,.052,.006),(.082,.10,.010),L,.004,(.10,0,0)),rod((-.040,0,.006),(.040,0,.006),.0055,L)]
+    sh_=[V3(q) for q in((0,.036,0),(.012,.031,0),(.026,.034,0),(.029,.018,0),(.027,-.004,0),(.018,-.024,0),(0,-.040,0),(-.018,-.024,0),(-.027,-.004,0),(-.029,.018,0),(-.026,.034,0),(-.012,.031,0),(0,.036,0))]; sh_=spl(sh_,5)[:-1]; vs=[(0,0,.0052)];n=len(sh_)
+    for k_,z in((1,.0),(.96,.0032),(.84,.0036),(.80,.0026),(.30,.0052)): vs+=[(q.x*k_,q.y*k_,z) for q in sh_]
+    fs=[(1+k*n+i,1+k*n+(i+1)%n,1+(k+1)*n+(i+1)%n,1+(k+1)*n+i) for k in range(4) for i in range(n)]+[(0,1+4*n+i,1+4*n+(i+1)%n) for i in range(n)]; q=mesh(vs,fs,B,'shield',25); q.location=(0,-.052,.0102); O.append(q)
+    for i,(s,sz) in enumerate((('FEDERAL',.0052),('AGENT',.0068))): t=text(s,(0,-.040-i*.011,.0156),sz,ink); O.append(t)
     O.append(box((0,.052,.0125),(.066,.082,.0006),paperm(),0,(.10,0,0))); O.append(boxes([(0,.078-i*.010,.0156-i*.001,U(.03,.05),.0012,.0004,(.10,0,0)) for i in range(5)],mat('pencil',(.05,.05,.055),.7),0)); return grp(O,name='badge')
 def matchbook(): return grp([box((0,0,.003),(.040,.050,.005),aged('mb',(.05,.10,.10),sc=9),.001),box((0,.012,.012),(.040,.026,.0008),aged('mb',(.05,.10,.10)),0,(.55,0,0)),boxes([(-.016+i*.0036,.008,.0072,.0016,.030,.0012) for i in range(10)],paperm(),0),boxes([(-.016+i*.0036,.024,.0074,.0022,.005,.002) for i in range(10)],mat('mh',(.03,.03,.035),.9),.0004)],name='matches')
 def door(w=.84,h=2.05,m=None,num=None,name='door'):
@@ -255,7 +259,7 @@ def door(w=.84,h=2.05,m=None,num=None,name='door'):
 APT={}
 def _sm(x): x=max(0,min(1,x)); return x*x*(3-2*x)
 def _swell(a,z,op):
-    e=_sm(a/.35)*_sm(z/.35)*_sm((2.75-z)/.35)*_sm((op-a)/.45); return e*(.26*math.exp(-((a-.95)/.42)**2-((z-1.85)/.50)**2)+.21*math.exp(-((a-1.75)/.36)**2-((z-1.15)/.42)**2)+.13*math.exp(-((a-2.35)/.30)**2-((z-2.05)/.38)**2)+.030*math.sin(z*10.5+a*2.4)*math.exp(-((a-1.3)/.9)**2)+.012*math.sin(a*17+z*3))
+    e=_sm(a/.35)*_sm(z/.35)*_sm((2.75-z)/.35)*_sm((op-a)/.45); return e*(.34*math.exp(-((a-.95)/.42)**2-((z-1.85)/.50)**2)+.28*math.exp(-((a-1.75)/.36)**2-((z-1.15)/.42)**2)+.18*math.exp(-((a-2.35)/.30)**2-((z-2.05)/.38)**2)+.038*math.sin(z*10.5+a*2.4)*math.exp(-((a-1.3)/.9)**2)+.012*math.sin(a*17+z*3))
 def reveal(v): bpy.data.materials['twoway'].node_tree.nodes['Reveal'].outputs[0].default_value=v
 def breathe(v,stain=None):
     "0..1 pose of the walls, curtains, rug, picture and lamp. Call per frame, or keyframe the shape keys the same way"
@@ -272,11 +276,11 @@ def _paper(p,ax,a0,a1,z0,z1,face,op=None,den=9):
     if a1-a0<.01 or z1-z0<.01: return
     W=wallpaper(); nu=max(2,int((a1-a0)*den)); nv=max(2,int((z1-z0)*den)); a_=lambda u:a0+(a1-a0)*u; z_=lambda v:z0+(z1-z0)*v
     def f(u,v,k=0): a,z=a_(u),z_(v); d=p+face*k*(_swell(a+(2.6 if ax=='x' else 2.3),z,op) if k else 0); return (d,a,z) if ax=='x' else (a,d,z)
-    return grid(nu,nv,f,W,'paper',uv=lambda u,v:(a_(u)/.56,z_(v)/.80),key='breathe' if op else None,kf=lambda u,v:f(u,v,1))
-def apartment(rev=0.,br=0.,stain=0.,cutaway=False,drink='table',cell_back=True,badge_out=False,lampW=26):
+    return grid(nu,nv,f,W,'paper',uv=lambda u,v:(a_(u)/.42,z_(v)/.60),key='breathe' if op else None,kf=lambda u,v:f(u,v,1))
+def apartment(rev=0.,br=0.,stain=0.,cutaway=False,drink='table',cell_back=True,badge_out=False,lampW=60):
     """room x -2.3..2.3, y -2.6..2.0, z 0..2.75. mirror 0.96 x 1.12 centred (0,2.0,1.56). hidden cell x -1.15..1.15, y 2.15..4.05.
     cutaway=True drops everything right of x=1.15 so both rooms show from +x."""
-    X1=1.15 if cutaway else 2.3; MW,MH,MZ=.96,1.12,1.56; mz0,mz1=MZ-MH/2,MZ+MH/2; T=trim(); W=dkwood(); B=brass(); world((.012,.016,.024),.22)
+    X1=1.15 if cutaway else 2.3; MW,MH,MZ=.96,1.12,1.56; mz0,mz1=MZ-MH/2,MZ+MH/2; T=trim(); W=dkwood(); B=brass(); world((.020,.022,.026),.8)
     planks(-2.3,X1,-2.6,2.0,0,boards()); box((0,0,-.05),(9,14,.05),black,0); ceil=aged('ceil',(.23,.21,.175),(.10,.075,.045),(.7,.9),0,.8,chip=(.10,.08,.055)); box(((X1-2.3)/2,-.3,2.775),(X1+2.3,4.6,.05),ceil,0)
     # papered walls: mirror wall, left (window), back (door), right
     for a0,a1,z0,z1 in((-2.3,-MW/2,0,2.75),(MW/2,X1,0,2.75),(-MW/2,MW/2,0,mz0),(-MW/2,MW/2,mz1,2.75)): _paper(2.0,'y',a0,a1,z0,z1,-1,den=2)
@@ -314,7 +318,7 @@ def apartment(rev=0.,br=0.,stain=0.,cutaway=False,drink='table',cell_back=True,b
     def settee(): cush((0,0,.27),(1.62,.70,.24),F,.25); [cush((s*.38,-.03,.42),(.74,.64,.17),F,.45,(0,0,s*.01),.02) for s in(-1,1)]; [cush((s*.38,.27,.72),(.74,.20,.52),F,.42,(-.16,0,0),.022) for s in(-1,1)]; cush((0,.36,.55),(1.66,.14,.74),F,.4); [cush((s*.86,.0,.40),(.17,.74,.50),F,.48) for s in(-1,1)]; [lathe([(0,0),(.018,0),(.028,.10),(.030,.15),(0,.15)],W,(sx*.80,sy,0),n=16) for sx in(-1,1) for sy in(-.28,.32)]
     st=grp(made(settee),(X0,-2.10,0),(0,0,math.pi),'settee')
     def rtable(r=.24,h=.58): lathe([(0,h),(r-.01,h),(r,h-.008),(r-.004,h-.024),(r-.03,h-.03),(0,h-.03)],DW,n=56); lathe([(.020,h-.03),(.030,h-.08),(.018,h*.6),(.034,h*.42),(.022,h*.28),(.030,.16)],W,sub=3); [tube([(0,0,.18),(math.cos(a)*r*.55,math.sin(a)*r*.55,.12),(math.cos(a)*r*.92,math.sin(a)*r*.92,.012)],(.020,.016,.014),W,12,6) for a in(.5,2.6,4.7)]
-    grp(made(rtable,.20,.60),(-2.03,-1.55,0),name='sidetable'); APT['lamp2']=fringe_lamp(20); APT['lamp2'].location=(-2.03,-1.55,.60)
+    grp(made(rtable,.20,.60),(-2.03,-1.55,0),name='sidetable'); APT['lamp2']=fringe_lamp(62); APT['lamp2'].location=(-2.03,-1.55,.60)
     n=256; yy,xx=np.mgrid[0:n,0:n]/n; A=np.stack([.20+.22*yy,.20+.20*yy,.16+.16*yy],-1)*.8; br_=np.abs(yy-.42-.20*np.abs(np.sin((xx-.22)*math.pi/.56)))<.007; tw=((np.abs(xx-.22)<.014)|(np.abs(xx-.78)<.014))&(yy>.22)&(yy<.66); dk=np.abs(yy-.40)<.012; A[(br_|tw|dk)]*=.30; A[yy<.24]*=.45
     pm,L,bb=base('print',(1,1,1),.35); ti=N_(pm,'ShaderNodeTexImage'); ti.image=image('printi',A.astype(np.float32)); L.new(N_(pm,'ShaderNodeUVMap').outputs[0],ti.inputs[0]); L.new(ti.outputs[0],bb.inputs['Base Color']); bb.inputs['Coat Weight'].default_value=.6
     def pict(): grid(1,1,lambda u,v:((u-.5)*.62,0,(v-.5)*.46),pm,'print',uv=lambda u,v:(u,v)); frame(0,0,.62,.46,[(0,-.004),(0,.012),(.012,.018),(.034,.022),(.046,.010),(.048,-.012)],G,0)
@@ -332,12 +336,15 @@ def apartment(rev=0.,br=0.,stain=0.,cutaway=False,drink='table',cell_back=True,b
         grp(made(chair),(1.62,1.12,0),(0,0,-.62),'armchair'); boxes([(2.05,-.55,.72,.46,.95,.03),(2.07,-.55,.40,.40,.90,.62)],DW,.006); boxes([(1.866,-.55+s*.225,.41,.012,.42,.54) for s in(-1,1)],DW,.006)
         K=mat('bake',(.012,.011,.011),.25); q=[box((0,0,.06),(.36,.40,.12),leather('tolex',(.040,.043,.042),(.15,.13,.10),.6,.6),.01),lathe([(0,0),(.14,0),(.142,.006),(.05,.0075),(.049,.0085),(0,.0085)],mat('shellac',(.010,.010,.010),.16),(-.01,-.02,.122),n=64),lathe([(0,0),(.048,0),(0,.0004)],aged('label',(.16,.12,.05),sc=9),(-.01,-.02,.1306),n=32),tube([(.14,.14,.16),(.13,.04,.165),(.07,-.05,.145)],(.006,.005,.006),chrome(),10,6),lathe([(0,0),(.022,0),(.018,.04),(0,.04)],K,(.14,.14,.12),n=20)]; grp(q,(2.05,-.62,.735),(0,0,.1),'record'); boxes([(2.02+U(-.01,.01),-.22+i*.006,.41+.5*0+.48,.30,.004,.30,(.16,0,0)) for i in range(9)],paperm(),0)
         q=hat((.060,.052,.045)); q.location=(1.95,-.98+.12,.755)
-    dust(50,(-1.6,-1.2,.6),(1.4,1.8,2.3))
+    if cutaway:
+        sd=aged('cutsiding',(.105,.10,.09),(.035,.03,.026),(.42,.75),0,.9,isl=.18,streak=.8,chip=(.06,.05,.04)); z_=[z for z in np.arange(-4,-.30,.13)]+[z for z in np.arange(3.02,7,.13)]; boxes([(1.17,1.2,z+.065,.022,9,.145,(0,.10,0)) for z in z_]+[(1.17,y,z+.065,.022,w,.145,(0,.10,0)) for z in np.arange(-.30,3.02,.13) for y,w in((-3.4+.0,1.4),(5.05,1.8))],sd,.002)
+        boxes([(1.15,.95,-.16,.10,6.6,.26),(1.15,.95,2.90,.10,6.6,.22),(1.15,-2.68,1.4,.10,.14,3.3),(1.15,4.12,1.4,.10,.14,3.3)],T,.01); boxes([(1.13,2.0,1.37,.03,.03,2.74),(1.13,2.15,1.37,.03,.03,2.74),(1.12,2.075,1.37,.045,.095,2.7)],bpy.data.materials.get('stud') or aged('stud',(.21,.135,.070),(.075,.045,.024),(.7,.92),0,1.3,isl=.25,grain=(26,26,2)),.003); spot((3.2,-3.5,5.5),(1.2,1.8,3.2),260,70,COOL,1,.3); spot((3.6,6.5,-1.0),(1.2,2.2,-1.2),120,80,COOL,1,.3)
+    dust(40,(-1.6,-1.2,.6),(1.4,1.8,2.3),.12)
     _cell(cell_back,cutaway,badge_out)
     # lights: dresser lamp is the key, corner lamp fills the back, cool edge from the window
-    spot((-.95,1.05,2.55),(.15,1.75,1.0),46,58,WARM,1,.18); spot((-1.95,-1.5,2.35),(-1.0,-2.4,.6),26,95,WARM,1,.25); spot((-3.1,.15,2.1),(.6,.5,.6),150,55,COOL,.8,.25)
+    area((-.2,-.3,2.68),(-.1,.2,0),34,1.6,(1,.86,.68)); spot((-.95,1.05,2.55),(.15,1.75,1.0),90,70,WARM,1,.18); spot((-1.95,-1.5,2.35),(-1.0,-2.4,.6),70,110,WARM,1,.25); spot((-3.1,.15,2.1),(.6,.3,.6),420,60,COOL,.8,.25)
     pt=(.335,.585,.66) if drink=='table' else (.095,1.625,.88); spot((pt[0]+.55,pt[1]+.35,pt[2]+.75),pt,16,17,(1,.86,.70),.8,.03)
-    breathe(br,stain); reveal(rev)
+    breathe(br,stain); reveal(rev); hide_lights()
 def _cell(back,cut,badge_out):
     "narrow observation cell behind the glass"
     y0,y1,H_=2.15,4.05,2.45; ST=aged('stud',(.21,.135,.070),(.075,.045,.024),(.7,.92),0,1.3,isl=.25,grain=(26,26,2)); LT=aged('lath',(.17,.115,.065),(.05,.032,.02),(.8,.95),0,1.4,isl=.40,grain=(2.5,30,30)); LY=aged('lathy',(.17,.115,.065),(.05,.032,.02),(.8,.95),0,1.4,isl=.40,grain=(30,2.5,30)); CB=aged('cellfloor',(.075,.055,.038),(.025,.018,.012),(.6,.9),0,1,isl=.3,grain=(34,2,34)); B=brass(); T=tin()
@@ -365,9 +372,9 @@ def _cell(back,cut,badge_out):
     tp=lathe([(.019,-.05),(.052,-.05),(.052,.05),(.019,.05),(.019,-.05)],aged('tissue',(.45,.42,.36),(.30,.25,.19),(.9,.98),0,5),(1.06,2.72,.78),n=40); tp.rotation_euler=(math.pi/2,0,0); rod((1.06,2.63,.78),(1.06,2.86,.78),.006,T); grid(10,12,lambda u,v:(1.06-.051-.004*math.sin(v*3),2.67+u*.10,.78-.16*v),bpy.data.materials['tissue'],'sheet',solid=.0006)
     boxes([(.62+i*.012,2.33,1.02+i*.0,.004,.10,.15,(0,.12,0)) for i in range(0)],T,0) if 0 else None
     if badge_out: q=APT['badge']=badge(); q.location=(.16-.02,2.30,zt); q.rotation_euler=(0,0,math.pi-.18); g.location=(.42,2.24,zt); p.location=(.40,2.42,zt)
-    dust(25,(-.8,2.3,.6),(.8,3.6,2.1),.3)
+    dust(25,(-.8,2.3,.6),(.8,3.6,2.1),.08)
     # light: what leaks through the glass, one thin blue edge from a gap above, red pilot lamp near the knees
-    area((0,2.05,1.6),(0,3.2,1.0),5.5,.9,WARM); spot((.95,3.95,2.35),(.0,2.75,.75),42,46,COOL,.7,.05); spot((-.95,3.7,2.35),(.75,2.2,1.5),16,40,COOL,.8,.05); spot((-.70,2.60,.62),(.05,3.0,.52),2.6,75,RED,1,.02)
+    area((0,2.05,1.6),(0,3.2,1.0),16,.9,WARM); spot((.95,3.95,2.35),(.0,2.75,.75),130,50,COOL,.7,.05); spot((-.95,3.7,2.35),(.75,2.2,1.5),70,50,COOL,.8,.05); spot((-.70,2.60,.62),(.05,3.0,.52),9,75,RED,1,.02)
 # ---------- 2. hill street ----------
 GR=.17
 def gz(y): return GR*y
@@ -378,13 +385,13 @@ def _sash(w,h,lit=None,cur=None,T=None):
     if lit: box((0,.45,h/2),(w*1.5,.01,h*1.2),lit,0)
     else: box((0,.012,h/2),(w,.004,h),mat('void',(.006,.007,.009),.5) if 'void' not in bpy.data.materials else bpy.data.materials['void'],0)
     if cur:
-        for s in(-1,1): d=drape(w*.52,h,cur,5,.022,.35,'wdrape',s+2); d.location=(s*w*.25,.07,0); d.scale=(-s,1,1)
+        for s in(-1,1): d=drape(w*.34,h,cur,5,.022,.12,'wdrape',s+2); d.location=(s*w*.34,.07,0); d.scale=(-s,1,1)
 def _carbody():
     M,L,b=base('carpaint',(.020,.030,.032),.16,Coat_Weight=1,Coat_Roughness=.04,Metallic=.25); P=N_(M,'ShaderNodeTexCoord').outputs['Object']; n=N_(M,'ShaderNodeTexNoise',Scale=3,Detail=9); L.new(P,n.inputs['Vector']); k=ramp(M,.4,.7,(.08,)*3,(.38,)*3); L.new(n.outputs['Fac'],k.inputs[0]); L.new(k.outputs[0],b.inputs['Roughness']); L.new(mix(M,n.outputs['Fac'],(.026,.040,.042),(.012,.016,.017)),b.inputs['Base Color']); v=N_(M,'ShaderNodeTexVoronoi',Scale=70); L.new(P,v.inputs['Vector']); k=ramp(M,.18,.30,(1,1,1),(0,0,0)); L.new(v.outputs['Distance'],k.inputs[0]); u=N_(M,'ShaderNodeBump',Strength=.35,Distance=.0025); L.new(k.outputs[0],u.inputs['Height']); L.new(u.outputs[0],b.inputs['Coat Normal']); return M
 def car(loc,rz=0,pitch=0):
     "late 1940s sedan, tail towards -y, about 4.9 m"
-    C=_carbody(); K=chrome(); k0=black; Q=[cush((0,0,.66),(1.62,4.5,.62),k0,.48,lump=0),cush((0,1.35,.86),(1.18,1.9,.42),k0,.48,lump=0),cush((0,-1.55,.84),(1.30,1.5,.44),k0,.48,lump=0),cush((0,-.10,1.20),(1.34,2.35,.66),k0,.48,lump=0),ball((0,-.55,1.14),1,k0,(.64,1.35,.42))]
-    for s in(-1,1): Q+=[ball((s*.70,1.45,.68),1,k0,(.24,.92,.34)),ball((s*.70,-1.42,.66),1,k0,(.24,1.00,.36)),cush((s*.72,0,.62),(.30,3.4,.44),k0,.48,lump=0)]
+    C=_carbody(); K=chrome(); k0=black; Q=[cush((0,0,.66),(1.62,4.5,.62),k0,.48,lump=0),cush((0,1.35,.86),(1.18,1.9,.42),k0,.48,lump=0),cush((0,-1.55,.84),(1.30,1.5,.44),k0,.48,lump=0),cush((0,-.05,1.20),(1.26,1.55,.62),k0,.48,lump=0),ball((0,-.18,1.02),1,k0,(.74,1.52,.55))]
+    for s in(-1,1): Q+=[ball((s*.70,1.45,.68),1,k0,(.24,.92,.34)),ball((s*.70,-1.14,.66),1,k0,(.24,1.00,.36)),cush((s*.72,0,.62),(.30,3.4,.44),k0,.48,lump=0)]
     o=fuse(Q,C,.028,10,'carbody')
     for y in(1.42,-1.36):
         for s in(-1,1): c=rod((s*.60,y,.33),(s*1.10,y,.33),.385,k0); d=o.modifiers.new('w','BOOLEAN'); d.object=c; d.solver='EXACT'; c.hide_render=True; c.hide_viewport=True; c.parent=o
@@ -400,7 +407,7 @@ def car(loc,rz=0,pitch=0):
             a=V3(P2[0]).lerp(V3(P2[1]),u); b=V3(P2[3]).lerp(V3(P2[2]),u); r=.10; q=a.lerp(b,v); p,n_=on(*q,dirn); return tuple(p+n_*off) if p else tuple(q)
         g=grid(nu,nv,f,m,'pane'); O.append(g)
         if rim: vs=[V3(f(u,0)) for u in np.linspace(0,1,13)]+[V3(f(1,v)) for v in np.linspace(0,1,8)[1:]]+[V3(f(u,1)) for u in np.linspace(1,0,13)[1:]]+[V3(f(0,v)) for v in np.linspace(1,0,8)[1:]]; O.append(tube(vs,(.009,)*len(vs),K,8,2))
-    patch([(-.40,-3,1.16),(.40,-3,1.16),(.33,-3,1.42),(-.33,-3,1.42)],(0,1,0))
+    patch([(-.36,-3,1.20),(.36,-3,1.20),(.29,-3,1.42),(-.29,-3,1.42)],(0,1,0))
     for s in(-1,1): patch([(s*2,-.95,1.14),(s*2,-.05,1.14),(s*2,-.05,1.42),(s*2,-.70,1.42)],(-s,0,0)); patch([(s*2,.02,1.14),(s*2,.85,1.14),(s*2,.62,1.42),(s*2,.02,1.42)],(-s,0,0))
     for s in(-1,1):
         L=[]; 
@@ -436,15 +443,15 @@ def house(y0,w,col,FX=-5.6,main=False,H_=9.2,seed=0,escape=False):
         point((FX+.10,by,bz+1.9),30,(1,.05,.03),.15); point((FX+1.5,by-.6,bz+1.5),16,(1,.03,.02),.3)
         win(D0+.65,bz+.70,.80,1.70); gy=by+.1; boxes([(FX+.03,gy,zb+1.35+.35,.05,2.5,2.35)]+[(FX+.07,gy-1.05+i*.42,zb+1.7,.03,.34,2.1) for i in range(6)],aged('garage',tuple(c*.7 for c in col),tuple(c*.3 for c in col),(.4,.7),0,1.4,streak=.6,chip=(.05,.04,.03)),.01)
         # recessed porch, steps, red-lit street door
-        CO=aged('stone',(.17,.16,.145),(.06,.055,.045),(.18,.5),0,1.2,chip=(.07,.065,.06)); cy=(D0+D1)/2; W_=D1-D0; ns=8; sh=(dz0-gz(cy)-.05)/ns; px=FX-1.15
-        boxes([(FX+.02+(ns-i)*.29-.145+.01,cy,gz(cy)+.05+sh*(i+.5)-.3,.31,W_-.12,sh+.6) for i in range(ns)]+[((px+FX)/2+.05,cy,dz0-.09,1.30,W_,.18)],CO,.010,'stoop')
+        CO=aged('stone',(.17,.16,.145),(.06,.055,.045),(.18,.5),0,1.2,chip=(.07,.065,.06)); cy=(D0+D1)/2; W_=D1-D0; ns=8; sh=(dz0-gz(cy)-.05)/ns; px=FX-.42
+        boxes([(FX+.02+(ns-i)*.29-.145+.01,cy,gz(cy)+.05+sh*(i+.5)-.3,.31,W_-.12,sh+.6) for i in range(ns)]+[((px+FX)/2+.05,cy,dz0-.09,.60,W_,.18)],CO,.010,'stoop')
         boxes([(FX+.02+(ns-i)*.29-.145,cy+s*(W_/2+.03),gz(cy)+.05+sh*(i+.5)-.1,.30,.16,sh+.9) for i in range(ns) for s in(-1,1)],CO,.012,'cheek')
         for s in(-1,1):
             yy=cy+s*(W_/2+.03); a=V3((FX+.02+ns*.29,yy,gz(cy)+.05+.95)); b=V3((FX+.10,yy,dz0+.90)); I=aged('iron2',(.030,.034,.033),(.06,.035,.02),(.35,.7),.6,2); rod(a,b,.022,I); rod(a-V3((0,0,.95)),a+V3((0,0,.12)),.030,I); ball(a+V3((0,0,.16)),.045,I); [rod(a.lerp(b,t)-V3((0,0,.75)),a.lerp(b,t),.009,I) for t in np.linspace(.08,1,9)]
-        PW=aged('porch',(.115,.075,.045),(.035,.022,.014),(.3,.6),0,1.2,streak=.4,grain=(20,20,2)); boxes([((px+FX)/2,cy+s*(W_/2+.012),(dz0+dz1)/2,1.2,.03,2.6) for s in(-1,1)]+[((px+FX)/2,cy,dz1+.01,1.2,W_,.03)],PW,0); boxes([(px,cy+s*(W_/2-.09),(dz0+dz1)/2,.08,.20,2.6) for s in(-1,1)]+[(px,cy,dz0+2.12,.08,W_,.07),(px,cy,dz1-.03,.08,W_,.10)],T,.008)
+        PW=aged('porch',(.115,.075,.045),(.035,.022,.014),(.3,.6),0,1.2,streak=.4,grain=(20,20,2)); boxes([((px+FX)/2,cy+s*(W_/2+.012),(dz0+dz1)/2,.46,.03,2.6) for s in(-1,1)]+[((px+FX)/2,cy,dz1+.01,.46,W_,.03)],PW,0); boxes([(px,cy+s*(W_/2-.09),(dz0+dz1)/2,.08,.20,2.6) for s in(-1,1)]+[(px,cy,dz0+2.12,.08,W_,.07),(px,cy,dz1-.03,.08,W_,.10)],T,.008)
         boxes([(FX+.10,cy+s*(W_/2+.09),(dz0+dz1)/2-.05,.20,.20,2.7) for s in(-1,1)]+[(FX+.16,cy,dz1+.17,.36,W_+.55,.16),(FX+.22,cy,dz1+.29,.50,W_+.70,.09)],T,.014,'portal')
         rr=glow('reddoor',(1,.022,.014),5); box((px-.06,cy,dz0+2.32),(.01,W_-.3,.30),rr,0); dd=door(.98,2.08,aged('streetdoor',(.050,.028,.020),(.018,.011,.008),(.18,.45),0,1.4,grain=(3,3,34)),'2'); dd.location=(px+.02,cy-.49,dz0); dd.rotation_euler=(0,0,math.pi/2); box((px+.044,cy,dz0+1.42),(.012,.50,.80),rr,.004); boxes([(px+.054,cy,dz0+1.42,.012,.018,.80),(px+.054,cy,dz0+1.42,.012,.50,.018)],aged('streetdoor',(0,0,0)),0)
-        bl=ball((FX-.35,cy,dz1-.24),.075,glow('redbulb',(1,.03,.02),26)); bl.visible_shadow=False; rod((FX-.35,cy,dz1-.17),(FX-.35,cy,dz1),.012,brass()); point((FX-.35,cy,dz1-.26),150,RED,.07); spot((FX-.2,cy,dz1-.1),(FX+3.6,cy-.6,gz(cy)),900,62,RED,.8,.08)
+        bl=ball((FX-.16,cy,dz1-.24),.075,glow('redbulb',(1,.03,.02),26)); bl.visible_shadow=False; rod((FX-.16,cy,dz1-.17),(FX-.16,cy,dz1),.012,brass()); point((FX-.10,cy,dz1-.26),110,RED,.07); spot((FX-.2,cy,dz1-.1),(FX+3.6,cy-.6,gz(cy)),900,62,RED,.8,.08)
     else:
         n_=int(w/2.1)
         for k in range(n_):
@@ -483,9 +490,9 @@ def street(fogd=.030):
     spot((8,-6,9),(-3,9,4),1300,55,COOL,1,.6); spot((-1,24,13),(-2,5,2),5200,48,(.62,.74,1),.9,.5); spot((3.2,-2.6,4.2),(-1.2,3.2,1.3),110,60,(1,.86,.70),1,.6)
 # ---------- 3. stairwell ----------
 def stairwell(ajar=.42,bulbs=True):
-    """entry hall y -2.4..0 at z 0, 14 steps up along +y (rise .18, tread .27), landing z 2.52 from y 3.78 to 6.1, apartment door at the end, x -.6..+.6"""
+    """entry hall y -3.9..0 at z 0, 14 steps up along +y (rise .18, tread .27), landing z 2.52 from y 3.78 to 6.1, apartment door at the end, x -.6..+.6"""
     world((.012,.016,.024),.18); W=dkwood(); B=brass(); up=aged('stplaster',(.20,.18,.14),(.085,.062,.040),(.6,.85),0,.9,streak=.7,chip=(.10,.085,.065)); lo=aged('stlower',(.070,.085,.072),(.028,.030,.024),(.25,.55),0,1.1,streak=.5,chip=(.12,.10,.075)); X=.66; n=14; rs,td=.18,.27; YT=n*td; ZT=n*rs; YE=6.1
-    TR=aged('tread',(.105,.060,.032),(.030,.018,.010),(.25,.55),0,1.2,isl=.25,grain=(2.5,30,30)); boxes([(0,i*td+td/2,(i+1)*rs-.018,2*X,td+.03,.036) for i in range(n)],TR,.008,'treads'); boxes([(0,i*td+.012,(i+.5)*rs-.018,2*X,.02,rs-.036) for i in range(n+0)]+[(0,YT+.012,ZT-.12,2*X,.02,.16)],aged('riser',(.20,.18,.14),(.06,.045,.03),(.4,.7),0,1.4,chip=(.05,.03,.02)),.002,'risers')
+    TR=aged('tread',(.105,.060,.032),(.030,.018,.010),(.25,.55),0,1.2,isl=.25,grain=(2.5,30,30)); boxes([(0,i*td+td/2,(i+1)*rs-.018,2*X,td+.03,.036) for i in range(n)],TR,.008,'treads'); boxes([(0,i*td+.012,(i+.5)*rs-.018,2*X,.02,rs-.036) for i in range(n+0)]+[(0,YT+.012,ZT-.12,2*X,.02,.16)],aged('riser',(.115,.10,.075),(.035,.027,.018),(.4,.7),0,1.4,chip=(.05,.03,.02)),.002,'risers')
     planks(-X,X,YT,YE,ZT,boards()); box((0,(YT+YE)/2,ZT-.05),(2*X,YE-YT,.05),black,0)
     # runner with brass rods
     P=[]; [P.extend(((i*td-.018,i*rs+.004),(i*td-.018,(i+1)*rs+.003),(i*td+td-.020,(i+1)*rs+.003))) for i in range(n)]; P+=[(YT-.018,ZT+.004),(YT+.4,ZT+.005),(YE-.25,ZT+.005)]; S2=[V3((0,-.35,.006))]+[V3((0,a,b)) for a,b in P]
@@ -494,38 +501,38 @@ def stairwell(ajar=.42,bulbs=True):
     for i in range(n): y,z=i*td-.010,i*rs+.018; rod((-.43,y,z),(.43,y,z),.006,B); [ball((s*.435,y,z),.011,B) for s in(-1,1)]
     # walls: full height sides with a rising dado
     for s in(-1,1):
-        box((s*(X+.05),1.8,2.6),(.10,9,5.4),up,0); q=[(-2.4,0),(0,0),(YT,ZT),(YE,ZT)]; vs=[]
+        box((s*(X+.05),1.1,2.6),(.10,10.4,5.4),up,0); q=[(-3.9,0),(0,0),(YT,ZT),(YE,ZT)]; vs=[]
         for y,z in q: vs+=[(s*(X-.012),y,z-.2),(s*(X-.012),y,z+1.12)]
         mesh(vs,[(2*i,2*i+2,2*i+3,2*i+1) for i in range(3)],lo,'dado',0)
         for h,r in((1.13,.020),(.0,0)):
-            if r: tube([(s*(X-.008),y,z+h) for y,z in((-2.4,0),(-.05,0),(.05,.03),(YT-.05,ZT-.03),(YT+.05,ZT),(YE,ZT))],(r,)*6,W,10,6)
-        boxes([(s*(X-.012),-1.2,.09,.024,2.4,.18),(s*(X-.012),(YT+YE)/2,ZT+.09,.024,YE-YT,.18)],W,.005)
+            if r: tube([(s*(X-.008),y,z+h) for y,z in((-3.9,0),(-.05,0),(.05,.03),(YT-.05,ZT-.03),(YT+.05,ZT),(YE,ZT))],(r,)*6,W,10,6)
+        boxes([(s*(X-.012),-1.95,.09,.024,3.9,.18),(s*(X-.012),(YT+YE)/2,ZT+.09,.024,YE-YT,.18)],W,.005)
     R1=[V3((X-.085,-.35,.86)),V3((X-.085,0,.90)),V3((X-.085,YT,ZT+.90)),V3((X-.085,YT+.35,ZT+.92))]; tube([R1[0]+V3((.06,0,-.02)),R1[0]]+R1[1:]+[R1[3]+V3((.06,.04,-.02))],(.022,)*6,B,16,10)
     for t in(.02,.35,.68,.98): p=R1[1].lerp(R1[2],t); tube([p+V3((0,0,-.02)),p+V3((.02,0,-.06)),p+V3((.085,0,-.07))],(.008,.007,.010),B,10,5)
     # hex tile entry, cracked and with gaps
     s_=.052; vs=[];fs=[];cn=0
-    for j in range(int(2.6/(s_*1.5))):
+    for j in range(int(4.1/(s_*1.5))):
         for i in range(int(2*X/(s_*1.732))+1):
-            cx=-X+(i+.5*(j%2))*s_*1.732; cy=-2.45+j*s_*1.5
+            cx=-X+(i+.5*(j%2))*s_*1.732; cy=-3.95+j*s_*1.5
             if RND.random()<.022 or cy>-.03: continue
             k=len(vs); z=U(-.0012,.0012); vs+=[(cx+math.sin(a)*s_*.95,cy+math.cos(a)*s_*.95,z+.004) for a in[q*math.pi/3 for q in range(6)]]+[(cx+math.sin(a)*s_*.95,cy+math.cos(a)*s_*.95,-.004) for a in[q*math.pi/3 for q in range(6)]]; fs+=[tuple(range(k+5,k-1,-1))]+[(k+q,k+(q+1)%6,k+6+(q+1)%6,k+6+q) for q in range(6)]
-    mesh(vs,fs,aged('hex',(.30,.285,.24),(.09,.075,.055),(.12,.45),0,1.6,isl=.30),'hex',0); box((0,-1.2,-.012),(2*X,2.6,.02),mat('grout',(.022,.020,.018),.9),0)
+    mesh(vs,fs,aged('hex',(.30,.285,.24),(.09,.075,.055),(.12,.45),0,1.6,isl=.30),'hex',0); box((0,-1.95,-.012),(2*X,4.1,.02),mat('grout',(.022,.020,.018),.9),0)
     # mailbox row, buzzer, notice, umbrella
     MB=[]; 
-    for i in range(6): y=-1.42+i*.155; MB+=[(-X+.030,y,1.32,.06,.145,.36)]
-    BR=aged('mailb',(.17,.125,.060),(.045,.032,.018),(.25,.55),1,2.2); boxes(MB,BR,.004); boxes([(-X+.063,-1.42+i*.155,1.44,.004,.095,.022) for i in range(6)],black,0); boxes([(-X+.063,-1.42+i*.155,1.37,.004,.090,.030) for i in range(6)],paperm(),.001); [ball((-X+.066,-1.42+i*.155,1.22),.008,B,(.4,1,1)) for i in range(6)]; boxes([(-X+.066,-1.42+2*.155,1.455,.05,.085,.002,(0,.35,.1)),(-X+.07,-1.42+4*.155,1.452,.06,.09,.002,(0,.5,-.1))],paperm(),0)
+    for i in range(6): y=-1.14+i*.155; MB+=[(-X+.030,y,1.32,.06,.145,.36)]
+    BR=aged('mailb',(.17,.125,.060),(.045,.032,.018),(.25,.55),1,2.2); boxes(MB,BR,.004); boxes([(-X+.063,-1.14+i*.155,1.44,.004,.095,.022) for i in range(6)],black,0); boxes([(-X+.063,-1.14+i*.155,1.37,.004,.090,.030) for i in range(6)],paperm(),.001); [ball((-X+.066,-1.14+i*.155,1.22),.008,B,(.4,1,1)) for i in range(6)]; boxes([(-X+.066,-1.14+2*.155,1.455,.05,.085,.002,(0,.35,.1)),(-X+.07,-1.14+4*.155,1.452,.06,.09,.002,(0,.5,-.1))],paperm(),0)
     boxes([(X-.006,-.9,1.62,.004,.21,.29,(.04,0,0)),(X-.006,-.62,1.55,.004,.13,.18,(-.06,0,0))],paperm(),0)
     # end wall, ajar door, red room behind
-    dw,dh=.86,2.05; T=trim(); boxes([(s*(dw/2+(X-dw/2)/2),YE+.05,ZT+1.35,X-dw/2,.10,2.7) for s in(-1,1)]+[(0,YE+.05,ZT+dh+.33,2*X,.10,.66)],up,0); boxes([(s*(dw/2+.055),YE-.012,ZT+1.05,.11,.035,2.12) for s in(-1,1)]+[(0,YE-.014,ZT+dh+.06,dw+.24,.04,.13)],T,.008); boxes([(s*(dw/2+.01),YE+.05,ZT+dh/2,.02,.11,dh) for s in(-1,1)],T,.002)
+    dw,dh=.86,2.05; T=trim(); boxes([(s*(dw/2+(X-dw/2)/2),YE+.05,ZT+dh/2,X-dw/2,.10,dh) for s in(-1,1)]+[(0,YE+.05,ZT+dh+.36,2*X,.10,.72)],up,0); boxes([(s*(dw/2+.055),YE-.012,ZT+1.05,.11,.035,2.12) for s in(-1,1)]+[(0,YE-.014,ZT+dh+.06,dw+.24,.04,.13)],T,.008); boxes([(s*(dw/2+.01),YE+.05,ZT+dh/2,.02,.11,dh) for s in(-1,1)],T,.002)
     d=APT['aptdoor']=door(dw-.012,dh-.01,None,'2'); d.location=(-dw/2+.006,YE+.028,ZT+.006); d.rotation_euler=(0,0,ajar)
     box((0,YE+1.7,ZT+1.4),(3,.03,3),aged('redwall',(.32,.27,.20),(.13,.10,.07),(.7,.9),0,1,streak=.5),0); box((0,YE+.9,ZT-.02),(3,1.8,.04),boards(),0); box((-1.2,YE+.9,ZT+1.4),(.03,1.8,3),up,0); box((1.2,YE+.9,ZT+1.4),(.03,1.8,3),up,0); box((0,YE+.9,ZT+2.8),(3,1.8,.03),up,0)
-    spot((.55,YE+1.45,ZT+2.0),(.05,YT-.6,ZT-.1),560,75,RED,.6,.05); point((.1,YE+.9,ZT+1.5),34,RED,.15)
-    box((0,1.8,ZT+2.72),(2*X,9,.04),up,0); box((0,-2.46,1.5),(2*X,.05,5.5),up,0) 
+    spot((.55,YE+1.45,ZT+2.0),(.05,YT-.6,ZT-.1),420,75,RED,.6,.05); point((.1,YE+.9,ZT+1.5),34,RED,.15)
+    box((0,1.1,ZT+2.72),(2*X,10.4,.04),up,0); box((0,-3.95,1.5),(2*X,.05,5.5),up,0) 
     # lamps: bare bulb over the lower flight, wall lamp near the door (off centre)
     if bulbs:
         bz=2.92; tube([(.10,1.0,5.2),(.102,1.0,4.0),(.10,1.0,bz+.10)],(.004,)*3,black,8,6); lathe([(0,.10),(.018,.10),(.020,.05),(.016,.04),(0,.04)],B,(.10,1.0,bz),n=20); q=ball((.10,1.0,bz),.034,glow('bulbw',(1,.72,.42),9),(1,1,1.2)); q.visible_shadow=False; point((.10,1.0,bz),38,WARM,.034)
-    lp=(-X+.10,YT+.95,ZT+1.72); lathe([(0,-.05),(.03,-.05),(.045,0),(.03,.05),(0,.05)],B,(-X+.012,lp[1],lp[2]-.06)); tube([(-X+.01,lp[1],lp[2]-.06),(-X+.08,lp[1],lp[2]-.09),(lp[0],lp[1],lp[2]-.03)],(.008,)*3,B,10); lathe([(.030,-.02),(.075,.02),(.085,.09),(.070,.13)],shade_m('shade62',(.62,.42,.20)),lp,n=36,sub=4); point((lp[0],lp[1],lp[2]+.05),7,WARM,.03)
-    spot((-.35,-2.2,2.6),(.1,1.2,.6),40,60,COOL,1,.25); dust(50,(-.5,-1.6,.6),(.5,5,4)); fog(.020,(0,2.6,2.6),(1.30,10.2,5.2),.4)
+    lp=(-X+.10,YT+.95,ZT+1.72); lathe([(0,-.05),(.03,-.05),(.045,0),(.03,.05),(0,.05)],B,(-X+.012,lp[1],lp[2]-.06)); tube([(-X+.01,lp[1],lp[2]-.06),(-X+.08,lp[1],lp[2]-.09),(lp[0],lp[1],lp[2]-.03)],(.008,)*3,B,10); lathe([(.030,-.02),(.075,.02),(.085,.09),(.070,.13)],shade_m('shade62',(.62,.42,.20)),lp,n=36,sub=4); point((lp[0],lp[1],lp[2]+.05),20,WARM,.03); spot((-.42,YT+.7,ZT+2.1),(.02,YE,ZT+1.15),34,46,WARM,.9,.06)
+    spot((-.35,-3.6,2.7),(.1,.6,.5),110,60,COOL,1,.25); dust(50,(-.5,-1.6,.6),(.5,5,4)); fog(.020,(0,1.9,2.6),(1.30,11.6,5.2),.4)
 # ---------- 4. bar booth ----------
 def neon(s,loc,rot,size,c,e):
     o=text(s,loc,size,glow('neon'+s,c,e),rot,'arialbd.ttf'); o.data.fill_mode='NONE'; o.data.extrude=0; o.data.bevel_depth=size*.028; o.data.bevel_resolution=3; return o
@@ -571,24 +578,24 @@ def bar():
     # pendant over the table: the main light
     PZ=1.78; rod((0,.02,PZ+.16),(0,.02,2.95),.006,black); o=lathe([(.030,PZ+.17),(.036,PZ+.13),(.10,PZ+.085),(.165,PZ),(.168,PZ-.004)],aged('pend',(.035,.055,.045),(.02,.02,.018),(.18,.4),0,3),(0,.02,0),n=56,sub=4); d=o.modifiers.new('s','SOLIDIFY'); d.thickness=.002; q=ball((0,.02,PZ+.045),.036,glow('bulbw',(1,.72,.42),9)); q.visible_shadow=False; spot((0,.02,PZ+.03),(0,.02,0),95,112,WARM,.35,.036)
     # table dressing: ONE glass
-    zt=.7505; G=glass(); D=[lathe([(0,0),(.034,0),(.035,.002),(.009,.006),(.0038,.013),(.0034,.085),(.007,.093),(.030,.099),(.046,.115),(.0505,.141),(.0497,.1415),(.0445,.1155),(.029,.1005),(0,.0965)],G,n=56),lathe([(0,.0962),(.0292,.1003),(.0449,.1155),(.0483,.133),(.0470,.1322),(0,.1320)],glass('redliq',(.80,.006,.008),0,1.34,.75,.10),n=56),rod((-.022,.012,.105),(.060,-.018,.196),.0026,mat('straw',(.45,.006,.008),.4))]; APT['bardrink']=grp(D,(.055,.115,zt),name='bardrink')
+    zt=.7505; G=glass(); D=[lathe([(0,0),(.034,0),(.035,.002),(.009,.006),(.0038,.013),(.0034,.085),(.007,.093),(.030,.099),(.046,.115),(.0505,.141),(.0497,.1415),(.0445,.1155),(.029,.1005),(0,.0965)],G,n=56),lathe([(0,.0962),(.0292,.1003),(.0449,.1155),(.0483,.133),(.0470,.1322),(0,.1320)],glass('redliq',(.80,.006,.008),0,1.34,.75,.05),n=56),rod((-.022,.012,.105),(.060,-.018,.196),.0026,mat('straw',(.45,.006,.008),.4))]; APT['bardrink']=grp(D,(.055,.115,zt),name='bardrink')
     q=ring_wet(.034); q.location=(-.10,-.02,zt); q=ring_wet(.033); q.location=(.17,-.06,zt); q=ashtray(); q.location=(-.27,.10,zt); q=matchbook(); q.location=(-.20,-.09,zt); q.rotation_euler=(0,0,.5); nk=grid(20,20,lambda u,v:((u-.5)*.125,(v-.5)*.125,.0012+.0016*math.sin(u*9+v*7)+.014*_sm((u-.75)*4)),aged('napkin',(.42,.39,.33),(.24,.19,.13),(.85,.95),0,6),'napkin',solid=.0008); nk.location=(.055,.115,zt-.0006); nk.rotation_euler=(0,0,.35)
     boxes([(.31,.05,zt+.008+.075,.004,.10,.15,(0,-.14,.5)),(.325,.05,zt+.008+.075,.004,.10,.15,(0,.14,.5))],paperm(),.001)
     q=lathe([(0,0),(.027,0),(.030,.004),(.028,.05),(.016,.075),(.018,.082),(0,.09)],glass(),(-.42,.20,zt),n=10); [point((a,3.2,2.5),16,WARM,.1) for a in(.6,2.6)]
     spot((.9,2.6,2.4),(0,.55,1.0),60,40,COOL,.9,.15); dust(40,(-.6,-.4,.85),(.6,2.4,1.9)); fog(.022,(1.6,1.6,1.45),(5.0,7.2,2.88),.4)
 # ---------- camera views ----------
 VIEWS={
- 'room':   (lambda:apartment(), (.62,-1.95,1.42),(-.02,2.0,1.22),27,2.75,4,9),
+ 'room':   (lambda:apartment(), (.62,-1.75,1.42),(-.02,2.0,1.22),30,2.75,4,9),
  'mirror': (lambda:apartment(rev=.85,drink='dresser'), (.20,.02,1.40),(-.03,2.0,1.40),32,1.75,4,9),
  'drink':  (lambda:apartment(rev=.45,drink='dresser'), (.24,1.02,1.10),(.085,1.72,.985),44,.68,2.8,12),
  'cell':   (lambda:apartment(cell_back=False), (.30,4.45,1.62),(-.02,2.2,1.13),27,2.0,4,9),
  'shelf':  (lambda:apartment(cell_back=False), (.46,2.98,1.26),(.17,2.20,1.02),42,.80,3.2,12),
  'badge':  (lambda:apartment(cell_back=False,badge_out=True), (.10,2.80,1.40),(.06,2.31,.92),46,.66,3.2,12),
- 'both':   (lambda:apartment(cutaway=True), (6.9,2.05,1.45),(0,1.86,1.28),33,6.6,8,9),
- 'breathe':(lambda:apartment(br=1,stain=.62), (1.45,1.30,1.50),(-1.62,-1.95,1.30),23,4.2,5.6,7),
+ 'both':   (lambda:apartment(cutaway=True), (7.6,2.25,1.75),(0,2.02,1.22),46,7.2,8,9),
+ 'breathe':(lambda:apartment(br=1,stain=.62), (1.05,.75,1.50),(-1.62,-1.95,1.42),21,4.2,5.6,7),
  'street': (street, (.95,-1.9,1.28),(-3.0,8.2,4.05),29,9.5,8,4),
- 'stairs': (stairwell, (.08,-2.15,1.38),(-.02,4.6,2.62),28,6.0,5.6,5),
+ 'stairs': (stairwell, (.08,-3.5,1.38),(-.02,4.6,2.40),36,6.0,5.6,5),
  'door':   (lambda:stairwell(.30), (.16,3.45,3.98),(-.01,6.1,3.70),33,2.65,3.2,5),
- 'bar':    (bar, (.06,-1.02,1.20),(0,.62,.93),27,1.22,2.8,9)}
+ 'bar':    (bar, (.05,-.80,1.21),(0,.62,.95),25,.98,2.8,9)}
 if __name__=='__main__':
-    n=os.environ.get('SC','room'); f,c,t,l,fo,fs,bo=VIEWS[n]; f(); print('TRIS',sum(len(o.data.polygons) for o in bpy.data.objects if o.type=='MESH')); shoot('v02_'+n,c,t,l,fo,fs,bo)
+    n=os.environ.get('SC','room'); f,c,t,l,fo,fs,bo=VIEWS[n]; f(); hide_lights(); print('TRIS',sum(len(o.data.polygons) for o in bpy.data.objects if o.type=='MESH')); shoot('v02_'+n,c,t,l,fo,fs,bo)

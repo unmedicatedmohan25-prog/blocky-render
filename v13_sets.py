@@ -244,13 +244,14 @@ CATS={
    F=[(.070,.026,.180),(.042,.036,.124),(.056,.031,.040),(.066,.031,.011)],H=[(-.142,.028,.190),(-.102,.040,.128),(-.166,.036,.072),(-.150,.036,.016),(-.137,.036,.011)],
    thigh=[((-.135,.033,.160),(.044,.021,.048))],tail=[(-.196,0,.206),(-.240,0,.196),(-.285,0,.160),(-.325,0,.125),(-.370,0,.118),(-.415,0,.140),(-.445,0,.175)]),
  'sit':dict(spine=[(-.118,0,.060),(-.098,0,.120),(-.055,0,.185),(-.008,0,.232),(.018,0,.256)],head=(.047,0,.300),hp=0,
-   ell=[((.004,0,.180),(.044,.043,.066)),((-.040,0,.125),(.058,.050,.072)),((-.090,0,.070),(.060,.056,.066)),((.018,0,.222),(.034,.034,.044))],
+   ell=[((.004,0,.176),(.043,.040,.066)),((-.040,0,.125),(.058,.050,.072)),((-.090,0,.070),(.060,.056,.066)),((.014,0,.222),(.030,.028,.042))],
    F=[(.014,.028,.178),(.006,.037,.118),(.030,.023,.036),(.043,.023,.011)],H=[(-.090,.036,.075),(-.020,.058,.072),(-.098,.058,.022),(-.030,.056,.011),(-.012,.056,.011)],
    thigh=[((-.062,.050,.066),(.052,.024,.050)),((-.030,.055,.050),(.030,.019,.036))],tail=[(-.150,0,.030),(-.178,.030,.018),(-.172,.080,.014),(-.115,.118,.0135),(-.045,.118,.0135),(.020,.092,.013),(.072,.050,.0125),(.088,.000,.012)]),
  'lie':dict(spine=[(-.120,0,.060),(-.080,0,.098),(-.020,0,.104),(.045,0,.092),(.080,0,.080)],head=(.122,.004,.058),hp=.06,
    ell=[((.030,0,.060),(.062,.050,.055)),((-.045,0,.058),(.082,.058,.056)),((-.105,0,.052),(.056,.058,.051)),((.075,0,.066),(.036,.034,.036))],
    F=[(.050,.034,.055),(.030,.052,.018),(.105,.036,.0125),(.150,.026,.0115)],H=[(-.090,.036,.060),(-.020,.062,.050),(-.090,.064,.018),(-.020,.066,.011),(-.004,.066,.011)],
    thigh=[((-.062,.052,.048),(.052,.022,.042))],tail=[(-.165,0,.030),(-.195,-.030,.020),(-.190,-.080,.0155),(-.130,-.118,.015),(-.055,-.122,.0145),(.020,-.110,.0145),(.080,-.082,.014),(.115,-.050,.0135)])}
+HS=1.10   # head size against the body
 FR=(.024,.0165,.0098); HR=(.024,.0145,.0088)
 def seg(p,a,b):
     "point clouds only: parameter and distance to a segment"
@@ -259,19 +260,20 @@ def paw(f,q,c,yaw=0):
     x,y,z=c; f=smin(f,ell(q,(x,y,z-.0005),(.0165,.0118,.0098)),.006)
     for k,(dx,dy) in enumerate(((.0085,-.0082),(.0135,-.0030),(.0135,.0030),(.0085,.0082))): f=smin(f,ell(q,(x+dx,y+dy,z-.0020),(.0078,.0037,.0068)),.0022)
     return f
+for _k in CATS.values(): _k['tail']=[tuple(q) for q in spl(_k['tail'],3)]
 def catbody(K):
     J=CATS[K]; sp=J['spine']
     def g(p):
         x,y0,z=p; q=(x,np.abs(y0),z); f=1e3
         for c,r in J['ell']: f=smin(f,ell(p,c,r),.030) if not isinstance(f,float) else ell(p,c,r)
-        rs=(.030,.034,.034,.034,.031,.027); pts=sp+[J['head']]
+        rs=(.030,.034,.034,.033,.027,.024); pts=sp+[J['head']]
         for i in range(len(pts)-1): f=smin(f,cap(p,pts[i],pts[i+1],rs[i],rs[i+1]),.024)
         F,H_=J['F'],J['H']
         for c,r in J['thigh']: f=smin(f,ell(q,c,r),.014)
         f=smin(f,ell(q,F[0],(.026,.015,.034)),.020); f=smin(f,cap(q,F[0],F[1],FR[0]*.8,FR[1]),.014); f=smin(f,cap(q,F[1],F[2],FR[1]*.95,FR[2]),.008); f=paw(smin(f,cap(q,F[2],F[3],FR[2],.0098),.006),q,F[3])
         f=smin(f,cap(q,H_[0],H_[1],HR[0],HR[1]*1.1),.014); f=smin(f,cap(q,H_[1],H_[2],HR[1],.0090),.009); f=smin(f,cap(q,H_[2],H_[3],.0092,HR[2]),.005); f=paw(f,q,H_[4])
         T=J['tail']; n=len(T)-1; pre=(sp[0],T[0]); f=smin(f,cap(p,pre[0],pre[1],.022,.0125),.014)
-        for i in range(n): f=smin(f,cap(p,T[i],T[i+1],.0118-.0040*i/n,.0118-.0040*(i+1)/n),.004)
+        for i in range(n): f=smin(f,cap(p,T[i],T[i+1],.0125-.0040*i/n,.0125-.0040*(i+1)/n),.004)
         return f
     return g
 def bones(K):
@@ -298,11 +300,11 @@ def bodycol(P,K,B,W,T,N):
     ns=5; Wsp=W[:,:ns].sum(1); arc=np.cumsum([0]+Ls[:4]); s=((arc[None]+T[:,:ns]*np.array(Ls[:ns])[None])*W[:,:ns]).sum(1)/np.maximum(Wsp,1e-4); sp=[np.array(q) for q in CATS[K]['spine']]
     up=np.zeros(len(P))                                          # height over the back line, -1 belly +1 spine
     for i in range(ns): a,b=np.array(B[i][2]),np.array(B[i][3]); d=nz1(b-a); u=nz1(np.array((0,0,1.))-d*d[2]) if abs(d[2])<.95 else np.array((-1.,0,0)); up+=(N@u)*W[:,i]
-    up/=np.maximum(Wsp,1e-4); st=np.cos(6.2832*(s/.0285+.34*n2+.10*n+.28*np.abs(P[:,1])/.05)); k=ss(-.05,.62,st)*ss(-.62,-.05,up)*(.55+.45*ss(-.6,.6,n2+.3)); dors=ss(.011,.005,np.abs(P[:,1]+.002*n))*ss(.55,.85,up); body=np.maximum(k*.90,dors)
+    up/=np.maximum(Wsp,1e-4); st=np.cos(6.2832*(s/.0285+.34*n2+.10*n+.28*np.abs(P[:,1])/.05)); k=ss(.05,.50,st)*ss(-.62,-.05,up)*(.55+.45*ss(-.6,.6,n2+.3)); dors=ss(.011,.005,np.abs(P[:,1]+.002*n))*ss(.55,.85,up); body=np.maximum(k*.90,dors)
     leg=np.zeros(len(P)); wl=np.zeros(len(P)); tl=np.zeros(len(P)); wt=np.zeros(len(P)); tip=np.zeros(len(P)); at=0
     for i,(nm,_,a,b) in enumerate(B):
         if nm[0] in 'FH': bar=ss(.05,.7,np.cos(6.2832*(T[:,i]*Ls[i]/.0205+.22*n2+.12*n+.2)))*(.75 if nm[1] in '12' else .35 if nm[1]=='3' else 0); leg+=bar*W[:,i]; wl+=W[:,i]
-        if nm[0]=='t': q=at+T[:,i]*Ls[i]; tl+=ss(-.1,.5,np.cos(6.2832*(q/.036+.06*n)))*W[:,i]; wt+=W[:,i]; tip=np.maximum(tip,ss(.22,.27,q)*W[:,i]); at+=Ls[i]
+        if nm[0]=='t': q=at+T[:,i]*Ls[i]; tl+=ss(-.1,.5,np.cos(6.2832*(q/.036+.06*n)))*W[:,i]; wt+=W[:,i]; tip=np.maximum(tip,ss(.23,.28,q)*W[:,i]); at+=Ls[i]
     d=np.clip(body*Wsp+leg+tl*.92+tip,0,1); pale=ss(-.45,-.92,up)*Wsp*.75; pale=np.maximum(pale,.55*ss(.022,.008,P[:,2])*wl); c=lerp(c,CP,pale); return lerp(c,CD,d*(1-pale*.8)*(.86+.14*n))
 def headcol(q):
     x,y,z=q[:,0],q[:,1],q[:,2]; a=np.abs(y); n=fbm(x,y,z,75,3); n2=fbm(x+3,y,z,30,2); c=np.tile(CG*1.03,(len(q),1))*(1+.14*n)[:,None]; pu,pv,pn,r=eyeuv((x,y,z)); al=almond(pu,pv); near=(pn>-.004)&(r<.03)
@@ -352,7 +354,7 @@ class Cat:
     .pose(...) moves it (call per frame), .walk(cycles) is a walk with locked paws, .place(loc,turn) puts it in the set. Red ear light: bug=strength.
     face=True doubles face strands and thins them for close-ups. cull=(x,y,z) in body space drops strands facing away (stills only)."""
     def __init__(s,kind='sit',n=330000,nh=130000,bug=1.,pupil=.75,blink=0,face=False,cull=None,res=.0020,hres=.00075,fur=True,seed=1):
-        s.k=kind; s.B=bones(kind); s.J=CATS[kind]; s.ix={b[0]:i for i,b in enumerate(s.B)}; s.fur=furm(); s.sk=catskin(); s.o=[]; s.root=bpy.data.objects.new('cat',None); S.collection.objects.link(s.root); s.H0=np.eye(4); s.H0[:3,:3]=ry(s.J['hp']); s.H0[:3,3]=s.J['head']; s.hobj=[]; s.r=np.random.default_rng(seed); s.blink=0
+        s.k=kind; s.B=bones(kind); s.J=CATS[kind]; s.ix={b[0]:i for i,b in enumerate(s.B)}; s.fur=furm(); s.sk=catskin(); s.o=[]; s.root=bpy.data.objects.new('cat',None); S.collection.objects.link(s.root); s.H0=np.eye(4); s.H0[:3,:3]=ry(s.J['hp'])*HS; s.H0[:3,3]=s.J['head']; s.hobj=[]; s.r=np.random.default_rng(seed); s.blink=0
         if face: nh=int(nh*2.2)
         J=s.J; al=np.array(sum([[b[2],b[3]] for b in s.B],[])); lo,hi=al.min(0)-.075,al.max(0)+.075; lo[2]=-.004; f=catbody(kind)
         s.b=poly(f,lo,hi,res,s.sk,'catbody'); s.bP=vco(s.b); s.bN=vno(s.b); s.bW,s.bT=weights(s.bP,s.B); c=bodycol(s.bP,kind,s.B,s.bW,s.bT,s.bN); attr(s.b.data,'col',c*.42); attr(s.b.data,'wet',np.zeros(len(c))); s.breathw=s.bW[:,[0,1,2,3]]@np.array((.35,.9,1.,.55))
@@ -364,22 +366,22 @@ class Cat:
     def coat(s,n,nh,face,cull):
         r=s.r; f=catbody(s.k)
         # body
-        p,g=sample(s.b,n,3); hp=(p-s.H0[:3,3])@s.H0[:3,:3]; ok=(chead((hp[:,0],hp[:,1],hp[:,2]))>-.002)&(p[:,2]>.0016); 
+        p,g=sample(s.b,n,3); hp=(p-s.H0[:3,3])@s.H0[:3,:3]/HS**2; ok=(chead((hp[:,0],hp[:,1],hp[:,2]))>-.002)&(p[:,2]>.0016); 
         if cull is not None: ok&=((nrm(np.array(cull)-p)*g).sum(1)>-.35)
         p,g=p[ok],g[ok]; W,T=weights(p,s.B); d=np.zeros_like(p); L=np.zeros(len(p)); lf=np.zeros(len(p))
         for i,(nm,_,a,b) in enumerate(s.B):
-            v=nz1(np.subtract(b,a)); v=-v if nm[0]=='s' else v; w=W[:,i]; d+=w[:,None]*v; e={'s':(.0165,.30),'F':(.0085,.24),'H':(.0095,.25),'t':(.0150,.50)}[nm[0]]
-            if nm[0] in 'FH' and nm[1]=='1': e=(.0125,.28)
+            v=nz1(np.subtract(b,a)); v=-v if nm[0]=='s' else v; w=W[:,i]; d+=w[:,None]*v; e={'s':(.0190,.42),'F':(.0085,.24),'H':(.0095,.25),'t':(.0190,.72)}[nm[0]]
+            if nm[0] in 'FH' and nm[1]=='1': e=(.0140,.36)
             if nm in('F3L','F3R','H4L','H4R','H3L','H3R'): e=(.0052,.26)
-            if nm=='sp4': e=(.0175,.36)
+            if nm=='sp4': e=(.0200,.46)
             L+=w*e[0]; lf+=w*e[1]
         low=ss(-.2,-.9,g[:,2]); L*=1+.45*low*(W[:,:5].sum(1)); d+=np.array((0,0,-.45))*W[:,:5].sum(1)[:,None]; L=np.where(p[:,2]<.012,np.minimum(L,.0045),L)
         q=tuple(p.T); d=nrm(d)+.20*np.stack([fbm(*q,s_,2) for s_ in(48.,51.,53.)],1)+r.normal(size=p.shape)*.10; col=bodycol(p,s.k,s.B,W,T,g)
-        Q=s.strand(p,g,d,L*(.62+.62*r.random(len(p))),lf*(1+.35*vn(q[0]*60,q[1]*60,q[2]*60))); Q=clump(Q,.0042,.42); Q[:,:,2]=np.maximum(Q[:,:,2],.0006); s.fQ,s.fW=Q,W; s.fO=hairs('catfur',Q,col*(.72+.56*r.random(len(p)))[:,None],.000115*(.75+.5*r.random(len(p))),s.fur,.12); s.o.append(s.fO)
+        Q=s.strand(p,g,d,L*(.62+.62*r.random(len(p))),lf*(1+.35*vn(q[0]*60,q[1]*60,q[2]*60))); Q=clump(Q,.0050,.55); Q[:,:,2]=np.maximum(Q[:,:,2],.0006); s.fQ,s.fW=Q,W; s.fO=hairs('catfur',Q,col*(.72+.56*r.random(len(p)))[:,None],.000115*(.75+.5*r.random(len(p))),s.fur,.12); s.o.append(s.fO)
         # head
-        p,g=sample(s.h,nh,5); pu,pv,pn,rr=eyeuv(tuple(p.T)); al=almond(pu,pv); b=app(s.H0,p); ok=~((pn>-.001)&(rr<.0165)&(al<.0011))&(noseleather(p)<.35)&(f((b[:,0],b[:,1],b[:,2]))>-.004)&(ell((p[:,0],np.abs(p[:,1]),p[:,2]),(-.010,.0225,.0300),(.0090,.0105,.0080))>0)
+        p,g=sample(s.h,nh,5); pu,pv,pn,rr=eyeuv(tuple(p.T)); al=almond(pu,pv); b=app(s.H0,p); ok=~((pn>-.003)&(rr<.0165)&(al<.0011))&(rr>LIDR*.985)&(noseleather(p)<.35)&(f((b[:,0],b[:,1],b[:,2]))>-.004)&(ell((p[:,0],np.abs(p[:,1]),p[:,2]),(-.010,.0225,.0300),(.0090,.0105,.0080))>0)
         m=seg(np.c_[p[:,0],np.abs(p[:,1]),p[:,2]],np.array((.0440,.0010,-.0212)),np.array((.0300,.0165,-.0245)))[1]; ok&=m>.0010
-        if cull is not None: c=(np.array(cull)-s.H0[:3,3])@s.H0[:3,:3]; ok&=((nrm(c-p)*g).sum(1)>-.35)
+        if cull is not None: c=(np.array(cull)-s.H0[:3,3])@s.H0[:3,:3]/HS**2; ok&=((nrm(c-p)*g).sum(1)>-.35)
         p,g,pu,pv,pn,rr,al=[v[ok] for v in(p,g,pu,pv,pn,rr,al)]; x,y,z=p.T; a=np.abs(y); sg=np.sign(y); d=nrm(p-np.array((.047,0,-.006)))
         d=d+np.stack((-.55+0*x,sg*.25*ss(.006,.02,a),np.where(z>.004,.10,-.30)),1); br=ss(.010,.003,a)*ss(.020,.028,x)*(z>-.004); d=d*(1-br[:,None])+br[:,None]*np.array((-.7,0,.75)); pad=ss(.022,.027,x)*ss(-.009,-.012,z); d=d*(1-pad[:,None])+pad[:,None]*np.stack((-.55+0*x,sg*.8,-.45+0*x),1); chin=ss(-.0215,-.0245,z)*ss(.016,.022,x); d=d*(1-chin[:,None])+chin[:,None]*np.array((-.5,0,-.8))
         ne=np.where((pn>-.006)&(rr<.024),ss(.0080,.0010,al),0); out=CEU*(pu/(EA*1.2))[:,None]+CEV*(pv/EHU)[:,None]; out=out*np.stack((np.ones_like(sg),sg,np.ones_like(sg)),1); d=nrm(d)*(1-.75*ne[:,None])+nrm(out)*ne[:,None]*.9
@@ -387,15 +389,15 @@ class Cat:
         q=tuple(p.T); d=nrm(d)+.16*np.stack([fbm(*q,s_,2) for s_ in(95.,99.,103.)],1)*(1-ne)[:,None]+r.normal(size=p.shape)*.09; Q=s.strand(p,g,d,L*(.62+.62*r.random(len(p))),lf); Q=clump(Q,.0026,.34); s.hQ=Q; s.hqp=(pu,pv,pn,rr,sg); s.hO=hairs('cathfur',Q,headcol(p)*(.75+.5*r.random(len(p)))[:,None],(.000048 if face else .000075)*(.75+.5*r.random(len(p))),s.fur,.12); s.hobj.append(s.hO)
     def strand(s,p,g,d,L,lf,k=6):
         r=s.r; d=nrm(d-g*(d*g).sum(1)[:,None]); t=np.linspace(0,1,k)[None,:,None]; sd=np.cross(d,g); cv=(r.normal(size=len(p))*.13)[:,None,None]; lf=np.maximum(lf+r.normal(size=len(p))*.05,.08)[:,None,None]
-        return (p[:,None]-g[:,None]*.0006+L[:,None,None]*(d[:,None]*t*(1-.25*lf)+g[:,None]*lf*(t-.58*t*t)*1.9+sd[:,None]*cv*t*t)).astype('f')
+        return (p[:,None]-g[:,None]*np.minimum(.0006,.07*L)[:,None,None]+L[:,None,None]*(d[:,None]*t*(1-.25*lf)+g[:,None]*lf*(t-.58*t*t)*1.9+sd[:,None]*cv*t*t)).astype('f')
     def eyes(s,pup):
         im,_=irism(pup); cm=corneam(); dk=bpy.data.materials.get('sclera') or mat('sclera',(.055,.038,.030),.35); s.eye=[]
         for sd in(1,-1):
             m=np.array((1,sd,1)); c=CEC*m; n,u=CEN*m,CEU*m; v=np.cross(n,u); F=np.eye(4); F[:3,0]=u; F[:3,1]=v; F[:3,2]=n; F[:3,3]=c; O=[]
             q=ball((0,0,0),1,dk); q.data.transform(Matrix.Diagonal((EYER*.985,EYER*.985,EYER*.985,1))); 
-            for vv in q.data.vertices: vv.co.z=min(vv.co.z,.0050)
+            for vv in q.data.vertices: vv.co.z=min(vv.co.z,.0030)
             O.append((q,F))
-            bm=bmesh.new(); R=[[bm.verts.new((rr*math.cos(a),rr*math.sin(a),-.16*(1-rr*rr)+.10)) for a in np.arange(64)/64*6.28319] for rr in(.02,.3,.6,.8,1.)]; [bm.faces.new((R[i][k],R[i][(k+1)%64],R[i+1][(k+1)%64],R[i+1][k])) for i in range(4) for k in range(64)]; bm.faces.new(R[0]); o=M_(bm,im,'iris'); G=F.copy(); G[:3,:3]=F[:3,:3]*.0090; G[:3,3]=c+n*.0050; O.append((o,G))
+            bm=bmesh.new(); R=[[bm.verts.new((rr*math.cos(a),rr*math.sin(a),-.16*(1-rr*rr)+.10)) for a in np.arange(64)/64*6.28319] for rr in(.02,.3,.6,.8,1.)]; [bm.faces.new((R[i][k],R[i][(k+1)%64],R[i+1][(k+1)%64],R[i+1][k])) for i in range(4) for k in range(64)]; bm.faces.new(R[0]); o=M_(bm,im,'iris'); G=F.copy(); G[:3,:3]=F[:3,:3]*.0098; G[:3,3]=c+n*.0046; O.append((o,G))
             o=ball((0,0,0),1,cm); o.data.name='corneab'; o.visible_shadow=False; G=F.copy(); G[:3,:3]=F[:3,:3]@np.diag((.0101,.0101,.0108)); G[:3,3]=c; O.append((o,G))
             for o,G in O: s.eye.append((o,G)); s.hobj.append(o)
     def ears(s,bug,fur,dens):
@@ -403,10 +405,10 @@ class Cat:
         if not em:
             em,L,b=base('earskin',(.2,.1,.08),.6); p=N_(em,'ShaderNodeTexCoord').outputs['UV']; o=N_(em,'ShaderNodeTexCoord').outputs['Object']; w=N_(em,'ShaderNodeTexVoronoi',Scale=95); w.feature='DISTANCE_TO_EDGE'; nn=N_(em,'ShaderNodeTexNoise',Scale=60,Detail=5); L.new(o,nn.inputs['Vector']); L.new(mix(em,.018,o,nn.outputs['Color']),w.inputs['Vector']); vein=rmp(em,w.outputs['Distance'],.010,.075,(1,1,1),(0,0,0)); g=noi(em,o,130,6); col=mix(em,g,(.21,.092,.075),(.36,.18,.145)); col=mix(em,mth(em,'MULTIPLY',vein,.55),col,(.13,.022,.022)); col=mix(em,A_(em,'edge').outputs['Fac'],col,(.045,.032,.028)); L.new(col,b.inputs['Base Color']); t=N_(em,'ShaderNodeBsdfTranslucent'); L.new(mix(em,1.,col,(1.7,.95,.80),'MULTIPLY'),t.inputs[0]); mx=N_(em,'ShaderNodeMixShader'); mx.inputs[0].default_value=.42; L.new(b.outputs[0],mx.inputs[1]); L.new(t.outputs[0],mx.inputs[2]); L.new(mx.outputs[0],em.node_tree.nodes['Material Output'].inputs[0]); bmp(em,b,[(g,.35,.0008),(vein,.25,.0006)])
         for sd,nm in((1,'L'),(-1,'R')):
-            m=np.array((1,sd,1.)); D=nz1((-.10,.36,1.)); F=nz1(np.array((.86,.52,.0))-D*np.dot((.86,.52,0),D)); Wd=np.cross(D,F); Wd*=np.sign(Wd[1]); bs=np.array((-.0090,.0215,.0195)); Lh=.0520
+            m=np.array((1,sd,1.)); D=nz1((-.10,.36,1.)); F=nz1(np.array((.86,.52,.0))-D*np.dot((.86,.52,0),D)); Wd=np.cross(D,F); Wd*=np.sign(Wd[1]); bs=np.array((-.0080,.0205,.0190)); Lh=.0540
             def srf(u,ph,Lh=Lh):
                 "u height 0..1, ph -1..1 across the cup (0 = back). ph=+1 is the outer edge"
-                u=np.asarray(u,float); ph=np.asarray(ph,float); R=.0225*np.maximum(1-u,0)**.66*(1-.10*np.sin(np.pi*u))+.0006; am=2.05-.85*u; a=ph*am; nick=np.exp(-((u-.56)/.022)**2)*ss(.80,1.,ph)*.0042 if sd>0 else 0
+                u=np.asarray(u,float); ph=np.asarray(ph,float); R=.0225*np.maximum(1-u,0)**.66*(.70+.30*ss(-.10,.36,u))+.0006; am=2.05-.85*u; a=ph*am; nick=np.exp(-((u-.56)/.022)**2)*ss(.80,1.,ph)*.0042 if sd>0 else 0
                 q=bs+D*(u*Lh)[...,None]+F*(-.72*R*np.cos(a)+.0060*(1-u)+.010*u*u-.0015)[...,None]+Wd*(R*np.sin(a)-nick)[...,None]; q=q+F*(.0009*np.sin(u*13+ph*3))[...,None]; return q*m
             nu,nv=56,45; Uu,Vv=np.meshgrid(np.linspace(-.12,1,nu),np.linspace(-1,1,nv),indexing='ij'); P=srf(Uu,Vv).reshape(-1,3); I=np.arange(nu*nv).reshape(nu,nv); Q=np.stack((I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]),-1).reshape(-1,4); o=qmesh(P,Q,em,'ear'+nm); attr(o.data,'edge',ss(.90,1.,np.abs(Vv.ravel()))*.8+ss(.35,-.05,Uu.ravel())*.9*0); sm=o.modifiers.new('s','SOLIDIFY'); sm.thickness=.0011; sm.offset=0; O=[o]
             if fur:
@@ -414,13 +416,13 @@ class Cat:
                 def grow(u,ph,face_,Lf,dirf,cl,rad,nm_,lf=.3,k=7):
                     p=srf(u,ph); a,b=dv(u,ph); g=np.cross(a,b); c=(bs+D*(u*Lh)[:,None]+F*.004)*m; g*=np.sign(((c-p)*g).sum(1))[:,None]*face_; d=dirf(u,ph,a,b)+r.normal(size=p.shape)*.10; d=nrm(d-g*(d*g).sum(1)[:,None]*.8); t=np.linspace(0,1,k)[None,:,None]; l=(Lf*(.55+.7*r.random(len(u))))[:,None,None]; cv=(r.normal(size=p.shape)*.16)[:,None]; Q=p[:,None]+g[:,None]*.0006+l*(d[:,None]*t+g[:,None]*lf*(t-.6*t*t)*1.8+cv*t*t); O.append(hairs(nm_+nm,Q,cl*(.7+.6*r.random(len(u)))[:,None],rad*(.7+.6*r.random(len(u))),s.fur,.12))
                 n=int(17000*dens); u=r.random(n)**1.25*1.06-.07; ph=r.random(n)*2-1; c=lerp(np.tile(CG*.80,(n,1)),CD,ss(.62,.98,u)*.85+ss(.30,.0,u)*.25); grow(u,ph,-1.,np.full(n,.0050)+.004*ss(.3,0,u),lambda u,ph,a,b:a+b*(ph*.25)[:,None],c,.000062,'earback',.22)
-                n=int(5200*dens); u=r.random(n)**.9*1.0-.02; ph=np.sign(r.random(n)-.5)*(1-.05*r.random(n)); grow(u,ph,1.,np.full(n,.0042),lambda u,ph,a,b:a*.8+b*(np.sign(ph)*.55)[:,None],np.tile(CP*.75,(n,1)),.000050,'earrim',.10)
+                n=int(5200*dens); u=r.random(n)**.9*1.0-.02; ph=np.sign(r.random(n)-.5)*(1-.05*r.random(n)); grow(u,ph,1.,np.full(n,.0042),lambda u,ph,a,b:a*.8+(Wd*m)[None]*(np.sign(ph)*.40)[:,None],np.tile(CP*.75,(n,1)),.000050,'earrim',.10)
                 n=int(6500*dens); u=r.random(n)*.95; ph=r.random(n)*1.9-.95; grow(u,ph,1.,np.full(n,.0026),lambda u,ph,a,b:a,np.tile(CP*.62,(n,1)),.000036,'earin',.25)
-                n=int(620*dens); u=r.random(n)**1.2*.52-.02; ph=-(.97-.30*r.random(n)**1.6); LL=.019+.016*r.random(n); grow(u,ph,1.,LL,lambda u,ph,a,b:a*.75+b*.95+F*m*.42,np.tile(CP*1.05,(n,1)),.000046,'eartuft',.55,9)
-                n=int(260*dens); u=r.random(n)*.30; ph=.97-.25*r.random(n); grow(u,ph,1.,np.full(n,.013),lambda u,ph,a,b:a*.9-b*.6+F*m*.3,np.tile(CP,(n,1)),.000046,'eartuft2',.5,9)
+                n=int(620*dens); u=r.random(n)**1.2*.52-.02; ph=-(.97-.30*r.random(n)**1.6); LL=.019+.016*r.random(n); grow(u,ph,1.,LL,lambda u,ph,a,b:a*.62+Wd*m*.85+F*m*.40,np.tile(CP*1.05,(n,1)),.000046,'eartuft',.55,9)
+                n=int(260*dens); u=r.random(n)*.30; ph=.97-.25*r.random(n); grow(u,ph,1.,np.full(n,.013),lambda u,ph,a,b:a*.9-Wd*m*.6+F*m*.3,np.tile(CP,(n,1)),.000046,'eartuft2',.5,9)
             canal=(bs+D*Lh*.10-F*.0030)*m; O.append(ball(tuple(canal),1,bpy.data.materials.get('canal') or mat('canal',(.010,.004,.004),.8))); O[-1].data.transform(Matrix.Diagonal((.0085,.0085,.0060,1)))
             if bug and sd>0:
-                rl=bpy.data.materials.get('earled') or mat('earled',(1,.012,.006),.3,e=90*bug); l=(bs+D*Lh*.30-F*.0075)*m; q=ball(tuple(l),1,rl); q.data.transform(Matrix.Diagonal((.0017,)*3+(1,))); O.append(q); dm=mat('eardev',(.05,.05,.055),.35,.7); q=ball(tuple(l-F*m*.0016),1,dm); q.data.transform(Matrix.Diagonal((.0029,.0029,.0020,1))); q.visible_shadow=False; O.append(q); point(tuple(l+F*m*.0035),.010*bug,(1,.02,.01),.0015); O.append(S.collection.objects[-1]); s.led=rl
+                rl=bpy.data.materials.get('earled') or mat('earled',(1,.012,.006),.3,e=45*bug); l=(bs+D*Lh*.30-F*.0075)*m; q=ball(tuple(l),1,rl); q.data.transform(Matrix.Diagonal((.0012,)*3+(1,))); O.append(q); dm=mat('eardev',(.05,.05,.055),.35,.7); q=ball(tuple(l-F*m*.0016),1,dm); q.data.transform(Matrix.Diagonal((.0029,.0029,.0020,1))); q.visible_shadow=False; O.append(q); point(tuple(l+F*m*.0035),.0032*bug,(1,.02,.01),.0015); O.append(S.collection.objects[-1]); s.led=rl
             s.ear[nm]=(O,[np.array(q.matrix_basis) for q in O],bs*m,D*m,F*m); s.hobj+=O
     def whisk(s):
         r=np.random.default_rng(21); Q=[];R=[]
@@ -480,7 +482,7 @@ class Cat:
             if t<A: q=t/A; dx=tr*(.5-q); dz=0; pr=max(0,(q-.80)/.20)**2*(.55 if n[0]=='F' else .75)
             else: q=(t-A)/(1-A); e=q*q*(3-2*q); dx=tr*(-.5+e)+.012*math.sin(math.pi*q)*0; dz=.026*math.sin(math.pi*min(1,q*1.06))**1.0*(1-.25*q); pr=(.55 if n[0]=='F' else .75)*(1-q)**2+(1.15 if n[0]=='F' else .55)*math.sin(math.pi*min(1,q*1.25))**2*(q<.8)-.18*math.sin(math.pi*max(0,(q-.75)/.25))
             legs[n]=(dx-.004,dz+(.0105*pr if t<A else 0),pr,0,0)
-        w=2*math.pi*u; b=dict(body=(0,-.0055+.0030*math.cos(2*w+.6),.018*math.sin(2*w)),spine=.09*math.sin(w),nod=(.004*math.cos(2*w),0,-.012-.0025*math.cos(2*w+.9)),head=(-.05*math.sin(w),.06,0),tail=[(.06*math.sin(w-.6*i),.02*math.cos(w-.5*i)) for i in range(6)],legs=legs); b.update(k); s.pose(**b); s.u=u; s._put(); return s
+        w=2*math.pi*u; b=dict(body=(0,-.0055+.0030*math.cos(2*w+.6),.018*math.sin(2*w)),spine=.09*math.sin(w),nod=(.004*math.cos(2*w),0,-.012-.0025*math.cos(2*w+.9)),head=(-.05*math.sin(w),.06,0),tail=[(.02*math.sin(w-.2*i),.008*math.cos(w-.17*i)-.004) for i in range(18)],legs=legs); b.update(k); s.pose(**b); s.u=u; s._put(); return s
     def _put(s): l,t=getattr(s,'pl',((0,0,0),0)); d=getattr(s,'u',0)*s.LSTEP; s.root.matrix_world=Matrix.Translation(V(l)+V((math.cos(t)*d,math.sin(t)*d,0)))@Matrix.Rotation(t,4,'Z')
     def place(s,loc,turn=0): s.pl=(loc,turn); s._put(); return s
     def world(s,p,head=False):
