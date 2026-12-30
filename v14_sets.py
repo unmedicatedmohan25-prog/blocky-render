@@ -111,9 +111,9 @@ def device_(root,l,kid=None,s=1.):
     return out
 # ================= study =================
 def getm(n,f): return bpy.data.materials.get(n) or f()
-def paperwall(name='wallp',c=(.050,.085,.066),c2=(.105,.145,.105)):
+def paperwall(name='wallp',c=(.050,.085,.066),c2=(.082,.120,.090)):
     "silk paper with a woven leaf pattern, faded, stained near the seams"
-    M,L,q=base(name,c,.62); P=co(M); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); u=ma(M,'MULTIPLY',ma(M,'ADD',s.outputs[0],s.outputs[1]),21.); w=ma(M,'MULTIPLY',s.outputs[2],14.); cu,cw=ma(M,'COSINE',u),ma(M,'COSINE',w); su=ma(M,'SINE',u); f=ma(M,'ADD',ma(M,'MULTIPLY',cu,cw),ma(M,'MULTIPLY',ma(M,'COSINE',ma(M,'ADD',ma(M,'MULTIPLY',u,3.),ma(M,'MULTIPLY',su,1.4))),ma(M,'MULTIPLY',ma(M,'COSINE',ma(M,'MULTIPLY',w,3.)),.55))); k=thr(M,ma(M,'MULTIPLY_ADD',f,.5,.5),.56,.62); a=noi(M,P,1.3,9,.65); th=noi(M,P,90,3,.6,(1,1,.05)); n=noi(M,P,7,8); c_=mix(M,k,c,c2); c_=mix(M,thr(M,a,.42,.72,.55),c_,(.055,.050,.032)); c_=mix(M,thr(M,n,.62,.70,.35),c_,(.13,.13,.09)); L.new(c_,q.inputs['Base Color']); L.new(mix(M,k,(.72,.72,.72),(.40,.40,.40)),q.inputs['Roughness']); bump(M,q,[(th,.25,.0006),(k,.25,.0006)]); return M
+    M,L,q=base(name,c,.62); P=co(M); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); u=ma(M,'MULTIPLY',ma(M,'ADD',s.outputs[0],s.outputs[1]),46.); w=ma(M,'MULTIPLY',s.outputs[2],31.); cu,cw=ma(M,'COSINE',u),ma(M,'COSINE',w); su=ma(M,'SINE',u); f=ma(M,'ADD',ma(M,'MULTIPLY',cu,cw),ma(M,'MULTIPLY',ma(M,'COSINE',ma(M,'ADD',ma(M,'MULTIPLY',u,3.),ma(M,'MULTIPLY',su,1.4))),ma(M,'MULTIPLY',ma(M,'COSINE',ma(M,'MULTIPLY',w,3.)),.55))); k=thr(M,ma(M,'MULTIPLY_ADD',f,.5,.5),.56,.62); a=noi(M,P,1.3,9,.65); th=noi(M,P,90,3,.6,(1,1,.05)); n=noi(M,P,7,8); c_=mix(M,k,c,c2); c_=mix(M,thr(M,a,.42,.72,.55),c_,(.055,.050,.032)); c_=mix(M,thr(M,n,.62,.70,.35),c_,(.13,.13,.09)); L.new(c_,q.inputs['Base Color']); L.new(mix(M,k,(.72,.72,.72),(.40,.40,.40)),q.inputs['Roughness']); bump(M,q,[(th,.25,.0006),(k,.25,.0006)]); return M
 def books(x0,x1,y,z,h=.26,face=-1,seed=0,axis='x',gap=.04):
     g=random.Random(seed); C=[(.10,.035,.022),(.030,.045,.032),(.035,.038,.060),(.13,.085,.045),(.055,.030,.020),(.16,.13,.09),(.025,.022,.020)]; ms=[getm('bk%d'%i,lambda i=i:leather('bk%d'%i,C[i],(.22,.15,.09),.5,2)) for i in range(7)]; gd=getm('gilt',lambda:mat('gilt',(.50,.33,.12),.35,1.)); pg=getm('pagee',lambda:mat('pagee',(.42,.36,.25),.9,noise=30)); x=x0
     while x<x1-.03:
@@ -180,7 +180,7 @@ def study(night=False,beam_=False,open_=0.,eagle=True,N=760):
     for y,w in((wy-wh2,.08),(wy,.07),(wy+wh2,.08)): box((-X0-.09,y,(wz0+wz1)/2),(.06,w,wz1-wz0),fw,.006)
     for z,w in((wz0,.08),(wz0+.55,.03),(wz0+1.08,.06),(wz1,.08)): box((-X0-.09,wy,z),(.055,2*wh2,w),fw,.005)
     [box((-X0-.09,wy+sy*wh2/2,(wz0+wz1)/2),(.04,.024,wz1-wz0),fw,.003) for sy in(-1,1)]; box((-X0+.02,wy,wz0-.05),(.26,2*wh2+.2,.045),fw,.01); sn=mat('snowm',(.74,.79,.86),.7); box((-X0-.30,wy,wz0-.01),(.22,2*wh2,.07),sn,.03)
-    cu=fabric_('velvet',(.075,.030,.022) if 0 else (.045,.052,.040)); curtain(-X0+.13,wy-wh2-.55,wy-wh2+.16,.03,2.74,cu,1,6); curtain(-X0+.13,wy+wh2-.12,wy+wh2+.62,.03,2.74,cu,4,6,name='curtain_far'); br=getm('hbrass',lambda:0); rod((-X0+.13,wy-1.35,2.77),(-X0+.13,wy+1.40,2.77),.016,br); [ball((-X0+.13,y,2.77),.032,br) for y in(wy-1.36,wy+1.41)]; snowfall(-X0-3,-X0-.35,-.6,2.6,.4,3.4,260)
+    cu=fabric_('velvet',(.17,.125,.065)); curtain(-X0+.13,wy-wh2-.55,wy-wh2+.16,.03,2.74,cu,1,6); curtain(-X0+.13,wy+wh2-.12,wy+wh2+.62,.03,2.74,cu,4,6,name='curtain_far'); br=getm('hbrass',lambda:0); rod((-X0+.13,wy-1.35,2.77),(-X0+.13,wy+1.40,2.77),.016,br); [ball((-X0+.13,y,2.77),.032,br) for y in(wy-1.36,wy+1.41)]; snowfall(-X0-3,-X0-.35,-.6,2.6,.4,3.4,260)
     # eagle and its nail
     if eagle: hin=seal((0,Y0-.004,2.02),0,open_,N)
     # desk
@@ -202,10 +202,10 @@ def study(night=False,beam_=False,open_=0.,eagle=True,N=760):
     box((-1.62,.10,.68),(.62,.50,.03),dk,.006); [rod((-1.62+sx*.27,.10+sy*.21,0),(-1.62+sx*.26,.10+sy*.20,.67),.014,dk,.020) for sx in(-1,1) for sy in(-1,1)]; typewriter((-1.62,.12,.695),1.2)
     # light
     world((.010,.014,.022),.4); k=1. if not night else 1.5
-    area((-X0-1.6,wy-.1,2.7),(.2,1.4,1.0),170*k,1.0,(.46,.62,1)); spot((-X0-2.2,wy-1.0,3.1),(-.2,1.9,1.3),900*k,34,(.55,.70,1),.5,.12)
-    if not night: spot((-1.0,-.45,2.95),(0,2.6,1.98),150,26,(1,.72,.44),.9,.10); spot((.9,-2.3,2.9),(0,1.6,.9),90,60,(1,.76,.50),1,.35)
-    else: spot((-1.5,.2,2.6),(0,2.6,2.0),16,30,(.50,.66,1),1,.2)
-    if beam_: beamline((-X0-.10,wy-.06,2.16),(-.02,Y0-.075,2.06))
+    area((0,-2.6,2.7),(0,1.6,.9),42 if not night else 16,1.6,(.62,.74,1) if night else (1,.80,.60)); area((-X0-1.6,wy-.1,2.7),(.2,1.4,1.0),170*k,1.0,(.46,.62,1)); spot((-X0-2.2,wy-1.0,3.1),(-.2,1.9,1.3),900*k,34,(.55,.70,1),.5,.12)
+    if not night: spot((-1.0,-.45,2.95),(0,2.6,1.98),300,30,(1,.72,.44),.9,.10); spot((.9,-2.3,2.9),(0,1.6,.9),210,64,(1,.76,.50),1,.35)
+    else: spot((-1.5,.2,2.6),(0,2.6,2.0),60,34,(.50,.66,1),1,.2)
+    if beam_: beamline((-X0-.10,wy-.06,2.16),(-.062,Y0-.104,2.157))
     box((0,-.2,1.55),(5.38,5.55,3.08),volm('roomair',.022),0); S.cycles.volume_bounces=0
 def fabric_(name,c):
     M,L,q=base(name,c,.92,Sheen_Weight=.8,Sheen_Roughness=.35); P=co(M,'obj'); a=noi(M,P,3,8); f=noi(M,P,220,4); L.new(mix(M,a,tuple(x*.6 for x in c),tuple(x*1.5 for x in c)),q.inputs['Base Color']); bump(M,q,[(f,.4,.0008)]); return M
@@ -309,13 +309,22 @@ def street(beam_=False,inside=True):
     sn=snowm(); grid(-26,26,-14,13.6,620,520,street_h,sn,'snowroad',1.0); van(); mansion(); fence(); streetlamp((-3.4,8.8,.15)); streetlamp((6.6,8.8,.15),4.4); tree((-5.4,11.2,.1),8,3); tree((5.6,10.9,.1),7.5,5); vanroom()
     box((1,30,3),(70,.1,14),mat('nightb',(.012,.016,.026),1),0); sky((.030,.036,.055),(.010,.014,.030),None,s=1.3,cloud=.4); area((-9,-9,16),(1,8,0),2600,9,(.45,.60,1)); snowfall(-7,9,.9,12.8,.1,7,3600,2,(.006,.014)); box((0,6.9,4),(34,12.9,8),volm('snowair',.010),0); S.cycles.volume_bounces=0
     if beam_: beamline((.62,.42,1.90),(1.05,16.4,3.98),7.,.006)
+def museum():
+    "present day: the replica in a glass case. Visitor stands at y<-.8; the glass is at y=-.32 and mirrors whoever stands there."
+    dk=mat('mwall',(.030,.032,.036),.85,noise=2); fl=worn_('mfloor',(.07,.068,.066),r=.22,sc=1.2,edge=0,chips=.72); box((0,0,-.03),(9,9,.06),fl,0); box((0,1.6,2),(9,.1,4),dk,0); wh=worn_('plinth',(.30,.30,.29),(.18,.17,.16),(.22,.21,.20),.5,3,'pos',0,.003,.72,.2,.1,.001); box((0,0,.45),(1.0,.64,.90),wh,.006); box((0,.02,.905),(.94,.58,.012),mat('felt',(.035,.012,.014),.95),0); box((0,.22,1.43),(.92,.03,1.04),mat('backb',(.045,.052,.050),.9),0); seal((0,.20,1.47),0,0,800)
+    M=bpy.data.materials.new('case'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); t=q.nodes.new('ShaderNodeBsdfTransparent'); g=q.nodes.new('ShaderNodeBsdfGlossy'); x=q.nodes.new('ShaderNodeMixShader'); sm=noi(M,co(M),7,8,.7,(1,1,2.4),1.5); q.links.new(thr(M,sm,.45,.75,.45,.02),g.inputs['Roughness']); q.links.new(thr(M,sm,.55,.75,.085,.045),x.inputs[0]); q.links.new(t.outputs[0],x.inputs[1]); q.links.new(g.outputs[0],x.inputs[2]); q.links.new(x.outputs[0],o.inputs[0])
+    for c,z in(((0,-.30,1.42),(.96,.008,1.04)),((-.476,0,1.42),(.008,.60,1.04)),((.476,0,1.42),(.008,.60,1.04)),((0,0,1.944),(.96,.60,.008))): box(c,z,M,0).visible_shadow=False
+    st=mat('casest',(.25,.25,.25),.3,1.); [box((sx*.480,sy*.304,1.42),(.012,.012,1.05),st,.001) for sx in(-1,1) for sy in(-1,1)]; box((.0,-.20,.965),(.36,.004,.10),bpy.data.materials['paper'],.001,(-.75,0,0)); text('THE LISTENING EAGLE',(0,-.2065,.982),.022,ink,(.82,0,0)); text('REPLICA    REDRAWN',(0,-.232,.955),.015,ink,(.82,0,0))
+    world((.012,.015,.022),.4); spot((-.5,-.9,3.0),(0,.1,1.45),210,26,(1,.86,.68),.6,.05); spot((1.4,.9,2.8),(0,0,1.3),60,40,(.55,.70,1),1,.1); [spot((x,1.3,3.4),(x,1.55,1.2),40,50,(1,.86,.7),1,.1) for x in(-2,2)]; box((0,-.4,1.9),(8,3.6,3.7),volm('mair',.014),0); S.cycles.volume_bounces=0
 # ================= cameras =================
 def etest(o=0.,k=1): world((.02,.024,.03),.5); seal((0,0,1),0,o); box((0,.03,1),(3,.05,3),mat('w',(.05,.07,.06),.9),0); spot((-1.1*k,-.9,1.9),(0,0,1),75,40,(1,.80,.58),.8,.05); spot((1.2,-.7,.9),(0,0,1),12,40,(.55,.7,1),.8,.05)
 VIEWS={
  'van':(street,((-.12,-1.28,1.76),(.13,.5,1.60),25,1.35,5.6)),
  'van_beam':(lambda:street(True),((-.10,-1.05,1.80),(.42,4,2.02),32,9,8)),
  'street':(street,((-4.6,-5.2,1.75),(.6,8,2.55),30,8,5.6)),
- 'study':(study,((-.25,-2.55,1.50),(.02,2.6,1.52),27,4.3,4)),
+ 'study':(study,((-.25,-1.95,1.50),(.02,2.6,1.52),27,3.6,4)),
+ 'eagle_beam':(lambda:study(True,True,N=1000),((-.20,2.08,2.215),(-.018,2.56,2.140),58,.42,8)),
+ 'museum':(museum,((.10,-1.55,1.50),(.0,0,1.42),38,1.5,3.2)),
  'study_night':(lambda:study(True,True),((.35,-1.6,1.45),(-.25,2.6,1.75),27,4.1,4)),
  'study_open':(lambda:study(False,False,.75),((.45,1.05,2.02),(-.06,2.6,1.99),42,1.6,5.6)),
  'study_window':(study,((1.3,-.9,1.55),(-2.0,2.0,1.45),27,3.4,4)),

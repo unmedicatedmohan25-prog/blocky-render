@@ -340,8 +340,8 @@ def suitman(name,pose_fn,cloth_colour=(.030,.030,.035),hat=None,hair_style='side
             if v.co.y<edge and tz-.07<v.co.z<tz+e: v.co.z=tz+e
         ob.data.update()
     rest_(o,.0045); rest_(p.body); o.data.update(); p.jp=[v.co.copy() for v in o.data.vertices]; p.jn=[v.normal.copy() for v in o.data.vertices]
-    for S_ in 'LR': k=(p.dom=='farm.'+S_)&(np.linalg.norm(p.rest-np.array(p.J['hand.'+S_][0]),axis=1)>.075); p.dom[k]='uarm.'+S_
-    for S_ in 'LR': p.dom[np.linalg.norm(p.rest-np.array(p.J['hand.'+S_][0]),axis=1)<.07]='hand.'+S_
+    for S_ in 'LR':      # skin under the sleeve goes; anything past the cuff stays (some hand skin is weighted to the forearm bone)
+        w_=np.array(p.J['hand.'+S_][0]); a_=w_-np.array(p.J['farm.'+S_][0]); a_/=np.linalg.norm(a_); k=(p.dom=='farm.'+S_); t_=(p.rest-w_)@a_; p.dom[k&(t_<-.055)]='uarm.'+S_; p.dom[k&(t_>=-.055)]='hand.'+S_
     p.dom[(p.dom=='chest')&(p.rest[:,2]<1.34)]='spine'
     p.finish(faceskin(name+'_skin',skin_colour,age,stubble,hair_colour),None,('spine','hips','thigh.L','thigh.R','shin.L','shin.R','foot.L','foot.R','toe.L','toe.R','uarm.L','uarm.R')); u=p.body.modifiers.new('u','SUBSURF'); u.levels=0; u.render_levels=1
     em=eyem(name+'_eye',((.11,.065,.035),(.07,.09,.10),(.06,.045,.03),(.09,.09,.06))[seed%4])

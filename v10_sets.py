@@ -590,3 +590,28 @@ def scrawl3(l,w,h,seed,m=None):
     with G(l,(HALF,0,0)): scrawl((0,0,0),w,h,m or inkm(),seed,.0004)
 def blinds(x,y,ztop,w,n,m=None,tilt=.55,s=.05):
     m=m or metalm('slat',(.30,.29,.25),.25,.4,0,0,4); r=random.Random(3); boxes([((x,y,ztop-.03-k*s),(w,.045,.0016),(tilt+r.uniform(-.05,.05),r.uniform(-.004,.004),0)) for k in range(n)]+[((x,y,ztop),(w+.02,.05,.035)),((x,y,ztop-.03-n*s),(w,.03,.014))],m,0,'blinds'); [rod((x+q*w*.38,y,ztop),(x+q*w*.38,y,ztop-.03-n*s),.0012,mt('cordb',(.30,.28,.22),.9)) for q in(-1,1)]
+# ============ cameras: name -> (set, (camera, target, lens, focus, fstop, bounces, exposure)) ============
+VIEWS={
+ 'dock':(dock,((.55,-5.4,.62),(-.1,3.6,5.6),23,4.9,5.6,5,.5)),
+ 'dock_case':(dock,((.42,-2.3,.40),(-.42,.4,.95),30,1.75,3.2,5,.5)),
+ 'dock_row':(lambda:dock('row'),((.6,-4.1,1.15),(-4.2,1.4,1.75),27,4.4,4,5,.5)),
+ 'stamp':(stampdesk,((.0,-.03,1.36),(0,0,.76),42,.59,5.6,6)),
+ 'stamp_low':(stampdesk,((.20,-.46,.93),(.02,-.05,.785),48,.45,4,6)),
+ 'window':(parlour,((-.25,-2.65,1.50),(.0,.2,1.50),34,2.5,5.6,7,.4)),
+ 'window_sill':(parlour,((-.42,.62,1.22),(-.14,.0,1.02),36,.55,3.2,7,.4)),
+ 'window_late':(lambda:parlour(True),((.10,-1.45,1.62),(.14,1.2,1.02),32,2.0,5.6,7,.4)),
+ 'deck':(deck,((.45,-2.7,1.75),(-.05,6,-.6),25,2.8,5.6,6)),
+ 'deck_flag':(deck,((.42,-.62,1.28),(.06,.3,1.13),38,.75,3.5,6)),
+ 'home':(homedoor,((.75,-5.0,1.35),(.02,0,1.95),28,4.6,5.6,6,.4)),
+ 'home_bell':(homedoor,((.70,-1.05,1.92),(1.0,0,1.95),38,.95,3.2,6,.4)),
+ 'home_hooks':(lambda:homedoor(1.35),((-.55,.95,1.75),(1.2,2.85,1.72),32,2.1,4,7,.4)),
+ 'bench':(bench,((.55,-2.75,1.45),(-.22,1.9,1.45),25,4.2,5.6,6,.4)),
+ 'bench_cap':(lambda:bench(),((.80,.72,.78),(.30,1.75,.55),40,1.12,3.2,6,.4)),
+ 'field':(outback,((.55,-1.75,1.45),(.62,5,1.05),25,2.2,8,5)),
+ 'field_poster':(outback,((-.45,-2.15,1.42),(-.62,0,1.36),42,2.1,5.6,5)),
+ 'field_spades':(outback,((1.0,2.15,.62),(2.0,5.4,.55),28,2.4,4,5)),
+ 'telegram':(telegram,((.06,-.66,1.32),(-.02,-.08,.76),36,.75,4,6,.2)),
+ 'telegram_drawer':(telegram,((.16,-1.12,1.24),(-.02,-.40,.72),40,.90,3.5,6,.2)),
+}
+if __name__=='__main__':
+    n=os.environ.get('SC','dock'); f,a=VIEWS[n]; f(); print('TRIS',sum(len(o.data.polygons) for o in bpy.data.objects if o.type=='MESH')); snap('v10_'+n,*a)
