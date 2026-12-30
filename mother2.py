@@ -80,7 +80,10 @@ def hangerbar(m): return tube([(x,0,shz(x)-.0062+(.0022 if abs(x)>.09 else 0)) f
 def hookwire(m,top=.112,r=.0145):
     "steel hook: straight neck that the hand closes round, then the curl"
     P=[(0,0,-.004),(0,0,.03),(0,0,.06),(0,0,top-.012)]+[(r-r*math.cos(a),0,top+r*math.sin(a)) for a in[i/9*3.9 for i in range(1,10)]]; return tube(P,[.0014]*len(P),m,n=10,sub=5,name='hook')
+NK=.034
+def neckz(x,front): return -(.033 if front else .013)*math.sqrt(max(0,1-(x/NK)**2))
 def dressmesh(m):
+    nk=NK
     WT=-.150; HEM=-.405; NU=132
     def hw(z):
         if z>-.075: return .098
@@ -88,16 +91,15 @@ def dressmesh(m):
         t=(WT-z)/(WT-HEM); return .108+.062*t**.85
     zs=[-.075*(i/14) for i in range(15)]+[-.075+(WT+.075)*(i/14) for i in range(1,15)]+[WT+(HEM-WT)*(i/48) for i in range(1,49)]; bm=bmesh.new(); rl=bm.verts.layers.float_vector.new('rest'); F=[];B=[]; rg=np.random.default_rng(5); ph=np.cumsum(rg.uniform(.7,1.3,400)); 
     def fold(x,z,s):
-        if z>WT+.012: return .0012*math.sin(x*420+s)*max(0,1-(z-WT)/.05)
+        if z>WT+.012: return .0007*math.sin(x*420+s)*max(0,1-(z-WT)/.05)
         t=min(1,(WT+.012-z)/.05); k=x/hw(z)*13; i=int(k+200); f=math.sin((ph[i]+(ph[i+1]-ph[i])*(k+200-i))*3.0+s*1.7); return f*(.0040*t+.0075*max(0,(WT-z)/(WT-HEM)))
     for z in zs:
         rf=[];rb=[]
         for i in range(NU+1):
             u=-1+2*i/NU; x=u*hw(z); d=(.030+.018*max(0,(WT-z)/(WT-HEM)))*max(0,1-u*u)**.5; zz=z+shz(x)*max(0,1+z/.075)*1.0+(.0035 if z>-.075 else 0)
             for s,r in((-1,rf),(1,rb)):
-                y=s*d*(min(1,.30+(-z)/.05))+fold(x,z,s)*(1-u**8); v=bm.verts.new((x,y if abs(u)<1 else 0,zz)); r.append(v); v[rl]=(x+(0 if s<0 else .7),y,z)
+                zz=z+shz(x)*max(0,1+z/.075)+(.0035 if z>-.075 else 0)+(neckz(x,s<0)*(1+z/.055) if z>-.055 else 0); y=s*d*(min(1,.04+(-z)/.045))+fold(x,z,s)*(1-u**8); v=bm.verts.new((x,y if abs(u)<1 else 0,zz)); r.append(v); v[rl]=(x+(0 if s<0 else .7),y,z)
         F.append(rf);B.append(rb)
-    nk=.034
     # sleeves: small puffs growing from the arm hole
     SL=[]
     for sd in(-1,1):
@@ -114,9 +116,6 @@ def dressmesh(m):
     for R in(F,B):
         for j in range(len(zs)-1):
             for i in range(NU):
-                xm=(R[j][i].co.x+R[j][i+1].co.x)/2; zm=zs[j]
-                lim=nk*(math.sqrt(max(0,1-(zm/(-.034 if R is F else -.014))**2)) if zm>(-.034 if R is F else -.014) else 0)
-                if abs(xm)<lim: continue
                 bm.faces.new((R[j][i],R[j][i+1],R[j+1][i+1],R[j+1][i]))
     for rows in SL:
         for c in range(len(rows)-1):
@@ -137,10 +136,11 @@ def bakedress():
     collide(h,.0015); h.collision.cloth_friction=40; vg=d.vertex_groups.new(name='pin')
     for v in d.data.vertices:
         c=v.co
-        if c.z>shz(c.x)-.004 and .030<abs(c.x)<.092 and abs(c.y)<.004: vg.add([v.index],.9,'REPLACE')
+        if c.z>shz(c.x)-.004 and .032<abs(c.x)<.094 and abs(c.y)<.004: vg.add([v.index],1,'REPLACE')
+        if abs(c.z+.150)<.0035: vg.add([v.index],.30,'REPLACE')
     c=d.modifiers.new('cl','CLOTH'); q=c.settings; q.quality=8; q.mass=.12; q.tension_stiffness=q.compression_stiffness=18; q.shear_stiffness=6; q.bending_stiffness=.10; q.tension_damping=q.compression_damping=6; q.air_damping=2; q.vertex_group_mass='pin'; q.pin_stiffness=1; k=c.collision_settings; k.distance_min=.0015; k.use_self_collision=True; k.self_distance_min=.0014; k.collision_quality=2; c.point_cache.frame_start=1; c.point_cache.frame_end=40; S.frame_start=1; S.frame_end=40; S.gravity=(0,0,-9.81)
     # a breath of air so front and back are not mirror images
-    bpy.ops.object.effector_add(type='WIND',location=(.3,-1,-.2)); f=bpy.context.object; f.rotation_euler=Vector((-.25,1,.05)).to_track_quat('Z','Y').to_euler(); f.field.strength=9; f.field.noise=5
+    bpy.ops.object.effector_add(type='WIND',location=(.3,-1,-.2)); f=bpy.context.object; f.rotation_euler=Vector((-.25,1,.05)).to_track_quat('Z','Y').to_euler(); f.field.strength=1.2; f.field.noise=1
     for i in range(1,41): S.frame_set(i)
     q=freeze(d,'md_dress'); bpy.data.objects.remove(d); q.data.materials.clear(); say('dress sim'); bpy.data.libraries.write(LIBO+'/mother_dress.blend',{q},compress=True); say('saved')
 if N=='bakedress': bakedress(); c=(0,0,-.17); clay('a',c,(0,-1,0),.56,900,900); clay('b',c,(.7,-1,.2),.56,900,900); clay('c',c,(1,.1,0),.56,900,900)
@@ -310,3 +310,97 @@ class Solved(Woman):
                 if pv: [bm.faces.new((pv[j],pv[(j+1)%28],r[(j+1)%28],r[j])) for j in range(28)]
                 pv=r
             bm.faces.new(pv); M_(bm,m,'heel'+S_)
+
+# ---------- the ward corridor ----------
+def nodeN(M,P,s,d=8,dist=0): n=N_(M,'ShaderNodeTexNoise',Scale=s,Detail=d,Distortion=dist); M.node_tree.links.new(P,n.inputs['Vector']); return n.outputs['Fac']
+def math_(M,op,a,b=None,c=None):
+    n=N_(M,'ShaderNodeMath',operation=op)
+    for i,v in enumerate((a,b,c)):
+        if v is None: continue
+        if isinstance(v,(int,float)): n.inputs[i].default_value=v
+        else: M.node_tree.links.new(v,n.inputs[i])
+    return n.outputs[0]
+def peel(name,c,under=(.33,.30,.25),amount=.5,gloss=.5,sc=1,drip=1):
+    "old oil paint that has blistered off the plaster: real step at the edge, water streaks, grime"
+    M,L,b=base(name,c,gloss); P=N_(M,'ShaderNodeNewGeometry').outputs['Position']; n=nodeN(M,P,1.7*sc,9,.4); n2=nodeN(M,P,9*sc,8); f=math_(M,'MULTIPLY_ADD',n2,.32,math_(M,'MULTIPLY',n,.84)); k=ramp(M,amount+.115,amount+.125,(0,0,0),(1,1,1)); L.new(f,k.inputs[0]); m=k.outputs[0]
+    mp=N_(M,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(9,9,.55); L.new(P,mp.inputs['Vector']); st=ramp(M,.45,.80,(1,1,1),(.45,.40,.34)); L.new(nodeN(M,mp.outputs[0],1,6),st.inputs[0]); g=ramp(M,.30,.75,tuple(x*.72 for x in c),tuple(min(1,x*1.12) for x in c)); L.new(nodeN(M,P,4),g.inputs[0]); pl=ramp(M,.3,.7,tuple(x*.55 for x in under),under); L.new(nodeN(M,P,26),pl.inputs[0]); rim=ramp(M,amount+.088,amount+.116,(1,1,1),(.45,.40,.34)); L.new(f,rim.inputs[0])
+    col=mix(M,1.,g.outputs[0],st.outputs[0],'MULTIPLY'); col=mix(M,1.,col,rim.outputs[0],'MULTIPLY'); col=mix(M,m,col,pl.outputs[0]); s_=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s_.inputs[0]); d=ramp(M,.0,.42,(.30,.27,.23),(1,1,1)); L.new(s_.outputs[2],d.inputs[0]); col=mix(M,1.,col,d.outputs[0],'MULTIPLY'); L.new(col,b.inputs['Base Color']); r=ramp(M,0,1,(gloss,)*3,(.93,)*3); L.new(m,r.inputs[0]); L.new(r.outputs[0],b.inputs['Roughness'])
+    h=math_(M,'MULTIPLY_ADD',m,-1.,math_(M,'MULTIPLY',nodeN(M,P,38),.22)); u=N_(M,'ShaderNodeBump',Strength=.9,Distance=.0035); L.new(h,u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
+def wetfloor():
+    "worn two-tone lino tiles, scuffed dull, with a mopped wet film that mirrors the window"
+    M,L,b=base('wetfloor',(.1,.1,.1),.4); P=N_(M,'ShaderNodeNewGeometry').outputs['Position']; ck=N_(M,'ShaderNodeTexChecker',Scale=1/.305); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Location'].default_value=(.07,.11,.5); L.new(P,mp.inputs['Vector']); L.new(mp.outputs[0],ck.inputs['Vector']); ck.inputs['Color1'].default_value=(.205,.198,.180,1); ck.inputs['Color2'].default_value=(.060,.064,.064,1)
+    g=ramp(M,.3,.72,(.42,.40,.37),(1.0,1.0,1.0)); L.new(nodeN(M,P,3.2,9,.6),g.inputs[0]); col=mix(M,1.,ck.outputs[0],g.outputs[0],'MULTIPLY'); sm=N_(M,'ShaderNodeMapping'); sm.inputs['Scale'].default_value=(2,38,1); sm.inputs['Rotation'].default_value=(0,0,.5); L.new(P,sm.inputs['Vector']); sc=ramp(M,.70,.76,(0,0,0),(.55,)*3); L.new(nodeN(M,sm.outputs[0],1.2,4),sc.inputs[0]); col=mix(M,sc.outputs[0],col,(.018,.018,.018))
+    br=N_(M,'ShaderNodeTexBrick'); br.offset=0; [setattr(br.inputs[k],'default_value',v) for k,v in(('Scale',1/.305),('Mortar Size',.010),('Brick Width',1.),('Row Height',1.),('Mortar Smooth',.2))]; L.new(mp.outputs[0],br.inputs['Vector']); col=mix(M,br.outputs['Fac'],col,(.012,.012,.012)); L.new(col,b.inputs['Base Color'])
+    w=ramp(M,.44,.56,(.40,)*3,(.045,)*3); L.new(nodeN(M,P,1.35,6,.3),w.inputs[0]); L.new(w.outputs[0],b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.6; u=N_(M,'ShaderNodeBump',Strength=.5,Distance=.0016,Invert=False); L.new(math_(M,'MULTIPLY_ADD',br.outputs['Fac'],-1.,math_(M,'MULTIPLY',nodeN(M,P,7,3),.7)),u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
+def redglass():
+    "frosted wired glass, lit from the other side, hotter low down where the lamp stands"
+    M,L,b=base('redglass',(.10,.004,.005),.16); o=N_(M,'ShaderNodeTexCoord').outputs['Generated']; P=N_(M,'ShaderNodeNewGeometry').outputs['Position']; d=N_(M,'ShaderNodeVectorMath',operation='DISTANCE'); L.new(o,d.inputs[0]); d.inputs[1].default_value=(.58,.5,.36); k=ramp(M,.05,.78,(1.,.030,.018),(.10,.0010,.0012)); L.new(d.outputs['Value'],k.inputs[0]); n=nodeN(M,P,70,3); q=ramp(M,.3,.7,(.62,)*3,(1.1,)*3); L.new(n,q.inputs[0]); col=mix(M,1.,k.outputs[0],q.outputs[0],'MULTIPLY')
+    dr=ramp(M,.52,.74,(1,1,1),(.38,)*3); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(14,1,1.6); L.new(P,mp.inputs['Vector']); L.new(nodeN(M,mp.outputs[0],1.5,7),dr.inputs[0]); col=mix(M,1.,col,dr.outputs[0],'MULTIPLY'); wv=[]
+    for r in(.785,-.785):
+        m=N_(M,'ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,r,0); L.new(P,m.inputs['Vector']); w=N_(M,'ShaderNodeTexWave',Scale=13,Distortion=0); w.bands_direction='X'; L.new(m.outputs[0],w.inputs['Vector']); wk=ramp(M,.955,.985,(1,1,1),(.12,)*3); L.new(w.outputs['Fac'],wk.inputs[0]); col=mix(M,1.,col,wk.outputs[0],'MULTIPLY')
+    L.new(col,b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1.9; u=N_(M,'ShaderNodeBump',Strength=.25,Distance=.002); L.new(n,u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
+def ward(X=-.42,Y=-1.30):
+    "corridor along x, the ward door at (X,Y)"
+    rg=random.Random(7); up=peel('pt_up',(.36,.34,.285),amount=.52,gloss=.62); lo=peel('pt_lo',(.115,.150,.135),(.30,.275,.23),.545,.30); tr=peel('pt_tr',(.055,.070,.064),(.22,.15,.09),.60,.35,3); dm=peel('pt_dr',(.185,.215,.195),(.20,.125,.070),.575,.34,2.2); fr_=peel('pt_fr',(.13,.155,.14),(.20,.125,.07),.56,.36,3); st=mat('st',(.33,.32,.30),.33,.85,noise=14); dk=mat('dk',(.010,.010,.011),.7)
+    for a,b in((-9,X-.60),(X+.60,6)): w=b-a; c=(a+b)/2; box((c,Y-.10,.60),(w,.20,1.20),lo,0); box((c,Y-.105,2.4),(w,.20,2.4),up,0); box((c,Y+.006,1.21),(w,.030,.055),tr,.006); box((c,Y+.006,.075),(w,.026,.15),tr,.006)
+    box((X,Y-.105,2.95),(1.22,.20,1.3),up,0); box((0,0,-.05),(30,16,.1),wetfloor(),0)
+    for sx in(-1,1): box((X+sx*.555,Y-.02,1.10),(.10,.16,2.24),fr_,.008)
+    box((X,Y-.02,2.26),(1.21,.16,.11),fr_,.008); D=Y-.045
+    # panelled door built from rails and stiles round the glass and a sunk lower panel
+    for sx in(-1,1): box((X+sx*.435,D,1.10),(.13,.045,2.19),dm,.004)
+    for z,h in((.17,.32),(.98,.17),(2.125,.15)): box((X,D,z),(.76,.045,h),dm,.004)
+    box((X,D-.008,.61),(.76,.02,.60),dm,.003); box((X,D-.004,1.56),(.76,.012,.99),redglass(),0)
+    for a,b in(((-.37,.905),(.37,.905)),((-.37,.33),(.37,.33))): rod((X+a[0],D+.022,a[1]),(X+b[0],D+.022,b[1]),.007,fr_)
+    for sx in(-1,1): rod((X+sx*.37,D+.020,1.07),(X+sx*.37,D+.020,2.05),.008,fr_); rod((X+sx*.375,D+.022,.33),(X+sx*.375,D+.022,.905),.007,fr_)
+    for z in(1.07,2.05): rod((X-.37,D+.020,z),(X+.37,D+.020,z),.008,fr_)
+    box((X,D+.0245,.135),(.94,.0025,.20),st,.001); box((X-.435,D+.025,1.13),(.075,.003,.30),st,.001); rod((X-.435,D+.028,.99),(X-.435,D+.062,.99),.011,st); rod((X-.435,D+.060,.99),(X-.335,D+.060,.985),.0095,st); [ball((X+a,D+.0265,z),.0045,st) for a in(-.45,-.15,.15,.45) for z in(.05,.22)]
+    box((X,D+.0,.004),(.98,.03,.006),mat('gapl',(1,.02,.015),.5,e=3.),0)
+    pl=mat('plate2',(.50,.47,.38),.45,noise=9); box((X,Y+.064,2.262),(.36,.006,.082),pl,.002); text('WARD 3',(X,Y+.069,2.262),.060,ink,(1.5708,0,math.pi),'arialbd.ttf'); [ball((X+a,Y+.068,2.262),.004,st) for a in(-.165,.165)]
+    # corridor furniture: pipes, notice, wall lamp off, bench and a trolley further down
+    for dx,r in((.98,.030),(1.07,.017)): rod((X+dx,Y+.055,0),(X+dx,Y+.055,4),r,fr_); [box((X+dx,Y+.03,z),(r*2.6,.06,.03),st,.003) for z in(.45,1.75)]
+    box((X-1.05,Y+.012,1.62),(.30,.012,.40),pl,.002); [box((X-1.05+rg.uniform(-.01,.01),Y+.0195,1.74-i*.036),(.22-.10*(i==0)-rg.uniform(0,.05),.0012,.007 if i else .016),ink,0) for i in range(8)]
+    bw=peel('bw',(.10,.062,.036),(.16,.12,.08),.60,.38,4); bx=X-1.9
+    for i in range(3): box((bx,Y+.16+i*.10,.44),(1.25,.085,.028),bw,.005)
+    for sx in(-.55,.55): box((bx+sx,Y+.26,.21),(.05,.30,.42),bw,.005)
+    for i in range(26):
+        x=rg.uniform(-2.4,1.0); y=rg.uniform(Y+.03,Y+.16)if i<18 else rg.uniform(-1,.8); s=rg.uniform(.006,.020); bm=bmesh.new(); vs=[bm.verts.new((s*math.cos(a)*rg.uniform(.5,1),s*math.sin(a)*rg.uniform(.5,1),.0015+.35*s*math.cos(a)**2*rg.random())) for a in[k*1.047 for k in range(6)]]; bm.faces.new(vs); o=M_(bm,lo if i%2 else up,'flake',.0008,False); o.location=(x,y,.001); o.rotation_euler=(0,0,rg.uniform(0,6))
+def hangdress(p,yaw=0.):
+    "the solved dress, trimmed, hung from the closed left hand"
+    c,ax,P=p.fist(); print('::fist',[round(x,3) for x in c],[round(x,2) for x in ax]); root=bpy.data.objects.new('dress_root',None); S.collection.objects.link(root)
+    M,L,b=base('cotton',(.72,.70,.645),.86,Sheen_Weight=.15,Subsurface_Weight=.12,Subsurface_Scale=.004); R_=rco(M); g=ramp(M,.32,.62,(.60,.55,.46),(.76,.745,.69)); L.new(nodeN(M,R_,13,7),g.inputs[0]); L.new(g.outputs[0],b.inputs['Base Color']); us=None
+    for d_ in('X','Z'): w=N_(M,'ShaderNodeTexWave',Scale=430,Distortion=.8); w.bands_direction=d_; w.inputs['Detail Scale'].default_value=3; L.new(R_,w.inputs['Vector']); u=N_(M,'ShaderNodeBump',Strength=.30,Distance=.00035); L.new(w.outputs['Fac'],u.inputs['Height']); (L.new(us,u.inputs['Normal']) if us else None); us=u.outputs[0]
+    u=N_(M,'ShaderNodeBump',Strength=.35,Distance=.0016); L.new(nodeN(M,R_,55,5),u.inputs['Height']); L.new(us,u.inputs['Normal']); L.new(u.outputs[0],b.inputs['Normal']); tl=N_(M,'ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(.72,.66,.58,1); ms=N_(M,'ShaderNodeMixShader'); ms.inputs[0].default_value=.22; out=[n for n in M.node_tree.nodes if n.type=='OUTPUT_MATERIAL'][0]; L.new(b.outputs[0],ms.inputs[1]); L.new(tl.outputs[0],ms.inputs[2]); L.new(ms.outputs[0],out.inputs[0])
+    with bpy.data.libraries.load(HERE+'/lib/mother_dress.blend') as (a,t): t.objects=['md_dress']
+    d=t.objects[0]; S.collection.objects.link(d); d.data.materials.clear(); d.data.materials.append(M); d.data.shade_smooth(); wd=leather('hwood',(.17,.090,.042),(.30,.19,.11),.36,2); it=[d,hangerbar(wd),hookwire(mat('hsteel',(.55,.54,.52),.28,1,noise=60),top=.098)]
+    st=object.__new__(Person); st.root=root; gg=dict(o=d,m=M,thick=.0007); rib=fabric('ribbon',(.60,.56,.47),'cotton',0,.6,.42); th=mat('cthread',(.52,.49,.42),.7)
+    for off in(0,.7):
+        s_=-1 if off==0 else 1; fr=off==0
+        X=[-.106+.212*i/90 for i in range(91)]; it.append(st.wrap(gg,[[(x+off,s_*.03*math.sqrt(1-(x/.108)**2),z) for x in X] for z in(-.142,-.146,-.150,-.154,-.158)],off=.0016,m=rib,name='sash',thick=.0008,edge=.0002))
+        def cp(x,k):
+            a=x/NK; t=math.asin(max(-1,min(1,a))); dp=.033 if fr else .013; q=1+k*.024/.030; return ((NK*q)*math.sin(t)+off,s_*.02,-(dp+k*.024)*math.cos(t)-.0005)
+        for sg in(-1,1): it.append(st.wrap(gg,[[cp(sg*NK*math.sin(math.radians(3+3*(k/6)**2*1.5+(86-3-3*(k/6)**2)*j/26)),k/6*(1-.35*max(0,1-j/4)**2)) for j in range(27)] for k in range(7)],off=.0018,m=M,name='col',thick=.0010,edge=.0003))
+        for z in(-.352,-.366): it.append(st.wrap(gg,[[(x+off,s_*.04,z+dz) for x in[-.158+.316*i/150 for i in range(151)]] for dz in(0,.0022)],off=.0008,m=M,name='tuck',thick=.0008,edge=.0002))
+        it.append(st.wrap(gg,[[(x+off,s_*.04,-.390-.013*k/5-(.0035*abs(math.sin(i/300*math.pi*36)) if k==5 else 0)) for i,x in enumerate([-.166+.332*i/300 for i in range(301)])] for k in range(6)],off=.0014,m=M,name='lace',thick=.0006,edge=.0002))
+    for z in(-.052,-.078,-.104,-.130): c_,n_=st.at(gg,(0,-.03,z)); o=ball(c_+n_*.0022,.0042,mat('pearl',(.62,.60,.55),.15)); o.scale=(1,.5,1); it.append(o)
+    # piping round every open edge so no raw mesh border shows
+    bm=bmesh.new(); bm.from_mesh(d.data); left={e for e in bm.edges if e.is_boundary}
+    while left:
+        e=left.pop(); a,b_=e.verts; ch=[a.co.copy(),b_.co.copy()]; cur=b_
+        while True:
+            nx=[q for q in cur.link_edges if q in left]
+            if not nx: break
+            left.discard(nx[0]); cur=nx[0].other_vert(cur); ch.append(cur.co.copy())
+        if 12<len(ch)<200: it.append(tube(ch[::2]+([ch[-1]] if len(ch)%2==0 else []),[.0010]*len(ch[::2]+([ch[-1]] if len(ch)%2==0 else [])),M,n=6,sub=2,name='pipe'))
+    bm.free()
+    for o in it: o.parent=root
+    u=d.modifiers.new('u','SUBSURF'); u.levels=0; u.render_levels=1; root.location=c-Vector((0,0,.052)); root.rotation_euler=(0,0,yaw); return root
+if N in('door','side','hand') or N.startswith('q'):
+    N=N.lstrip('q'); world((.45,.55,.75),.020); p=Solved(); say('woman'); ward(); hangdress(p,math.pi-.62); say('built'); c,_,_=p.fist()
+    area((2.05,-1.02,2.75),(.05,-.12,1.05),62,.75,(1,.90,.78)); spot((-2.5,-.75,2.6),(-.05,0,1.15),130,38,(.62,.78,1),.8,.12); area((1.6,3.2,2.6),(0,0,1.0),16,2.2,(.70,.80,1)); spot((-3.4,.6,3.0),(-3.0,-1.3,.6),70,75,(1,.86,.66),1,.2)
+    point((-.42,-1.14,1.45),2.2,(1,.03,.02),.28); point((-.42,-1.17,.05),.8,(1,.03,.02),.05)
+    for o in S.objects:
+        if o.type=='LIGHT': o.visible_camera=False; o.visible_glossy=o.data.color[1]>.1
+    if N=='door': shoot('06_dress3',(1.62,2.62,1.22),(.03,-.30,.93),44,3.0,3.2,6)
+    if N=='side': shoot('15_dress3',(1.75,.42,1.38),(.02,-.36,1.13),50,1.85,2.8,6)
+    if N=='hand': shoot('15b_hand',c+Vector((.36,.30,.10)),c+Vector((0,0,-.045)),60,.47,5.6,6)
+    say('shot')
