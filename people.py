@@ -88,7 +88,7 @@ class Person:
         if hem is not None:
             es=[e for e in bm.edges if e.is_boundary]; lo=min(v.co.z for e in es for v in e.verts); top=waist or lo+.03; es=[e for e in es if all(abs(v.co.x)<.30 and v.co.z<top for v in e.verts)]
             ring=sorted({v for e in es for v in e.verts},key=lambda v:math.atan2(v.co.y-.0,v.co.x)); C=sum((v.co for v in ring),Vector())/len(ring); ring.sort(key=lambda v:math.atan2(v.co.x-C.x,-(v.co.y-C.y)))    # starts at the back, front is angle 0
-            z0=C.z; prev=ring; n=len(ring); ang=[math.atan2(v.co.x-C.x,-(v.co.y-C.y)) for v in ring]; P0=[v.co.copy() for v in ring]
+            old=set(bm.faces); z0=C.z; prev=ring; n=len(ring); ang=[math.atan2(v.co.x-C.x,-(v.co.y-C.y)) for v in ring]; P0=[v.co.copy() for v in ring]
             for j in range(1,rows+1):
                 t=j/rows; cur=[]
                 for i,p in enumerate(P0):
@@ -100,7 +100,9 @@ class Person:
                     try: bm.faces.new((prev[i],prev[k],cur[k],cur[i]))
                     except ValueError: pass
                 prev=cur
-        bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(o.data); bm.free(); o.data.shade_smooth()
+            nf=[f for f in bm.faces if f not in old]; bm.normal_update()
+            if sum(f.normal.dot(Vector((f.calc_center_median().x-C.x,f.calc_center_median().y-C.y,0))) for f in nf)<0: bmesh.ops.reverse_faces(bm,faces=nf)
+        bm.normal_update(); bm.to_mesh(o.data); bm.free(); o.data.shade_smooth()
         o['pinfn']=0; g=dict(o=o,m=m,mass=mass,bend=bend,shrink=shrink,thick=thick,tight=tight,q=quality); s.cl.append(g); return g
     def simulate(s,move=22,settle=20,pins=None,wind=None,colliders=(),gravity=1):
         "body travels from the rest pose into the pose; cloth follows by physics. pins(garment,co)->weight"
@@ -125,6 +127,9 @@ class Person:
             e=o.evaluated_get(dg); me=bpy.data.meshes.new_from_object(e,preserve_all_data_layers=True,depsgraph=dg); n=o.name; o.name=n+'_src'; q=bpy.data.objects.new(n,me); S.collection.objects.link(q); q.matrix_world=o.matrix_world; q.parent=s.root; return q
         s.M={b.name:b.matrix.copy()@b.bone.matrix_local.inverted() for b in s.pb}       # rest -> posed, for props and hair
         nb=fr(s.body); eyes=[fr(s.o[k]) for k in('eyeL','eyeR')]
+        # the skull may follow head and neck together: measure its true movement so eyes, hair and hats sit exactly
+        tp=s.rest[:,2].max(); ix=[i for i,d in enumerate(s.dom) if d=='head' and s.rest[i,2]>tp-.13]; A=s.rest[ix]; B=np.array([nb.data.vertices[i].co for i in ix]); ca,cb_=A.mean(0),B.mean(0); U_,_,Vt=np.linalg.svd((A-ca).T@(B-cb_)); D_=np.diag([1,1,np.sign(np.linalg.det(Vt.T@U_.T))]); R_=Vt.T@D_@U_.T; H4=Matrix(R_.tolist()).to_4x4(); H4.translation=Vector(cb_-R_@ca); fx_=H4@s.M['head'].inverted(); s.M['head']=H4
+        for e in eyes: e.matrix_world=fx_@e.matrix_world
         for g in s.cl: o=g['o']; g['o']=fr(o); bpy.data.objects.remove(o)
         for o in(sk,s.body,s.o['eyeL'],s.o['eyeR']): bpy.data.objects.remove(o)
         s.body=nb; s.eyes=eyes; s.o={}; bpy.data.objects.remove(s.rig)
@@ -137,6 +142,7 @@ class Person:
         if glove: me.materials.append(glove)
         H_=np.array([any(k in d for k in('hand','thumb','index','middle','ring','little')) for d in dm]); bm=bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
         if glove:
+            for S_ in('L','R'): H_|=(dm=='farm.'+S_)&(np.linalg.norm(s.rest-np.array(s.J['hand.'+S_][0]),axis=1)<.085)     # glove cuff under the sleeve
             bm.normal_update()
             for v in bm.verts:
                 if H_[v.index]: v.co+=v.normal*.0014

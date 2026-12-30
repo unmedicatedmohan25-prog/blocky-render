@@ -8,8 +8,8 @@ RY=Matrix.Rotation(-math.pi/2,4,'X')          # turns a lathe's z axis to +y
 @once
 def alum(name,c=(.50,.51,.52),ro=.24,k=1.):
     "handled aluminium: brushed, smeared, finger marks"
-    M,L,b=base(name,c,ro); p=co(M,True); n=noi(M,p,2.4*k,10,.7); f=noi(M,p,26*k,8,.72); g=noi(M,p,60*k,4,.6,(1,.03,1)); r=rnd(M); col=mix(M,mix(M,.35,r,n),tuple(x*.66 for x in c),tuple(min(1,x*1.18) for x in c)); col=mix(M,rmp(M,f,.60,.74,(0,0,0),(.6,.6,.6)),col,(.13,.115,.095)); L.new(col,b.inputs['Base Color']); b.inputs['Metallic'].default_value=.90
-    rr=mix(M,rmp(M,n,.36,.64),(ro*.62,)*3,(min(1,ro*2.0),)*3); rr=mix(M,rmp(M,f,.52,.70,(0,0,0),(.7,.7,.7)),rr,(.55,.55,.55)); L.new(rr,b.inputs['Roughness']); bmp(M,b,[(g,.10,.0006),(n,.18,.010/k),(f,.10,.0012)]); return M
+    M,L,b=base(name,c,ro); p=co(M,True); n=noi(M,p,2.4*k,10,.7); f=noi(M,p,26*k,8,.72); g=noi(M,p,60*k,4,.6,(1,.03,1)); r=rnd(M); col=mix(M,mix(M,.35,r,n),tuple(x*.66 for x in c),tuple(min(1,x*1.18) for x in c)); col=mix(M,rmp(M,f,.60,.74,(0,0,0),(.32,.32,.32)),col,(.22,.20,.17)); L.new(col,b.inputs['Base Color']); b.inputs['Metallic'].default_value=.90
+    rr=mix(M,rmp(M,n,.36,.64),(ro*.62,)*3,(min(1,ro*1.65),)*3); rr=mix(M,rmp(M,f,.54,.74,(0,0,0),(.5,.5,.5)),rr,(.46,.46,.46)); L.new(rr,b.inputs['Roughness']); bmp(M,b,[(g,.10,.0006),(n,.18,.010/k),(f,.10,.0012)]); return M
 def crate15(z0=BED,roof='on',near=True,far=True,marks=True,red=False):
     """the big crate. roof: 'on', 'pried' (planks 8..19 of 30 lifted off, light can escape), 'off' (planks stacked on the ground, +x side). dict key 'planks' = the 30 roof planks in order from the tail. near = end wall at -y, far = end wall at +y.
     returns dict of lists: near, far, roof, sides (animate or hide)"""
@@ -75,7 +75,7 @@ def lunik(z0=BED,open_=True,cradle=True,nose=False,star=False):
     if nose:
         q=L_([(cone(y)-.02,y) for y in np.linspace(.31,2.18,70)],a2,288); cut(q,1.28)
         for y in(.45,.90,1.66,2.0): L_([(cone(y)-.02,y-.014),(cone(y)-.055,y-.012),(cone(y)-.055,y+.012),(cone(y)-.02,y+.014)],dk)
-        tk=alum('ballm',(.62,.62,.60),.13); c0=V((0,1.34,z0+AX-.10)); ball(c0,.37,tk); [lathe([(.371,-.010),(.378,-.008),(.378,.008),(.371,.010)],a2,90,Matrix.Translation(c0)@e) for e in(RY,Matrix.Identity(4))]
+        tk=alum('ballm',(.74,.74,.72),.30); c0=V((0,1.34,z0+AX-.10)); ball(c0,.37,tk); [lathe([(.371,-.010),(.378,-.008),(.378,.008),(.371,.010)],a2,90,Matrix.Translation(c0)@e) for e in(RY,Matrix.Identity(4))]
         for k in range(6): a_=k/6*6.28319+.3; d=V((math.cos(a_),0,math.sin(a_))); tube([c0+V((0,-.62,0))+d*.30,c0+V((0,-.35,0))+d*.40,c0+d*.415,c0+V((0,.30,0))+d*.34],(.012,)*4,dk,10,8); rod(c0+V((0,-.62,0))+d*.30,c0+V((0,-.64,0))+d*.92,.012,dk)
         [lathe([(q-.012,y_-.010),(q+.012,y_-.010),(q+.012,y_+.010),(q-.012,y_+.010),(q-.012,y_-.010)],dk,72,Matrix.Translation(c0)@RY) for q,y_ in((.30,-.62),(.415,0.),(.345,.30))]
         for a_ in(.9,1.35,1.9,2.35): d=V((math.cos(a_),0,math.sin(a_))); lathe([(0,0),(.030,0),(.030,.018),(.012,.022),(.010,.07),(0,.07)],mat('ivory15',(.40,.36,.26),.45),28,Matrix.Translation(c0+(d+V((0,-.55,0))).normalized()*.365)@(d+V((0,-.55,0))).normalized().to_track_quat('Z','Y').to_matrix().to_4x4()); cable([c0+(d+V((0,-.55,0))).normalized()*.43,c0+d*.52+V((0,-.34,0)),c0+d*.50+V((0,-.55,0)),c0+d*.32+V((0,-.62,0))],mat('w9%d'%int(a_*10),((.16,.13,.09),(.05,.055,.05))[int(a_*10)%2],.5),.006)
@@ -84,8 +84,8 @@ def lunik(z0=BED,open_=True,cradle=True,nose=False,star=False):
     L_([(.36*math.cos(t)**.9 if t<1.57 else 0,2.19+.53*math.sin(t)) for t in np.linspace(0,1.5708,22)],al); L_([(R,.295),(R+.016,.300),(R+.016,.322),(R-.01,.335)],a2); L_([(.368,2.165),(.378,2.17),(.378,2.195),(.36,2.20)],a2); [L_([(R,y-.014),(R+.007,y-.012),(R+.007,y+.012),(R,y+.014)],a2) for y in(-1.315,-.415)]
     if star:
         bm=bmesh.new(); Q=[]; 
-        for k in range(10): a_=k/10*6.28319+1.5708; q=.17 if k%2==0 else .068; y_=-.86+q*math.cos(a_); t_=math.pi+.12-q*math.sin(a_)/R; Q.append(bm.verts.new((R*1.0015*math.cos(t_),y_,z0+AX+R*1.0015*math.sin(t_))))
-        c_=bm.verts.new((R*1.0035*math.cos(math.pi+.12),-.86,z0+AX+R*1.0035*math.sin(math.pi+.12))); [bm.faces.new((c_,Q[k],Q[(k+1)%10])) for k in range(10)]; M_(bm,leather('starred',(.50,.004,.010),(.50,.45,.42),.35,1.5),'star',.002,False)
+        for k in range(10): a_=k/10*6.28319+1.5708; q=.17 if k%2==0 else .068; y_=-.86+q*math.cos(a_); t_=2.58-q*math.sin(a_)/R; Q.append(bm.verts.new((R*1.0015*math.cos(t_),y_,z0+AX+R*1.0015*math.sin(t_))))
+        c_=bm.verts.new((R*1.0035*math.cos(2.58),-.86,z0+AX+R*1.0035*math.sin(2.58))); [bm.faces.new((c_,Q[k],Q[(k+1)%10])) for k in range(10)]; M_(bm,metalm('starred',(.50,.004,.010),.30,.40,0,0,3),'star',.002,False)
     rv=proto(ball((0,0,-77),.0062,a2,(1,1,.45))); r=random.Random(5)
     def on(y,a,h=0):
         q=R if y<.31 else cone(y); n=V((math.cos(a),0 if y<.31 else .43,math.sin(a))).normalized(); return V((q*math.cos(a),y,z0+AX+q*math.sin(a)))+n*h,n
@@ -95,8 +95,8 @@ def lunik(z0=BED,open_=True,cradle=True,nose=False,star=False):
         n=int((R if y<.31 else cone(y))*6.28/.055); [riv(y,k/n*6.28319) for k in range(n)]
     for k in range(8):
         a=k/8*6.28319+.2
-        for y in np.arange(Y0+.16,2.12,.055): riv(y,a-.014),riv(y,a+.014)
-        for a_,b_ in((Y0+.08,-1.33),(-1.30,-.43),(-.40,.29),(.34,2.16)): P=[on(a_+(b_-a_)*q,a,.0012)[0] for q in(0,.5,1)]; tube(P,(.0024,)*3,bl,6,2)
+        for y in np.arange(Y0+.16,2.12,.055): nose and abs(a-1.5708)<.34 and abs(y-1.28)<.25 or (riv(y,a-.014),riv(y,a+.014))
+        for a_,b_ in((Y0+.08,-1.33),(-1.30,-.43),(-.40,.29))+(((.34,1.06),(1.50,2.16)) if nose and abs(a-1.5708)<.34 else ((.34,2.16),)): P=[on(a_+(b_-a_)*q,a,.0012)[0] for q in(0,.5,1)]; tube(P,(.0024,)*3,bl,6,2)
     def patch(y,a,ly,la,m,h=.006,scr=1,rnd_=5):
         "curved access plate bolted on the skin"
         def f(u,v):
@@ -108,12 +108,12 @@ def lunik(z0=BED,open_=True,cradle=True,nose=False,star=False):
     sq_=proto(boxes([((0,0,0),(.016,.016,.012))],a2,.001)); gl=mat('port',(.006,.008,.010),.05); 
     for a in(.55,1.5708,2.59,3.61,4.71,5.81):
         if nose and abs(a-1.57)<.01:
-            q=[on(1.28+.215*math.cos(t),1.5708+.21/cone(1.28)*math.sin(t),.004)[0] for t in np.linspace(0,6.28319,49)]; tube(q,(.015,)*49,a2,10,2,close=False); [pinst(sq_,p_+V((0,0,.012)),(0,0,k_)) for k_,p_ in enumerate([on(1.28+.250*math.cos(t),1.5708+.245/cone(1.28)*math.sin(t),.0)[0] for t in np.linspace(0,6.1,20)])]; continue
+            q=[on(1.28+.215*math.cos(t),1.5708+.21/cone(1.28)*math.sin(t),.004)[0] for t in np.linspace(0,6.28319,49)]; tube(q,(.015,)*49,a2,10,2,close=False); [pinst(rv,on(1.28+.250*math.cos(t),1.5708+.245/cone(1.28)*math.sin(t),.001)[0],(-.41,0,0),1.25) for t in np.linspace(0,6.1,20)]; continue
         patch(1.28,a,.40,.42,dk,.016,20,2.6); patch(1.28,a,.29,.30,gl,.020,0,2.6)
     for a in(.95,2.15): P=[on(y,a,.022)[0] for y in np.linspace(Y0+.2,.24,14)]; tube(P,(.016,)*14,a2,12,3); [boxes([(on(y,a,.022)[0],(.075,.030,.012),(0,math.pi/2-a,0))],dk,.002) for y in np.linspace(Y0+.35,.1,7)]
     # engine end
     fl=L_([(R-.24,Y0+.06),(R-.24,Y0),(R+.045,Y0),(R+.045,Y0+.022),(R+.004,Y0+.03),(R+.004,Y0+.07)],a2,180,.3); D['flange']=fl
-    sq=proto(boxes([((0,0,.011),(.026,.026,.020)),((0,0,.001),(.036,.036,.003))],metalm('boltst',(.42,.41,.38),.28,.36,.75,1,18),.0022)); D['bolts']=[]
+    sq=proto(boxes([((0,0,.009),(.021,.021,.016)),((0,0,.001),(.031,.031,.003))],metalm('boltst',(.42,.41,.38),.28,.36,.75,1,18),.0022)); D['bolts']=[]
     for k in range(130):
         a=k/130*6.28319; D['bolts'].append(pinst(sq,(1.158*math.cos(a),Y0-.001,z0+AX+1.158*math.sin(a)),(math.pi/2,-a+r.uniform(-.35,.35),0)))
     L_([(R-.24,Y0+.03),(R-.245,Y0+1.25),(R-.5,Y0+1.35)],a2); L_([(R-.24,Y0+1.3),(0,Y0+1.32)],bl)
@@ -151,7 +151,7 @@ def shoe(m,l,rz,side=1,worn=0):
     for z in(0,.021):
         R1=[];n=30
         for sg in(1,-1):
-            for k in range(n): v=k/(n-1) if sg>0 else 1-k/(n-1); i=max(q for q in range(len(pr)-1) if pr[q][0]<=v+1e-9); a,b=pr[i],pr[i+1]; t=(v-a[0])/(b[0]-a[0]); R1.append(bm.verts.new((sg*((a[1]+(b[1]-a[1])*t)*1.07+.002)+side*.008*math.sin(v*3.1),-.004+v*.303,z+(.010*max(0,.12-v)*6 if z==0 else .008*max(0,.12-v)*6))))
+            for k in range(n): v=k/(n-1) if sg>0 else 1-k/(n-1); i=max(q for q in range(len(pr)-1) if pr[q][0]<=v+1e-9); a,b=pr[i],pr[i+1]; t=(v-a[0])/(b[0]-a[0]); R1.append(bm.verts.new((sg*((a[1]+(b[1]-a[1])*t)*1.01+.001)+side*.008*math.sin(v*3.1),-.004+v*.303,z+(.010*max(0,.12-v)*6 if z==0 else .008*max(0,.12-v)*6))))
         A.append(R1)
     N=len(A[0]); [bm.faces.new((A[0][k],A[0][(k+1)%N],A[1][(k+1)%N],A[1][k])) for k in range(N)]; bm.faces.new(A[0]); bm.faces.new(A[1]); bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-5); O.append(M_(bm,so,'sole',0,False)); O.append(box((side*.004,.262,.006),(.066,.075,.016),so,.004))
     E=[V((side*.006+.0245*math.cos(t),.222+.058*math.sin(t),.1085+.004*math.cos(2*t)-.010*max(0,-math.sin(t)))) for t in np.linspace(0,6.28319,41)]; O.append(tube(E,(.0036,)*41,m,8,2,close=False)); bm=bmesh.new(); bm.faces.new([bm.verts.new(q-V((0,0,.0005))) for q in E[:-1]]); O.append(M_(bm,mat('hole15',(.006,.005,.004),.9),'in',0,False)); la=mat('lace15',(.05,.04,.03),.9)
@@ -219,11 +219,11 @@ def ground15(x,y):
     p=V((x,y,0)); d=0
     for c in(-1.0,1.0,-3.9,-2.0): q=abs(x-c-.18*math.sin(y*.33+c)); d-=.075*math.exp(-(q/.15)**2)*(.6+.7*nz.noise(V((c,y*.9,3)))); d+=.035*math.exp(-((q-.27)/.10)**2)
     return .060*nz.noise(p*.42)+.030*nz.noise(p*1.7)+.014*nz.noise(p*6)+.006*nz.noise(p*17)+d
-def yard(roof='pried',near=True,mood='night',mist=.016,craft=False):
+def yard(roof='pried',near=True,mood='night',mist=.020,craft=False):
     """fenced salvage yard 19 x 27 m, truck and crate in the middle, ground z about 0 with real puddles.
     Standing: x -4.6..-1.9 along the crate's left side, y -7..4 ; behind the tail x -1.5..1.5, y -7..-4.3 ; right side x 2..5 (lifted roof planks are stacked at x 2.9..3.5). On the truck beside the crate there is no room."""
-    r=random.Random(21); md=metalm('mud',(.075,.058,.042),0,.80,0,0,.7); b=md.node_tree.nodes['Principled BSDF']; g=rockm('mud2',(.070,.055,.040),1.5)
-    sheet(lambda u,v:V((-14+28*u,-16+36*v,ground15(-14+28*u,-16+36*v))),420,540,g); wa=mat('water',(.006,.006,.006),.03); wa.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value=1.33; box((0,2,-.062),(28,36,.004),wa,0); pebbles(rockm('lime2r',(.12,.11,.095),1.5),700,lambda r:(lambda x,y:(x,y,ground15(x,y)-.004))(r.uniform(-6,6),r.uniform(-11,3)),(.010,.055),4)
+    r=random.Random(21); md=metalm('mud',(.075,.058,.042),0,.80,0,0,.7); b=md.node_tree.nodes['Principled BSDF']; g=rockm('mud2',(.040,.031,.023),1.5)
+    sheet(lambda u,v:V((-14+28*u,-16+36*v,ground15(-14+28*u,-16+36*v))),420,540,g); wa=mat('water',(.006,.006,.006),.03); wa.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value=1.33; box((0,2,-.040),(28,36,.004),wa,0); pebbles(rockm('lime2r',(.12,.11,.095),1.5),700,lambda r:(lambda x,y:(x,y,ground15(x,y)-.004))(r.uniform(-6,6),r.uniform(-11,3)),(.010,.055),4)
     fw=plankm('fence',(.120,.095,.070),2,.48,1); I=[]; 
     def fence(a,b,h=3.05):
         a,b=V(a),V(b); n=int((b-a).length/.185); d=(b-a).normalized(); z=math.atan2(d.y,d.x)
@@ -254,17 +254,17 @@ def yard(roof='pried',near=True,mood='night',mist=.016,craft=False):
     bd=rockm('adobe',(.13,.105,.085),.5,False); boxes([((x,y,h/2),(w,6,h)) for x,y,w,h in((-15,21,9,5.2),(-5,24,8,6.6),(4.5,22,7,4.8),(13,24,9,7.4),(18,8,8,6),(-18,6,8,5.6))],bd,.02); [box((x,18.9 if y>18 else y,z),(.9,.02,1.0),glow('win15',(1,.62,.30),3 if mood=='night' else .3),0) for x,y,z in((-13.4,20,4.0),(5.5,20,3.9))]
     # close to the lens: old bumper and chain on the left, rope of the roof hoist
     worklampx=(-.2,-.9,BED+3.72)
-    cz=ground15(-5.75,-8.35); pinst(tp,(-5.95,-8.25,cz+.36),(1.25,.15,-.45),.92); pinst(dr[0],(-6.35,-7.35,ground15(-6.35,-7.35)),(0,0,1.)); pinst(tp,(5.55,-7.75,ground15(5.55,-7.75)+.13),(.05,.03,0),.92); pinst(tp,(5.52,-7.70,ground15(5.55,-7.75)+.40),(-.03,.05,0),.92)
+    pinst(dr[0],(-5.25,-6.75,ground15(-5.25,-6.75)),(0,0,1.)); pinst(tp,(-4.95,-7.35,ground15(-4.95,-7.35)+.40),(1.22,.10,-.35),.92); [pinst(tp,(4.42,-7.15,ground15(4.42,-7.15)+.13+.27*k),(.03*k,.02,0),.92) for k in range(2)]
     if craft: lunik()
     if mood=='flood':
         en=metalm('shade',(.030,.050,.040),.35,.3,0,1,3)
         for x,y in((-10.4,-7.5),(-10.4,2.0),(-10.4,11.0)):
-            rod((x,y,0),(x,y,7.6),.085,en,.06); tube([(x,y,7.4),(x+.2,y,7.95),(x+1.2,y,8.05)],(.035,)*3,en,12,8); lathe([(0,.16),(.07,.15),(.12,.08),(.30,0),(.29,.004),(.10,.075)],en,40,(x+1.3,y,7.93)); ball((x+1.3,y,7.93),.10,glow('lampw',(1,.95,.86),90),(1,1,.8)).visible_shadow=False; spot((x+1.3,y,7.86),(x+7.5,y*.35-1.,0),14000 if y<5 else 7000,125,(1,.95,.86),.5,.05)
+            rod((x,y,0),(x,y,7.6),.085,en,.06); tube([(x,y,7.4),(x+.2,y,7.95),(x+1.2,y,8.05)],(.035,)*3,en,12,8); lathe([(0,.16),(.07,.15),(.12,.08),(.30,0),(.29,.004),(.10,.075)],en,40,(x+1.3,y,7.93)); ball((x+1.3,y,7.93),.10,glow('lampw',(1,.95,.86),90),(1,1,.8)).visible_shadow=False; spot((x+1.3,y,7.86),(x+7.5,y*.35-1.,0),8000 if y<5 else 4500,125,(1,.95,.86),.5,.05)
         spot((8.8,12.2,8.5),(1,-1,2.6),1500,60,(.48,.64,1),1,.35)
     if mood in('night','flood'):
-        sky((.016,.020,.028),(.004,.006,.011),(.030,.034,.042),1.,.7); lit=mood=='night'; en=metalm('shade',(.030,.050,.040),.35,.3,0,1,3); rod((-8.7,11.1,7.2),(-7.2,9.6,7.35),.030,wr); lathe([(.03,.22),(.05,.16),(.24,.06),(.30,0),(.29,.004),(.22,.055),(.03,.15)],en,40,(-7.2,9.6,7.1)); ball((-7.2,9.6,7.10),.07,glow('lampy',(1,.80,.55),40)).visible_shadow=False; spot((-7.2,9.6,7.05),(-3.2,-2.5,0),5200 if lit else 900,112,(1,.80,.55),.8,.07)
+        sky((.016,.020,.028),(.004,.006,.011),(.030,.034,.042),1.,.7); lit=mood=='night'; en=metalm('shade',(.030,.050,.040),.35,.3,0,1,3); rod((-8.7,11.1,7.2),(-7.2,9.6,7.35),.030,wr); lathe([(.03,.22),(.05,.16),(.24,.06),(.30,0),(.29,.004),(.22,.055),(.03,.15)],en,40,(-7.2,9.6,7.1)); ball((-7.2,9.6,7.10),.07,glow('lampy',(1,.80,.55),40)).visible_shadow=False; spot((-7.2,9.6,7.05),(-3.2,-2.5,0),3000 if lit else 900,112,(1,.80,.55),.8,.07)
         if roof!='on':
-            for y,e in((-1.0,340),(1.2,340)): worklamp((.35,y,BED+3.70),BED+CHT+.05,e)
+            for y,e in((-1.0,1700),(1.2,1700)): worklamp((.35,y,BED+3.70),BED+CHT+.05,e)
         spot((8.8,12.2,8.5),(1,-1,2.6),2600,60,(.48,.64,1),1,.35); spot((-6.5,-11.5,4.2),(0,-2.5,3.0),420,60,(.62,.74,1),1,.5)
         fog(mist,(0,2,5.4),(27,35,11))
     else:
@@ -286,16 +286,17 @@ def seal(l,cut=False,sc=1.):
     st=[(-.0068,0),(-.0034,-.0045),(.0034,-.0045),(.0068,0),(0,.0076)]; bm=bmesh.new(); P=[]
     for k in range(10): a=k/10*6.28319+1.5708; r=.0085 if k%2==0 else .0036; P.append(bm.verts.new((r*math.cos(a),-.0044,r*math.sin(a))))
     bm.faces.new(P); O.append(M_(bm,rd,'star',.0014,False)); O+=[box((x,-.0040,-.0098),(.0009,.0012,.0024),rd,.0002) for x in np.linspace(-.006,.006,6)]
-    for s in(-1,1): O.append(tube([(s*.004,0,.012),(s*.006,.0005,.030),(s*.004*(-1),.002,.045),(s*.004,.002,.060),(-s*.004,.003,.074),(s*.014,.006,.092),(s*.034,.018,.104)],(.0011,)*7,w,10,10))
+    cy,cz,cr=(.045-.012)/sc,(.185-.078)/sc,.0145/sc   # the locking rod the wire is looped round
+    for s in(-1,1): O.append(tube([(s*.004,0,.012),(s*.0055,.0005,.022),(-s*.0035,.002,.033),(s*.0035,.004,.044),(-s*.003,.008,.055),(0,cy-s*cr*.8,cz-cr*.75),(0,cy-s*cr,cz),(0,cy-s*cr*.7,cz+cr*.72),(0,cy,cz+cr)],(.0011,)*9,w,10,10))
     O+=[tube([(s*.004,0,-.014),(s*.007,-.002,-.028),(s*.002,-.005,-.040)],(.0011,)*3,w,10,8) for s in(-1,1)]
     T=Matrix.Translation(l)@Matrix.Rotation(.12,4,'Y')@Matrix.Scale(sc,4)
     for o in O: o.matrix_world=T@o.matrix_world
     return O
 def pliers(l,rot):
-    "wire cutters, jaws towards +x, .19 long"
+    "wire cutters, jaws open towards +x (bite at +.055), .19 long; needs a hand, so no still shows them loose"
     st=metalm('plst',(.17,.17,.165),.35,.28,.92,1,14); gp=leather('grip',(.030,.026,.024),(.10,.085,.07),.55,3); O=[]
     for s in(-1,1):
-        O.append(tube([(.060,s*.004,0),(.040,s*.0115,0),(.018,s*.012,0),(0,s*.002,0),(-.020,-s*.010,0)],(.004,.0085,.0095,.0095,.0065),st,14,8)); O.append(tube([(-.018,-s*.0095,0),(-.055,-s*.020,0),(-.10,-s*.023,0),(-.132,-s*.019,0)],(.0060,.0082,.0085,.0070),gp,16,8))
+        O.append(tube([(.060,s*.010,0),(.040,s*.0165,0),(.018,s*.012,0),(0,s*.002,0),(-.020,-s*.010,0)],(.0018,.0060,.0085,.0095,.0065),st,14,8)); O.append(tube([(-.018,-s*.0095,0),(-.055,-s*.020,0),(-.10,-s*.023,0),(-.132,-s*.019,0)],(.0060,.0082,.0085,.0070),gp,16,8))
     O.append(lathe([(0,-.0115),(.010,-.0115),(.0105,-.010),(.0105,.010),(.010,.0115),(0,.0115)],st,28)); T=Matrix.Translation(l)@Euler(rot).to_matrix().to_4x4()
     for o in O: o.matrix_world=T@o.matrix_world
     return O
@@ -314,22 +315,22 @@ def v_inside():
 def v_inside_top():
     C,D=inside(star=True); torch((-1.40,-1.9,BED+3.25),(.1,-.4,BED+2.6),130,72); worklamp((1.22,1.3,BED+3.35),BED+4.2,120); strip((-1.4,-.6,BED+3.9),(0,-.6,BED+2),70,.25,3.2); strip((1.4,-2.4,BED+4.3),(.2,-1.2,BED+2),45,.25,2.0,(.50,.66,1)); fog(.014,(0,0,BED+2.2),(3.2,6.3,4.0))
 def v_nose():
-    C,D=inside(nose=True); torch((.34,.62,BED+AX+1.32),(-.03,1.36,BED+AX+.20),70,40,(1,.92,.78)); worklamp((1.0,2.5,BED+3.6),BED+4.2,30); spot((-1.4,2.9,BED+3.9),(0,1.2,BED+2.6),30,60,(.50,.66,1),1,.12); point((.0,.62,BED+AX+.0),2.2,(1,.85,.62),.03); fog(.016,(0,0,BED+2.2),(3.2,6.3,4.0))
+    C,D=inside(nose=True); torch((-.30,1.50,BED+AX+1.50),(.05,1.24,BED+AX+.35),120,34,(1,.92,.78)); worklamp((1.0,2.5,BED+3.6),BED+4.2,30); spot((-1.4,2.9,BED+3.9),(0,1.2,BED+2.6),30,60,(.50,.66,1),1,.12); point((.30,.80,BED+AX+.38),26,(1,.85,.62),.03); fog(.016,(0,0,BED+2.2),(3.2,6.3,4.0))
 def v_shoes():
-    C,D=inside(nose=True); [setattr(o,'visible_camera',False) for o in C['far']]; worklamp((-.95,2.35,BED+3.3),BED+4.2,60); torch((1.25,2.85,BED+.95),(-.05,2.82,BED+.05),16,75,(1,.84,.60)); spot((1.5,-1,BED+3.9),(0,1.8,BED+2.4),60,60,(.50,.66,1),1,.12); fog(.018,(0,0,BED+2.2),(3.2,6.3,4.0))
+    C,D=inside(nose=True); [setattr(o,'visible_camera',False) for o in C['far']]; worklamp((-.95,2.35,BED+3.3),BED+4.2,120); strip((1.45,2.9,BED+1.6),(.1,2.0,BED+1.6),30,.25,1.6); torch((1.25,3.02,BED+1.15),(-.05,2.90,BED+.05),70,70,(1,.84,.60)); spot((1.5,-1,BED+3.9),(0,1.8,BED+2.4),60,60,(.50,.66,1),1,.12); fog(.018,(0,0,BED+2.2),(3.2,6.3,4.0))
 def v_engine(): P,O=engine_bay(); eng_light(); return P
-def v_seal(): P,O=engine_bay(); pliers(P+V((-.085,-.012,.156)),(math.pi/2*.12,-.25,.10)); eng_light(); spot(P+V((-.42,-.62,.42)),P+V((0,0,.05)),16,26,(1,.88,.70),.9,.015); spot(P+V((.35,-.40,.30)),P+V((.02,.3,.05)),7,60,(.50,.66,1),1,.05); return P
+def v_seal(): P,O=engine_bay(); eng_light(); spot(P+V((-.42,-.62,.42)),P+V((0,0,.05)),16,26,(1,.88,.70),.9,.015); spot(P+V((.35,-.40,.30)),P+V((.02,.3,.05)),7,60,(.50,.66,1),1,.05); return P
 S15=(-.4084,-2.35,BED+AX-.7682)
 VIEWS15={
  'yard_night':(lambda:yard('pried'),('15_yard_night',(-5.2,-9.6,1.05),(-.35,0,3.10),27,10.5,5.6,6,.7)),
- 'yard_flood':(lambda:yard('pried',mood='flood',mist=.022),('15_yard_flood',(-5.2,-9.6,1.05),(-.35,0,3.25),28,10.5,5.6,6)),
- 'nose':(v_nose,('15_nose',(-.10,.42,BED+AX+1.62),(.0,1.33,BED+AX+.55),32,.95,4,7,.4)),
- 'shoes':(v_shoes,('15_shoes',(.52,3.62,BED+.30),(-.12,2.3,BED+.86),28,.75,4,7,.5)),
+ 'yard_flood':(lambda:yard('pried',mood='flood',mist=.0030),('15_yard_flood',(-5.2,-9.6,1.05),(-.35,0,3.25),28,10.5,5.6,6)),
+ 'nose':(v_nose,('15_nose',(.16,1.72,BED+AX+1.62),(-.02,1.24,BED+AX+.50),30,.86,5,7,.4)),
+ 'shoes':(v_shoes,('15_shoes',(.30,3.52,BED+.27),(-.06,2.2,BED+.50),23,.58,6,7,.7)),
  'inside':(v_inside,('15_inside',(-.66,4.85,BED+1.75),(.03,.6,BED+1.98),25,2.9,4,7,.5)),
  'inside_top':(v_inside_top,('15_inside_top',(-.5,-3.6,BED+5.7),(.05,.2,BED+1.9),25,3.6,4,7,.5)),
  'engine':(v_engine,('15_engine',(-.35,-4.55,BED+1.90),(-.02,-2.3,BED+1.80),27,2.2,4,7,.5)),
  'seal':(v_seal,('15_seal',(S15[0]-.05,-2.86,S15[2]+.13),(S15[0]+.015,-2.33,S15[2]+.115),50,.53,5,7,.5)),
- 'yard_dawn':(lambda:yard('on',mood='dawn',mist=.010),('15_yard_dawn',(4.6,-9.4,.62),(.0,0,2.75),28,10.5,5.6,6,.5)),
+ 'yard_dawn':(lambda:yard('on',mood='dawn',mist=.010),('15_yard_dawn',(4.6,-9.4,.62),(.0,0,2.75),28,10.5,5.6,6,.25)),
 }
 if __name__=='__main__' and VIEW in VIEWS15:
     f,a=VIEWS15[VIEW]; f(); snap(*a)
