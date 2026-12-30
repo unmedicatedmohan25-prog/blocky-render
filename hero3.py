@@ -42,13 +42,13 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
     p.curl('L',0,42,each=(62,64,66,68)) if file else p.curl('L',35,30)
     wl=fabric('trench',(.034,.036,.042),mud=.50,wear=1); tr=fabric('trouser',(.022,.022,.025),mud=.30); bt=leather('bootl',(.016,.013,.011),(.10,.065,.04),.32); gl=leather('glovel',(.014,.012,.011),(.075,.05,.035),.36); so=mat('solem',(.012,.011,.010),.7)
     b=boots(p,bt,so)
-    t=p.garment('trousers',tr,['hips','thigh.L','thigh.R','shin.L','shin.R'],lambda c:.20<c.z<1.06 and abs(c.x)<.34,ease=lambda c:.012+.012*fractions(c.z,.9,.3),smooth=22,mass=.4,bend=2)
+    t=p.garment('trousers',tr,['hips','thigh.L','thigh.R','shin.L','shin.R'],lambda c:.115<c.z<1.06 and abs(c.x)<.34,ease=lambda c:.012+.012*fractions(c.z,.9,.3),smooth=22,mass=.4,bend=2)
     arm=['clav.L','clav.R','uarm.L','uarm.R','farm.L','farm.R','hand.L','hand.R']; wz=J['hand.L'][0].z
-    c=p.garment('coat',wl,['hips','spine','chest','neck']+arm,lambda c:c.z<1.500 and (c.z>1.045 if abs(c.x)<.27 else c.z>wz-.004),ease=lambda c:(.030-.013*fractions(c.z,1.22,1.08)) if abs(c.x)<.17 else .024,smooth=34,cuts=[((0,0,1.055),(0,0,1))],hole=lambda c:abs(c.x)<.27 and c.z<1.055,waist=1.10,hem=.36,flare=.55,rows=34,slit=.12,mass=.85,bend=5,thick=.006,quality=6)
+    c=p.garment('coat',wl,['hips','spine','chest','neck']+arm,lambda c:c.z<1.500 and (c.z>1.045 if abs(c.x)<.27 else c.z>wz-.004),ease=lambda c:(.030-.013*fractions(c.z,1.22,1.08)) if abs(c.x)<.17 else .024,smooth=34,cuts=[((0,0,1.055),(0,0,1)),((0,0,1.472),(0,0,1))],hole=lambda c:c.z>1.472 or (abs(c.x)<.27 and c.z<1.055),waist=1.10,hem=.36,flare=.55,rows=34,slit=.12,mass=.85,bend=5,thick=.006,quality=6)
     c['gap']=.005
     def pins(g,q):
         if g is b: return 1
-        if g is t: return 1 if q.z>1.0 else (.5 if q.z<.26 else 0)
+        if g is t: return 1 if q.z>1.0 else (.5 if q.z<.18 else 0)
         if g is c:
             if q.z>1.455 and abs(q.x)<.14: return 1
             if abs(q.x)<.27 and 1.045<q.z<1.085: return .92
@@ -91,20 +91,20 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
     SC_=fabric('scarfm',(.060,.056,.052),'wool'); sc=[]
     for k in range(5):
         P=[]
-        for i in range(13): a=i/12*6.2832-1.5708+.5*k; P.append((.066*math.cos(a)*(1+.05*k),NK.y-.016-.011*k+(.066+.005*k)*math.sin(a),1.462+.0165*k+.007*math.sin(a+k*1.7)-.010*math.sin(a)*(k>2)))
+        for i in range(13): a=i/12*6.2832-1.5708+.5*k; P.append((.066*math.cos(a)*(1+.05*k),NK.y-.016-.011*k+(.066+.005*k)*math.sin(a),1.456+.0150*k+.005*math.sin(a+k*1.7)))
         o=tube(P,[.018+.004*math.sin(i*1.9+k) for i in range(13)],SC_,n=18,sub=8,name='scarf'); at_=o.data.attributes.new('rest','FLOAT_VECTOR','POINT'); at_.data.foreach_set('vector',np.array([v.co for v in o.data.vertices],dtype=np.float32).ravel()); dm=o.modifiers.new('d','DISPLACE'); tx=bpy.data.textures.new('sc%d'%k,'CLOUDS'); tx.noise_scale=.03; dm.texture=tx; dm.strength=.011; sc.append(o)
     p.pin('neck',sc)
     # thick hair, swept back and to his left, blown by the same wind
     W3=Vector(wind); inv=(p.M['head'].to_3x3().inverted()@W3).normalized() if gust else Vector((0,0,0)); top=p.hz[1]
     def scalp(q):
-        if q.z<top-.115 or (q.y<-.02 and q.z<top-.064): return 0
-        f=-(q.y+.045)/.055; lim=top-.060+.018*max(0,1-abs(q.x)/.05)*0+.010*(abs(q.x)/.06)**2*0
+        if q.z<top-(.115 if q.y<.02 else .150) or (q.y<-.02 and q.z<top-.088): return 0
+        f=-(q.y+.045)/.055; lim=top-.074+.018*max(0,1-abs(q.x)/.05)*0+.010*(abs(q.x)/.06)**2*0
         if q.y<-.045 and q.z<lim+.012*max(0,f): return 0
         return 1 if q.z>top-.075 else (.8 if q.y>-.005 else 0)
     def flow(r,q,t):
-        front=fractions(-r.y,-.02,.10); d=Vector((.35*r.x/.07+.55*front,1.0,(-.15-.9*t) if q.y>.02 else (.35*(1-t)-.10))); return d.normalized()+inv*(.55*t)
-    def ln(r): u=fractions(r.z,top-.085,top-.02); return .038+.095*u+.030*fractions(-r.y,-.02,.08)*u
-    def lift(r,t): f=fractions(-r.y,.0,.09)*fractions(r.z,top-.07,top-.03); return (1.5*f+.22)*(1-t*1.9) if t<.55 else -.12
+        front=fractions(-r.y,-.02,.10); d=Vector((.25*r.x/.07+.95*front,.85,(-.15-.9*t) if q.y>.02 else (.35*(1-t)-.10))); return d.normalized()+inv*(.38*t)
+    def ln(r): u=fractions(r.z,top-.085,top-.02); return .042+.105*u+.040*fractions(-r.y,-.02,.08)*u
+    def lift(r,t): f=fractions(-r.y,.0,.09)*fractions(r.z,top-.07,top-.03); return (.95*f+.16)*(1-t*1.9) if t<.55 else -.12
     p.hair(scalp,flow,ln,lift,hairm('fhair',(.0065,.0048,.0040),.26),n=hairn,clumps=300,clump=.78,frizz=.05,seed=seed)
     bh=hairm('brow',(.006,.004,.003)); 
     if file:

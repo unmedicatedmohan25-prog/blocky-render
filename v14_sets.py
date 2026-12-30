@@ -109,9 +109,113 @@ def device_(root,l,kid=None,s=1.):
     L=Vector(l); q=rod(L+Vector((0,.007*s,.0235*s)),L+Vector((0,.007*s,.0315*s)),.0032*s,mat('ptfe',(.60,.56,.47),.5)); out.append(q); q=rod(L+Vector((0,.007*s,.03*s)),L+Vector((0,-.012*s,.225*s)),.0011*s,sv); out.append(q)
     if kid: [kid(o,root) for o in out]
     return out
+# ================= study =================
+def getm(n,f): return bpy.data.materials.get(n) or f()
+def paperwall(name='wallp',c=(.050,.085,.066),c2=(.105,.145,.105)):
+    "silk paper with a woven leaf pattern, faded, stained near the seams"
+    M,L,q=base(name,c,.62); P=co(M); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); u=ma(M,'MULTIPLY',ma(M,'ADD',s.outputs[0],s.outputs[1]),21.); w=ma(M,'MULTIPLY',s.outputs[2],14.); cu,cw=ma(M,'COSINE',u),ma(M,'COSINE',w); su=ma(M,'SINE',u); f=ma(M,'ADD',ma(M,'MULTIPLY',cu,cw),ma(M,'MULTIPLY',ma(M,'COSINE',ma(M,'ADD',ma(M,'MULTIPLY',u,3.),ma(M,'MULTIPLY',su,1.4))),ma(M,'MULTIPLY',ma(M,'COSINE',ma(M,'MULTIPLY',w,3.)),.55))); k=thr(M,ma(M,'MULTIPLY_ADD',f,.5,.5),.56,.62); a=noi(M,P,1.3,9,.65); th=noi(M,P,90,3,.6,(1,1,.05)); n=noi(M,P,7,8); c_=mix(M,k,c,c2); c_=mix(M,thr(M,a,.42,.72,.55),c_,(.055,.050,.032)); c_=mix(M,thr(M,n,.62,.70,.35),c_,(.13,.13,.09)); L.new(c_,q.inputs['Base Color']); L.new(mix(M,k,(.72,.72,.72),(.40,.40,.40)),q.inputs['Roughness']); bump(M,q,[(th,.25,.0006),(k,.25,.0006)]); return M
+def books(x0,x1,y,z,h=.26,face=-1,seed=0,axis='x',gap=.04):
+    g=random.Random(seed); C=[(.10,.035,.022),(.030,.045,.032),(.035,.038,.060),(.13,.085,.045),(.055,.030,.020),(.16,.13,.09),(.025,.022,.020)]; ms=[getm('bk%d'%i,lambda i=i:leather('bk%d'%i,C[i],(.22,.15,.09),.5,2)) for i in range(7)]; gd=getm('gilt',lambda:mat('gilt',(.50,.33,.12),.35,1.)); pg=getm('pagee',lambda:mat('pagee',(.42,.36,.25),.9,noise=30)); x=x0
+    while x<x1-.03:
+        w=g.uniform(.022,.055); H_=h*g.uniform(.72,1.); d=g.uniform(.14,.19)
+        if g.random()<gap: x+=g.uniform(.03,.10); continue
+        m=g.choice(ms); lean=g.uniform(-.02,.02) if g.random()<.9 else .16; j=g.uniform(-.012,.012); L_=lambda u,v,k:(x+w/2+u,y+face*v+j,z+k) if axis=='x' else (y+face*v+j,x+w/2+u,z+k); box(L_(0,0,H_/2),(w,d,H_) if axis=='x' else (d,w,H_),m,.004,(0,lean,0) if axis=='x' else (-lean,0,0)); [box(L_(0,d/2+.0006,H_*q),(w*.92,.001,.004) if axis=='x' else (.001,w*.92,.004),gd,0) for q in g.choice([(.18,.22,.80),(.15,.85),(.75,.80,.25)])]; x+=w+.002
+def desklamp(l,on=True,yaw=0.):
+    br=getm('hbrass',lambda:worn_('hbrass',(.50,.32,.12),(.05,.035,.02),(.10,.05,.02),.32,60,'obj',1,.0008,.66,.4,.3,.0003)); l=Vector(l); lathe([(0,.0),(.095,.0),(.098,.010),(.085,.020),(.030,.030),(.014,.050),(.011,.14),(.017,.16),(.010,.18),(.009,.33),(.0,.335)],br,l,48,0); M,L,q=base('greeng',(.015,.115,.050),.10,Coat_Weight=1.); T=N_(M,'ShaderNodeBsdfTranslucent'); T.inputs[0].default_value=(.10,.55,.20,1); x=N_(M,'ShaderNodeMixShader'); x.inputs[0].default_value=.40; L.new(q.outputs[0],x.inputs[1]); L.new(T.outputs[0],x.inputs[2]); L.new(x.outputs[0],M.node_tree.nodes['Material Output'].inputs['Surface']); a=np.linspace(-1.35,1.35,26); s=np.linspace(-1,1,30); A,S_=np.meshgrid(a,s); R_=.075*np.clip(1-np.abs(S_)**7,.0,1)**.4+.002; V=np.stack([S_*.135,R_*np.sin(A)*1.05-.02,R_*np.cos(A)*.95+.325],-1).reshape(-1,3); Rz=rotz(np.full(1,yaw))[0]; o=npm('shade',V@Rz.T+np.array(l),gridF(30,26),M); o.modifiers.new('s','SOLIDIFY').thickness=.003; ball(l+Vector((0,-.02,.408)),.010,br)
+    if on: e=ball(l+Vector((0,-.02,.345)),.020,getm('bulbw',lambda:mat('bulbw',(1,.70,.38),.4,e=40)),(2.6,1,1)); e.visible_shadow=False; spot(l+Vector((0,-.02,.35)),l+Vector((0,-.05,0)),26,150,(1,.68,.38),.6,.03); point(l+Vector((0,-.02,.43)),1.6,(.75,1,.60),.04)
+def phone(l,yaw=0.):
+    bk=getm('bakel',lambda:leather('bakel',(.012,.011,.011),(.05,.04,.03),.16,1.5)); cr=getm('chromeb',lambda:mat('chromeb',(.55,.55,.55),.18,1.)); M4=Matrix.Translation(l)@Matrix.Rotation(yaw,4,'Z'); out=[lathe([(.0,.075),(.045,.075),(.060,.060),(.085,.022),(.098,.012),(.100,.0)],bk,(0,0,0),4*12,0)]; out[0].scale=(1,.85,1); q=lathe([(0,.0),(.036,.0),(.038,.004),(.030,.007),(.0,.008)],cr,(0,0,0),40,0); q.matrix_basis=Matrix.Translation((0,-.062,.046))@Matrix.Rotation(.95,4,'X'); out.append(q)
+    for a in np.arange(10)*.55-.9: b=ball((.027*math.cos(a),.027*math.sin(a),.007),.0048,ink); b.matrix_basis=q.matrix_basis@Matrix.Translation((.027*math.cos(a),.027*math.sin(a),.007)); out.append(b)
+    out+=[rod((x,0,.07),(x,0,.095),.008,cr) for x in(-.04,.04)]; out.append(tube([(-.105,0,.095),(-.085,0,.118),(0,0,.126),(.085,0,.118),(.105,0,.095)],(.014,.0135,.012,.0135,.014),bk,16,8)); out+=[lathe([(.0,.02),(.018,.018),(.028,.0),(.026,-.012),(0,-.012)],bk,(x,0,.088),32,0) for x in(-.107,.107)]; bpy.context.view_layer.update()
+    for o in out: o.matrix_basis=M4@o.matrix_basis
+def typewriter(l,yaw=0.):
+    bk=getm('bakel',lambda:leather('bakel',(.012,.011,.011),(.05,.04,.03),.16,1.5)); cr=getm('chromeb',lambda:mat('chromeb',(.55,.55,.55),.18,1.)); M4=Matrix.Translation(l)@Matrix.Rotation(yaw,4,'Z'); o=[box((0,.03,.055),(.30,.26,.11),bk,.02),box((0,.07,.12),(.26,.16,.05),bk,.02),rod((-.17,.09,.165),(.17,.09,.165),.019,bk),ball((-.18,.09,.165),.017,bk,(.6,1,1)),ball((.18,.09,.165),.017,bk,(.6,1,1)),rod((-.165,.06,.18),(-.215,.03,.20),.003,cr)]
+    for r in range(4):
+        for i in range(10): x=-.122+i*.0265+r*.006; q=(x,-.125+r*.027,.045+r*.016); o+=[lathe([(.0,.004),(.0085,.0035),(.0095,.0),(.0085,-.002)],bk,q,16,0),rod(q,(x*.8,q[1]+.05,q[2]-.012),.0015,cr)]
+    o.append(rod((-.07,-.150,.04),(.07,-.150,.04),.007,bk)); pp=grid(-.105,.105,0,.20,6,20,lambda x,y:.0*x+0*y,bpy.data.materials['paper'],'typed'); a=np.zeros(len(pp.data.vertices)*3,np.float32); pp.data.vertices.foreach_get('co',a); a=a.reshape(-1,3); t=a[:,1].copy(); a[:,2]=.175+t*.97; a[:,1]=.108+.05*(t/.2)**2; pp.data.vertices.foreach_set('co',a.ravel()); o.append(pp); o+=[box((-.01-.01*(k%3),.1065+.05*((.02+k*.014)/.2)**2,.195+k*.0136),(.15-.02*(k%3),.0006,.003),ink,0) for k in range(9)]; bpy.context.view_layer.update()
+    for q in o: q.matrix_basis=M4@q.matrix_basis
+def curtain(x,y0,y1,z0,z1,m,seed=0,folds=9,amp=.05,name='curtain'):
+    "heavy cloth hanging in the plane x, open edge irregular; returns the object (move its verts or add a wave to let it breathe)"
+    u=np.linspace(0,1,160)[None]; v=np.linspace(0,1,70)[:,None]; ph=u*folds*6.283+.9*np.sin(u*9+seed)+.35*np.sin(v*3+u*7); d=amp*(np.sin(ph)+.28*np.sin(ph*2.1+v*2))*(.55+.45*(1-v)); Y=y0+(y1-y0)*(u+.012*np.sin(v*7+u*20))*(1); return npm(name,np.stack([x+d+0*v,Y+0*v+.012*np.cos(ph),z0+(z1-z0)*v+0*u+.012*np.sin(ph)*(1-v)],-1).reshape(-1,3),gridF(70,160),m)
+def chair(l,yaw,m,wd):
+    M4=Matrix.Translation(l)@Matrix.Rotation(yaw,4,'Z'); n=40; u=np.linspace(-1,1,n); X,Z=np.meshgrid(u,u); but=0*X
+    for i in range(-2,3):
+        for j in range(-2,3): bx,bz=(i+(j%2)*.5)*.40,j*.40; but+=np.exp(-((X-bx)**2+(Z-bz)**2)/.006)
+    sd=np.minimum(np.abs(((X/.40+Z/.80)%1)-.5),np.abs(((X/.40-Z/.80)%1)-.5)); puff=.045*np.clip(1-X**6,0,1)**.5*np.clip(1-Z**6,0,1)**.5+.0-.028*np.clip(but,0,1); V=np.stack([X*.30*(1+.06*Z),.02-puff-.05*X**2*-1*0-.07*(np.abs(X)**3),.80+Z*.38+.05*np.cos(X*1.57)*(Z>0)*Z],-1).reshape(-1,3); o=[npm('chairback',V,gridF(n,n),m),box((0,.055,.80),(.58,.07,.78),m,.03),box((0,-.27,.45),(.58,.56,.14),m,.05)]
+    for s in(-1,1): o+=[tube([(s*.31,.03,.72),(s*.335,-.18,.70),(s*.335,-.42,.68),(s*.325,-.49,.62),(s*.31,-.46,.50)],(.035,.042,.045,.040,.030),m,16,8),*[rod((s*.25,y,.0),(s*.27,y,.40),.020,wd,.028) for y in(.0,-.48)]]
+    o+=[ball((s*.295,.012,.46+i*.045),.006,getm('hbrass',lambda:mat('hbrass',(.5,.32,.12),.3,1.))) for s in(-1,1) for i in range(16)]; bpy.context.view_layer.update()
+    for q in o: q.matrix_basis=M4@q.matrix_basis
+def snowfall(x0,x1,y0,y1,z0,z1,n,seed=1,r=(.004,.009)): g=np.random.default_rng(seed); V,F=ell(6,4); q=g.uniform(*r,n); m=getm('flake',lambda:mat('flake',(.80,.84,.90),.8)); o=many('snowfall',V,F,np.stack([g.uniform(x0,x1,n),g.uniform(y0,y1,n),g.uniform(z0,z1,n)],-1),rotr(n),np.stack([q,q,q*1.2],-1),m); return o
+def beamline(a,b,e=9.,r=.0035):
+    "the radio beam drawn as light, thin and red; also stains whatever it lands on"
+    m=getm('beamm',lambda:mat('beamm',(1,.004,.006),.5,e=e)); o=rod(a,b,r,m); o.name='beam'; o.visible_shadow=False; a,b=Vector(a),Vector(b); H_=volbase('halo'); M,L,v=H_; v.inputs['Emission Color'].default_value=(1,.006,.008,1); P=co(M,'obj'); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); q=ma(M,'SQRT',ma(M,'ADD',ma(M,'POWER',s.outputs[0],2.),ma(M,'POWER',s.outputs[1],2.))); d=noi(M,co(M),5,5,.6); L.new(ma(M,'MULTIPLY',ma(M,'POWER',ma(M,'MAXIMUM',ma(M,'SUBTRACT',1.,ma(M,'DIVIDE',q,.045)),0.),2.),ma(M,'MULTIPLY',thr(M,d,.3,.7,1,.25),2.2)),v.inputs['Emission Strength']); rod(a,b,.045,M); point(b+(a-b).normalized()*.10,1.1,(1,.01,.012),.015); return o
+def study(night=False,beam_=False,open_=0.,eagle=True,N=760):
+    """ambassador's study. Room x -2.7..2.7, y -3..2.6, 3.1 high. The eagle hangs at (0,2.6,2.02) behind the desk (desk top z=.78, y .95..1.75).
+    Standing spots: behind the desk (0,2.05) seated or standing; in front (-1..1, 0); at the wall under the eagle (.75,2.2); in the dark by the curtain (-2.2,1.95); door (-1.9,2.5) stands open an inch. night=True puts the lamp out."""
+    wp=paperwall(); wd=getm('panel',lambda:walnut('panel',(.115,.055,.026),.7,.35)); wh=worn_('plaster',(.40,.37,.31),(.13,.11,.08),(.20,.17,.13),.75,2.2,'pos',0,.0,.70,.3,.3,.002); X0,Y0,Z0=2.7,2.6,3.1
+    # floor, rug
+    fl=wood_('parq',(.17,.095,.048),'obj',1,1.3,.34); rng_=random.Random(5); o=[box((0,0,-50-i),(.105,.62,.03),fl,.0015) for i in range(4)]
+    for i in range(26):
+        for j in range(10): q=rng_.choice(o); cp(q,(-2.62+i*.21+(.0),-2.85+j*.62+(i%2)*.31,-.015),(0,0,0))
+    box((0,0,-.05),(5.6,6.2,.05),ink,0)
+    M,L,q=base('rug',(.10,.028,.022),.96,Sheen_Weight=.3); P=co(M); f=noi(M,P,160,4); a=noi(M,P,1.4,8); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); w=ma(M,'MULTIPLY',ma(M,'COSINE',ma(M,'MULTIPLY',s.outputs[0],26.)),ma(M,'COSINE',ma(M,'MULTIPLY',s.outputs[1],26.))); c=mix(M,thr(M,w,.35,.42),(.060,.040,.030),(.17,.125,.080)); ex=ma(M,'MAXIMUM',ma(M,'DIVIDE',ma(M,'ABSOLUTE',s.outputs[0]),1.55),ma(M,'DIVIDE',ma(M,'ABSOLUTE',ma(M,'SUBTRACT',s.outputs[1],.55)),1.95)); c=mix(M,ma(M,'MULTIPLY',thr(M,ex,.84,.85),thr(M,ex,.93,.94,0,1)),c,(.030,.038,.046)); c=mix(M,f,mix(M,.6,c,(.01,.008,.006)),c); L.new(mix(M,thr(M,a,.45,.7,.5),c,(.05,.036,.026)),q.inputs['Base Color']); bump(M,q,[(f,.9,.004)]); g_=grid(-1.55,1.55,-1.4,2.5,120,150,lambda x,y:.012+.004*(vn(x*3,y*3)-.5),M,'rug'); g_.modifiers.new('s','SOLIDIFY').thickness=.010
+    # walls: paper above, panels below; window hole on the left, fireplace on the right
+    wy,wz0,wz1,wh2=.95,.95,2.55,.62; box((0,Y0+.05,Z0/2),(5.6,.1,Z0),wp,0); box((X0+.05,-.2,Z0/2),(.1,5.8,Z0),wp,0); box((0,-3.05,Z0/2),(5.6,.1,Z0),wp,0)
+    for (y0,y1,z0,z1) in((-3,wy-wh2,0,Z0),(wy+wh2,Y0,0,Z0),(wy-wh2,wy+wh2,0,wz0),(wy-wh2,wy+wh2,wz1,Z0)): box((-X0-.12,(y0+y1)/2,(z0+z1)/2),(.24,y1-y0,z1-z0),wp,0)
+    box((0,-.2,Z0+.03),(5.7,6,.06),wh,0)
+    def trimx(y,z,d,h,m): box((0,y,z),(5.4,d,h),m,.006)
+    def pan(axis,a0,a1,n):
+        for i in range(n):
+            c=a0+(a1-a0)*(i+.5)/n; w=(a1-a0)/n
+            for (u,v,su,sv,t) in((0,.50,w-.16,.56,.012),(0,.50,w-.24,.48,.022)): 
+                if axis=='b': box((c+u,Y0-t/2-.012,v),(su,t,sv),wd,.008)
+                else: box((axis*(X0-t/2-.012),c+u,v),(t,su,sv),wd,.008)
+    for m_ in(1,): box((.45,Y0-.006,.45),(4.4,.012,.90),wd,0); pan('b',-1.22,2.6,6); trimx(Y0-.02,.90,.045,.05,wd); trimx(Y0-.015,.09,.03,.18,wd); trimx(Y0-.012,2.72,.024,.035,wd); trimx(Y0-.05,3.03,.10,.12,wh); trimx(Y0-.03,2.94,.06,.05,wh)
+    for sx in(-1,1): box((sx*(X0-.006),-.2,.45),(.012,5.6,.90),wd,0); pan(sx,-2.9,.0 if sx>0 else .30,5); box((sx*(X0-.02),-.2,.90),(.045,5.6,.05),wd,.006); box((sx*(X0-.05),-.2,3.03),(.10,5.6,.12),wh,.01); box((sx*(X0-.012),-.2,2.72),(.024,5.6,.035),wd,.004)
+    # door, one inch open
+    dk=wd; box((-1.95,Y0-.012,1.08),(1.08,.04,2.20),dk,.01); box((-1.95,Y0-.030,1.05),(.88,.03,2.06),ink,0); d=[box((0,0,0),(.86,.04,2.04),dk,.004)]+[box((sx*.20,-.024,z),(.30,.012,h),dk,.008) for sx in(-1,1) for z,h in((-.55,.66),(.42,1.00))]+[ball((.36,-.06,-.02),.028,getm('hbrass',lambda:worn_('hbrass',(.50,.32,.12),(.05,.035,.02),(.10,.05,.02),.32,60,'obj',1,.0008,.66,.4,.3,.0003)),(1,.8,1))]; bpy.context.view_layer.update(); D=Matrix.Translation((-1.95-.43,Y0-.05,1.05))@Matrix.Rotation(-.07,4,'Z')@Matrix.Translation((.43,0,0))
+    for q in d: q.matrix_basis=D@q.matrix_basis
+    # window: frames, frost, snow outside, heavy curtains
+    fw=worn_('winw',(.42,.40,.35),(.12,.10,.07),(.16,.13,.09),.5,6,'pos',0,.002,.66,.4,.3,.001); gl=bpy.data.materials.new('frost'); gl.use_nodes=True; q=gl.node_tree; q.nodes.clear(); out=q.nodes.new('ShaderNodeOutputMaterial'); tr=q.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.80,.86,.95,1); fr=q.nodes.new('ShaderNodeBsdfTranslucent'); fr.inputs[0].default_value=(.75,.85,1,1); gs=q.nodes.new('ShaderNodeBsdfGlossy'); gs.inputs['Roughness'].default_value=.12; mx=q.nodes.new('ShaderNodeMixShader'); m2=q.nodes.new('ShaderNodeMixShader'); m2.inputs[0].default_value=.08; P=co(gl); s=N_(gl,'ShaderNodeSeparateXYZ'); q.links.new(P,s.inputs[0]); ed=ma(gl,'SUBTRACT',1.35,ma(gl,'MULTIPLY',ma(gl,'SUBTRACT',s.outputs[2],wz0),.9)); q.links.new(thr(gl,ma(gl,'ADD',noi(gl,P,9,9,.7,None,1.4),ma(gl,'MULTIPLY',ed,.18)),.52,.72,.85,.10),mx.inputs[0]); q.links.new(tr.outputs[0],mx.inputs[1]); q.links.new(fr.outputs[0],mx.inputs[2]); q.links.new(mx.outputs[0],m2.inputs[1]); q.links.new(gs.outputs[0],m2.inputs[2]); q.links.new(m2.outputs[0],out.inputs[0]); box((-X0-.10,wy,(wz0+wz1)/2),(.004,2*wh2,wz1-wz0),gl,0).visible_shadow=False
+    for y,w in((wy-wh2,.08),(wy,.07),(wy+wh2,.08)): box((-X0-.09,y,(wz0+wz1)/2),(.06,w,wz1-wz0),fw,.006)
+    for z,w in((wz0,.08),(wz0+.55,.03),(wz0+1.08,.06),(wz1,.08)): box((-X0-.09,wy,z),(.055,2*wh2,w),fw,.005)
+    [box((-X0-.09,wy+sy*wh2/2,(wz0+wz1)/2),(.04,.024,wz1-wz0),fw,.003) for sy in(-1,1)]; box((-X0+.02,wy,wz0-.05),(.26,2*wh2+.2,.045),fw,.01); sn=mat('snowm',(.74,.79,.86),.7); box((-X0-.30,wy,wz0-.01),(.22,2*wh2,.07),sn,.03)
+    cu=fabric_('velvet',(.075,.030,.022) if 0 else (.045,.052,.040)); curtain(-X0+.13,wy-wh2-.55,wy-wh2+.16,.03,2.74,cu,1,6); curtain(-X0+.13,wy+wh2-.12,wy+wh2+.62,.03,2.74,cu,4,6,name='curtain_far'); br=getm('hbrass',lambda:0); rod((-X0+.13,wy-1.35,2.77),(-X0+.13,wy+1.40,2.77),.016,br); [ball((-X0+.13,y,2.77),.032,br) for y in(wy-1.36,wy+1.41)]; snowfall(-X0-3,-X0-.35,-.6,2.6,.4,3.4,260)
+    # eagle and its nail
+    if eagle: hin=seal((0,Y0-.004,2.02),0,open_,N)
+    # desk
+    dk=getm('deskw',lambda:walnut('deskw',(.125,.058,.026),1.,.5)); box((0,1.35,.765),(1.75,.82,.035),dk,.008); gr=leather('dleather',(.028,.050,.036),(.10,.09,.06),.42,.7); box((0,1.33,.7835),(1.40,.56,.002),gr,0); [box((0,1.33+sy*.287,.7842),(1.41,.004,.0015),br,0) for sy in(-1,1)]; [box((sx*.60,1.35,.38),(.46,.72,.73),dk,.006) for sx in(-1,1)]; box((0,1.02,.46),(.76,.025,.56),dk,.004)
+    for sx in(-1,1): [box((sx*.60,.985,z),(.40,.02,h),dk,.006) for z,h in((.60,.17),(.40,.17),(.17,.23))]; [ball((sx*.60,.965,z),.012,br) for z in(.60,.40,.17)]
+    desklamp((-.52,1.42,.783),not night,.25); phone((.58,1.42,.783),-.35); pp=bpy.data.materials['paper']; g=random.Random(3)
+    for i in range(9): q=box((g.uniform(-.12,.12),1.20+g.uniform(-.05,.06),.7852+i*.0007),(.21,.297,.0005),pp,0,(0,0,g.uniform(-.25,.25)))
+    [box((-.07+.01*(k%2),1.30-.017*k,.7917),(.13-.03*(k%3),.0032,.0003),ink,0,(0,0,.0)) for k in range(11)]; tube([(.16,1.12,.794),(.23,1.22,.797)],(.005,.0035),bpy.data.materials['bakel'],10,2); gm=mat('glassc',(1,1,1),.02); gm.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=1; lathe([(.0,.004),(.030,.004),(.036,.11),(.034,.11),(.028,.008),(.0,.008)],gm,(.33,1.52,.784),40,0); lathe([(0,.0),(.055,.0),(.062,.018),(.058,.018),(.050,.005),(0,.005)],bpy.data.materials['bakel'],(.30,1.10,.784),40,0)
+    for i,(w,h) in enumerate(((.24,.035),(.21,.028),(.19,.04))): box((-.30,1.60,.784+sum((.035,.028,.04)[:i])+h/2),(w,.16,h),getm('bk%d'%(i+1),lambda i=i:leather('bk%d'%(i+1),((.030,.045,.032),(.035,.038,.060),(.13,.085,.045))[i],(.22,.15,.09),.5,2)),.004,(0,0,.1*i-.1))
+    chair((0,2.20,0),0,leather('chairl',(.055,.026,.016),(.20,.12,.07),.34,.7),dk)
+    # shelves, clock, map, fireplace, side table
+    x0,x1,yb=1.28,2.62,Y0-.17; [box((x,yb,1.20),(.035,.30,2.36),wd,.004) for x in(x0,x1)]; [box(((x0+x1)/2,yb,z),(x1-x0,.30,.03),wd,.004) for z in(.12,.50,.86,1.22,1.58,1.94,2.37)]; box(((x0+x1)/2,yb-.01,2.42),(x1-x0+.12,.36,.06),wd,.012); [books(x0+.03,x1-.03,yb-.02,z+.015,.27,-1,i+2) for i,z in enumerate((.12,.50,.86,1.22,1.58,1.94))]
+    cx,cz=.86,2.18; q=lathe([(0,.02),(.125,.02),(.130,.035),(.150,.038),(.160,.022),(.160,.0)],wd,(0,0,0),64,0); q.matrix_basis=Matrix.Translation((cx,Y0,cz))@Matrix.Rotation(1.5708,4,'X'); q=lathe([(0,.0215),(.125,.0215)],mat('dialf',(.55,.50,.39),.6,noise=20),(0,0,0),64,0); q.matrix_basis=Matrix.Translation((cx,Y0,cz))@Matrix.Rotation(1.5708,4,'X')
+    for k in range(12): a=k*.5236; box((cx+.108*math.sin(a),Y0-.0225,cz+.108*math.cos(a)),(.005 if k%3 else .009,.001,.018),ink,0,(0,a,0))
+    for L_,a,w in((.060,5.05,.007),(.095,1.9,.0045)): box((cx+L_/2*math.sin(a),Y0-.025,cz+L_/2*math.cos(a)),(w,.0015,L_),ink,0,(0,a,0))
+    fy,st=.95,worn_('marble',(.30,.29,.27),(.09,.08,.07),(.16,.15,.13),.32,2.4,'pos',0,.003,.68,.6,.2,.001); [box((X0-.13,fy+sy*.66,.58),(.26,.24,1.16),st,.01) for sy in(-1,1)]; box((X0-.13,fy,1.00),(.24,1.10,.32),st,.01); box((X0-.17,fy,1.19),(.38,1.80,.06),st,.012); box((X0-.02,fy,.42),(.06,1.1,.85),mat('soot',(.008,.007,.006),.95),0); box((X0-.30,fy,.02),(.60,1.7,.04),st,.01); [rod((X0-.16,fy-.30+i*.10,.16),(X0-.05,fy-.26+i*.10,.19),.035,getm('logm',lambda:worn_('logm',(.05,.035,.025),chip=(.02,.012,.01),r=.95,sc=9)),.028) for i in range(6)]
+    [ball((X0-.13+g.uniform(-.05,.05),fy+g.uniform(-.28,.28),.11),g.uniform(.015,.035),getm('coal',lambda:mat('coal',(1,.10,.012),.8,e=2.2))) for i in range(26)]; point((X0-.22,fy,.26),5 if not night else 1.5,(1,.36,.11),.10); [lathe([(0,0),(.035,0),(.028,.03),(.05,.09),(.03,.16),(.022,.17),(.02,.17),(.0,.03)],mat('vase%d'%i,(.06,.075,.085),.18),(X0-.17,fy+sy*.62,1.22),40,0) for i,sy in enumerate((-1,1))]
+    fm=mat('mapp',(.40,.35,.25),.85,noise=3); box((X0-.02,-.95,1.75),(.03,1.25,.95),wd,.01); box((X0-.037,-.95,1.75),(.004,1.13,.83),fm,0); box((-1.95,.05,.70),(.55,.95,.03),dk,.006) if 0 else None
+    box((-1.62,.10,.68),(.62,.50,.03),dk,.006); [rod((-1.62+sx*.27,.10+sy*.21,0),(-1.62+sx*.26,.10+sy*.20,.67),.014,dk,.020) for sx in(-1,1) for sy in(-1,1)]; typewriter((-1.62,.12,.695),1.2)
+    # light
+    world((.010,.014,.022),.4); k=1. if not night else 1.5
+    area((-X0-1.6,wy-.1,2.7),(.2,1.4,1.0),170*k,1.0,(.46,.62,1)); spot((-X0-2.2,wy-1.0,3.1),(-.2,1.9,1.3),900*k,34,(.55,.70,1),.5,.12)
+    if not night: spot((-1.0,-.45,2.95),(0,2.6,1.98),150,26,(1,.72,.44),.9,.10); spot((.9,-2.3,2.9),(0,1.6,.9),90,60,(1,.76,.50),1,.35)
+    else: spot((-1.5,.2,2.6),(0,2.6,2.0),16,30,(.50,.66,1),1,.2)
+    if beam_: beamline((-X0-.10,wy-.06,2.16),(-.02,Y0-.075,2.06))
+    box((0,-.2,1.55),(5.38,5.55,3.08),volm('roomair',.022),0); S.cycles.volume_bounces=0
+def fabric_(name,c):
+    M,L,q=base(name,c,.92,Sheen_Weight=.8,Sheen_Roughness=.35); P=co(M,'obj'); a=noi(M,P,3,8); f=noi(M,P,220,4); L.new(mix(M,a,tuple(x*.6 for x in c),tuple(x*1.5 for x in c)),q.inputs['Base Color']); bump(M,q,[(f,.4,.0008)]); return M
 # ================= cameras =================
 def etest(o=0.): world((.02,.024,.03),.5); seal((0,0,1),0,o); box((0,.03,1),(3,.05,3),mat('w',(.05,.07,.06),.9),0); spot((-1.1,-.9,1.9),(0,0,1),60,40,(1,.80,.58),.8,.05); spot((1.2,-.7,.9),(0,0,1),12,40,(.55,.7,1),.8,.05)
 VIEWS={
+ 'study':(study,((-.25,-2.55,1.50),(.02,2.6,1.52),27,4.3,4)),
+ 'study_night':(lambda:study(True,True),((.35,-1.6,1.45),(-.25,2.6,1.75),27,4.1,4)),
+ 'study_open':(lambda:study(False,False,.75),((.45,1.05,2.02),(-.06,2.6,1.99),42,1.6,5.6)),
+ 'study_window':(study,((1.3,-.9,1.55),(-2.0,2.0,1.45),27,3.4,4)),
  'seal':(etest,((0,-1.05,1.0),(0,0,1.0),45,1.0,8)),
  'seal_open':(lambda:etest(.8),((.12,-1.15,1.08),(-.10,0,1.0),36,1.12,8)),
  'seal_eye':(etest,((-.13,-.30,1.10),(-.02,-.03,1.12),60,.28,8)),

@@ -3,7 +3,7 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import people; people.LIB=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lib','woman.blend')
 from people import *
-N=os.environ.get('SC','door'); HERE=os.path.dirname(os.path.abspath(__file__)); BLEND=HERE+'/lib/mother.blend'
+N=os.environ.get('SC','door'); HERE=os.path.dirname(os.path.abspath(__file__)); LIBO=HERE+('/raw' if os.environ.get('CI') else '/lib'); os.makedirs(HERE+'/raw',exist_ok=True)
 import time; T0=time.time()
 def say(*a): print('::',*a,round(time.time()-T0,1))
 class Woman(Person):
@@ -29,7 +29,9 @@ def pose(p):
     p.reach('R',(-.075,-.185,1.175),(-.62,.10,.80),(.62,.02,.75),(.10,1,.12)); p.curl('R',each=(14,17,20,26),thumb=18)
 def clay(name,c,d,sc,w=600,h=900,col='MATERIAL'):
     q=bpy.data.cameras.new('c'); q.type='ORTHO'; q.ortho_scale=sc; o=bpy.data.objects.new('c',q); d=Vector(d).normalized(); o.location=Vector(c)+d*4; o.rotation_euler=(-d).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(o); S.camera=o
-    r=S.render; r.engine='BLENDER_WORKBENCH'; r.resolution_x=w; r.resolution_y=h; r.resolution_percentage=100; S.display.shading.color_type=col; S.display.shading.show_cavity=True; S.display.shading.light='STUDIO'; r.filepath=os.path.join(HERE,'look_mother','wb',name+'.png'); bpy.ops.render.render(write_still=True)
+    r=S.render; r.engine='BLENDER_WORKBENCH'
+    if os.environ.get('CI'): r.engine='CYCLES'; S.cycles.samples=12; S.cycles.use_denoising=True; world((.8,.85,.9),.35); spot(o.location+Vector((2,1,3)),c,1600,40); name='wb_'+name
+    r.resolution_x=w; r.resolution_y=h; r.resolution_percentage=100; S.display.shading.color_type=col; S.display.shading.show_cavity=True; S.display.shading.light='STUDIO'; r.filepath=os.path.join(HERE,'raw' if os.environ.get('CI') else 'look_mother/wb',name+'.png'); bpy.ops.render.render(write_still=True)
 if N=='wbpose':
     p=Woman('mum'); pose(p); p.up(); H_=np.isin(p.dom,[d for d in set(p.dom) if d=='head' or any(k in d for k in('hand','index','middle','ring','little','thumb'))])
     say('posed'); c=(0,-.05,.85); p.body.hide_render=False
@@ -39,15 +41,27 @@ if N=='wbpose':
 def freeze(o,name=None):
     "object -> plain mesh as it looks at the current frame"
     dg=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(o.evaluated_get(dg),preserve_all_data_layers=True,depsgraph=dg); q=bpy.data.objects.new(name or o.name+'_f',me); S.collection.objects.link(q); q.matrix_world=o.matrix_world.copy(); return q
+def skirt(p,o,z0,hem,rows=54,flare=1.2,back=1,folds=11,deep=.11):
+    "grow a full skirt from the clean seam at height z0 of a garment (ignores the sleeves), folds already started"
+    bm=bmesh.new(); bm.from_mesh(o.data); dl=bm.verts.layers.deform.active; rl=bm.verts.layers.float_vector['rest']; gi=p.body.vertex_groups['hips'].index
+    ring=list({v for e in bm.edges if e.is_boundary for v in e.verts if abs(v.co.x)<.2 and abs(v.co.z-z0)<.035}); C=sum((v.co for v in ring),Vector())/len(ring); ring.sort(key=lambda v:math.atan2(v.co.x-C.x,-(v.co.y-C.y))); n=len(ring); A=[math.atan2(v.co.x-C.x,-(v.co.y-C.y)) for v in ring]; P=[v.co.copy() for v in ring]; prev=ring; rg=random.Random(3); ph=[rg.uniform(0,6.28) for _ in range(3)]; nf=[]
+    for j in range(1,rows+1):
+        t=j/rows; cur=[]
+        for a,q in zip(A,P):
+            r=Vector((q.x-C.x,q.y-C.y,0)); f=1+flare*t**.72*(1+(back-1)*max(0,-math.cos(a)))*(1+deep*math.sin(a*folds+ph[0]+.5*math.sin(3*a+ph[1]))+.5*deep*math.sin(a*(folds+6)+ph[2])); w=Vector((C.x+r.x*f,C.y+r.y*f*(1+.12*t),q.z*(1-t)+hem*t)); v=bm.verts.new(w); v[dl][gi]=1.; v[rl]=w; cur.append(v)
+        nf+=[bm.faces.new((prev[i],prev[(i+1)%n],cur[(i+1)%n],cur[i])) for i in range(n)]; prev=cur
+    bm.normal_update()
+    if sum(f.normal.dot(f.calc_center_median()-C) for f in nf)<0: bmesh.ops.reverse_faces(bm,faces=nf)
+    bm.normal_update(); bm.to_mesh(o.data); bm.free(); o.data.shade_smooth(); print('::waist ring',n)
 def bakecoat():
     p=Woman('mum'); p.scalpdata(); pose(p); wl=mat('coatwool',(.2,.16,.12),.9); TR=['hips','spine','chest','neck','thigh.L','thigh.R']+[b+s for b in('clav','uarm','farm') for s in('.L','.R')]
     def keep(c): return c.z<1.408 and c.z>.80 and not(abs(c.x)>.27 and c.z<.880)
     def ease(c):
         a=abs(c.x)
-        if a>.215: return .011+.010*min(1,max(0,(1.25-c.z)/.35))          # sleeve widens to the cuff
-        return .012 if c.z<1.12 else .017
-    j=p.garment('coat',wl,TR,keep,ease=ease,smooth=30,cuts=[((0,0,1.055),(0,0,1))],hole=lambda c:c.z<1.055 and abs(c.x)<.235,hem=.335,flare=1.25,back=1.12,rows=52,waist=1.10,mass=.62,bend=3.2,shrink=-.035,thick=.004,quality=6)
-    bm=bmesh.new(); bm.from_mesh(j['o'].data); say('coat',len(bm.verts),min(v.co.z for v in bm.verts)); bm.free()
+        if a>.215: return .015+.009*min(1,max(0,(1.25-c.z)/.35))          # sleeve widens to the cuff
+        return .012+.012*min(1,max(0,(c.z-1.07)/.10))
+    j=p.garment('coat',wl,TR,keep,ease=ease,smooth=30,cuts=[((0,0,1.055),(0,0,1))],hole=lambda c:c.z<1.055 and abs(c.x)<.185,mass=.62,bend=3.2,shrink=-.035,thick=.004,quality=6)
+    skirt(p,j['o'],1.055,.330,rows=54,flare=1.22,back=1.15); say('coat',len(j['o'].data.vertices))
     def pins(g,c):
         if c.z>1.375 and abs(c.x)<.10: return 1
         if abs(c.z-1.058)<.024 and abs(c.x)<.22: return .85
@@ -57,7 +71,7 @@ def bakecoat():
     p.simulate(24,24,pins=pins); say('sim'); import json
     H=dict(H={k:[list(a),list(b)] for k,(a,b) in p.H.items()},M={k:[list(r) for r in m] for k,m in p.M.items()}); keepo={p.body,j['o'],p.hi['hands'],p.hi['head'],*p.eyes}; names=dict(body=p.body.name,coat=j['o'].name,hands=p.hi['hands'].name,head=p.hi['head'].name,eyeL=p.eyes[0].name,eyeR=p.eyes[1].name)
     for k,n in names.items(): o=bpy.data.objects[n]; o.parent=None; o.name='mo_'+k; o.data.materials.clear()
-    p.body['info']=json.dumps(H); os.makedirs(HERE+'/raw',exist_ok=True); bpy.data.libraries.write(HERE+'/lib/mother_coat.blend',keepo,compress=True); say('saved'); return p
+    p.body['info']=json.dumps(H); os.makedirs(HERE+'/raw',exist_ok=True); bpy.data.libraries.write(LIBO+'/mother_coat.blend',keepo,compress=True); say('saved'); return p
 if N=='bakecoat':
     bakecoat(); c=(0,-.05,.85); clay('a',c,(.75,1,.1),1.8); clay('b',c,(1,0,0),1.8); clay('c',c,(0,-1,0),1.8); clay('d',c,(-.3,1,0),1.8); clay('e',(.05,0,1.2),(.6,1,.3),.7,700,900)
 # ---------- the baby dress: two joined panels of cotton with real gathers, hung on a small wooden hanger and simulated ----------
@@ -128,5 +142,5 @@ def bakedress():
     # a breath of air so front and back are not mirror images
     bpy.ops.object.effector_add(type='WIND',location=(.3,-1,-.2)); f=bpy.context.object; f.rotation_euler=Vector((-.25,1,.05)).to_track_quat('Z','Y').to_euler(); f.field.strength=9; f.field.noise=5
     for i in range(1,41): S.frame_set(i)
-    q=freeze(d,'md_dress'); bpy.data.objects.remove(d); q.data.materials.clear(); say('dress sim'); bpy.data.libraries.write(HERE+'/lib/mother_dress.blend',{q},compress=True); say('saved')
+    q=freeze(d,'md_dress'); bpy.data.objects.remove(d); q.data.materials.clear(); say('dress sim'); bpy.data.libraries.write(LIBO+'/mother_dress.blend',{q},compress=True); say('saved')
 if N=='bakedress': bakedress(); c=(0,0,-.17); clay('a',c,(0,-1,0),.56,900,900); clay('b',c,(.7,-1,.2),.56,900,900); clay('c',c,(1,.1,0),.56,900,900)
