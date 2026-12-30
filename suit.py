@@ -15,7 +15,7 @@ suitman(name, pose_fn, cloth_colour, hat, hair_style, age, skin_colour, ...)
   edge           where the table starts in front of him (y in his space, -.24)
   full           True: trousers simulated and shoes built (standing, full figure). False: cheap trousers, no shoes
   hi             True for close-ups: finer cloth grid, more hair, real stubble hairs
-helpers for pose_fn: arm() puts a wrist (and elbow) on the table, look() turns neck+head to a point, headpt() posed head landmark,
+helpers for pose_fn: arm() puts a wrist (and elbow) on the table (2 numbers = hand settles on it), settle() rests a hand on any height, look() turns neck+head to a point, headpt() posed head landmark,
   handpt() finished finger/hand position after the sim (for cigarettes, pens): man.handpt('index2','R')
 """
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -56,6 +56,12 @@ class Suit(Person):
         s.bn=[g.name for g in s.body.vertex_groups]; W=np.zeros((len(R),len(s.bn)),np.float32)
         for v in me.vertices:
             for g in v.groups: W[v.index,g.group]=g.weight
+        # the skull and jaw move as one hard piece (auto weights shear the face and lose the eyes)
+        hd_=np.isin(s.dom,['head','neck']); k_=sm(s.R0[:,2]-(1.455+.35*(s.R0[:,1]+.10)),0,.030)*hd_; W=W/np.maximum(W.sum(1,keepdims=True),1e-6); W*=(1-k_)[:,None]; W[:,s.bn.index('head')]+=k_; vg=s.body.vertex_groups
+        for i in np.nonzero(k_)[0]:
+            for g in range(len(s.bn)):
+                if W[i,g]>.0005: vg[g].add([int(i)],float(W[i,g]),'REPLACE')
+                elif any(q.group==g for q in me.vertices[int(i)].groups): vg[g].remove([int(i)])
         s.Wb=W/np.maximum(W.sum(1,keepdims=True),1e-6); s.kd=KDTree(len(R)); [s.kd.insert(c,i) for i,c in enumerate(R)]; s.kd.balance(); s.ed=np.array([e.vertices[:] for e in me.edges])
         # smooth body = what tailoring follows
         q=R.copy(); nb=np.bincount(s.ed.ravel(),minlength=len(q))[:,None]
@@ -296,7 +302,15 @@ def arm(p,S_,wrist,hand=None,palm=(0,0,-1),pole=None):
         for a in range(0,115,6):
             r=math.radians(a); pole=tuple(sh+Vector((g*math.sin(r),.25,-math.cos(r)))); e=p.limb('uarm.'+S_,'farm.'+S_,w,pole)
             if e.y>p.edge-.03 or e.z>tz+.052: break
-    p.reach(S_,tuple(w),pole,hand,palm)
+    p.arms[S_]=[S_,w,hand,palm,None]; p.reach(S_,tuple(w),pole,hand,palm)
+    if len(wrist)<3: p.rest_arms.add(S_)
+def settle(p,S_,top=None,squash=.0025):
+    "after posing and curling: lift or lower the whole arm until the underside of the hand rests on `top` (his space)"
+    a=p.arms[S_]; top=(p.table/p.sc) if top is None else top; ix=np.array([d.endswith('.'+S_) and d[:4] in('hand','thum','inde','midd','ring','litt') for d in p.dom])
+    for k in range(3):
+        p.up(); M=np.array([np.array(p.pb[b].matrix@p.pb[b].bone.matrix_local.inverted()) for b in p.bn]); H=np.c_[p.rest[ix],np.ones(ix.sum())]; z=np.einsum('ij,jl,il->i',p.Wb[ix],M[:,2,:],H); e=top-squash-float(np.sort(z)[8]); a[1]=a[1]+Vector((0,0,e))
+        if abs(e)<.0008: break
+        arm(p,S_,tuple(a[1]),a[2],a[3],a[4])
 def look(p,to,k=1.):
     "turn neck and head toward a point in his space"
     p.up(); M=p.pb['head'].matrix@p.pb['head'].bone.matrix_local.inverted(); f=(M.to_3x3()@Vector((0,-1,-.05))).normalized(); e=M@Vector((0,-.13,1.573)); q=f.rotation_difference((Vector(to)-e).normalized())
@@ -308,7 +322,8 @@ def suitman(name,pose_fn,cloth_colour=(.030,.030,.035),hat=None,hair_style='side
     RR=np.random.default_rng(seed*77+5)
     if isinstance(face,int): RR=np.random.default_rng(face); face=None
     face=face or {k:float(np.clip(RR.normal()*.55,-1,1)) for k in FACES}
-    p=Suit('male',name,height); p.sc=p.scale; p.table=table; p.edge=edge; p.parts=[]; p.style=hair_style; p.recede={'recede':1.,'bald':1.3,'slick':.45}.get(hair_style,.15+.3*age); p.prep(face,age,bulk); p.scalpdata(); pose_fn(p)
+    p=Suit('male',name,height); p.sc=p.scale; p.table=table; p.edge=edge; p.parts=[]; p.arms={}; p.rest_arms=set(); p.style=hair_style; p.recede={'recede':1.,'bald':1.3,'slick':.45}.get(hair_style,.15+.3*age); p.prep(face,age,bulk); p.scalpdata(); pose_fn(p)
+    if table: [settle(p,S_) for S_ in sorted(p.rest_arms)]
     wl=fabric(name+'_wool',cloth_colour,wear=.28,stripe=stripe); sh=fabric(name+'_shirt',shirt,'cotton',wear=.12); ti=fabric(name+'_tie',tie,'cotton',wear=.5,rough=.55)
     p.jacket(wl,vox or (.0095 if hi else .0118)); p.trousers(wl,full); p.simulate(*frames,pins=lambda g,c:p.pinjacket(c) if g is p.jg else (1 if c.z>1.03 else .05)); print('::sim',name,'%.0f'%(time.time()-T0),flush=True)
     o=p.jg['o']; tz=(table/p.sc) if table else None
