@@ -41,7 +41,7 @@ for n,f,t,ph in S:
     q5=f'bb/{n:02d}.jpg'
     if os.path.exists(q5) and os.path.getmtime(q5)>os.path.getmtime(p) and os.path.exists(q5+'.src') and open(q5+'.src').read()==p: T.append((n,Image.open(q5).convert('RGB'))); continue
     open(q5+'.src','w').write(p)
-    im=Image.open(p).convert('RGB').resize((W,H)); im=grade(im); im=phone(im,n) if ph else im; im=cap(im,t,{1:130,11:90,19:60,20:120,4:30}.get(n,0)); im.save(f'bb/{n:02d}.jpg',quality=92); T.append((n,im))
+    im=Image.open(p).convert('RGB').resize((W,H)); im=grade(im); im=phone(im,n) if ph else im; im=cap(im,t,{1:130,10:130,12:130,15:150,11:90,19:60,20:120,4:30}.get(n,0)); im.save(f'bb/{n:02d}.jpg',quality=92); T.append((n,im))
 def grid(items,out,cols,w):
     h=w*16//9; g=14; r=-(-len(items)//cols); c=Image.new('RGB',(cols*(w+g)+g,r*(h+g)+g),(14,10,10)); d=ImageDraw.Draw(c); f=ImageFont.truetype(A,w//11)
     for i,(n,im) in enumerate(items): x=g+i%cols*(w+g); y=g+i//cols*(h+g); c.paste(im.resize((w,h),Image.LANCZOS),(x,y)); d.rectangle((x,y,x+w//6,y+w//7),fill=(120,8,12)); d.text((x+w//12,y+w//14),str(n),font=f,fill='white',anchor='mm')

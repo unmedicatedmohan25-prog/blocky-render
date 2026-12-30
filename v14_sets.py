@@ -146,9 +146,9 @@ def chair(l,yaw,m,wd):
     o+=[ball((s*.295,.012,.46+i*.045),.006,getm('hbrass',lambda:mat('hbrass',(.5,.32,.12),.3,1.))) for s in(-1,1) for i in range(16)]; bpy.context.view_layer.update()
     for q in o: q.matrix_basis=M4@q.matrix_basis
 def snowfall(x0,x1,y0,y1,z0,z1,n,seed=1,r=(.004,.009)): g=np.random.default_rng(seed); V,F=ell(6,4); q=g.uniform(*r,n); m=getm('flake',lambda:mat('flake',(.80,.84,.90),.8)); o=many('snowfall',V,F,np.stack([g.uniform(x0,x1,n),g.uniform(y0,y1,n),g.uniform(z0,z1,n)],-1),rotr(n),np.stack([q,q,q*1.2],-1),m); return o
-def beamline(a,b,e=9.,r=.0035):
+def beamline(a,b,e=4.5,r=.0021):
     "the radio beam drawn as light, thin and red; also stains whatever it lands on"
-    m=getm('beamm',lambda:mat('beamm',(1,.004,.006),.5,e=e)); o=rod(a,b,r,m); o.name='beam'; o.visible_shadow=False; a,b=Vector(a),Vector(b); H_=volbase('halo'); M,L,v=H_; v.inputs['Emission Color'].default_value=(1,.006,.008,1); P=co(M,'obj'); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); q=ma(M,'SQRT',ma(M,'ADD',ma(M,'POWER',s.outputs[0],2.),ma(M,'POWER',s.outputs[1],2.))); d=noi(M,co(M),5,5,.6); L.new(ma(M,'MULTIPLY',ma(M,'POWER',ma(M,'MAXIMUM',ma(M,'SUBTRACT',1.,ma(M,'DIVIDE',q,.045)),0.),2.),ma(M,'MULTIPLY',thr(M,d,.3,.7,1,.25),2.2)),v.inputs['Emission Strength']); rod(a,b,.045,M); point(b+(a-b).normalized()*.10,1.1,(1,.01,.012),.015); return o
+    m=getm('beamm',lambda:mat('beamm',(1,.004,.006),.5,e=e)); o=rod(a,b,r,m); o.name='beam'; o.visible_shadow=False; a,b=Vector(a),Vector(b); H_=volbase('halo'); M,L,v=H_; v.inputs['Emission Color'].default_value=(1,.006,.008,1); P=co(M,'obj'); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); q=ma(M,'SQRT',ma(M,'ADD',ma(M,'POWER',s.outputs[0],2.),ma(M,'POWER',s.outputs[1],2.))); d=noi(M,co(M),5,5,.6); L.new(ma(M,'MULTIPLY',ma(M,'POWER',ma(M,'MAXIMUM',ma(M,'SUBTRACT',1.,ma(M,'DIVIDE',q,.045)),0.),2.),ma(M,'MULTIPLY',thr(M,d,.3,.7,1,.25),2.2)),v.inputs['Emission Strength']); rod(a,b,.045,M); point(b+(a-b).normalized()*.10,.34,(1,.01,.012),.015); return o
 def study(night=False,beam_=False,open_=0.,eagle=True,N=760):
     """ambassador's study. Room x -2.7..2.7, y -3..2.6, 3.1 high. The eagle hangs at (0,2.6,2.02) behind the desk (desk top z=.78, y .95..1.75).
     Standing spots: behind the desk (0,2.05) seated or standing; in front (-1..1, 0); at the wall under the eagle (.75,2.2); in the dark by the curtain (-2.2,1.95); door (-1.9,2.5) stands open an inch. night=True puts the lamp out."""
@@ -281,7 +281,7 @@ def vanroom():
         box((x,-.6,2.31),(.05,1.86,.03),gm,.004)
     for z,h in((1.375,.05),(2.125,.05)): box((.11,.36,z),(1.36,.07,h),gm,.006)
     for x in(-.545,.765): box((x,.36,1.75),(.05,.07,.80),gm,.006)
-    box((.11,.375,1.75),(1.27,.004,.74),frostm('vanpane',1.36,1.7),0).visible_shadow=False; box((-1.30,-.6,1.45),(.03,1.86,1.62),pl,.002)
+    box((.11,.375,1.75),(1.27,.004,.74),frostm('vanpane',1.36,5.4),0).visible_shadow=False; box((-1.30,-.6,1.45),(.03,1.86,1.62),pl,.002)
     # receiver
     c=Vector((-.62,.10,1.273)); W,D,H_=.52,.30,.40; box(c+Vector((0,0,H_/2)),(W,D,H_),gm,.010); f=c.y-D/2; pn=worn_('vpanel',(.050,.055,.052),(.03,.025,.02),(.22,.22,.21),.42,14,'obj',.2,.001,.63,.3,.2,.0005); box((c.x,f-.004,c.z+H_/2),(W-.03,.008,H_-.03),pn,.003)
     dl=mat('diall',(1,.012,.008),.35,e=3.2); fr=lambda P,m,x,z,y=-.008: (lambda q:setattr(q,'matrix_basis',Matrix.Translation((c.x+x,f+y,c.z+z))@Matrix.Rotation(1.5708,4,'X')))(lathe(P,m,(0,0,0),48,0)); fr([(0,.004),(.072,.004)],dl,-.10,.265); fr([(.071,.0),(.071,.010),(.083,.012),(.086,.0)],cr,-.10,.265)
@@ -302,7 +302,7 @@ def vanroom():
     box((.20,-.055,1.2765),(.15,.21,.006),bk,.001,(0,0,-.12)); box((.20,-.055,1.281),(.14,.20,.003),pp,0,(0,0,-.12)); [box((.195+.0004*k,.02-k*.012,1.2828),(.11-.03*(k%3==2),.0016,.0003),ink,0,(0,0,-.12)) for k in range(11)]; rod((.225,-.115,1.287),(.285,-.02,1.287),.0036,mat('pencil',(.38,.26,.06),.4))
     u=np.arange(120)/120*6.283; v=np.linspace(0,1,60); A,K=np.meshgrid(u,v); r_=np.interp(K,(0,.12,.30,.55,1),(.02,.13,.17,.19,.235))*(1+.10*K**1.5*np.sin(A*9+3*np.sin(A*2)+K*2)+.04*np.sin(A*4+K*7)); cl=fabric_('aerialcloth',(.15,.135,.10)); npm('cover',np.stack([1.02+r_*np.cos(A)*.80,.16+r_*np.sin(A)*.62,2.02-K*.62+.02*np.sin(A*5)*K],-1).reshape(-1,3),wrapF(60,120),cl) if 0 else npm('cover',np.stack([.98+r_*np.cos(A)*.75,.12+r_*np.sin(A)*.75,2.00-K*.60+.02*np.sin(A*5)*K],-1).reshape(-1,3),wrapF(60,120),cl)
     rod((.98,.12,1.40),(.98,.12,1.55),.02,cr); [tube([(c.x+.15+.02*i,c.y+.1,c.z+.40),(c.x+.2,.30,1.95+.03*i),(-.40,.31,2.14+.02*i),(.60,.31,2.16+.015*i),(.96,.18,2.03)],(.005,)*5,bk,8,8) for i in range(3)]
-    lathe([(.0,.05),(.02,.05),(.045,.0)],gm,(.16,-.28,2.235),24); ball((.16,-.28,2.222),.020,mat('vbulb',(1,.62,.30),.5,e=18)); spot((.16,-.28,2.215),(.10,-.03,1.27),20,112,(1,.62,.32),.8,.02); [lathe([(0,.47),(.17,.47),(.18,.45),(.17,.43),(0,.43)],leather('stool',(.05,.028,.018),(.18,.11,.07),.5,.9),(.25,-.78,.66),32,0)]; [rod((.25+.13*math.cos(t),-.78+.13*math.sin(t),.66),(.25+.09*math.cos(t),-.78+.09*math.sin(t),1.09),.012,gm) for t in(.8,2.37,3.94,5.5)]
+    lathe([(.0,.05),(.02,.05),(.045,.0)],gm,(.16,-.28,2.235),24); ball((.16,-.28,2.222),.020,mat('vbulb',(1,.62,.30),.5,e=18)).visible_shadow=False; area((.55,-1.35,2.15),(-.3,.1,1.40),7,.45,(1,.70,.44)); spot((.16,-.28,2.190),(.04,-.03,1.27),62,125,(1,.62,.32),.8,.02); [lathe([(0,.47),(.17,.47),(.18,.45),(.17,.43),(0,.43)],leather('stool',(.05,.028,.018),(.18,.11,.07),.5,.9),(.25,-.78,.66),32,0)]; [rod((.25+.13*math.cos(t),-.78+.13*math.sin(t),.66),(.25+.09*math.cos(t),-.78+.09*math.sin(t),1.09),.012,gm) for t in(.8,2.37,3.94,5.5)]
 def street(beam_=False,inside=True):
     """Van parked on a snowed street, house across the road. Van middle (0,-.6), road y 2..8, fence y 9.4, house front y 13.4, study window (1.2,13.4,3.6).
     Standing spots: driver's side of the road (-3..4, y 1.2), gate (-.3, 8.6). Operator: stool at (.25,-.78)."""
@@ -315,12 +315,12 @@ def museum():
     M=bpy.data.materials.new('case'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); t=q.nodes.new('ShaderNodeBsdfTransparent'); g=q.nodes.new('ShaderNodeBsdfGlossy'); x=q.nodes.new('ShaderNodeMixShader'); sm=noi(M,co(M),7,8,.7,(1,1,2.4),1.5); q.links.new(thr(M,sm,.45,.75,.45,.02),g.inputs['Roughness']); q.links.new(thr(M,sm,.55,.75,.085,.045),x.inputs[0]); q.links.new(t.outputs[0],x.inputs[1]); q.links.new(g.outputs[0],x.inputs[2]); q.links.new(x.outputs[0],o.inputs[0])
     for c,z in(((0,-.30,1.42),(.96,.008,1.04)),((-.476,0,1.42),(.008,.60,1.04)),((.476,0,1.42),(.008,.60,1.04)),((0,0,1.944),(.96,.60,.008))): box(c,z,M,0).visible_shadow=False
     st=mat('casest',(.25,.25,.25),.3,1.); [box((sx*.480,sy*.304,1.42),(.012,.012,1.05),st,.001) for sx in(-1,1) for sy in(-1,1)]; box((.0,-.20,.965),(.36,.004,.10),bpy.data.materials['paper'],.001,(-.75,0,0)); text('THE LISTENING EAGLE',(0,-.2065,.982),.022,ink,(.82,0,0)); text('REPLICA    REDRAWN',(0,-.232,.955),.015,ink,(.82,0,0))
-    world((.012,.015,.022),.4); spot((-.5,-.9,3.0),(0,.1,1.45),210,26,(1,.86,.68),.6,.05); spot((1.4,.9,2.8),(0,0,1.3),60,40,(.55,.70,1),1,.1); [spot((x,1.3,3.4),(x,1.55,1.2),40,50,(1,.86,.7),1,.1) for x in(-2,2)]; box((0,-.4,1.9),(8,3.6,3.7),volm('mair',.014),0); S.cycles.volume_bounces=0
+    world((.012,.015,.022),.4); spot((-.5,-.9,3.0),(0,.1,1.45),210,26,(1,.86,.68),.6,.05); spot((1.4,.9,2.8),(0,0,1.3),60,40,(.55,.70,1),1,.1); spot((0,-.9,2.2),(0,-.22,.965),14,14,(1,.88,.72),.7,.05); [spot((x,1.3,3.4),(x,1.55,1.2),40,50,(1,.86,.7),1,.1) for x in(-2,2)]; box((0,-.4,1.9),(8,3.6,3.7),volm('mair',.014),0); S.cycles.volume_bounces=0
 # ================= cameras =================
 def etest(o=0.,k=1): area((-.07,-.62,.99),(0,0,1.02),.9,.16,(1,.82,.62)); world((.02,.024,.03),.5); seal((0,0,1),0,o); box((0,.03,1),(3,.05,3),mat('w',(.05,.07,.06),.9),0); spot((-1.1*k,-.9,1.9),(0,0,1),75,40,(1,.80,.58),.8,.05); spot((1.2,-.7,.9),(0,0,1),12,40,(.55,.7,1),.8,.05)
 VIEWS={
- 'van':(street,((-.12,-1.28,1.76),(.13,.5,1.60),25,1.35,5.6)),
- 'van_beam':(lambda:street(True),((-.10,-1.05,1.80),(.42,4,2.02),32,9,8)),
+ 'van':(street,((.28,-1.34,1.80),(-.20,.3,1.56),24,1.35,6.3)),
+ 'van_beam':(lambda:street(True),((-.10,-1.05,1.80),(.42,4,2.14),32,9,8)),
  'street':(street,((-4.6,-5.2,1.75),(.6,8,2.55),30,8,5.6)),
  'study':(study,((-.25,-1.95,1.50),(.02,2.6,1.52),27,3.6,4)),
  'eagle_beam':(lambda:study(True,True,N=1000),((-.20,2.08,2.215),(-.018,2.56,2.140),58,.42,8)),
