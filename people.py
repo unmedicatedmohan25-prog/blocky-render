@@ -154,6 +154,24 @@ class Person:
         bm.to_mesh(q.data); bm.free()
         if m: q.data.materials.clear(); q.data.materials.append(m)
         d=q.modifiers.new('s','SOLIDIFY'); d.thickness=thick; d.offset=1; b=q.modifiers.new('b','BEVEL'); b.width=.0012; b.segments=2; u=q.modifiers.new('u','SUBSURF'); u.render_levels=1; u.levels=0; return q
+    def wrap(s,g,grid,off=.005,m=None,name='wrap',thick=.004,close=False,edge=.0012,taper=None):
+        "clean-edged lapel, belt, flap or strap: rows of rest-space points laid on the finished cloth, so they follow every fold with smooth borders"
+        o=g['o']; key='_bv'
+        if key not in g:
+            me=o.data; me.calc_loop_triangles(); R=[Vector(a.vector) for a in me.attributes['rest'].data]; T=[tuple(t.vertices) for t in me.loop_triangles]; g[key]=(BVHTree.FromPolygons(R,T),R,T,[v.co.copy() for v in me.vertices],[v.normal.copy() for v in me.vertices])
+        bv,R,T,P,Nn=g[key]; from mathutils.interpolate import poly_3d_calc as bc
+        bm=bmesh.new(); rl=bm.verts.layers.float_vector.new('rest'); prev=None; V=[]
+        for i,row in enumerate(grid):
+            r=[]
+            for j,q in enumerate(row):
+                q=Vector(q); h=bv.find_nearest(q); t=T[h[2]]; w=bc([R[k] for k in t],h[0]); c=sum((P[k]*x for k,x in zip(t,w)),Vector()); n=sum((Nn[k]*x for k,x in zip(t,w)),Vector()).normalized(); f=taper(i/(len(grid)-1),j/max(1,len(row)-1)) if taper else 1; v=bm.verts.new(c+n*(off*f)); v[rl]=q; r.append(v)
+            if prev:
+                k=len(r); [bm.faces.new((prev[j],prev[(j+1)%k],r[(j+1)%k],r[j])) for j in range(k if close else k-1)]
+            prev=r; V.append(r)
+        for _ in range(3): bmesh.ops.smooth_vert(bm,verts=[v for v in bm.verts if not v.is_boundary],factor=.4,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+        q=M_(bm,m or g['m'],o.name+'_'+name); q.parent=s.root
+        co=sum((v.co for v in q.data.vertices),Vector())/len(q.data.vertices); p0=q.data.polygons[len(q.data.polygons)//2]; nn=bv.find_nearest(Vector(q.data.attributes['rest'].data[p0.vertices[0]].vector)); sg=1 if p0.normal.dot(Nn[T[nn[2]][0]])>0 else -1
+        d=q.modifiers.new('s','SOLIDIFY'); d.thickness=thick; d.offset=sg; b=q.modifiers.new('b','BEVEL'); b.width=edge; b.segments=2; b.limit_method='ANGLE'; u=q.modifiers.new('u','SUBSURF'); u.render_levels=1; u.levels=0; return q
     def pin(s,bone,objs):
         "rigid thing modelled in rest space (hat, glasses, badge) that rides on a bone"
         for o in objs: o.matrix_world=s.M[bone]@o.matrix_world; o.parent=s.root
