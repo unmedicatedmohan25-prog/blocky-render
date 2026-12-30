@@ -320,12 +320,52 @@ def v_shoes():
     C,D=inside(nose=True); [setattr(o,'visible_camera',False) for o in C['far']]; worklamp((-.95,2.35,BED+3.3),BED+4.2,120); strip((1.45,2.9,BED+1.6),(.1,2.0,BED+1.6),30,.25,1.6); torch((1.25,3.02,BED+1.15),(-.05,2.90,BED+.05),70,70,(1,.84,.60)); spot((1.5,-1,BED+3.9),(0,1.8,BED+2.4),60,60,(.50,.66,1),1,.12); fog(.018,(0,0,BED+2.2),(3.2,6.3,4.0))
 def v_engine(): P,O=engine_bay(); eng_light(); return P
 def v_seal(): P,O=engine_bay(); eng_light(); spot(P+V((-.42,-.62,.42)),P+V((0,0,.05)),16,26,(1,.88,.70),.9,.015); spot(P+V((.35,-.40,.30)),P+V((.02,.3,.05)),7,60,(.50,.66,1),1,.05); return P
+# ---------- exhibition hall, rail booth, forger's bench ----------
+def hall(craft=True):
+    "exhibition hall 18 x 30 m, floor z 0. Stand 3.6 x 6.2 m, .45 high, centre (0,0); craft nose towards -y (camera side) at y -2.7. Crowd: ring x +-3.2..6, y -7..5"
+    fl=rockm('marb',(.12,.115,.105),.8,False); b=fl.node_tree.nodes['Principled BSDF']; [fl.node_tree.links.remove(l) for l in list(b.inputs['Roughness'].links)+list(b.inputs['Normal'].links)]; b.inputs['Roughness'].default_value=.12; box((0,4,-.05),(22,40,.1),fl,0); wl=plastm('hallw',(.22,.215,.19)); boxes([((0,15,6),(22,.5,12)),((-10,4,6),(.5,40,12)),((10,4,6),(.5,40,12))],wl,0)
+    for s in(-1,1):
+        for y in(-6,0,6,12): lathe([(.62,0),(.62,.25),(.50,.35),(.46,.6),(.42,9.4),(.60,9.7),(.60,10)],wl,40,(s*6.8,y,0))
+    boxes([((0,0,.225),(3.7,6.3,.45))],plankm('standw',(.16,.145,.115),0,.2),.02); boxes([((0,0,.455),(3.6,6.2,.02))],wool('standc',(.035,.036,.042),False),.004); br=metalm('brass',(.40,.28,.11),.15,.22,.95,0,4); rp=leather('rope',(.42,.004,.010),(.50,.04,.04),.75,2) if not craft else leather('ropeg',(.10,.085,.06),(.2,.17,.12),.8,2); P=[(-2.6,-4.0),(0,-4.2),(2.6,-4.0),(2.9,0),(2.6,4),(-2.6,4),(-2.9,0),(-2.6,-4.0)]
+    for x,y in P[:-1]: lathe([(0,0),(.16,0),(.16,.02),(.05,.05),(.025,.08),(.022,.92),(.045,.95),(.045,.99),(0,1.02)],br,40,(x,y,0))
+    for a,c in zip(P,P[1:]): tube([V((a[0]+(c[0]-a[0])*t,a[1]+(c[1]-a[1])*t,.93-.24*math.sin(t*math.pi))) for t in np.linspace(0,1,9)],(.021,)*9,rp,14,5)
+    boxes([((1.25,-3.35,.85),(.46,.03,.32),(-.4,0,0)),((1.25,-3.32,.62),(.04,.04,.4))],br,.004); boxes([((1.25,-3.372,.855),(.41,.004,.27),(-.4,0,0))],mat('page',(.44,.39,.29),.9,noise=9) if 'page' not in bpy.data.materials else bpy.data.materials['page'],0)
+    if craft:
+        before=set(bpy.data.objects); lunik(.46,False,True,False,True); bpy.context.view_layer.update(); T=Matrix.Rotation(math.pi,4,'Z')
+        for o in set(bpy.data.objects)-before: o.matrix_world=T@o.matrix_world
+        bn=wool('banner',(.33,.003,.008),False); [sheet(lambda u,v,x=x:V((x+(u-.5)*1.5,14.55-.10*math.sin(u*14+v*1.3)-.05*math.sin(u*31),10.2-6.6*v)),90,20,bn) for x in(-4.6,0,4.6)]; spot((-3.8,-7.5,7.6),(0,-.8,2.2),2600,34,(1,.86,.66),.5,.12); strip((3.6,-3.5,6.0),(0,-.5,2.3),260,.5,5,(.55,.70,1)); spot((0,6,9.5),(0,14.6,6.5),1500,80,(1,.84,.62),1,.3)
+    else: spot((0,-1.5,9.5),(0,0,.4),3600,30,(1,.90,.74),.35,.10)
+    for x in(-3.2,0,3.2) if not craft else (): box((x,14.7,6.4),(1.7,.06,4.2),glow('dawnw',(.30,.42,.62),1.4),0); boxes([((x+q,14.64,6.4),(.06,.06,4.2)) for q in(-.85,-.28,.28,.85)]+[((x,14.64,6.4+q),(1.7,.06,.06)) for q in(-2.1,-.7,.7,2.1)],mat('winb',(.02,.02,.02),.7),0)
+    world((.012,.016,.024),.35); fog(.010,(0,4,5),(19,24,10))
+def booth():
+    "rail yard at night. Lit booth 2.3 x 2.0 at (0,2.5), window towards -y, sill z 1.02. Checker sits at (0,2.7). Standing outside: x -2..2, y -2..1"
+    g=rockm('ballast',(.085,.078,.068),2.2); sheet(lambda u,v:V((-16+32*u,-8+40*v,.05*nz.noise(V((u*20,v*24,0)))+.02*nz.noise(V((u*120,v*140,0))))),240,260,g); pebbles(g,900,lambda q:(q.uniform(-4,5),q.uniform(-5,3),.0),(.012,.05),4); wd=plankm('boow',(.085,.090,.075),2,.45,1); W,D,cy=1.15,1.0,2.5
+    boxes([((-W+.09*k+.045,cy-D,.50),(.086,.04,1.0)) for k in range(25)]+[((-W+.09*k+.045,cy-D,2.33),(.086,.04,.46)) for k in range(25)]+[((s*W,cy-D+.09*k+.045,1.28),(.04,.086,2.56)) for s in(-1,1) for k in range(22)],wd,.002); box((0,cy+D,1.28),(2.3,.04,2.56),plankm('booi',(.20,.15,.095),0,.2),0); boxes([((0,cy,2.62),(2.8,2.5,.10),(.05,0,0))],metalm('corr',(.13,.135,.13),.7,.5,.5,0,1.1),.01); fr=plankm('winf',(.20,.19,.155),0,.4); boxes([((0,cy-D-.02,z),(2.3,.07,.06)) for z in(1.02,2.10)]+[((x,cy-D-.02,1.56),(.05,.07,1.1)) for x in(-1.12,-.38,.38,1.12)]+[((0,cy-D+.20,1.02),(2.2,.50,.035))],fr,.004); box((0,cy,.02),(2.3,2,.04),wd,0)
+    boxes([((-.14,cy-D+.10,1.055),(.23,.31,.008),(.0,0,.12))],plankm('clip',(.13,.075,.04),1,.1),.002); pg=mat('page',(.44,.39,.29),.9,noise=9) if 'page' not in bpy.data.materials else bpy.data.materials['page']; boxes([((-.14,cy-D+.09,1.0605),(.205,.27,.002),(0,0,.12))],pg,0); mug((.42,cy-D+.12,1.04),.5); wr=metalm('wire',(.10,.095,.09),.75,.5,.7,0,5); lathe([(0,0),(.20,0),(.22,.05),(.22,.62),(.16,.72),(.06,.75),(.055,1.9),(0,1.9)],metalm('stove',(.03,.03,.03),.5,.6,.3),36,(.78,cy+.55,.04)); rod((.78,cy+.55,1.9),(.78,cy+.55,3.35),.055,wr); lathe([(0,.10),(.11,.085),(.155,.012),(.19,.0),(.18,-.004),(.0,.02)],wool('hatw',(.05,.045,.038),False),48,Matrix.Translation((-.62,cy+D-.05,1.95))@Matrix.Rotation(math.pi/2,4,'X')); bulb((.0,cy-.15,2.05),2.55,85,True,.16)
+    ru=metalm('rail',(.16,.15,.14),.55,.35,.8,0,2); sl=plankm('sleep',(.05,.036,.026),0,.3,1)
+    for x in(-3.6,3.9,7.6): boxes([((x+q*.72,12,.17),(.07,40,.14)) for q in(-1,1)],ru,.008); boxes([((x,-7+.62*k,.05),(2.4,.24,.14)) for k in range(62)],sl,.01)
+    fc=plankm('freight',(.12,.050,.032),2,.4,1)
+    for x,y in((3.9,9.5),(3.9,19),(-3.6,15)): boxes([((x+s*1.4,y-4.1+.2*k,2.35),(.05,.195,2.6)) for s in(-1,1) for k in range(42)]+[((x-1.3+.2*k,y-4.15,2.35),(.195,.05,2.6)) for k in range(14)],fc,.003); boxes([((x,y,3.72),(3.0,8.5,.12)),((x,y,.98),(2.8,8.5,.16))]+[((x+q,y-4.2,2.35),(.09,.05,2.6)) for q in(-1.3,1.3)],wr,.02); [lathe([(0,-.06),(.44,-.06),(.46,.06),(0,.06)],wr,40,Matrix.Translation((x+s*.72,y+q,.62))@Matrix.Rotation(math.pi/2,4,'Y')) for s in(-1,1) for q in(-3,-2,2,3)]
+    sky((.016,.020,.028),(.004,.006,.011),(.030,.034,.042),1.,.7); spot((9,16,9),(1,3,1.5),2600,60,(.48,.64,1),1,.4); spot((-7,-5,5),(0,2,1.4),240,50,(.55,.70,1),1,.3); fog(.016,(0,10,4),(30,34,8))
+def forger():
+    "workbench top z .80, centre (0,0). Real seal at (-.045,0), blank copy at (.045,0); stamp standing at (.13,.07). Forger sits at y < -.45"
+    boxes([((0,-.4+.2*k,.78),(1.6,.196,.04)) for k in range(6)],plankm('benchw',(.11,.070,.042),0,.25,1),.003); Z=.801; box((0,0,Z+.003),(.30,.20,.006),leather('mat15',(.030,.045,.038),(.09,.11,.09),.8,1),.002)
+    for x in(-.045,.045):
+        before=set(bpy.data.objects); seal((0,0,0),sc=1.5); bpy.context.view_layer.update(); T=Matrix.Translation((x,-.01,Z+.014))@Matrix.Rotation(-math.pi/2,4,'X')
+        for o in set(bpy.data.objects)-before: o.matrix_world=T@o.matrix_world
+    st=metalm('plst',(.17,.17,.165),.35,.28,.92,1,14); hw=leather('handle',(.13,.075,.040),(.22,.15,.09),.5,2); lathe([(0,0),(.020,0),(.021,.004),(.021,.030),(.012,.036),(.012,.046)],st,40,(.145,.060,Z)); lathe([(.012,.044),(.017,.055),(.014,.075),(.020,.100),(.017,.118),(0,.122)],hw,40,(.145,.060,Z)); lathe([(.026,0),(.030,.0),(.030,.034),(.024,.040),(.026,.036)],mat('loupe',(.012,.012,.012),.3),48,(-.15,.075,Z)); lathe([(0,.022),(.026,.022)],glassm(),40,(-.15,.075,Z)); [tube([(-.06,-.085+s*.004,Z+.004),(.02,-.085+s*.0065,Z+.006),(.075,-.085+s*.0015,Z+.003)],(.0022,.0024,.0008),st,10,8) for s in(-1,1)]
+    pliers((.12,-.095,Z+.012),(0,0,2.7)); q=random.Random(3); [ball((q.uniform(-.13,.13),q.uniform(-.09,.05),Z+.007),q.uniform(.0008,.002),bpy.data.materials['sealred'],(1.6,1,.5)) for _ in range(26)]; c=(.30,.36,Z); lathe([(0,-.03),(.075,-.03),(.080,0),(.074,.012),(.070,.004),(0,.004)],metalm('brass',(.40,.28,.11),.15,.22,.95,0,4),60,Matrix.Translation((c[0],c[1],Z+.085))@Matrix.Rotation(math.pi/2,4,'X')); lathe([(0,.006),(.069,.006)],mat('dial',(.46,.43,.35),.6),60,Matrix.Translation((c[0],c[1],Z+.085))@Matrix.Rotation(math.pi/2,4,'X')); boxes([((c[0]+.013,c[1]-.012,Z+.0925),(.004,.002,.034),(0,1.047,0)),((c[0],c[1]-.013,Z+.111),(.0025,.002,.052))]+[((c[0]+.058*math.sin(t),c[1]-.009,Z+.085+.058*math.cos(t)),(.0025,.001,.009),(0,t,0)) for t in np.linspace(0,5.76,12)],ink,0)
+    en=metalm('shade',(.030,.050,.040),.35,.3,0,1,3); lathe([(0,.10),(.03,.10),(.09,.03),(.095,0),(.092,.002),(.028,.09)],en,50,Matrix.Translation((-.20,.22,Z+.37))@Matrix.Rotation(-.45,4,'Y')@Matrix.Rotation(.35,4,'X')); tube([(-.24,.27,Z+.46),(-.36,.34,Z+.40),(-.34,.36,Z+.2),(-.33,.36,Z)],(.009,)*4,en,12,8); spot((-.20,.21,Z+.36),(0,0,Z),20,75,(1,.80,.54),.6,.02); area((.6,-.3,Z+.7),(0,0,Z),1.0,.4,(.50,.66,1)); world((.012,.016,.024),.12)
 S15=(-.4084,-2.35,BED+AX-.7682)
 VIEWS15={
- 'yard_night':(lambda:yard('pried'),('15_yard_night',(-5.2,-9.6,1.05),(-.35,0,3.10),27,10.5,5.6,6,.7)),
+ 'hall':(hall,('15_hall',(-3.0,-9.2,1.25),(.1,0,2.55),29,7.5,5,6,.4)),
+ 'stand':(lambda:hall(False),('15_stand',(-.5,-9.4,1.35),(0,1,2.4),28,7,5,6,.5)),
+ 'booth':(booth,('15_booth',(-1.5,-4.6,1.35),(.25,2.5,1.75),30,6.3,5,6,.6)),
+ 'forger':(forger,('15_forger',(.02,-.42,1.22),(.02,.045,.815),42,.58,4,6,.4)),
+ 'yard_night':(lambda:yard('pried'),('15_yard_night',(-5.2,-9.6,1.05),(-.35,0,3.10),27,10.5,5.6,6,1.0)),
  'yard_flood':(lambda:yard('pried',mood='flood',mist=.0030),('15_yard_flood',(-5.2,-9.6,1.05),(-.35,0,3.25),28,10.5,5.6,6)),
  'nose':(v_nose,('15_nose',(.16,1.72,BED+AX+1.62),(-.02,1.24,BED+AX+.50),30,.86,5,7,.4)),
- 'shoes':(v_shoes,('15_shoes',(.30,3.52,BED+.27),(-.06,2.2,BED+.50),23,.58,6,7,.7)),
+ 'shoes':(v_shoes,('15_shoes',(.30,3.52,BED+.27),(-.06,2.2,BED+.86),23,.58,6,7,.7)),
  'inside':(v_inside,('15_inside',(-.66,4.85,BED+1.75),(.03,.6,BED+1.98),25,2.9,4,7,.5)),
  'inside_top':(v_inside_top,('15_inside_top',(-.5,-3.6,BED+5.7),(.05,.2,BED+1.9),25,3.6,4,7,.5)),
  'engine':(v_engine,('15_engine',(-.35,-4.55,BED+1.90),(-.02,-2.3,BED+1.80),27,2.2,4,7,.5)),

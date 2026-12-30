@@ -142,6 +142,7 @@ class Person:
         if glove: me.materials.append(glove)
         H_=np.array([any(k in d for k in('hand','thumb','index','middle','ring','little')) for d in dm]); bm=bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
         if glove:
+            for S_ in('L','R'): H_|=(dm=='farm.'+S_)&(np.linalg.norm(s.rest-np.array(s.J['hand.'+S_][0]),axis=1)<.085)     # glove cuff under the sleeve
             bm.normal_update()
             for v in bm.verts:
                 if H_[v.index]: v.co+=v.normal*.0014

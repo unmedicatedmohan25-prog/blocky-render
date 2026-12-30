@@ -392,7 +392,7 @@ def aircraft(falling=True):
         a=np.linspace(-2.2,2.2,64); V,F=ell(8,4); many('rivet',V,F,np.stack([(R-.036)*np.sin(a),0*a+y-.021,C[1]+(R-.036)*np.cos(a)],-1),rotz(0*a),np.tile([.006,.003,.006],(64,1)),al)
     for t in np.linspace(-2.1,2.1,17): box((.0+(R-.012)*math.sin(t),3.3,C[1]+(R-.012)*math.cos(t)),(.022,11.4,.022),gr,0,(0,t,0))
     # floor with the hole
-    x0,x1,y0,y1=-.40,.40,.95,2.35; fl=worn_('flooral',(.105,.105,.10),(.03,.024,.016),(.21,.205,.19),.55,6,met=0,edge=.004,chips=.60,streak=0)
+    x0,x1,y0,y1=-.40,.40,.95,2.35; fl=worn_('flooral',(.105,.105,.10),(.03,.024,.016),(.21,.205,.19),.95,6,met=0,edge=.004,chips=.60,streak=0)
     for l,s in(((0,(-2.4+y0)/2,-.012),(2.0,y0+2.4,.024)),((0,(y1+9)/2,-.012),(2.0,9-y1,.024)),(((-1.+x0)/2,(y0+y1)/2,-.012),(1.+x0,y1-y0,.024)),(((1.+x1)/2,(y0+y1)/2,-.012),(1.-x1,y1-y0,.024))): box(l,s,fl,.002)
     for l,s in(((x0,(y0+y1)/2,-.17),(.02,y1-y0,.36)),((x1,(y0+y1)/2,-.17),(.02,y1-y0,.36)),((0,y0,-.17),(x1-x0,.02,.36)),((0,y1,-.17),(x1-x0,.02,.36))): box(l,s,gr,.003)
     for l,s in(((x0-.02,(y0+y1)/2,.012),(.045,y1-y0+.08,.022)),((x1+.02,(y0+y1)/2,.012),(.045,y1-y0+.08,.022)),((0,y0-.02,.012),(x1-x0,.045,.022)),((0,y1+.02,.012),(x1-x0,.045,.022))): box(l,s,al,.005)
@@ -432,7 +432,7 @@ def pasture(low=True,cam=None):
     A=np.array(P); near=lambda x,y,r:np.min(np.hypot(np.asarray(x)[...,None]-A[:14,0],(np.asarray(y)[...,None]-A[:14,1])*(.75)),-1)>r
     if low: lawn(150000,cam,26,.55,past_h,lambda x,y:near(x,y,.031)&((y>.05)|(np.abs(x-.02)>.052+.06*rng.random(x.shape))),.085,.0030,gm,rmin=.10,clump=1.2,lean=.5)
     else: lawn(300000,cam,30,.55,past_h,lambda x,y:near(x,y,.034),.10,.0036,gm,rmin=.8,clump=1.1,lean=.5)
-    cm=cakem('cakewet'); h=hero_cake(cm,1,True,900,520,'marked_cake'); h.location=(.02,.0,float(past_h(.02,0))+.0120); h.rotation_euler=(.36,.07,.10); Q=np.array([(x,y,float(past_h(x,y))+.013+.006*random.random()) for x,y in P[1:]]); cakes(Q[:13],cm,'cakes',180,100,.16); cakes(Q[13:],cm,'cakes_far',40,24,.16)
+    cm=cakem('cakewet'); h=hero_cake(cm,1,True,900,520,'marked_cake'); h.location=(.02,.0,float(past_h(.02,0))+.0120); h.rotation_euler=(.27,.07,.10); Q=np.array([(x,y,float(past_h(x,y))+.013+.006*random.random()) for x,y in P[1:]]); cakes(Q[:13],cm,'cakes',180,100,.16); cakes(Q[13:],cm,'cakes_far',40,24,.16)
     n=260; k=rng.integers(0,8,n); X=A[k]+rng.normal(0,.035,(n,2)); crumbs(np.stack([X[:,0],X[:,1],past_h(X[:,0],X[:,1])+.004],-1),cm,.0008,.003)
     if low:
         dw=bpy.data.materials.new('dew'); dw.use_nodes=True; b=dw.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.02; b.inputs['Transmission Weight'].default_value=1; b.inputs['IOR'].default_value=1.33; V,F=ell(12,8); n=520; x,y=rng.uniform(-.25,.25,n),rng.uniform(-.25,.9,n); many('dew',V,F,np.stack([x,y,past_h(x,y)+rng.uniform(.015,.075,n)],-1),rotz(0*x),rng.uniform(.0006,.0018,n),dw)

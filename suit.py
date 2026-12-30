@@ -15,7 +15,7 @@ suitman(name, pose_fn, cloth_colour, hat, hair_style, age, skin_colour, ...)
   edge           where the table starts in front of him (y in his space, -.24)
   full           True: trousers simulated and shoes built (standing, full figure). False: cheap trousers, no shoes
   hi             True for close-ups: finer cloth grid, more hair, real stubble hairs
-helpers for pose_fn: arm() puts a wrist (and elbow) on the table, look() turns neck+head to a point, headpt() posed head landmark,
+helpers for pose_fn: arm() puts a wrist (and elbow) on the table (2 numbers = hand settles on it), settle() rests a hand on any height, look() turns neck+head to a point, headpt() posed head landmark,
   handpt() finished finger/hand position after the sim (for cigarettes, pens): man.handpt('index2','R')
 """
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -56,6 +56,12 @@ class Suit(Person):
         s.bn=[g.name for g in s.body.vertex_groups]; W=np.zeros((len(R),len(s.bn)),np.float32)
         for v in me.vertices:
             for g in v.groups: W[v.index,g.group]=g.weight
+        # the skull and jaw move as one hard piece (auto weights shear the face and lose the eyes)
+        hd_=np.isin(s.dom,['head','neck']); k_=sm(s.R0[:,2]-(1.455+.35*(s.R0[:,1]+.10)),0,.030)*hd_; W=W/np.maximum(W.sum(1,keepdims=True),1e-6); W*=(1-k_)[:,None]; W[:,s.bn.index('head')]+=k_; vg=s.body.vertex_groups
+        for i in np.nonzero(k_)[0]:
+            for g in range(len(s.bn)):
+                if W[i,g]>.0005: vg[g].add([int(i)],float(W[i,g]),'REPLACE')
+                elif any(q.group==g for q in me.vertices[int(i)].groups): vg[g].remove([int(i)])
         s.Wb=W/np.maximum(W.sum(1,keepdims=True),1e-6); s.kd=KDTree(len(R)); [s.kd.insert(c,i) for i,c in enumerate(R)]; s.kd.balance(); s.ed=np.array([e.vertices[:] for e in me.edges])
         # smooth body = what tailoring follows
         q=R.copy(); nb=np.bincount(s.ed.ravel(),minlength=len(q))[:,None]
@@ -233,7 +239,7 @@ class Suit(Person):
         F=[(i*20+j,i*20+(j+1)%20,(i+1)*20+(j+1)%20,(i+1)*20+j) for i in range(len(K)-1) for j in range(20)]+[tuple(range(20)),tuple(range(100,120))]; s.add('knot',s.lbs(P,fd),F,tie,P,0,1)
         for S_ in 'LR':
             wr=s.J['hand.'+S_][0]; el=s.J['farm.'+S_][0]; d=(wr-el).normalized(); T=s.rest-np.array(wr); t=T@np.array(d); K=s.rest[(abs(t+.018)<.012)&(np.linalg.norm(T,axis=1)<.07)]; c0=Vector(K.mean(0)); c0-=d*(c0-wr).dot(d)
-            u=Vector((1,0,0)); u=(u-d*u.dot(d)).normalized(); v=d.cross(u); E=K-np.array(c0); au,av=[1.41*float((E@np.array(x)).std())+.0065 for x in(u,v)]; P=[]
+            u=Vector((1,0,0)); u=(u-d*u.dot(d)).normalized(); v=d.cross(u); E=K-np.array(c0); au,av=[1.41*float((E@np.array(x)).std())+.0050 for x in(u,v)]; P=[]
             for i in range(8):
                 for k in range(30): th=k/30*6.28319; P.append(c0+d*(-.060+.068*i/7)+(u*math.cos(th)*au+v*math.sin(th)*av)*(1+.03*math.sin(th*3+1)+.05*(1-i/7)))
             F=[(i*30+j,i*30+(j+1)%30,(i+1)*30+(j+1)%30,(i+1)*30+j) for i in range(7) for j in range(30)]; M4=np.array(s.M['farm.'+S_]); Q=np.array([tuple(c) for c in P])@M4[:3,:3].T+M4[:3,3]; s.add('cuff',Q,F,m,P,.0018,1,0)
@@ -296,7 +302,22 @@ def arm(p,S_,wrist,hand=None,palm=(0,0,-1),pole=None):
         for a in range(0,115,6):
             r=math.radians(a); pole=tuple(sh+Vector((g*math.sin(r),.25,-math.cos(r)))); e=p.limb('uarm.'+S_,'farm.'+S_,w,pole)
             if e.y>p.edge-.03 or e.z>tz+.052: break
-    p.reach(S_,tuple(w),pole,hand,palm)
+    p.arms[S_]=[S_,w,hand,palm,pole,pole]; p.reach(S_,tuple(w),pole,hand,palm)
+    if len(wrist)<3: p.rest_arms.add(S_)
+def settle(p,S_,top=None,squash=.0025,it=3):
+    "after posing and curling: lift or lower the whole arm until the underside of the hand rests on `top` (his space)"
+    a=p.arms[S_]; top=(p.table/p.sc) if top is None else top; ix=np.array([d.endswith('.'+S_) and d[:4] in('hand','thum','inde','midd','ring','litt') for d in p.dom])
+    for k in range(it):
+        p.up(); M=np.array([np.array(p.pb[b].matrix@p.pb[b].bone.matrix_local.inverted()) for b in p.bn]); H=np.c_[p.rest[ix],np.ones(ix.sum())]; z=np.einsum('ij,jl,il->i',p.Wb[ix],M[:,2,:],H); e=top-squash-float(np.sort(z)[8]); a[1]=a[1]+Vector((0,0,e))
+        if abs(e)<.0008: break
+        arm(p,S_,tuple(a[1]),a[2],a[3],a[4])
+def layflat(p,S_,top=None,squash=.0025):
+    "tilt the hand until heel of the palm and fingertips both touch: the pitch with the lowest wrist wins"
+    best=None; h=Vector(p.arms[S_][2]); pw=p.arms[S_][5]
+    for t in(-.05,.08,.20,.32,.44):
+        w=p.arms[S_][1]; arm(p,S_,tuple(w),(h.x,h.y,t),p.arms[S_][3],pw); settle(p,S_,top,squash,2); z=p.arms[S_][1].z
+        if best is None or z<best[0]-.0004: best=(z,t,p.arms[S_][1].copy())
+    arm(p,S_,tuple(best[2]),(h.x,h.y,best[1]),p.arms[S_][3],pw); settle(p,S_,top,squash,2)
 def look(p,to,k=1.):
     "turn neck and head toward a point in his space"
     p.up(); M=p.pb['head'].matrix@p.pb['head'].bone.matrix_local.inverted(); f=(M.to_3x3()@Vector((0,-1,-.05))).normalized(); e=M@Vector((0,-.13,1.573)); q=f.rotation_difference((Vector(to)-e).normalized())
@@ -308,8 +329,9 @@ def suitman(name,pose_fn,cloth_colour=(.030,.030,.035),hat=None,hair_style='side
     RR=np.random.default_rng(seed*77+5)
     if isinstance(face,int): RR=np.random.default_rng(face); face=None
     face=face or {k:float(np.clip(RR.normal()*.55,-1,1)) for k in FACES}
-    p=Suit('male',name,height); p.sc=p.scale; p.table=table; p.edge=edge; p.parts=[]; p.style=hair_style; p.recede={'recede':1.,'bald':1.3,'slick':.45}.get(hair_style,.15+.3*age); p.prep(face,age,bulk); p.scalpdata(); pose_fn(p)
-    wl=fabric(name+'_wool',cloth_colour,wear=.28,stripe=stripe); sh=fabric(name+'_shirt',shirt,'cotton',wear=.12); ti=fabric(name+'_tie',tie,'cotton',wear=.5,rough=.55)
+    p=Suit('male',name,height); p.sc=p.scale; p.table=table; p.edge=edge; p.parts=[]; p.arms={}; p.rest_arms=set(); p.style=hair_style; p.recede={'recede':1.,'bald':1.3,'slick':.45}.get(hair_style,.15+.3*age); p.prep(face,age,bulk); p.scalpdata(); am_=[m for m in p.body.modifiers if m.type=='ARMATURE'][0]; am_.show_viewport=False; pose_fn(p)
+    if table: [layflat(p,S_) for S_ in sorted(p.rest_arms)]
+    am_.show_viewport=True; wl=fabric(name+'_wool',cloth_colour,wear=.28,stripe=stripe); sh=fabric(name+'_shirt',shirt,'cotton',wear=.12); ti=fabric(name+'_tie',tie,'cotton',wear=.5,rough=.55)
     p.jacket(wl,vox or (.0095 if hi else .0118)); p.trousers(wl,full); p.simulate(*frames,pins=lambda g,c:p.pinjacket(c) if g is p.jg else (1 if c.z>1.03 else .05)); print('::sim',name,'%.0f'%(time.time()-T0),flush=True)
     o=p.jg['o']; tz=(table/p.sc) if table else None
     def rest_(ob,e=.0015):
@@ -318,7 +340,8 @@ def suitman(name,pose_fn,cloth_colour=(.030,.030,.035),hat=None,hair_style='side
             if v.co.y<edge and tz-.07<v.co.z<tz+e: v.co.z=tz+e
         ob.data.update()
     rest_(o,.0045); rest_(p.body); o.data.update(); p.jp=[v.co.copy() for v in o.data.vertices]; p.jn=[v.normal.copy() for v in o.data.vertices]
-    for S_ in 'LR': k=(p.dom=='farm.'+S_)&(np.linalg.norm(p.rest-np.array(p.J['hand.'+S_][0]),axis=1)>.075); p.dom[k]='uarm.'+S_
+    for S_ in 'LR':      # skin under the sleeve goes; anything past the cuff stays (some hand skin is weighted to the forearm bone)
+        w_=np.array(p.J['hand.'+S_][0]); a_=w_-np.array(p.J['farm.'+S_][0]); a_/=np.linalg.norm(a_); k=(p.dom=='farm.'+S_); t_=(p.rest-w_)@a_; p.dom[k&(t_<-.055)]='uarm.'+S_; p.dom[k&(t_>=-.055)]='hand.'+S_
     p.dom[(p.dom=='chest')&(p.rest[:,2]<1.34)]='spine'
     p.finish(faceskin(name+'_skin',skin_colour,age,stubble,hair_colour),None,('spine','hips','thigh.L','thigh.R','shin.L','shin.R','foot.L','foot.R','toe.L','toe.R','uarm.L','uarm.R')); u=p.body.modifiers.new('u','SUBSURF'); u.levels=0; u.render_levels=1
     em=eyem(name+'_eye',((.11,.065,.035),(.07,.09,.10),(.06,.045,.03),(.09,.09,.06))[seed%4])

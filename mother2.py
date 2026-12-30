@@ -167,12 +167,12 @@ def womanhair(head,Mh,m,n=52000,seed=4):
     ctr=R[T].mean(1); ar=np.linalg.norm(np.cross(R[T[:,1]]-R[T[:,0]],R[T[:,2]]-R[T[:,0]]),axis=1)/2; w=ar*scalpmask(ctr); w/=w.sum(); ix=rg.choice(len(T),n,p=w); u,v=rg.random((2,n)); f=u+v>1; u[f],v[f]=1-u[f],1-v[f]; ro=R[T[ix,0]]+(R[T[ix,1]]-R[T[ix,0]])*u[:,None]+(R[T[ix,2]]-R[T[ix,0]])*v[:,None]
     K=22; t=np.linspace(0,1,K)[None,:]; NC=420; cc=ro[rg.choice(n,NC,replace=False)]; cid=np.empty(n,int)
     for a in range(0,n,4000): cid[a:a+4000]=((ro[a:a+4000,None]-cc[None])**2).sum(-1).argmin(1)
-    ph=rg.uniform(-.5,.5,NC); lv=rg.uniform(.72,1.25,NC); ls=rg.normal(size=NC)
+    ph=rg.uniform(-2.2,2.2,NC); lv=rg.uniform(.72,1.25,NC); ls=rg.normal(size=NC)
     def lay(root,cid,vol=1,fr=.0012,ext=0):
         N=len(root); a=unit(root-HC); bd=unit(BUN-HC+0*a); an=np.arccos(np.clip((a*bd).sum(-1),-.995,.995))[:,None]; s=np.sin(an); D=(np.sin((1-t)*an)/s)[...,None]*a[:,None]+(np.sin(t*an)/s)[...,None]*bd[:,None]; D=unit(D); arc=(1-t)*an*.092; side=unit(np.cross(D,bd[:,None]))
         r0=np.linalg.norm(root-HC,axis=1)[:,None]; r=rad(D); r=r0*(1-smo(0,.18,t))+r*smo(0,.18,t); top=smo(.055,.09,root[:,2]-HC[2]+.035)[:,None]
-        wv=2*math.pi*arc/.040+ph[cid][:,None]+2.2*D[...,0]*1.0; amp=smo(.04,.20,t)*(1-smo(.80,.97,t)); lift=.0012+(.0050+.0085*top)*vol*lv[cid][:,None]*np.sin(np.clip(t*1.05,0,1)*math.pi)**.6+.0030*amp*np.sin(wv)+ext*amp*rg.uniform(.2,1,(N,1)); lift+=np.linspace(0,1,N)[:,None]*0+rg.uniform(0,.0045,(N,1))*amp
-        P=HC+D*(r+lift)[...,None]+side*((.0036*np.cos(wv)+.0016*ls[cid][:,None])*amp)[...,None]
+        wv=2*math.pi*arc/.040+ph[cid][:,None]+2.2*D[...,0]*1.0; amp=smo(.04,.20,t)*(1-smo(.80,.97,t)); lift=.0012+(.0050+.0085*top)*vol*lv[cid][:,None]*np.sin(np.clip(t*1.05,0,1)*math.pi)**.6+.0011*amp*np.sin(wv)+ext*amp*rg.uniform(.2,1,(N,1)); lift+=np.linspace(0,1,N)[:,None]*0+rg.uniform(0,.0045,(N,1))*amp
+        P=HC+D*(r+lift)[...,None]+side*((.0017*np.cos(wv)+.0020*ls[cid][:,None])*amp)[...,None]
         j=rg.normal(size=(N,5,3))*fr; q=np.linspace(0,4,K); i=np.minimum(q.astype(int),3); f=(q-i)[None,:,None]; P+=(j[:,i]*(1-f)+j[:,i+1]*f)*t[...,None]
         return P
     P=lay(ro,cid)
@@ -203,10 +203,10 @@ class Solved(Woman):
         with bpy.data.libraries.load(HERE+'/lib/mother_coat.blend') as (a,t): t.objects=[n for n in a.objects if n.startswith('mo_')]
         s.o={}; s.root=bpy.data.objects.new('mother_root',None); S.collection.objects.link(s.root); s.name='mother'
         for o in t.objects: S.collection.objects.link(o); s.o[o.name.split('.')[0][3:]]=o; o.parent=s.root; o.data.shade_smooth()
-        I=json.loads(s.o['body']['info']); s.H={k:(Vector(a),Vector(b)) for k,(a,b) in I['H'].items()}; s.M={k:Matrix(m) for k,m in I['M'].items()}; s.scale=1; s.body=s.o['body']; s.cl=[]
+        I=json.loads(s.o['body']['info']); s.H={k:(Vector(a),Vector(b)) for k,(a,b) in I['H'].items()}; s.M={k:Matrix(m) for k,m in I['M'].items()}; s.scale=1; s.body=s.o['body']; s.cl=[]; me=s.body.data; dz=Vector((0,0,.0072-min(v.co.z for v in me.vertices))); T=Matrix.Translation(dz); [o.data.transform(T) for o in s.o.values()]; s.H={k:(a+dz,b+dz) for k,(a,b) in s.H.items()}; s.M={k:T@m for k,m in s.M.items()}
         s.dress()
     def dress(s):
-        c=(.150,.118,.094); wl=fabric('coatwool',c,'wool',0,1.1); wl2=fabric('coatbelt',tuple(x*.62 for x in c),'wool',0,1.2); co=s.o['coat']; co.data.materials.clear(); co.data.materials.append(wl); g=dict(o=co,m=wl,thick=.004); s.coat=g
+        c=(.098,.080,.068); wl=fabric('coatwool',c,'wool',0,.45); wl2=fabric('coatbelt',tuple(x*.62 for x in c),'wool',0,.5); co=s.o['coat']; co.data.materials.clear(); co.data.materials.append(wl); g=dict(o=co,m=wl,thick=.004); s.coat=g
         th=mat('thread',(.055,.042,.034),.8)
         # collar: wide, turned down, rolled away from the neck
         def cg(k):
@@ -224,7 +224,7 @@ class Solved(Woman):
         for f in bm.faces: f.material_index=int(f.verts[0][rl].z>1)
         bm.to_mesh(me); bm.free()
         ey=mat('meye',(.45,.42,.39),.15); [(s.o[k].data.materials.clear(),s.o[k].data.materials.append(ey)) for k in('eyeL','eyeR')]
-        s.lids(); s.shoes(); s.seams(); s.ring(); womanhair(s.o['head'],np.array(s.M['head']),hairm('mhair',(.060,.030,.017),.28),n=int(os.environ.get('HAIR','52000')))
+        s.lids(); s.shoes(); s.seams(); s.ring(); womanhair(s.o['head'],np.array(s.M['head']),hairm('mhair',(.034,.017,.010),.34),n=int(os.environ.get('HAIR','52000')))
     def scalp(s,M):
         "roots shade the skin under the hair"
         me=s.o['head'].data; R=np.empty(len(me.vertices)*3,'f'); me.attributes['rest'].data.foreach_get('vector',R); R=R.reshape(-1,3); a=me.attributes.new('sc','FLOAT','POINT'); a.data.foreach_set('value',(scalpmask(R)*.92).astype('f')); L=M.node_tree.links; b=M.node_tree.nodes['Principled BSDF']; old=b.inputs['Base Color'].links[0].from_socket; q=N_(M,'ShaderNodeAttribute',attribute_name='sc'); L.new(mix(M,q.outputs['Fac'],old,(.020,.011,.007)),b.inputs['Base Color'])
@@ -328,17 +328,17 @@ def peel(name,c,under=(.33,.30,.25),amount=.5,gloss=.5,sc=1,drip=1):
     h=math_(M,'MULTIPLY_ADD',m,-1.,math_(M,'MULTIPLY',nodeN(M,P,38),.22)); u=N_(M,'ShaderNodeBump',Strength=.9,Distance=.0035); L.new(h,u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
 def wetfloor():
     "worn two-tone lino tiles, scuffed dull, with a mopped wet film that mirrors the window"
-    M,L,b=base('wetfloor',(.1,.1,.1),.4); P=N_(M,'ShaderNodeNewGeometry').outputs['Position']; ck=N_(M,'ShaderNodeTexChecker',Scale=1/.305); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Location'].default_value=(.07,.11,.5); L.new(P,mp.inputs['Vector']); L.new(mp.outputs[0],ck.inputs['Vector']); ck.inputs['Color1'].default_value=(.205,.198,.180,1); ck.inputs['Color2'].default_value=(.060,.064,.064,1)
+    M,L,b=base('wetfloor',(.1,.1,.1),.4); P=N_(M,'ShaderNodeNewGeometry').outputs['Position']; ck=N_(M,'ShaderNodeTexChecker',Scale=1/.305); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Location'].default_value=(.07,.11,.5); L.new(P,mp.inputs['Vector']); L.new(mp.outputs[0],ck.inputs['Vector']); ck.inputs['Color1'].default_value=(.120,.116,.104,1); ck.inputs['Color2'].default_value=(.034,.037,.037,1)
     g=ramp(M,.3,.72,(.42,.40,.37),(1.0,1.0,1.0)); L.new(nodeN(M,P,3.2,9,.6),g.inputs[0]); col=mix(M,1.,ck.outputs[0],g.outputs[0],'MULTIPLY'); sm=N_(M,'ShaderNodeMapping'); sm.inputs['Scale'].default_value=(2,38,1); sm.inputs['Rotation'].default_value=(0,0,.5); L.new(P,sm.inputs['Vector']); sc=ramp(M,.70,.76,(0,0,0),(.55,)*3); L.new(nodeN(M,sm.outputs[0],1.2,4),sc.inputs[0]); col=mix(M,sc.outputs[0],col,(.018,.018,.018))
     br=N_(M,'ShaderNodeTexBrick'); br.offset=0; [setattr(br.inputs[k],'default_value',v) for k,v in(('Scale',1/.305),('Mortar Size',.010),('Brick Width',1.),('Row Height',1.),('Mortar Smooth',.2))]; L.new(mp.outputs[0],br.inputs['Vector']); col=mix(M,br.outputs['Fac'],col,(.012,.012,.012)); L.new(col,b.inputs['Base Color'])
-    w=ramp(M,.44,.56,(.40,)*3,(.045,)*3); L.new(nodeN(M,P,1.35,6,.3),w.inputs[0]); L.new(w.outputs[0],b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.6; u=N_(M,'ShaderNodeBump',Strength=.5,Distance=.0016,Invert=False); L.new(math_(M,'MULTIPLY_ADD',br.outputs['Fac'],-1.,math_(M,'MULTIPLY',nodeN(M,P,7,3),.7)),u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
+    w=ramp(M,.38,.50,(.34,)*3,(.07,)*3); L.new(nodeN(M,P,1.35,6,.3),w.inputs[0]); L.new(w.outputs[0],b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.6; u=N_(M,'ShaderNodeBump',Strength=.5,Distance=.0016); L.new(math_(M,'MULTIPLY_ADD',br.outputs['Fac'],-1.,math_(M,'MULTIPLY',nodeN(M,P,7,3),.7)),u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
 def redglass():
     "frosted wired glass, lit from the other side, hotter low down where the lamp stands"
     M,L,b=base('redglass',(.10,.004,.005),.16); o=N_(M,'ShaderNodeTexCoord').outputs['Generated']; P=N_(M,'ShaderNodeNewGeometry').outputs['Position']; d=N_(M,'ShaderNodeVectorMath',operation='DISTANCE'); L.new(o,d.inputs[0]); d.inputs[1].default_value=(.58,.5,.36); k=ramp(M,.05,.78,(1.,.030,.018),(.10,.0010,.0012)); L.new(d.outputs['Value'],k.inputs[0]); n=nodeN(M,P,70,3); q=ramp(M,.3,.7,(.62,)*3,(1.1,)*3); L.new(n,q.inputs[0]); col=mix(M,1.,k.outputs[0],q.outputs[0],'MULTIPLY')
     dr=ramp(M,.52,.74,(1,1,1),(.38,)*3); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(14,1,1.6); L.new(P,mp.inputs['Vector']); L.new(nodeN(M,mp.outputs[0],1.5,7),dr.inputs[0]); col=mix(M,1.,col,dr.outputs[0],'MULTIPLY'); wv=[]
     for r in(.785,-.785):
         m=N_(M,'ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,r,0); L.new(P,m.inputs['Vector']); w=N_(M,'ShaderNodeTexWave',Scale=13,Distortion=0); w.bands_direction='X'; L.new(m.outputs[0],w.inputs['Vector']); wk=ramp(M,.955,.985,(1,1,1),(.12,)*3); L.new(w.outputs['Fac'],wk.inputs[0]); col=mix(M,1.,col,wk.outputs[0],'MULTIPLY')
-    L.new(col,b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1.9; u=N_(M,'ShaderNodeBump',Strength=.25,Distance=.002); L.new(n,u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
+    L.new(col,b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1.25; u=N_(M,'ShaderNodeBump',Strength=.25,Distance=.002); L.new(n,u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
 def ward(X=-.42,Y=-1.30):
     "corridor along x, the ward door at (X,Y)"
     rg=random.Random(7); up=peel('pt_up',(.36,.34,.285),amount=.52,gloss=.62); lo=peel('pt_lo',(.115,.150,.135),(.30,.275,.23),.545,.30); tr=peel('pt_tr',(.055,.070,.064),(.22,.15,.09),.60,.35,3); dm=peel('pt_dr',(.185,.215,.195),(.20,.125,.070),.575,.34,2.2); fr_=peel('pt_fr',(.13,.155,.14),(.20,.125,.07),.56,.36,3); st=mat('st',(.33,.32,.30),.33,.85,noise=14); dk=mat('dk',(.010,.010,.011),.7)
@@ -396,11 +396,11 @@ def hangdress(p,yaw=0.):
     u=d.modifiers.new('u','SUBSURF'); u.levels=0; u.render_levels=1; root.location=c-Vector((0,0,.052)); root.rotation_euler=(0,0,yaw); return root
 if N in('door','side','hand') or N.startswith('q'):
     N=N.lstrip('q'); world((.45,.55,.75),.020); p=Solved(); say('woman'); ward(); hangdress(p,math.pi-.62); say('built'); c,_,_=p.fist()
-    area((2.05,-1.02,2.75),(.05,-.12,1.05),62,.75,(1,.90,.78)); spot((-2.5,-.75,2.6),(-.05,0,1.15),130,38,(.62,.78,1),.8,.12); area((1.6,3.2,2.6),(0,0,1.0),16,2.2,(.70,.80,1)); spot((-3.4,.6,3.0),(-3.0,-1.3,.6),70,75,(1,.86,.66),1,.2)
+    k={'door':((2.05,-.95,2.75),175),'side':((.75,-1.12,2.45),70),'hand':((1.7,-1.1,2.3),42)}[N]; area(k[0],(.05,-.16,1.08),k[1],.75,(1,.90,.78)); spot((-2.5,-.75,2.6),(-.05,0,1.15),{'door':230,'side':120,'hand':90}[N],38,(.62,.78,1),.8,.12); area((1.6,3.2,2.6),(0,0,1.0),42,2.2,(.70,.80,1)); spot((-3.4,.6,3.0),(-3.0,-1.3,.6),70,75,(1,.86,.66),1,.2)
     point((-.42,-1.14,1.45),2.2,(1,.03,.02),.28); point((-.42,-1.17,.05),.8,(1,.03,.02),.05)
     for o in S.objects:
         if o.type=='LIGHT': o.visible_camera=False; o.visible_glossy=o.data.color[1]>.1
-    if N=='door': shoot('06_dress3',(1.62,2.62,1.22),(.03,-.30,.93),44,3.0,3.2,6)
-    if N=='side': shoot('15_dress3',(1.75,.42,1.38),(.02,-.36,1.13),50,1.85,2.8,6)
-    if N=='hand': shoot('15b_hand',c+Vector((.36,.30,.10)),c+Vector((0,0,-.045)),60,.47,5.6,6)
+    if N=='door': shoot('06_dress3',(1.62,2.62,1.02),(.02,-.30,.84),41,3.0,3.2,6)
+    if N=='side': shoot('15_dress3',(1.66,.72,1.40),(.02,-.25,1.14),46,1.85,2.8,6)
+    if N=='hand': shoot('15b_hand',c+Vector((-.13,-.40,.07)),c+Vector((.0,0,-.035)),58,.43,5.6,6)
     say('shot')
