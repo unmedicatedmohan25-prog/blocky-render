@@ -91,16 +91,17 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
     SC_=fabric('scarfm',(.060,.056,.052),'wool'); sc=[]
     for k in range(5):
         P=[]
-        for i in range(13): a=i/12*6.2832-1.5708+.5*k; P.append((.066*math.cos(a)*(1+.05*k),NK.y-.016-.011*k+(.066+.005*k)*math.sin(a),1.456+.0150*k+.005*math.sin(a+k*1.7)))
+        for i in range(13): a=i/12*6.2832-1.5708+.5*k; P.append((.066*math.cos(a)*(1+.05*k),NK.y-.016-.011*k+(.066+.005*k+(.016 if math.sin(a)<0 else 0)*abs(math.sin(a)))*math.sin(a),1.456+.0150*k+.005*math.sin(a+k*1.7)))
         o=tube(P,[.018+.004*math.sin(i*1.9+k) for i in range(13)],SC_,n=18,sub=8,name='scarf'); at_=o.data.attributes.new('rest','FLOAT_VECTOR','POINT'); at_.data.foreach_set('vector',np.array([v.co for v in o.data.vertices],dtype=np.float32).ravel()); dm=o.modifiers.new('d','DISPLACE'); tx=bpy.data.textures.new('sc%d'%k,'CLOUDS'); tx.noise_scale=.03; dm.texture=tx; dm.strength=.011; sc.append(o)
     p.pin('neck',sc)
+    for e in p.eyes: e.matrix_world=p.M['head']@Matrix.Translation((0,.0018,0))@p.M['head'].inverted()@e.matrix_world
     # thick hair, swept back and to his left, blown by the same wind
     W3=Vector(wind); inv=(p.M['head'].to_3x3().inverted()@W3).normalized() if gust else Vector((0,0,0)); top=p.hz[1]
     def scalp(q):
-        if q.z<top-(.115 if q.y<.02 else .150) or (q.y<-.02 and q.z<top-.088): return 0
+        if q.z<top-(.120 if q.y<.01 else .150) or (q.y<-.050 and q.z<top-.096): return 0
         f=-(q.y+.045)/.055; lim=top-.074+.018*max(0,1-abs(q.x)/.05)*0+.010*(abs(q.x)/.06)**2*0
         if q.y<-.045 and q.z<lim+.012*max(0,f): return 0
-        return 1 if q.z>top-.075 else (.8 if q.y>-.005 else 0)
+        return 1 if q.z>top-.075 else (.9 if q.y>-.050 else 0)
     def flow(r,q,t):
         front=fractions(-r.y,-.02,.10); d=Vector((.25*r.x/.07+.95*front,.85,(-.15-.9*t) if q.y>.02 else (.35*(1-t)-.10))); return d.normalized()+inv*(.38*t)
     def ln(r): u=fractions(r.z,top-.085,top-.02); return .042+.105*u+.040*fractions(-r.y,-.02,.08)*u

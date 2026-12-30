@@ -38,7 +38,7 @@ class Suit(Person):
         c=gb(s.R0,(0,-.142,1.462),(.026,.022,.016))*hd; R[:,1]-=f['chin']*.007*c; R[:,2]-=f['chin']*.005*c
         R[:,0]+=sg*f['cheek']*.0045*gb2(s.R0,(.060,-.095,1.548),(.022,.03,.016))*hd
         k=gb2(s.R0,(.055,-.095,1.500),(.026,.034,.026))*hd; R[:,0]+=sg*(f['fat']*.007+age*.002)*k; R[:,1]-=f['fat']*.003*k
-        b=gb2(s.R0,(.030,-.142,1.590),(.026,.02,.008))*hd; R[:,1]-=(.0025+f['brow']*.0035)*b; R[:,2]-=(.0015+f['brow']*.002)*b
+        b=gb2(s.R0,(.030,-.142,1.590),(.026,.02,.008))*hd; R[:,1]-=(.0025+f['brow']*.0035)*b; R[:,2]-=(.0015+f['brow']*.002)*b+.0035*gb2(s.R0,(.014,-.145,1.589),(.012,.02,.008))*hd
         R[:,1]-=f['lip']*.0022*gb(s.R0,(0,-.158,1.501),(.026,.012,.012))*hd
         # age: fold from nose to mouth, bags, jowls, hollow temples, loose neck
         def fold(P,w):
@@ -59,7 +59,8 @@ class Suit(Person):
         s.Wb=W/np.maximum(W.sum(1,keepdims=True),1e-6); s.kd=KDTree(len(R)); [s.kd.insert(c,i) for i,c in enumerate(R)]; s.kd.balance(); s.ed=np.array([e.vertices[:] for e in me.edges])
         # smooth body = what tailoring follows
         q=R.copy(); nb=np.bincount(s.ed.ravel(),minlength=len(q))[:,None]
-        for k in range(34): a=np.zeros_like(q); np.add.at(a,s.ed[:,0],q[s.ed[:,1]]); np.add.at(a,s.ed[:,1],q[s.ed[:,0]]); q=q*.5+.5*a/nb
+        am=np.array([d[:4] in('farm','hand') for d in s.dom])
+        for k in range(34): a=np.zeros_like(q); np.add.at(a,s.ed[:,0],q[s.ed[:,1]]); np.add.at(a,s.ed[:,1],q[s.ed[:,0]]); n_=q*.5+.5*a/nb; q=n_ if k<6 else np.where(am[:,None],q,n_)
         s.SB=q; s.polys=[tuple(p.vertices) for p in me.polygons]; t=bpy.data.meshes.new('t'); t.from_pydata(q.tolist(),[],s.polys); t.update(); s.SN=np.array([v.normal for v in t.vertices]); bpy.data.meshes.remove(t)
         s.skinbv=BVHTree.FromPolygons([Vector(c) for c in R],s.polys)
         # colour masks painted on the skin
@@ -101,12 +102,12 @@ class Suit(Person):
         if sub: u=o.modifiers.new('u','SUBSURF'); u.levels=0; u.render_levels=sub
         s.parts.append(o); return o
     # ---------- jacket ----------
-    def jacket(s,m,vox,mass=.45,bend=3.5):
+    def jacket(s,m,vox,mass=.45,bend=1.1):
         q=s.SB; z=q[:,2]; arm_=np.array([d[:4] in('uarm','farm','hand') for d in s.dom]); fa=np.array([d[:4] in('farm','hand') for d in s.dom])
-        e=np.where(fa,.021,.017); e=e+.010*sm(z,1.0,.85)*(~arm_); q=q+s.SN*e[:,None]; pad=gb2(s.SB,(.168,-.015,1.43),(.05,.075,.045)); q[:,2]+=.016*pad; q[:,0]+=np.sign(q[:,0])*.009*pad
+        e=np.where(fa,.020,.021); e=e+.010*sm(z,1.0,.85)*(~arm_); q=q+s.SN*e[:,None]; pad=gb2(s.SB,(.168,-.015,1.43),(.05,.075,.045)); q[:,2]+=.016*pad; q[:,0]+=np.sign(q[:,0])*.009*pad
         q[:,1]-=.004*gb2(s.SB,(.0,-.12,1.24),(.15,.08,.14))*(~arm_)
         s.JS=BVHTree.FromPolygons([Vector(c) for c in q],s.polys)
-        me=bpy.data.meshes.new('j'); me.from_pydata(q.tolist(),[],s.polys); o=bpy.data.objects.new(s.name+'_jacket',me); S.collection.objects.link(o); d=o.modifiers.new('r','REMESH'); d.mode='VOXEL'; d.voxel_size=vox; d.use_smooth_shade=True; k=o.modifiers.new('sm','SMOOTH'); k.iterations=4; k.factor=.5; bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data=me
+        me=bpy.data.meshes.new('j'); me.from_pydata(q.tolist(),[],s.polys); o=bpy.data.objects.new(s.name+'_jacket',me); S.collection.objects.link(o); d=o.modifiers.new('r','REMESH'); d.mode='VOXEL'; d.voxel_size=vox; d.use_smooth_shade=True; k=o.modifiers.new('sm','SMOOTH'); k.iterations=12; k.factor=.5; bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data=me
         bm=bmesh.new(); bm.from_mesh(me)
         def cut(p,n,sel): g={f for f in bm.faces if sel(f.calc_center_median())}; E={e for f in g for e in f.edges}; V={v for f in g for v in f.verts}; bmesh.ops.bisect_plane(bm,geom=list(V)+list(E)+list(g),plane_co=p,plane_no=n,dist=.0006)
         def kill(t): bmesh.ops.delete(bm,geom=[f for f in bm.faces if t(f.calc_center_median())],context='FACES')
@@ -131,7 +132,7 @@ class Suit(Person):
                     if y not in seen: seen.add(y); st.append(y)
             if len(isl)>len(best): best=isl
         kp=set(best); bmesh.ops.delete(bm,geom=[v for v in bm.verts if v not in kp],context='VERTS')
-        bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free(); me.materials.append(m); me.shade_smooth(); V=np.array([v.co for v in me.vertices]); at=me.attributes.new('rest','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',V.astype(np.float32).ravel())
+        bm.normal_update(); bm.to_mesh(me); bm.free(); me.materials.append(m); me.shade_smooth(); V=np.array([v.co for v in me.vertices]); at=me.attributes.new('rest','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',V.astype(np.float32).ravel())
         W=np.zeros((len(V),len(s.bn)))
         for i,c in enumerate(V):
             for _,k,d in s.kd.find_n(Vector(c),8): W[i]+=s.Wb[k]/(d+.01)
@@ -143,11 +144,11 @@ class Suit(Person):
         W/=W.sum(1,keepdims=True)
         for b in s.bn: o.vertex_groups.new(name=b)
         for i,j in zip(*np.nonzero(W>.01)): o.vertex_groups[int(j)].add([int(i)],float(W[i,j]),'REPLACE')
-        a=o.modifiers.new('a','ARMATURE'); a.object=s.rig; me.calc_loop_triangles(); s.jt=[tuple(t.vertices) for t in me.loop_triangles]; s.jr=[Vector(c) for c in V]; s.jb=BVHTree.FromPolygons(s.jr,s.jt); s.jg=dict(o=o,m=m,mass=mass,bend=bend,shrink=0,thick=.0042,tight=None,q=6,gap=.004); s.cl.append(s.jg); print('::jacket',len(V),'%.0f'%(time.time()-T0),flush=True)
+        a=o.modifiers.new('a','ARMATURE'); a.object=s.rig; me.calc_loop_triangles(); s.jt=[tuple(t.vertices) for t in me.loop_triangles]; s.jr=[Vector(c) for c in V]; s.jb=BVHTree.FromPolygons(s.jr,s.jt); s.jg=dict(o=o,m=m,mass=mass,bend=bend,shrink=-.030,thick=.0042,tight=None,q=6,gap=.004); s.cl.append(s.jg); print('::jacket',len(V),'%.0f'%(time.time()-T0),flush=True)
     def pinjacket(s,c):
         ax=abs(c.x); wr=s.J['hand.L'][0]
-        if ax>.24: d=(Vector((ax,c.y,c.z))-wr).length; return .75*(1-min(1,max(0,d-.045)/.03)) if d<.075 else .06
-        v=.10
+        if ax>.24: d=(Vector((ax,c.y,c.z))-wr).length; return .75*(1-min(1,max(0,d-.045)/.03)) if d<.075 else .025
+        v=.05
         if c.y<-.02 and c.z>1.0: v=max(v,.85*math.exp(-(max(0,ax-.075-.05*(c.z-1.1))/.035)**2))
         if c.z>1.40: v=max(v,.9 if ax<.13 else .75*math.exp(-((ax-.13)/.07)**2))
         if abs(c.z-1.07)<.05: v=max(v,.45)
@@ -231,14 +232,13 @@ class Suit(Person):
             for k in range(20): th=k/20*6.28319; P.append(Vector((a*math.cos(th)*(1+.05*math.sin(z*900)),y-(1.402-z)*.25-b*math.sin(th),z+.002*math.cos(th))))
         F=[(i*20+j,i*20+(j+1)%20,(i+1)*20+(j+1)%20,(i+1)*20+j) for i in range(len(K)-1) for j in range(20)]+[tuple(range(20)),tuple(range(100,120))]; s.add('knot',s.lbs(P,fd),F,tie,P,0,1)
         for S_ in 'LR':
-            wr=s.J['hand.'+S_][0]; el=s.J['farm.'+S_][0]; d=(wr-el).normalized(); u=d.orthogonal().normalized(); v=d.cross(u); P=[]
+            wr=s.J['hand.'+S_][0]; el=s.J['farm.'+S_][0]; d=(wr-el).normalized(); T=s.rest-np.array(wr); t=T@np.array(d); K=s.rest[(abs(t+.018)<.012)&(np.linalg.norm(T,axis=1)<.07)]; c0=Vector(K.mean(0)); c0-=d*(c0-wr).dot(d)
+            u=Vector((1,0,0)); u=(u-d*u.dot(d)).normalized(); v=d.cross(u); E=K-np.array(c0); au,av=[1.41*float((E@np.array(x)).std())+.0065 for x in(u,v)]; P=[]
             for i in range(8):
-                c=wr+d*(-.060+.066*i/7)
-                for k in range(30):
-                    th=k/30*6.28319; e=u*math.cos(th)+v*math.sin(th); r=max((lambda h:h[3] if h[0] else .03)(s.skinbv.ray_cast(wr+d*x,e)) for x in(-.03,-.012,0)); P.append(c+e*(min(r,.040)+.0055+.0012*math.sin(th*3)))
+                for k in range(30): th=k/30*6.28319; P.append(c0+d*(-.060+.068*i/7)+(u*math.cos(th)*au+v*math.sin(th)*av)*(1+.03*math.sin(th*3+1)+.05*(1-i/7)))
             F=[(i*30+j,i*30+(j+1)%30,(i+1)*30+(j+1)%30,(i+1)*30+j) for i in range(7) for j in range(30)]; M4=np.array(s.M['farm.'+S_]); Q=np.array([tuple(c) for c in P])@M4[:3,:3].T+M4[:3,3]; s.add('cuff',Q,F,m,P,.0018,1,0)
     def trousers(s,m,full):
-        TR=['hips','thigh.L','thigh.R','shin.L','shin.R','spine']; g=s.garment('trousers',m,TR,lambda c:.075<c.z<1.10,ease=lambda c:.010+.030*fractions(c.z,.60,.12)+.012*fractions(c.z,.9,.6),smooth=22,mass=.4,bend=2.0,thick=.003); s.tr=None
+        TR=['hips','thigh.L','thigh.R','shin.L','shin.R','spine']; g=s.garment('trousers',m,TR,lambda c:.055<c.z<1.10,cuts=[((0,0,.082),(0,0,1))],hole=lambda c:c.z<.082,ease=lambda c:.010+.030*fractions(c.z,.60,.12)+.012*fractions(c.z,.9,.6),smooth=22,mass=.4,bend=2.0,thick=.003); s.tr=None
         if not full: s.cl.remove(g); s.tr=g
     def shoes(s,m,sole):
         from mathutils.geometry import convex_hull_2d
@@ -248,18 +248,18 @@ class Suit(Person):
     # ---------- hair ----------
     def headhair(s,col,grey,n,hat,seed,r=.00011):
         part=.034; pk=s.style
-        def ln(c): z=c.z; return (.011+.012*fractions(z,1.56,1.62)+(.046 if pk!='slick' else .058)*fractions(z,1.612,1.655))*(1 if pk!='bald' else .8)
+        def ln(c): z=c.z; return (.011+.012*fractions(z,1.56,1.62)+(.040 if pk!='slick' else .055)*fractions(z,1.612,1.655))*(1 if pk!='bald' else .8)
         def flow(rt,q,t):
-            top=fractions(rt.z,1.606,1.640); a=Vector((0,.45,-.9))
+            top=fractions(rt.z,1.606,1.640); a=Vector((0,.45,-.9)); g_=2.6*max(0,abs(q.x)-.045)/.03+.8*t
             if pk in('slick','recede'): b=Vector((rt.x*3,1,.15-.9*t))
-            elif rt.x>part: b=Vector((.9,.45,-.25-.6*t))
-            else: b=Vector((-.95,.55,.12-.75*t))
+            elif rt.x>part: b=Vector((.45,.8,-.35-g_))
+            else: b=Vector((-.80,.70,.05-g_))
             return a.lerp(b,top)
-        def lift(rt,t): top=fractions(rt.z,1.612,1.65); return (.10+.50*top*(1-t)**1.5)*(.35 if pk in('slick','recede') else 1)
+        def lift(rt,t): top=fractions(rt.z,1.612,1.65); return (.05+(.26+.35*fractions(-rt.y,.03,.10))*top*(1-t*1.25))*(.35 if pk in('slick','recede') else 1)
         mk=(lambda c:s.scalpmask(c)*(1 if not hat or c.z<1.628 else 0))
         for f,c,sd in((1-grey,col,seed),(grey,(.42,.41,.40),seed+1)):
             if f>.02: s.hair(mk,flow,ln,lift,hairm(s.name+'_h%d'%sd,c,.24),n=int(n*f),clumps=int(260*f)+20,clump=.62,frizz=.05,np_=9,r=(r,r*.45),seed=sd,keepout=.0022)
-        by=lambda c:1. if (.013<abs(c.x)<.055 and c.y<-.10 and abs(c.z-(1.5905+.05*(abs(c.x)-.013)-.56*max(0,abs(c.x)-.040)))<(.0042-.05*max(0,abs(c.x)-.03))) else 0
+        by=lambda c:1. if (.013<abs(c.x)<.055 and c.y<-.10 and abs(c.z-(1.5870+.17*(abs(c.x)-.013)-.75*max(0,abs(c.x)-.040)))<(.0042-.05*max(0,abs(c.x)-.03))) else 0
         s.hair(by,lambda rt,q,t:((1 if rt.x>0 else -1)*(.5+18*abs(rt.x)),0,.75-26*max(0,abs(rt.x)-.018)),lambda c:.0095,lambda c,t:.30-.2*t,hairm(s.name+'_brow',tuple(x*(1-grey)+.25*grey for x in col),.35),n=1100,clumps=130,clump=.35,frizz=.12,np_=6,r=(.00010,.00004),seed=seed+3,keepout=.0006)
         s.hair(lambda c:1. if (.017<abs(c.x)<.046 and c.y<-.10 and abs(c.z-(1.5795-9*(abs(c.x)-.032)**2))<.0020) else 0,lambda rt,q,t:((1 if rt.x>0 else -1)*.25,-1,-.25+.9*t),lambda c:.0060,lambda c,t:.6,hairm(s.name+'_lash',(.006,.004,.003),.4),n=170,clumps=60,clump=.3,frizz=.1,np_=5,r=(.00007,.00002),seed=seed+4,keepout=.0003)
     def stub(s,n,col,seed):
@@ -280,7 +280,7 @@ def faceskin(name,c,age,stubble,hair_c,oily=.5):
     col=mix(M,mul(at('red'),.55),col,(c[0]*.95,c[1]*.52,c[2]*.48)); col=mix(M,mul(at('dark'),.45+.3*age),col,(c[0]*.50,c[1]*.38,c[2]*.42)); col=mix(M,mul(at('lip'),.80),col,(c[0]*.66,c[1]*.40,c[2]*.42)); col=mix(M,mul(at('nail'),.8),col,(min(1,c[0]*1.15),c[1]*.95,c[2]*.92))
     d=ramp(M,.42,.60,(.25,)*3,(1,)*3); L.new(ns(520,2),d.inputs[0]); col=mix(M,mul(mul(at('beard'),d.outputs[0]),.25+.6*stubble),col,tuple(.25*x+.45*h+.012 for x,h in zip(c,hair_c))); col=mix(M,mul(at('scalp'),.72),col,tuple(.10*x+.6*h for x,h in zip(c,hair_c))); L.new(col,b.inputs['Base Color'])
     v=N_(M,'ShaderNodeTexVoronoi',Scale=850); L.new(P,v.inputs['Vector']); u=N_(M,'ShaderNodeBump',Strength=.28,Distance=.0004); L.new(v.outputs['Distance'],u.inputs['Height']); u2=N_(M,'ShaderNodeBump',Strength=.22+.25*age,Distance=.0014); L.new(ns(90,8),u2.inputs['Height']); L.new(u.outputs[0],u2.inputs['Normal'])
-    w=N_(M,'ShaderNodeTexWave',Scale=33,Distortion=1.6,Detail=2); w.inputs['Detail Scale'].default_value=1.2; w.bands_direction='Z'; L.new(P,w.inputs['Vector']); r=ramp(M,.0,.22,(1,1,1),(0,0,0)); L.new(w.outputs['Fac'],r.inputs[0]); u3=N_(M,'ShaderNodeBump',Strength=.15+.75*age,Distance=.0022,invert=True); L.new(mul(r.outputs[0],at('fore')),u3.inputs['Height']); L.new(u2.outputs[0],u3.inputs['Normal']); L.new(u3.outputs[0],b.inputs['Normal'])
+    w=N_(M,'ShaderNodeTexWave',Scale=33,Distortion=1.6,Detail=2); w.inputs['Detail Scale'].default_value=1.2; w.bands_direction='Z'; L.new(P,w.inputs['Vector']); r=ramp(M,.0,.22,(1,1,1),(0,0,0)); L.new(w.outputs['Fac'],r.inputs[0]); u3=N_(M,'ShaderNodeBump',Strength=.12+.5*age,Distance=.0022,invert=True); L.new(mul(r.outputs[0],at('fore')),u3.inputs['Height']); L.new(u2.outputs[0],u3.inputs['Normal']); L.new(u3.outputs[0],b.inputs['Normal'])
     q=ramp(M,.35,.65,(.50-.14*oily,)*3,(.66-.08*oily,)*3); L.new(ns(45),q.inputs[0]); rr=mix(M,mul(at('nail'),1.),q.outputs[0],(.26,.26,.26)); rr=mix(M,mul(at('lip'),.7),rr,(.36,)*3); L.new(rr,b.inputs['Roughness']); return M
 def eyem(name,iris=(.10,.07,.045)):
     M,L,b=base(name,(.5,.45,.4),.06); b.inputs['Coat Weight'].default_value=.6; b.inputs['Coat Roughness'].default_value=.02; g=N_(M,'ShaderNodeTexCoord'); sp=N_(M,'ShaderNodeSeparateXYZ'); L.new(g.outputs['Generated'],sp.inputs[0]); cb=N_(M,'ShaderNodeCombineXYZ'); L.new(sp.outputs[0],cb.inputs[0]); L.new(sp.outputs[2],cb.inputs[2]); d=N_(M,'ShaderNodeVectorMath',operation='DISTANCE'); L.new(cb.outputs[0],d.inputs[0]); d.inputs[1].default_value=(.5,0,.5); k=ramp(M,.085,.30,(.002,)*3,(.46,.38,.33)); e=k.color_ramp.elements
@@ -318,6 +318,8 @@ def suitman(name,pose_fn,cloth_colour=(.030,.030,.035),hat=None,hair_style='side
             if v.co.y<edge and tz-.07<v.co.z<tz+e: v.co.z=tz+e
         ob.data.update()
     rest_(o,.0045); rest_(p.body); o.data.update(); p.jp=[v.co.copy() for v in o.data.vertices]; p.jn=[v.normal.copy() for v in o.data.vertices]
+    for S_ in 'LR': k=(p.dom=='farm.'+S_)&(np.linalg.norm(p.rest-np.array(p.J['hand.'+S_][0]),axis=1)>.075); p.dom[k]='uarm.'+S_
+    p.dom[(p.dom=='chest')&(p.rest[:,2]<1.34)]='spine'
     p.finish(faceskin(name+'_skin',skin_colour,age,stubble,hair_colour),None,('spine','hips','thigh.L','thigh.R','shin.L','shin.R','foot.L','foot.R','toe.L','toe.R','uarm.L','uarm.R')); u=p.body.modifiers.new('u','SUBSURF'); u.levels=0; u.render_levels=1
     em=eyem(name+'_eye',((.11,.065,.035),(.07,.09,.10),(.06,.045,.03),(.09,.09,.06))[seed%4])
     for e in p.eyes: e.data.materials.clear(); e.data.materials.append(em)
