@@ -86,7 +86,7 @@ def rawwood(name='raww',c=(.36,.215,.115)):
 def seal(at=(0,0,0),yaw=0.,open_=0.,N=900,device=True,tilt=0.):
     """the carved eagle, hanging: `at` = middle of its back against the wall, face to -y, 0.6 m wide, 10 cm deep.
     open_ 0..1 swings the carved front out on its left hinge and shows the hollow with the small device. Returns the front's hinge empty (rotate z to animate)."""
-    R=.30; up=Matrix.Rotation(1.5708,4,'X'); D=.036; root=bpy.data.objects.new('seal',None); S.collection.objects.link(root); root.location=at; root.rotation_euler=(tilt,0,yaw); hin=bpy.data.objects.new('hinge',None); S.collection.objects.link(hin); hin.parent=root; hin.location=(-R,-D,0); hin.rotation_euler=(0,0,-open_*2.05); w=bpy.data.materials.get('walnut') or walnut(); rw=bpy.data.materials.get('raww') or rawwood(); br=bpy.data.materials.get('hbrass') or worn_('hbrass',(.50,.32,.12),(.05,.035,.02),(.10,.05,.02),.32,60,'obj',1,.0008,.66,.4,.3,.0003)
+    R=.30; up=Matrix.Rotation(1.5708,4,'X'); D=.036; root=bpy.data.objects.new('seal',None); S.collection.objects.link(root); root.location=at; root.rotation_euler=(tilt,0,yaw); hin=bpy.data.objects.new('hinge',None); S.collection.objects.link(hin); hin.parent=root; hin.location=(-R,-D,0); hin.rotation_euler=(0,0,-open_*2.55); w=bpy.data.materials.get('walnut') or walnut(); rw=bpy.data.materials.get('raww') or rawwood(); br=bpy.data.materials.get('hbrass') or worn_('hbrass',(.50,.32,.12),(.05,.035,.02),(.10,.05,.02),.32,60,'obj',1,.0008,.66,.4,.3,.0003)
     def kid(o,par,m=Matrix.Identity(4)): bpy.context.view_layer.update(); b=o.matrix_basis.copy(); o.parent=par; o.matrix_parent_inverse=Matrix.Identity(4); o.matrix_basis=m@b; return o
     F0=Matrix.Translation((R,0,0)); X,Y,Z,cav,ok=carving(N,R); k=ok[:-1,:-1]&ok[1:,:-1]&ok[:-1,1:]&ok[1:,1:]; o=npm('eagle',np.stack([X,-Z-.004,Y],-1).reshape(-1,3),gridF(N,N)[k.ravel()],w,{'cav':cav.ravel()}); kid(o,hin,F0)
     q=lathe([(.300,.026),(.3030,.022),(.3030,.004),(.2985,.0)],w,(0,0,0),220,0,'edge'); q.data.attributes.new('cav','FLOAT','POINT').data.foreach_set('value',np.full(len(q.data.vertices),.55,np.float32)); q.matrix_basis=up; kid(q,hin,F0)
@@ -106,7 +106,7 @@ def device_(root,l,kid=None,s=1.):
     q=lathe([(.0,-.014),(.0225,-.014),(.0235,-.013),(.0235,-.004),(.0228,-.0035),(.0228,-.0025),(.0240,-.002),(.0240,.0018),(.0234,.0024),(.0205,.0024),(.0198,.0010)],sv,(0,0,0),120,0,'drum'); q.matrix_basis=up; out.append(q)
     n=96; m=60; u=np.arange(n)/n*6.283; rr=np.linspace(0,.0199,m); V=np.stack([np.outer(rr,np.cos(u)),np.outer(rr,np.sin(u)),np.outer(.00102+.00011*np.cos(rr*2600)*np.exp(-rr*70),1+0*u)+.00005*np.sin(np.outer(rr*400,1+0*u)+3*u)],-1); q=npm('skin',V.reshape(-1,3),wrapF(m,n),sv); q.matrix_basis=up; out.append(q)
     for a in np.arange(8)*.785+.2: q=lathe([(0,.0038),(.0008,.0037),(.0011,.0030),(.0011,.0022)],sv,(0,0,0),14,0,'rivet'); q.matrix_basis=up@Matrix.Translation((.0221*math.cos(a),.0221*math.sin(a),0)); out.append(q)
-    L=Vector(l); q=rod(L+Vector((0,.007*s,.0235*s)),L+Vector((0,.007*s,.0315*s)),.0032*s,mat('ptfe',(.60,.56,.47),.5)); out.append(q); q=rod(L+Vector((0,.007*s,.03*s)),L+Vector((0,-.012*s,.225*s)),.0011*s,sv); out.append(q)
+    L=Vector(l); q=rod(L+Vector((0,.003*s,.0230*s)),L+Vector((0,.003*s,.0300*s)),.0030*s,getm('ptfe',lambda:mat('ptfe',(.60,.56,.47),.5))); out.append(q); q=tube([L+Vector((0,.003*s,.029*s)),L+Vector((0,.000,.040*s)),L+Vector((0,-.0125*s,.058*s)),L+Vector((0,-.0130*s,.075*s)),L+Vector((0,-.0130*s,.228*s))],(.0013*s,)*5,sv,10,8); out.append(q)
     if kid: [kid(o,root) for o in out]
     return out
 # ================= study =================
@@ -209,16 +209,120 @@ def study(night=False,beam_=False,open_=0.,eagle=True,N=760):
     box((0,-.2,1.55),(5.38,5.55,3.08),volm('roomair',.022),0); S.cycles.volume_bounces=0
 def fabric_(name,c):
     M,L,q=base(name,c,.92,Sheen_Weight=.8,Sheen_Roughness=.35); P=co(M,'obj'); a=noi(M,P,3,8); f=noi(M,P,220,4); L.new(mix(M,a,tuple(x*.6 for x in c),tuple(x*1.5 for x in c)),q.inputs['Base Color']); bump(M,q,[(f,.4,.0008)]); return M
+# ================= the van across the snowy street =================
+def frostm(name,z0,k=.9,haze_=.85):
+    "cold pane: clear in the middle, ice ferns creeping up from z0"
+    M=bpy.data.materials.new(name); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); L=q.links; out=q.nodes.new('ShaderNodeOutputMaterial'); tr=q.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.86,.90,.95,1); fr=q.nodes.new('ShaderNodeBsdfTranslucent'); fr.inputs[0].default_value=(.75,.85,1,1); gs=q.nodes.new('ShaderNodeBsdfGlossy'); gs.inputs['Roughness'].default_value=.10; mx=q.nodes.new('ShaderNodeMixShader'); m2=q.nodes.new('ShaderNodeMixShader'); m2.inputs[0].default_value=.05; P=co(M); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); ed=ma(M,'SUBTRACT',1.35,ma(M,'MULTIPLY',ma(M,'SUBTRACT',s.outputs[2],z0),k)); L.new(thr(M,ma(M,'ADD',noi(M,P,14,9,.7,None,1.4),ma(M,'MULTIPLY',ed,.18)),.54,.74,haze_,.05),mx.inputs[0]); L.new(tr.outputs[0],mx.inputs[1]); L.new(fr.outputs[0],mx.inputs[2]); L.new(mx.outputs[0],m2.inputs[1]); L.new(gs.outputs[0],m2.inputs[2]); L.new(m2.outputs[0],out.inputs[0]); return M
+def snowm():
+    M,L,q=base('snow',(.72,.77,.84),.62,Subsurface_Weight=.15,Subsurface_Scale=.02); P=co(M); a=noi(M,P,1.1,8); f=noi(M,P,55,5); L.new(mix(M,a,(.60,.66,.74),(.78,.82,.87)),q.inputs['Base Color']); bump(M,q,[(f,.5,.004),(a,.4,.05)]); return M
+def street_h(x,y): x,y=np.asarray(x,float),np.asarray(y,float); rut=lambda c:np.exp(-((y-c-.06*np.sin(x*.5))/.13)**2); return .10*(fbm(x*.6,y*.6,0,4,3)-.5)+.05*(fbm(x*3,y*3,0,4,6)-.5)-.10*(rut(3.2)+rut(4.6)+.9*rut(5.9)+.9*rut(7.2))+.16*smooth(8.0,8.7,y)+.10*np.exp(-((y-8.0)/.35)**2)*(1+.6*vn(x*2,y*2))
+def tree(l,h=7,seed=0):
+    g=random.Random(seed); m=getm('bark',lambda:worn_('bark',(.045,.038,.032),chip=(.10,.09,.08),r=.95,sc=9,chips=.6)); sn=bpy.data.materials['snow']
+    def br(p,d,L_,r,k):
+        q=p+d*L_*.5+Vector((g.uniform(-.06,.06),g.uniform(-.06,.06),.03))*L_; e=q+(d+Vector((g.uniform(-.2,.2),g.uniform(-.2,.2),.08))).normalized()*L_*.5; tube([p,q,e],(r,r*.85,r*.68),m,max(5,int(12-k*2)),3)
+        if k>2 and abs(d.z)<.75 and g.random()<.6: tube([p+Vector((0,0,r)),q+Vector((0,0,r*.9)),e+Vector((0,0,r*.7))],(r*.6,r*.75,r*.4),sn,5,3)
+        if k<5: [br(e if i else q.lerp(e,.5),(d+Vector((g.uniform(-.9,.9),g.uniform(-.9,.9),g.uniform(-.1,.55)))).normalized(),L_*g.uniform(.58,.78),r*.62,k+1) for i in range(3 if k<3 else 2)]
+    br(Vector(l),Vector((.03,0,1)),h*.32,h*.022,0)
+def mansion(y=13.4,x0=1.2,lit=(0,1)):
+    "ambassador's house: yellow stucco, white trim, snow on every ledge. The study is the lit window at (x0, y, 3.55)."
+    st=worn_('stucco',(.36,.27,.13),(.12,.10,.07),(.20,.17,.13),.88,1.1,'pos',0,.0,.66,.55,.4,.01); wt=worn_('whitet',(.50,.48,.43),(.14,.12,.10),(.25,.20,.15),.8,2.0,'pos',0,.006,.66,.5,.3,.004); sn=bpy.data.materials['snow']; gl=base('panen',(.012,.016,.022),.06,Specular_IOR_Level=.8)[0]; xs=[x0+2.6*(i-2) for i in range(6)]; zs=[(1.15,2.55),(2.80+.0,4.45),(5.35,6.45)]; hx,xw=.52,(xs[0]-1.5,xs[-1]+1.5); H_=7.3
+    P=Pile(); row=[xw[0]]+sum(([x-hx,x+hx] for x in xs),[])+[xw[1]]
+    for i in range(0,len(row),2): P.add(((row[i]+row[i+1])/2,y+.2,H_/2),(row[i+1]-row[i],.4,H_))
+    for x in xs:
+        z=[0]+sum(([a,b] for a,b in zs),[])+[H_]
+        for i in range(0,len(z),2): P.add((x,y+.2,(z[i]+z[i+1])/2),(2*hx,.4,z[i+1]-z[i]))
+    P.make('facade',st); T=Pile(); N_s=Pile()
+    for i,x in enumerate(xs):
+        for j,(a,b) in enumerate(zs):
+            for sx in(-1,1): T.add((x+sx*(hx+.07),y-.03,(a+b)/2),(.14,.08,b-a+.1))
+            T.add((x,y-.06,b+.12),(2*hx+.42,.16,.18)); T.add((x,y-.08,a-.06),(2*hx+.40,.22,.10)); N_s.add((x,y-.09,a+.015),(2*hx+.36,.20,.06)); N_s.add((x,y-.07,b+.235),(2*hx+.40,.15,.05)); T.add((x,y+.12,(a+b)/2),(.05,.05,b-a)); [T.add((x,y+.12,a+(b-a)*k),(2*hx,.045,.04)) for k in(.33,.67)]
+            if not(j==1 and i==2): box((x,y+.16,(a+b)/2),(2*hx,.01,b-a),gl,0)
+    for x in np.linspace(*xw,8): T.add((x,y-.05,H_/2),(.34,.14,H_))
+    T.add(((xw[0]+xw[1])/2,y-.10,H_),(xw[1]-xw[0]+.5,.5,.30)); T.add(((xw[0]+xw[1])/2,y-.04,4.92),(xw[1]-xw[0],.18,.14)); T.add(((xw[0]+xw[1])/2,y-.06,.35),(xw[1]-xw[0],.2,.7)); N_s.add(((xw[0]+xw[1])/2,y-.14,H_+.19),(xw[1]-xw[0]+.5,.5,.12)); N_s.add(((xw[0]+xw[1])/2,y-.08,5.02),(xw[1]-xw[0],.16,.06)); T.make('trim',wt); s_=N_s.make('ledgesnow',sn); d=s_.modifiers.new('b','BEVEL'); d.width=.022; d.segments=3
+    box(((xw[0]+xw[1])/2,y+3.4,8.4),(xw[1]-xw[0]-.4,7,.12),sn,.05,(.42,0,0)); [box((x,y+3.0,9.6),(.8,.7,2.0),worn_('brickc%d'%i,(.13,.065,.045),r=.9),.01) for i,x in enumerate((xw[0]+3,xw[1]-3))]
+    # icicles
+    g=np.random.default_rng(4); ic=mat('ice',(.75,.85,.95),.08); ic.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.8; [rod((x,y-.32,H_-.14),(x,y-.32,H_-.14-g.uniform(.1,.55)),.022,ic,.002) for x in g.uniform(*xw,60)]
+    # the study behind the glass
+    wm=mat('roomw',(.30,.22,.13),.8); a,b=zs[1]; box((x0,y+3.4,3.7),(4.2,.05,3.2),wm,0); [box((x0+sx*2.1,y+1.9,3.7),(.05,3.1,3.2),wm,0) for sx in(-1,1)]; box((x0,y+1.9,5.25),(4.2,3.1,.05),wm,0); box((x0,y+1.9,2.1),(4.2,3.1,.05),wm,0); seal((x0+.05,y+3.36,4.02),0,0,260); cu=fabric_('velvet2',(.09,.040,.028))
+    for sx in(-1,1): q=curtain(0,-.22,.22,2.72,4.5,cu,sx,4,.04); q.rotation_euler=(0,0,1.5708); q.location=(x0+sx*.42,y+.32,0)
+    lathe([(.0,.30),(.05,.30),(.12,.10),(.14,.08)],mat('shadew',(1,.62,.28),.6,e=5),(x0-.24,y+1.5,2.95),24); point((x0-.24,y+1.5,3.35),60,(1,.62,.30),.08); point((x0+.2,y+2.4,4.4),40,(1,.66,.36),.15); spot((x0,y+.9,3.9),(x0-.1,y-4,.2),260,70,(1,.62,.32),.9,.25)
+def fence(y=9.4,x0=-7,x1=9,gap=(-1.6,1.0)):
+    ir=worn_('irons',(.018,.018,.019),(.06,.05,.04),(.11,.055,.03),.5,8,'pos',.4,.0,.62,.5); sn=bpy.data.materials['snow']; P=Pile(); C=[]
+    for x in np.arange(x0,x1,.14):
+        if gap[0]<x<gap[1]: continue
+        P.add((x,y,1.05),(.022,.022,1.9)); C.append((x,y,2.05))
+    for z in(.35,1.75):
+        for a,b in((x0,gap[0]),(gap[1],x1)): P.add(((a+b)/2,y,z),(b-a,.05,.035)); 
+    P.make('bars',ir); V,F=ell(8,6); C=np.array(C); many('spikes',V,F,C,rotz(np.zeros(len(C))),np.tile((.022,.022,.075),(len(C),1)),ir); pm=worn_('pillar',(.34,.32,.28),r=.9,sc=2)
+    for x in(gap[0],gap[1],x0,x1): box((x,y,1.15),(.46,.46,2.3),pm,.02); box((x,y,2.35),(.58,.58,.12),pm,.02); box((x,y,2.47),(.54,.54,.14),sn,.05)
+    for i,(xh,sg) in enumerate(((gap[0]+.25,1),(gap[1]-.25,-1))):
+        for k in range(8): rod((xh+sg*(.05+k*.125),y,.18),(xh+sg*(.05+k*.125),y,1.9+.25*math.sin(k/7*1.57)),.011,ir)
+        [rod((xh,y,z),(xh+sg*.96,y,z),.018,ir) for z in(.25,1.2,1.85)]
+def streetlamp(l,h=4.4,on=True):
+    ir=getm('irons',lambda:mat('irons',(.02,.02,.02),.5)); x,y,z=l; lathe([(.16,0),(.16,.25),(.09,.35),(.075,.9),(.05,1.0),(.04,h-.5),(.07,h-.45),(.03,h-.35),(.12,h-.2)],ir,l,24,0); lathe([(.12,h-.2),(.20,h+.28)],getm('lampgl',lambda:mat('lampgl',(1,.70,.40),.4,e=4.5)),l,6,0).visible_shadow=False; lathe([(.25,h+.28),(.16,h+.42),(.03,h+.52),(.0,h+.62)],ir,l,6,0); lathe([(.24,h+.30),(.17,h+.47),(.05,h+.57),(0,h+.60)],bpy.data.materials['snow'],l,24,0); on and point((x,y,z+h+.05),420,(1,.66,.36),.12)
+def van(m=None):
+    "1940s closed van, nose toward +x; inside: floor z=.66, roof 2.3, room for one seated man at (.25,-.75)"
+    m=m or worn_('vanp',(.040,.050,.046),(.09,.075,.055),(.13,.07,.04),.48,2.2,'pos',.0,.0,.63,.6,.2,.002); xs=np.r_[np.linspace(-2.3,-2.1,5),np.linspace(-2.0,1.25,70),np.linspace(1.30,1.95,16),np.linspace(2.0,2.95,16)]; n=96; a=np.linspace(0,6.28319,n,endpoint=False)-2.356; yc=-.60
+    top=np.interp(xs,(-2.3,-2.22,-2.1,1.25,1.9,2.0,2.7,2.95),(2.18,2.30,2.36,2.36,1.60,1.50,1.40,1.10)); hw=np.interp(xs,(-2.3,-2.15,1.3,2.0,2.7,2.95),(.90,1.0,1.0,.88,.70,.55)); bot=.52; c,s=np.cos(a),np.sin(a); e=.26; sx=np.sign(c)*np.abs(c)**e; sz=np.sign(s)*np.abs(s)**e; V=np.stack([np.repeat(xs[:,None],n,1),yc+hw[:,None]*sx[None],(top[:,None]+bot)/2+(top[:,None]-bot)/2*sz[None]],-1); F=wrapF(len(xs),n); C=V.reshape(-1,3)[F].mean(1); hole=(C[:,1]>.15)&(C[:,0]>-.52)&(C[:,0]<.74)&(C[:,2]>1.38)&(C[:,2]<2.12); o=npm('vanskin',V.reshape(-1,3),F[~hole],m); d=o.modifiers.new('s','SOLIDIFY'); d.thickness=.03; d.offset=0
+    for k in(0,len(xs)-1): bm=bmesh.new(); bm.faces.new([bm.verts.new(q) for q in V[k]]); M_(bm,m,'cap',.03)
+    sn=bpy.data.materials['snow']; X,Y=np.meshgrid(np.linspace(-2.22,1.24,90),np.linspace(-1.50,.30,46)); h=2.345+.075*smooth(0,.16,np.minimum(X+2.26,1.29-X))*smooth(0,.16,np.minimum(Y+1.53,.33-Y))*(.75+.5*fbm(X*2,Y*2,0,3)); npm('roofsnow',np.stack([X,Y,h],-1).reshape(-1,3),gridF(46,90),sn)
+    rb=mat('rubber',(.014,.014,.014),.85,noise=30); ir=getm('irons',lambda:mat('irons',(.02,.02,.02),.5))
+    for x in(-1.45,2.15):
+        for y in(yc-.93,yc+.93): q=lathe([(.0,.05),(.12,.05),(.19,.03),(.21,.06),(.24,.09),(.33,.095),(.365,.07),(.37,.0),(.365,-.07),(.33,-.09)],rb,(0,0,0),48,0); q.matrix_basis=Matrix.Translation((x,y,.37))@Matrix.Rotation(1.5708 if y<yc else -1.5708,4,'X'); tube([(x+.47*math.cos(t),y,.40+.47*math.sin(t)) for t in np.linspace(.0,3.14,12)],[.075]*12,m,12,4,'fender')
+    [ball((2.80,yc+sy*.52,1.02),.12,m,(1.1,1,1)) for sy in(-1,1)]; [ball((2.90,yc+sy*.52,1.02),.095,getm('panen',lambda:mat('panen',(.02,.02,.02),.05)),(.4,1,1)) for sy in(-1,1)]; g=getm('panen',lambda:mat('panen',(.02,.02,.02),.05)); box((1.60,yc,1.99),(.012,1.45,.62),g,.01,(0,-.72,0)); box((.98,yc-1.012,1.86),(.52,.02,.50),g,.02); box((2.98,yc,.66),(.05,1.9,.12),ir,.02); [box((-2.315,yc+sy*.35,1.80),(.02,.40,.34),g,.02) for sy in(-1,1)]; box((-2.32,yc,1.4),(.02,.015,1.6),ir,0)
+def vanroom():
+    "listening gear on a bench under the side window (y=.33). The operator sits at (.25,-.70) facing +y; the dial lamp is the only red."
+    yb=.10; wd=wood_('vbench',(.13,.085,.050),'obj',0,1.2,.7); gm=worn_('vgrey',(.105,.115,.105),(.05,.04,.03),(.24,.24,.22),.5,9,'obj',.1,.0015,.62,.4,.25,.0008); bk=getm('bakel',lambda:leather('bakel',(.012,.011,.011),(.05,.04,.03),.16,1.5)); cr=getm('chromeb',lambda:mat('chromeb',(.55,.55,.55),.18,1.)); pp=bpy.data.materials['paper']; g=random.Random(7); pl=wood_('vply',(.16,.11,.065),'obj',0,.8,.8)
+    box((-.25,-.60,.64),(3.1,1.9,.05),pl,0); box((.0,yb,1.255),(2.3,.46,.035),wd,.004); [rod((x,-.10,.66),(x,-.10,1.24),.018,gm) for x in(-1.0,1.0)]
+    for x in np.arange(-1.9,1.3,.42):
+        for y in(.355,-1.555):
+            if y>0 and -.60<x<.80: box((x,y-.01,1.02),(.05,.03,.72),gm,.004)
+            else: box((x,y-(.01 if y>0 else -.01),1.45),(.05,.03,1.6),gm,.004)
+        box((x,-.6,2.31),(.05,1.86,.03),gm,.004)
+    for z,h in((1.375,.05),(2.125,.05)): box((.11,.36,z),(1.36,.07,h),gm,.006)
+    for x in(-.545,.765): box((x,.36,1.75),(.05,.07,.80),gm,.006)
+    box((.11,.375,1.75),(1.27,.004,.74),frostm('vanpane',1.36,1.7),0).visible_shadow=False; box((-1.30,-.6,1.45),(.03,1.86,1.62),pl,.002)
+    # receiver
+    c=Vector((-.62,.10,1.273)); W,D,H_=.52,.30,.40; box(c+Vector((0,0,H_/2)),(W,D,H_),gm,.010); f=c.y-D/2; pn=worn_('vpanel',(.050,.055,.052),(.03,.025,.02),(.22,.22,.21),.42,14,'obj',.2,.001,.63,.3,.2,.0005); box((c.x,f-.004,c.z+H_/2),(W-.03,.008,H_-.03),pn,.003)
+    dl=mat('diall',(1,.012,.008),.35,e=3.2); fr=lambda P,x,z,m,y=-.008: (lambda q:setattr(q,'matrix_basis',Matrix.Translation((c.x+x,f+y,c.z+z))@Matrix.Rotation(1.5708,4,'X')))(lathe(P,m,(0,0,0),48,0)); fr([(0,.004),(.072,.004)],dl,-.10,.265); fr([(.071,.0),(.071,.010),(.083,.012),(.086,.0)],cr,-.10,.265)
+    for i in range(25): a=-2.2+4.4*i/24; L_=.012 if i%4 else .020; box((c.x-.10+.058*math.sin(a),f-.0135,c.z+.265+.058*math.cos(a)),(.0022,.001,L_),ink,0,(0,a,0))
+    box((c.x-.10+.026*math.sin(.7),f-.0145,c.z+.265+.026*math.cos(.7)),(.003,.001,.062),ink,0,(0,.7,0)); knob=lambda r:[(0,.030),(r*.8,.030),(r*.92,.026),(r*.95,.008),(r*1.25,.004),(r*1.25,0)]; [fr(knob(r),bk,x,z) for r,x,z in((.034,-.10,.105),(.018,.05,.09),(.018,.12,.09),(.018,.19,.09),(.014,-.20,.10))]; [box((c.x+x,f-.040,c.z+z+.010),(.003,.002,r*.9),pp,0) for r,x,z in((.034,-.10,.105),(.018,.05,.09),(.018,.12,.09),(.018,.19,.09))]
+    ml=mat('meterl',(1,.72,.40),.5,e=.55)
+    for x in(.055,.170): box((c.x+x,f-.010,c.z+.275),(.095,.010,.085),bk,.006); box((c.x+x,f-.0155,c.z+.285),(.078,.001,.050),ml,0); box((c.x+x+.008,f-.0165,c.z+.280),(.0014,.001,.042),ink,0,(0,.35,0)); [box((c.x+x-.030+k*.010,f-.0163,c.z+.302-abs(k-3)*.0012),(.0010,.0008,.007),ink,0) for k in range(7)]
+    [box((c.x+x,f-.009,c.z+.20-.0),(.085,.002,.014),pp,0) for x in(.055,.17)]; [fr([(0,.012),(.0035,.012),(.0045,.0),(.009,.0),(.009,-.002)],cr,x,.185) for x in(-.22,-.005)]; [ball((c.x+sx*(W/2-.026),f-.009,c.z+z),.006,cr,(1,.4,1)) for sx in(-1,1) for z in(.026,H_-.026)]; [box((c.x+k*.03-.2,c.y,c.z+H_+.001),(.012,.20,.003),ink,0) for k in range(14)]
+    b2=box((-.62,.12,1.273+.40+.085),(.44,.24,.16),gm,.008); [fr([(0,.022),(.013,.022),(.015,0)],bk,x,.485,.022) for x in(-.13,-.05,.03,.11)]
+    spot((c.x-.10,f-.05,c.z+.265),(.1,-.9,1.6),3.2,120,(1,.05,.03),.9,.05)
+    # headphones on the bench, tea, tape, notebook, covered aerial
+    h=Vector((.02,-.02,1.273)); a=np.linspace(0,3.1416,17); tube([h+Vector((.088*math.cos(t),.10*math.sin(t)+.02,.028+.012*math.sin(t))) for t in a],[.0045]*17,cr,8,3); tube([h+Vector((.092*math.cos(t),.108*math.sin(t)+.02,.028+.012*math.sin(t))) for t in np.linspace(.6,2.54,9)],(.008,)*9,leather('hpad',(.050,.028,.018),(.18,.11,.07),.5,3),8,3)
+    for sx in(-1,1): q=lathe([(0,.020),(.022,.020),(.034,.012),(.036,.0),(.036,-.012),(.028,-.018),(.012,-.016),(.0,-.013)],bk,(0,0,0),40,0); q.matrix_basis=Matrix.Translation(h+Vector((sx*.088,.012,.038)))@Matrix.Rotation(sx*1.25,4,'Y')
+    tube([h+Vector((-.09,-.01,.03)),h+Vector((-.13,-.07,.006)),h+Vector((-.24,-.115,.006)),h+Vector((-.33,-.10,.02)),(c.x+.0-.005,f-.055,c.z+.12),(c.x-.005,f-.022,c.z+.185)],(.0035,)*6,bk,8,8)
+    gm2=mat('teag',(1,1,1),.02); gm2.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=1; l=(.36,-.04,1.273); lathe([(0,.006),(.030,.006),(.034,.112),(.032,.112),(.0285,.009),(0,.009)],gm2,l,48,0); t=mat('teaq',(.20,.045,.008),.04); t.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.85; lathe([(0,.0095),(.0283,.0095),(.0308,.082),(0,.082)],t,l,48,0); sv=silver('tsilver'); lathe([(.034,.0),(.0355,.004),(.0345,.02),(.0362,.024),(.0365,.052),(.0378,.056)],sv,l,48,.0012); tube([(l[0]+.036,l[1],l[2]+.050),(l[0]+.066,l[1],l[2]+.048),(l[0]+.066,l[1],l[2]+.016),(l[0]+.036,l[1],l[2]+.012)],(.0035,)*4,sv,8,8); rod((l[0]+.010,l[1]+.01,l[2]+.012),(l[0]-.026,l[1]-.010,l[2]+.165),.0018,sv)
+    tm=box((.76,.10,1.273+.06),(.42,.32,.12),gm,.010); [lathe([(.0,.004),(.018,.004),(.020,.016),(.025,.016),(.025,.004),(.086,.004),(.088,.002),(.086,.0)],cr,(.76+sx*.10,.13,1.396),40,0) for sx in(-1,1)]; [lathe([(.026,.005),(.066 if sx<0 else .046,.005),(.066 if sx<0 else .046,.012),(.026,.012)],mat('tape%d'%sx,(.055,.025,.015),.35),(.76+sx*.10,.13,1.396),40,0) for sx in(-1,1)]
+    P=[(.60,-.06,1.40),(.57,-.11,1.36),(.58,-.14,1.285),(.53,-.10,1.277),(.50,-.16,1.279),(.55,-.20,1.262),(.56,-.215,1.16),(.52,-.20,1.06),(.57,-.22,.97)]; cc=spl(P,14); V=[]; [V.extend([(q.x-.008,q.y,q.z),(q.x+.008,q.y+.002,q.z)]) for q in cc]; npm('strip',np.array(V),gridF(len(cc),2),pp)
+    box((.20,-.055,1.2765),(.15,.21,.006),bk,.001,(0,0,-.12)); box((.20,-.055,1.281),(.14,.20,.003),pp,0,(0,0,-.12)); [box((.195+.0004*k,.02-k*.012,1.2828),(.11-.03*(k%3==2),.0016,.0003),ink,0,(0,0,-.12)) for k in range(11)]; rod((.225,-.115,1.287),(.285,-.02,1.287),.0036,mat('pencil',(.38,.26,.06),.4))
+    u=np.arange(120)/120*6.283; v=np.linspace(0,1,60); A,K=np.meshgrid(u,v); r_=np.interp(K,(0,.12,.30,.55,1),(.02,.13,.17,.19,.235))*(1+.10*K**1.5*np.sin(A*9+3*np.sin(A*2)+K*2)+.04*np.sin(A*4+K*7)); cl=fabric_('aerialcloth',(.15,.135,.10)); npm('cover',np.stack([1.02+r_*np.cos(A)*.80,.16+r_*np.sin(A)*.62,2.02-K*.62+.02*np.sin(A*5)*K],-1).reshape(-1,3),wrapF(60,120),cl) if 0 else npm('cover',np.stack([.98+r_*np.cos(A)*.75,.12+r_*np.sin(A)*.75,2.00-K*.60+.02*np.sin(A*5)*K],-1).reshape(-1,3),wrapF(60,120),cl)
+    rod((.98,.12,1.40),(.98,.12,1.55),.02,cr); [tube([(c.x+.15+.02*i,c.y+.1,c.z+.40),(c.x+.2,.30,1.95+.03*i),(-.40,.31,2.14+.02*i),(.60,.31,2.16+.015*i),(.96,.18,2.03)],(.005,)*5,bk,8,8) for i in range(3)]
+    lathe([(.0,.05),(.02,.05),(.045,.0)],gm,(.16,-.28,2.235),24); ball((.16,-.28,2.222),.020,mat('vbulb',(1,.62,.30),.5,e=18)); spot((.16,-.28,2.215),(.10,-.03,1.27),20,112,(1,.62,.32),.8,.02); [lathe([(0,.47),(.17,.47),(.18,.45),(.17,.43),(0,.43)],leather('stool',(.05,.028,.018),(.18,.11,.07),.5,.9),(.25,-.78,.66),32,0)]; [rod((.25+.13*math.cos(t),-.78+.13*math.sin(t),.66),(.25+.09*math.cos(t),-.78+.09*math.sin(t),1.09),.012,gm) for t in(.8,2.37,3.94,5.5)]
+def street(beam_=False,inside=True):
+    """Van parked on a snowed street, house across the road. Van middle (0,-.6), road y 2..8, fence y 9.4, house front y 13.4, study window (1.2,13.4,3.6).
+    Standing spots: driver's side of the road (-3..4, y 1.2), gate (-.3, 8.6). Operator: stool at (.25,-.78)."""
+    sn=snowm(); grid(-26,26,-14,13.6,620,520,street_h,sn,'snowroad',1.0); van(); mansion(); fence(); streetlamp((-3.4,8.8,.15)); streetlamp((6.6,8.8,.15),4.4); tree((-5.4,11.2,.1),8,3); tree((5.6,10.9,.1),7.5,5); vanroom()
+    box((1,30,3),(70,.1,14),mat('nightb',(.012,.016,.026),1),0); sky((.030,.036,.055),(.010,.014,.030),None,s=1.3,cloud=.4); area((-9,-9,16),(1,8,0),2600,9,(.45,.60,1)); snowfall(-7,9,.9,12.8,.1,7,3600,2,(.006,.014)); box((0,6.9,4),(34,12.9,8),volm('snowair',.010),0); S.cycles.volume_bounces=0
+    if beam_: beamline((.62,.42,1.90),(1.05,16.4,3.98),7.,.006)
 # ================= cameras =================
-def etest(o=0.): world((.02,.024,.03),.5); seal((0,0,1),0,o); box((0,.03,1),(3,.05,3),mat('w',(.05,.07,.06),.9),0); spot((-1.1,-.9,1.9),(0,0,1),60,40,(1,.80,.58),.8,.05); spot((1.2,-.7,.9),(0,0,1),12,40,(.55,.7,1),.8,.05)
+def etest(o=0.,k=1): world((.02,.024,.03),.5); seal((0,0,1),0,o); box((0,.03,1),(3,.05,3),mat('w',(.05,.07,.06),.9),0); spot((-1.1*k,-.9,1.9),(0,0,1),75,40,(1,.80,.58),.8,.05); spot((1.2,-.7,.9),(0,0,1),12,40,(.55,.7,1),.8,.05)
 VIEWS={
+ 'van':(street,((-.12,-1.28,1.76),(.13,.5,1.60),25,1.35,5.6)),
+ 'van_beam':(lambda:street(True),((-.10,-1.05,1.80),(.42,4,2.02),32,9,8)),
+ 'street':(street,((-4.6,-5.2,1.75),(.6,8,2.55),30,8,5.6)),
  'study':(study,((-.25,-2.55,1.50),(.02,2.6,1.52),27,4.3,4)),
  'study_night':(lambda:study(True,True),((.35,-1.6,1.45),(-.25,2.6,1.75),27,4.1,4)),
  'study_open':(lambda:study(False,False,.75),((.45,1.05,2.02),(-.06,2.6,1.99),42,1.6,5.6)),
  'study_window':(study,((1.3,-.9,1.55),(-2.0,2.0,1.45),27,3.4,4)),
  'seal':(etest,((0,-1.05,1.0),(0,0,1.0),45,1.0,8)),
- 'seal_open':(lambda:etest(.8),((.12,-1.15,1.08),(-.10,0,1.0),36,1.12,8)),
- 'seal_eye':(etest,((-.13,-.30,1.10),(-.02,-.03,1.12),60,.28,8)),
+ 'seal_open':(lambda:etest(.9,-1),((-.12,-1.75,1.12),(-.22,0,1.02),40,1.72,8)),
+ 'thing':(lambda:etest(.9,-1),((.05,-.24,1.06),(.0,-.03,1.035),52,.235,8)),
+ 'seal_eye':(etest,((-.10,-.30,1.15),(-.022,-.04,1.138),62,.268,9)),
 }
 def view(name): f,c=VIEWS[name]; f(); shoot('v14_'+name,*c,6)
 if __name__=='__main__': view(os.environ.get('SC','seal'))

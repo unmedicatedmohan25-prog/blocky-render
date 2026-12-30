@@ -118,8 +118,8 @@ def strands(R,N,C,Ln,NP=6,lift=.4,clump=.45,cell=.22,seed=1,wig=.10):
     P=P+(T-P[:,-1])[:,None]*s**1.8*amt; f=g.normal(0,1,(n,1,3)); return P+f*np.sin(s*5+g.random(n)[:,None,None]*6)*s*wig*Ln[:,None,None]
 def curves(P,r0,r1,m,name='fur'):
     n,k=P.shape[:2]; h=bpy.data.hair_curves.new(name); h.add_curves([k]*n); h.attributes['position'].data.foreach_set('vector',P.astype(np.float32).ravel()); a=h.attributes.get('radius') or h.attributes.new('radius','FLOAT','POINT'); a.data.foreach_set('value',np.tile(np.linspace(r0,r1,k),n).astype(np.float32)); h.materials.append(m); o=bpy.data.objects.new(name,h); S.collection.objects.link(o); return o
-def furm(name,a=(.030,.016,.010),b=(.235,.140,.082),rough=.34):
-    M=bpy.data.materials.new(name); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); h=q.nodes.new('ShaderNodeBsdfHairPrincipled'); h.parametrization='COLOR'; i=q.nodes.new('ShaderNodeHairInfo'); c=mix(M,thr(M,i.outputs['Intercept'],.10,.95),a,b); c=mix(M,thr(M,i.outputs['Random'],.1,.9,.55),c,tuple(x*.38 for x in b)); c=mix(M,thr(M,noi(M,co(M,'obj'),.9,4),.42,.62,.5),c,(.30,.20,.13))
+def furm(name,a=(.022,.012,.008),b=(.165,.096,.056),rough=.34):
+    M=bpy.data.materials.new(name); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); h=q.nodes.new('ShaderNodeBsdfHairPrincipled'); h.parametrization='COLOR'; i=q.nodes.new('ShaderNodeHairInfo'); c=mix(M,thr(M,i.outputs['Intercept'],.10,.95),a,b); c=mix(M,thr(M,i.outputs['Random'],.1,.9,.55),c,tuple(x*.38 for x in b)); c=mix(M,thr(M,noi(M,co(M,'obj'),.9,4),.42,.62,.5),c,(.20,.128,.08))
     [q.links.new(c,x) for x in h.inputs if x.name=='Color']; [setattr(x,'default_value',{'Roughness':rough,'Radial Roughness':.45,'Random Color':.15,'Random Roughness':.2}[x.name]) for x in h.inputs if x.name in('Roughness','Radial Roughness','Random Color','Random Roughness')]; q.links.new(h.outputs[0],o.inputs[0]); return M
 def batskin(name='batskin',c=(.075,.042,.032),warm=(.42,.11,.055),tr=.30,sc=1.,r=.42):
     "thin living skin: crinkles, veins, light through it"
@@ -128,8 +128,8 @@ def batskin(name='batskin',c=(.075,.042,.032),warm=(.42,.11,.055),tr=.30,sc=1.,r
     cr=noi(M,P,3.2*sc,6,.6,(3.2,3.2,.45),.8); bump(M,q,[(f,.45,.00012),(k2,-.4 if 0 else .35,.0001),(cr,.55,.0005)]); t=N_(M,'ShaderNodeBsdfTranslucent'); L.new(mix(M,k,mix(M,a,tuple(x*.6 for x in warm),warm),(.16,.035,.022)),t.inputs[0]); x=N_(M,'ShaderNodeMixShader'); x.inputs[0].default_value=tr; L.new(q.outputs[0],x.inputs[1]); L.new(t.outputs[0],x.inputs[2]); L.new(x.outputs[0],M.node_tree.nodes['Material Output'].inputs['Surface']); return M
 def bmats():
     if 'batfur' in bpy.data.materials: return {k:bpy.data.materials[k] for k in('batfur','facefur','batskin','earskin','face','clawm','eyem','bone','mouthm','toothm')}
-    d={'batfur':furm('batfur'),'facefur':furm('facefur',(.026,.014,.010),(.17,.098,.06)),'batskin':batskin(),'earskin':batskin('earskin',(.085,.045,.035),(.60,.15,.08),.36,1.6),'bone':batskin('bone',(.105,.060,.046),(.4,.1,.05),.08,2.2)}
-    M,L,q=base('face',(.10,.052,.040),.46,Subsurface_Weight=.25,Subsurface_Scale=.0008); q.inputs['Subsurface Radius'].default_value=(1,.35,.2); P=co(M,'obj'); a=noi(M,P,3,8); f=noi(M,P,22,5); pk=N_(M,'ShaderNodeAttribute',attribute_name='pink').outputs['Fac']; c=mix(M,a,(.045,.024,.019),(.13,.072,.056)); c=mix(M,pk,c,(.17,.055,.048)); mo=N_(M,'ShaderNodeAttribute',attribute_name='mouth').outputs['Fac']; c=mix(M,mo,c,(.28,.035,.035)); L.new(c,q.inputs['Base Color']); L.new(thr(M,f,.35,.65,.55,.30),q.inputs['Roughness']); bump(M,q,[(f,.6,.00015),(a,.3,.0004)]); d['face']=M
+    d={'batfur':furm('batfur'),'facefur':furm('facefur',(.020,.011,.008),(.125,.072,.044)),'batskin':batskin(),'earskin':batskin('earskin',(.085,.045,.035),(.60,.15,.08),.36,1.6),'bone':batskin('bone',(.105,.060,.046),(.4,.1,.05),.08,2.2)}
+    M,L,q=base('face',(.10,.052,.040),.46,Subsurface_Weight=.25,Subsurface_Scale=.0008); q.inputs['Subsurface Radius'].default_value=(1,.35,.2); P=co(M,'obj'); a=noi(M,P,3,8); f=noi(M,P,22,5); pk=N_(M,'ShaderNodeAttribute',attribute_name='pink').outputs['Fac']; c=mix(M,a,(.045,.024,.019),(.13,.072,.056)); c=mix(M,pk,c,(.17,.055,.048)); mo=N_(M,'ShaderNodeAttribute',attribute_name='mouth').outputs['Fac']; c=mix(M,mo,c,(.20,.055,.048)); L.new(c,q.inputs['Base Color']); L.new(thr(M,f,.35,.65,.55,.30),q.inputs['Roughness']); bump(M,q,[(f,.6,.00015),(a,.3,.0004)]); d['face']=M
     d['clawm'],L,q=base('clawm',(.055,.032,.022),.28); d['eyem'],L,q=base('eyem',(.006,.003,.002),.04,Coat_Weight=1.,Coat_Roughness=.02); d['mouthm'],_,_=base('mouthm',(.26,.05,.045),.3,Subsurface_Weight=.3,Subsurface_Scale=.001); d['toothm'],_,_=base('toothm',(.75,.68,.52),.25); return d
 HS=1.24; HC=np.array((0,-.42,4.08)); BC=np.array((0,0,.4))          # head and body middles, body upright, belly toward -y, cm
 def headsd(y):
@@ -137,9 +137,9 @@ def headsd(y):
     def jaw(P):                                             # swing the chin down around its hinge
         q=P-hz; Y=q[...,1]*c-(-q[...,2])*0; yy=q[...,1]*c+q[...,2]*s*1.0; zz=-q[...,1]*s+q[...,2]*c; return np.stack([q[...,0],yy,zz],-1)+hz
     def f(P):
-        P=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1); e=lambda *a:ellsd(P,*a); d=e((0,.12,.10),(.95,1.0,.84)); d=smin(d,e((.48,-.32,-.22),(.44,.48,.42)),.25); d=smin(d,e((0,-.70,-.10),(.47,.62,.36)),.22); d=smin(d,e((.21,-.98,-.20),(.25,.34,.21)),.09); d=smin(d,e((.34,-.60,.33),(.24,.26,.15)),.14); d=smin(d,e((0,-1.30,.00),(.19,.12,.13)),.07); d=smin(d,e((.115,-1.38,.02),(.085,.09,.085)),.04)
+        P=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1); e=lambda *a:ellsd(P,*a); d=e((0,.12,.10),(.95,1.0,.84)); d=smin(d,e((.48,-.32,-.22),(.44,.48,.42)),.25); d=smin(d,e((0,-.70,-.10),(.47,.62,.36)),.22); d=smin(d,e((.21,-.98,-.20),(.25,.34,.21)),.09); d=smin(d,e((.34,-.56,.33),(.22,.22,.11)),.14); d=smin(d,e((0,-1.30,.00),(.19,.12,.13)),.07); d=smin(d,e((.115,-1.38,.02),(.085,.09,.085)),.04)
         J=jaw(P); d=smin(d,ellsd(J,(0,-.56,-.50),(.36,.60,.17)),.06+.04*(y>0)); m=ellsd(jaw(P) if y<=0 else P-0,(0,-1.02,-.405),(.62,.62,.018)) if y<.02 else ellsd(np.stack([P[...,0],(P[...,1]-hz[1])*math.cos(an/2)+(P[...,2]-hz[2])*math.sin(an/2)+hz[1],-(P[...,1]-hz[1])*math.sin(an/2)+(P[...,2]-hz[2])*math.cos(an/2)+hz[2]],-1),(0,-1.0,-.40),(.33,.72,.02+.36*y)); d=smax(d,-m,.05)
-        d=smax(d,-e((.47,-.86,.14),(.19,.18,.165)),.05); d=smax(d,-e((.135,-1.49,.03),(.040,.10,.045)),.03); return d
+        d=smax(d,-e((.47,-.86,.14),(.205,.19,.185)),.05); d=smax(d,-e((.135,-1.49,.03),(.040,.10,.045)),.03); return d
     return f
 def headgeo(y=0,nv=190,nu=220):
     t=np.linspace(0,1,nv); th=np.pi*(.35*t+.65*t**1.7); u=np.arange(nu)/nu*6.28319; D=np.stack([np.outer(np.sin(th),np.cos(u)),-np.outer(np.cos(th),1+0*u),np.outer(np.sin(th),np.sin(u))],-1); V=star(headsd(y),(0,0,-.02),D,2.2); x,yy,z=np.abs(V[...,0]),V[...,1],V[...,2]
@@ -171,7 +171,7 @@ def lids(eye,m):
     "upper and lower eyelid for the eye on +x; eye 1 open, 0 shut"
     out=[]; nu,nv=28,12
     for up in(1,-1):
-        A=1.50*(1-eye)+.42*eye if up>0 else .10+.0*eye; A=(1.62-1.25*eye) if up>0 else (.25-.15*eye); e=np.linspace(0,1,nv)[:,None]*A; h=np.linspace(-1.35,1.35,nu)[None]; r=.212+.006*np.sin(e*22); p0=1.25 if up>0 else -1.45; an=p0-up*e; x=r*np.sin(h); yy=-r*np.cos(h)*np.cos(an); z=r*np.sin(an)*np.sqrt(np.clip(np.cos(h),0,1)+.02)*1.; out.append(npm('lid',np.stack([x+0*z,yy+0*z,z],-1).reshape(-1,3),gridF(nv,nu),m)); out[-1].modifiers.new('s','SOLIDIFY').thickness=.022
+        A=1.50*(1-eye)+.42*eye if up>0 else .10+.0*eye; A=(1.62-1.25*eye) if up>0 else (.25-.15*eye); e=np.linspace(0,1,nv)[:,None]*A; h=np.linspace(-1.35,1.35,nu)[None]; r=.232+.006*np.sin(e*22); p0=1.25 if up>0 else -1.45; an=p0-up*e; x=r*np.sin(h); yy=-r*np.cos(h)*np.cos(an); z=r*np.sin(an)*np.sqrt(np.clip(np.cos(h),0,1)+.02)*1.; out.append(npm('lid',np.stack([x+0*z,yy+0*z,z],-1).reshape(-1,3),gridF(nv,nu),m)); out[-1].modifiers.new('s','SOLIDIFY').thickness=.022
     return out
 EYE=np.array((.43,-.735,.145)); _B={}
 def bat(eye=.55,yawn=0.,capsule=False,tag=False,lit=True,fur=1.,pose='hang',tilt=0.,seed=0,head=0.):
@@ -182,7 +182,7 @@ def bat(eye=.55,yawn=0.,capsule=False,tag=False,lit=True,fur=1.,pose='hang',tilt
     m=bmats(); old=set(S.collection.objects); lo=fur<.3; g=seed*13
     hv=(80,96) if lo else (190,220); HV,HF,HA=headgeo(yawn,*hv); BV,BF=bodygeo(*((60,72) if lo else (150,170))); c_,s_=math.cos(head),math.sin(head); RH=np.array(((c_,-s_,0),(s_,c_,0),(0,0,1)))@np.array(((1,0,0),(0,math.cos(-.18),-math.sin(-.18)),(0,math.sin(-.18),math.cos(-.18))))
     HF=HF if (vnorm(HV,HF)*HV).sum(-1).mean()>0 else HF[:,::-1]; BF=BF if (vnorm(BV,BF)*(BV-BC)).sum(-1).mean()>0 else BF[:,::-1]; hw=lambda V:V@RH.T*HS+HC; MH=Matrix.Translation(HC)@Matrix(RH.tolist()).to_4x4()@Matrix.Scale(HS,4); npm('bathead',hw(HV),HF,m['face'],{k:HA[k] for k in('pink','mouth')}); npm('batbody',BV,BF,m['face'])
-    E=[ear(m['earskin'],*((16,16) if lo else (46,54)))]; E[0].matrix_basis=Matrix.Translation((.60,.02,.42))@Matrix.Rotation(.50,4,'Y')@Matrix.Rotation(.62,4,'Z')@Matrix.Rotation(.20,4,'X'); tr=tube([(.52,-.40,.40),(.60,-.50,.55),(.66,-.50,.70)],(.10,.09,.03),m['earskin'],8,4,'tragus'); e=ball(tuple(EYE),.195,m['eyem']); L=lids(eye,m['face']); 
+    E=[ear(m['earskin'],*((16,16) if lo else (46,54)))]; E[0].matrix_basis=Matrix.Translation((.60,.02,.42))@Matrix.Rotation(.50,4,'Y')@Matrix.Rotation(.62,4,'Z')@Matrix.Rotation(.20,4,'X'); tr=tube([(.52,-.40,.40),(.60,-.50,.55),(.66,-.50,.70)],(.10,.09,.03),m['earskin'],8,4,'tragus'); e=ball(tuple(EYE),.215,m['eyem']); L=lids(eye,m['face']); 
     for q in L: q.matrix_basis=Matrix.Translation(EYE)@Matrix.Rotation(.50,4,'Z')
     A=E+[tr,e]+L; bpy.context.view_layer.update()
     for q in A+flip(A): q.matrix_basis=MH@q.matrix_basis if q in A else MH
@@ -248,12 +248,12 @@ def beam(n=5,capsule=True,hero=dict(eye=.5)):
     "under a barracks roof. Bats hang from the batten at y=0, z=2.60. Standing room: y<-.7 or y>.8, floor at z=0."
     w=wood_('rafter',(.17,.115,.070),'obj',0,1.3,.8); w2=wood_('roofb',(.105,.075,.050),'obj',0,1.1,.85); w3=wood_('batten',(.22,.15,.09),'obj',0,2.2,.75)
     box((0,.10,2.735),(4.6,.16,.20),w,.008); rod((-2.3,0,2.60),(2.3,0,2.60),.0052,worn_('wire',(.20,.19,.18),(.05,.03,.02),(.18,.075,.03),.42,60,'obj',.8,0,.55,.3,.4,.0004))
-    for x in np.arange(-2.1,2.2,.62): q=box((x,1.55,3.05),(3.6,.07,.17),w,.006,(0,0,0)); q.rotation_euler=(0,-.30,1.5708); [rod((x+d,.012,2.66),(x+d,-.004,2.592),.0022,bpy.data.materials['wire']) for d in(-.03,.27)]
-    for i in range(24): y=-.7+i*.155; q=box((0,y,3.16+(y-1.5)*.305),(4.7,.147,.022),w2,.003,(.30,0,0)); q.location.z+=random.uniform(-.004,.004)
+    for x in np.arange(-2.1,2.2,.62): box((x,1.8,3.25-.36-.10),(.07,6.2,.17),w,.006,(-.197,0,0)); [rod((x+d,.012,2.66),(x+d,-.004,2.592),.0022,bpy.data.materials['wire']) for d in(-.03,.27)]
+    for i in range(39): y=-1.4+i*.155; q=box((0,y,3.25-y*.20),(4.7,.149,.022),w2,.003,(-.197,0,0)); q.location.z+=random.uniform(-.004,.004)
     web(( .62,.03,2.63),.30); fl=wood_('planks',(.13,.09,.06),'obj',1,1.2,.7); [box((x,2,-.02),(.145,9,.04),fl,.004) for x in np.arange(-2.6,2.7,.15)]; wl=wood_('wallb',(.12,.085,.055),'obj',0,1.1,.85); [box((0,4.4,.09+k*.18),(5.4,.03,.172),wl,.004) for k in range(20) if not 7<=k<=11]; [box((sx,4.4,1.62),(1.75,.03,.92),wl,0) for sx in(-1.8,1.8)]
     [box((x,4.38,1.62),(.05,.06,.95),w3,.004) for x in(-.95,0,.95)]; box((0,4.38,1.62),(1.9,.06,.05),w3,.004); H1=bat(capsule=capsule,tag=capsule,**hero); put(H1,(0,0,2.60),.10); g=random.Random(3)
     K=[bat(eye=0.,capsule=capsule,seed=1,head=.35,fur=.5),bat(eye=.8,capsule=capsule,seed=2,head=-.3,fur=.5)]; X=[-.155,.17,-.33,.36,.66,-.58,-.80]; [put(K[i%2],(X[i],0,2.60),g.uniform(-.5,.5),g.uniform(.93,1.05)) for i in range(max(0,n-1))]
-    world((.012,.017,.028),.35); spot((-.80,-1.25,2.62),(0,0,2.53),190,34,(1,.84,.64),.9,.09); spot((.75,1.05,2.40),(0,0,2.55),75,40,(.52,.68,1),.9,.05); spot((.4,7.5,2.6),(0,0,1.6),900,30,(.50,.62,1),.6,.4); area((0,4.9,1.62),(0,0,1.8),16,1.6,(.42,.55,1)); box((0,1.9,1.8),(5.2,5.6,3.5),volm('air',.030),0); S.cycles.volume_bounces=0
+    world((.012,.017,.028),.35); spot((-.80,-1.25,2.72),(0,0,2.53),170,36,(1,.84,.64),.9,.09); spot((.75,1.05,2.40),(0,0,2.55),28,40,(.52,.68,1),.9,.05); spot((.4,7.5,2.6),(0,0,1.6),900,30,(.50,.62,1),.6,.4); area((0,4.9,1.62),(0,0,1.8),16,1.6,(.42,.55,1)); box((0,1.9,1.8),(5.2,5.6,3.5),volm('air',.030),0); S.cycles.volume_bounces=0
 def web(c,r):
     m=mat('web',(.55,.55,.56),.6); c=Vector(c); A=[c+Vector((math.cos(a),0,math.sin(a)))*r*random.uniform(.7,1) for a in np.linspace(3.2,5.9,8)]; [tube([c,(c+a)/2+Vector((0,.01,-.006)),a],(.00018,)*3,m,4,4) for a in A]
     for k in range(3,13): tube([c.lerp(a,k/13)+Vector((0,0,.004*random.random())) for a in A],[.00012]*8,m,4,3)
@@ -273,7 +273,7 @@ def cave(n=8500,cam=(0,-2.0,2.72)):
         q=(int(a//.072),int(b//.062))
         if q in cell or len(cell)>=n: continue
         cell[q]=1; z=float(cave_h(np.array(a),np.array(b))); o=put((K2 if math.hypot(a-cam[0],b-cam[1])<1.7 else K)[g.integers(3)],(a,b,z-.004),g.normal(0,.7),g.uniform(.9,1.12),g.normal(0,.10),g.normal(0,.10))
-    flock([(0,3.5,2.0),(.3,8,2.2),(0,13,2.0),(.2,19,3.2)],150,.42,seed=2); world((.10,.14,.22),.02); area((0,18.5,2.2),(0,0,2.6),1300,3.2,(.50,.66,1)); spot((1.0,-2.6,1.1),(-.3,2.6,3.6),1500,66,(1,.80,.56),.9,.05); spot((-.7,-2.6,2.1),(0,-.6,3.4),60,70,(1,.84,.64),1,.05); box((0,8,2.2),(9,20,6),volm('cavemist',.028),0); S.cycles.volume_bounces=0
+    flock([(0,3.5,2.0),(.3,8,2.2),(0,13,2.0),(.2,19,3.2)],190,.42,seed=2,scale=1.5); world((.10,.14,.22),.02); area((0,18.5,2.2),(0,0,2.6),900,3.2,(.50,.66,1)); spot((1.0,-2.6,1.1),(-.3,2.6,3.6),1500,66,(1,.80,.56),.9,.05); spot((-.7,-2.6,2.1),(0,-.6,3.4),60,70,(1,.84,.64),1,.05); box((0,8,2.2),(9,20,6),volm('cavemist',.028),0); S.cycles.volume_bounces=0
 # ================= fire =================
 def ma(M,op,a,b=0.,c=None,cl=False):
     n=N_(M,'ShaderNodeMath',operation=op,use_clamp=cl)
@@ -474,21 +474,21 @@ def airfield(burning=False,which=('barracks_a','tower','hangar_a','barracks_b','
     S.cycles.volume_bounces=0; setattr(S.cycles,'volume_biased',True) if hasattr(S.cycles,'volume_biased') else None; S.cycles.volume_step_rate=2.; S.cycles.volume_max_steps=256
 # ================= cameras: name -> (set, camera args for shoot) =================
 def studio(**k):
-    world((.02,.024,.03),.5); put(bat(**k),(0,0,1)); rod((-.3,0,1.0),(.3,0,1.0),.0045,wood_('stick',(.12,.08,.05))); spot((-.35,-.5,1.15),(0,0,.95),44,30,(1,.90,.78),.7,.03); spot((.3,.35,1.05),(0,0,.95),16,30,(.6,.75,1),.8,.02)
+    world((.02,.024,.03),.5); put(bat(**k),(0,0,1)); rod((-.3,0,1.0),(.3,0,1.0),.0045,wood_('stick',(.12,.08,.05))); spot((-.35,-.5,1.15),(0,0,.95),44,30,(1,.90,.78),.7,.03); spot((.3,.35,1.05),(0,0,.95),5,40,(.6,.75,1),.8,.05)
 VIEWS={
  'bat':(lambda:studio(eye=.6,capsule=False),((.0,-.36,.945),(0,0,.945),70,.34,11)),
  'bat_side':(lambda:studio(eye=1.,capsule=False),((.22,-.27,.93),(0,0,.945),70,.34,11)),
  'bat_face':(lambda:studio(eye=.7,yawn=.8),((.03,-.20,.905),(0,-.003,.915),90,.185,11)),
  'bat_fly':(lambda:studio(eye=1.,pose=.35),((.0,-.6,.945),(0,0,.955),60,.6,8)),
  'beam_bat':(beam,((.015,-.36,2.525),(.004,0,2.535),62,.335,5.6)),
- 'beam':(beam,((.52,-.62,2.42),(-.10,.06,2.535),38,.80,3.2)),
+ 'beam':(beam,((.44,-.50,2.40),(-.06,.05,2.53),42,.62,4)),
  'dusk':(airfield,((-.5,3.2,1.62),(.9,20,3.5),27,14,5.6)),
  'burning':(lambda:airfield(True),((-.5,3.2,1.62),(.9,20,4.6),27,14,5.6)),
  'gate':(lambda:airfield(True,('barracks_a','tower'),True,False),((.55,1.9,1.35),(-.1,8,2.05),27,4.2,4)),
  'gate_in':(lambda:airfield(True,('barracks_a','tower'),True,False,smoke_=False),((.35,8.6,1.75),(-.1,5,1.75),34,2.6,3.2)),
  'day':(lambda:airfield(day=True,jeep=False),((-.3,-2.4,1.62),(.6,20,3.2),27,14,8)),
  'cave':(cave,((0,-2.,2.72),(0,3.,3.12),26,2.2,4)),
- 'cave_near':(cave,((.0,-2.,2.75),(-.05,-.6,3.42),50,1.25,3.2)),
+ 'cave_near':(cave,((.0,-2.,2.80),(-.05,-.75,3.36),52,1.5,8)),
 }
 def view(name): f,c=VIEWS[name]; f(); shoot('v12_'+name,*c,6)
 if __name__=='__main__': view(os.environ.get('SC','bat'))
