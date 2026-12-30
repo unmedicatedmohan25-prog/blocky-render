@@ -107,7 +107,9 @@ class Person:
         F=move+settle; s.up(); T={b.name:b.matrix_basis.copy() for b in s.pb}; S.frame_start=1; S.frame_end=F
         for b in s.pb:
             b.matrix_basis=Matrix.Identity(4); b.keyframe_insert('rotation_quaternion',frame=1); b.keyframe_insert('location',frame=1); b.matrix_basis=T[b.name]; b.keyframe_insert('rotation_quaternion',frame=move); b.keyframe_insert('location',frame=move)
-        sk=s.body.copy(); sk.data=s.body.data.copy(); S.collection.objects.link(sk); sk.name=s.name+'_col'; d=sk.modifiers.new('dec','DECIMATE'); d.ratio=.4; sk.hide_render=True; sk.modifiers.new('c','COLLISION'); sk.collision.thickness_outer=.003; sk.collision.thickness_inner=.05; sk.collision.cloth_friction=12
+        sk=s.body.copy(); sk.data=s.body.data.copy(); S.collection.objects.link(sk); sk.name=s.name+'_col'; sk.hide_render=True
+        bm=bmesh.new(); bm.from_mesh(sk.data); far=set(range(len(s.dom)))-{i for i,d in enumerate(s.dom) if not any(k in d for k in('index','middle','ring','little','thumb','toe'))}; bm.verts.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[bm.verts[i] for i in far],context='VERTS'); bm.to_mesh(sk.data); bm.free()
+        am=[m for m in sk.modifiers if m.type=='ARMATURE'][0]; am.show_viewport=False; d=sk.modifiers.new('dec','DECIMATE'); d.ratio=.22; bpy.context.view_layer.objects.active=sk; bpy.ops.object.modifier_move_to_index(modifier='dec',index=0); bpy.ops.object.modifier_apply(modifier='dec'); am.show_viewport=True; bsm=[m for m in s.body.modifiers if m.type=='ARMATURE'][0]; bsm.show_viewport=False; sk.modifiers.new('c','COLLISION'); sk.collision.thickness_outer=.003; sk.collision.thickness_inner=.012; sk.collision.cloth_friction=12
         S.gravity=(0,0,-9.81*gravity)
         for g in s.cl:
             o=g['o']; vg=o.vertex_groups.new(name='pin')
@@ -115,10 +117,10 @@ class Person:
                 w=(pins(g,v.co) if pins else 0) or 0
                 if w>0: vg.add([v.index],w,'REPLACE')
             c=o.modifiers.new('cl','CLOTH'); q=c.settings; q.quality=g['q']; q.mass=g['mass']; q.tension_stiffness=q.compression_stiffness=35; q.shear_stiffness=12; q.bending_stiffness=g['bend']; q.tension_damping=q.compression_damping=12; q.shear_damping=8; q.bending_damping=.8; q.air_damping=1.5; q.vertex_group_mass='pin'; q.pin_stiffness=1; q.shrink_min=g['shrink']; q.use_dynamic_mesh=False
-            k=c.collision_settings; k.distance_min=g.get('gap',.004); k.collision_quality=3; k.friction=9; k.use_self_collision=False; c.point_cache.frame_start=1; c.point_cache.frame_end=F
+            k=c.collision_settings; k.distance_min=g.get('gap',.004); k.collision_quality=2; k.friction=9; k.use_self_collision=False; c.point_cache.frame_start=1; c.point_cache.frame_end=F
         if wind: bpy.ops.object.effector_add(type='WIND',location=wind[0]); f=bpy.context.object; f.rotation_euler=Vector(wind[1]).to_track_quat('Z','Y').to_euler(); f.field.strength=wind[2]; f.field.noise=2; f.field.flow=.5; s.wind=f
         for f in range(1,F+1): S.frame_set(f)
-        s.up(); dg=bpy.context.evaluated_depsgraph_get()
+        bsm.show_viewport=True; s.up(); dg=bpy.context.evaluated_depsgraph_get()
         def fr(o,keep=True):
             e=o.evaluated_get(dg); me=bpy.data.meshes.new_from_object(e,preserve_all_data_layers=True,depsgraph=dg); n=o.name; o.name=n+'_src'; q=bpy.data.objects.new(n,me); S.collection.objects.link(q); q.matrix_world=o.matrix_world; q.parent=s.root; return q
         s.M={b.name:b.matrix.copy()@b.bone.matrix_local.inverted() for b in s.pb}       # rest -> posed, for props and hair
@@ -142,7 +144,7 @@ class Person:
         hd=np.isin(dm,[h for h in hide]); bmesh.ops.delete(bm,geom=[v for v in bm.verts if hd[v.index]],context='VERTS'); bm.to_mesh(me); bm.free()
         for g in s.cl:
             o=g['o']; d=o.modifiers.new('s','SOLIDIFY'); d.thickness=g['thick']; d.offset=1; u=o.modifiers.new('u','SUBSURF'); u.levels=0; u.render_levels=1; o.data.shade_smooth()
-        ey=mat(s.name+'_eye',(.55,.50,.46),.12); L=ey.node_tree.links; g=N_(ey,'ShaderNodeTexCoord'); sp=N_(ey,'ShaderNodeSeparateXYZ'); L.new(g.outputs['Generated'],sp.inputs[0]); ds=N_(ey,'ShaderNodeVectorMath',operation='DISTANCE'); cb=N_(ey,'ShaderNodeCombineXYZ'); L.new(sp.outputs[0],cb.inputs[0]); L.new(sp.outputs[2],cb.inputs[2]); L.new(cb.outputs[0],ds.inputs[0]); ds.inputs[1].default_value=(.5,0,.5); k=ramp(ey,.10,.26,(.004,.004,.004),(.50,.45,.41)); k.color_ramp.elements.new(.12).color=(.09,.055,.03,1); k.color_ramp.elements.new(.225).color=(.05,.03,.02,1); L.new(ds.outputs['Value'],k.inputs[0]); L.new(k.outputs[0],ey.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
+        ey=mat(s.name+'_eye',(.55,.50,.46),.12); L=ey.node_tree.links; g=N_(ey,'ShaderNodeTexCoord'); sp=N_(ey,'ShaderNodeSeparateXYZ'); L.new(g.outputs['Generated'],sp.inputs[0]); ds=N_(ey,'ShaderNodeVectorMath',operation='DISTANCE'); cb=N_(ey,'ShaderNodeCombineXYZ'); L.new(sp.outputs[0],cb.inputs[0]); L.new(sp.outputs[2],cb.inputs[2]); L.new(cb.outputs[0],ds.inputs[0]); ds.inputs[1].default_value=(.5,0,.5); k=ramp(ey,.10,.26,(.004,.004,.004),(.50,.45,.41)); k.color_ramp.elements.new(.12).color=(.16,.10,.055,1); k.color_ramp.elements.new(.225).color=(.05,.03,.02,1); L.new(ds.outputs['Value'],k.inputs[0]); L.new(k.outputs[0],ey.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
         for e in s.eyes: e.data.materials.clear(); e.data.materials.append(ey); e.data.shade_smooth()
         return s
     def patch(s,g,inside,off=.005,m=None,name='patch',thick=.004,curl=0):
