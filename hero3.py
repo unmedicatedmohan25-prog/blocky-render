@@ -4,11 +4,11 @@ from people import *
 VIEW=os.environ.get('SC','full')
 def boots(p,m,sole,top=.33):
     "leather boots: shafts and feet follow the skin, one hard sole per foot"
-    g=p.garment('boots',m,['shin.L','shin.R','foot.L','foot.R','toe.L','toe.R'],lambda c:c.z<top and c.z>-.02,ease=lambda c:.006+.004*fractions(c.z,.05,.3),smooth=16,mass=1,bend=9,thick=.004); g['rigid']=1; return g
+    g=p.garment('boots',m,['shin.L','shin.R','foot.L','foot.R'],lambda c:c.z<top and c.z>.055,ease=lambda c:.006+.004*fractions(c.z,.05,.3),smooth=16,mass=1,bend=9,thick=.004); g['rigid']=1; return g
 def shoes(p,m,sole,h=.022):
     R=p.rest
     for S_ in('L','R'):
-        ix=[i for i,d in enumerate(p.dom) if d in('foot.'+S_,'toe.'+S_) and R[i][2]<.075]; bm=bmesh.new(); C=np.mean(R[ix],0)
+        ix=[i for i,d in enumerate(p.dom) if d in('foot.'+S_,'toe.'+S_) and R[i][2]<.105]; bm=bmesh.new(); C=np.mean(R[ix],0)
         for i in ix: q=R[i]; bm.verts.new((C[0]+(q[0]-C[0])*1.10,C[1]+(q[1]-C[1])*1.05,q[2]*1.10+.004))
         bmesh.ops.convex_hull(bm,input=bm.verts[:]); bmesh.ops.delete(bm,geom=[v for v in bm.verts if not v.link_faces],context='VERTS'); o=M_(bm,m,'toecap'); d=o.modifiers.new('r','REMESH'); d.mode='VOXEL'; d.voxel_size=.006; d.use_smooth_shade=True; e=o.modifiers.new('s','SMOOTH'); e.iterations=8; e.factor=.5; k=o.modifiers.new('sc','DISPLACE'); k.strength=.004; k.mid_level=0
         pts=sorted({(round(R[i][0],3),round(R[i][1],3)) for i in ix}); 
@@ -44,7 +44,7 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
     b=boots(p,bt,so)
     t=p.garment('trousers',tr,['hips','thigh.L','thigh.R','shin.L','shin.R'],lambda c:.20<c.z<1.06 and abs(c.x)<.34,ease=lambda c:.012+.012*fractions(c.z,.9,.3),smooth=22,mass=.4,bend=2)
     arm=['clav.L','clav.R','uarm.L','uarm.R','farm.L','farm.R','hand.L','hand.R']; wz=J['hand.L'][0].z
-    c=p.garment('coat',wl,['hips','spine','chest','neck']+arm,lambda c:c.z<1.500 and (c.z>1.045 if abs(c.x)<.27 else c.z>wz-.004),ease=lambda c:(.030-.013*fractions(c.z,1.22,1.08)) if abs(c.x)<.17 else .024,smooth=34,cuts=[((0,0,1.055),(0,0,1))],hole=lambda c:abs(c.x)<.27 and c.z<1.055,waist=1.10,hem=.36,flare=.95,rows=34,slit=.25,mass=.85,bend=5,thick=.006,quality=6)
+    c=p.garment('coat',wl,['hips','spine','chest','neck']+arm,lambda c:c.z<1.500 and (c.z>1.045 if abs(c.x)<.27 else c.z>wz-.004),ease=lambda c:(.030-.013*fractions(c.z,1.22,1.08)) if abs(c.x)<.17 else .024,smooth=34,cuts=[((0,0,1.055),(0,0,1))],hole=lambda c:abs(c.x)<.27 and c.z<1.055,waist=1.10,hem=.36,flare=.55,rows=34,slit=.12,mass=.85,bend=5,thick=.006,quality=6)
     c['gap']=.005
     def pins(g,q):
         if g is b: return 1
@@ -55,19 +55,22 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
             if abs(q.x)>.36 and q.z<wz+.03: return .35
         return 0
     p.simulate(20,22,pins,wind=((1.5,-1.5,.8),wind,gust))
-    p.finish(skin('fskin',(.30,.17,.12)),gl,hide=['hips','spine','chest','clav.L','clav.R','uarm.L','uarm.R','thigh.L','thigh.R','shin.L','shin.R','foot.L','foot.R','toe.L','toe.R'])
+    bn_=leather('horn0',(.022,.016,.012),(.10,.075,.05),.3,3); p.finish(skin('fskin',(.30,.17,.12)),gl,hide=['hips','spine','chest','clav.L','clav.R','uarm.L','uarm.R','thigh.L','thigh.R','shin.L','shin.R','foot.L','foot.R','toe.L','toe.R'])
     shoes(p,bt,so)
     # lapels, storm flap, epaulettes, pocket flaps, belt, collar: cut from the finished coat so they follow every fold
-    def tri(s):
-        def f(q):
-            if q.y>.02 or not 1.16<q.z<1.47: return False
-            x=q.x*s; u=(q.z-1.16)/.31; return .006<x<.018+.125*min(1,u*1.15)-(.060*max(0,(u-.86)/.14)) and x>.004
-        return f
-    p.patch(c,tri(1),.007,name='lapL',thick=.005,curl=.003); p.patch(c,tri(-1),.010,name='lapR',thick=.005,curl=.003)
-    p.patch(c,lambda q:q.y>.03 and 1.27<q.z<1.47 and abs(q.x)<.155,.004,name='cape',thick=.005,curl=.002)
+    front=-.16
+    for s in(1,-1):
+        G=[]
+        for i in range(26):
+            u=i/25; z=1.150+.318*u; inn=.004+.052*max(0,(u-.55)/.45)**1.4; w=.128*min(1,u*1.55)**.85
+            if u>.80: w=.128-.62*(u-.80)*.30 if u<.84 else .092+.10*(u-.84)     # notch
+            G.append([(s*(inn+(w)*k/12),front+.055*(k/12)**2,z+.020*(k/12)*min(1,u*2)) for k in range(13)])
+        p.wrap(c,G,.007 if s>0 else .011,name='lapel',thick=.005,taper=lambda a,b:1+.6*math.sin(b*3.14))
+    p.wrap(c,[[((-.150+.300*k/24),.14,1.455-.175*i/16-.030*math.sin(k/24*3.1416)*(i/16)) for k in range(25)] for i in range(17)],.005,name='cape',thick=.005)
     for s in(-1,1):
-        p.patch(c,lambda q,s=s:.095<q.x*s<.205 and abs(q.y+.005)<.024 and q.z>1.40,.004,name='epau',thick=.004); p.patch(c,lambda q,s=s:abs(q.x)>.27 and q.x*s>0 and wz+.028<q.z<wz+.055,.003,name='strap',thick=.004)
-    p.patch(c,lambda q:abs(q.x)<.27 and 1.045<q.z<1.092,.0065,leather('beltl',(.030,.024,.019),(.12,.08,.05),.45,1.2),'belt',.005)
+        p.wrap(c,[[(s*(.105+.095*k/12),-.022+.040*i/5,1.475-.05*(k/12)) for k in range(13)] for i in range(6)],.005,name='epau',thick=.004); o_,_n=p.at(c,(s*.112,-.002,1.475)); p.button(c,(s*.112,-.002,1.475),bn_,.0075)
+        S_='L' if s>0 else 'R'; w0,w1=J['farm.'+S_]; ax=(w1-w0).normalized(); e1=ax.orthogonal().normalized(); e2=ax.cross(e1); p.wrap(c,[[w1-ax*(.050-.026*i/3)+(e1*math.cos(a)+e2*math.sin(a))*.055 for a in[k/40*6.28319 for k in range(40)]] for i in range(4)],.004,name='strap',thick=.004,close=True)
+    bl_=leather('beltl',(.030,.024,.019),(.12,.08,.05),.45,1.2); p.wrap(c,[[(.20*math.cos(a),.17*math.sin(a),1.046+.044*i/5) for a in[k/120*6.28319 for k in range(120)]] for i in range(6)],.007,bl_,'belt',.004,close=True)
     br=leather('brassb',(.30,.20,.09),(.5,.37,.19),.35,2); br.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1; bn=leather('horn',(.022,.016,.012),(.10,.075,.05),.3,3)
     co,n=p.at(c,(.035,-.13,1.066)); X=Matrix.Translation(co+n*.016)@n.to_track_quat('Y','Z').to_matrix().to_4x4()
     for l,z in(((-.026,0,0),(.006,.006,.058)),((.026,0,0),(.006,.006,.058)),((0,0,.027),(.058,.006,.006)),((0,0,-.027),(.058,.006,.006)),((0,0,0),(.004,.004,.05))): o=box(l,z,br,.0015); o.matrix_world=X@o.matrix_world; o.parent=p.root
@@ -88,14 +91,14 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
     SC_=fabric('scarfm',(.060,.056,.052),'wool'); sc=[]
     for k in range(5):
         P=[]
-        for i in range(13): a=i/12*6.2832-1.5708+.5*k; P.append((.066*math.cos(a)*(1+.05*k),NK.y-.016-.011*k+(.066+.005*k)*math.sin(a),1.478+.0195*k+.007*math.sin(a+k*1.7)-.010*math.sin(a)*(k>2)))
+        for i in range(13): a=i/12*6.2832-1.5708+.5*k; P.append((.066*math.cos(a)*(1+.05*k),NK.y-.016-.011*k+(.066+.005*k)*math.sin(a),1.462+.0165*k+.007*math.sin(a+k*1.7)-.010*math.sin(a)*(k>2)))
         o=tube(P,[.018+.004*math.sin(i*1.9+k) for i in range(13)],SC_,n=18,sub=8,name='scarf'); at_=o.data.attributes.new('rest','FLOAT_VECTOR','POINT'); at_.data.foreach_set('vector',np.array([v.co for v in o.data.vertices],dtype=np.float32).ravel()); dm=o.modifiers.new('d','DISPLACE'); tx=bpy.data.textures.new('sc%d'%k,'CLOUDS'); tx.noise_scale=.03; dm.texture=tx; dm.strength=.011; sc.append(o)
     p.pin('neck',sc)
     # thick hair, swept back and to his left, blown by the same wind
     W3=Vector(wind); inv=(p.M['head'].to_3x3().inverted()@W3).normalized() if gust else Vector((0,0,0)); top=p.hz[1]
     def scalp(q):
-        if q.z<top-.115 or (q.y<-.02 and q.z<top-.050): return 0
-        f=-(q.y+.045)/.055; lim=top-.047+.018*max(0,1-abs(q.x)/.05)*0+.010*(abs(q.x)/.06)**2*0
+        if q.z<top-.115 or (q.y<-.02 and q.z<top-.064): return 0
+        f=-(q.y+.045)/.055; lim=top-.060+.018*max(0,1-abs(q.x)/.05)*0+.010*(abs(q.x)/.06)**2*0
         if q.y<-.045 and q.z<lim+.012*max(0,f): return 0
         return 1 if q.z>top-.075 else (.8 if q.y>-.005 else 0)
     def flow(r,q,t):
@@ -112,7 +115,7 @@ def sets(src,after,skip=None):
     "borrow a finished set (street, archive, wall) from the older scene files"
     s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),src)).read(); return s[s.index(after):]
 if __name__=='__main__':
-    st={'wall':'stand'}.get(VIEW,'walk'); gu={'archive':110,'rise':150,'wall':0,'proof':260,'phead':260}.get(VIEW,300); G=leather('g0',(.02,.02,.02))
+    st={'wall':'stand'}.get(VIEW,'walk'); gu={'archive':420,'rise':500,'wall':0,'proof':900,'phead':900}.get(VIEW,900); G=leather('g0',(.02,.02,.02))
     p=fugitive(st,gust=gu); p.place((0,0,.018),3.14159*0)
     if VIEW in('proof','phead'):
         world((.35,.37,.42),.45); box((0,0,-.05),(8,8,.1),mat('gf',(.12,.12,.12),.8),0); spot((1.8,-2.2,2.6),(0,0,1.1),260,50,(1,.92,.82),.8,.1); spot((-1.7,1.6,2.6),(0,0,1.3),260,50,(.7,.82,1),.8,.1)
