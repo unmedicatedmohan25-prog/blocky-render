@@ -181,7 +181,7 @@ def bat(eye=.55,yawn=0.,capsule=False,tag=False,lit=True,fur=1.,pose='hang',tilt
     if key in _B: return _B[key]
     m=bmats(); old=set(S.collection.objects); lo=fur<.3; g=seed*13
     hv=(80,96) if lo else (190,220); HV,HF,HA=headgeo(yawn,*hv); BV,BF=bodygeo(*((60,72) if lo else (150,170))); c_,s_=math.cos(head),math.sin(head); RH=np.array(((c_,-s_,0),(s_,c_,0),(0,0,1)))@np.array(((1,0,0),(0,math.cos(-.18),-math.sin(-.18)),(0,math.sin(-.18),math.cos(-.18))))
-    hw=lambda V:V@RH.T+HC; MH=Matrix.Translation(HC)@Matrix(RH.tolist()).to_4x4(); npm('bathead',hw(HV),HF,m['face'],{k:HA[k] for k in('pink','mouth')}); npm('batbody',BV,BF,m['face'])
+    HF=HF if (vnorm(HV,HF)*HV).sum(-1).mean()>0 else HF[:,::-1]; BF=BF if (vnorm(BV,BF)*(BV-BC)).sum(-1).mean()>0 else BF[:,::-1]; hw=lambda V:V@RH.T+HC; MH=Matrix.Translation(HC)@Matrix(RH.tolist()).to_4x4(); npm('bathead',hw(HV),HF,m['face'],{k:HA[k] for k in('pink','mouth')}); npm('batbody',BV,BF,m['face'])
     E=[ear(m['earskin'],*((16,16) if lo else (46,54)))]; E[0].matrix_basis=Matrix.Translation((.60,.02,.42))@Matrix.Rotation(.50,4,'Y')@Matrix.Rotation(.62,4,'Z')@Matrix.Rotation(.20,4,'X'); tr=tube([(.52,-.40,.40),(.60,-.50,.55),(.66,-.50,.70)],(.10,.09,.03),m['earskin'],8,4,'tragus'); e=ball(tuple(EYE),.165,m['eyem']); L=lids(eye,m['face']); 
     for q in L: q.matrix_basis=Matrix.Translation(EYE)@Matrix.Rotation(.50,4,'Z')
     A=E+[tr,e]+L; bpy.context.view_layer.update()
@@ -194,7 +194,7 @@ def bat(eye=.55,yawn=0.,capsule=False,tag=False,lit=True,fur=1.,pose='hang',tilt
                 for up in(1,0): a_=Vector((sx*x,y0,-.33 if up else -.42)); q=rod(a_,a_+Vector((0,-.02,-h if up else h)),.030,m['toothm'],.004); T.append(q); up or setattr(q,'matrix_basis',RJ@q.matrix_basis)
         for q in T: q.matrix_basis=MH@q.matrix_basis
     # fur
-    N=vnorm(HV,HF)*1.; N*=np.sign((N*HV).sum(-1).mean()); n=int(34000*fur); pk=pick(HV,HF,n,(HA['len']>.012)*1.,g+2); R=at_(HV,pk); Nr=at_(N,pk); ln=at_(HA['len'],pk)*np.random.default_rng(g).uniform(.6,1.25,n); cd=np.stack([R[:,0]*.5,1.2+0*ln,.35+R[:,2]*.5],-1); P=strands(R,Nr,cd,ln,5 if lo else 7,.42,.4,.13,g+3); k_=(1/fur)**.42; curves(hw(P.reshape(-1,3)).reshape(P.shape),.0062*k_,.0016*k_,m['facefur'],'headfur')
+    N=vnorm(HV,HF); N*=np.sign((N*HV).sum(-1).mean()); n=int(34000*fur); pk=pick(HV,HF,n,(HA['len']>.012)*1.,g+2); R=at_(HV,pk); Nr=at_(N,pk); ln=at_(HA['len'],pk)*np.random.default_rng(g).uniform(.6,1.25,n); cd=np.stack([R[:,0]*.5,1.2+0*ln,.35+R[:,2]*.5],-1); P=strands(R,Nr,cd,ln,5 if lo else 7,.42,.4,.13,g+3); k_=(1/fur)**.42; curves(hw(P.reshape(-1,3)).reshape(P.shape),.0062*k_,.0016*k_,m['facefur'],'headfur')
     N=vnorm(BV,BF); N*=np.sign((N*(BV-BC)).sum(-1).mean()); an=np.degrees(np.arctan2(np.abs(BV[:,0]),-BV[:,1])); cov=smooth(48,62,an)*smooth(158,140,an)*smooth(2.6,2.0,BV[:,2]) if pose=='hang' else 0*an; n=int(62000*fur); pk=pick(BV,BF,n,1-.75*cov,g+4); R=at_(BV,pk); Nr=at_(N,pk); ln=(.55-.36*at_(cov,pk))*np.random.default_rng(g+1).uniform(.6,1.2,n)*(1-.35*smooth(-2.5,-3.4,R[:,2])); cd=np.stack([R[:,0]*.12,0*ln,-1+0*ln],-1); curves(strands(R,Nr,cd,ln,5 if lo else 7,.40,.55,.24,g+5),.0072*k_,.0018*k_,m['batfur'],'bodyfur')
     # legs, toes over the bar, tail
     zg=-5.35; G=[]
@@ -278,3 +278,17 @@ def cave(n=5200,cam=(0,-2.6,1.55),near=True):
         for dx,dy,dz,k,ya in((-.150,.50,.335,A,.35),(-.075,.56,.350,B,-.2),(.200,.66,.40,B,-.3)): put(k,c+Vector((dx,dy,dz)),ya); rod(c+Vector((dx-.09,dy+.01,dz+.004)),c+Vector((dx+.09,dy,dz+.007)),.007,m)
         for z in(.41,): q=ball(c+Vector((-.10,.60,z+.09)),.12,m,(1.5,1,.55)); q=ball(c+Vector((.24,.70,z+.10)),.12,m,(1.2,1,.6))
     flock([(0,3.5,2.0),(.3,8,2.2),(0,13,2.0),(.2,19,3.2)],150,.42,seed=2); world((.10,.14,.22),.02); area((0,18.5,2.2),(0,0,2.6),1300,3.2,(.50,.66,1)); spot((.9,-2.3,.55),(-.2,3.4,3.6),420,58,(1,.80,.56),.85,.05); spot((-.55,-2.9,1.25),(cam[0],cam[1]+.55,cam[2]+.32),2.2,60,(1,.85,.66),1,.06); box((0,8,2.2),(9,20,6),volm('cavemist',.028),0); S.cycles.volume_bounces=0
+# ================= cameras: name -> (set, camera args for shoot) =================
+def studio(**k):
+    world((.02,.024,.03),.5); put(bat(**k),(0,0,1)); rod((-.3,0,1.0),(.3,0,1.0),.0045,wood_('stick',(.12,.08,.05))); spot((-.35,-.5,1.15),(0,0,.95),5,30,(1,.90,.78),.7,.03); spot((.3,.35,1.05),(0,0,.95),6,30,(.6,.75,1),.8,.02)
+VIEWS={
+ 'bat':(lambda:studio(eye=.6,capsule=False),((.0,-.36,.945),(0,0,.945),70,.34,11)),
+ 'bat_side':(lambda:studio(eye=1.,capsule=False),((.22,-.27,.93),(0,0,.945),70,.34,11)),
+ 'bat_face':(lambda:studio(eye=.7,yawn=.8),((.03,-.20,.905),(0,-.003,.915),90,.185,11)),
+ 'bat_fly':(lambda:studio(eye=1.,pose=.35),((.0,-.6,.945),(0,0,.955),60,.6,8)),
+ 'beam_bat':(beam,((.015,-.36,2.525),(.004,0,2.535),62,.335,5.6)),
+ 'beam':(beam,((.30,-1.25,2.12),(-.02,.35,2.52),36,1.28,3.2)),
+ 'cave':(cave,((0,-2.6,1.55),(0,3.,3.0),26,4.5,4)),
+}
+def view(name): f,c=VIEWS[name]; f(); shoot('v12_'+name,*c,6)
+if __name__=='__main__': view(os.environ.get('SC','bat'))
