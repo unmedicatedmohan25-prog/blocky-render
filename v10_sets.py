@@ -40,7 +40,7 @@ def cardm(name='card',c=(.50,.44,.32)): return aged(name,c,tuple(x*.62 for x in 
 def leaf(w,h,m,curl=.004,seed=0,l=(0,0,0),rz=0,th=.0003,cor=.10):
     "one sheet of paper flat on +z, corners lifting"
     def f(u,v):
-        x,y=(u-.5)*w,(v-.5)*h; e=max(0,abs(u-.5)*2-(1-cor))/cor*max(0,abs(v-.5)*2-(1-cor*w/h))/(cor*w/h); return V((x,y,.0004+curl*e*(1+nz.noise(V((round(u)*3+seed,round(v)*5,1))))*1.6+.0005*abs(nz.noise(V((x*22+seed,y*22,0))))))
+        x,y=(u-.5)*w,(v-.5)*h; e=max(0,abs(u-.5)*2-(1-cor))/cor*max(0,abs(v-.5)*2-(1-cor*w/h))/(cor*w/h); return V((x,y,.0004+curl*e*(1+nz.noise(V((round(u)*3+seed,round(v)*5,1))))*.7+.0005*abs(nz.noise(V((x*22+seed,y*22,0))))))
     o=sheet(f,28,36,m,name='leaf'); d=o.modifiers.new('s','SOLIDIFY'); d.thickness=th; d.offset=-1; o.location=l; o.rotation_euler=(0,0,rz); return o
 def pile(l,w,h,n,m,rz=0,seed=0,j=.006,t=.0011):
     r=random.Random(seed); o=boxes([((r.uniform(-j,j),r.uniform(-j,j),t*(k+.5)),(w,h,t*.7),(0,0,r.uniform(-j,j)*4)) for k in range(n)],m,0,'pile'); o.location=l; o.rotation_euler=(0,0,rz); return o
@@ -52,7 +52,7 @@ def eul(E):
     X=np.stack([np.stack([l,o,o],-1),np.stack([o,c[:,0],-s[:,0]],-1),np.stack([o,s[:,0],c[:,0]],-1)],-2); Y=np.stack([np.stack([c[:,1],o,s[:,1]],-1),np.stack([o,l,o],-1),np.stack([-s[:,1],o,c[:,1]],-1)],-2); Z=np.stack([np.stack([c[:,2],-s[:,2],o],-1),np.stack([s[:,2],c[:,2],o],-1),np.stack([o,o,l],-1)],-2); return Z@Y@X
 def scat(name,T,F,P,m,sc=1,rot=None,sm=False):
     "many copies of a small shape in one mesh"
-    P=np.asarray(P,float); n=len(P); sc=np.broadcast_to(np.asarray(sc,float).reshape((-1,1) if np.ndim(sc)==1 else (-1,3) if np.ndim(sc)==2 else (1,1)),(n,3)); Q=T[None]*sc[:,None]
+    P=np.asarray(P,float); n=len(P); sc=np.array([sc]) if isinstance(sc,tuple) else sc; sc=np.broadcast_to(np.asarray(sc,float).reshape((-1,1) if np.ndim(sc)==1 else (-1,3) if np.ndim(sc)==2 else (1,1)),(n,3)); Q=T[None]*sc[:,None]
     if rot is not None: Q=np.einsum('nij,nkj->nki',eul(rot),Q)
     Q=(Q+P[:,None]).reshape(-1,3); k=len(T); me=bpy.data.meshes.new(name); me.from_pydata(Q.tolist(),[],[tuple(i*k+j for j in f) for i in range(n) for f in F]); me.materials.append(m); o=bpy.data.objects.new(name,me); S.collection.objects.link(o)
     if sm: me.shade_smooth()
@@ -309,7 +309,8 @@ def stampdesk(light=True,lift=.0):
     e=rstamp((.055,-.125,z),(0,0,.5)); 
     with G((-.20,-.105,z),(0,0,.35)): rod((0,-.075,.006),(0,.05,.006),.0042,aged('penh',(.03,.02,.02),r=(.2,.4),sc=8)); rod((0,.05,.006),(0,.062,.006),.0046,brassm()); tube([(0,.062,.006),(0,.078,.0045),(0,.092,.001)],(.0034,.0028,.0003),steelm(),10,6)
     lathe([(0,0),(.026,0),(.028,.004),(.028,.034),(.014,.042),(.014,.050),(.017,.052),(.012,.054),(.010,.030),(0,.028)],glass('inkg',(.10,.12,.16),.02),32,(-.30,-.03,z)); r=random.Random(2); [tube([(0,0,0),(.022,0,0),(.026,.004,0),(.022,.008,0),(.004,.008,0),(.001,.005,0),(.004,.002,0),(.018,.002,0)],(.0005,)*8,steelm(),6,4).__setattr__('matrix_world',Matrix.Translation((r.uniform(.08,.27),r.uniform(-.17,-.10),z+.001))@Matrix.Rotation(r.uniform(0,6),4,'Z')) for _ in range(5)]
-    [ball((r.uniform(-.05,.13),r.uniform(-.13,-.06),z+.0002),1,stampm('stampred2',(.45,.004,.008),.66),(s,s*.8,.0002)) for s in(.0022,.0014,.003,.001)]; dust(60,(-.3,-.2,z+.001),(.3,.25,z+.002),.05)
+    [ball((r.uniform(-.05,.13),r.uniform(-.13,-.06),z+.0002),1,stampm('stampred2',(.45,.004,.008),.66),(s,s*.8,.0002)) for s in(.0022,.0014,.003,.001)]
+    box((0,1.6,1.4),(5,.1,2.8),wallm('stw',(.30,.275,.20),(.07,.085,.065),1.2),0)
     if light: world((.03,.04,.06),.35); spot((-.42,.42,1.42),(.03,-.02,.76),62,62,WARM,.7,.035); area((.7,-.4,1.5),(0,0,.76),5,.4,COOL); area((0,-.9,1.7),(0,0,.76),4,.6,(1,.9,.78))
     return e
 # ============ 3. her window (shots 3 and 19) ============
@@ -479,7 +480,7 @@ def robed(l,rz=0,bend=16):
 def bench(shadow=True,light=True):
     """corridor of a home: tall window on the left wall (x -1.7, y -1.6..-.5), bench on the end wall (y 2.05), radiator to its right. low sun comes through the window and draws it on the end wall; a robed figure in the hall throws a shadow into that patch.
     boy sits at (-.02,1.80), seat height .45. shadow figure root = object 'robed'"""
-    wm=wallm('corrw',(.40,.375,.29),(.075,.120,.100),1.28); box((-.2,2.11,1.9),(3.4,.12,3.8),wm,0); box((1.56,-1,1.9),(.12,6.4,3.8),wm,0); W0,W1=-1.75,-.55; boxes([((-1.76,(W1+2.1)/2,1.9),(.12,2.1-W1,3.8)),((-1.76,(W0-4)/2,1.9),(.12,W0+4,3.8)),((-1.76,(W0+W1)/2,.55),(.12,W1-W0,1.1)),((-1.76,(W0+W1)/2,3.72),(.12,W1-W0,.18))],wm,0); planks(-1.75,1.55,-4,2.08,0,aged('corrfl',(.125,.075,.040),(.035,.022,.013),(.16,.5),0,1,isl=.30,grain=(34,2.2,34),bump=.3),.115); box((-.1,-1,3.86),(3.6,6.4,.1),aged('ceil',(.27,.26,.22),(.11,.09,.065),(.7,.9),0,.8),0)
+    wm=wallm('corrw',(.40,.375,.29),(.075,.120,.100),1.28); box((-.2,2.11,1.9),(3.4,.12,3.8),wm,0); box((1.56,-1,1.9),(.12,6.4,3.8),wm,0); W0,W1=-2.45,-.55; boxes([((-1.76,(W1+2.1)/2,1.9),(.12,2.1-W1,3.8)),((-1.76,(W0-4)/2,1.9),(.12,W0+4,3.8)),((-1.76,(W0+W1)/2,.55),(.12,W1-W0,1.1)),((-1.76,(W0+W1)/2,3.72),(.12,W1-W0,.18))],wm,0); planks(-1.75,1.55,-4,2.08,0,aged('corrfl',(.125,.075,.040),(.035,.022,.013),(.16,.5),0,1,isl=.30,grain=(34,2.2,34),bump=.3),.115); box((-.1,-1,3.86),(3.6,6.4,.1),aged('ceil',(.27,.26,.22),(.11,.09,.065),(.7,.9),0,.8),0)
     pw=paintw(); 
     with G((-1.74,(W0+W1)/2,0),(0,0,-HALF)): sash(0,1.10,W1-W0,2.53,pw,0,3,6,True,.024); box((0,-.09,1.085),(W1-W0+.14,.17,.035),pw,.008)
     rp=glass('redpane',(.80,.010,.012),.02,1.02,1.0)
@@ -492,9 +493,9 @@ def bench(shadow=True,light=True):
     # picture rail, a hymn board without numbers would be too much: a plain crucifix-free wall, a bell and a notice
     lathe([(0,.0),(.085,0),(.080,.030),(.050,.052),(0,.058)],brassm(),48,Matrix.Translation((1.18,2.05,2.35))@Matrix.Rotation(HALF,4,'X')); 
     with G((1.02,2.046,1.62),(HALF,0,.0)): leaf(.21,.29,paperm(),.010,3); [boxes([((-.0+.004*(k%3),.10-.017*k,.0012),(.15-.02*(k%4),.0022,.0002))],inkm(),0) for k in range(12)]
-    if shadow: robed((-.62,-.10,0),PI-.55,18)
+    if shadow: robed((-.66,.10,0),PI-.55,18)
     if light:
-        world((.050,.062,.085),.55); L_=V((-6.6,-6.1,6.35)); T_=V((-1.70,(W0+W1)/2,2.35)); spot(L_,T_,21000,26,(1,.88,.68),.25,.055); area((.9,-2.4,3.0),(0,1.9,1.0),20,1.3,COOL); fog(.020,(-.1,-1,1.9),(3.2,6.0,3.7)); dust(170,(-1.2,-.9,.6),(.6,1.6,2.7),.8)
+        world((.050,.062,.085),.55); L_=V((-4.55,-6.5,1.95)); T_=V((-1.70,(W0+W1)/2,2.25)); spot(L_,T_,15000,34,(1,.88,.68),.25,.055); area((.9,-2.4,3.0),(0,1.9,1.0),20,1.3,COOL); fog(.020,(-.1,-1,1.9),(3.2,6.0,3.7)); dust(170,(-1.2,-.9,.6),(.6,1.6,2.7),.8)
 # ============ 9. the poster and the field behind it ============
 def posterimg(w=480,h=680):
     y,x=np.mgrid[0:h,0:w]/h; ar=w/h; A=np.empty((h,w,3)); t=np.clip((y-.42)/.55,0,1)[...,None]; A[:]=(1-t)*np.array((.72,.56,.26))+t*np.array((.16,.34,.46)); cx,cy=ar*.66,.66; d=np.hypot(x-cx,y-cy); a=np.arctan2(y-cy,x-cx); ray=(np.sin(a*12)>.15)&(d>.115)&(d<.42)&(y>.40); A[ray]=A[ray]*.55+np.array((.80,.62,.28))*.45; A[d<.092]=(.56,.012,.012)
@@ -578,7 +579,7 @@ def telegram(open_=.20,light=True):
     with G((-.10,.40,.760),(0,0,-.12)): cb=deskm(); box((0,.03,.085),(.20,.09,.17),cb,.012); box((0,.03,.008),(.24,.12,.016),cb,.005); wclock((0,-.014,.095),0,.062,(11,48),False,brassm())
     shell(-2.1,2.1,-2.6,1.5,2.7,wallm('officew',(.30,.275,.20),(.07,.085,.065),1.15),aged('lino',(.075,.060,.042),(.025,.020,.015),(.18,.5),0,1.2)); cabinet((1.15,1.20,0)); cabinet((1.66,1.20,0)); fr=paintw(); 
     with G((-.55,1.49,0)): boxes([((0,0,1.75),(1.0,.05,1.25))],fr,.01); box((0,-.03,1.75),(.86,.004,1.10),mt('nightg',(.012,.018,.030),.08),0); blinds(0,-.05,2.30,.92,14)
-    if light: world((.02,.028,.045),.5); area((-1.3,-1.5,2.3),(0,0,.8),12,.8,COOL); spot((1.7,-1.0,2.2),(.1,.3,.8),40,55,COOL,.9,.15); point((-.35,.05,1.25),2.5,WARM,.1); dust(40,(-.4,-.3,.8),(.3,.2,1.1),.4)
+    if light: world((.02,.028,.045),.5); area((-1.3,-1.5,2.3),(0,0,.8),12,.8,COOL); spot((1.7,-1.0,2.2),(.1,.3,.8),40,55,COOL,.9,.15); point((-.35,.05,1.25),2.5,WARM,.1)
 def cabinet(l,rz=0,n=4,m=None):
     "steel filing cabinet .46 x .62 x 1.32, front -y"
     m=m or metalm('cabm',(.075,.095,.080),.30,.36,.1,0,2.4)
@@ -637,7 +638,7 @@ def ledger(light=True):
             if s>0 and j==4: continue
             scrawl((s*.150-.110 if s>0 else -.255,y,zz(.12)+.0016),.085+.012*(j%3),.0095,k,j+20*(s>0),.0004); scrawl((s*.150+.030 if s>0 else -.110,y,zz(.18)+.0016),.040,.0085,k,j+60+20*(s>0),.0004)
     txt('REDRAWN',(.285,-.198,zz(.28)+.0014),.0045,inkm(),font='sans',al='RIGHT')
-    y=.023; sm=stencilm('smudge',(.36,.31,.24),.52); [ball((.095+dx,y+dy_,zz(.09)+.0010),1,sm,(a,b,.0004)) for dx,dy_,a,b in((0,0,.055,.010),(-.03,.003,.03,.008),(.035,-.002,.026,.009))]; scrawl((.045,y-.002,zz(.09)+.0015),.085,.0095,stencilm('ghost',(.16,.17,.22),.47),77,.00035); txt('Mary Smith',(.044,y+.001,zz(.09)+.0022),.0190,redink(),(0,0,.02),'ital'); txt('9 Sept',(.180,y+.001,zz(.2)+.0022),.0165,redink(),(0,0,.02),'ital')
+    y=.023; sm=stencilm('smudge',(.36,.31,.24),.52); [ball((.095+dx,y+dy_,zz(.09)+.0010),1,sm,(a,b,.0004)) for dx,dy_,a,b in((0,0,.055,.010),(-.03,.003,.03,.008),(.035,-.002,.026,.009))]; scrawl((.045,y-.002,zz(.09)+.0015),.085,.0095,stencilm('ghost',(.16,.17,.22),.47),77,.00035); txt('Mary Smith',(.044,y+.001,zz(.09)+.0036),.0190,redink(),(0,0,.02),'ital'); txt('9 Sept',(.180,y+.001,zz(.2)+.0032),.0165,redink(),(0,0,.02),'ital')
     with G((.150,.062,zz(.15)+.0015),(0,0,.55)): er=aged('eras',(.40,.33,.27),(.12,.10,.09),(.8,.95),0,16); o=box((0,0,.0065),(.046,.019,.012),er,.004); o.modifiers['b'].segments=4
     g=np.random.default_rng(5); n=170; P=np.stack([.105+g.normal(0,.045,n),.030+g.normal(0,.018,n),np.zeros(n)],-1); P[:,2]=[zz(abs(x))+.0014 for x in P[:,0]]; T,F=domeT(6); scat('crumbs',T,F,P,mt('crumbm',(.26,.21,.18),.95),np.stack([g.uniform(.0007,.0030,n),g.uniform(.0004,.0009,n),g.uniform(.0004,.0009,n)],-1),np.stack([0*P[:,0],0*P[:,0],g.uniform(0,6.28,n)],-1))
     with G((.135,-.062,zz(.13)+.004),(0,.0,1.05)): rod((0,-.11,.004),(0,.03,.002),.0043,aged('penh',(.03,.02,.02),r=(.2,.4),sc=8)); rod((0,.03,.002),(0,.045,.002),.0047,brassm()); tube([(0,.045,.002),(0,.061,.001),(0,.075,-.002)],(.0036,.003,.0003),steelm(),10,6); ball((0,.070,-.001),1,redink(),(.0014,.005,.0010))
@@ -703,7 +704,7 @@ def files(one=False,light=True):
     elif light: r=random.Random(5); [string_file((x,y,.760),rz,False) for x,y,rz in((-.30,-1.02,-.1),(.38,-.98,.25),(-.10,-1.36,1.7),(.36,-1.33,.0))]; world((.03,.04,.06),.55); spot((-.10,-.86,1.72),(.05,-1.10,.76),44,27,WARM,.35,.02); area((.6,-2.2,2.0),(0,-1.1,.76),3.4,.5,COOL)
 def string_file(l,rz=0,red=True):
     with G(l,(0,0,rz)) as e:
-        folder(.24,.33,.022,None,3); string4(.24,.33,.022,redstr() if red else mt('buff',(.36,.29,.19),.95),.0021 if red else .0013); txt('CHILD FILE' if red else '',(-.095,.125,.0234),.0135,inkm(),font='serifb'); scrawl((-.095,.092,.0234),.085,.011,inkm(),3,.0004)
+        folder(.24,.33,.022,None,3); string4(.24,.33,.022,redstr() if red else mt('buff',(.36,.29,.19),.95),.0021 if red else .0013); txt('CHILD FILE' if red else '',(-.072,.125,.0234),.0135,inkm(),font='serifb'); scrawl((-.095,.092,.0234),.085,.011,inkm(),3,.0004)
         if red: tube([(-.10,.168,.012),(-.10,.150,.0245),(-.10,.125,.0250)],(.0010,)*3,steelm(),6,4); tube([(-.092,.168,.012),(-.092,.140,.0245),(-.096,.125,.0250)],(.0010,)*3,steelm(),6,4)
     return e
 def mreader(l,rz=0):
@@ -736,10 +737,10 @@ def airport(light=True):
     lathe([(0,0),(.13,0),(.13,.012),(.03,.025),(.016,.05),(.016,.50),(.03,.54),(.11,.56),(.115,.585),(.105,.585),(.095,.57),(0,.565)],al,48,(-.62,.85,0)); q=ashtray(); q.location=(-.62,.85,.566)
     with G((-2.99,1.0,1.75),(0,0,HALF)): box((0,0,0),(.36,.004,.50),cardm('calp',(.54,.51,.43)),.001); txt('1970',(0,-.004,.17),.105,inkm(),(HALF,0,0),'serifb','CENTER'); [txt(str(d+1),(-.135+.045*((d+3)%7),-.004,.07-.055*((d+3)//7)),.022,inkm(),(HALF,0,0),'sans','CENTER') for d in range(30)]
     # airliner tail outside
-    w=metalm('planew',(.42,.43,.43),.10,.28,.35,0,.5); y=17; tube([(-16,y,3.6),(-4,y,3.6),(2,y,3.75),(7,y,4.3),(10.5,y,4.9)],(1.85,1.85,1.65,.85,.12),w,40,10,'fus'); 
+    w=metalm('planew',(.42,.43,.43),.10,.28,.35,0,.5); y=31; tube([(-16,y,3.6),(-4,y,3.6),(2,y,3.75),(7,y,4.3),(10.5,y,4.9)],(1.85,1.85,1.65,.85,.12),w,40,10,'fus'); 
     def fin(P,t,m): bm=bmesh.new(); A=[bm.verts.new((x,y-t/2,z)) for x,z in P]; B=[bm.verts.new((x,y+t/2,z)) for x,z in P]; bm.faces.new(A); bm.faces.new(B); n=len(P); [bm.faces.new((A[i],A[(i+1)%n],B[(i+1)%n],B[i])) for i in range(n)]; o=M_(bm,m,'fin',0,False); d=o.modifiers.new('b','BEVEL'); d.width=.06; d.segments=3
     fin([(1.2,5.0),(7.8,5.0),(9.6,10.6),(7.2,10.6)],.28,w); fin([(4.0,6.2),(8.35,6.2),(8.65,7.2),(4.9,7.2)],.30,metalm('planeb',(.05,.08,.13),.12,.3,0,0,.6)); boxes([((7.8,y+s*2.2,4.9),(1.9,4.2,.14),(0,0,s*-.42)) for s in(-1,1)],w,.03); [box((-14+k*.62,y-1.80,4.25),(.24,.08,.34),glow('pwin',(1,.78,.46),3),.03) for k in range(24)]; box((0,60,-.7),(300,113,.2),wetm('tarm',(.10,.10,.098),.50,.25,0,.3),0); [ball((x,48+abs(x)*.3,-.3),.12,glow('runl',(1,.80,.5),30)) for x in range(-30,31,5)]
-    if light: sky((.50,.33,.21),(.075,.11,.20),(.30,.25,.27),.75,0,1.8); [strip((x,-.4,3.25),(x,-.4,0),36,.12,2.4,(1,.93,.80)) for x in(-1.2,1.2)]; spot((-9,4,14),(4,17,6),5200,60,(1,.82,.60),.9,.3); area((0,2.6,2.6),(0,0,.6),26,1.8,(.72,.76,1)); boxes([((x,-.4,3.28),(.16,2.4,.03)) for x in(-1.2,1.2)],glow('tubeg',(1,.95,.84),4),.004)
+    if light: sky((.50,.33,.21),(.075,.11,.20),(.30,.25,.27),.75,0,1.8); [strip((x,-.4,3.25),(x,-.4,0),36,.12,2.4,(1,.93,.80)) for x in(-1.2,1.2)]; spot((-14,10,16),(4,31,6),12000,60,(1,.82,.60),.9,.3); area((0,2.6,2.6),(0,0,.6),26,1.8,(.72,.76,1)); boxes([((x,-.4,3.28),(.16,2.4,.03)) for x in(-1.2,1.2)],glow('tubeg',(1,.95,.84),4),.004)
 # ============ 17. the records counter ============
 def counter(light=True):
     """archive counter. public side y<0 (man at (0,-.75)); counter y -.25...25, top z 1.06; bars above it, shutter half down; staff side y .3..1.6 (clerk at (.25,.62)); back room shelves y 2.6 and near shelf x -1.1 at y 3.3 with the RED file (camera hides behind it, y 4.2)"""
@@ -785,15 +786,16 @@ def chapel(light=True):
     for k in range(8):
         y=.2+k*.92
         for s in(-1,1): I+=[((s*1.83,y,.45),(2.3,.36,.035)),((s*1.83,y-.20,.72),(2.3,.030,.42),(.12,0,0)),((s*1.83,y-.24,.94),(2.36,.075,.035)),((s*1.83,y-.36,.60),(2.3,.14,.022))]; J+=[((s*(.66),y-.05,.48),(.055,.48,.96)),((s*(.66),y-.21,.98),(.065,.10,.05)),((s*3.0,y-.05,.45),(.055,.48,.9))]
-    boxes(I,pw,.005); boxes(J,pw,.012); ru_=wool('runner',(.055,.060,.062),False); sheet(lambda u,v:V(((u-.5)*.86,-2+10.2*v,.006+.004*nz.noise(V((u*3,v*30,0))))),20,200,ru_,name='runner')
+    boxes(I,pw,.005); boxes(J,pw,.012); ru_=aged('runner',(.075,.080,.082),(.040,.040,.038),(.85,.95),0,2); sheet(lambda u,v:V(((u-.5)*.86,-2+10.2*v,.006+.004*nz.noise(V((u*3,v*30,0))))),20,200,ru_,name='runner')
     # front: step, table, flowers, candles
     box((0,8.7,.08),(6.6,1.7,.16),st,.015); cl=mt('altc',(.42,.41,.37),.9); box((0,8.95,.62),(1.5,.55,.90),dkm(),.01); sheet(lambda u,v:V(((u-.5)*1.62,8.95+(v-.5)*.62,1.082-.0)),4,4,cl); sheet(lambda u,v:V(((u-.5)*1.62,8.64-.01*math.sin(u*40),1.082-.24*v)),160,8,cl)
     [candle((x,8.92,1.085),h) for x,h in((-.60,.26),(-.48,.19),(.50,.24),(.62,.17))]; flowers((-.02,8.85,1.085)); flowers((-1.0,8.2,.16),stand=.75); flowers((1.0,8.2,.16),stand=.75)
     suitcase((.95,.24,.468),.35,(.135,.080,.046),.44,.28,seed=1,strap=True); [box((1.1+.55*k,.92+.0,.482),(.12,.17,.025),leather('hym',(.045,.020,.018),(.15,.09,.07),.6,2),.003,(0,0,.2*k)) for k in range(3)]
-    if light: world((.05,.065,.09),.5); spot((1.4,17,8.2),(-.05,3.6,.6),26000,20,(.72,.84,1),.4,.12); area((0,9.2,3.3),(0,2,1),90,1.3,(.70,.82,1)); spot((-2.4,-1.6,3.8),(.3,1.8,.6),240,60,WARM,.9,.2); fog(.018,(0,4.6,2.8),(6.5,9.6,5.5)); dust(200,(-.9,0,.6),(.9,6,3),.7)
+    if light: world((.05,.065,.09),.5); spot((1.4,17,8.2),(-.05,3.6,.6),26000,20,(.72,.84,1),.4,.12); area((0,9.2,3.3),(0,2,1),90,1.3,(.70,.82,1)); spot((-2.4,-1.6,3.8),(.3,1.8,.6),520,60,WARM,.9,.2); spot((.9,7.2,2.3),(0,8.85,1.35),40,40,(1,.88,.72),.9,.1); fog(.018,(0,4.6,2.8),(6.5,9.6,5.5)); dust(200,(-.9,0,.6),(.9,6,3),.7)
 def dkm(): return aged('beamw',(.055,.034,.020),(.018,.012,.008),(.4,.75),0,1.,grain=(3,30,30))
 def candle(l,h):
     wx=mat('wax',(.62,.56,.42),.45) if 'wax' not in bpy.data.materials else bpy.data.materials['wax']; x,y,z=l; lathe([(0,0),(.045,0),(.047,.008),(.020,.014),(.018,.05),(.028,.055),(0,.056)],brassm(),32,l); lathe([(0,.055),(.0125,.055),(.0125,.055+h-.01),(.0115,.055+h),(0,.055+h-.004)],wx,24,l,wob=.001); f=ball((x,y,z+h+.075),1,glow('flame',(1,.62,.26),60),(.006,.006,.017)); f.visible_shadow=False; point((x,y,z+h+.08),2.2,(1,.66,.34),.012)
+def shade_(n,c): return A2.shade_m(n,c)
 def bloom(l,rot,m,R=.045,seed=0,rows=4):
     r=random.Random(seed)
     with G(l,rot):
@@ -802,7 +804,7 @@ def bloom(l,rot,m,R=.045,seed=0,rows=4):
             for i in range(k): a=(i+j*.5)/k*6.283+r.uniform(-.1,.1); e=.25+.32*j; sheet(lambda u,v,a=a,q=q,e=e:Matrix.Rotation(a,3,'Z')@V(((u-.5)*q*.85*math.sin(min(1,v*1.15)*PI*.80+.18),q*v*math.cos(e*v),.010*j*.6+q*v*math.sin(e*v)*1.0+.16*q*(2*u-1)**2)),7,7,m,name='petal')
 def flowers(l,stand=0,red=True):
     "white flowers in a vase; exactly one is red when stand is 0"
-    x,y,z=l; g=random.Random(int(x*100)+3); wh=aged('petw',(.60,.58,.52),(.40,.36,.26),(.5,.7),0,20); rd_=aged('petr',(.58,.006,.014),(.30,.003,.008),(.4,.65),0,20); gr=aged('leafg',(.045,.085,.030),(.018,.034,.014),(.35,.6),0,14); 
+    x,y,z=l; g=random.Random(int(x*100)+3); wh=shade_('petw',(.88,.85,.76)); rd_=aged('petr',(.58,.006,.014),(.30,.003,.008),(.4,.65),0,20); gr=aged('leafg',(.045,.085,.030),(.018,.034,.014),(.35,.6),0,14); 
     if stand: rod((x,y,z),(x,y,z+stand),.014,brassm()); lathe([(0,0),(.12,0),(.02,.03)],brassm(),32,l); z+=stand
     lathe([(0,0),(.045,0),(.06,.03),(.055,.10),(.036,.15),(.046,.19),(.043,.19),(.033,.15),(0,.13)],aged('vase',(.30,.31,.30),(.15,.14,.12),(.12,.35),0,5),48,(x,y,z)); n=13
     for i in range(n):
@@ -823,12 +825,12 @@ VIEWS={
  'home':(homedoor,((.75,-5.0,1.35),(.02,0,1.95),28,4.6,5.6,6,.4)),
  'home_bell':(homedoor,((.70,-1.05,1.92),(1.0,0,1.95),38,.95,3.2,6,.4)),
  'home_hooks':(lambda:homedoor(1.35),((-.55,.95,1.75),(1.2,2.85,1.72),32,2.1,4,7,.4)),
- 'bench':(bench,((.55,-2.75,1.45),(-.22,1.9,1.45),25,4.2,5.6,6,.4)),
+ 'bench':(bench,((.75,-2.75,1.45),(-.18,1.9,1.45),25,4.2,5.6,6,.7)),
  'bench_cap':(lambda:bench(),((.80,.72,.78),(.30,1.75,.55),40,1.12,3.2,6,.4)),
- 'field':(outback,((.55,-1.75,1.45),(.62,5,1.05),25,2.2,8,5)),
+ 'field':(outback,((.42,-1.85,1.45),(.30,5,1.0),27,2.6,8,5,.4)),
  'field_poster':(outback,((-.45,-2.15,1.42),(-.62,0,1.36),42,2.1,5.6,5)),
- 'field_spades':(outback,((1.0,2.15,.62),(2.0,5.4,.55),28,2.4,4,5)),
- 'telegram':(telegram,((.06,-.66,1.32),(-.02,-.08,.76),36,.75,4,6,.2)),
+ 'field_spades':(outback,((1.0,2.15,.72),(1.9,5.4,.50),28,2.6,4,5,.4)),
+ 'telegram':(telegram,((.05,-.52,1.22),(-.0,-.09,.77),38,.58,4,6,.2)),
  'telegram_drawer':(telegram,((.16,-1.12,1.24),(-.02,-.40,.72),40,.90,3.5,6,.2)),
 }
 VIEWS.update({
