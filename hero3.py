@@ -60,8 +60,10 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
         V=np.array([v.co for v in p.body.data.vertices]); fi=lambda *k:np.array([any(d.startswith(x) and d.endswith('.L') for x in k) for d in p.dom]); W=np.array(p.M['hand.L']@J['hand.L'][0]); K=np.mean([p.M[b+'1.L']@J[b+'1.L'][0] for b in('index','middle','ring','little')],0); a_=Vector(K-W).normalized(); fw=Vector(np.array(p.M['index1.L']@J['index1.L'][0])-np.array(p.M['little1.L']@J['little1.L'][0])).normalized(); pn=a_.cross(fw).normalized(); tips=V[fi('index3','middle3','ring3','little3')].mean(0); pn=pn if pn.dot(Vector(tips-K))>0 else -pn
         zz=-a_; yy=(-fw+zz*fw.dot(zz)).normalized(); xx=yy.cross(zz); R3=Matrix((xx,yy,zz)).transposed().to_4x4(); hv=V[fi('hand','index1','middle1','ring1','little1')]; near=np.percentile((hv-K)@np.array(pn),97)+.0165; fg=V[fi('index','middle','ring','little')]; dp=(fg-K)@np.array(pn); al=(fg-K)@np.array(a_); un=al[(dp>near-.012)&(dp<near+.012)]; edge=float(np.percentile(un,4)) if len(un)>8 else .06
         c0=Vector(K)+pn*near+zz*(.126-edge)+yy*.01; grip=(R3,c0,pn,yy,zz); print('::grip near %.3f edge %.3f n %d'%(near,edge,len(un)))
+        rs=c['o'].data.attributes['rest'].data
         for v in c['o'].data.vertices:
-            if v.co.z>1.02: continue
+            rq=rs[v.index].vector
+            if v.co.z>1.02 or rq.z>1.06 or (abs(rq.x)>.262 and rq.z>wz-.012): continue     # skirt only, never the sleeve
             d_=v.co-c0; u=max(0,abs(d_.dot(yy))-.165); w=max(0,abs(d_.dot(zz))-.125); q_=d_.dot(pn); k=max(0,1-math.hypot(u,w)/.11); k=k*k*(3-2*k); lim_=.026
             if k>0 and -.30<q_<lim_: v.co+=pn*((lim_-q_)*k)
         c['o'].data.update()
