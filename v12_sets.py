@@ -278,6 +278,204 @@ def cave(n=5200,cam=(0,-2.6,1.55),near=True):
         for dx,dy,dz,k,ya in((-.150,.50,.335,A,.35),(-.075,.56,.350,B,-.2),(.200,.66,.40,B,-.3)): put(k,c+Vector((dx,dy,dz)),ya); rod(c+Vector((dx-.09,dy+.01,dz+.004)),c+Vector((dx+.09,dy,dz+.007)),.007,m)
         for z in(.41,): q=ball(c+Vector((-.10,.60,z+.09)),.12,m,(1.5,1,.55)); q=ball(c+Vector((.24,.70,z+.10)),.12,m,(1.2,1,.6))
     flock([(0,3.5,2.0),(.3,8,2.2),(0,13,2.0),(.2,19,3.2)],150,.42,seed=2); world((.10,.14,.22),.02); area((0,18.5,2.2),(0,0,2.6),1300,3.2,(.50,.66,1)); spot((.9,-2.3,.55),(-.2,3.4,3.6),420,58,(1,.80,.56),.85,.05); spot((-.55,-2.9,1.25),(cam[0],cam[1]+.55,cam[2]+.32),2.2,60,(1,.85,.66),1,.06); box((0,8,2.2),(9,20,6),volm('cavemist',.028),0); S.cycles.volume_bounces=0
+# ================= fire =================
+def ma(M,op,a,b=0.,c=None,cl=False):
+    n=N_(M,'ShaderNodeMath',operation=op,use_clamp=cl)
+    for i,v in enumerate((a,b) if c is None else (a,b,c)):
+        if isinstance(v,(int,float)): n.inputs[i].default_value=v
+        else: M.node_tree.links.new(v,n.inputs[i])
+    return n.outputs[0]
+def clock(M,speed=1.):
+    "seconds, so flames and smoke move when frames do"
+    n=N_(M,'ShaderNodeValue'); d=n.outputs[0].driver_add('default_value').driver; d.expression='frame/24*%g'%speed; return n.outputs[0]
+def volbase(name): M=bpy.data.materials.new(name); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); v=q.nodes.new('ShaderNodeVolumePrincipled'); q.links.new(v.outputs[0],o.inputs['Volume']); v.inputs['Density'].default_value=0; return M,q.links,v
+def flames(l,sz,power=5.,sc=.55,dense=.30,seed=0,yaw=0,rise=3.5,cut=.33):
+    "a box of living fire standing on l; sz = (width, depth, height)"
+    M,L,v=volbase('flame'); P=co(M,'obj'); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); X,Y,Z=s.outputs; h=ma(M,'MULTIPLY_ADD',Z,1/sz[2],.5); T=clock(M,rise); cb=N_(M,'ShaderNodeCombineXYZ'); k=.42; L.new(ma(M,'ADD',X,seed*7.3),cb.inputs[0]); L.new(Y,cb.inputs[1]); L.new(ma(M,'SUBTRACT',ma(M,'MULTIPLY',Z,k),ma(M,'MULTIPLY',T,k)),cb.inputs[2]); n=noi(M,cb.outputs[0],sc,6,.56,None,1.1); r=ma(M,'MAXIMUM',ma(M,'ABSOLUTE',ma(M,'DIVIDE',X,sz[0])),ma(M,'ABSOLUTE',ma(M,'DIVIDE',Y,sz[1])))
+    side=ma(M,'MULTIPLY',ma(M,'MAXIMUM',ma(M,'SUBTRACT',r,.24),0.),1.5); th=ma(M,'ADD',ma(M,'MULTIPLY_ADD',ma(M,'POWER',ma(M,'MAXIMUM',h,0.),.9),.36,cut),side); f=ma(M,'MULTIPLY',ma(M,'SUBTRACT',n,th),7.,cl=True); f=ma(M,'MULTIPLY',f,thr(M,h,.0,.04)); hot=ma(M,'MULTIPLY',f,ma(M,'SUBTRACT',1.15,ma(M,'MULTIPLY',h,.75)),cl=True)
+    kr=N_(M,'ShaderNodeValToRGB'); e=kr.color_ramp.elements; e[0].position=.0; e[0].color=(1,.035,.002,1); e[1].position=1; e[1].color=(1,.46,.10,1); q=e.new(.45); q.color=(1,.16,.012,1); L.new(hot,kr.inputs[0]); L.new(kr.outputs[0],v.inputs['Emission Color']); L.new(ma(M,'MULTIPLY',ma(M,'POWER',hot,1.35),power),v.inputs['Emission Strength']); L.new(ma(M,'MULTIPLY',f,dense),v.inputs['Density']); v.inputs['Color'].default_value=(.10,.05,.03,1)
+    o=box((l[0],l[1],l[2]+sz[2]/2),sz,M,0,(0,0,yaw)); o.name='flames'; return o
+def smoke(l,sz,wind=(.35,.05),dense=.5,sc=.16,seed=0,r0=.16,grey=.16):
+    "leaning column from l; bends downwind and widens"
+    M,L,v=volbase('smoke'); P=co(M,'obj'); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); X,Y,Z=s.outputs; z=ma(M,'ADD',Z,sz[2]/2); h=ma(M,'DIVIDE',z,sz[2]); x0=ma(M,'ADD',X,sz[0]/2-sz[0]*r0-1); x=ma(M,'SUBTRACT',x0,ma(M,'MULTIPLY',z,wind[0])); y=ma(M,'SUBTRACT',Y,ma(M,'MULTIPLY',z,wind[1])); r=ma(M,'SQRT',ma(M,'ADD',ma(M,'MULTIPLY',x,x),ma(M,'MULTIPLY',y,y))); r=ma(M,'DIVIDE',r,ma(M,'MULTIPLY_ADD',z,.17,sz[0]*r0)); T=clock(M,2.2); cb=N_(M,'ShaderNodeCombineXYZ'); L.new(ma(M,'ADD',x,seed*11.),cb.inputs[0]); L.new(y,cb.inputs[1]); L.new(ma(M,'SUBTRACT',ma(M,'MULTIPLY',z,.75),T),cb.inputs[2]); n=noi(M,cb.outputs[0],sc,7,.60,None,.7)
+    d=ma(M,'SUBTRACT',ma(M,'ADD',n,.12),ma(M,'MULTIPLY',ma(M,'POWER',r,1.6),.42)); d=thr(M,d,.36,.62); d=ma(M,'MULTIPLY',d,thr(M,h,.0,.05)); d=ma(M,'MULTIPLY',d,ma(M,'SUBTRACT',1.,ma(M,'MULTIPLY',h,.8))); L.new(ma(M,'MULTIPLY',d,dense),v.inputs['Density']); v.inputs['Color'].default_value=(grey,grey*.95,grey*.92,1); v.inputs['Anisotropy'].default_value=.25
+    o=box((l[0]+sz[0]/2-sz[0]*r0-1,l[1],l[2]+sz[2]/2),sz,M,0); o.name='smoke'; return o
+def embers(l,sz,n=260,lean=.35,seed=4,size=(.012,.035)):
+    g=np.random.default_rng(seed); V,F=ell(6,4); h=g.random(n)**1.5; P=np.stack([l[0]+g.normal(0,.35,n)*sz[0]*(1+h)+h*sz[2]*lean,l[1]+g.normal(0,.35,n)*sz[1],l[2]+h*sz[2]],-1); r=g.uniform(*size,n); m=bpy.data.materials.get('ember') or mat('ember',(1,.16,.015),.5,e=38); return many('embers',V,F,P,rotr(n),np.stack([r,r,r*g.uniform(1,3.2,n)],-1),m)
+def firelight(l,e,r=1.2,c=(1,.33,.075)): point(l,e,c,r)
+# ================= timber buildings =================
+class Pile:
+    "boxes gathered into one mesh"
+    def __init__(s): s.b=[]
+    def add(s,c,z,yaw=0.,tilt=0.): s.b.append((*c,*z,yaw,tilt))
+    def make(s,name,m,at=(0,0,0),yaw=0.):
+        if not s.b: return
+        a=np.array(s.b,float); Rz=rotz(np.full(1,yaw))[0]; R=Rz[None]@rotz(a[:,6])@rotx(a[:,7]); return many(name,*CUBE,a[:,:3]@Rz.T+np.array(at),R,a[:,3:6],m,sm=False)
+def pine(name,c=(.40,.29,.17),burn=0.,paint=None,z0=0,zh=6):
+    "new sawn boards, optionally painted; burn 0..1 chars them and leaves glowing seams"
+    M,L,q=base(name,c,.72,Specular_IOR_Level=.3); P=co(M); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; of=N_(M,'ShaderNodeVectorMath',operation='SCALE'); cx=N_(M,'ShaderNodeCombineXYZ'); [L.new(t,i) for i in cx.inputs]; L.new(cx.outputs[0],of.inputs[0]); of.inputs[3].default_value=37; pp=N_(M,'ShaderNodeVectorMath',operation='ADD'); L.new(P,pp.inputs[0]); L.new(of.outputs[0],pp.inputs[1]); g=noi(M,pp.outputs[0],2.2,8,.62,(.7,.7,16),.5); a=noi(M,P,.5,8); f=noi(M,P,9,6); col=mix(M,g,tuple(x*.62 for x in c),tuple(x*1.25 for x in c))
+    if paint: col=mix(M,thr(M,f,.60,.66,.8,.0),mix(M,a,tuple(x*.75 for x in paint),paint),col)
+    col=mix(M,t,mix(M,.25,col,(.02,.014,.01)),col); s=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,s.inputs[0]); col=mix(M,thr(M,ma(M,'ADD',s.outputs[2],ma(M,'MULTIPLY',f,.5)),.35,.95,0,.55),col,(.20,.145,.09))
+    if burn:
+        b=ma(M,'ADD',ma(M,'MULTIPLY',a,1.3),ma(M,'MULTIPLY_ADD',s.outputs[2],.30/zh,burn-1.12)); k=thr(M,b,.36,.50); cr=N_(M,'ShaderNodeTexVoronoi',Scale=7); cr.feature='DISTANCE_TO_EDGE'; L.new(P,cr.inputs['Vector']); col=mix(M,k,col,mix(M,f,(.006,.005,.005),(.035,.030,.028))); eg=ma(M,'MULTIPLY',ma(M,'MULTIPLY',thr(M,cr.outputs['Distance'],.0,.06,0,1),thr(M,noi(M,P,.9,5),.50,.62)),k); q.inputs['Emission Color'].default_value=(1,.10,.008,1); L.new(ma(M,'MULTIPLY',eg,5.),q.inputs['Emission Strength'])
+    L.new(col,q.inputs['Base Color']); bump(M,q,[(g,.4,.004),(f,.3,.004)]); return M
+def wallrow(P,a,b,z0,z1,holes=(),row=.20,top=None,drop=0.,g=None,skin=.028):
+    "lapped boards from a to b (xy), holes = (s0,s1,z0,z1) along it, top(s) = height limit"
+    a,b=np.array(a,float),np.array(b,float); W=np.linalg.norm(b-a); d=(b-a)/W; yaw=math.atan2(d[1],d[0]); nx=np.array((d[1],-d[0]))
+    for k in range(int(math.ceil((z1-z0)/row-1e-6))):
+        z=z0+(k+.5)*row; seg=[(0.,W)]
+        if top is not None: s=np.linspace(0,W,241); ok=s[np.array([top(q) for q in s])>z]; seg=[(ok[0],ok[-1])] if len(ok) else []
+        for h in holes:
+            if h[2]<z<h[3]: seg=[t for s0,s1 in seg for t in((s0,min(s1,h[0])),(max(s0,h[1]),s1)) if t[1]-t[0]>.03]
+        for s0,s1 in seg:
+            n=max(1,round((s1-s0)/3.4)); cut=np.linspace(s0,s1,n+1)
+            for i in range(n):
+                if drop and g.random()<drop*(.4+1.2*(z-z0)/(z1-z0)): continue
+                l=cut[i+1]-cut[i]-.006; c=a+d*(cut[i]+cut[i+1])/2+nx*.018; P.add((c[0],c[1],z),(l,skin,row*1.08),yaw,.09)
+def frame(T,a,b,h,g,out=.03,dep=.10,w=.09,bars=(1,1)):
+    "window or door trim round hole h on wall a-b"
+    a,b=np.array(a,float),np.array(b,float); W=np.linalg.norm(b-a); d=(b-a)/W; yaw=math.atan2(d[1],d[0]); nx=np.array((d[1],-d[0]))*out; q=lambda s:a+d*s+nx; s0,s1,z0,z1=h; m=(s0+s1)/2; zm=(z0+z1)/2; c=q(s0); T.add((c[0],c[1],zm),(w,dep,z1-z0+w),yaw); c=q(s1); T.add((c[0],c[1],zm),(w,dep,z1-z0+w),yaw); c=q(m)
+    for z,e in((z0,.12),(z1,.06)): T.add((c[0],c[1],z),(s1-s0+w+e,dep*1.25,w),yaw)
+    for i in range(1,bars[0]+1): c=q(s0+(s1-s0)*i/(bars[0]+1)); T.add((c[0],c[1],zm),(.035,.04,z1-z0),yaw)
+    c=q(m); [T.add((c[0],c[1],z0+(z1-z0)*i/(bars[1]+1)),(s1-s0,.04,.035),yaw) for i in range(1,bars[1]+1)]
+def tarm(name='tar',c=(.045,.043,.042)): M,L,q=base(name,c,.85); P=co(M); a=noi(M,P,.8,9); f=noi(M,P,30,5); L.new(mix(M,f,mix(M,a,tuple(x*.5 for x in c),tuple(x*1.9 for x in c)),(.13,.115,.095)),q.inputs['Base Color']); bump(M,q,[(f,.6,.006)]); return M
+def house(at,w,l,h,rise,yaw=0.,floors=1,burn=0.,paint=(.50,.45,.35),door=None,big=False,seed=0,name='house',lamp=True,lit=()):
+    "timber building, gable end toward -y, centre of the front at `at`. burn 0..1: boards gone, frame showing"
+    g=np.random.default_rng(seed); W,T,R,D=Pile(),Pile(),Pile(),Pile(); gz=lambda s:h+rise*(1-abs(s-w/2)/(w/2)); fh=h/floors; A,B,C,E_=(-w/2,0),(w/2,0),(w/2,l),(-w/2,l); hs=[]; dr=burn*.34
+    if big: hs=[(w*.12,w*.88,0,h*.86)]
+    else:
+        dw=1.5 if floors>1 else 1.05; hs=[(w/2-dw/2,w/2+dw/2,.0,2.25)]
+        for f in range(floors): hs+=[(x-.5,x+.5,f*fh+1.0,f*fh+2.25) for x in np.linspace(1.35,w-1.35,max(2,int(w/2.6))) if f or abs(x-w/2)>1.5]
+    wallrow(W,A,B,.25,h+rise,hs,top=gz,drop=dr,g=g); [frame(T,A,B,q,g,bars=(0,0) if q[2]<.1 else (1,2)) for q in hs]
+    n=int(l/2.7); ws=[(y-.5,y+.5,f*fh+1.0,f*fh+2.25) for f in range(floors) for y in np.linspace(1.6,l-1.6,n)] if not big else [(y-.8,y+.8,h*.55,h*.8) for y in np.linspace(2.5,l-2.5,int(l/4))]
+    for a,b in((B,C),(E_,A)): wallrow(W,a,b,.25,h,ws,drop=dr,g=g); [frame(T,a,b,q,g,bars=(1,2)) for q in ws]
+    wallrow(W,C,E_,.25,h+rise,top=gz,row=.4,drop=dr*.6,g=g)
+    for a,b in((A,B),(B,C),(C,E_),(E_,A)):                    # studs and corner posts
+        a,b=np.array(a),np.array(b); Q=np.linalg.norm(b-a); k=int(Q/.62); d=(b-a)/Q; nn=np.array((-d[1],d[0]))*.06; yw=math.atan2(d[1],d[0]); front=a[1]==0 and b[1]==0
+        for i in range(k+1):
+            s=Q*i/k; zt=gz(s) if abs(d[0])>.5 else h
+            if any(q[0]-.02<s<q[1]+.02 and q[2]<.1 for q in hs) and front: continue
+            c=a+d*s+nn; T.add((c[0],c[1],zt/2),(.055,.09,zt),yw)
+        c=(a+b)/2+nn; [T.add((c[0],c[1],z),(Q,.09,.07),yw) for z in ([.3]+[f*fh for f in range(1,floors+1)]) if not(big and front and z<h*.9)]; T.add((a[0],a[1],h/2),(.16,.16,h+.1),0)
+        T.add((c[0],c[1],.12),(Q+.1,.2,.26),yw)
+    sl=math.hypot(w/2+.45,rise*(w/2+.45)/(w/2)); an=math.atan2(rise,w/2)
+    for sx in(-1,1):
+        for y in np.arange(-.45,l+.5,.72): xc=sx*(w/4+.225); R.add((0,0,-99),(.01,.01,.01)); _rf=(xc,y,h+rise/2-rise*.225/(w/2)); D.b.append((*_rf,sl,.06,.15,0,0,sx*an))
+    J=[x for x in D.b]; at=np.array(at,float); Rz=rotz(np.full(1,yaw))[0]
+    def slab(bs,m,nm):
+        if not bs: return
+        a=np.array(bs,float); c,s=np.cos(a[:,8]),np.sin(a[:,8]); o=0*c; Ry=np.stack([np.stack([c,o,s],-1),np.stack([o,o+1,o],-1),np.stack([-s,o,c],-1)],-2); many(nm,*CUBE,a[:,:3]@Rz.T+at,Rz[None]@Ry,a[:,3:6],m,sm=False)
+    K=[]
+    for sx in(-1,1):                                        # roof felt in strips, some burnt through
+        for y in np.arange(-.45,l+.4,.9):
+            for i in range(4):
+                if burn and g.random()<burn*.62: continue
+                t=(i+.5)/4; K.append((sx*(w/2+.45)*t,y+.45,h+rise-(rise/(w/2))*(w/2+.45)*t+.10+.004*i,sl/4+.03,.93,.03,0,0,sx*an))
+    pm=pine(name+'_w',burn=burn,paint=paint,zh=h); tm=pine(name+'_t',(.46,.34,.21),burn*1.15,zh=h); W.make(name,pm,at,yaw); T.make(name+'_t',tm,at,yaw); slab(J,tm,name+'_r'); slab(K,tarm(name+'_tar'),name+'_roof')
+    w2=lambda x,y,z:tuple(Rz@np.array((x,y,z))+at)
+    if big and not burn:                                    # sliding doors half shut
+        P2=Pile(); [P2.add((-w*.38+k*.24,-.14,h*.43),(.225,.05,h*.85),0) for k in range(int(w*.28/.24))]; [P2.add((w*.10+k*.24,-.14,h*.43),(.225,.05,h*.85),0) for k in range(int(w*.28/.24))]; P2.make(name+'_d',pm,at,yaw)
+    if not burn:
+        gl=bpy.data.materials.get('pane') or base('pane',(.02,.025,.03),.08,Specular_IOR_Level=.8)[0]; wm=bpy.data.materials.get('panelit') or mat('panelit',(1,.62,.28),.5,e=2.6)
+        for i,q in enumerate(hs[1:] if not big else []): box(w2((q[0]+q[1])/2-w/2,.03,(q[2]+q[3])/2),(q[1]-q[0],.01,q[3]-q[2]),wm if i in lit else gl,0,(0,0,yaw))
+        for sx in(-1,1): [box(w2(sx*(w/2-.03),(q[0]+q[1])/2 if sx>0 else l-(q[0]+q[1])/2,(q[2]+q[3])/2),(.01,q[1]-q[0],q[3]-q[2]),gl,0,(0,0,yaw)) for q in ws]
+        if not big: box(w2(0,.05,1.12),(hs[0][1]-hs[0][0],.05,2.2),pine(name+'_door',(.30,.21,.12)),0,(0,0,yaw))
+        if lamp: b=w2(0,-.55,2.85 if not big else h*.95); rod(w2(0,0,b[2]+.18),(b[0],b[1],b[2]+.16),.015,iron); lathe([(.03,.14),(.05,.12),(.19,.02),(.20,0)],iron,b,24); ball((b[0],b[1],b[2]+.02),.045,bpy.data.materials.get('lampw') or mat('lampw',(1,.72,.42),.5,e=30)); spot(b,(b[0],b[1]-.4,0),260 if not big else 700,120,(1,.70,.42),.8,.04)
+def tower(at=(3.4,30,0),burn=0.,H_=7.4):
+    "timber control tower, 12 m to the roof; stairs up the front, glass room on top"
+    x0,y0,_=at; g=np.random.default_rng(3); T,W,R=Pile(),Pile(),Pile(); b=1.9; t=1.75; tm=pine('tw_t',(.42,.31,.19),burn*.9,zh=12); pm=pine('tw_w',burn=burn*1.05,paint=(.52,.47,.37),zh=12)
+    for sx in(-1,1):
+        for sy in(-1,1): T.add((sx*b,sy*b,H_/2),(.24,.24,H_)); T.add((sx*b,sy*b,.12),(.6,.6,.24))
+    legs=[((-b,-b),(b,-b)),((b,-b),(b,b)),((b,b),(-b,b)),((-b,b),(-b,-b))]; br=[]
+    for (ax,ay),(bx,by) in legs:
+        for k in range(3):
+            z0,z1=.4+k*2.3,.4+(k+1)*2.3; yw=math.atan2(by-ay,bx-ax); T.add(((ax+bx)/2,(ay+by)/2,z1),(2*b,.09,.2),yw)
+            for q,r in(((ax,ay,z0),(bx,by,z1)),((bx,by,z0),(ax,ay,z1))): br.append((q,r))
+    for q,r in br: o=rod(Vector(q)+Vector(at),Vector(r)+Vector(at),.07,tm); 
+    [T.add((0,-2.7+.2*i,H_+.02),(5.6,.19,.07)) for i in range(28)]                                                      # deck
+    for sx,sy,yw in((0,-2.7,0),(0,2.7,0),(-2.75,0,1.5708),(2.75,0,1.5708)): [T.add((sx,sy,H_+z),(5.5,.05,.09),yw) for z in(.5,1.0)]; [T.add((sx+(u if yw==0 else 0),sy+(u if yw else 0),H_+.5),(.08,.08,1.05),0) for u in np.linspace(-2.7,2.7,6)]
+    z=H_+.05; q=1.9
+    for a,c in(((-q,-q),(q,-q)),((q,-q),(q,q)),((q,q),(-q,q)),((-q,q),(-q,-q))):
+        hl=[(.12+i*1.2,.12+i*1.2+1.12,z+1.0,z+2.25) for i in range(3)]; wallrow(W,a,c,z,z+2.7,[(.05,3.75,z+1.0,z+2.25)],.18,drop=burn*.12,g=g); [frame(T,a,c,h,g,.0,.08,.07,(0,1)) for h in hl]
+        if not burn: m=(np.array(a)+np.array(c))/2; box((x0+m[0]*.97,y0+m[1]*.97,z+1.62),(3.7 if a[1]==c[1] else .012,.012 if a[1]==c[1] else 3.7,1.25),bpy.data.materials['pane'] if 'pane' in bpy.data.materials else base('pane',(.02,.025,.03),.08)[0],0)
+    if not burn: ball((x0,y0,z+2.45),.09,mat('lamptw',(1,.7,.4),.5,e=25)); 
+    R.add((0,0,z+2.80),(4.6,4.6,.12)); [R.add((0,0,z+2.9+.16*i),(4.2-.95*i,4.2-.95*i,.16)) for i in range(4)] if burn<.9 else None
+    for f in range(3):                                                                                                    # stairs
+        s=1 if f%2==0 else -1; z0=f*2.47; [T.add((s*(-1.5+3.0*i/10),-2.45-.0,z0+.12+2.35*i/10),(.30,.75,.045)) for i in range(11)]
+        for y in(-2.83,-2.07): rod((x0-s*1.6,y0+y,z0+.05),(x0+s*1.6,y0+y,z0+2.5),.05,tm); rod((x0-s*1.6,y0+y,z0+.95),(x0+s*1.6,y0+y,z0+3.4),.025,tm)
+        T.add((s*1.9,-2.45,z0+2.45),(.8,.8,.06))
+    T.make('tower_t',tm,at); W.make('tower_w',pm,at); R.make('tower_r',tarm('tw_tar'),at); rod((x0,y0,z+3.2),(x0,y0,z+6.0),.03,iron)
+def pole(x,y,h=7.2,m=None): m=m or bpy.data.materials.get('polem') or wood_('polem',(.13,.09,.06),'obj',2,.4,.85); rod((x,y,-.3),(x+random.uniform(-.1,.1),y,h),.13,m,.09); box((x,y-.12,h-.45),(1.7,.09,.11),m,.004); [lathe([(.012,0),(.03,.02),(.022,.05),(.034,.07),(.01,.10)],bpy.data.materials.get('glassi') or mat('glassi',(.10,.20,.18),.12),(x+u,y-.12,h-.39),16,0) for u in(-.75,-.35,.35,.75)]
+def windsock(l,yaw=.5,h=5.5):
+    M,L,q=base('sock',(.62,.60,.54),.85); u=N_(M,'ShaderNodeAttribute',attribute_name='band').outputs['Fac']; L.new(mix(M,u,(.62,.59,.52),(.085,.09,.10)),q.inputs['Base Color']); T=N_(M,'ShaderNodeBsdfTranslucent'); T.inputs[0].default_value=(.5,.45,.36,1); x=N_(M,'ShaderNodeMixShader'); x.inputs[0].default_value=.3; L.new(q.outputs[0],x.inputs[1]); L.new(T.outputs[0],x.inputs[2]); L.new(x.outputs[0],M.node_tree.nodes['Material Output'].inputs['Surface']); s=np.linspace(0,1,80)[:,None]; a=(np.arange(40)/40*6.283)[None]; r=(.34-.17*s)*(1+.13*np.sin(a*3+s*9)*s+.07*np.sin(s*34+a)*s); X=2.2*s-.12*s*s; Z=-1.0*s**1.8+.07*np.sin(s*8)*s; V=np.stack([X+0*a,r*np.cos(a),r*np.sin(a)+Z],-1); Rz=rotz(np.full(1,yaw))[0]; npm('sock',V.reshape(-1,3)@Rz.T+np.array(l)+np.array((0,0,h)),wrapF(80,40),M,{'band':np.repeat(((s[:,0]*5).astype(int)%2),40)}); rod(l,(l[0],l[1],h+.5),.05,iron,.035)
+# ================= airfield =================
+def desert_h(x,y): x,y=np.asarray(x,float),np.asarray(y,float); d=.34*(fbm(x*.09,y*.09,0,4,3)-.5)+.07*(fbm(x*.8,y*.8,0,4,6)-.5)+.022*(fbm(x*5,y*5,0,3,2)-.5); tr=np.exp(-((np.abs(np.abs(x-.10*np.sin(y*.12))-.78))/.14)**2); return d*(.35+.65*smooth(1.6,4,np.abs(x)))-.055*tr*(.7+.5*vn(x*3,y*7))+.012*tr*np.sin(y*48+np.sign(x)*x*9)
+def sandm():
+    M,L,q=base('sand',(.30,.215,.135),.92,Specular_IOR_Level=.25); P=co(M); a=noi(M,P,.22,9,.65); f=noi(M,P,16,8,.7); b=noi(M,P,2.6,8); c=mix(M,thr(M,a,.35,.65),(.215,.150,.092),(.36,.27,.175)); c=mix(M,thr(M,b,.50,.70,.6),c,(.15,.105,.068)); c=mix(M,thr(M,f,.60,.70,.55),c,(.09,.065,.045)); L.new(c,q.inputs['Base Color']); bump(M,q,[(f,.8,.012),(b,.5,.05)]); return M
+def scrub(n=420,seed=6,y1=70,skip=()):
+    g=np.random.default_rng(seed); k=150; a=g.random(k)*6.283; e=g.uniform(.15,1.35,k); L_=g.uniform(.25,.62,k); d=np.stack([np.cos(a)*np.cos(e),np.sin(a)*np.cos(e),np.sin(e)],-1); sd=np.stack([-np.sin(a),np.cos(a),0*a],-1)*.006; b=g.normal(0,.05,(k,3))*[1,1,0]; mid=b+d*L_[:,None]*.55+g.normal(0,.03,(k,3)); tip=mid+d*L_[:,None]*.45+g.normal(0,.05,(k,3)); V=[np.stack([b-sd,b+sd,mid+sd*.8,mid-sd*.8],1),np.stack([mid-sd*.8,mid+sd*.8,tip+sd*.4,tip-sd*.4],1)]; lf=[]
+    for _ in range(5): c=mid+(tip-mid)*g.random((k,1))+g.normal(0,.03,(k,3)); u=g.normal(0,.012,(k,3)); w=g.normal(0,.012,(k,3)); lf.append(np.stack([c-u,c+w,c+u,c-w],1))
+    V=np.concatenate(V+lf).reshape(-1,3); F=np.arange(len(V)).reshape(-1,4); x=g.uniform(-34,34,n); y=-5+(y1+5)*g.random(n)**1.4; ok=(np.abs(x)>2.4)&~np.array([any(abs(p-a)<b and c<q<d for a,b,c,d in skip) for p,q in zip(x,y)]); x,y=x[ok],y[ok]; s=g.uniform(.45,1.25,len(x)); M,L,q=base('scrub',(.075,.080,.042),.8); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; L.new(mix(M,t,(.050,.056,.030),(.155,.125,.070)),q.inputs['Base Color']); many('scrub',V,F,np.stack([x,y,desert_h(x,y)],-1),rotz(g.random(len(x))*6.283),np.stack([s,s,s*g.uniform(.6,1,len(x))],-1),M,sm=False)
+def pebbles(n,x0,x1,y0,y1,m,seed=2,lo=.006,hi=.05): g=np.random.default_rng(seed); V,F=ell(8,5); V=V*(1+.35*(vn(V[:,0]*2+5,V[:,1]*2,V[:,2]*2,4)-.5))[:,None]; x,y=g.uniform(x0,x1,n),y0+(y1-y0)*g.random(n)**1.8; r=lo*(hi/lo)**(g.random(n)**2.2); return many('pebbles',V,F,np.stack([x,y,desert_h(x,y)+r*.25],-1),rotr(n),np.stack([r,r*g.uniform(.6,1,n),r*g.uniform(.45,.8,n)],-1),m)
+def ridge(y,h,c,seed,x=900,z0=-3,lift=0): u=np.linspace(-x,x,500); t=h*(.25+1.1*fbm(u*.006+seed,0*u,0,6,seed))+lift; V=np.stack([np.r_[u,u],np.full(1000,y),np.r_[0*u+z0,t]],-1); M=bpy.data.materials.new('ridge'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); e=q.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(*c,1); q.links.new(e.outputs[0],q.nodes.new('ShaderNodeOutputMaterial').inputs[0]); return npm('ridge',V,np.stack([np.arange(499),np.arange(1,500),np.arange(501,1000),np.arange(500,999)],-1),M,sm=False)
+def linkpanel(w,h,m,step=.058,r=.0016):
+    "one chain-link panel, woven from zigzag wires, standing on x"
+    n=int(w/step); k=int(h/(step/2)); V,F=[],[]; j=np.arange(k+1); z=np.minimum(j*step/2,h)
+    for i in range(n+1):
+        x=i*step+(j%2)*step*.5; x=np.clip(x-0*x,0,w); y=.0022*np.where(j%2,1,-1); c=np.stack([x,y,z],-1); o=len(V)*0+sum(len(q) for q in V); a=np.arange(4)*1.5708+.785; ring=c[:,None]+np.stack([np.cos(a)*r*1.3,np.sin(a)*r,np.zeros(4)],-1)[None]; V.append(ring.reshape(-1,3)); F.append(wrapF(k+1,4)+o)
+        x=i*step-(j%2)*step*.5; x=np.clip(x,0,w); c=np.stack([x,-y,z],-1); o=sum(len(q) for q in V); V.append((c[:,None]+np.stack([np.cos(a)*r*1.3,np.sin(a)*r,np.zeros(4)],-1)[None]).reshape(-1,3)); F.append(wrapF(k+1,4)+o)
+    return npm('links',np.concatenate(V),np.concatenate(F),m)
+def gate(y=6.,lamp=True,batsign=True):
+    "locked double gate across the road at y, 6 m wide. Outside = smaller y. Clear ground 3 m on both sides."
+    zi=worn_('zinc',(.34,.35,.35),(.10,.075,.05),(.20,.075,.03),.42,5,'pos',.85,.0,.66,.5,.25,.001); bk=worn_('padbrass',(.45,.30,.11),(.05,.035,.02),(.12,.06,.03),.35,40,'pos',1,.003,.66,.3,.3,.0004); wd=wood_('post',(.20,.14,.085),'obj',2,.7,.85); P=linkpanel(2.9,2.15,zi); X=linkpanel(3.0,2.2,zi); X.location=(0,0,-90)
+    for s in(-1,1):
+        x0=s*.035; x1=s*2.98; [rod((x,y,.12),(x,y,2.32),.024,zi) for x in(x0,x1)]; [rod((x0,y,z),(x1,y,z),.022,zi) for z in(.14,1.22,2.30)]; rod((x0,y+.012,.14),(x1,y+.012,1.22),.012,zi); q=P if s>0 else P.copy(); q.location=(.06 if s>0 else -2.96,y,.15)
+        if s<0: S.collection.objects.link(q)
+        box((s*3.18,y,1.75),(.22,.22,3.9),wd,.01); [rod((s*3.07,y,z),(s*2.98,y,z),.016,zi) for z in(.5,1.9)]
+        for k in range(6): c=X.copy(); c.location=(s*3.3 if s>0 else -6.3-3*k,y,.05); c.location.x=3.3+3*k if s>0 else -6.3-3*k; S.collection.objects.link(c); rod((s*(6.3+3*k),y,-.2),(s*(6.3+3*k),y,2.65),.035,zi); rod((s*(3.3+3*k),y,2.25),(s*(6.3+3*k),y,2.25),.02,zi)
+        for z in(2.40,2.53,2.66): wire((s*3.2,y,z),(s*21,y,z),zi,.02,.0016,0) if 'wire' in globals() else tube([(s*3.2,y,z),(s*12,y,z-.03),(s*21,y,z)],(.0018,)*3,zi,5,8)
+    box((0,y,3.42),(6.9,.12,.24),wd,.008); sg=worn_('signp',(.60,.57,.48),(.12,.08,.05),(.14,.06,.03),.55,3,'pos',0,.006,.64,.6,.2,.001); box((0,y-.09,2.97),(2.3,.025,.50),sg,.003); text('RESTRICTED AREA',(0,y-.105,3.06),.185,ink,(1.5708,0,0)); text('NO ADMITTANCE',(0,y-.105,2.85),.115,ink,(1.5708,0,0)); [rod((x,y-.08,3.2),(x,y-.08,3.32),.006,zi) for x in(-1,1)]
+    # chain and padlock
+    a=np.linspace(0,6.283,15)
+    def link(c,yaw,tilt): R=Matrix.Translation(c)@Matrix.Rotation(yaw,4,'Z')@Matrix.Rotation(tilt,4,'Y'); tube([tuple(R@Vector((.024*math.cos(q),0,.015*math.sin(q)))) for q in a],[.0042]*15,zi,6,2,'link')
+    for z in(1.12,1.17): 
+        for i in range(12): t=i/11; th=-2.6+5.2*t; link((.074*math.sin(th),y-.066*math.cos(th),z+.02*math.sin(t*5)),th,1.57*(i%2)*0+.0) if i%2 else link((.074*math.sin(th),y-.066*math.cos(th),z+.02*math.sin(t*5)),th,.2)
+    for i in range(4): link((.012*(i%2),y-.078,1.105-i*.034),1.57*(i%2),1.5708)
+    lk=box((.0,y-.085,.925),(.062,.030,.058),bk,.006); tube([(-.02,y-.085,.95),(-.02,y-.085,.985),(0,y-.085,1.003),(.02,y-.085,.985),(.02,y-.085,.95)],(.0055,)*5,zi,8,5); ball((0,y-.1005,.918),.006,ink,(1,.3,1.6))
+    if lamp:
+        rl=mat('warn',(1,.004,.004),.3,e=14); b=(3.18,y-.17,2.45); lathe([(.0,.17),(.03,.165),(.05,.13),(.055,.03),(.05,0)],rl,b,24,0); lathe([(.065,0),(.075,-.03),(.03,-.06)],zi,b,24); [tube([(b[0]+.062*math.cos(q),b[1]+.062*math.sin(q),b[2]),(b[0]+.064*math.cos(q),b[1]+.064*math.sin(q),b[2]+.13),(b[0],b[1],b[2]+.19)],(.003,)*3,zi,6,5) for q in np.arange(6)*1.047]; point((b[0],b[1]-.12,b[2]+.08),14,(1,.02,.01),.05)
+    if batsign: rod((-1.1,y-.105,2.715),(1.1,y-.105,2.715),.006,zi); put(bat(eye=.5,seed=1,fur=.5),(-.42,y-.105,2.712),.1,1.15)
+def jeepbits(cam,mirror=True,yaw=0.):
+    "bonnet edge, windscreen frame and wing mirror just under the lens"
+    od=worn_('olive',(.075,.080,.040),(.10,.075,.045),(.16,.10,.06),.50,5,'obj',0,.004,.62,.5,.25,.001); bl=worn_('blackst',(.02,.02,.02),(.10,.08,.05),(.15,.08,.04),.5,12,'obj',.3,.002,.62,.3); c=Vector(cam)
+    box(c+Vector((.10,1.05,-.70)),(1.15,1.1,.10),od,.03,(-.04,0,0)); [ball(c+Vector((x,.62+.2*i,-.648+.0)),.008,od,(1,1,.4)) for x in(-.40,.60) for i in range(5)]; box(c+Vector((.10,1.0,-.645)),(.02,1.0,.02),od,.004); box(c+Vector((.44,.95,-.632)),(.05,.17,.03),bl,.008); tube([c+Vector((.44,.84,-.60)),c+Vector((.44,.95,-.575)),c+Vector((.44,1.06,-.60))],(.008,)*3,bl,8,6)
+    if mirror:
+        l=c+Vector((-.185,.62,-.185)); ms=mat('mirror',(.86,.88,.88),.03,1.); D=Matrix.Translation(l)@Matrix.Rotation(-.42,4,'Z')@Matrix.Rotation(1.5708,4,'X'); q=lathe([(.0,.0),(.070,.0)],ms,(0,0,0),48,0); q.matrix_basis=D@Matrix.Translation((0,0,.004)); q=lathe([(.070,.006),(.076,.004),(.077,-.004),(.066,-.020),(.035,-.032),(.0,-.035)],od,(0,0,0),48,.0015); q.matrix_basis=D; b=l+Vector((-.012,.032,0)); tube([b,b+Vector((-.03,.03,-.03)),b+Vector((-.05,.05,-.20)),b+Vector((-.03,.10,-.47))],(.010,.009,.009,.011),bl,10,8); ball(b,.016,bl)
+BLD=[('barracks_a',(-9.2,20,0),8.4,19,5.3,2.3,.0,2,False),('barracks_b',(-10.2,47,0),8.4,19,5.3,2.3,.0,2,False),('office',(11.0,21,0),7.4,11,3.1,1.7,-.05,1,False),('hangar_a',(17.5,46,0),20,24,7.6,3.6,-.10,1,True),('hangar_b',(19.0,84,0),20,24,7.6,3.6,-.10,1,True)]
+def airfield(burning=False,which=('barracks_a','tower','hangar_a','barracks_b','hangar_b'),fence=False,jeep=True,cam=(-.3,-2.4,1.62),day=False,smoke_=True):
+    """wooden airfield on the desert, road up the middle. Units m. Standing room: the whole road x -2.2..2.2, y 1..60, and x -4..9, y 8..18.
+    burning=True sets the named buildings alight; fence=True adds the locked gate at y=6 (gate()); day=True for the film-crew shots. Flames, smoke and embers run off the frame number."""
+    sd=sandm(); grid(-60,60,-9,150,520,1100,desert_h,sd,'desert',2.0); pebbles(9000,-9,9,-3.5,26,sd); far=mat('farsand',(.13,.095,.065),.95); box((0,560,-.5),(1700,900,.1),far,0)
+    if day: sky((.62,.58,.50),(.16,.28,.52),(.5,-.6,.7),(1,.95,.85),.6,120,.9,.35); sun((.62,-.55,.72),4.6,(1,.92,.78),.6); ridge(480,30,(.36,.36,.40),3); ridge(330,13,(.33,.27,.21),8)
+    else:
+        sky((.150,.115,.100),(.010,.019,.042),(-.55,1,.015),(.34,.21,.13),.75,9,.9 if not burning else .42,.55); k=1. if not burning else .42; ridge(480,40,(.036*k,.040*k,.060*k),3); ridge(330,17,(.018*k,.019*k,.027*k),8); sun((-.62,.80,.24),.50 if not burning else .12,(1,.62,.38),6); area((6,-14,16),(0,18,0),2600 if not burning else 900,12,(.42,.55,1))
+    lights={'barracks_a':(1,),'office':(0,),'barracks_b':()}
+    for i,(n,at,w,l,h,r,yw,fl,big) in enumerate(BLD):
+        on=burning and n in which; house(at,w,l,h,r,yw,fl,.80 if on else 0.,(.50,.45,.34) if not big else (.44,.41,.33),big=big,seed=i+3,name=n,lamp=not burning,lit=lights.get(n,()) if not burning else ())
+        if on:
+            f=Vector((at[0]+math.sin(-yw)*l*.5,at[1]+l*.5,0)); flames((f.x,f.y,.2),(w*1.10,l*1.06,(h+r)*1.75),3.6 if not big else 2.6,.55 if not big else .36,.22,i,yw); firelight((f.x,at[1]+1.6,h*.5),5200*(2.6 if big else 1)); firelight((f.x,at[1]-2.2,h+r*.6),9000*(2.4 if big else 1),1.6); firelight((f.x*.8,f.y,h+r+3),12000,2.5); embers((f.x,at[1]+3,h),(w,l*.5,17),240,.38,i); smoke_ and smoke((f.x,f.y,h*.8),(38,18,46),(.42,.04),.42,.17,i,.13)
+    on=burning and 'tower' in which; tower(burn=.72 if on else 0.)
+    if on: flames((3.4,30,7.1),(6.4,6.4,9.5),7.5,.62,.25,9,0,4.2,.30); flames((3.4,30,.3),(4.6,4.6,8),4.,.8,.2,11,0,4.,.42); firelight((3.4,27.2,9.0),9000,1.2); firelight((3.4,30,13.5),7000,1.6); firelight((3.4,26.6,3.0),1500,.8); embers((3.4,30,9),(5,5,16),420,.38,31); smoke_ and smoke((3.4,30,14),(26,14,36),(.42,.03),.40,.2,17,.12)
+    P=[(-4.6,3+i*17) for i in range(6)]; [pole(*p) for p in P]; wm=mat('wirem',(.02,.02,.022),.5)
+    for a,b in zip(P[:-1],P[1:]):
+        for u in(-.75,-.35,.35,.75): A,B=Vector((a[0]+u,a[1]-.12,6.9)),Vector((b[0]+u,b[1]-.12,6.9)); tube([A,A.lerp(B,.25)-Vector((0,0,.40)),A.lerp(B,.5)-Vector((0,0,.55)),A.lerp(B,.75)-Vector((0,0,.40)),B],(.007,)*5,wm,5,5)
+    windsock((7.2,15.5,0),.35); scrub(520,skip=[(b[1][0],b[2]/2+.6,b[1][1]-.5,b[1][1]+b[3]+1) for b in BLD]+[(3.4,3.2,26,34)]); wd=bpy.data.materials.get('polem')
+    for i,(x,y,z,a) in enumerate(((5.1,12.2,0,.2),(5.75,12.5,0,-.3),(5.35,12.35,.46,.5),(-5.9,15.2,0,.1))): box((x,y,z+.23+float(desert_h(x,y))),(.62,.46,.44),pine('crate%d'%i,(.33,.24,.14)),.006,(0,0,a)); [box((x,y,z+.23+float(desert_h(x,y))+d),(.64,.48,.05),bpy.data.materials['crate%d'%i],.004,(0,0,a)) for d in(-.17,.17)]
+    if fence: gate()
+    if jeep: jeepbits(cam)
+    if burning: box((0,28,5),(70,62,11),volm('airdust',.0045,None,(1,.9,.8)),0)
+    elif not day: box((0,30,3),(70,66,6.6),volm('airdust',.004,None,(1,.92,.85)),0)
+    S.cycles.volume_bounces=0; setattr(S.cycles,'volume_biased',True) if hasattr(S.cycles,'volume_biased') else None; S.cycles.volume_step_rate=2.; S.cycles.volume_max_steps=256
 # ================= cameras: name -> (set, camera args for shoot) =================
 def studio(**k):
     world((.02,.024,.03),.5); put(bat(**k),(0,0,1)); rod((-.3,0,1.0),(.3,0,1.0),.0045,wood_('stick',(.12,.08,.05))); spot((-.35,-.5,1.15),(0,0,.95),5,30,(1,.90,.78),.7,.03); spot((.3,.35,1.05),(0,0,.95),6,30,(.6,.75,1),.8,.02)
@@ -288,6 +486,11 @@ VIEWS={
  'bat_fly':(lambda:studio(eye=1.,pose=.35),((.0,-.6,.945),(0,0,.955),60,.6,8)),
  'beam_bat':(beam,((.015,-.36,2.525),(.004,0,2.535),62,.335,5.6)),
  'beam':(beam,((.30,-1.25,2.12),(-.02,.35,2.52),36,1.28,3.2)),
+ 'dusk':(airfield,((-.3,-2.4,1.62),(.6,20,3.6),27,14,5.6)),
+ 'burning':(lambda:airfield(True),((-.3,-2.4,1.62),(.6,20,4.4),27,14,5.6)),
+ 'gate':(lambda:airfield(True,('barracks_a','tower'),True,False),((.55,1.9,1.35),(-.1,8,2.05),27,4.2,4)),
+ 'gate_in':(lambda:airfield(True,('barracks_a','tower'),True,False,smoke_=False),((.35,8.6,1.75),(-.1,5,1.75),34,2.6,3.2)),
+ 'day':(lambda:airfield(day=True,jeep=False),((-.3,-2.4,1.62),(.6,20,3.2),27,14,8)),
  'cave':(cave,((0,-2.6,1.55),(0,3.,3.0),26,4.5,4)),
 }
 def view(name): f,c=VIEWS[name]; f(); shoot('v12_'+name,*c,6)
