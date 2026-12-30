@@ -75,6 +75,7 @@ def cakem(name='cakem',macro=False,ember=False):
     M,L,q=base(name,(.46,.32,.18),.9,Specular_IOR_Level=.22); P=co(M,'obj'); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; n=noi(M,P,150,8,.7); f=noi(M,P,700,6,.7); v=N_(M,'ShaderNodeTexVoronoi',Scale=420); L.new(P,v.inputs['Vector'])
     col=mix(M,t,(.34,.205,.100),(.56,.385,.215)); col=mix(M,thr(M,n,.38,.66),mix(M,.42,col,(.13,.066,.028)),col); col=mix(M,thr(M,f,.60,.68,.8),col,(.70,.57,.38)); col=mix(M,thr(M,v.outputs['Color'],.84,.87,.8),col,(.065,.026,.010)); d=N_(M,'ShaderNodeAttribute',attribute_name='dark').outputs['Fac']; col=mix(M,d,col,(.13,.065,.028))
     p=N_(M,'ShaderNodeAttribute',attribute_name='paint').outputs['Fac']; col=mix(M,p,col,mix(M,n,(.42,.0015,.003),(.66,.004,.006))); L.new(col,q.inputs['Base Color']); bump(M,q,[(f,.7,.0007),(n,.8,.0016)])
+    if macro: q.inputs['Emission Color'].default_value=(1,.012,.006,1); g=N_(M,'ShaderNodeAttribute',attribute_name='glow').outputs['Fac']; e=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(g,e.inputs[0]); e.inputs[1].default_value=9; L.new(e.outputs[0],q.inputs['Emission Strength'])
     if ember: q.inputs['Emission Color'].default_value=(1,.13,.012,1); L.new(thr(M,noi(M,P,45,6,.7),.50,.66,ember),q.inputs['Emission Strength'])
     return M
 def soil(name,c1,c2,sc=3,kind='pos'):
@@ -96,18 +97,21 @@ def sun(frm,e,c=(1,1,1),ang=4):
     d=bpy.data.lights.new('sun','SUN'); d.energy=e; d.color=c; d.angle=math.radians(ang); o=bpy.data.objects.new('sun',d); o.rotation_euler=(-Vector(frm)).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(o); return o
 # ================= props =================
 CR,CH=.027,.0105        # cake radius and half height (about 5 cm wide; the true ones were nearer 2.5 cm)
-def cake_arr(nu,nv,seed=0,rag=1.,mark=False,R=CR,H=CH):
+def cake_arr(nu,nv,seed=0,rag=1.,mark=False,R=CR,H=CH,crack=False):
     t=np.linspace(0,np.pi,4000); p=5.; s=(np.abs(np.sin(t)/R)**p+np.abs(np.cos(t)/H)**p)**(-1/p); r,z=s*np.sin(t),s*np.cos(t); a=np.concatenate([[0],np.cumsum(np.hypot(np.diff(r),np.diff(z)))]); q=np.linspace(0,a[-1],nv+1); r,z=np.interp(q,a,r),np.interp(q,a,z); u=np.arange(nu)/nu*6.28319
     X,Y,Z=np.outer(r,np.cos(u)),np.outer(r,np.sin(u)),np.outer(z,1+0*u); rr=np.hypot(X,Y)/R; rim=smooth(.72,1.,rr); e=10.*seed
     d=(fbm(X*70+e,Y*70,Z*70,3)-.5)*.0026+(fbm(X*330+e,Y*330,Z*330,4)-.5)*.0028*(1+rim); pit=smooth(.63,.74,fbm(X*200+e,Y*200,Z*200,3,5)); d=d-pit*.0013-rim*smooth(.56,.72,fbm(X*85+e,Y*85,Z*85,3,9))*.0030*rag
+    glow=0*X
+    if crack:
+        yy=X/R*.35+.10+.30*(fbm(X*95+3,0*X,0,4)-.5)+.03*(fbm(X*700,Y*700,0,2)-.5); D=np.abs(Y/R-yy); w=.030+.040*smooth(-.9,.5,X/R)*vn(X*260,0*X); br=np.abs(X/R-.15-.25*(Y/R-yy)-.16*(fbm(Y*120,0*X,0,3)-.5))+9*(Y/R<yy); D=np.minimum(D,br*1.3); on=(Z>-H*.5); d=d-.0062*(1-smooth(w*.55,w,D))*on; glow=(1-smooth(w*.25,w*.62,D))*on
     nx,ny,nz_=X/R*rim,Y/R*rim,np.sign(Z)*(1-rim*.75); X2,Y2,Z2=X+nx*d,Y+ny*d,Z+nz_*d; Z2=Z2-smooth(.0,.75,1-rr)*.0013*np.sign(Z)
     dark=np.clip(smooth(.80,1.02,rr)*.55*vn(X*160,Y*160,Z*160,3)+pit*.55,0,1); paint=0*X
     if mark:
         # stencilled War Department arrow: shaft and two barbs, broken by the stencil bridges
         x,y=X/R,Y/R; seg=lambda ax,ay,bx,by:np.hypot(x-(ax+(bx-ax)*(h:=np.clip(((x-ax)*(bx-ax)+(y-ay)*(by-ay))/((bx-ax)**2+(by-ay)**2),0,1))),y-(ay+(by-ay)*h)); D=np.minimum(seg(0,-.60,0,.36),np.minimum(seg(-.44,-.02,-.10,.50),seg(.44,-.02,.10,.50))); paint=(1-smooth(.085,.125,D+(fbm(X*500,Y*500,0,3)-.5)*.10))*(Z>0)*(1-pit*.9)*smooth(.30,.42,fbm(X*260+4,Y*260,0,3,8)+.05)
-    i=np.arange(nu*(nv+1)).reshape(nv+1,nu); j=np.roll(i,-1,1); return np.stack([X2,Y2,Z2],-1).reshape(-1,3),np.stack([i[:-1],i[1:],j[1:],j[:-1]],-1).reshape(-1,4),{'dark':dark.ravel(),'paint':paint.ravel()}
-def hero_cake(m,seed=1,mark=True,nu=900,nv=520,name='hero_cake'):
-    V,F,a=cake_arr(nu,nv,seed,1.,mark); a['tone']=np.full(len(V),.75); return npm(name,V,F,m,a)
+    i=np.arange(nu*(nv+1)).reshape(nv+1,nu); j=np.roll(i,-1,1); return np.stack([X2,Y2,Z2],-1).reshape(-1,3),np.stack([i[:-1],i[1:],j[1:],j[:-1]],-1).reshape(-1,4),{'dark':dark.ravel(),'paint':paint.ravel(),'glow':glow.ravel()}
+def hero_cake(m,seed=1,mark=True,nu=900,nv=520,name='hero_cake',crack=False):
+    V,F,a=cake_arr(nu,nv,seed,1.,mark,crack=crack); a['tone']=np.full(len(V),.75); return npm(name,V,F,m,a)
 def cakes(P,m,name='cakes',nu=30,nv=16,tilt=.05,R=None,kinds=3):
     "many cakes as few meshes; P = centres (n,3)"
     P=np.asarray(P,float); k=np.arange(len(P))%kinds; rng.shuffle(k); out=[]
@@ -177,12 +181,14 @@ def sheep(MT,graze=0.,seed=0):
     d=.050*(np.abs(fbm(V[:,0]*13+e,V[:,1]*13,V[:,2]*13,3)-.5)*2-.18)+.03*(fbm(V[:,0]*4+e,V[:,1]*4,V[:,2]*4,2)-.5); V2=V+Nn*d[:,None]; me.vertices.foreach_set('co',V2.ravel().astype(np.float32)); me.update()
     # fleece locks: short bent strands all over
     k=rng.integers(0,n,26000); g=Nn[k]+rng.normal(0,.45,(len(k),3)); g[:,2]-=.75; g/=np.linalg.norm(g,axis=1)[:,None]; ln=rng.uniform(.018,.050,len(k)); s=np.cross(g,rng.normal(size=g.shape)); s/=np.linalg.norm(s,axis=1)[:,None]; t=np.linspace(0,1,4); wv=np.sin(t*7)[None,:,None]*s[:,None]*.005; C=V2[k][:,None]+g[:,None]*(ln[:,None]*t)[:,:,None]+wv-np.array([0,0,1])*(ln[:,None]*t**2*.4)[:,:,None]; w=np.cross(g,s)[:,None]*(.0036*(1-t*.8))[None,:,None]; W=np.stack([C-w,C+w],2).reshape(-1,3); q=np.arange(3)*2; f=np.stack([q,q+1,q+3,q+2],-1); lk=npm('locks',W,(f[None]+(np.arange(len(k))*8)[:,None,None]).reshape(-1,4),F)
+    def fuzz(o,n,l,w,m):
+        me=o.data; k0=len(me.vertices); V=np.empty(k0*3,np.float32); me.vertices.foreach_get('co',V); V=V.reshape(-1,3); N1=np.empty(k0*3,np.float32); me.vertices.foreach_get('normal',N1); N1=N1.reshape(-1,3); i=rng.integers(0,k0,n); g=N1[i]*.55+rng.normal(0,.25,(n,3))+np.array([0,-.25,-.75]); g/=np.linalg.norm(g,axis=1)[:,None]; s=np.cross(g,N1[i]); s/=np.linalg.norm(s,axis=1)[:,None]+1e-6; L_=(l*rng.uniform(.5,1.2,n))[:,None]; a=V[i]; W=np.stack([a-s*w,a+s*w,a+g*L_*.6+s*w*.6,a+g*L_],1).reshape(-1,3); return npm('fuzz',W,np.array([(0,1,2,3)])+np.arange(n)[:,None]*4,m)
     ps=[o,lk]; dn=Vector((0,-.62-.1*graze,-.78-.55*graze)).normalized(); 
-    head=[ball(hd+Vector((0,.03,.02)),1,B,(.058,.068,.066)),ball(hd+dn*.06,1,B,(.050,.054,.054)),ball(hd+dn*.115,1,B,(.040,.043,.044)),ball(hd+dn*.165,1,B,(.034,.036,.034)),ball(hd+dn*.03+Vector((0,-.012,.028)),1,B,(.046,.04,.034))]; h=fuse(head,B,.007,5,'head'); ps.append(h); ey=mat('eye',(.012,.009,.006),.08)
+    head=[ball(hd+Vector((0,.03,.02)),1,B,(.058,.068,.066)),ball(hd+dn*.06,1,B,(.050,.054,.054)),ball(hd+dn*.115,1,B,(.040,.043,.044)),ball(hd+dn*.165,1,B,(.034,.036,.034)),ball(hd+dn*.03+Vector((0,-.012,.028)),1,B,(.046,.04,.034))]; h=fuse(head,B,.007,5,'head'); ps+=[h,fuzz(h,9000,.013,.0007,B)]; ey=mat('eye',(.012,.009,.006),.08)
     for s_ in(-1,1):
         ps.append(ball(hd+dn*.035+Vector((s_*.047,-.018,.030)),.0125,ey)); ps.append(ball(hd+Vector((s_*.100,.035,-.004)),1,B,(.052,.012,.021),(0,s_*.45,s_*.35))); ps.append(ball(hd+dn*.185+Vector((s_*.013,-.022,.010)),.006,black,(1,.6,1)))
-        ps.append(tube([hd+Vector((s_*a,b,c)) for a,b,c in((.030,.04,.070),(.075,.075,.105),(.130,.085,.070),(.150,.055,.010),(.135,.005,-.030),(.150,-.045,-.015))],[.021,.021,.018,.014,.010,.004],Hn,14,6,'horn'))
-    for i,(x,y) in enumerate(((-.10,-.25),(.10,-.25),(-.10,.36),(.10,.36))): j=.03*math.sin(i*2.3+seed); bk=.05 if y>0 else 0; ps.append(tube([(x,y,.36),(x*1.0,y+j*.5+bk,.22),(x,y+j,.055),(x,y+j-.012,.028)],[.036,.023,.020,.024],B,12,5,'leg')); ps.append(ball((x,y+j-.018,.018),1,black,(.026,.034,.022)))
+        ps.append(tube([hd+Vector((s_*a,b,c)) for a,b,c in((.030,.04,.070),(.075,.075,.105),(.130,.085,.070),(.150,.055,.010),(.135,.005,-.030),(.150,-.045,-.015))],[.020,.020,.017,.013,.009,.004],Hn,14,6,'horn')); hv=ps[-1].data; c0=np.empty(len(hv.vertices)*3,np.float32); hv.vertices.foreach_get('co',c0); c0=c0.reshape(-1,3); g_=c0[:len(c0)//14*14].reshape(-1,14,3); m_=g_.mean(1,keepdims=True); g_[:]=m_+(g_-m_)*(1+.09*np.sin(np.arange(len(g_))*2.4))[:,None,None]; hv.vertices.foreach_set('co',c0.ravel()); hv.update()
+    for i,(x,y) in enumerate(((-.10,-.25),(.10,-.25),(-.10,.36),(.10,.36))): j=.03*math.sin(i*2.3+seed); bk=.05 if y>0 else 0; ps.append(tube([(x,y,.36),(x*1.0,y+j*.5+bk,.22),(x,y+j,.055),(x,y+j-.012,.028)],[.038,.024,.019,.024],B,12,5,'leg')); ps.append(fuzz(ps[-1],2200,.014,.0008,B)); ps.append(ball((x,y+j-.018,.018),1,black,(.026,.034,.022)))
     ps.append(tube([(0,.53,.56),(0,.58,.47),(.01,.575,.33)],[.034,.036,.018],F,12,5,'tail')); return join(ps,'sheep')
 def rope(P,m,r=.006): return tube(P,[r]*len(P),m,8,5,'rope')
 def tether(a,b,hf,m):
@@ -219,8 +225,11 @@ def bricks(name,x0,x1,z0,z1,y,m,hole=None,bw=.225,bh=.075,dp=.11,gap=.010):
             x,z=x0+(i+.5*(j%2))*bw,z0+(j+.5)*bh
             if not(hole and hole(x,z)): P.append((x,y+dp/2+random.gauss(0,.0025),z))
     n=len(P); V,F=CUBE; o=many(name,V,F,np.array(P),rotz(rng.normal(0,.010,n))@rotx(rng.normal(0,.008,n)),np.array([bw-gap,dp,bh-gap])*rng.uniform(.985,1.01,(n,3)),m,None,False); d=o.modifiers.new('b','BEVEL'); d.width=.0045; d.segments=2; return o
-def brickm(name='brickm',c1=(.085,.034,.024),c2=(.30,.135,.080),soot=.5):
-    M,L,q=base(name,c1,.9); P=co(M); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; a=noi(M,P,2.2,9,.65); f=noi(M,P,70,7,.7); c=mix(M,t,c1,c2); c=mix(M,thr(M,f,.55,.70,.7),c,tuple(x*.3 for x in c1)); c=mix(M,thr(M,a,.40,.66,soot),c,(.016,.013,.012)); L.new(c,q.inputs['Base Color']); bump(M,q,[(f,.8,.004)]); return M
+def brickm(name='brickm',c1=(.085,.034,.024),c2=(.30,.135,.080),soot=.5,plume=None):
+    M,L,q=base(name,c1,.9); P=co(M); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; a=noi(M,P,2.2,9,.65); f=noi(M,P,70,7,.7); c=mix(M,t,c1,c2); c=mix(M,thr(M,f,.55,.70,.7),c,tuple(x*.3 for x in c1)); c=mix(M,thr(M,a,.40,.66,soot),c,(.016,.013,.012))
+    if plume:
+        mp=N_(M,'ShaderNodeMapping'); mp.inputs['Location'].default_value=(-plume[0]/plume[3],-plume[1]/plume[3],-plume[2]/plume[4]); mp.inputs['Scale'].default_value=(1/plume[3],1/plume[3],1/plume[4]); L.new(P,mp.inputs[0]); g=N_(M,'ShaderNodeVectorMath',operation='LENGTH'); L.new(mp.outputs[0],g.inputs[0]); w=N_(M,'ShaderNodeMath',operation='MULTIPLY_ADD'); L.new(a,w.inputs[0]); w.inputs[1].default_value=1.3; L.new(g.outputs['Value'],w.inputs[2]); c=mix(M,thr(M,w.outputs[0],.95,1.75,0,.93),c,(.010,.009,.009))
+    L.new(c,q.inputs['Base Color']); bump(M,q,[(f,.8,.004)]); return M
 # ================= 1 bakery =================
 def bakery(mark=True):
     """Hall x -3.2..3.2, y -3..24, 5 m high. Belt along +y, x -.48..+.48, top z .88.
@@ -240,7 +249,7 @@ def bakery(mark=True):
     for i in range(70): q=ro.copy(); q.location=(0,-1.4+i*.3,.822); S.collection.objects.link(q)
     T=[tray(st,cm,miss=[0,.03,.06][k]) for k in range(3)]; N0=tray(st,cm,13,8,64,40,.01); N1=tray(st,cm,13,8,64,40,.03)
     for i in range(34): cp((N0,N1)[i%2] if i<4 else T[i%3],(random.uniform(-.012,.012),-.95+i*.60,.876),(0,0,random.gauss(0,.014)+(3.1416 if random.random()<.5 else 0)))
-    if mark: h=hero_cake(cm,1,True,420,240,'marked_cake'); h.location=(.045,-.50,.876+.004+CH*3.15); h.rotation_euler=(.36,.05,-.12); h.scale=(1.08,)*3; h['note']='the one red mark'
+    if mark: h=hero_cake(cm,1,True,420,240,'marked_cake'); h.location=(.055,-.21,.876+.004+CH*3.15); h.rotation_euler=(.27,.05,-.12); h.scale=(1.08,)*3; h['note']='the one red mark'
     P=np.stack([rng.uniform(-.44,.44,900),rng.uniform(-1.2,4,900),np.full(900,.877)],-1); crumbs(P,cm,.001,.004)
     # tall tray trolleys both sides
     B=[]
@@ -260,33 +269,37 @@ def bakery(mark=True):
     for z,r in((3.45,.055),(3.62,.032),(3.75,.032)): rod((2.95,-3,z),(2.95,23,z),r,fr)
     rod((2.95,3.2,0),(2.95,3.2,3.45),.04,fr); bpy.ops.mesh.primitive_torus_add(major_radius=.12,minor_radius=.012,location=(2.86,3.2,1.4),rotation=(0,1.5708,0)); fin(bpy.context.object,worn_('wheel',(.10,.085,.06),r=.5,chips=.62),True)
     # floor clutter along the right lane: feed sacks, bucket, broom, crates, puddle, scattered cakes
-    sk,L,q=base('sack',(.23,.17,.10),.95); P=co(sk,'obj'); wv=noi(sk,P,260,3); L.new(mix(sk,noi(sk,P,5,8),(.12,.085,.05),(.32,.24,.14)),q.inputs['Base Color']); bump(sk,q,[(wv,.6,.003),(noi(sk,P,9,5),.6,.03)]); V,F=ell(40,26); sh=np.sign(V)*np.abs(V)**.62; sh=sh*np.array([.27,.42,.12])*(1+.35*(fbm(V[:,0]*2,V[:,1]*2,V[:,2]*2,4)-.5))[:,None]; Sk=npm('sack',sh,F,sk)
-    for x,y,z,a in((1.50,1.25,.11,.2),(1.55,2.15,.11,-.1),(1.51,1.65,.31,.35),(1.52,6.2,.11,.1),(1.50,7.0,.11,-.2)): cp(Sk,(x,y,z),(0,random.uniform(-.05,.05),a))
+    sk,L,q=base('sack',(.23,.17,.10),.95); P=co(sk,'obj'); wv=noi(sk,P,260,3); L.new(mix(sk,noi(sk,P,5,8),(.12,.085,.05),(.32,.24,.14)),q.inputs['Base Color']); bump(sk,q,[(wv,.6,.003),(noi(sk,P,9,5),.6,.03)]); V=[]; F=[]; u=np.linspace(-1,1,44); X,Y=np.meshgrid(u,u); t=((1-np.abs(X)**2.6)*(1-np.abs(Y)**3.4)).clip(0)**.55
+    for k in(1,-1): i=np.arange(44*44).reshape(44,44)+(0 if k>0 else 44*44); V.append(np.stack([X*(.29-.035*(1-Y**2)*0-.03*np.abs(Y)**2*0+.0)*(1-.10*(1-np.abs(X))*0)*(.90+.10*np.abs(Y)**3),Y*.43*(.92+.08*np.abs(X)**3),k*(.115*t*(1+.55*(fbm(X*2.2,Y*2.2,k*3,3)-.5))+.012*np.abs(fbm(X*9,Y*3.5,k,3)-.5)*(np.abs(Y)>.0)*(.3+np.abs(Y)**2)*(t>.02))],-1).reshape(-1,3)); q=np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4); F.append(q if k>0 else q[:,::-1])
+    Sk=npm('sack',np.concatenate(V),np.concatenate(F),sk)
+    for x,y,z,a in((1.50,1.25,.10,.2),(1.54,1.30,.28,-.12),(1.47,1.22,.455,.4),(1.55,2.15,.10,-.1),(1.52,6.2,.11,.1),(1.50,7.0,.11,-.2)): cp(Sk,(x,y,z),(0,random.uniform(-.05,.05),a))
     cw=wood_('crwood',(.17,.11,.06),'obj',0); c1,c2=crate(cw),crate(cw,cm,full=True,lid=False); [cp(o,l,(0,0,a)) for o,l,a in((c1,(1.32,-.35,0),.2),(c2,(1.30,-.36,.275),.05),(c1,(1.42,4.2,0),-.2),(c1,(1.40,4.18,.275),.1),(c1,(-1.35,5.2,0),.3))]; tpl(Sk,c1,c2)
-    lathe([(.0,.004),(.12,.004),(.15,.27),(.156,.275)],st,(1.18,3.25,0)); wt=mat('puddle',(.012,.012,.012),.03); [npm('puddle',np.stack([x0+rr*np.cos(t),y0+1.7*rr*np.sin(t),0*t+.0022],-1),[tuple(range(60))],wt,None,False) for x0,y0,k in((1.05,.55,1),(.92,2.6,.7),(1.15,5.0,1.2)) for t in[np.arange(60)/60*6.28319] for rr in[k*(.20+.22*fbm(np.cos(t)*1.3+x0*9,np.sin(t)*1.3+y0,0,4))]]
+    lathe([(.0,.004),(.12,.004),(.15,.27),(.156,.275)],st,(1.18,3.25,0)); wt=mat('puddle',(.030,.028,.026),.06); [npm('puddle',np.stack([x0+rr*np.cos(t),y0+1.7*rr*np.sin(t),0*t+.0022],-1),[tuple(range(60))],wt,None,False) for x0,y0,k in((1.05,.55,1),(.92,2.6,.7),(1.15,5.0,1.2)) for t in[np.arange(60)/60*6.28319] for rr in[k*(.20+.22*fbm(np.cos(t)*1.3+x0*9,np.sin(t)*1.3+y0,0,4))]]
     n=16; cakes(np.stack([rng.uniform(.62,1.5,n),rng.uniform(-.8,5,n),np.full(n,CH+.001)],-1),cm,'dropped',44,26,.05)
     # close to the lens: enamel scoop bin edge and hanging gloves rail
     rod((.36,-1.02,.99),(.36,-.80,.99),.010,st)
     for s in(-1,1):
         for i in range(4): hood((s*1.72,2.1+i*4.6,2.75),en,240,(1,.82,.60),.25,2.0,116)
     for i in range(8): y=.85+i*2.6; hood((.0,y,2.35),en,(230 if i else 330),(1,.84,.62),.25,2.4,104)
-    spot((-2.6,20,4.4),(0,3,.9),2600,46,(.55,.70,1),1,.4); spot((2.7,-1.8,3.2),(0,.6,.9),60,50,(.55,.68,1),1,.4); spot((-.9,-1.5,2.0),(.02,-.35,.90),34,34,(1,.90,.74),.9,.05)
+    spot((.4,-1.9,2.3),(1.32,-.35,.45),60,34,(1,.88,.70),.9,.08); spot((-2.6,20,4.4),(0,3,.9),2600,46,(.55,.70,1),1,.4); spot((2.7,-1.8,3.2),(0,.6,.9),60,50,(.55,.68,1),1,.4); spot((-.8,-1.3,2.0),(.05,-.2,.90),70,30,(1,.90,.74),.9,.05)
     box((0,10,2.45),(6.3,27,4.8),volm('air',.022),0); box((0,8.2,1.75),(2.2,11,1.7),volm('steam',.34,(1.5,(1,.7,.55),.50,.72),an=.3),0); S.cycles.volume_bounces=0; world((.010,.014,.022),.5)
 # ================= 2 cake macro =================
-def cake_macro(mark=True,broken=True):
-    """Bench top z=0, marked cake centred at (0,0), 5.4 cm wide. HAND SPACE: x +.03..+.25, y -.05..+.10, z 0..+.15 is clear; a pinch at (+.027,0,.012) meets the rim."""
-    cm=cakem('cakemacro'); sd,L,q=base('linseed',(.10,.038,.012),.28,Coat_Weight=.25); t=N_(sd,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; L.new(mix(sd,t,(.045,.016,.007),(.20,.085,.026)),q.inputs['Base Color'])
+def cake_macro(mark=True,broken=True,crack=False):
+    """Bench top z=0, marked cake centred at (0,0), 5.4 cm wide. HAND SPACE: x +.03..+.25, y -.05..+.10, z 0..+.15 is clear; a pinch at (+.027,0,.012) meets the rim. crack=True: one cake alone, red light in the crack, no stamp."""
+    if crack: mark=broken=False
+    cm=cakem('cakemacro',True); sd,L,q=base('linseed',(.10,.038,.012),.28,Coat_Weight=.25); t=N_(sd,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; L.new(mix(sd,t,(.045,.016,.007),(.20,.085,.026)),q.inputs['Base Color'])
     st=worn_('bench',(.115,.115,.115),(.030,.018,.010),(.085,.036,.014),.33,22,'pos',.9,.0,.63,.35,.35,.0012); box((0,.3,-.01),(1.6,1.4,.02),st,0)
     # scratches
     [rod((x,y,-.00005),(x+dx,y+dy,-.00005),.00022,mat('scr',(.32,.31,.30),.3,1)) for x,y,dx,dy in[(random.uniform(-.2,.2),random.uniform(-.15,.25),random.uniform(-.06,.06),random.uniform(-.05,.05)) for _ in range(46)]]
     def studded(o,n,lo=-9):
         me=o.data; m=len(me.vertices); V=np.empty(m*3,np.float32); me.vertices.foreach_get('co',V); V=V.reshape(-1,3); Nn=np.empty(m*3,np.float32); me.vertices.foreach_get('normal',Nn); Nn=Nn.reshape(-1,3); w=np.hypot(V[:,0],V[:,1])*(V[:,2]>lo)+1e-6; k=rng.choice(m,n,p=w/w.sum()); s=seeds_(V[k]-Nn[k]*.00042,Nn[k]+rng.normal(0,.22,(n,3)),sd); c=crumbs(V[k[::-1]]+Nn[k[::-1]]*.0002,cm,.0003,.0011); s.parent=o; c.parent=o; return o
-    h=studded(hero_cake(cm,1,mark,1500,900,'marked_cake'),210); h.location=(0,0,CH+.0006); h.rotation_euler=(0,0,-.12)
-    for i,(x,y,z,rx,rz) in enumerate(((-.052,.040,CH,0,1),(.012,.064,CH,0,2),(-.022,.112,CH,.02,3),(-.085,.10,CH,0,2.2),(.048,.118,CH,0,.4),(-.050,.052,CH*3.1,.12,.7),(.03,.175,CH,0,0),(-.045,.185,CH,0,0),(-.11,.17,CH,0,0),(.10,.185,CH,0,0))): o=hero_cake(cm,i+2,False,360,200,'cake'); o.location=(x,y,z+.0004); o.rotation_euler=(rx,0,rz); (studded(o,130) if i<6 else None)
+    h=studded(hero_cake(cm,1,mark,1500,900,'marked_cake',crack),150 if crack else 210); h.location=(0,0,CH+.0006); h.rotation_euler=(0,0,-.12)
+    for i,(x,y,z,rx,rz) in enumerate(((-.052,.040,CH,0,1),(.012,.064,CH,0,2),(-.022,.112,CH,.02,3),(-.085,.10,CH,0,2.2),(.048,.118,CH,0,.4),(-.050,.052,CH*3.1,.12,.7),(.03,.175,CH,0,0),(-.045,.185,CH,0,0),(-.11,.17,CH,0,0),(.10,.185,CH,0,0))[:0 if crack else 99]): o=hero_cake(cm,i+2,False,360,200,'cake'); o.location=(x,y,z+.0004); o.rotation_euler=(rx,0,rz); (studded(o,130) if i<6 else None)
     if broken:
         # a snapped half: seeds and crumb inside
         o=hero_cake(cm,14,False,700,420,'half'); me=o.data; m=len(me.vertices); V=np.empty(m*3,np.float32); me.vertices.foreach_get('co',V); V=V.reshape(-1,3); cut=.003+.005*(fbm(V[:,1]*120,V[:,2]*120,0,3)-.5)+.0022*(fbm(V[:,1]*480,V[:,2]*480,0,3,4)-.5); far=V[:,0]>cut; V[far,0]=cut[far]; me.vertices.foreach_set('co',V.ravel()); me.update(); studded(o,170); o.location=(-.066,-.022,CH+.0006); o.rotation_euler=(0,0,-1.1)
     n=2600; a=rng.random(n)*6.283; r=.026+rng.exponential(.028,n); P=np.stack([-.02+r*np.cos(a),-.008+r*np.sin(a),np.full(n,.0005)],-1); crumbs(P,cm,.0003,.0021); k=90; seeds_(np.stack([rng.normal(-.03,.05,k),rng.normal(-.01,.045,k),np.full(k,.0006)],-1),np.tile([0,0,1.],(k,1))+rng.normal(0,.2,(k,3)),sd,.0022)
+    if crack: [box((0,y,.004),(.50,.004,.012),st,.0015) for y in(-.115,.16)]; [box((x,.02,.004),(.004,.28,.012),st,.0015) for x in(-.21,.21)]
     pp=worn_('kraft',(.26,.18,.10),(.10,.06,.03),(.12,.08,.045),.85,14,edge=0,chips=.7,b=.6,bd=.0012); o=grid(-.32,-.06,-.02,.40,90,110,lambda x,y:.0008+.010*fbm(x*14,y*14,0,3)*smooth(-.06,-.20,x),pp,'paper'); o.location.z=.0002
     world((.012,.016,.024),.25); spot((-.40,.10,.40),(0,.01,.0),19,46,(1,.88,.70),.7,.03); spot((.42,.40,.16),(0,.02,.01),6,40,(.55,.70,1),.9,.03); spot((.10,-.55,.55),(0,0,0),2.2,40,(.75,.83,1),1,.12)
 # ================= 3 + 6 island =================
@@ -295,23 +308,23 @@ def isle_h(x,y):
 def island(sheep_=True,old=False,cam=(0,-4,2.9),far=False):
     """Low heath island 21 x 38 m in grey sea; camera side is the south end. Ground height = isle_h(x,y).
     STAND: open turf x -1..+2.5, y 1.5..4 (in front of the sheep), men can also stand on the ridge x 0, y 14..18 as silhouettes. SHEEP list = tethered ewes. old=True: decades later, no sheep. sheep_='gone': only the stakes, slack ropes and empty collars."""
-    hor=(.20,.225,.25) if not old else (.225,.23,.225); H=210 if not old else 130
+    hor=(.20,.225,.25) if not old else (.225,.23,.225); H=(900 if far else 210) if not old else 130
     sky(hor,(.055,.066,.085),(.35,1,.16),(1.0,.80,.58) if not old else (.8,.78,.7),.55 if not old else .25,14,1.5,.85,1.7)
-    hz=lambda M,d=H:haze(M,hor,d); g0=(.075,.085,.032) if not old else (.13,.105,.050); g1=(.22,.165,.070) if not old else (.33,.24,.12)
+    hz=lambda M,d=H:haze(M,hor,d); g0=(.075,.085,.032) if not old else (.13,.105,.050); g1=(.165,.135,.066) if not old else (.33,.24,.12)
     so=hz(soil('turf',(.040,.036,.018),(.075,.060,.030),1.6)); P=co(so); q=so.node_tree.nodes['Principled BSDF']; z=N_(so,'ShaderNodeSeparateXYZ'); so.node_tree.links.new(P,z.inputs[0]); c0=q.inputs['Base Color'].links[0].from_socket; so.node_tree.links.new(mix(so,thr(so,z.outputs[2],.25,.62,0,1),c0,(.030,.028,.026)),q.inputs['Base Color'])
-    grid(-14,16,-12,30,420,560,isle_h,so,'island'); sea(0,-60 if not far else -240,hor,60,(9,11 if not far else 14),.42 if not far else .55,520 if not old else 300); foam(isle_h,-14,16,-8,30,hor)
-    gm=hz(grassm('grassm',g0,g1,(.40,.31,.17))); None if far else lawn(330000,cam,34,.62,isle_h,lambda x,y:isle_h(x,y)>.42+.25*fbm(x*2,y*2),.115 if not old else .24,.0036,gm,rmin=.9,clump=1.05,lean=.5,wind=.38)
-    rk=hz(worn_('rockm',(.085,.082,.078),(.020,.019,.016),(.17,.165,.13),.8,2.6,edge=0,chips=.62,b=.8,bd=.02)); k=0
+    grid(-14,16,-18,32,420,620,isle_h,so,'island'); sea(0,-60 if not far else -240,hor,60,(9,11 if not far else 14),.42 if not far else .55,(1500 if far else 520) if not old else 300); foam(isle_h,-14,16,-18,30,hor)
+    gm=hz(grassm('grassm',g0,g1,(.31,.26,.16))); None if far else lawn(330000,cam,34,.62,isle_h,lambda x,y:isle_h(x,y)>.42+.25*fbm(x*2,y*2),.115 if not old else .24,.0036,gm,rmin=.9,clump=1.05,lean=.5,wind=.38)
+    rk=hz(worn_('rockm',(.060,.058,.055),(.020,.019,.016),(.17,.165,.13),.8,2.6,edge=0,chips=.62,b=.8,bd=.02)); k=0
     for i in range(420):
         x,y=random.uniform(-11,13),random.uniform(-4,28); h=float(isle_h(x,y))
-        if -.35<h<.50 or random.random()<.045 and h>0: s=random.uniform(.10,.48)*(1.2 if h<.4 else .7); rock((x,y,h-.05*s),(s,s*random.uniform(.6,1),s*random.uniform(.4,.7)),rk,i,30); k+=1
-    for i,(x,y,k) in enumerate(((.95,-1.9,.30),(1.45,-1.2,.20),(-.35,-2.0,.13),(.42,-.6,.16),(1.7,1.2,.36),(-1.7,2.4,.28))): rock((x,y,float(isle_h(x,y))+k*.10),(k,k*.8,k*.52),rk,70+i,54)
+        if -.35<h<.50 or random.random()<.045 and h>0 and not(abs(x)<4.8 and 1<y<17.5): s=random.uniform(.10,.48)*(1.2 if h<.4 else .7); rock((x,y,h-.05*s),(s,s*random.uniform(.6,1),s*random.uniform(.4,.7)),rk,i,30); k+=1
+    for i,(x,y,k) in enumerate(((.95,-1.9,.30),(1.45,-1.2,.20),(.42,-.6,.16),(1.7,1.2,.36),(-1.7,2.4,.28))): rock((x,y,float(isle_h(x,y))-k*.02),(k,k*.8,k*.52),rk,70+i,54)
     # far mainland hills across the sound
     ml=haze(soil('hills',(.030,.034,.030),(.055,.052,.042),.02),hor,760,.90); grid(-420,420,330,760,300,120,lambda x,y:-3+92*smooth(330,560,y)*fbm(x*.006+2.2,y*.006,0,7)**1.35*(1+.5*np.sin(x*.012+.7))-26*np.abs(fbm(x*.017,y*.017,0,6,5)-.5),ml,'hills')
     rp=wood_('ropem',(.24,.18,.10),'pos',0,3); sw=wood_('stake',(.15,.11,.07),'pos',2); out=[]
     if sheep_:
         MT=sheepm(); [haze(m,hor,H) for m in MT]; A=[sheep(MT,0.,0),sheep(MT,1.,1),sheep(MT,.35,2)]; bk=worn_('collar',(.05,.03,.02),r=.6,edge=0)
-        for i,(x,y,a,k) in enumerate(((-.55,4.6,-.75,0),(1.35,6.4,.9,1),(-1.9,7.8,.4,1),(.45,9.2,-1.2,2),(2.7,10.2,-.4,0),(-1.0,12.0,1.3,1),(1.6,13.4,.5,0),(3.6,14.6,-1.0,1),(-.1,16.0,-.2,2))):
+        for i,(x,y,a,k) in enumerate(((.10,4.7,-.75,0),(1.35,6.4,.9,1),(-1.9,7.8,.4,1),(.45,9.2,-1.2,2),(2.7,10.2,-.4,0),(-1.0,12.0,1.3,1),(1.6,13.4,.5,0),(3.6,14.6,-1.0,1),(-.1,16.0,-.2,2))):
             h=float(isle_h(x,y))
             if sheep_=='gone':
                 sx,sy=x+(1.05 if i%2 else -1.0),y+.25; g=float(isle_h(sx,sy)); rod((sx,sy,g-.15),(sx+.02,sy,g+.42),.022,sw,.026); bpy.ops.mesh.primitive_torus_add(major_radius=.094,minor_radius=.011,location=(x,y,h+.035),rotation=(.12,.10,a)); fin(bpy.context.object,bk,True); bpy.ops.mesh.primitive_torus_add(major_radius=.030,minor_radius=.008,location=(sx+.015,sy,g+.33)); fin(bpy.context.object,rp,True); rope([(sx+.02,sy,g+.33),(sx*.8+x*.2,sy-.05,g+.10)]+[(sx+(x-sx)*t+.10*math.sin(t*8),sy+(y-sy)*t+.08*math.cos(t*7),float(isle_h(sx+(x-sx)*t,sy))+.045) for t in(.35,.5,.65,.8,.92)]+[(x+(.094 if sx>x else -.094),y,h+.04)],rp); continue
@@ -319,7 +332,7 @@ def island(sheep_=True,old=False,cam=(0,-4,2.9),far=False):
             sx,sy=x+(1.05 if i%2 else -1.0),y+.25; g=float(isle_h(sx,sy)); rod((sx,sy,g-.15),(sx+.02,sy,g+.42),.022,sw,.026); bpy.ops.mesh.primitive_torus_add(major_radius=.030,minor_radius=.008,location=(sx+.015,sy,g+.33)); fin(bpy.context.object,rp,True); tether(c+R@Vector((.05 if i%2 else -.05,-.02,-.09)),(sx,sy,g+.33),isle_h,rp)
         tpl(*A)
         warning((-.52,-.62,float(isle_h(-.52,-.62))),.30,False,tilt=-.035,post=1.75)
-        sun((-1,-.38,.46),6.5,(1,.86,.70),3)
+        sun((-1,-.38,.46),5.2,(1,.90,.78),3)
     else:
         sun((-1,-.45,.7),4.2,(.90,.93,1),14)
     S.view_settings.exposure=.15; return out
@@ -340,7 +353,8 @@ def island_old():
     warning((-.50,-1.10,f(-.50,-1.10)-.05),.26,True,tilt=.085,post=1.72)
 # ================= 4 aircraft =================
 def country(z0,size=2600):
-    "patchwork farmland seen from the air; origin under the hatch"
+    "patchwork farmland seen from the air; origin under the hatch; built full size, then halved about the origin"
+    old=set(bpy.data.objects)
     r=random.Random(11); Rs=[]
     def cut(x0,y0,x1,y1,k):
         w,h=x1-x0,y1-y0
@@ -349,7 +363,7 @@ def country(z0,size=2600):
         if w>h*r.uniform(.8,1.25): cut(x0,y0,x0+w*t,y1,k-1); cut(x0+w*t,y0,x1,y1,k-1)
         else: cut(x0,y0,x1,y0+h*t,k-1); cut(x0,y0+h*t,x1,y1,k-1)
     cut(-size*.45,-size*.15,size*.55,size*.85,12); wx=lambda x,y:x*.94-y*.34+46*np.sin(y*.006+1)+28*np.sin(x*.011); wy=lambda x,y:y*.94+x*.34+46*np.sin(x*.007)+22*np.sin(y*.013+2)
-    hz=lambda M:haze(M,(.030,.042,.062),3800,.9); M,L,b=base('fields',(.1,.1,.08),.95); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; P=co(M); c=mix(M,t,(.045,.075,.040),(.30,.29,.17)); c=mix(M,thr(M,noi(M,P,.02,8,.7),.35,.7,.5),c,(.06,.065,.045)); q=N_(M,'ShaderNodeTexWave',Scale=.11,Distortion=1.5); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,.36); L.new(P,mp.inputs[0]); L.new(mp.outputs[0],q.inputs['Vector']); c=mix(M,thr(M,q.outputs['Fac'],.2,.8,.38),c,(.05,.055,.035)); L.new(c,b.inputs['Base Color']); hz(M)
+    hz=lambda M:haze(M,(.030,.042,.062),1900,.9); M,L,b=base('fields',(.1,.1,.08),.95); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; P=co(M,'obj'); c=mix(M,t,(.045,.075,.040),(.30,.29,.17)); c=mix(M,thr(M,noi(M,P,.02,8,.7),.35,.7,.5),c,(.06,.065,.045)); q=N_(M,'ShaderNodeTexWave',Scale=.11,Distortion=1.5); mp=N_(M,'ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,.36); L.new(P,mp.inputs[0]); L.new(mp.outputs[0],q.inputs['Vector']); c=mix(M,thr(M,q.outputs['Fac'],.2,.8,.38),c,(.05,.055,.035)); L.new(c,b.inputs['Base Color']); hz(M)
     V=[];F=[];T=[]; g=np.linspace(0,1,7)
     for x0,y0,x1,y1 in Rs:
         X,Y=np.meshgrid(x0+(x1-x0)*g,y0+(y1-y0)*g); k=len(V)*49; i=np.arange(49).reshape(7,7)+k; V.append(np.stack([wx(X,Y),wy(X,Y),0*X+z0],-1).reshape(-1,3)); F.append(np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4)); T.append(np.full(49,r.random()**1.3))
@@ -362,9 +376,11 @@ def country(z0,size=2600):
                 if r.random()<(.94 if full>.2 else .35): u=(i+r.random())/n; H.append((ax+(bx-ax)*u+r.gauss(0,1),ay+(by-ay)*u+r.gauss(0,1),r.choice((2.6,3,3.2,3.4,6.5)) if r.random()<.5 else 3))
     for _ in range(9):
         cx,cy=r.uniform(-500,700),r.uniform(100,1800); H+=[(cx+r.gauss(0,50),cy+r.gauss(0,32),r.uniform(5,8)) for _ in range(330)]
-    H=np.array(H); V,F=ell(7,5); V=V*(1+.5*(rng.random(len(V))-.5))[:,None]; tm=hz(soil('trees',(.016,.026,.016),(.030,.040,.022),.4)); n=len(H); many('trees',V,F,np.stack([wx(H[:,0],H[:,1]),wy(H[:,0],H[:,1]),z0+H[:,2]*.55],-1),rotz(rng.random(n)*6.28),H[:,2:3]*np.array([1,1,.95])*rng.uniform(.8,1.2,(n,3)),tm)
+    H=np.array(H); V,F=ell(7,5); V=V*(1+.5*(rng.random(len(V))-.5))[:,None]; tm=hz(soil('trees',(.016,.026,.016),(.030,.040,.022),.4,'obj')); n=len(H); many('trees',V,F,np.stack([wx(H[:,0],H[:,1]),wy(H[:,0],H[:,1]),z0+H[:,2]*.55],-1),rotz(rng.random(n)*6.28),H[:,2:3]*np.array([1,1,.95])*rng.uniform(.8,1.2,(n,3)),tm)
     w=base('river',(.02,.03,.04),.12)[0]; hz(w); Y=np.linspace(-300,2200,160); X=-40+.10*Y+95*np.sin(Y*.0052+1.2)+30*np.sin(Y*.017); V=np.concatenate([np.stack([X-13,Y,0*Y+z0+1.2],-1),np.stack([X+13+5*np.sin(Y*.03),Y,0*Y+z0+1.2],-1)]); i=np.arange(159); npm('river',V,np.stack([i,i+160,i+161,i+1],-1),w); rd=hz(mat('road',(.36,.34,.29),.9)); X=150-.55*Y+60*np.sin(Y*.004); V=np.concatenate([np.stack([X-3.5,Y,0*Y+z0+.8],-1),np.stack([X+3.5,Y,0*Y+z0+.8],-1)]); npm('road',V,np.stack([i,i+160,i+161,i+1],-1),rd)
     hm=hz(mat('roofs',(.11,.075,.06),.9)); V=np.array([(-.5,-.5,0),(.5,-.5,0),(.5,.5,0),(-.5,.5,0),(-.5,-.5,.5),(.5,-.5,.5),(.5,.5,.5),(-.5,.5,.5),(-.5,0,1),(.5,0,1)]); F=np.array([(0,1,5,4),(2,3,7,6),(4,5,9,8),(6,7,8,9),(1,2,6,5),(3,0,4,7)]); n=60; x=np.concatenate([rng.normal(95,32,n//2),rng.uniform(-400,600,n//2)]); y=np.concatenate([rng.normal(330,45,n//2),rng.uniform(0,1300,n//2)]); many('farms',V,F,np.stack([x,y,0*x+z0],-1),rotz(rng.normal(.35,.3,n)),np.stack([rng.uniform(10,20,n),rng.uniform(7,11,n),rng.uniform(7,10,n)],-1),hm,None,False)
+    for o in bpy.data.objects:
+        if o not in old: o.scale=(.5,)*3
 def aircraft(falling=True):
     """Bomber fuselage along +y, floor z 0, radius 1.2 (centre z .92). Open floor hatch x -.40..+.40, y .95..2.35. Chute enters it from the right.
     STAND: crewman at x=-.72, y=1.5 facing +x (floor 0.40 m wide there, head room 1.95), or kneeling behind the hatch at (0,2.85); second man at (.55,.35)."""
@@ -376,7 +392,7 @@ def aircraft(falling=True):
         a=np.linspace(-2.2,2.2,64); V,F=ell(8,4); many('rivet',V,F,np.stack([(R-.036)*np.sin(a),0*a+y-.021,C[1]+(R-.036)*np.cos(a)],-1),rotz(0*a),np.tile([.006,.003,.006],(64,1)),al)
     for t in np.linspace(-2.1,2.1,17): box((.0+(R-.012)*math.sin(t),3.3,C[1]+(R-.012)*math.cos(t)),(.022,11.4,.022),gr,0,(0,t,0))
     # floor with the hole
-    x0,x1,y0,y1=-.40,.40,.95,2.35; fl=worn_('flooral',(.13,.13,.125),(.03,.024,.016),(.27,.265,.25),.40,6,met=.7,edge=.004,chips=.60,streak=0)
+    x0,x1,y0,y1=-.40,.40,.95,2.35; fl=worn_('flooral',(.105,.105,.10),(.03,.024,.016),(.21,.205,.19),.62,6,met=.25,edge=.004,chips=.60,streak=0)
     for l,s in(((0,(-2.4+y0)/2,-.012),(2.0,y0+2.4,.024)),((0,(y1+9)/2,-.012),(2.0,9-y1,.024)),(((-1.+x0)/2,(y0+y1)/2,-.012),(1.+x0,y1-y0,.024)),(((1.+x1)/2,(y0+y1)/2,-.012),(1.-x1,y1-y0,.024))): box(l,s,fl,.002)
     for l,s in(((x0,(y0+y1)/2,-.17),(.02,y1-y0,.36)),((x1,(y0+y1)/2,-.17),(.02,y1-y0,.36)),((0,y0,-.17),(x1-x0,.02,.36)),((0,y1,-.17),(x1-x0,.02,.36))): box(l,s,gr,.003)
     for l,s in(((x0-.02,(y0+y1)/2,.012),(.045,y1-y0+.08,.022)),((x1+.02,(y0+y1)/2,.012),(.045,y1-y0+.08,.022)),((0,y0-.02,.012),(x1-x0,.045,.022)),((0,y1+.02,.012),(x1-x0,.045,.022))): box(l,s,al,.005)
@@ -403,8 +419,8 @@ def aircraft(falling=True):
     # night country far below: real fields, hedges, trees and a river, moonlit
     country(-1050,5600); tpl(*A,O)
     npm('bulkhead',[(R*math.sin(t),4.6,C[1]+R*math.cos(t)) for t in np.linspace(0,6.2832,48,False)],[tuple(range(48))],gr,None,False); box((-.02,4.56,.82),(.66,.05,1.42),gr,.03); [box((x,4.55,.92),(.05,.07,1.9),gr,.004) for x in(-.62,.62)]; rod((.22,4.5,.80),(.22,4.44,.80),.018,al); rod((.22,4.45,.80),(.10,4.45,.80),.012,al)
-    sun((-.5,.7,.42),5.5,(.60,.74,1),.6); spot((-.36,1.0,-.30),(.1,1.9,-3),60,95,(.75,.85,1),.9,.05); spot((-.2,-1.9,1.75),(.1,1.6,.3),42,75,(1,.86,.68),1,.2); world((.010,.015,.026),1.); lm=worn_('lampm',(.05,.05,.05),r=.4)
-    lathe([(.02,.05),(.05,.03),(.075,-.02)],lm,(.10,1.15,1.93)); ball((.10,1.15,1.915),.026,mat('bul',(1,.80,.55),.3,e=20)); spot((.10,1.15,1.88),(.18,1.70,0),230,120,(1,.80,.56),.8,.03); spot((-.80,3.9,1.5),(.1,1.9,.2),34,90,(.50,.66,1),1,.15); box((0,3.3,.92),(2.2,11.2,2.1),volm('cabin',.035),0); S.cycles.volume_bounces=0
+    sun((-.5,.7,.42),5.5,(.60,.74,1),.6); spot((-.36,1.0,-.30),(.1,1.9,-3),60,95,(.75,.85,1),.9,.05); spot((-.2,-1.9,1.75),(.1,1.6,.3),60,75,(1,.86,.68),1,.2); world((.010,.015,.026),1.); lm=worn_('lampm',(.05,.05,.05),r=.4)
+    lathe([(.02,.05),(.05,.03),(.075,-.02)],lm,(.10,1.15,1.93)); ball((.10,1.15,1.915),.026,mat('bul',(1,.80,.55),.3,e=20)); spot((.10,1.15,1.88),(.18,1.70,0),200,120,(1,.80,.56),.8,.03); point((-.78,4.1,1.35),3.5,(.50,.66,1),.12); box((0,3.3,.92),(2.2,11.2,2.1),volm('cabin',.035),0); S.cycles.volume_bounces=0
 # ================= 5 pasture =================
 def past_h(x,y): return .26*(fbm(np.asarray(x)*.22,np.asarray(y)*.22,0,3,4)-.5)+.05*(fbm(np.asarray(x)*1.9,np.asarray(y)*1.9,0,3,7)-.5)+.004*np.maximum(0,np.asarray(y,float)-6)**1.25
 def pasture(low=True,cam=None):
@@ -416,7 +432,7 @@ def pasture(low=True,cam=None):
     A=np.array(P); near=lambda x,y,r:np.min(np.hypot(np.asarray(x)[...,None]-A[:14,0],(np.asarray(y)[...,None]-A[:14,1])*(.75)),-1)>r
     if low: lawn(150000,cam,26,.55,past_h,lambda x,y:near(x,y,.031)&((y>.05)|(np.abs(x-.02)>.052+.06*rng.random(x.shape))),.085,.0030,gm,rmin=.10,clump=1.2,lean=.5)
     else: lawn(300000,cam,30,.55,past_h,lambda x,y:near(x,y,.034),.10,.0036,gm,rmin=.8,clump=1.1,lean=.5)
-    cm=cakem('cakewet'); h=hero_cake(cm,1,True,900,520,'marked_cake'); h.location=(.02,.0,float(past_h(.02,0))+.0125); h.rotation_euler=(.36,.07,.10); Q=np.array([(x,y,float(past_h(x,y))+.013+.006*random.random()) for x,y in P[1:]]); cakes(Q[:13],cm,'cakes',180,100,.16); cakes(Q[13:],cm,'cakes_far',40,24,.16)
+    cm=cakem('cakewet'); h=hero_cake(cm,1,True,900,520,'marked_cake'); h.location=(.02,.0,float(past_h(.02,0))+.0120); h.rotation_euler=(.36,.07,.10); Q=np.array([(x,y,float(past_h(x,y))+.013+.006*random.random()) for x,y in P[1:]]); cakes(Q[:13],cm,'cakes',180,100,.16); cakes(Q[13:],cm,'cakes_far',40,24,.16)
     n=260; k=rng.integers(0,8,n); X=A[k]+rng.normal(0,.035,(n,2)); crumbs(np.stack([X[:,0],X[:,1],past_h(X[:,0],X[:,1])+.004],-1),cm,.0008,.003)
     if low:
         dw=bpy.data.materials.new('dew'); dw.use_nodes=True; b=dw.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.02; b.inputs['Transmission Weight'].default_value=1; b.inputs['IOR'].default_value=1.33; V,F=ell(12,8); n=520; x,y=rng.uniform(-.25,.25,n),rng.uniform(-.25,.9,n); many('dew',V,F,np.stack([x,y,past_h(x,y)+rng.uniform(.015,.075,n)],-1),rotz(0*x),rng.uniform(.0006,.0018,n),dw)
@@ -446,8 +462,8 @@ def pasture(low=True,cam=None):
     else: spot((-3.4,-1.2,2.7),(.1,.7,0),800,44,(1,.88,.70),.9,.10)
 # ================= 7 furnace =================
 def furnace():
-    """Brick furnace face at y 1.6, arched mouth 1.0 wide x 1.05 high, sill z .55. STAND: stoker at (-.95,.25) or (.80,.10) facing the fire; floor clear x -1.5..1.5, y -.8..+.9 except the barrow at (.55,-.35)."""
-    br=brickm('fbrick',(.105,.042,.026),(.21,.090,.052),.62); mo=soil('mortar',(.060,.054,.047),(.03,.026,.022),8); ir=worn_('castiron',(.030,.030,.031),(.03,.015,.008),(.11,.045,.018),.52,8,met=.5,edge=.006,chips=.60); hw,sz,sp=.50,.55,1.10
+    """Brick furnace face at y 1.6, arched mouth 1.0 wide x 1.05 high, sill z .55. STAND: stoker at (-.95,.25) or (1.0,.35) facing the fire, for a wide lens; (-.60,.55) for the main view; floor clear x -1.5..1.5, y -.8..+.9 except the barrow at (.55,-.35)."""
+    br=brickm('fbrick',(.085,.034,.022),(.27,.115,.066),.62,(0,1.6,2.15,.75,1.15)); mo=soil('mortar',(.060,.054,.047),(.03,.026,.022),8); ir=worn_('castiron',(.030,.030,.031),(.03,.015,.008),(.11,.045,.018),.52,8,met=.5,edge=.006,chips=.60); hw,sz,sp=.50,.55,1.10
     ins=lambda x,z,g=0:abs(x)<hw+g and z>sz-g and (z<sp or math.hypot(x,z-sp)<hw+g); Y0=1.6; bricks('front',-3.2,3.2,0,4.4,Y0,br,lambda x,z:ins(x,z,.165) and not(z<sz-.02) or (z>sp and math.hypot(x,z-sp)<hw+.235))
     # mortar plate with the mouth cut out
     a=np.linspace(0,np.pi,40); inn=[(hw+.02,sz)]+[((hw+.02)*math.cos(t),sp+(hw+.02)*math.sin(t)) for t in a]+[(-hw-.02,sz)]; bm=bmesh.new(); iv=[bm.verts.new((x,Y0+.012,z)) for x,z in inn]; ov=[bm.verts.new((x*9,Y0+.012,(z-sz)*9 if z>sz else -.2)) for x,z in inn]; [bm.faces.new((iv[i],iv[i+1],ov[i+1],ov[i])) for i in range(len(iv)-1)]; bm.faces.new((iv[0],ov[0],ov[-1],iv[-1])); M_(bm,mo,'mortar',0,False)
@@ -460,11 +476,11 @@ def furnace():
     a_=[(s*(hw+.03)*1.06,Y0-.052,z) for s in(-1,1) for z in(.65,.85,1.05)]+[((hw*1.06)*math.cos(t),Y0-.052,sp+(hw*1.06)*math.sin(t)) for t in np.linspace(.15,3.0,9)]; [ball(q,.013,ir,(1,.55,1)) for q in a_]
     # chamber
     ch=brickm('chamber',(.10,.05,.03),(.20,.10,.06),.7); [box(l,s,ch,0) for l,s in(((0,Y0+1.75,1.1),(1.5,.1,1.6)),((-.72,Y0+.95,1.1),(.1,1.6,1.6)),((.72,Y0+.95,1.1),(.1,1.6,1.6)),((0,Y0+.95,1.85),(1.5,1.6,.1)),((0,Y0+.95,sz-.05),(1.5,1.7,.1)))]
-    hp=lambda x,y:sz+.02+.42*np.exp(-(np.asarray(x)/.40)**2-((np.asarray(y)-(Y0+.75))/.48)**2); em=cakem('burning',ember=1.1); cakes(heap(0,Y0+.70,.56,.62,sz-.01,.44),em,'burning',44,26,.42); ball((0,Y0+.72,sz-.03),1,em,(.42,.46,.40))
+    hp=lambda x,y:sz+.02+.42*np.exp(-(np.asarray(x)/.40)**2-((np.asarray(y)-(Y0+.75))/.48)**2); em=cakem('burning',ember=.55); cakes(heap(0,Y0+.70,.56,.62,sz-.01,.44),em,'burning',44,26,.42); ball((0,Y0+.72,sz-.03),1,em,(.42,.46,.40))
     cm=cakem(); cakes(np.array([(x+random.gauss(0,.008),Y0-.09+random.uniform(-.045,.045),sz+CH+.001) for x in(-.40,-.31,-.17,-.10,.06,.13,.22,.36,.43)]),cm,'sill',60,36,.08)
     # flames: glowing gas, thin at the edges
-    M=bpy.data.materials.new('fire'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); L=q.links; o=q.nodes.new('ShaderNodeOutputMaterial'); e=q.nodes.new('ShaderNodeEmission'); P=co(M); f=noi(M,P,3.4,5,.62,(1.5,1.5,.62),1.6); z=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,z.inputs[0]); g=N_(M,'ShaderNodeMapRange'); L.new(z.outputs[2],g.inputs[0]); [setattr(g.inputs[i],'default_value',v) for i,v in((1,sz+.15),(2,1.75),(3,.12),(4,-.16))]; s=N_(M,'ShaderNodeMath',operation='ADD'); L.new(f,s.inputs[0]); L.new(g.outputs[0],s.inputs[1]); k=N_(M,'ShaderNodeValToRGB'); r=k.color_ramp; r.elements[0].position=.50; r.elements[0].color=(0,0,0,1); r.elements[1].position=.74; r.elements[1].color=(1,.46,.07,1); x=r.elements.new(.60); x.color=(1,.105,.004,1); L.new(s.outputs[0],k.inputs[0]); L.new(k.outputs[0],e.inputs[0]); L.new(thr(M,s.outputs[0],.50,.72,1),(m:=N_(M,'ShaderNodeMath',operation='MULTIPLY')).inputs[0]); m.inputs[1].default_value=3.2; L.new(m.outputs[0],e.inputs[1]); L.new(e.outputs[0],o.inputs['Volume']); box((0,Y0+.80,1.18),(1.30,1.45,1.22),M,0)
-    point((0,Y0+.55,1.25),15,(1,.42,.10),.22); point((0,Y0+.10,1.0),26,(1,.42,.11),.20)
+    M=bpy.data.materials.new('fire'); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); L=q.links; o=q.nodes.new('ShaderNodeOutputMaterial'); e=q.nodes.new('ShaderNodeEmission'); P=co(M); f=noi(M,P,3.4,5,.62,(1.5,1.5,.62),1.6); z=N_(M,'ShaderNodeSeparateXYZ'); L.new(P,z.inputs[0]); g=N_(M,'ShaderNodeMapRange'); L.new(z.outputs[2],g.inputs[0]); [setattr(g.inputs[i],'default_value',v) for i,v in((1,sz+.15),(2,1.75),(3,.12),(4,-.16))]; s=N_(M,'ShaderNodeMath',operation='ADD'); L.new(f,s.inputs[0]); L.new(g.outputs[0],s.inputs[1]); k=N_(M,'ShaderNodeValToRGB'); r=k.color_ramp; r.elements[0].position=.50; r.elements[0].color=(0,0,0,1); r.elements[1].position=.74; r.elements[1].color=(1,.46,.07,1); x=r.elements.new(.60); x.color=(1,.105,.004,1); L.new(s.outputs[0],k.inputs[0]); L.new(k.outputs[0],e.inputs[0]); L.new(thr(M,s.outputs[0],.50,.72,1),(m:=N_(M,'ShaderNodeMath',operation='MULTIPLY')).inputs[0]); m.inputs[1].default_value=2.3; L.new(m.outputs[0],e.inputs[1]); L.new(e.outputs[0],o.inputs['Volume']); box((0,Y0+.80,1.18),(1.30,1.45,1.22),M,0)
+    point((0,Y0+.55,1.25),7,(1,.42,.10),.22); point((0,Y0+.10,1.0),26,(1,.42,.11),.20)
     # room
     fl=worn_('ffloor',(.060,.054,.049),(.02,.016,.013),(.020,.017,.015),.36,1.5,edge=0,chips=.60,streak=0,b=.4,bd=.006); box((0,-1,-.05),(7,7,.1),fl,0); box((-3.2,-1,2.2),(.1,7,4.4),br,0); box((3.2,-1,2.2),(.1,7,4.4),br,0)
     rod((-1.55,Y0-.20,0),(-1.55,Y0-.20,4.4),.09,ir); [rod((-1.55,Y0-.20,z),(-1.55,Y0-.20,z+.05),.13,ir) for z in(.6,2.1,3.6)]; bpy.ops.mesh.primitive_cylinder_add(radius=.11,depth=.05,location=(1.15,Y0-.03,1.75),rotation=(1.5708,0,0)); fin(bpy.context.object,ir); bpy.ops.mesh.primitive_cylinder_add(radius=.092,depth=.054,location=(1.15,Y0-.032,1.75),rotation=(1.5708,0,0)); fin(bpy.context.object,mat('dial',(.42,.39,.32),.5)); box((1.17,Y0-.062,1.775),(.006,.002,.10),black,0,(0,.7,0)); [box((0,Y0-.012,z),(6.4,.03,.10),ir,.004) for z in(2.35,3.3)]
@@ -477,23 +493,24 @@ def furnace():
     n=70; V,F=ell(6,4); many('sparks',V,F,np.stack([rng.normal(0,.35,n),Y0-rng.random(n)*1.3,.8+rng.random(n)*1.9],-1),rotr(n),np.stack([rng.uniform(.0007,.0014,n)]*2+[rng.uniform(.002,.007,n)],-1),mat('spark',(1,.22,.03),.5,e=30))
 # ================= cameras: name -> (set, camera args for shoot) =================
 VIEWS={
- 'bakery':(bakery,((.20,-1.02,1.36),(-.02,2.2,.72),27,.78,5.6)),
+ 'bakery':(bakery,((.19,-.84,1.25),(-.02,2.1,.60),27,.72,6.5)),
  'bakery_wide':(bakery,((1.62,-1.75,1.62),(.20,5,.98),25,3.4,5.6)),
  'cake':(cake_macro,((.030,-.175,.135),(.0,.012,.006),60,.215,9)),
+ 'cake_crack':(lambda:cake_macro(crack=True),((.02,-.20,.125),(.0,.006,.002),52,.232,8)),
  'cake_low':(cake_macro,((.055,-.165,.052),(-.008,.02,.012),62,.175,8)),
  'island':(island,((0,-4.,None),(.15,8,1.55),32,6.5,5.6)),
- 'island_sheep':(island,((-1.75,2.55,None),(-.78,4.9,1.95),38,2.0,5.6)),
- 'island_gone':(lambda:island('gone'),((-.2,2.2,None),(.1,6.2,1.25),32,2.8,5.6)),
- 'island_far':(lambda:island(True,far=True),((4,-120,62),(1.2,8,0),42,None,8)),
+ 'island_sheep':(island,((-1.10,2.65,None),(-.13,5.0,1.93),38,2.0,5.6)),
+ 'island_gone':(lambda:island('gone'),((-.1,2.0,None),(.35,8,1.30),30,2.8,5.6)),
+ 'island_far':(lambda:island(True,far=True),((6,-62,34),(1.2,10,1.5),44,None,8)),
  'aircraft':(aircraft,((-.30,-.62,1.74),(.08,1.95,-.10),25,2.3,5.6)),
  'aircraft_hatch':(aircraft,((-.30,.62,1.35),(.10,1.75,-.45),28,1.4,4)),
- 'pasture':(pasture,((.0,-.40,.135),(.0,1.0,.115),30,.42,5.6)),
+ 'pasture':(pasture,((.0,-.40,.135),(.0,1.0,.030),30,.42,5.6)),
  'pasture_wide':(lambda:pasture(False),((.0,-3.6,1.45),(-.1,9,1.05),32,4,4)),
  'island_old':(island_old,((0,-4.,None),(.35,8,1.6),32,3.0,5.6)),
  'furnace':(furnace,((-.10,-2.35,1.36),(.03,1.6,1.02),30,2.6,4)),
  'furnace_mouth':(furnace,((-.35,-.05,1.12),(.05,1.9,.92),30,1.7,4)),
 }
-STANDS={'bakery':[(1.0,3.0,0,1),(-1.0,4.6,0,1)],'bakery_wide':[(.98,3.0,0,1),(1.30,6.5,0,1),(-1.0,4.6,0,1)],'island':[(.75,2.6,None,1),(0,15,None,1)],'island_old':[(.45,1.4,None,1)],'aircraft':[(-.70,1.5,0,1),(0,2.80,0,.62)],'furnace':[(-.95,.25,0,1),(1.0,.35,0,1)],'pasture_wide':[(1.1,3.4,None,1)]}
+STANDS={'bakery':[(1.0,3.0,0,1),(-1.0,4.6,0,1)],'bakery_wide':[(.98,3.0,0,1),(1.30,6.5,0,1),(-1.0,4.6,0,1)],'island':[(.75,2.6,None,1),(0,15,None,1)],'island_old':[(.45,1.4,None,1)],'aircraft':[(-.70,1.5,0,1),(0,2.80,0,.62)],'furnace':[(-.60,.55,0,1)],'pasture_wide':[(1.1,3.4,None,1)]}
 def standin(x,y,z,k):
     "grey 1.75 m dummy, only for checking size and space (scene name + _man)"
     g=mat('dummy',(.3,.3,.32),.8); z=float(isle_h(x,y) if os.environ['SC'].startswith('isl') else past_h(x,y)) if z is None else z; [ball((x+a,y,z+h*k),1,g,(rx,ry,rz*k)) for a,h,rx,ry,rz in((0,1.62,.085,.10,.125),(0,1.20,.21,.13,.33),(0,.88,.17,.13,.16),(-.09,.45,.08,.09,.46),(.09,.45,.08,.09,.46),(-.25,1.08,.05,.06,.34),(.25,1.08,.05,.06,.34))]
