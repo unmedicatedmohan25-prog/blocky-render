@@ -1,6 +1,6 @@
 # the new fugitive placed in the baby bones sets
 import sys,os; H_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H_)
-N=os.environ['SC']; s=open(os.path.join(H_,'hero2.py')).read(); s=s[:s.index("# ---------- street")]; exec(compile(s,'hero2.py','exec'),globals())
+N=os.environ['SC']; os.environ['GUST']={'archive':'.30','rise':'.34'}.get(N,'.0'); s=open(os.path.join(H_,'hero2.py')).read(); s=s[:s.index("# ---------- street")]; exec(compile(s,'hero2.py','exec'),globals())
 def cardm():
     M,L,b=base('cardb',(.24,.17,.105),.9); O=N_(M,'ShaderNodeNewGeometry').outputs['Position']; n=N_(M,'ShaderNodeTexNoise',Scale=3.5,Detail=11,Roughness=.7); L.new(O,n.inputs['Vector']); f=N_(M,'ShaderNodeTexNoise',Scale=55,Detail=5); L.new(O,f.inputs['Vector']); k=ramp(M,.42,.66,(0,0,0),(1,1,1)); L.new(n.outputs['Fac'],k.inputs[0]); c=mix(M,k.outputs[0],(.24,.17,.105),(.085,.058,.036)); e=ramp(M,.66,.70,(0,0,0),(.7,.7,.7)); L.new(f.outputs['Fac'],e.inputs[0]); c=mix(M,e.outputs[0],c,(.36,.29,.20)); L.new(c,b.inputs['Base Color']); u=N_(M,'ShaderNodeBump',Strength=.5,Distance=.004); L.new(f.outputs['Fac'],u.inputs['Height']); L.new(u.outputs[0],b.inputs['Normal']); return M
 def floorm():
