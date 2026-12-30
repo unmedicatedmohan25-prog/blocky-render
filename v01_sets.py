@@ -75,7 +75,7 @@ def cakem(name='cakem',macro=False,ember=False):
     M,L,q=base(name,(.46,.32,.18),.9,Specular_IOR_Level=.22); P=co(M,'obj'); t=N_(M,'ShaderNodeAttribute',attribute_name='tone').outputs['Fac']; n=noi(M,P,150,8,.7); f=noi(M,P,700,6,.7); v=N_(M,'ShaderNodeTexVoronoi',Scale=420); L.new(P,v.inputs['Vector'])
     col=mix(M,t,(.34,.205,.100),(.56,.385,.215)); col=mix(M,thr(M,n,.38,.66),mix(M,.42,col,(.13,.066,.028)),col); col=mix(M,thr(M,f,.60,.68,.8),col,(.70,.57,.38)); col=mix(M,thr(M,v.outputs['Color'],.84,.87,.8),col,(.065,.026,.010)); d=N_(M,'ShaderNodeAttribute',attribute_name='dark').outputs['Fac']; col=mix(M,d,col,(.13,.065,.028))
     p=N_(M,'ShaderNodeAttribute',attribute_name='paint').outputs['Fac']; col=mix(M,p,col,mix(M,n,(.42,.0015,.003),(.66,.004,.006))); L.new(col,q.inputs['Base Color']); bump(M,q,[(f,.7,.0007),(n,.8,.0016)])
-    if macro: q.inputs['Emission Color'].default_value=(1,.012,.006,1); g=N_(M,'ShaderNodeAttribute',attribute_name='glow').outputs['Fac']; e=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(g,e.inputs[0]); e.inputs[1].default_value=9; L.new(e.outputs[0],q.inputs['Emission Strength'])
+    if macro: q.inputs['Emission Color'].default_value=(1,.012,.006,1); g=N_(M,'ShaderNodeAttribute',attribute_name='glow').outputs['Fac']; e=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(g,e.inputs[0]); e.inputs[1].default_value=42; L.new(e.outputs[0],q.inputs['Emission Strength'])
     if ember: q.inputs['Emission Color'].default_value=(1,.13,.012,1); L.new(thr(M,noi(M,P,45,6,.7),.50,.66,ember),q.inputs['Emission Strength'])
     return M
 def soil(name,c1,c2,sc=3,kind='pos'):
@@ -103,15 +103,15 @@ def cake_arr(nu,nv,seed=0,rag=1.,mark=False,R=CR,H=CH,crack=False):
     d=(fbm(X*70+e,Y*70,Z*70,3)-.5)*.0026+(fbm(X*330+e,Y*330,Z*330,4)-.5)*.0028*(1+rim); pit=smooth(.63,.74,fbm(X*200+e,Y*200,Z*200,3,5)); d=d-pit*.0013-rim*smooth(.56,.72,fbm(X*85+e,Y*85,Z*85,3,9))*.0030*rag
     glow=0*X
     if crack:
-        yy=X/R*.35+.10+.30*(fbm(X*95+3,0*X,0,4)-.5)+.03*(fbm(X*700,Y*700,0,2)-.5); D=np.abs(Y/R-yy); w=.030+.040*smooth(-.9,.5,X/R)*vn(X*260,0*X); br=np.abs(X/R-.15-.25*(Y/R-yy)-.16*(fbm(Y*120,0*X,0,3)-.5))+9*(Y/R<yy); D=np.minimum(D,br*1.3); on=(Z>-H*.5); d=d-.0062*(1-smooth(w*.55,w,D))*on; glow=(1-smooth(w*.25,w*.62,D))*on
+        yy=X/R*.35+.10+.30*(fbm(X*95+3,0*X,0,4)-.5)+.03*(fbm(X*700,Y*700,0,2)-.5); D=np.abs(Y/R-yy); w=.042+.050*smooth(-.9,.5,X/R)*vn(X*260,0*X); br=np.abs(X/R-.15-.25*(Y/R-yy)-.16*(fbm(Y*120,0*X,0,3)-.5))+9*(Y/R<yy); D=np.minimum(D,br*1.3); on=(Z>-H*.5); d=d-.0062*(1-smooth(w*.55,w,D))*on; glow=(1-smooth(w*.25,w*.62,D))*on
     nx,ny,nz_=X/R*rim,Y/R*rim,np.sign(Z)*(1-rim*.75); X2,Y2,Z2=X+nx*d,Y+ny*d,Z+nz_*d; Z2=Z2-smooth(.0,.75,1-rr)*.0013*np.sign(Z)
     dark=np.clip(smooth(.80,1.02,rr)*.55*vn(X*160,Y*160,Z*160,3)+pit*.55,0,1); paint=0*X
     if mark:
         # stencilled War Department arrow: shaft and two barbs, broken by the stencil bridges
         x,y=X/R,Y/R; seg=lambda ax,ay,bx,by:np.hypot(x-(ax+(bx-ax)*(h:=np.clip(((x-ax)*(bx-ax)+(y-ay)*(by-ay))/((bx-ax)**2+(by-ay)**2),0,1))),y-(ay+(by-ay)*h)); D=np.minimum(seg(0,-.60,0,.36),np.minimum(seg(-.44,-.02,-.10,.50),seg(.44,-.02,.10,.50))); paint=(1-smooth(.085,.125,D+(fbm(X*500,Y*500,0,3)-.5)*.10))*(Z>0)*(1-pit*.9)*smooth(.30,.42,fbm(X*260+4,Y*260,0,3,8)+.05)
     i=np.arange(nu*(nv+1)).reshape(nv+1,nu); j=np.roll(i,-1,1); return np.stack([X2,Y2,Z2],-1).reshape(-1,3),np.stack([i[:-1],i[1:],j[1:],j[:-1]],-1).reshape(-1,4),{'dark':dark.ravel(),'paint':paint.ravel(),'glow':glow.ravel()}
-def hero_cake(m,seed=1,mark=True,nu=900,nv=520,name='hero_cake',crack=False):
-    V,F,a=cake_arr(nu,nv,seed,1.,mark,crack=crack); a['tone']=np.full(len(V),.75); return npm(name,V,F,m,a)
+def hero_cake(m,seed=1,mark=True,nu=900,nv=520,name='hero_cake',crack=False,tone=.75):
+    V,F,a=cake_arr(nu,nv,seed,1.,mark,crack=crack); a['tone']=np.full(len(V),tone); a['dark']=a['dark']*(.35 if tone>1 else 1); return npm(name,V,F,m,a)
 def cakes(P,m,name='cakes',nu=30,nv=16,tilt=.05,R=None,kinds=3):
     "many cakes as few meshes; P = centres (n,3)"
     P=np.asarray(P,float); k=np.arange(len(P))%kinds; rng.shuffle(k); out=[]
@@ -215,8 +215,8 @@ def sea(x,y,hor,sz=60,rep=(8,12),wave=.35,d=120,seed=1):
     M,L,q=base('sea',(.006,.011,.013),.10,IOR=1.33); P=co(M); f=noi(M,P,9,6,.65); L.new(thr(M,noi(M,P,.9,7),.4,.65,.22,.06),q.inputs['Roughness']); bump(M,q,[(f,.35,.05)]); haze(M,hor,d); me=bpy.data.meshes.new('sea'); me.from_pydata([(0,0,0),(1,0,0),(1,1,0)],[],[(0,1,2)]); o=bpy.data.objects.new('sea',me); S.collection.objects.link(o); me.materials.append(M); m=o.modifiers.new('o','OCEAN'); m.geometry_mode='GENERATE'; m.size=1; m.spatial_size=sz; m.resolution=11; m.viewport_resolution=11; m.repeat_x,m.repeat_y=rep; m.wave_scale=wave; m.choppiness=.9; m.wind_velocity=9; m.random_seed=seed; m.time=2; o.location=(x-sz*rep[0]/2,y,0); return o
 def foam(hf,x0,x1,y0,y1,hor):
     "broken surf only where the ground meets the water"
-    M,L,q=base('foam',(.55,.56,.55),.8); f=noi(M,co(M),2.6,10,.75,None,1.2); a=N_(M,'ShaderNodeAttribute',attribute_name='shore').outputs['Fac']; k=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(thr(M,f,.42,.60),k.inputs[0]); L.new(a,k.inputs[1]); t=N_(M,'ShaderNodeBsdfTransparent'); x=N_(M,'ShaderNodeMixShader'); L.new(k.outputs[0],x.inputs[0]); L.new(t.outputs[0],x.inputs[1]); L.new(q.outputs[0],x.inputs[2]); L.new(x.outputs[0],M.node_tree.nodes['Material Output'].inputs['Surface']); haze(M,hor,400,.0001)
-    X,Y=np.meshgrid(np.linspace(x0,x1,260),np.linspace(y0,y1,300)); h=hf(X,Y); s=smooth(-.62,-.10,h)*(1-smooth(.10,.26,h)); i=np.arange(X.size).reshape(X.shape); npm('foam',np.stack([X,Y,np.maximum(.10,h+.03)],-1).reshape(-1,3),np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4),M,{'shore':s.ravel()})
+    M,L,q=base('foam',(.55,.56,.55),.8); f=noi(M,co(M),1.1,12,.72,None,1.6); a=N_(M,'ShaderNodeAttribute',attribute_name='shore').outputs['Fac']; k=N_(M,'ShaderNodeMath',operation='MULTIPLY'); L.new(thr(M,f,.46,.58),k.inputs[0]); L.new(a,k.inputs[1]); t=N_(M,'ShaderNodeBsdfTransparent'); x=N_(M,'ShaderNodeMixShader'); L.new(k.outputs[0],x.inputs[0]); L.new(t.outputs[0],x.inputs[1]); L.new(q.outputs[0],x.inputs[2]); L.new(x.outputs[0],M.node_tree.nodes['Material Output'].inputs['Surface']); haze(M,hor,400,.0001)
+    X,Y=np.meshgrid(np.linspace(x0,x1,260),np.linspace(y0,y1,300)); h=hf(X,Y); s=(smooth(-.75,.02,h)**1.6*(1-smooth(.08,.22,h))*.85); i=np.arange(X.size).reshape(X.shape); F=np.stack([i[:-1,:-1],i[:-1,1:],i[1:,1:],i[1:,:-1]],-1).reshape(-1,4); F=F[s.ravel()[F].max(1)>.01]; npm('foam',np.stack([X,Y,np.maximum(.10,h+.03)],-1).reshape(-1,3),F,M,{'shore':s.ravel()})
 def bricks(name,x0,x1,z0,z1,y,m,hole=None,bw=.225,bh=.075,dp=.11,gap=.010):
     "wall of separate bricks facing -y, front face at y; hole(x,z)->True leaves the brick out"
     P=[]; 
@@ -249,7 +249,7 @@ def bakery(mark=True):
     for i in range(70): q=ro.copy(); q.location=(0,-1.4+i*.3,.822); S.collection.objects.link(q)
     T=[tray(st,cm,miss=[0,.03,.06][k]) for k in range(3)]; N0=tray(st,cm,13,8,64,40,.01); N1=tray(st,cm,13,8,64,40,.03)
     for i in range(34): cp((N0,N1)[i%2] if i<4 else T[i%3],(random.uniform(-.012,.012),-.95+i*.60,.876),(0,0,random.gauss(0,.014)+(3.1416 if random.random()<.5 else 0)))
-    if mark: h=hero_cake(cm,1,True,420,240,'marked_cake'); h.location=(.055,-.21,.876+.004+CH*3.15); h.rotation_euler=(.27,.05,-.12); h.scale=(1.08,)*3; h['note']='the one red mark'
+    if mark: h=hero_cake(cm,1,True,420,240,'marked_cake',tone=1.35); h.location=(.055,-.215,.876+.004+CH*3.15+.009); h.rotation_euler=(.62,.05,-.12); h.scale=(1.18,)*3; h['note']='the one red mark'
     P=np.stack([rng.uniform(-.44,.44,900),rng.uniform(-1.2,4,900),np.full(900,.877)],-1); crumbs(P,cm,.001,.004)
     # tall tray trolleys both sides
     B=[]
@@ -274,7 +274,7 @@ def bakery(mark=True):
     Sk=npm('sack',np.concatenate(V),np.concatenate(F),sk)
     for x,y,z,a in((1.50,1.25,.10,.2),(1.54,1.30,.28,-.12),(1.47,1.22,.455,.4),(1.55,2.15,.10,-.1),(1.52,6.2,.11,.1),(1.50,7.0,.11,-.2)): cp(Sk,(x,y,z),(0,random.uniform(-.05,.05),a))
     cw=wood_('crwood',(.17,.11,.06),'obj',0); c1,c2=crate(cw),crate(cw,cm,full=True,lid=False); [cp(o,l,(0,0,a)) for o,l,a in((c1,(1.32,-.35,0),.2),(c2,(1.30,-.36,.275),.05),(c1,(1.42,4.2,0),-.2),(c1,(1.40,4.18,.275),.1),(c1,(-1.35,5.2,0),.3))]; tpl(Sk,c1,c2)
-    lathe([(.0,.004),(.12,.004),(.15,.27),(.156,.275)],st,(1.18,3.25,0)); wt=mat('puddle',(.030,.028,.026),.06); [npm('puddle',np.stack([x0+rr*np.cos(t),y0+1.7*rr*np.sin(t),0*t+.0022],-1),[tuple(range(60))],wt,None,False) for x0,y0,k in((1.05,.55,1),(.92,2.6,.7),(1.15,5.0,1.2)) for t in[np.arange(60)/60*6.28319] for rr in[k*(.20+.22*fbm(np.cos(t)*1.3+x0*9,np.sin(t)*1.3+y0,0,4))]]
+    lathe([(.0,.004),(.12,.004),(.15,.27),(.156,.275)],st,(1.18,3.25,0)); wt=mat('puddle',(.030,.028,.026),.06); [npm('puddle',np.stack([x0+rr*np.cos(t),y0+1.7*rr*np.sin(t),0*t+.0022],-1),[tuple(range(60))],wt,None,False) for x0,y0,k in((.72,.75,.55),(.92,2.6,.7),(1.15,5.0,1.2)) for t in[np.arange(60)/60*6.28319] for rr in[k*(.20+.22*fbm(np.cos(t)*1.3+x0*9,np.sin(t)*1.3+y0,0,4))]]
     n=16; cakes(np.stack([rng.uniform(.62,1.5,n),rng.uniform(-.8,5,n),np.full(n,CH+.001)],-1),cm,'dropped',44,26,.05)
     # close to the lens: enamel scoop bin edge and hanging gloves rail
     rod((.36,-1.02,.99),(.36,-.80,.99),.010,st)
@@ -304,7 +304,7 @@ def cake_macro(mark=True,broken=True,crack=False):
     world((.012,.016,.024),.25); spot((-.40,.10,.40),(0,.01,.0),19,46,(1,.88,.70),.7,.03); spot((.42,.40,.16),(0,.02,.01),6,40,(.55,.70,1),.9,.03); spot((.10,-.55,.55),(0,0,0),2.2,40,(.75,.83,1),1,.12)
 # ================= 3 + 6 island =================
 def isle_h(x,y):
-    x,y=np.asarray(x,float),np.asarray(y,float); e=np.hypot((x-1.2)/10.5,(y-7.)/19.)+.22*(fbm(x*.16+3,y*.16,0,3)-.5); return np.maximum(-2.5,1.55*(1-e**2.4)+.62*(fbm(x*.33,y*.33,0,4,2)-.5)+.12*(fbm(x*1.7,y*1.7,0,3,6)-.5))
+    x,y=np.asarray(x,float),np.asarray(y,float); e=np.maximum(0,np.hypot((x-1.2)/10.5,(y-7.)/19.)+.22*(fbm(x*.16+3,y*.16,0,3)-.5)); return np.maximum(-2.5,1.55*(1-e**2.4)+.62*(fbm(x*.33,y*.33,0,4,2)-.5)+.12*(fbm(x*1.7,y*1.7,0,3,6)-.5))
 def island(sheep_=True,old=False,cam=(0,-4,2.9),far=False):
     """Low heath island 21 x 38 m in grey sea; camera side is the south end. Ground height = isle_h(x,y).
     STAND: open turf x -1..+2.5, y 1.5..4 (in front of the sheep), men can also stand on the ridge x 0, y 14..18 as silhouettes. SHEEP list = tethered ewes. old=True: decades later, no sheep. sheep_='gone': only the stakes, slack ropes and empty collars."""
@@ -313,7 +313,7 @@ def island(sheep_=True,old=False,cam=(0,-4,2.9),far=False):
     hz=lambda M,d=H:haze(M,hor,d); g0=(.075,.085,.032) if not old else (.13,.105,.050); g1=(.165,.135,.066) if not old else (.33,.24,.12)
     so=hz(soil('turf',(.040,.036,.018),(.075,.060,.030),1.6)); P=co(so); q=so.node_tree.nodes['Principled BSDF']; z=N_(so,'ShaderNodeSeparateXYZ'); so.node_tree.links.new(P,z.inputs[0]); c0=q.inputs['Base Color'].links[0].from_socket; so.node_tree.links.new(mix(so,thr(so,z.outputs[2],.25,.62,0,1),c0,(.030,.028,.026)),q.inputs['Base Color'])
     grid(-14,16,-18,32,420,620,isle_h,so,'island'); sea(0,-60 if not far else -240,hor,60,(9,11 if not far else 14),.42 if not far else .55,(1500 if far else 520) if not old else 300); foam(isle_h,-14,16,-18,30,hor)
-    gm=hz(grassm('grassm',g0,g1,(.31,.26,.16))); None if far else lawn(330000,cam,34,.62,isle_h,lambda x,y:isle_h(x,y)>.42+.25*fbm(x*2,y*2),.115 if not old else .24,.0036,gm,rmin=.9,clump=1.05,lean=.5,wind=.38)
+    gm=hz(grassm('grassm',g0,g1,(.31,.26,.16))); lawn(330000,(6,-62),110,.30,isle_h,lambda x,y:isle_h(x,y)>.35,.30,.0021,gm,rmin=40,clump=1.05,lean=.6,wind=.5) if far else lawn(330000,cam,34,.62,isle_h,lambda x,y:isle_h(x,y)>.42+.25*fbm(x*2,y*2),.115 if not old else .24,.0036,gm,rmin=.9,clump=1.05,lean=.5,wind=.38)
     rk=hz(worn_('rockm',(.060,.058,.055),(.020,.019,.016),(.17,.165,.13),.8,2.6,edge=0,chips=.62,b=.8,bd=.02)); k=0
     for i in range(420):
         x,y=random.uniform(-11,13),random.uniform(-4,28); h=float(isle_h(x,y))
@@ -327,7 +327,7 @@ def island(sheep_=True,old=False,cam=(0,-4,2.9),far=False):
         for i,(x,y,a,k) in enumerate(((.10,4.7,-.75,0),(1.35,6.4,.9,1),(-1.9,7.8,.4,1),(.45,9.2,-1.2,2),(2.7,10.2,-.4,0),(-1.0,12.0,1.3,1),(1.6,13.4,.5,0),(3.6,14.6,-1.0,1),(-.1,16.0,-.2,2))):
             h=float(isle_h(x,y))
             if sheep_=='gone':
-                sx,sy=x+(1.05 if i%2 else -1.0),y+.25; g=float(isle_h(sx,sy)); rod((sx,sy,g-.15),(sx+.02,sy,g+.42),.022,sw,.026); bpy.ops.mesh.primitive_torus_add(major_radius=.094,minor_radius=.011,location=(x,y,h+.035),rotation=(.12,.10,a)); fin(bpy.context.object,bk,True); bpy.ops.mesh.primitive_torus_add(major_radius=.030,minor_radius=.008,location=(sx+.015,sy,g+.33)); fin(bpy.context.object,rp,True); rope([(sx+.02,sy,g+.33),(sx*.8+x*.2,sy-.05,g+.10)]+[(sx+(x-sx)*t+.10*math.sin(t*8),sy+(y-sy)*t+.08*math.cos(t*7),float(isle_h(sx+(x-sx)*t,sy))+.045) for t in(.35,.5,.65,.8,.92)]+[(x+(.094 if sx>x else -.094),y,h+.04)],rp); continue
+                sx,sy=x+(1.05 if i%2 else -1.0),y+.25; g=float(isle_h(sx,sy)); rod((sx,sy,g-.15),(sx+.02,sy,g+.42),.022,sw,.026); bpy.ops.mesh.primitive_torus_add(major_radius=.094,minor_radius=.011,location=(x,y,h+.035),rotation=(.12,.10,a)); fin(bpy.context.object,bk,True); (None if i else (box((x-.05,y-.15,h+.052),(.075,.105,.004),worn_('tagred',(.46,.004,.008),r=.7,sc=30,edge=.002),.001,(.25,.12,.5)),rod((x-.035,y-.095,h+.06),(x-.02,y-.09,h+.045),.0025,rp))); bpy.ops.mesh.primitive_torus_add(major_radius=.030,minor_radius=.008,location=(sx+.015,sy,g+.33)); fin(bpy.context.object,rp,True); rope([(sx+.02,sy,g+.33),(sx*.8+x*.2,sy-.05,g+.10)]+[(sx+(x-sx)*t+.10*math.sin(t*8),sy+(y-sy)*t+.08*math.cos(t*7),float(isle_h(sx+(x-sx)*t,sy))+.045) for t in(.35,.5,.65,.8,.92)]+[(x+(.094 if sx>x else -.094),y,h+.04)],rp); continue
             o=cp(A[k],(x,y,h-.015),(0,0,a),random.uniform(.94,1.05)); out.append(o); R=Matrix.Rotation(a,3,'Z'); gz=(0,1,.35)[k]; c=Vector((x,y,h))+R@Vector((0,-.45-.05*gz,.70-.40*gz)); bpy.ops.mesh.primitive_torus_add(major_radius=.094,minor_radius=.011,location=c+R@Vector((0,-.02,0)),rotation=(.75+.5*gz,0,a)); fin(bpy.context.object,bk,True)
             sx,sy=x+(1.05 if i%2 else -1.0),y+.25; g=float(isle_h(sx,sy)); rod((sx,sy,g-.15),(sx+.02,sy,g+.42),.022,sw,.026); bpy.ops.mesh.primitive_torus_add(major_radius=.030,minor_radius=.008,location=(sx+.015,sy,g+.33)); fin(bpy.context.object,rp,True); tether(c+R@Vector((.05 if i%2 else -.05,-.02,-.09)),(sx,sy,g+.33),isle_h,rp)
         tpl(*A)
@@ -392,7 +392,7 @@ def aircraft(falling=True):
         a=np.linspace(-2.2,2.2,64); V,F=ell(8,4); many('rivet',V,F,np.stack([(R-.036)*np.sin(a),0*a+y-.021,C[1]+(R-.036)*np.cos(a)],-1),rotz(0*a),np.tile([.006,.003,.006],(64,1)),al)
     for t in np.linspace(-2.1,2.1,17): box((.0+(R-.012)*math.sin(t),3.3,C[1]+(R-.012)*math.cos(t)),(.022,11.4,.022),gr,0,(0,t,0))
     # floor with the hole
-    x0,x1,y0,y1=-.40,.40,.95,2.35; fl=worn_('flooral',(.105,.105,.10),(.03,.024,.016),(.21,.205,.19),.62,6,met=.25,edge=.004,chips=.60,streak=0)
+    x0,x1,y0,y1=-.40,.40,.95,2.35; fl=worn_('flooral',(.105,.105,.10),(.03,.024,.016),(.21,.205,.19),.95,6,met=0,edge=.004,chips=.60,streak=0)
     for l,s in(((0,(-2.4+y0)/2,-.012),(2.0,y0+2.4,.024)),((0,(y1+9)/2,-.012),(2.0,9-y1,.024)),(((-1.+x0)/2,(y0+y1)/2,-.012),(1.+x0,y1-y0,.024)),(((1.+x1)/2,(y0+y1)/2,-.012),(1.-x1,y1-y0,.024))): box(l,s,fl,.002)
     for l,s in(((x0,(y0+y1)/2,-.17),(.02,y1-y0,.36)),((x1,(y0+y1)/2,-.17),(.02,y1-y0,.36)),((0,y0,-.17),(x1-x0,.02,.36)),((0,y1,-.17),(x1-x0,.02,.36))): box(l,s,gr,.003)
     for l,s in(((x0-.02,(y0+y1)/2,.012),(.045,y1-y0+.08,.022)),((x1+.02,(y0+y1)/2,.012),(.045,y1-y0+.08,.022)),((0,y0-.02,.012),(x1-x0,.045,.022)),((0,y1+.02,.012),(x1-x0,.045,.022))): box(l,s,al,.005)
@@ -412,7 +412,7 @@ def aircraft(falling=True):
         cp(o,l,(0,0,a))
         if mk: M=Matrix.Translation(l)@Matrix.Rotation(a,4,'Z'); [setattr(box((0,0,0),s,rs,0),'matrix_world',M@Matrix.Translation(v)@Matrix.Rotation(r,4,'Y')) for v,s,r in(((0,-.1785,.115),(.016,.001,.13),0),((-.030,-.1785,.155),(.016,.001,.085),.65),((.030,-.1785,.155),(.016,.001,.085),-.65))]
     put(O,(1.0-.12,2.12,.62),1.35); box((.86,2.12,.31),(.40,.52,.62),gr,.01)
-    for x,y,z,a,m in((.70,.52,0,.12,1),(.72,.50,.275,-.05,0),(-.72,.42,0,-.1,0),(-.70,.44,.275,.10,1),(.66,2.95,0,.05,1),(.68,2.95,.275,-.08,0),(-.64,3.1,0,.10,0),(-.66,3.12,.275,-.04,1),(-.2,3.35,0,.03,1),(.25,3.42,0,-.06,0),(-.17,3.36,.275,.09,0),(.27,3.40,.275,.0,1),(-.65,3.12,.55,.1,0),(.0,3.36,.55,-.05,1),(.66,3.0,.55,.12,0)): put(random.choice(A),(x,y,z),a,m)
+    for x,y,z,a,m in((.70,.52,0,.12,0),(.72,.50,.275,-.05,0),(-.72,.42,0,-.1,0),(-.70,.44,.275,.10,1),(.66,2.95,0,.05,0),(.68,2.95,.275,-.08,0),(-.64,3.1,0,.10,0),(-.66,3.12,.275,-.04,0),(-.2,3.35,0,.03,0),(.25,3.42,0,-.06,0),(-.17,3.36,.275,.09,0),(.27,3.40,.275,.0,0),(-.65,3.12,.55,.1,0),(.0,3.36,.55,-.05,1),(.66,3.0,.55,.12,0)): put(random.choice(A),(x,y,z),a,m)
     # static line, cable looms, webbing
     for k in range(3): tube([(-.78+.03*k,y,1.78+.03*k-.02*math.sin(y*3)) for y in np.linspace(-2,9,12)],[.009]*12,black,8,4)
     rod((.35,-2,1.95),(.35,9,1.95),.006,al)
@@ -426,13 +426,13 @@ def past_h(x,y): return .26*(fbm(np.asarray(x)*.22,np.asarray(y)*.22,0,3,4)-.5)+
 def pasture(low=True,cam=None):
     """Night meadow, ground = past_h(x,y). Cakes lie round (0,0)..(0,2.2); the marked one at (.02,.0). Rail fence y 9, farm at y 30.
     STAND COWS: heads down at (.55,1.7) for the low view, bodies at (1.1,3.4), (-1.6,5.2), (.6,7.2); 1.4 m at the shoulder. """
-    cam=cam or ((0,-.62) if low else (.0,-3.6)); hor=(.050,.066,.092); sky(hor,(.010,.014,.026),(.25,1,.16),(.42,.50,.62),.65,12,1.6,.85,2.0); hz=lambda M,d=60:haze(M,hor,d,.9)
+    cam=cam or ((0,-.62) if low else (.0,-3.6)); hor=(.050,.066,.092); sky(hor,(.010,.014,.026),(.25,1,.16),(.42,.50,.62),.65,12,1.2,.85,2.0); hz=lambda M,d=60:haze(M,hor,d,.9)
     so=hz(soil('mud',(.034,.026,.015),(.055,.044,.022),2.4)); grid(-9,9,-5,16,300,380,past_h,so,'field'); grid(-60,60,16,90,120,80,past_h,so,'field2'); gm=hz(grassm('meadow',(.040,.075,.020),(.11,.12,.042),(.19,.19,.085)))
     P=[(.02,.0)]+[(-.15,.17),(.16,.22),(-.06,.44),(.23,.52),(-.25,.60),(.05,.80),(.33,.95),(-.33,1.05),(-.02,1.25),(.25,1.5),(-.22,1.7),(.5,1.35),(-.55,1.5)]+[(random.gauss(0,.9),random.uniform(1.8,6)) for _ in range(46)]
     A=np.array(P); near=lambda x,y,r:np.min(np.hypot(np.asarray(x)[...,None]-A[:14,0],(np.asarray(y)[...,None]-A[:14,1])*(.75)),-1)>r
     if low: lawn(150000,cam,26,.55,past_h,lambda x,y:near(x,y,.031)&((y>.05)|(np.abs(x-.02)>.052+.06*rng.random(x.shape))),.085,.0030,gm,rmin=.10,clump=1.2,lean=.5)
     else: lawn(300000,cam,30,.55,past_h,lambda x,y:near(x,y,.034),.10,.0036,gm,rmin=.8,clump=1.1,lean=.5)
-    cm=cakem('cakewet'); h=hero_cake(cm,1,True,900,520,'marked_cake'); h.location=(.02,.0,float(past_h(.02,0))+.0120); h.rotation_euler=(.36,.07,.10); Q=np.array([(x,y,float(past_h(x,y))+.013+.006*random.random()) for x,y in P[1:]]); cakes(Q[:13],cm,'cakes',180,100,.16); cakes(Q[13:],cm,'cakes_far',40,24,.16)
+    cm=cakem('cakewet'); h=hero_cake(cm,1,True,900,520,'marked_cake'); h.location=(.02,.0,float(past_h(.02,0))+.0120); h.rotation_euler=(.27,.07,.10); Q=np.array([(x,y,float(past_h(x,y))+.013+.006*random.random()) for x,y in P[1:]]); cakes(Q[:13],cm,'cakes',180,100,.16); cakes(Q[13:],cm,'cakes_far',40,24,.16)
     n=260; k=rng.integers(0,8,n); X=A[k]+rng.normal(0,.035,(n,2)); crumbs(np.stack([X[:,0],X[:,1],past_h(X[:,0],X[:,1])+.004],-1),cm,.0008,.003)
     if low:
         dw=bpy.data.materials.new('dew'); dw.use_nodes=True; b=dw.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.02; b.inputs['Transmission Weight'].default_value=1; b.inputs['IOR'].default_value=1.33; V,F=ell(12,8); n=520; x,y=rng.uniform(-.25,.25,n),rng.uniform(-.25,.9,n); many('dew',V,F,np.stack([x,y,past_h(x,y)+rng.uniform(.015,.075,n)],-1),rotz(0*x),rng.uniform(.0006,.0018,n),dw)
@@ -500,7 +500,7 @@ VIEWS={
  'cake_low':(cake_macro,((.055,-.165,.052),(-.008,.02,.012),62,.175,8)),
  'island':(island,((0,-4.,None),(.15,8,1.55),32,6.5,5.6)),
  'island_sheep':(island,((-1.10,2.65,None),(-.13,5.0,1.93),38,2.0,5.6)),
- 'island_gone':(lambda:island('gone'),((-.1,2.0,None),(.35,8,1.30),30,2.8,5.6)),
+ 'island_gone':(lambda:island('gone'),((-.15,2.75,None),(.42,8,1.05),30,2.4,5.6)),
  'island_far':(lambda:island(True,far=True),((6,-62,34),(1.2,10,1.5),44,None,8)),
  'aircraft':(aircraft,((-.30,-.62,1.74),(.08,1.95,-.10),25,2.3,5.6)),
  'aircraft_hatch':(aircraft,((-.30,.62,1.35),(.10,1.75,-.45),28,1.4,4)),

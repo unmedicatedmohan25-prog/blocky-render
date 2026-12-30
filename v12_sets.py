@@ -118,8 +118,8 @@ def strands(R,N,C,Ln,NP=6,lift=.4,clump=.45,cell=.22,seed=1,wig=.10):
     P=P+(T-P[:,-1])[:,None]*s**1.8*amt; f=g.normal(0,1,(n,1,3)); return P+f*np.sin(s*5+g.random(n)[:,None,None]*6)*s*wig*Ln[:,None,None]
 def curves(P,r0,r1,m,name='fur'):
     n,k=P.shape[:2]; h=bpy.data.hair_curves.new(name); h.add_curves([k]*n); h.attributes['position'].data.foreach_set('vector',P.astype(np.float32).ravel()); a=h.attributes.get('radius') or h.attributes.new('radius','FLOAT','POINT'); a.data.foreach_set('value',np.tile(np.linspace(r0,r1,k),n).astype(np.float32)); h.materials.append(m); o=bpy.data.objects.new(name,h); S.collection.objects.link(o); return o
-def furm(name,a=(.030,.016,.010),b=(.235,.140,.082),rough=.34):
-    M=bpy.data.materials.new(name); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); h=q.nodes.new('ShaderNodeBsdfHairPrincipled'); h.parametrization='COLOR'; i=q.nodes.new('ShaderNodeHairInfo'); c=mix(M,thr(M,i.outputs['Intercept'],.10,.95),a,b); c=mix(M,thr(M,i.outputs['Random'],.1,.9,.55),c,tuple(x*.38 for x in b)); c=mix(M,thr(M,noi(M,co(M,'obj'),.9,4),.42,.62,.5),c,(.30,.20,.13))
+def furm(name,a=(.022,.012,.008),b=(.165,.096,.056),rough=.34):
+    M=bpy.data.materials.new(name); M.use_nodes=True; q=M.node_tree; q.nodes.clear(); o=q.nodes.new('ShaderNodeOutputMaterial'); h=q.nodes.new('ShaderNodeBsdfHairPrincipled'); h.parametrization='COLOR'; i=q.nodes.new('ShaderNodeHairInfo'); c=mix(M,thr(M,i.outputs['Intercept'],.10,.95),a,b); c=mix(M,thr(M,i.outputs['Random'],.1,.9,.55),c,tuple(x*.38 for x in b)); c=mix(M,thr(M,noi(M,co(M,'obj'),.9,4),.42,.62,.5),c,(.20,.128,.08))
     [q.links.new(c,x) for x in h.inputs if x.name=='Color']; [setattr(x,'default_value',{'Roughness':rough,'Radial Roughness':.45,'Random Color':.15,'Random Roughness':.2}[x.name]) for x in h.inputs if x.name in('Roughness','Radial Roughness','Random Color','Random Roughness')]; q.links.new(h.outputs[0],o.inputs[0]); return M
 def batskin(name='batskin',c=(.075,.042,.032),warm=(.42,.11,.055),tr=.30,sc=1.,r=.42):
     "thin living skin: crinkles, veins, light through it"
@@ -128,8 +128,8 @@ def batskin(name='batskin',c=(.075,.042,.032),warm=(.42,.11,.055),tr=.30,sc=1.,r
     cr=noi(M,P,3.2*sc,6,.6,(3.2,3.2,.45),.8); bump(M,q,[(f,.45,.00012),(k2,-.4 if 0 else .35,.0001),(cr,.55,.0005)]); t=N_(M,'ShaderNodeBsdfTranslucent'); L.new(mix(M,k,mix(M,a,tuple(x*.6 for x in warm),warm),(.16,.035,.022)),t.inputs[0]); x=N_(M,'ShaderNodeMixShader'); x.inputs[0].default_value=tr; L.new(q.outputs[0],x.inputs[1]); L.new(t.outputs[0],x.inputs[2]); L.new(x.outputs[0],M.node_tree.nodes['Material Output'].inputs['Surface']); return M
 def bmats():
     if 'batfur' in bpy.data.materials: return {k:bpy.data.materials[k] for k in('batfur','facefur','batskin','earskin','face','clawm','eyem','bone','mouthm','toothm')}
-    d={'batfur':furm('batfur'),'facefur':furm('facefur',(.026,.014,.010),(.17,.098,.06)),'batskin':batskin(),'earskin':batskin('earskin',(.085,.045,.035),(.60,.15,.08),.36,1.6),'bone':batskin('bone',(.105,.060,.046),(.4,.1,.05),.08,2.2)}
-    M,L,q=base('face',(.10,.052,.040),.46,Subsurface_Weight=.25,Subsurface_Scale=.0008); q.inputs['Subsurface Radius'].default_value=(1,.35,.2); P=co(M,'obj'); a=noi(M,P,3,8); f=noi(M,P,22,5); pk=N_(M,'ShaderNodeAttribute',attribute_name='pink').outputs['Fac']; c=mix(M,a,(.045,.024,.019),(.13,.072,.056)); c=mix(M,pk,c,(.17,.055,.048)); mo=N_(M,'ShaderNodeAttribute',attribute_name='mouth').outputs['Fac']; c=mix(M,mo,c,(.28,.035,.035)); L.new(c,q.inputs['Base Color']); L.new(thr(M,f,.35,.65,.55,.30),q.inputs['Roughness']); bump(M,q,[(f,.6,.00015),(a,.3,.0004)]); d['face']=M
+    d={'batfur':furm('batfur'),'facefur':furm('facefur',(.020,.011,.008),(.125,.072,.044)),'batskin':batskin(),'earskin':batskin('earskin',(.085,.045,.035),(.60,.15,.08),.36,1.6),'bone':batskin('bone',(.105,.060,.046),(.4,.1,.05),.08,2.2)}
+    M,L,q=base('face',(.10,.052,.040),.46,Subsurface_Weight=.25,Subsurface_Scale=.0008); q.inputs['Subsurface Radius'].default_value=(1,.35,.2); P=co(M,'obj'); a=noi(M,P,3,8); f=noi(M,P,22,5); pk=N_(M,'ShaderNodeAttribute',attribute_name='pink').outputs['Fac']; c=mix(M,a,(.045,.024,.019),(.13,.072,.056)); c=mix(M,pk,c,(.17,.055,.048)); mo=N_(M,'ShaderNodeAttribute',attribute_name='mouth').outputs['Fac']; c=mix(M,mo,c,(.20,.055,.048)); L.new(c,q.inputs['Base Color']); L.new(thr(M,f,.35,.65,.55,.30),q.inputs['Roughness']); bump(M,q,[(f,.6,.00015),(a,.3,.0004)]); d['face']=M
     d['clawm'],L,q=base('clawm',(.055,.032,.022),.28); d['eyem'],L,q=base('eyem',(.006,.003,.002),.04,Coat_Weight=1.,Coat_Roughness=.02); d['mouthm'],_,_=base('mouthm',(.26,.05,.045),.3,Subsurface_Weight=.3,Subsurface_Scale=.001); d['toothm'],_,_=base('toothm',(.75,.68,.52),.25); return d
 HS=1.24; HC=np.array((0,-.42,4.08)); BC=np.array((0,0,.4))          # head and body middles, body upright, belly toward -y, cm
 def headsd(y):
@@ -137,9 +137,9 @@ def headsd(y):
     def jaw(P):                                             # swing the chin down around its hinge
         q=P-hz; Y=q[...,1]*c-(-q[...,2])*0; yy=q[...,1]*c+q[...,2]*s*1.0; zz=-q[...,1]*s+q[...,2]*c; return np.stack([q[...,0],yy,zz],-1)+hz
     def f(P):
-        P=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1); e=lambda *a:ellsd(P,*a); d=e((0,.12,.10),(.95,1.0,.84)); d=smin(d,e((.48,-.32,-.22),(.44,.48,.42)),.25); d=smin(d,e((0,-.70,-.10),(.47,.62,.36)),.22); d=smin(d,e((.21,-.98,-.20),(.25,.34,.21)),.09); d=smin(d,e((.34,-.60,.33),(.24,.26,.15)),.14); d=smin(d,e((0,-1.30,.00),(.19,.12,.13)),.07); d=smin(d,e((.115,-1.38,.02),(.085,.09,.085)),.04)
+        P=np.stack([np.abs(P[...,0]),P[...,1],P[...,2]],-1); e=lambda *a:ellsd(P,*a); d=e((0,.12,.10),(.95,1.0,.84)); d=smin(d,e((.48,-.32,-.22),(.44,.48,.42)),.25); d=smin(d,e((0,-.70,-.10),(.47,.62,.36)),.22); d=smin(d,e((.21,-.98,-.20),(.25,.34,.21)),.09); d=smin(d,e((.34,-.56,.33),(.22,.22,.11)),.14); d=smin(d,e((0,-1.30,.00),(.19,.12,.13)),.07); d=smin(d,e((.115,-1.38,.02),(.085,.09,.085)),.04)
         J=jaw(P); d=smin(d,ellsd(J,(0,-.56,-.50),(.36,.60,.17)),.06+.04*(y>0)); m=ellsd(jaw(P) if y<=0 else P-0,(0,-1.02,-.405),(.62,.62,.018)) if y<.02 else ellsd(np.stack([P[...,0],(P[...,1]-hz[1])*math.cos(an/2)+(P[...,2]-hz[2])*math.sin(an/2)+hz[1],-(P[...,1]-hz[1])*math.sin(an/2)+(P[...,2]-hz[2])*math.cos(an/2)+hz[2]],-1),(0,-1.0,-.40),(.33,.72,.02+.36*y)); d=smax(d,-m,.05)
-        d=smax(d,-e((.47,-.86,.14),(.19,.18,.165)),.05); d=smax(d,-e((.135,-1.49,.03),(.040,.10,.045)),.03); return d
+        d=smax(d,-e((.47,-.86,.14),(.205,.19,.185)),.05); d=smax(d,-e((.135,-1.49,.03),(.040,.10,.045)),.03); return d
     return f
 def headgeo(y=0,nv=190,nu=220):
     t=np.linspace(0,1,nv); th=np.pi*(.35*t+.65*t**1.7); u=np.arange(nu)/nu*6.28319; D=np.stack([np.outer(np.sin(th),np.cos(u)),-np.outer(np.cos(th),1+0*u),np.outer(np.sin(th),np.sin(u))],-1); V=star(headsd(y),(0,0,-.02),D,2.2); x,yy,z=np.abs(V[...,0]),V[...,1],V[...,2]
@@ -171,7 +171,7 @@ def lids(eye,m):
     "upper and lower eyelid for the eye on +x; eye 1 open, 0 shut"
     out=[]; nu,nv=28,12
     for up in(1,-1):
-        A=1.50*(1-eye)+.42*eye if up>0 else .10+.0*eye; A=(1.62-1.25*eye) if up>0 else (.25-.15*eye); e=np.linspace(0,1,nv)[:,None]*A; h=np.linspace(-1.35,1.35,nu)[None]; r=.212+.006*np.sin(e*22); p0=1.25 if up>0 else -1.45; an=p0-up*e; x=r*np.sin(h); yy=-r*np.cos(h)*np.cos(an); z=r*np.sin(an)*np.sqrt(np.clip(np.cos(h),0,1)+.02)*1.; out.append(npm('lid',np.stack([x+0*z,yy+0*z,z],-1).reshape(-1,3),gridF(nv,nu),m)); out[-1].modifiers.new('s','SOLIDIFY').thickness=.022
+        A=1.50*(1-eye)+.42*eye if up>0 else .10+.0*eye; A=(1.62-1.25*eye) if up>0 else (.25-.15*eye); e=np.linspace(0,1,nv)[:,None]*A; h=np.linspace(-1.35,1.35,nu)[None]; r=.232+.006*np.sin(e*22); p0=1.25 if up>0 else -1.45; an=p0-up*e; x=r*np.sin(h); yy=-r*np.cos(h)*np.cos(an); z=r*np.sin(an)*np.sqrt(np.clip(np.cos(h),0,1)+.02)*1.; out.append(npm('lid',np.stack([x+0*z,yy+0*z,z],-1).reshape(-1,3),gridF(nv,nu),m)); out[-1].modifiers.new('s','SOLIDIFY').thickness=.022
     return out
 EYE=np.array((.43,-.735,.145)); _B={}
 def bat(eye=.55,yawn=0.,capsule=False,tag=False,lit=True,fur=1.,pose='hang',tilt=0.,seed=0,head=0.):
@@ -182,7 +182,7 @@ def bat(eye=.55,yawn=0.,capsule=False,tag=False,lit=True,fur=1.,pose='hang',tilt
     m=bmats(); old=set(S.collection.objects); lo=fur<.3; g=seed*13
     hv=(80,96) if lo else (190,220); HV,HF,HA=headgeo(yawn,*hv); BV,BF=bodygeo(*((60,72) if lo else (150,170))); c_,s_=math.cos(head),math.sin(head); RH=np.array(((c_,-s_,0),(s_,c_,0),(0,0,1)))@np.array(((1,0,0),(0,math.cos(-.18),-math.sin(-.18)),(0,math.sin(-.18),math.cos(-.18))))
     HF=HF if (vnorm(HV,HF)*HV).sum(-1).mean()>0 else HF[:,::-1]; BF=BF if (vnorm(BV,BF)*(BV-BC)).sum(-1).mean()>0 else BF[:,::-1]; hw=lambda V:V@RH.T*HS+HC; MH=Matrix.Translation(HC)@Matrix(RH.tolist()).to_4x4()@Matrix.Scale(HS,4); npm('bathead',hw(HV),HF,m['face'],{k:HA[k] for k in('pink','mouth')}); npm('batbody',BV,BF,m['face'])
-    E=[ear(m['earskin'],*((16,16) if lo else (46,54)))]; E[0].matrix_basis=Matrix.Translation((.60,.02,.42))@Matrix.Rotation(.50,4,'Y')@Matrix.Rotation(.62,4,'Z')@Matrix.Rotation(.20,4,'X'); tr=tube([(.52,-.40,.40),(.60,-.50,.55),(.66,-.50,.70)],(.10,.09,.03),m['earskin'],8,4,'tragus'); e=ball(tuple(EYE),.195,m['eyem']); L=lids(eye,m['face']); 
+    E=[ear(m['earskin'],*((16,16) if lo else (46,54)))]; E[0].matrix_basis=Matrix.Translation((.60,.02,.42))@Matrix.Rotation(.50,4,'Y')@Matrix.Rotation(.62,4,'Z')@Matrix.Rotation(.20,4,'X'); tr=tube([(.52,-.40,.40),(.60,-.50,.55),(.66,-.50,.70)],(.10,.09,.03),m['earskin'],8,4,'tragus'); e=ball(tuple(EYE),.215,m['eyem']); L=lids(eye,m['face']); 
     for q in L: q.matrix_basis=Matrix.Translation(EYE)@Matrix.Rotation(.50,4,'Z')
     A=E+[tr,e]+L; bpy.context.view_layer.update()
     for q in A+flip(A): q.matrix_basis=MH@q.matrix_basis if q in A else MH
@@ -248,12 +248,12 @@ def beam(n=5,capsule=True,hero=dict(eye=.5)):
     "under a barracks roof. Bats hang from the batten at y=0, z=2.60. Standing room: y<-.7 or y>.8, floor at z=0."
     w=wood_('rafter',(.17,.115,.070),'obj',0,1.3,.8); w2=wood_('roofb',(.105,.075,.050),'obj',0,1.1,.85); w3=wood_('batten',(.22,.15,.09),'obj',0,2.2,.75)
     box((0,.10,2.735),(4.6,.16,.20),w,.008); rod((-2.3,0,2.60),(2.3,0,2.60),.0052,worn_('wire',(.20,.19,.18),(.05,.03,.02),(.18,.075,.03),.42,60,'obj',.8,0,.55,.3,.4,.0004))
-    for x in np.arange(-2.1,2.2,.62): q=box((x,1.55,3.05),(3.6,.07,.17),w,.006,(0,0,0)); q.rotation_euler=(0,-.30,1.5708); [rod((x+d,.012,2.66),(x+d,-.004,2.592),.0022,bpy.data.materials['wire']) for d in(-.03,.27)]
-    for i in range(24): y=-.7+i*.155; q=box((0,y,3.16+(y-1.5)*.305),(4.7,.147,.022),w2,.003,(.30,0,0)); q.location.z+=random.uniform(-.004,.004)
+    for x in np.arange(-2.1,2.2,.62): box((x,1.8,3.25-.36-.10),(.07,6.2,.17),w,.006,(-.197,0,0)); [rod((x+d,.012,2.66),(x+d,-.004,2.592),.0022,bpy.data.materials['wire']) for d in(-.03,.27)]
+    for i in range(39): y=-1.4+i*.155; q=box((0,y,3.25-y*.20),(4.7,.149,.022),w2,.003,(-.197,0,0)); q.location.z+=random.uniform(-.004,.004)
     web(( .62,.03,2.63),.30); fl=wood_('planks',(.13,.09,.06),'obj',1,1.2,.7); [box((x,2,-.02),(.145,9,.04),fl,.004) for x in np.arange(-2.6,2.7,.15)]; wl=wood_('wallb',(.12,.085,.055),'obj',0,1.1,.85); [box((0,4.4,.09+k*.18),(5.4,.03,.172),wl,.004) for k in range(20) if not 7<=k<=11]; [box((sx,4.4,1.62),(1.75,.03,.92),wl,0) for sx in(-1.8,1.8)]
     [box((x,4.38,1.62),(.05,.06,.95),w3,.004) for x in(-.95,0,.95)]; box((0,4.38,1.62),(1.9,.06,.05),w3,.004); H1=bat(capsule=capsule,tag=capsule,**hero); put(H1,(0,0,2.60),.10); g=random.Random(3)
     K=[bat(eye=0.,capsule=capsule,seed=1,head=.35,fur=.5),bat(eye=.8,capsule=capsule,seed=2,head=-.3,fur=.5)]; X=[-.155,.17,-.33,.36,.66,-.58,-.80]; [put(K[i%2],(X[i],0,2.60),g.uniform(-.5,.5),g.uniform(.93,1.05)) for i in range(max(0,n-1))]
-    world((.012,.017,.028),.35); spot((-.80,-1.25,2.62),(0,0,2.53),190,34,(1,.84,.64),.9,.09); spot((.75,1.05,2.40),(0,0,2.55),75,40,(.52,.68,1),.9,.05); spot((.4,7.5,2.6),(0,0,1.6),900,30,(.50,.62,1),.6,.4); area((0,4.9,1.62),(0,0,1.8),16,1.6,(.42,.55,1)); box((0,1.9,1.8),(5.2,5.6,3.5),volm('air',.030),0); S.cycles.volume_bounces=0
+    world((.012,.017,.028),.35); spot((-.80,-1.25,2.72),(0,0,2.53),170,36,(1,.84,.64),.9,.09); spot((.75,1.05,2.40),(0,0,2.55),28,40,(.52,.68,1),.9,.05); spot((.4,7.5,2.6),(0,0,1.6),900,30,(.50,.62,1),.6,.4); area((0,4.9,1.62),(0,0,1.8),16,1.6,(.42,.55,1)); box((0,1.9,1.8),(5.2,5.6,3.5),volm('air',.030),0); S.cycles.volume_bounces=0
 def web(c,r):
     m=mat('web',(.55,.55,.56),.6); c=Vector(c); A=[c+Vector((math.cos(a),0,math.sin(a)))*r*random.uniform(.7,1) for a in np.linspace(3.2,5.9,8)]; [tube([c,(c+a)/2+Vector((0,.01,-.006)),a],(.00018,)*3,m,4,4) for a in A]
     for k in range(3,13): tube([c.lerp(a,k/13)+Vector((0,0,.004*random.random())) for a in A],[.00012]*8,m,4,3)
@@ -273,7 +273,7 @@ def cave(n=8500,cam=(0,-2.0,2.72)):
         q=(int(a//.072),int(b//.062))
         if q in cell or len(cell)>=n: continue
         cell[q]=1; z=float(cave_h(np.array(a),np.array(b))); o=put((K2 if math.hypot(a-cam[0],b-cam[1])<1.7 else K)[g.integers(3)],(a,b,z-.004),g.normal(0,.7),g.uniform(.9,1.12),g.normal(0,.10),g.normal(0,.10))
-    flock([(0,3.5,2.0),(.3,8,2.2),(0,13,2.0),(.2,19,3.2)],150,.42,seed=2); world((.10,.14,.22),.02); area((0,18.5,2.2),(0,0,2.6),1300,3.2,(.50,.66,1)); spot((1.0,-2.6,1.1),(-.3,2.6,3.6),1500,66,(1,.80,.56),.9,.05); spot((-.7,-2.6,2.1),(0,-.6,3.4),60,70,(1,.84,.64),1,.05); box((0,8,2.2),(9,20,6),volm('cavemist',.028),0); S.cycles.volume_bounces=0
+    flock([(0,3.5,2.0),(.3,8,2.2),(0,13,2.0),(.2,19,3.2)],190,.42,seed=2,scale=1.5); world((.10,.14,.22),.02); area((0,18.5,2.2),(0,0,2.6),900,3.2,(.50,.66,1)); spot((1.0,-2.6,1.1),(-.3,2.6,3.6),1500,66,(1,.80,.56),.9,.05); spot((-.7,-2.6,2.1),(0,-.6,3.4),60,70,(1,.84,.64),1,.05); box((0,8,2.2),(9,20,6),volm('cavemist',.028),0); S.cycles.volume_bounces=0
 # ================= fire =================
 def ma(M,op,a,b=0.,c=None,cl=False):
     n=N_(M,'ShaderNodeMath',operation=op,use_clamp=cl)
@@ -448,7 +448,7 @@ def jeepbits(cam,mirror=True,yaw=0.):
     if mirror:
         l=c+Vector((-.185,.62,-.185)); ms=mat('mirror',(.62,.65,.66),.03,1.); mn=ms.node_tree; ms.node_tree.links.new(thr(ms,noi(ms,co(ms,'obj'),34,8,.7),.40,.70,.62,.10),mn.nodes['Principled BSDF'].inputs['Roughness']); D=Matrix.Translation(l)@Matrix.Rotation(-.60,4,'Z')@Matrix.Rotation(.30,4,'X')@Matrix.Rotation(1.5708,4,'X'); q=lathe([(.0,.0),(.070,.0)],ms,(0,0,0),48,0); q.matrix_basis=D@Matrix.Translation((0,0,.004)); q=lathe([(.070,.006),(.076,.004),(.077,-.004),(.066,-.020),(.035,-.032),(.0,-.035)],od,(0,0,0),48,.0015); q.matrix_basis=D; b=l+Vector((-.012,.032,0)); tube([b,b+Vector((-.03,.03,-.03)),b+Vector((-.05,.05,-.20)),b+Vector((-.03,.10,-.47))],(.010,.009,.009,.011),bl,10,8); ball(b,.016,bl)
 BLD=[('barracks_a',(-9.2,20,0),8.4,19,5.3,2.3,.0,2,False),('barracks_b',(-10.2,47,0),8.4,19,5.3,2.3,.0,2,False),('office',(11.0,21,0),7.4,11,3.1,1.7,-.05,1,False),('hangar_a',(17.5,46,0),20,24,7.6,3.6,-.10,1,True),('hangar_b',(19.0,84,0),20,24,7.6,3.6,-.10,1,True)]
-def airfield(burning=False,which=('barracks_a','tower','hangar_a','barracks_b','hangar_b'),fence=False,jeep=True,cam=(-.5,3.2,1.62),day=False,smoke_=True):
+def airfield(burning=False,which=('barracks_a','tower','hangar_a','barracks_b','hangar_b'),fence=False,jeep=True,cam=(-.5,3.2,1.62),day=False,smoke_=True,ruin=False,engines=False):
     """wooden airfield on the desert, road up the middle. Units m. Standing room: the whole road x -2.2..2.2, y 1..60, and x -4..9, y 8..18.
     burning=True sets the named buildings alight; fence=True adds the locked gate at y=6 (gate()); day=True for the film-crew shots. Flames, smoke and embers run off the frame number."""
     sd=sandm(); grid(-60,60,-9,150,520,1100,desert_h,sd,'desert',2.0); pebbles(9000,-9,9,-3.5,26,sd); far=mat('farsand',(.13,.095,.065),.95); box((0,560,-.5),(1700,900,.1),far,0)
@@ -456,11 +456,14 @@ def airfield(burning=False,which=('barracks_a','tower','hangar_a','barracks_b','
     else:
         sky((.150,.115,.100),(.012,.024,.055),(-.55,1,.015),(.36,.21,.12),.8,9,1.7 if not burning else .55,.55); k=1.5 if not burning else .5; ridge(480,40,(.036*k,.040*k,.060*k),3); ridge(330,17,(.018*k,.019*k,.027*k),8); sun((-.62,.80,.24),1.5 if not burning else .15,(1,.62,.38),6); area((8,-16,17),(0,18,0),9500 if not burning else 1500,10,(.42,.55,1))
     lights={'barracks_a':(1,),'office':(0,),'barracks_b':()}
+    if ruin: ruins()
+    if engines: [engine((x,1.35+.25*(k%2),0),0) for k,x in enumerate((-2.25,0.,2.25))]
     for i,(n,at,w,l,h,r,yw,fl,big) in enumerate(BLD):
+        if ruin: continue
         on=burning and n in which; house(at,w,l,h,r,yw,fl,.80 if on else 0.,(.50,.45,.34) if not big else (.44,.41,.33),big=big,seed=i+3,name=n,lamp=not burning,lit=lights.get(n,()) if not burning else ())
         if on:
             f=Vector((at[0]+math.sin(-yw)*l*.5,at[1]+l*.5,0)); flames((f.x,f.y,.2),(w*1.10,l*1.06,(h+r)*1.75),3.6 if not big else 2.6,.55 if not big else .36,.22,i,yw); firelight((f.x,at[1]+1.6,h*.5),5200*(2.6 if big else 1)); firelight((f.x,at[1]-2.2,h+r*.6),9000*(2.4 if big else 1),1.6); firelight((f.x*.8,f.y,h+r+3),12000,2.5); embers((f.x,at[1]+3,h),(w,l*.5,17),240,.38,i); smoke_ and smoke((f.x,f.y,h*.8),(38,18,46),(.42,.04),.42,.17,i,.13)
-    on=burning and 'tower' in which; tower(burn=.72 if on else 0.)
+    on=burning and 'tower' in which; None if ruin else tower(burn=.72 if on else 0.)
     if on: flames((3.4,30,7.1),(6.4,6.4,9.5),7.5,.62,.25,9,0,4.2,.30); flames((3.4,30,.3),(4.6,4.6,8),4.,.8,.2,11,0,4.,.42); firelight((3.4,27.2,9.0),9000,1.2); firelight((3.4,30,13.5),7000,1.6); firelight((3.4,26.6,3.0),1500,.8); embers((3.4,30,9),(5,5,16),420,.38,31); smoke_ and smoke((3.4,30,14),(26,14,36),(.42,.03),.40,.2,17,.12)
     P=[(-4.6,3+i*17) for i in range(6)]; [pole(*p) for p in P]; wm=mat('wirem',(.02,.02,.022),.5)
     for a,b in zip(P[:-1],P[1:]):
@@ -472,23 +475,64 @@ def airfield(burning=False,which=('barracks_a','tower','hangar_a','barracks_b','
     if burning: box((0,28,5),(70,62,11),volm('airdust',.0028,None,(1,.9,.8)),0)
     elif not day: box((0,30,3),(70,66,6.6),volm('airdust',.004,None,(1,.92,.85)),0)
     S.cycles.volume_bounces=0; setattr(S.cycles,'volume_biased',True) if hasattr(S.cycles,'volume_biased') else None; S.cycles.volume_step_rate=2.; S.cycles.volume_max_steps=256
+# ================= after the fire, fire engines, ice tray =================
+def ruins():
+    "what is left: black posts, one chimney, thin smoke. Same ground as the barracks and the tower."
+    g=np.random.default_rng(9); m=pine('ruinw',(.10,.075,.05),1.05,zh=4); P=Pile()
+    for cx,y0,w,l in((-5.2,12,6.5,16),(4.6,17,7,14),(-6,36,8,18)):
+        for x in np.arange(-w/2,w/2+.1,1.05):
+            for y in np.arange(0,l,1.5):
+                if abs(x)>w/2-.6 or g.random()<.22: h=g.uniform(.4,3.4)*(g.random()<.8)+.25; P.add((cx+x+g.normal(0,.08),y0+y,h/2),(.14,.14,h),g.normal(0,.2),g.normal(0,.06))
+        for _ in range(46): P.add((cx+g.uniform(-w/2,w/2),y0+g.uniform(0,l),g.uniform(.06,.3)),(g.uniform(1,3.4),.12,.10),g.uniform(0,3.1),g.normal(0,.12))
+        npm('ash',(lambda X,Y:np.stack([X,Y,desert_h(X,Y)+.02+.10*fbm(X*1.3,Y*1.3,0,3,7)],-1).reshape(-1,3))(*np.meshgrid(np.linspace(cx-w/2-.6,cx+w/2+.6,60),np.linspace(y0-.6,y0+l+.6,90))),gridF(90,60),worn_('ashm%d'%int(y0),(.035,.032,.030),(.10,.095,.09),(.16,.15,.14),.95,1.5,'pos',0,0,.6,.4,.6,.01))
+    P.make('ruin',m); bk=worn_('chim',(.13,.058,.038),(.015,.013,.012),(.20,.13,.10),.9,3); C=Pile(); [C.add((2.9+((k%2)-.5)*.02+sx*.27,19,.06+k*.115),(.26,.80,.105),0) for k in range(44) for sx in(-1,1) if k<41 or g.random()<.5]; C.make('chimney',bk)
+    [smoke((x,y,.3),(12,7,20),(.38,.02),.32,.42,k,.10,.20) for k,(x,y) in enumerate(((-4.6,15),(4.4,21)))]; embers((-4.6,14,.2),(5,5,.5),60,0,3,(.006,.018)); embers((4.4,20,.2),(5,5,.5),60,0,6,(.006,.018)); firelight((-4.6,14.5,.6),420,.5); firelight((4.4,20,.6),420,.5)
+def engine(l,yaw=0.,lights=True):
+    "1940s open fire engine, nose toward +y, 2 m wide, nose 2.6 m in front of l"
+    rd=getmat('engred',lambda:worn_('engred',(.42,.006,.008),(.05,.012,.010),(.10,.05,.03),.26,4,'obj',0,.004,.70,.35,.12,.001)); cr=getmat('engchrome',lambda:mat('engchrome',(.62,.60,.56),.16,1.)); bk=getmat('engblk',lambda:mat('engblk',(.012,.012,.012),.6)); hl=getmat('headl',lambda:mat('headl',(1,.86,.62),.3,e=24)); br=getmat('engbrass',lambda:worn_('engbrass',(.60,.40,.14),(.05,.035,.02),(.12,.06,.03),.22,9,'obj',1,.002,.70)); o=[]
+    o+=[box((0,1.75,1.02),(.86,1.55,.62),rd,.09),box((0,1.75,1.36),(.70,1.50,.12),rd,.05),box((0,.70,1.05),(1.60,.75,.72),rd,.05),box((0,-1.3,1.05),(1.80,3.3,.85),rd,.04),box((0,.2,.52),(.95,5.0,.16),bk,.02),box((0,2.62,.50),(1.95,.10,.17),cr,.03),box((0,2.53,1.02),(.70,.05,.66),cr,.04)]
+    o+=[box((x,2.565,1.02),(.022,.03,.58),bk,.004) for x in np.linspace(-.28,.28,9)]; o+=[box((0,.98,1.72),(1.45,.03,.52),getmat('pane2',lambda:mat('pane2',(.02,.03,.035),.05)),.01,(.2,0,0))]
+    for sx in(-1,1):
+        o+=[tube([(sx*.80,1.85+.56*math.cos(t),.44+.52*math.sin(t)) for t in np.linspace(-.1,3.0,12)],[.13]*12,rd,14,3,'fender'),box((sx*.82,.35,.50),(.34,1.7,.05),bk,.01),ball((sx*.55,2.46,1.10),.145,cr,(1,.9,1)),rod((sx*.72,.98,1.40),(sx*.72,.90,2.0),.018,cr)]; q=lathe([(0,.02),(.11,.01),(.125,.0)],hl if lights else cr,(0,0,0),32,0); q.matrix_basis=Matrix.Translation((sx*.55,2.585,1.10))@Matrix.Rotation(-1.5708,4,'X'); o.append(q)
+        for y in(1.85,-1.7): q=lathe([(0,.07),(.10,.07),(.20,.03),(.24,.09),(.36,.105),(.42,.08),(.43,0),(.42,-.08),(.36,-.10)],bk,(0,0,0),40,0); q.matrix_basis=Matrix.Translation((sx*.80,y,.43))@Matrix.Rotation(sx*1.5708,4,'Y'); o.append(q)
+        o+=[rod((sx*(.98+0*z),-2.9,1.55+z),(sx*.98,.9,1.55+z),.030,getmat('ladw',lambda:wood_('ladw',(.40,.27,.13)))) for z in(0,.34)]+[rod((sx*.98,y,1.55),(sx*.98,y,1.89),.016,bpy.data.materials['ladw']) for y in np.arange(-2.7,.9,.32)]
+    q=lathe([(.0,.20),(.03,.20),(.055,.17),(.065,.09),(.10,.02),(.105,0),(.098,0)],br,(0,0,0),40,.003); q.matrix_basis=Matrix.Translation((.0,2.20,1.50)); o+=[q,rod((0,2.2,1.42),(0,2.2,1.5),.02,cr),tube([(-.13,2.2,1.42),(-.13,2.2,1.72),(0,2.2,1.78),(.13,2.2,1.72),(.13,2.2,1.42)],(.012,)*5,cr,8,5)]; bpy.context.view_layer.update(); M4=Matrix.Translation(l)@Matrix.Rotation(yaw,4,'Z')
+    for q in o: q.matrix_basis=M4@q.matrix_basis
+    if lights: [spot(M4@Vector((sx*.55,2.68,1.10)),M4@Vector((sx*.5,9,.55)),320,46,(1,.84,.60),.7,.09) for sx in(-1,1)]
+def getmat(n,f): return bpy.data.materials.get(n) or f()
+def icetray(empty=()):
+    "metal ice tray, 2 x 6, one sleeping bat in each square; empty = square numbers left free. Table top z=0, tray middle (0,0)."
+    al=worn_('traym',(.42,.44,.45),(.16,.17,.18),(.60,.62,.63),.34,22,'pos',1,.0008,.60,.5,.25,.0004); sn=mat('frostp',(.78,.85,.92),.75); tb=worn_('coldt',(.075,.082,.088),(.03,.03,.03),(.17,.18,.19),.42,9,'pos',.6,0,.62,.5,.2,.0006); box((0,0,-.02),(2,2,.04),tb,0); W,D,h=.058,.118,.036; x0=-3*W; g=np.random.default_rng(3)
+    box((0,0,.004),(6*W+.02,2*D+.02,.006),al,.002); [box((x0+i*W,0,h/2+.004),(.0018,2*D,h-.004),al,.0004) for i in range(1,6)]; box((0,0,h/2+.004),(6*W,.0018,h-.004),al,.0004)
+    [box((0,sy*(D+.006),h/2+.004),(6*W+.024,.0025,h+.008),al,.001,(sy*-.12,0,0)) for sy in(-1,1)]; [box((sx*(3*W+.006),0,h/2+.004),(.0025,2*D+.02,h+.008),al,.001,(0,sx*.12,0)) for sx in(-1,1)]; tube([(3*W-.01,0,h+.008),(3*W+.02,0,h+.020),(3*W+.075,0,h+.022),(3*W+.095,0,h+.012)],(.006,.007,.008,.006),al,12,6)
+    K=[bat(eye=0.,seed=k,head=a,fur=.5) for k,a in((1,.5),(2,-.45),(3,.15))]
+    for i in range(12):
+        c,row=i%6,i//6; x=x0+(c+.5)*W; y=(row-.5)*D
+        if i in empty: continue
+        put(K[g.integers(3)],(x+g.normal(0,.0015),y+.050,.026),g.normal(0,.05),.94,-1.5708)
+    V,F=ell(6,4); n=5200; x,y=g.uniform(-3*W-.03,3*W+.03,n),g.uniform(-D-.03,D+.03,n); z=np.where((np.abs(x)<3*W)&(np.abs(y)<D),.008,.0005); r=g.uniform(.0004,.0017,n); many('icegrit',V,F,np.stack([x,y,z],-1),rotr(n),r,sn); n=1500; k=g.integers(0,7,n); many('icerim',V,F,np.stack([x0+k*W+g.normal(0,.0008,n),g.uniform(-D,D,n),np.full(n,h+.003)],-1),rotr(n),g.uniform(.0004,.0013,n),sn)
+    world((.02,.03,.045),.5); area((-.45,.35,.55),(0,0,0),7,.22,(.66,.82,1)); spot((.5,-.45,.55),(0,0,.02),14,40,(1,.86,.70),.8,.05); box((0,0,.10),(.9,.7,.19),volm('coldsteam',.9,(9,(1,1,.6),.50,.72),(.9,.95,1)),0); S.cycles.volume_bounces=0
 # ================= cameras: name -> (set, camera args for shoot) =================
 def studio(**k):
-    world((.02,.024,.03),.5); put(bat(**k),(0,0,1)); rod((-.3,0,1.0),(.3,0,1.0),.0045,wood_('stick',(.12,.08,.05))); spot((-.35,-.5,1.15),(0,0,.95),44,30,(1,.90,.78),.7,.03); spot((.3,.35,1.05),(0,0,.95),16,30,(.6,.75,1),.8,.02)
+    world((.02,.024,.03),.5); put(bat(**k),(0,0,1)); rod((-.3,0,1.0),(.3,0,1.0),.0045,wood_('stick',(.12,.08,.05))); spot((-.35,-.5,1.15),(0,0,.95),44,30,(1,.90,.78),.7,.03); spot((.3,.35,1.05),(0,0,.95),5,40,(.6,.75,1),.8,.05)
 VIEWS={
  'bat':(lambda:studio(eye=.6,capsule=False),((.0,-.36,.945),(0,0,.945),70,.34,11)),
  'bat_side':(lambda:studio(eye=1.,capsule=False),((.22,-.27,.93),(0,0,.945),70,.34,11)),
  'bat_face':(lambda:studio(eye=.7,yawn=.8),((.03,-.20,.905),(0,-.003,.915),90,.185,11)),
  'bat_fly':(lambda:studio(eye=1.,pose=.35),((.0,-.6,.945),(0,0,.955),60,.6,8)),
  'beam_bat':(beam,((.015,-.36,2.525),(.004,0,2.535),62,.335,5.6)),
- 'beam':(beam,((.52,-.62,2.42),(-.10,.06,2.535),38,.80,3.2)),
+ 'beam':(beam,((.44,-.50,2.40),(-.06,.05,2.53),42,.62,4)),
  'dusk':(airfield,((-.5,3.2,1.62),(.9,20,3.5),27,14,5.6)),
  'burning':(lambda:airfield(True),((-.5,3.2,1.62),(.9,20,4.6),27,14,5.6)),
  'gate':(lambda:airfield(True,('barracks_a','tower'),True,False),((.55,1.9,1.35),(-.1,8,2.05),27,4.2,4)),
- 'gate_in':(lambda:airfield(True,('barracks_a','tower'),True,False,smoke_=False),((.35,8.6,1.75),(-.1,5,1.75),34,2.6,3.2)),
+ 'gate_in':(lambda:airfield(True,('barracks_a','tower'),True,False,smoke_=False,engines=True),((.22,10.7,1.62),(0,6,1.82),27,4.7,4)),
+ 'gate_engines':(lambda:airfield(True,('barracks_a','tower'),True,False,engines=True),((-2.95,5.35,1.55),(1.6,4.55,1.22),24,3.1,5.6)),
+ 'ruin':(lambda:airfield(fence=True,jeep=False,ruin=True),((-.30,4.95,2.02),(-.05,9,2.12),25,3,8)),
+ 'bat_wake':(lambda:beam(6,True,dict(eye=1.)),((-.155,-.075,2.512),(.012,-.010,2.503),58,.150,5)),
+ 'icetray':(icetray,((.02,-.30,.33),(0,-.012,.01),46,.42,8)),
  'day':(lambda:airfield(day=True,jeep=False),((-.3,-2.4,1.62),(.6,20,3.2),27,14,8)),
  'cave':(cave,((0,-2.,2.72),(0,3.,3.12),26,2.2,4)),
- 'cave_near':(cave,((.0,-2.,2.75),(-.05,-.6,3.42),50,1.25,3.2)),
+ 'cave_near':(cave,((.0,-2.,2.80),(-.05,-.75,3.36),52,1.5,8)),
 }
 def view(name): f,c=VIEWS[name]; f(); shoot('v12_'+name,*c,6)
 if __name__=='__main__': view(os.environ.get('SC','bat'))

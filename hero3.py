@@ -44,7 +44,7 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
     b=boots(p,bt,so)
     t=p.garment('trousers',tr,['hips','thigh.L','thigh.R','shin.L','shin.R'],lambda c:.115<c.z<1.06 and abs(c.x)<.34,ease=lambda c:.012+.012*fractions(c.z,.9,.3),smooth=22,mass=.4,bend=2)
     arm=['clav.L','clav.R','uarm.L','uarm.R','farm.L','farm.R','hand.L','hand.R']; wz=J['hand.L'][0].z
-    c=p.garment('coat',wl,['hips','spine','chest','neck']+arm,lambda c:c.z<1.500 and (c.z>1.045 if abs(c.x)<.27 else c.z>wz-.004),ease=lambda c:(.030-.013*fractions(c.z,1.22,1.08)) if abs(c.x)<.17 else .024,smooth=34,cuts=[((0,0,1.055),(0,0,1)),((0,0,1.472),(0,0,1))],hole=lambda c:c.z>1.472 or (abs(c.x)<.27 and c.z<1.055),waist=1.10,hem=.36,flare=.55,rows=34,slit=.12,mass=.85,bend=5,thick=.006,quality=6)
+    c=p.garment('coat',wl,['hips','spine','chest','neck']+arm,lambda c:c.z<1.500 and (c.z>1.045 if abs(c.x)<.27 else c.z>wz-.004),ease=lambda c:(.030-.013*fractions(c.z,1.22,1.08)) if abs(c.x)<.17 else .024,smooth=34,cuts=[((0,0,1.055),(0,0,1)),((0,0,1.472),(0,0,1))],hole=lambda c:c.z>1.472 or (abs(c.x)<.27 and c.z<1.055),waist=1.10,hem=.36,flare=.55 if gust else .28,rows=34,slit=.12,mass=.85,bend=5,thick=.006,quality=6)
     c['gap']=.005
     def pins(g,q):
         if g is b: return 1
@@ -55,6 +55,16 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
             if abs(q.x)>.36 and q.z<wz+.03: return .35
         return 0
     p.simulate(20,22,pins,wind=((1.5,-1.5,.8),wind,gust))
+    if file:
+        # lay the file against the real palm, its lower edge resting in the curled fingers; the coat is pressed flat behind it
+        V=np.array([v.co for v in p.body.data.vertices]); fi=lambda *k:np.array([any(d.startswith(x) and d.endswith('.L') for x in k) for d in p.dom]); W=np.array(p.M['hand.L']@J['hand.L'][0]); K=np.mean([p.M[b+'1.L']@J[b+'1.L'][0] for b in('index','middle','ring','little')],0); a_=Vector(K-W).normalized(); fw=Vector(np.array(p.M['index1.L']@J['index1.L'][0])-np.array(p.M['little1.L']@J['little1.L'][0])).normalized(); pn=a_.cross(fw).normalized(); tips=V[fi('index3','middle3','ring3','little3')].mean(0); pn=pn if pn.dot(Vector(tips-K))>0 else -pn
+        zz=-a_; yy=(-fw+zz*fw.dot(zz)).normalized(); xx=yy.cross(zz); R3=Matrix((xx,yy,zz)).transposed().to_4x4(); hv=V[fi('hand','index1','middle1','ring1','little1')]; near=np.percentile((hv-K)@np.array(pn),97)+.0165; fg=V[fi('index','middle','ring','little')]; dp=(fg-K)@np.array(pn); al=(fg-K)@np.array(a_); un=al[(dp>near-.012)&(dp<near+.012)]; edge=float(np.percentile(un,4)) if len(un)>8 else .06
+        c0=Vector(K)+pn*near+zz*(.126-edge)+yy*.01; grip=(R3,c0,pn,yy,zz); print('::grip near %.3f edge %.3f n %d'%(near,edge,len(un)))
+        for v in c['o'].data.vertices:
+            if v.co.z>1.02: continue
+            d_=v.co-c0; u=max(0,abs(d_.dot(yy))-.165); w=max(0,abs(d_.dot(zz))-.125); q_=d_.dot(pn); k=max(0,1-math.hypot(u,w)/.11); k=k*k*(3-2*k); lim_=.026
+            if k>0 and -.30<q_<lim_: v.co+=pn*((lim_-q_)*k)
+        c['o'].data.update()
     bn_=leather('horn0',(.022,.016,.012),(.10,.075,.05),.3,3); p.finish(skin('fskin',(.30,.17,.12)),gl,hide=['hips','spine','chest','clav.L','clav.R','uarm.L','uarm.R','thigh.L','thigh.R','shin.L','shin.R','foot.L','foot.R','toe.L','toe.R'])
     shoes(p,bt,so)
     # lapels, storm flap, epaulettes, pocket flaps, belt, collar: cut from the finished coat so they follow every fold
@@ -82,7 +92,7 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
     for k in range(12):
         t_=k/11; r=[]
         for i in range(97):
-            q=i/96; a=-1.5708+.42+(6.2832-.84)*q; bk=.5-.5*math.cos(q*6.2832); fl=.020+.040*t_**1.5*(1.3-bk*.65); rad=.066+fl; r.append(bm.verts.new((rad*1.02*math.cos(a)+.003*nz.noise(Vector((q*9,t_*3,0))),NK.y+.004+rad*1.10*math.sin(a)-.012*(1-bk),1.468+(.074+.022*bk)*t_+.018*bk+.005*nz.noise(Vector((q*7,0,2))))))
+            q=i/96; a=-1.5708+.42+(6.2832-.84)*q; bk=.5-.5*math.cos(q*6.2832); fl=.020+.040*t_**1.5*(1.3-bk*.80); rad=.066+fl; r.append(bm.verts.new((rad*1.02*math.cos(a)+.003*nz.noise(Vector((q*9,t_*3,0))),NK.y+.004+rad*1.10*math.sin(a)-.012*(1-bk),1.468+(.066+.006*bk)*t_+.018*bk+.005*nz.noise(Vector((q*7,0,2))))))
         if prev: [bm.faces.new((prev[i],prev[i+1],r[i+1],r[i])) for i in range(96)]
         prev=r
     rl=bm.verts.layers.float_vector.new('rest')
@@ -91,24 +101,27 @@ def fugitive(pose='walk',wind=(-.86,.50,.10),gust=260,file=True,seed=5,hairn=300
     SC_=fabric('scarfm',(.060,.056,.052),'wool'); sc=[]
     for k in range(5):
         P=[]
-        for i in range(13): a=i/12*6.2832-1.5708+.5*k; P.append((.066*math.cos(a)*(1+.05*k),NK.y-.016-.011*k+(.066+.005*k)*math.sin(a),1.456+.0150*k+.005*math.sin(a+k*1.7)))
+        for i in range(13): a=i/12*6.2832-1.5708+.5*k; P.append((.066*math.cos(a)*(1+.05*k),NK.y-.016-.011*k+(.066+.005*k+(.016 if math.sin(a)<0 else 0)*abs(math.sin(a)))*math.sin(a),1.456+.0150*k+.005*math.sin(a+k*1.7)))
         o=tube(P,[.018+.004*math.sin(i*1.9+k) for i in range(13)],SC_,n=18,sub=8,name='scarf'); at_=o.data.attributes.new('rest','FLOAT_VECTOR','POINT'); at_.data.foreach_set('vector',np.array([v.co for v in o.data.vertices],dtype=np.float32).ravel()); dm=o.modifiers.new('d','DISPLACE'); tx=bpy.data.textures.new('sc%d'%k,'CLOUDS'); tx.noise_scale=.03; dm.texture=tx; dm.strength=.011; sc.append(o)
     p.pin('neck',sc)
+    for e in p.eyes: e.matrix_world=p.M['head']@Matrix.Translation((0,.0018,0))@p.M['head'].inverted()@e.matrix_world
     # thick hair, swept back and to his left, blown by the same wind
     W3=Vector(wind); inv=(p.M['head'].to_3x3().inverted()@W3).normalized() if gust else Vector((0,0,0)); top=p.hz[1]
     def scalp(q):
-        if q.z<top-(.115 if q.y<.02 else .150) or (q.y<-.02 and q.z<top-.088): return 0
+        if q.z<top-(.120 if q.y<.01 else .150) or (q.y<-.050 and q.z<top-.096): return 0
         f=-(q.y+.045)/.055; lim=top-.074+.018*max(0,1-abs(q.x)/.05)*0+.010*(abs(q.x)/.06)**2*0
         if q.y<-.045 and q.z<lim+.012*max(0,f): return 0
-        return 1 if q.z>top-.075 else (.8 if q.y>-.005 else 0)
+        return 1 if q.z>top-.075 else (.9 if q.y>-.050 else 0)
     def flow(r,q,t):
-        front=fractions(-r.y,-.02,.10); d=Vector((.25*r.x/.07+.95*front,.85,(-.15-.9*t) if q.y>.02 else (.35*(1-t)-.10))); return d.normalized()+inv*(.38*t)
-    def ln(r): u=fractions(r.z,top-.085,top-.02); return .042+.105*u+.040*fractions(-r.y,-.02,.08)*u
+        front=fractions(-r.y,-.02,.10)
+        if r.y<-.062 and nz.noise(Vector((r.x*55,r.y*20,3)))>.12: return Vector((.75,-.42+1.1*t,.25-1.5*t)).normalized()+inv*(.2*t)     # a few loose locks over the brow
+        d=Vector((.25*r.x/.07+.95*front,.85,(-.15-.9*t) if q.y>.02 else (.35*(1-t)-.10))); return d.normalized()+inv*(.38*t)
+    def ln(r): u=fractions(r.z,top-.085,top-.02); return .055+.115*u+.055*fractions(-r.y,-.02,.08)*u
     def lift(r,t): f=fractions(-r.y,.0,.09)*fractions(r.z,top-.07,top-.03); return (.95*f+.16)*(1-t*1.9) if t<.55 else -.12
-    p.hair(scalp,flow,ln,lift,hairm('fhair',(.0065,.0048,.0040),.26),n=hairn,clumps=300,clump=.78,frizz=.05,seed=seed)
+    p.hair(scalp,flow,ln,lift,hairm('fhair',(.0065,.0048,.0040),.26),n=hairn,clumps=300,clump=.78,frizz=.022,seed=seed)
     bh=hairm('brow',(.006,.004,.003)); 
     if file:
-        q=p.M['hand.L']; h=[q@Vector(x) for x in(p.J['hand.L'][0],p.J['hand.L'][1])]; a_=(h[1]-h[0]).normalized(); fg=q@p.J['index1.L'][0]-q@p.J['little1.L'][0]; fw=fg.normalized(); pn=a_.cross(fw).normalized(); cx=sum((p.M['chest']@Vector((0,0,1.2)),),Vector()); pn=pn if pn.dot(cx-h[1])>0 else -pn; zz=-a_; yy=-fw; yy=(yy-zz*yy.dot(zz)).normalized(); xx=yy.cross(zz); R3=Matrix((xx,yy,zz)).transposed().to_4x4(); c0=h[1]+pn*.034+zz*(.125-.062)+yy*.0
+        R3,c0,pn,yy,zz=grip
         for o in redfile(Matrix.Translation(c0)@R3): o.parent=p.root
     return p
 def sets(src,after,skip=None):
